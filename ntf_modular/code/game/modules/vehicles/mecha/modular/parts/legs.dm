@@ -1,0 +1,160 @@
+/**
+ * Exosuit legs. Set speed, turning and footstep sounds.
+ * Ordinary legs come one at a time and go on whichever side they're fitted to, so an exosuit has
+ * a left and a right leg (they needn't match). Quadlegs and tracks are one stiff two-in-one unit
+ * that fills both sides. One working leg can only hop (slow and unsteady); with none the exosuit
+ * sits where it is. Legs are optional.
+ */
+/obj/item/mech_part/legs
+	part_armor = list(MELEE = 20, BULLET = 15, LASER = 10, ENERGY = 10, BOMB = 15)
+	name = "exosuit leg"
+	paired = FALSE
+	icon_state = "loader_legs"
+	pixel_y = 12
+	power_use = 50
+	/// Delay between steps, in deciseconds, before MODULAR_MECH_SPEED_MULT.
+	var/move_delay = 5
+	/// Delay for turning on the spot, in deciseconds, before MODULAR_MECH_SPEED_MULT.
+	var/turn_delay = 5
+	/// Most damage taken from falling down a z-level. 0 means falls are harmless.
+	var/max_fall_damage = 90
+	/// Can move diagonally.
+	var/allow_diagonal = FALSE
+	/// Percent chance to stay upright when something tries to topple the exosuit, before width.
+	var/stability = 40
+	/// How wide the legs stand, 1-3. Wider legs hold up a wider chassis. See MECH_STABILITY_PER_WIDTH.
+	var/footprint = 2
+	/// Damaged legs can stumble and topple the exosuit. Off for legs that can't trip, like tracks.
+	var/trips_when_damaged = TRUE
+	var/step_sound = 'sound/mecha/mechstep.ogg'
+	var/turn_sound = 'sound/mecha/mechturn.ogg'
+
+/// TRUE if the legs can move the exosuit at all.
+/obj/item/mech_part/legs/proc/is_functional()
+	return !is_wrecked()
+
+/// Step delay in deciseconds, including damage.
+/obj/item/mech_part/legs/proc/get_move_delay()
+	. = move_delay * MODULAR_MECH_SPEED_MULT
+	if(damage_state >= MECH_PART_DAMAGED_BAD)
+		. *= 2
+	else if(damage_state == MECH_PART_DAMAGED)
+		. *= 1.25
+	. = max(1, .)
+
+/// Turn delay in deciseconds, including damage.
+/obj/item/mech_part/legs/proc/get_turn_delay()
+	. = turn_delay * MODULAR_MECH_SPEED_MULT
+	if(damage_state >= MECH_PART_DAMAGED_BAD)
+		. *= 2
+	. = max(1, .)
+
+// A single leg is the pair's sprite with the other side cut away.
+/obj/item/mech_part/legs/get_mech_image(state_suffix = "", painted = TRUE, broken = FALSE)
+	if(paired || !side || state_suffix)
+		return ..()
+	var/state = get_mech_state()
+	var/icon_file = on_mech_icon
+	if(broken || is_wrecked())
+		var/broken_state = get_broken_state()
+		if(broken_state)
+			state = broken_state
+			icon_file = MECH_PARTS_EXTRA_ICON
+	if(!modular_mech_overlay_exists(icon_file, state))
+		return null
+	return get_modular_mech_half_image(state, icon_file, side, painted ? color : null, painted ? decal : null, "[icon_state]_mask")
+
+/obj/item/mech_part/legs/powerloader
+	part_armor = list(MELEE = 30, BULLET = 15, LASER = 10, ENERGY = 10, BOMB = 20)
+	name = "exosuit leg"
+	exosuit_desc_string = "a reinforced hydraulic leg"
+	desc = "Wide-set and stable, but not particularly fast. Fits either side of an exosuit."
+	max_damage = 50
+	move_delay = 3
+	turn_delay = 4
+	power_use = 5
+	step_sound = 'sound/mecha/powerloader_step.ogg'
+	turn_sound = 'sound/mecha/powerloader_turn2.ogg'
+	stability = 55
+	footprint = 3
+
+/obj/item/mech_part/legs/light
+	part_armor = list(MELEE = 15, BULLET = 10, LASER = 10, ENERGY = 5, BOMB = 10)
+	name = "light leg"
+	exosuit_desc_string = "a flexible electromechanic leg"
+	desc = "Built from lightweight, flexible polymers. It can take a long fall without damage, as long as the exosuit lands on its feet. Fits either side of an exosuit."
+	icon_state = "light_legs"
+	move_delay = 1
+	turn_delay = 2
+	max_damage = 25
+	power_use = 3
+	max_fall_damage = 0
+	turn_sound = 'sound/mecha/mechmove01.ogg'
+	stability = 20
+	footprint = 1
+
+/obj/item/mech_part/legs/heavy
+	part_armor = list(MELEE = 55, BULLET = 55, LASER = 45, ENERGY = 15, BOMB = 45)
+	name = "heavy leg"
+	exosuit_desc_string = "a heavy hydraulic leg"
+	desc = "An oversized actuator struggles to move this armoured leg. Fits either side of an exosuit."
+	icon_state = "heavy_legs"
+	move_delay = 5
+	turn_delay = 4
+	max_damage = 100
+	power_use = 50
+	stability = 60
+	footprint = 2
+
+/obj/item/mech_part/legs/combat
+	part_armor = list(MELEE = 40, BULLET = 40, LASER = 30, ENERGY = 10, BOMB = 30)
+	name = "combat leg"
+	exosuit_desc_string = "a sleek hydraulic leg"
+	desc = "A fast, sure-footed leg for front-line exosuits. Fits either side of an exosuit."
+	icon_state = "combat_legs"
+	move_delay = 3
+	turn_delay = 2
+	max_damage = 75
+	power_use = 10
+	turn_sound = 'sound/mecha/mechmove03.ogg'
+	stability = 40
+	footprint = 2
+
+/*
+ * Two-in-one: a single stiff unit that fills both sides. Hit, wrecked and shot off as one.
+ */
+
+/obj/item/mech_part/legs/spider
+	part_armor = list(MELEE = 35, BULLET = 30, LASER = 20, ENERGY = 10, BOMB = 30)
+	name = "quadlegs"
+	gender = PLURAL
+	exosuit_desc_string = "hydraulic quadlegs"
+	desc = "Four hydraulic legs on one rigid frame. More leg per leg than anything else on the market. Takes up both sides of an exosuit."
+	icon_state = "spiderlegs"
+	paired = TRUE
+	max_damage = 100
+	move_delay = 3
+	turn_delay = 1
+	power_use = 25
+	allow_diagonal = TRUE
+	turn_sound = 'sound/mecha/mechmove03.ogg'
+	stability = 70
+	footprint = 3
+
+/obj/item/mech_part/legs/tracks
+	part_armor = list(MELEE = 60, BULLET = 55, LASER = 40, ENERGY = 15, BOMB = 50)
+	name = "tracks"
+	gender = PLURAL
+	exosuit_desc_string = "armored tracks"
+	desc = "A classic brought back. These armoured tracks shrug off most damage and keep top speed under any load. Watch out for corners. Takes up both sides of an exosuit."
+	icon_state = "tracks"
+	paired = TRUE
+	max_damage = 200
+	move_delay = 1
+	turn_delay = 7
+	power_use = 150
+	step_sound = 'sound/mecha/mechmove04.ogg'
+	turn_sound = 'sound/mecha/mechmove04.ogg'
+	stability = 75
+	footprint = 3
+	trips_when_damaged = FALSE

@@ -1,0 +1,5 @@
+# Connection whitelist (used when USEWHITELIST is on in config.txt).
+# One BYOND key per line. Capitals and spaces don't matter ("Some Player" = "someplayer").
+# Lines starting with # are ignored. Admins always get in, listed or not.
+# The server reads this file when it starts; after editing it, an admin can use
+# "Reload Whitelist" (Server tab) to apply it without a restart.

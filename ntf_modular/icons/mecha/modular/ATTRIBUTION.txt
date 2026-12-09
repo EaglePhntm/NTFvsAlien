@@ -1,0 +1,14 @@
+The icons in this folder are licensed under Creative Commons Attribution-ShareAlike 3.0
+(https://creativecommons.org/licenses/by-sa/3.0/).
+
+From Baystation12 (https://github.com/Baystation12/Baystation12), icons/mecha:
+ballistic_shield.dmi, mech_decals.dmi, mech_equipment.dmi, mech_hud.dmi, mech_parts.dmi,
+mech_parts_held.dmi, mech_weapon_overlays.dmi, shield.dmi
+Credit: the Baystation12 contributors.
+
+From CEV-Eris (https://github.com/discordia-space/CEV-Eris), icons/mecha:
+eris_equipment.dmi, eris_weapon_overlays.dmi, mech_parts_extra.dmi (crawler and cubical chassis,
+broken part sprites)
+Credit: the CEV-Eris contributors.
+
+Ported to NTF from the Daedalus modular exosuit branch.

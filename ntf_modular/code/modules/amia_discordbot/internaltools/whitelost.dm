@@ -5,8 +5,12 @@
 			var/list/response = do_amia_export("CheckWL?ckey=[encondedckey]", "Whitelist check for ckey:[ckey]")
 			if(!islist(response))
 				result_callback.Invoke(ckey, "Errored")
+				return
 			var/content = file2text(response["CONTENT"])
-			var/list/decoded = json_decode(content)
+			var/list/decoded = content ? json_decode(content) : null
+			if(!islist(decoded))
+				result_callback.Invoke(ckey, "Errored")
+				return
 			if(decoded["ok"])
 				result_callback.Invoke(ckey, "Passed")
 			else

@@ -329,3 +329,6 @@ WEBHOOK_ENABLED_ADMIN
 ## DISCORD_WEBHOOK_ADMIN https://discord.com/api/webhooks/blahblahblah
 ## Do not put real webhook urls on the github, anyone can use them
 DISCORD_WEBHOOK_ADMIN
+
+## Only let in players listed in config/whitelist.txt (admins always get in). Comment out to let anyone in.
+USEWHITELIST

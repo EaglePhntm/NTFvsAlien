@@ -410,15 +410,14 @@ GLOBAL_PROTECT(new_client_amia_whitelist_callback)
 				GLOB.whitelisted_clients[src] = "amia bypass"
 			else
 				if(CONFIG_GET(flag/amia_whitelist_enabled))
-					if(CONFIG_GET(flag/amia_enabled))
-						log_admin("Looking up [key] in the amia whitelist...")
-						to_chat(src, span_notice("Attempting to look up your ckey ([ckey]) in the amia whitelist."))
-						amia_whitelistcheck(ckey, GLOB.new_client_amia_whitelist_callback)
+					log_admin("Looking up [key] in the amia whitelist...")
+					to_chat(src, span_notice("Attempting to look up your ckey ([ckey]) in the amia whitelist."))
+					amia_whitelistcheck(ckey, GLOB.new_client_amia_whitelist_callback) // Reports "Skipped" if the bot is off, so they're told why they can't join.
 				else
 					log_admin("Skipped amia whitelist check for [key] because the amia whitelist is disabled.")
 					GLOB.whitelisted_clients += src
 					GLOB.whitelisted_clients[src] = "none - WL disabled"
-	if(src && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(src))
+	if(src && CONFIG_GET(flag/amia_whitelist_enabled) && WHITELIST_CHECK(src))
 		to_chat(src, span_notice("Whitelist check passed.  Welcome."))
 
 /proc/new_client_whitelist_check_callback(ckey, result)
@@ -440,7 +439,7 @@ GLOBAL_PROTECT(new_client_amia_whitelist_callback)
 		if("Errored")
 			to_chat(client_checked, span_notice("There was an error while checking if you are registered in the amia whitelist.  Try reconnecting, and if this keeps happening, inform admins."))
 		if("Skipped")
-			to_chat(client_checked, span_notice("Unable to check if you are registered in the amia whitelist because the bot is currently down or turned off."))
+			to_chat(client_checked, span_notice("Unable to check if you are registered in the amia whitelist because the bot is currently down or turned off.  Ask an admin for a bypass via ahelp (F1)."))
 	return
 
 //////////////////
