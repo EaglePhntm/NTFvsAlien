@@ -1,0 +1,8 @@
+mojave_flora.dmi is copied unchanged from Mojave Sun (https://github.com/Mojave-Sun/mojave-sun),
+file mojave/icons/flora/flora.dmi, master branch.
+
+Mojave Sun licenses every icon under its mojave/ directory under Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/).
+That license still applies to this file: credit Mojave Sun, no commercial use, and share any
+changed version under the same license. Only the forest-floor sprites (logs, timber, branches,
+brushwood) and the dry tall-grass tufts are used by Sector Alpha (see flora_mojave.dm).

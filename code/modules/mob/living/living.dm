@@ -629,8 +629,9 @@ below 100 is not dizzy
 		client.pixel_y = 0
 
 /mob/living/proc/update_action_button_icons()
-	for(var/X in actions)
-		var/datum/action/A = X
+	if(!client)
+		return
+	for(var/datum/action/A as anything in actions)
 		A.update_button_icon()
 
 

@@ -75,6 +75,9 @@ There are several things that need to be remembered:
 		//TODO THIS SHOULD USE THE API! or even better just make it based off of tg
 		to_add += I
 
+	if(!length(to_add))
+		return
+
 	if(get_mob_height() == HUMAN_HEIGHT_MEDIUM)
 		overlays += to_add
 		return
@@ -249,12 +252,16 @@ There are several things that need to be remembered:
 	return appearance
 
 /mob/living/carbon/human/remove_overlay(cache_index)
+	var/standing = overlays_standing[cache_index]
+	if(!standing && !_listen_lookup?[COMSIG_HUMAN_REMOVE_OVERLAY])
+		return
 	var/list/to_remove = list()
 	SEND_SIGNAL(src, COMSIG_HUMAN_REMOVE_OVERLAY, cache_index, to_remove)
-	if(overlays_standing[cache_index])
-		to_remove += overlays_standing[cache_index]
+	if(standing)
+		to_remove += standing
 		overlays_standing[cache_index] = null
-	overlays -= to_remove
+	if(length(to_remove))
+		overlays -= to_remove
 
 /mob/living/carbon/human/apply_underlay(cache_index)
 	var/image/I = underlays_standing[cache_index]
@@ -338,17 +345,27 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 /mob/living/carbon/human/UpdateDamageIcon()
 	if(species.species_flags & NO_DAMAGE_OVERLAY)
 		return
+	if(defer_damage_icon_update)
+		damage_icon_dirty = TRUE
+		return
+
+	var/check_hidden = has_taur_body() || uses_combined_digitigrade_legs()
 
 	// first check whether something actually changed about damage appearance
 	var/damage_appearance = ""
+	var/list/visible_damaged_limbs
 
-	for(var/datum/limb/O in limbs)
-		if(visual_bodypart_hidden(O))
+	for(var/datum/limb/O as anything in limbs)
+		O.update_icon()
+		if(check_hidden && visual_bodypart_hidden(O))
 			damage_appearance += "h"
 		else if(O.limb_status & LIMB_DESTROYED)
 			damage_appearance += "d"
 		else
-			damage_appearance += O.damage_state
+			var/dstate = O.damage_state
+			damage_appearance += dstate
+			if(dstate != "00")
+				LAZYADD(visible_damaged_limbs, O)
 
 	if(damage_appearance == previous_damage_appearance)
 		// nothing to do here
@@ -358,24 +375,15 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 
 	previous_damage_appearance = damage_appearance
 
-	var/icon/standing = new('icons/mob/dam_human.dmi', "00")
-
-	var/image/standing_image = image("icon" = standing, "layer" = -DAMAGE_LAYER)
+	var/static/icon/blank_damage_icon = icon('icons/mob/dam_human.dmi', "00")
+	var/image/standing_image = image("icon" = blank_damage_icon, "layer" = -DAMAGE_LAYER)
 
 	// blend the individual damage states with our icons
-	for(var/o in limbs)
-		var/datum/limb/limb_to_update = o
-		limb_to_update.update_icon()
-
-		if(visual_bodypart_hidden(limb_to_update))
-			continue
-
-		if(limb_to_update.damage_state == "00")
-			continue
-
-		var/icon/DI = get_damage_icon_part(limb_to_update.damage_state, limb_to_update.icon_name)
-
-		standing_image.overlays += DI
+	if(visible_damaged_limbs)
+		var/list/damage_overlays = list()
+		for(var/datum/limb/limb_to_update as anything in visible_damaged_limbs)
+			damage_overlays += get_damage_icon_part(limb_to_update.damage_state, limb_to_update.icon_name)
+		standing_image.overlays = damage_overlays
 
 	overlays_standing[DAMAGE_LAYER] = standing_image
 

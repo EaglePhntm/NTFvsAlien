@@ -14,7 +14,7 @@
  * * override If a previous registration exists you must explicitly set this
  */
 /datum/proc/RegisterSignal(datum/target, signal_type, proctype, override = FALSE)
-	if(QDELETED(src) || QDELETED(target))
+	if(gc_destroyed || QDELETED(target))
 		return
 
 	if (islist(signal_type))
@@ -43,7 +43,6 @@
 			stack_trace(override_message)
 		return
 
-	target_procs[signal_type] = proctype
 	var/list/looked_up = lookup[signal_type]
 
 	if(isnull(looked_up)) // Nothing has registered here yet

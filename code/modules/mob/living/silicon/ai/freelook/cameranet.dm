@@ -40,6 +40,8 @@ GLOBAL_DATUM_INIT(som_cameranet, /datum/cameranet, new)
 
 /// Checks if a chunk has been Generated in x, y, z.
 /datum/cameranet/proc/chunkGenerated(x, y, z)
+	if(!length(chunks))
+		return null
 	x = GET_CHUNK_COORD(x)
 	y = GET_CHUNK_COORD(y)
 	if(GET_LOWEST_STACK_OFFSET(z) != 0)

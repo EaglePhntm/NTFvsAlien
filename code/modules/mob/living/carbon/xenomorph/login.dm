@@ -22,3 +22,4 @@
 
 	hud_update_rank()
 	generate_name()
+	update_action_button_icons()

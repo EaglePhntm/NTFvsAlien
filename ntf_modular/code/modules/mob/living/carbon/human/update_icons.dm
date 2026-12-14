@@ -140,10 +140,12 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	return defs
 
 /proc/genital_visual_by_style(style)
-	for(var/datum/genital_visual/def in genital_visuals())
-		if(def.style_var == style)
-			return def
-	return null
+	var/static/list/defs_by_style
+	if(!defs_by_style)
+		defs_by_style = list()
+		for(var/datum/genital_visual/def as anything in genital_visuals())
+			defs_by_style[def.style_var] = def
+	return defs_by_style[style]
 
 /proc/genital_overlay(icon_file, icon_state, draw_color, draw_layer)
 	var/mutable_appearance/overlay = mutable_appearance(icon_file, icon_state, draw_layer)
@@ -228,9 +230,9 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	return (!uniform || uniform.shows_bottom_genital) && (!suit || suit.shows_bottom_genital)
 
 /proc/genital_underwear_allows(datum/genital_visual/def, mob/living/carbon/human/owner)
-	if(def.hide_bra && owner.vars.Find("bra") && owner.vars["bra"])
+	if(def.hide_bra && owner.bra)
 		return FALSE
-	if(def.hide_underwear && owner.vars.Find("w_underwear") && owner.vars["w_underwear"])
+	if(def.hide_underwear && owner.w_underwear)
 		return FALSE
 	var/obj/item/clothing/undershirt = owner.w_undershirt
 	if(undershirt)
@@ -328,23 +330,19 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 /mob/living/carbon/human/proc/add_genital_visual(list/genital_layers, datum/genital_visual/def, genital_body_color, obj/item/clothing/uniform, obj/item/clothing/suit)
 	if(!def)
 		return
+	var/style = vars[def.style_var]
+	if(!style)
+		return
+	if(def.required_var && !vars[def.required_var])
+		return
 	var/visibility_mode = sexcon_genital_visibility_mode(def.style_var)
 	if(visibility_mode == SEXCON_GENITAL_VISIBILITY_NEVER)
 		return
 	if(visibility_mode != SEXCON_GENITAL_VISIBILITY_ALWAYS && (!genital_clothing_allows(def, uniform, suit) || !genital_underwear_allows(def, src)))
 		return
-	if(def.required_var && (!vars.Find(def.required_var) || !vars[def.required_var]))
-		return
-	if(!vars.Find(def.style_var))
-		return
-	var/style = vars[def.style_var]
-	if(!style)
-		return
 
 	var/render_size = def.default_size
 	if(def.size_var)
-		if(!vars.Find(def.size_var))
-			return
 		var/raw_size = vars[def.size_var]
 		if(def.needs_size && !raw_size)
 			return
@@ -352,17 +350,18 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 
 	var/primary_color = genital_body_color
 	var/secondary_color = def.secondary_color
-	if(length(def.color_vars))
-		var/primary_var = def.color_vars[1]
-		if(vars.Find(primary_var) && vars[primary_var])
-			primary_color = vars[primary_var]
-	if(length(def.color_vars) >= 2)
-		var/secondary_var = def.color_vars[2]
-		if(vars.Find(secondary_var) && vars[secondary_var])
-			secondary_color = vars[secondary_var]
+	var/color_var_count = length(def.color_vars)
+	if(color_var_count)
+		var/primary_override = vars[def.color_vars[1]]
+		if(primary_override)
+			primary_color = primary_override
+		if(color_var_count >= 2)
+			var/secondary_override = vars[def.color_vars[2]]
+			if(secondary_override)
+				secondary_color = secondary_override
 
 	var/list/emissive_list
-	if(def.emissive_var && vars.Find(def.emissive_var))
+	if(def.emissive_var)
 		emissive_list = vars[def.emissive_var]
 
 	var/emissive_visible = genital_emissive_visible(def.position, dir)
@@ -372,8 +371,13 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 		add_genital_colored_overlay_if_exists(genital_layers, def.icon_file, icon_state, primary_color, draw_layer, secondary_color, src, emissive_list, emissive_visible)
 
 /mob/living/carbon/human/proc/update_genitals(save_character = TRUE)
-	remove_overlay(GENITAL_LAYER)
+	if(overlays_standing[GENITAL_LAYER])
+		remove_overlay(GENITAL_LAYER)
 	if(!species?.has_genital_selection)
+		return
+	if(!mammaries && !abdomen && !posterior && !canal && !gonads && !protrusion)
+		if(save_character)
+			client?.prefs.save_character()
 		return
 	var/list/genilist = list()
 	var/genital_body_color = body_color
@@ -383,11 +387,12 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	if(wear_suit && istype(wear_suit, /obj/item/clothing))
 		worn_suit = wear_suit
 
-	for(var/datum/genital_visual/def in genital_visuals())
+	for(var/datum/genital_visual/def as anything in genital_visuals())
 		add_genital_visual(genilist, def, genital_body_color, w_uniform, worn_suit)
 
-	overlays_standing[GENITAL_LAYER] = genilist
-	apply_overlay(GENITAL_LAYER)
+	if(length(genilist))
+		overlays_standing[GENITAL_LAYER] = genilist
+		apply_overlay(GENITAL_LAYER)
 	if(save_character)
 		client?.prefs.save_character()
 

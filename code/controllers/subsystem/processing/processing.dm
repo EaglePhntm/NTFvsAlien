@@ -23,9 +23,8 @@ SUBSYSTEM_DEF(processing)
 	var/list/current_run = currentrun
 
 	while(length(current_run))
-		currently_processing = current_run[length(current_run)]
-		var/datum/thing = currently_processing
-		currently_processing_details = "[logdetails(thing)][isdatum(thing) ? "([thing.ref_search_details()])" : ""]"
+		var/datum/thing = current_run[length(current_run)]
+		currently_processing = thing
 		current_run.len--
 		if(QDELETED(thing))
 			processing -= thing
@@ -33,12 +32,12 @@ SUBSYSTEM_DEF(processing)
 			// fully stop so that a future START_PROCESSING will work
 			STOP_PROCESSING(src, thing)
 		currently_processing = null
-		currently_processing_details = "*NULL*"
 		if (MC_TICK_CHECK)
 			return
 
 /datum/controller/subsystem/processing/ref_search_details()
-	. = "[..()](currently_processing:[currently_processing_details])"
+	var/details = currently_processing ? "[logdetails(currently_processing)][isdatum(currently_processing) ? "([currently_processing.ref_search_details()])" : ""]" : "*NULL*"
+	. = "[..()](currently_processing:[details])"
 
 /datum/proc/process()
 	set waitfor = 0

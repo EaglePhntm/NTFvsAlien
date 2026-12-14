@@ -82,17 +82,18 @@ GLOBAL_LIST_INIT(marking_zone_to_bitflag, list(
 	return !!entry[2]
 
 /mob/living/carbon/human/proc/update_body_marking_emissives()
-	remove_overlay(BODY_MARKINGS_EMISSIVE_LAYER)
-	if(!ntf_should_render_emissives() || !islist(body_markings))
+	if(overlays_standing[BODY_MARKINGS_EMISSIVE_LAYER])
+		remove_overlay(BODY_MARKINGS_EMISSIVE_LAYER)
+	if(!islist(body_markings) || !length(body_markings) || !ntf_should_render_emissives())
 		return
 	ensure_body_marking_references()
 
 	var/list/emissive_layers = list()
 	for(var/zone in GLOB.marking_zones)
-		if(visual_bodypart_hidden(zone))
-			continue
 		var/list/zone_markings = body_markings[zone]
 		if(!length(zone_markings))
+			continue
+		if(visual_bodypart_hidden(zone))
 			continue
 
 		for(var/marking_name in zone_markings)

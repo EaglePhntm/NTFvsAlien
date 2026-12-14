@@ -107,11 +107,11 @@
 	return
 
 ///This is used so the mc knows when the subsystem sleeps. do not override.
-/datum/controller/subsystem/proc/ignite(resumed = 0)
+/datum/controller/subsystem/proc/ignite(resumed = 0, cur_tick_usage = TICK_USAGE)
 	set waitfor = 0
 	. = SS_IDLE
 
-	tick_allocation_last = Master.current_ticklimit-(TICK_USAGE)
+	tick_allocation_last = Master.current_ticklimit - cur_tick_usage
 	tick_allocation_avg = MC_AVERAGE(tick_allocation_avg, tick_allocation_last)
 
 	. = SS_SLEEPING
@@ -146,15 +146,18 @@
 /// (we loop thru a linked list until we get to the end or find the right point)
 /// (this lets us sort our run order correctly without having to re-sort the entire already sorted list)
 /datum/controller/subsystem/proc/enqueue()
+	var/datum/controller/master/MC = Master
 	var/SS_priority = priority
 	var/SS_flags = flags
 	var/datum/controller/subsystem/queue_node
 	var/queue_node_priority
 	var/queue_node_flags
-	if(Master.iteration < 3)
-		log_world("MC: enqueue() queueing [logdetails(src)]([stat_entry()]) on MC iteration [Master.iteration].  queue_head = [logdetails(Master.queue_head)], last_type_processed = [logdetails(Master.last_type_processed)].")
+#ifdef MC_DEBUG_BOOT
+	if(MC.iteration < 3)
+		log_world("MC: enqueue() queueing [logdetails(src)]([stat_entry()]) on MC iteration [MC.iteration].  queue_head = [logdetails(MC.queue_head)], last_type_processed = [logdetails(MC.last_type_processed)].")
+#endif
 
-	for (queue_node = Master.queue_head; queue_node; queue_node = queue_node.queue_next)
+	for (queue_node = MC.queue_head; queue_node; queue_node = queue_node.queue_next)
 		queue_node_priority = queue_node.queued_priority
 		queue_node_flags = queue_node.flags
 
@@ -182,40 +185,46 @@
 	queued_priority = SS_priority
 	state = SS_QUEUED
 	if (SS_flags & SS_BACKGROUND) //update our running total
-		Master.queue_priority_count_bg += SS_priority
+		MC.queue_priority_count_bg += SS_priority
 	else
-		Master.queue_priority_count += SS_priority
+		MC.queue_priority_count += SS_priority
 
 	queue_next = queue_node
 	if (!queue_node)//we stopped at the end, add to tail
-		queue_prev = Master.queue_tail
-		if (Master.queue_tail)
-			Master.queue_tail.queue_next = src
+		var/datum/controller/subsystem/mc_tail = MC.queue_tail
+		queue_prev = mc_tail
+		if (mc_tail)
+			mc_tail.queue_next = src
 		else //empty queue, we also need to set the head
-			Master.queue_head = src
-		Master.queue_tail = src
+			MC.queue_head = src
+		MC.queue_tail = src
 
-	else if (queue_node == Master.queue_head)//insert at start of list
-		Master.queue_head.queue_prev = src
-		Master.queue_head = src
+	else if (queue_node == MC.queue_head)//insert at start of list
+		queue_node.queue_prev = src
+		MC.queue_head = src
 		queue_prev = null
 	else
-		queue_node.queue_prev.queue_next = src
-		queue_prev = queue_node.queue_prev
+		var/datum/controller/subsystem/prev_node = queue_node.queue_prev
+		prev_node.queue_next = src
+		queue_prev = prev_node
 		queue_node.queue_prev = src
 
-	if(Master.iteration < 3)
-		log_world("MC: enqueue() just queued [logdetails(src)]([stat_entry()]) on MC iteration [Master.iteration].  queue_head = [logdetails(Master.queue_head)], last_type_processed = [logdetails(Master.last_type_processed)], src.queue_next = [logdetails(queue_next)], src.queue_prev = [logdetails(queue_prev)].")
+#ifdef MC_DEBUG_BOOT
+	if(MC.iteration < 3)
+		log_world("MC: enqueue() just queued [logdetails(src)]([stat_entry()]) on MC iteration [MC.iteration].  queue_head = [logdetails(MC.queue_head)], last_type_processed = [logdetails(MC.last_type_processed)], src.queue_next = [logdetails(queue_next)], src.queue_prev = [logdetails(queue_prev)].")
+#endif
 
 /datum/controller/subsystem/proc/dequeue()
 	if (queue_next)
 		queue_next.queue_prev = queue_prev
 	if (queue_prev)
 		queue_prev.queue_next = queue_next
-	if (Master && (src == Master.queue_tail))
-		Master.queue_tail = queue_prev
-	if (Master && (src == Master.queue_head))
-		Master.queue_head = queue_next
+	var/datum/controller/master/MC = Master
+	if (MC)
+		if (src == MC.queue_tail)
+			MC.queue_tail = queue_prev
+		if (src == MC.queue_head)
+			MC.queue_head = queue_next
 	queued_time = 0
 	if (state == SS_QUEUED)
 		state = SS_IDLE

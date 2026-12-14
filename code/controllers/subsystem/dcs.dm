@@ -32,9 +32,10 @@ PROCESSING_SUBSYSTEM_DEF(dcs)
 /datum/controller/subsystem/processing/dcs/proc/GetIdFromArguments(list/arguments)
 	var/datum/element/eletype = arguments[1]
 	var/list/fullid = list("[eletype]")
-	var/list/named_arguments = list()
+	var/list/named_arguments
 
-	for(var/i in initial(eletype.argument_hash_start_idx) to length(arguments))
+	var/arg_len = length(arguments)
+	for(var/i in initial(eletype.argument_hash_start_idx) to arg_len)
 		var/key = arguments[i]
 
 		if(istext(key))
@@ -44,7 +45,7 @@ PROCESSING_SUBSYSTEM_DEF(dcs)
 			else
 				if (!istext(value) && !isnum(value))
 					value = REF(value)
-				named_arguments[key] = value
+				LAZYSET(named_arguments, key, value)
 
 			continue
 
@@ -53,7 +54,7 @@ PROCESSING_SUBSYSTEM_DEF(dcs)
 		else
 			fullid += REF(key)
 
-	if(length(named_arguments))
+	if(named_arguments)
 		named_arguments = sortTim(named_arguments, GLOBAL_PROC_REF(cmp_text_asc))
 		fullid += named_arguments
 

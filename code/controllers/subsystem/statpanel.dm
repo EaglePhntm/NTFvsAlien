@@ -21,16 +21,17 @@ SUBSYSTEM_DEF(statpanels)
 /datum/controller/subsystem/statpanels/fire(resumed = FALSE)
 	if (!resumed)
 		num_fires++
-		global_data = list(
-			"Ground Map: [length(SSmapping.configs) ? SSmapping.configs[GROUND_MAP].map_name : "Loading..."]",
-			"Ship Map: [length(SSmapping.configs) ? SSmapping.configs[SHIP_MAP].map_name : "Loading..."]",
-			"Game Mode: [GLOB.master_mode]",
-			"Round ID: [GLOB.round_id ? GLOB.round_id : "NULL"]",
-			"Server Time: [time2text(world.timeofday, "YYYY-MM-DD hh:mm:ss")]",
-			"Round Duration: [DisplayTimeText(world.time - SSticker.round_start_time)]",
-			"Operation Time: [GAME_YEAR]-[stationTimestamp("MM-DD hh:mm:ss")]",
-			"Time Dilation: [round(SStime_track.time_dilation_current,1)]% AVG:([round(SStime_track.time_dilation_avg_fast,1)]%, [round(SStime_track.time_dilation_avg,1)]%, [round(SStime_track.time_dilation_avg_slow,1)]%)"
-		)
+		if(!global_data || (num_fires % status_wait == 0))
+			global_data = list(
+				"Ground Map: [length(SSmapping.configs) ? SSmapping.configs[GROUND_MAP].map_name : "Loading..."]",
+				"Ship Map: [length(SSmapping.configs) ? SSmapping.configs[SHIP_MAP].map_name : "Loading..."]",
+				"Game Mode: [GLOB.master_mode]",
+				"Round ID: [GLOB.round_id ? GLOB.round_id : "NULL"]",
+				"Server Time: [time2text(world.timeofday, "YYYY-MM-DD hh:mm:ss")]",
+				"Round Duration: [DisplayTimeText(world.time - SSticker.round_start_time)]",
+				"Operation Time: [GAME_YEAR]-[stationTimestamp("MM-DD hh:mm:ss")]",
+				"Time Dilation: [round(SStime_track.time_dilation_current,1)]% AVG:([round(SStime_track.time_dilation_avg_fast,1)]%, [round(SStime_track.time_dilation_avg,1)]%, [round(SStime_track.time_dilation_avg_slow,1)]%)"
+			)
 
 		src.currentrun = GLOB.clients.Copy()
 		mc_data = null

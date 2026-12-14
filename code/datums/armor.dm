@@ -1,9 +1,19 @@
 #define ARMORID "armor-[melee]-[bullet]-[laser]-[energy]-[bomb]-[bio]-[fire]-[acid]"
 
 /proc/getArmor(melee = 0, bullet = 0, laser = 0, energy = 0, bomb = 0, bio = 0, fire = 0, acid = 0)
-	. = locate(ARMORID)
-	if (!.)
-		. = new /datum/armor(melee, bullet, laser, energy, bomb, bio, fire, acid)
+	var/static/datum/armor/zero_armor
+	if(!(melee || bullet || laser || energy || bomb || bio || fire || acid))
+		if(!zero_armor)
+			zero_armor = locate("armor-0-0-0-0-0-0-0-0") || new /datum/armor(0, 0, 0, 0, 0, 0, 0, 0)
+		return zero_armor
+	var/static/list/armor_cache = list()
+	var/id = ARMORID
+	. = armor_cache[id]
+	if(!.)
+		. = locate(id)
+		if(!.)
+			. = new /datum/armor(melee, bullet, laser, energy, bomb, bio, fire, acid)
+		armor_cache[id] = .
 
 /datum/armor
 	var/melee = 0

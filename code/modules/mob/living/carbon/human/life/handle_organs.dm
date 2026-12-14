@@ -17,17 +17,24 @@
 
 	var/leg_tally = 0
 
-	last_dam = getBruteLoss() + getFireLoss() + getToxLoss()
-
-	for(var/datum/internal_organ/I in internal_organs)
+	for(var/datum/internal_organ/I as anything in internal_organs)
 		I.process()
 
-	var/multi_limb_regen_penalty = 1 / (max(1, length(get_damaged_limbs(TRUE, TRUE))) ** 0.5) //Per-limb regen decreases with multiple damaged limbs, but slower than linear
+	var/total_limb_dam = 0
+	var/damaged_limb_count = 0
+	for(var/datum/limb/E as anything in limbs)
+		total_limb_dam += E.brute_dam + E.burn_dam
+		if(!(E.limb_status & LIMB_ROBOT) && (E.brute_dam || E.burn_dam || E.surgery_open_stage != 0))
+			damaged_limb_count++
 
-	for(var/i in limbs)
-		var/datum/limb/E = i
+	last_dam = total_limb_dam + getToxLoss()
 
-		if((E.name in list("l_leg", "l_foot", "r_leg", "r_foot")) && !lying_angle) //Need to do this before checking need_process in order to catch missing limbs
+	var/multi_limb_regen_penalty = damaged_limb_count > 1 ? (1 / (damaged_limb_count ** 0.5)) : 1 //Per-limb regen decreases with multiple damaged limbs, but slower than linear
+	var/is_standing = !lying_angle
+	var/recently_moved = is_standing && (world.time - last_move_time < 15)
+
+	for(var/datum/limb/E as anything in limbs)
+		if(is_standing && (E.body_part & (LEG_LEFT|LEG_RIGHT|FOOT_LEFT|FOOT_RIGHT))) //Need to do this before checking need_process in order to catch missing limbs
 			if(!E.is_usable() || E.is_malfunctioning() || E.is_broken())
 				leg_tally++			//let it fail even if just foot&leg
 
@@ -36,7 +43,7 @@
 
 		E.process(multi_limb_regen_penalty)
 
-		if(!lying_angle && world.time - last_move_time < 15)
+		if(recently_moved)
 			if(E.is_broken() && E.internal_organs && prob(15))
 				var/datum/internal_organ/I = pick(E.internal_organs)
 				custom_pain("You feel broken bones moving in your [E.display_name]!", 1)

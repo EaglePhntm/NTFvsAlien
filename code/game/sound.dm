@@ -66,15 +66,9 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 	if (!turf_source)
 		return
 
-	//allocate a channel if necessary now so its the same for everyone
-	channel = channel || SSsounds.random_available_channel()
-
 	if(!sound_range)
 		sound_range = round(0.5*vol) //if no specific range, the max range is equal to half the volume.
 
-	if(!frequency)
-		frequency = GET_RANDOM_FREQ
-	var/sound/S = isdatum(soundin) ? soundin : sound(get_sfx(soundin))
 	var/source_z = turf_source.z
 
 	var/list/listeners
@@ -113,6 +107,15 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 			continue
 		if(get_dist(eye_turf, turf_source) <= audible_distance)
 			listeners += ai_eye
+
+	if(!length(listeners) && !length(GLOB.tank_list))
+		return listeners
+
+	//allocate a channel and sound datum only if we actually have listeners or tanks to evaluate
+	channel = channel || SSsounds.random_available_channel()
+	if(!frequency)
+		frequency = GET_RANDOM_FREQ
+	var/sound/S = isdatum(soundin) ? soundin : sound(get_sfx(soundin))
 
 
 	for(var/mob/listener AS in listeners)

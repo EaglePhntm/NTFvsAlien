@@ -1,0 +1,16 @@
+{
+    "map_name": "Sector Alpha",
+    "map_path": "map_files/SectorAlpha",
+    "map_file": "SectorAlpha.dmm",
+	"parallax_icon": "jungle",
+	"disk_sets": {
+		"basic": 1
+	},
+    "armor": "jungle",
+	"quickbuilds": 2000,
+	"announce_text": "A distress call has come in from the colony hub in Sector Alpha. Long-range scans show an infestation spreading from the northeast highlands and fighting around the old comms town. The militia outpost in the southwest has cleared Landing Zone One for us. NTC, gear up and get ready to respond!",
+	"traits":[{
+		"No Parallax": true,
+		"Baseturf": "/turf/open/floor/plating/ground/dirt"
+	}]
+}

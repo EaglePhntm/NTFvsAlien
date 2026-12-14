@@ -39,6 +39,8 @@ SUBSYSTEM_DEF(machines)
 	var/list/machine_power_type_counts = list()
 	var/list/machine_power_group_costs = list()
 	var/list/machine_power_group_counts = list()
+	/// Opt-in per-machine profiling (VV-toggleable). Off by default to avoid per-machine TICK_USAGE & string overhead every cycle.
+	var/enable_type_profiling = FALSE
 
 /datum/controller/subsystem/machines/Initialize()
 	makepowernets()
@@ -131,14 +133,15 @@ SUBSYSTEM_DEF(machines)
 
 		cost_machines_early = MC_AVERAGE(cost_machines_early, TICK_USAGE_TO_MS(timer))
 		current_part = SSMACHINES_MACHINES
-		reset_machine_process_profile()
+		if(enable_type_profiling)
+			reset_machine_process_profile()
 		src.currentrun = processing.Copy()
 
 	if(current_part == SSMACHINES_MACHINES)
 		//cache for sanic speed (lists are references anyways)
 		var/list/currentrun = src.currentrun
 		var/timer = TICK_USAGE_REAL
-		var/profile_types = cost_machines >= SSMACHINES_PROFILE_THRESHOLD
+		var/profile_types = enable_type_profiling && (cost_machines >= SSMACHINES_PROFILE_THRESHOLD)
 
 		while(length(currentrun))
 			var/obj/machinery/thing = currentrun[length(currentrun)]
@@ -172,14 +175,15 @@ SUBSYSTEM_DEF(machines)
 		if(profile_types)
 			update_top_machine_process_type()
 		current_part = SSMACHINES_MACHINES_POWER
-		reset_machine_power_profile()
+		if(enable_type_profiling)
+			reset_machine_power_profile()
 		src.currentrun = processing_power.Copy()
 
 	if(current_part == SSMACHINES_MACHINES_POWER)
 		//cache for sanic speed (lists are references anyways)
 		var/list/currentrun = src.currentrun
 		var/timer = TICK_USAGE_REAL
-		var/profile_types = cost_machines_power >= SSMACHINES_PROFILE_THRESHOLD
+		var/profile_types = enable_type_profiling && (cost_machines_power >= SSMACHINES_PROFILE_THRESHOLD)
 
 		while(length(currentrun))
 			var/obj/machinery/thing = currentrun[length(currentrun)]
@@ -347,14 +351,23 @@ SUBSYSTEM_DEF(machines)
 	return "[machine_type]([round(machine_cost,0.1)]/[machine_count])"
 
 /datum/controller/subsystem/machines/proc/get_machine_profile_group(obj/machinery/thing)
+	var/static/list/type_to_group = list()
+	var/cached = type_to_group[thing.type]
+	if(cached)
+		return cached
 	var/type_string = "[thing.type]"
-	var/slashes_seen = 0
-	for(var/i in 1 to length(type_string))
-		if(copytext(type_string, i, i + 1) != "/")
-			continue
-		slashes_seen++
-		if(slashes_seen == 4)
-			return copytext(type_string, 1, i)
+	var/pos = 1
+	for(var/slash in 1 to 4)
+		pos = findtext(type_string, "/", pos)
+		if(!pos)
+			type_to_group[thing.type] = type_string
+			return type_string
+		if(slash == 4)
+			var/group = copytext(type_string, 1, pos)
+			type_to_group[thing.type] = group
+			return group
+		pos++
+	type_to_group[thing.type] = type_string
 	return type_string
 
 /datum/controller/subsystem/machines/proc/setup_template_powernets(list/cables)

@@ -86,52 +86,56 @@ SUBSYSTEM_DEF(minimaps)
 	if(!is_mainship_level(level) && !is_ground_level(level) && !is_away_level(level) && !is_antagmainship_level(level)) //todo: maybe move this around
 		return
 	var/icon/icon_gen = new('icons/UI_icons/minimap.dmi') //480x480 blank icon template for drawing on the map
-	for(var/xval = 1 to world.maxx)
-		for(var/yval = 1 to world.maxy) //Scan all the turfs and draw as needed
-			var/turf/location = locate(xval,yval,level)
-			if(isspaceturf(location))
-				continue
-			if(location.density && !isresinwall(location)) //if we don't check for resin walls, mazes will become visible
-				icon_gen.DrawBox(location.minimap_color, xval, yval)
-				continue
-			var/atom/movable/alttarget = (locate(/obj/structure/window/framed) in location) || (locate(/obj/machinery/door) in location) || (locate(/obj/structure/fence) in location)
-			if(alttarget)
-				icon_gen.DrawBox(alttarget.minimap_color, xval, yval)
-				continue
-			var/area/turfloc = location.loc
-			if(turfloc.minimap_color)
-				icon_gen.DrawBox(BlendRGB(location.minimap_color, turfloc.minimap_color, 0.5), xval, yval)
-				continue
-			icon_gen.DrawBox(location.minimap_color, xval, yval)
-	icon_gen.Scale(480*2,480*2) //scale it up x2 to make it easer to see
-	icon_gen.Crop(1, 1, min(icon_gen.Width(), 480), min(icon_gen.Height(), 480)) //then cut all the empty pixels
-
-	//generation is done, now we need to center the icon to someones view,
-	//this can be left out if you like it ugly and will halve SSinit time
-
-	//calculate the offset of the icon
+	var/static/list/minimap_blend_cache = list()
 	var/largest_x = 0
 	var/smallest_x = SCREEN_PIXEL_SIZE
 	var/largest_y = 0
 	var/smallest_y = SCREEN_PIXEL_SIZE
-	for(var/xval=1 to SCREEN_PIXEL_SIZE step 2) //step 2 is twice as fast :)
-		for(var/yval=1 to SCREEN_PIXEL_SIZE step 2) //keep in mind 1 wide giant straight lines will offset wierd but you shouldnt be mapping those anyway right???
-			if(!icon_gen.GetPixel(xval, yval))
+	var/max_tile = SCREEN_PIXEL_SIZE / 2
+	for(var/turf/location as anything in block(locate(1, 1, level), locate(world.maxx, world.maxy, level)))
+		if(isspaceturf(location))
+			continue
+		var/xval = location.x
+		var/yval = location.y
+		if(xval <= max_tile && yval <= max_tile)
+			var/px = xval * 2 - 1
+			var/py = yval * 2 - 1
+			if(px > largest_x)
+				largest_x = px
+			if(px < smallest_x)
+				smallest_x = px
+			if(py > largest_y)
+				largest_y = py
+			if(py < smallest_y)
+				smallest_y = py
+		if(location.density && !isresinwall(location)) //if we don't check for resin walls, mazes will become visible
+			icon_gen.DrawBox(location.minimap_color, xval, yval)
+			continue
+		if(length(location.contents))
+			var/atom/movable/alttarget = (locate(/obj/structure/window/framed) in location) || (locate(/obj/machinery/door) in location) || (locate(/obj/structure/fence) in location)
+			if(alttarget)
+				icon_gen.DrawBox(alttarget.minimap_color, xval, yval)
 				continue
-			if(xval > largest_x)
-				largest_x = xval
-			else if(xval < smallest_x)
-				smallest_x = xval
-			if(yval > largest_y)
-				largest_y = yval
-			else if(yval < smallest_y)
-				smallest_y = yval
+		var/area/turfloc = location.loc
+		var/area_color = turfloc.minimap_color
+		if(area_color)
+			var/turf_color = location.minimap_color
+			var/blend_key = "[turf_color]|[area_color]"
+			var/blended = minimap_blend_cache[blend_key]
+			if(!blended)
+				blended = BlendRGB(turf_color, area_color, 0.5)
+				minimap_blend_cache[blend_key] = blended
+			icon_gen.DrawBox(blended, xval, yval)
+			continue
+		icon_gen.DrawBox(location.minimap_color, xval, yval)
+	icon_gen.Scale(480*2,480*2) //scale it up x2 to make it easer to see
+	icon_gen.Crop(1, 1, min(icon_gen.Width(), 480), min(icon_gen.Height(), 480)) //then cut all the empty pixels
 
-	minimaps_by_z["[level]"].x_offset = FLOOR((SCREEN_PIXEL_SIZE-largest_x-smallest_x)/2, 1)
-	minimaps_by_z["[level]"].y_offset = FLOOR((SCREEN_PIXEL_SIZE-largest_y-smallest_y)/2, 1)
-
-	icon_gen.Shift(EAST, minimaps_by_z["[level]"].x_offset)
-	icon_gen.Shift(NORTH, minimaps_by_z["[level]"].y_offset)
+	if(largest_x >= smallest_x && largest_y >= smallest_y)
+		minimaps_by_z["[level]"].x_offset = FLOOR((SCREEN_PIXEL_SIZE-largest_x-smallest_x)/2, 1)
+		minimaps_by_z["[level]"].y_offset = FLOOR((SCREEN_PIXEL_SIZE-largest_y-smallest_y)/2, 1)
+		icon_gen.Shift(EAST, minimaps_by_z["[level]"].x_offset)
+		icon_gen.Shift(NORTH, minimaps_by_z["[level]"].y_offset)
 
 	minimaps_by_z["[level]"].hud_image = icon_gen //done making the image!
 

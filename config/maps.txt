@@ -147,3 +147,6 @@ endmap
 map gleichseitig_16_flashpoints_winter
 	minplayers 1
 endmap
+map sector_alpha
+	minplayers 0
+endmap

@@ -114,8 +114,10 @@ KEYBINDINGS
 		return
 	if(QDELETED(owner))
 		return FALSE
-	button.name = name
-	button.desc = desc
+	if(button.name != name)
+		button.name = name
+	if(button.desc != desc)
+		button.desc = desc
 	if(action_icon && action_icon_state)
 		var/mutable_appearance/action_appearence = visual_references[VREF_MUTABLE_ACTION_STATE]
 		if(action_appearence.icon != action_icon || action_appearence.icon_state != action_icon_state)
@@ -127,17 +129,16 @@ KEYBINDINGS
 			button.add_overlay(action_appearence)
 	if(background_icon_state != button.icon_state)
 		button.icon_state = background_icon_state
-	switch(action_type)
-		if(ACTION_SELECT)
-			button.cut_overlay(visual_references[VREF_MUTABLE_SELECTED_FRAME])
-		if(ACTION_TOGGLE)
-			button.cut_overlay(visual_references[VREF_MUTABLE_ACTIVE_FRAME])
-	if(toggled)
-		switch(action_type)
-			if(ACTION_SELECT)
-				button.add_overlay(visual_references[VREF_MUTABLE_SELECTED_FRAME])
-			if(ACTION_TOGGLE)
-				button.add_overlay(visual_references[VREF_MUTABLE_ACTIVE_FRAME])
+	if(action_type == ACTION_SELECT || action_type == ACTION_TOGGLE)
+		var/frame_key = action_type == ACTION_SELECT ? VREF_MUTABLE_SELECTED_FRAME : VREF_MUTABLE_ACTIVE_FRAME
+		var/want_frame = !!toggled
+		var/had_frame = !!(visual_references["__frame_shown"])
+		if(want_frame != had_frame)
+			if(want_frame)
+				button.add_overlay(visual_references[frame_key])
+			else
+				button.cut_overlay(visual_references[frame_key])
+			visual_references["__frame_shown"] = want_frame
 	handle_button_status_visuals()
 	return TRUE
 

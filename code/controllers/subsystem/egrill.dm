@@ -13,11 +13,18 @@ SUBSYSTEM_DEF(egrill)
 
 /datum/controller/subsystem/egrill/fire(resumed)
 	if(!resumed)
-		currentrun = processing.Copy()
+		if(!length(processing))
+			return
+		src.currentrun = processing.Copy()
+	var/list/currentrun = src.currentrun
 	while(length(currentrun))
 		var/obj/O = currentrun[length(currentrun)]
 		currentrun.len--
-		var/turf/T = get_turf(O)
+		var/turf/T = O.loc
+		if(!isturf(T))
+			T = get_turf(O)
+			if(!T)
+				continue
 		var/obj/structure/cable/C = T.get_cable_node()
 		if(!C)
 			continue
@@ -30,3 +37,5 @@ SUBSYSTEM_DEF(egrill)
 				sparks[O] = new /datum/effect_system/spark_spread(O, T, 1, FALSE, TRUE)
 			else
 				sparks[O].start()
+		if(MC_TICK_CHECK)
+			return

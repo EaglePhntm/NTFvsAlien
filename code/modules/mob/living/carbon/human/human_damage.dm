@@ -127,30 +127,36 @@
 	if(species?.brute_mod && amount > 0)
 		amount = amount*species.brute_mod
 
-	for(var/X in limbs)
-		var/datum/limb/O = X
-		if(O.name == organ_name)
-			if(amount > 0)
-				O.take_damage_limb(amount, 0, is_sharp(damage_source), has_edge(damage_source))
-			else
-				//if you don't want to heal robot limbs, they you will have to check that yourself before using this proc.
-				O.heal_limb_damage(-amount, robo_repair = (O.limb_status & LIMB_ROBOT))
-			break
+	var/datum/limb/O = limbs_by_name[organ_name]
+	if(!O)
+		for(var/datum/limb/candidate as anything in limbs)
+			if(candidate.name == organ_name)
+				O = candidate
+				break
+	if(O)
+		if(amount > 0)
+			O.take_damage_limb(amount, 0, is_sharp(damage_source), has_edge(damage_source))
+		else
+			//if you don't want to heal robot limbs, they you will have to check that yourself before using this proc.
+			O.heal_limb_damage(-amount, robo_repair = (O.limb_status & LIMB_ROBOT))
 
 
 /mob/living/carbon/human/proc/adjustFireLossByPart(amount, organ_name, obj/damage_source = null)
 	if(species?.burn_mod && amount > 0)
 		amount = amount*species.burn_mod
 
-	for(var/X in limbs)
-		var/datum/limb/O = X
-		if(O.name == organ_name)
-			if(amount > 0)
-				O.take_damage_limb(0, amount, is_sharp(damage_source), has_edge(damage_source))
-			else
-				//if you don't want to heal robot limbs, they you will have to check that yourself before using this proc.
-				O.heal_limb_damage(burn = -amount, robo_repair = (O.limb_status & LIMB_ROBOT))
-			break
+	var/datum/limb/O = limbs_by_name[organ_name]
+	if(!O)
+		for(var/datum/limb/candidate as anything in limbs)
+			if(candidate.name == organ_name)
+				O = candidate
+				break
+	if(O)
+		if(amount > 0)
+			O.take_damage_limb(0, amount, is_sharp(damage_source), has_edge(damage_source))
+		else
+			//if you don't want to heal robot limbs, they you will have to check that yourself before using this proc.
+			O.heal_limb_damage(burn = -amount, robo_repair = (O.limb_status & LIMB_ROBOT))
 
 
 /mob/living/carbon/human/getCloneLoss()
@@ -309,9 +315,15 @@ In most cases it makes more sense to use apply_damage() instead! And make sure t
 	if(max_limbs)
 		partcount = min(partcount, max_limbs)
 	damage = damage / partcount
+	var/was_deferred = defer_damage_icon_update
+	defer_damage_icon_update = TRUE
 	for(var/i=1 to partcount)
 		var/datum/limb/picked = pick_n_take(parts)
 		apply_damage(damage, damagetype, picked, armortype, sharp, edge, FALSE, penetration)
+	defer_damage_icon_update = was_deferred
+	if(!was_deferred && damage_icon_dirty)
+		damage_icon_dirty = FALSE
+		UpdateDamageIcon()
 
 	if(updating_health)
 		updatehealth()
@@ -349,11 +361,13 @@ This function restores all limbs.
 
 /mob/living/carbon/human/get_limb(zone)
 	zone = check_zone(zone)
-	for(var/X in limbs)
-		var/datum/limb/EO = X
-		if(EO.name != zone)
-			continue
-		return EO
+	. = limbs_by_name[zone]
+	if(.)
+		return
+	for(var/datum/limb/EO as anything in limbs)
+		if(EO.name == zone)
+			limbs_by_name[zone] = EO
+			return EO
 
 /mob/living/carbon/human/apply_damage(damage = 0, damagetype = BRUTE, def_zone, blocked = 0, sharp = FALSE, edge = FALSE, updating_health = FALSE, penetration, mob/living/attacker)
 	if(status_flags & (GODMODE))
