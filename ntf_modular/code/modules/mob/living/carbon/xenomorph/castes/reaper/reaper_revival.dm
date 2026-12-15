@@ -74,8 +74,10 @@ GLOBAL_LIST_EMPTY(reaper_revive_cooldown_until)
 	var/mob/living/carbon/xenomorph/reaper/reaper = get_reaper()
 	if(!reaper?.use_flesh(flesh_cost))
 		return fail_activate()
-	// Paid up front: a broken ritual refunds nothing and keeps the cooldown.
-	start_hive_cooldown(reaper.get_xeno_hivenumber())
+	// Paid up front, so a second ritual can't be started with the same flesh or by another Reaper. A broken
+	// ritual gives both back.
+	var/hivenumber = reaper.get_xeno_hivenumber()
+	start_hive_cooldown(hivenumber)
 	ADD_TRAIT(corpse, TRAIT_REAPER_REVIVING, REF(src))
 	ritual_target = corpse
 	succeed_activate()
@@ -83,7 +85,7 @@ GLOBAL_LIST_EMPTY(reaper_revive_cooldown_until)
 	vessels?.visuals.color = "#c02040"
 	corpse.add_filter("reaper_ritual", 2, outline_filter(1, "#c02040"))
 	reaper.visible_message(span_danger("[reaper] drives fleshy vessels into [corpse]'s body!"), \
-		span_xenowarning("We bind our fallen sister. We must stay still, and unhurt, for two minutes."))
+		span_xenowarning("We bind our fallen sister. We must stay still, and unhurt, for [DisplayTimeText(REAPER_REVIVE_CHARGE)]."))
 	playsound(corpse, 'sound/effects/blobattack.ogg', 50, TRUE)
 	xeno_message("[reaper] has begun to reanimate [corpse] at [AREACOORD_NO_Z(corpse)].", "xenoannounce", 3, reaper.hivenumber)
 	var/start_health = reaper.health
@@ -94,10 +96,18 @@ GLOBAL_LIST_EMPTY(reaper_revive_cooldown_until)
 		REMOVE_TRAIT(corpse, TRAIT_REAPER_REVIVING, REF(src))
 	ritual_target = null
 	if(!success || !finish_revive(corpse))
-		if(!QDELETED(reaper))
-			reaper.balloon_alert(reaper, "the binding breaks!")
-			to_chat(reaper, span_xenowarning("The binding breaks. Our flesh is spent, and the cooldown remains."))
+		ritual_broken(reaper, hivenumber)
 		return
+
+/// The binding broke (the Reaper moved, was hurt, or the body was moved or destroyed): the flesh comes
+/// back, and the hive's cooldown is lifted so any Reaper can try again.
+/datum/action/ability/activable/xeno/reaper/reanimate/proc/ritual_broken(mob/living/carbon/xenomorph/reaper/reaper, hivenumber)
+	clear_hive_cooldown(hivenumber)
+	if(QDELETED(reaper))
+		return
+	reaper.add_flesh(flesh_cost)
+	reaper.balloon_alert(reaper, "the binding breaks!")
+	to_chat(reaper, span_xenowarning("The binding breaks. Our flesh flows back into us, and we may try again."))
 
 /// The ritual breaks if the Reaper is hurt, or the body is gone or no longer dead.
 /datum/action/ability/activable/xeno/reaper/reanimate/proc/ritual_holds(mob/living/carbon/xenomorph/corpse, start_health)
@@ -131,3 +141,12 @@ GLOBAL_LIST_EMPTY(reaper_revive_cooldown_until)
 			continue
 		var/datum/action/ability/activable/xeno/reaper/reanimate/other = other_reaper.actions_by_path[/datum/action/ability/activable/xeno/reaper/reanimate]
 		other?.add_cooldown(REAPER_REVIVE_COOLDOWN)
+
+/// Lifts the cooldown from every Reaper in the hive.
+/datum/action/ability/activable/xeno/reaper/reanimate/proc/clear_hive_cooldown(hivenumber)
+	GLOB.reaper_revive_cooldown_until -= "[hivenumber]"
+	for(var/mob/living/carbon/xenomorph/reaper/other_reaper in GLOB.alive_xeno_list)
+		if(other_reaper.get_xeno_hivenumber() != hivenumber)
+			continue
+		var/datum/action/ability/activable/xeno/reaper/reanimate/other = other_reaper.actions_by_path[/datum/action/ability/activable/xeno/reaper/reanimate]
+		other?.clear_cooldown()
