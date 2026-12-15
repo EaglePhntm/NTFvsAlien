@@ -375,7 +375,7 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 		remove_overlay(GENITAL_LAYER)
 	if(!species?.has_genital_selection)
 		return
-	if(!mammaries && !abdomen && !posterior && !canal && !gonads && !protrusion)
+	if(!boobs && !belly && !ass && !vagina && !testicles)// && !penis)
 		if(save_character)
 			client?.prefs.save_character()
 		return
