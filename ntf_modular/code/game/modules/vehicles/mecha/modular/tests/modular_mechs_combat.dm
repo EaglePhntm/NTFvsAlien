@@ -772,11 +772,20 @@
 	var/list/pilots = loader.get_pilot_overlays(FALSE)
 	TEST_ASSERT_EQUAL(length(pilots), 1, "The loader's pilot isn't drawn")
 	var/mutable_appearance/drawn = pilots[1]
-	TEST_ASSERT_EQUAL(length(drawn.overlays), length(driver.overlays), "The drawn pilot lost some of their clothes")
-	for(var/image/piece as anything in drawn.overlays)
-		if(piece.plane == FLOAT_PLANE)
-			TEST_ASSERT(piece.layer >= FLOAT_LAYER, "A piece of the pilot ([piece.icon_state]) would sort under the exosuit's parts")
+	// One flat picture, with nothing nested in it to sort under the exosuit's parts.
+	TEST_ASSERT(drawn.icon, "The drawn pilot has no picture")
+	TEST_ASSERT_EQUAL(length(drawn.overlays), 0, "The drawn pilot still has sub-layers")
+	var/icon/flat = icon(drawn.icon)
+	var/opaque = 0
+	for(var/x in 1 to flat.Width())
+		for(var/y in 1 to flat.Height())
+			if(flat.GetPixel(x, y))
+				opaque++
+	TEST_ASSERT(opaque > 100, "The flattened pilot is nearly empty ([opaque] pixels)")
+	// Cached: drawing again doesn't flatten again.
+	TEST_ASSERT_EQUAL(loader.get_flat_pilot_icon(driver, loader.dir), loader.get_flat_pilot_icon(driver, loader.dir), "The flattened pilot isn't cached")
 	loader.remove_occupant(driver)
+	TEST_ASSERT(!LAZYACCESS(loader.flat_pilot_cache, REF(driver)), "A pilot who left is still cached")
 
 /// Equipment ported from Foundation: the gravitational catapult, the machete, the bulwark shield,
 /// the rotary plasma cutter, and the flash's and clamp's one-click controls.
@@ -870,12 +879,44 @@
 	TEST_ASSERT_EQUAL(victim.x, corner.x + 2, "A punch didn't knock the person back")
 	// Armour soaks some of it.
 	var/mob/living/carbon/human/armoured = allocate_pilot(locate(corner.x, corner.y + 1, corner.z))
+	armoured.equip_to_slot_or_del(new /obj/item/clothing/under/marine(armoured), SLOT_W_UNIFORM)
 	armoured.equip_to_slot_or_del(new /obj/item/clothing/suit/storage/marine(armoured), SLOT_WEAR_SUIT)
+	TEST_ASSERT(armoured.wear_suit, "Couldn't put armour on the test dummy")
 	var/mob/living/carbon/human/bare = allocate_pilot(locate(corner.x + 1, corner.y + 1, corner.z))
 	pilot.zone_selected = BODY_ZONE_CHEST
 	mech.land_blow(armoured, pilot, 30)
 	mech.land_blow(bare, pilot, 30)
 	TEST_ASSERT(armoured.getBruteLoss() < bare.getBruteLoss(), "Armour didn't soften a punch ([armoured.getBruteLoss()] vs [bare.getBruteLoss()])")
 	mech.remove_occupant(pilot)
+
+/datum/unit_test/modular_mech_loader_bar_and_xenos
+
+/datum/unit_test/modular_mech_loader_bar_and_xenos/Run()
+	// The power loader's roll bar is down when the hatch is shut and up when it's open, never both.
+	var/obj/vehicle/sealed/mecha/modular/premade/powerloader/loader = allocate(/obj/vehicle/sealed/mecha/modular/premade/powerloader)
+	var/lowered = loader.get_part_image(loader.body, "_overlay")
+	var/raised = loader.get_part_image(loader.body, "_overlay_open")
+	TEST_ASSERT(lowered && raised, "The power loader has no roll bar sprites")
+	loader.hatch_closed = FALSE
+	var/list/drawn = loader.update_overlays()
+	TEST_ASSERT((raised in drawn) && !(lowered in drawn), "With the hatch open, the roll bar isn't up")
+	loader.hatch_closed = TRUE
+	drawn = loader.update_overlays()
+	TEST_ASSERT((lowered in drawn) && !(raised in drawn), "With the hatch shut, the roll bar isn't down")
+	qdel(loader)
+
+	// Xenos can't walk through an exosuit, even on help intent.
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat)
+	var/turf/mech_turf = mech.loc
+	var/turf/start = get_step(mech_turf, EAST)
+	var/mob/living/carbon/xenomorph/drone/drone = allocate(/mob/living/carbon/xenomorph/drone, start)
+	drone.a_intent = INTENT_HELP
+	step(drone, WEST)
+	TEST_ASSERT_EQUAL(drone.loc, start, "A xeno on help intent walked into the exosuit")
+	TEST_ASSERT_EQUAL(mech.loc, mech_turf, "A xeno on help intent swapped places with the exosuit")
+	TEST_ASSERT_EQUAL(drone.a_intent, INTENT_HELP, "Bumping the exosuit changed the xeno's intent")
+	drone.a_intent = INTENT_HARM
+	step(drone, WEST)
+	TEST_ASSERT_EQUAL(drone.loc, start, "A xeno on harm intent walked into the exosuit")
 
 #endif

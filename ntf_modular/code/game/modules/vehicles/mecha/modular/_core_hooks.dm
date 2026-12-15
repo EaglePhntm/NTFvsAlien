@@ -360,3 +360,20 @@
 	var/auto_delay = max(projectile_burst_delay, round((projectile_delay + (burst_amount - 1) * projectile_burst_delay) / max(burst_amount, 1), 0.05 SECONDS))
 	SEND_SIGNAL(src, COMSIG_GUN_AUTOFIREDELAY_MODIFIED, full_auto ? auto_delay : projectile_delay)
 	return TRUE
+
+/*
+ * Exosuits are solid to xenos. NTF lets a xeno on help intent swap places with any mech it bumps,
+ * which let them walk straight through exosuits. Here that swap is skipped for modular exosuits:
+ * the bump still counts (charges and the like still hit), the xeno just doesn't trade places.
+ */
+/mob/living/carbon/xenomorph/Bump(atom/A)
+	if(!istype(A, /obj/vehicle/sealed/mecha/modular) || a_intent != INTENT_HELP)
+		return ..()
+	a_intent = INTENT_HARM
+	. = ..()
+	a_intent = INTENT_HELP
+
+/obj/vehicle/sealed/mecha/modular/CanAllowThrough(atom/movable/mover, turf/target)
+	. = ..()
+	if(. && density && isxeno(mover) && !(mover in buckled_mobs))
+		return FALSE

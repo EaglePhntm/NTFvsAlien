@@ -34,8 +34,8 @@
 	/// Pilots are drawn on the exosuit when they can be seen. Only for chassis whose sprites have
 	/// a "[icon_state]_pilot_mask" state to cut the pilot to the cockpit; other sprites don't fit a pilot.
 	var/show_pilot = FALSE
-	/// The closed hatch's sprite is drawn behind the pilot, with the open frame in front: for roll cages,
-	/// whose lowered bar would otherwise hide the pilot completely.
+	/// The closed hatch's sprite is drawn behind the pilot instead of in front: for roll cages, whose
+	/// lowered bar would otherwise hide the pilot completely. Open, the raised bar is drawn in front as usual.
 	var/pilot_over_hatch = FALSE
 	/// What to call the cockpit door in messages.
 	var/hatch_descriptor = "cockpit"

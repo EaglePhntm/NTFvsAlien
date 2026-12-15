@@ -191,9 +191,9 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		layer_image = get_part_image(leg)
 		if(layer_image)
 			. += layer_image
-	// A wrecked chassis has no canopy or cage left to draw.
-	if(!body.is_wrecked())
-		layer_image = get_part_image(body, (hatch_closed && !bar_behind_pilot) ? "_overlay" : "_overlay_open")
+	// A wrecked chassis has no canopy or cage left to draw. A roll cage's lowered bar is already drawn.
+	if(!body.is_wrecked() && !bar_behind_pilot)
+		layer_image = get_part_image(body, hatch_closed ? "_overlay" : "_overlay_open")
 		if(layer_image)
 			. += layer_image
 	for(var/obj/item/mech_part/arms/arm as anything in get_arm_parts())
@@ -217,49 +217,80 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		if(seat > length(body.pilot_positions))
 			break
 		var/list/offsets = body.pilot_positions[seat]["[dir]"]
-		var/mutable_appearance/pilot_image = new(pilot)
-		pilot_image.dir = dir
+		// Drawn as one flat picture: a copy of the person, with their body and clothes as nested
+		// sub-layers, ends up under the exosuit's parts in game, all but the sleeves hidden.
+		var/mutable_appearance/pilot_image = mutable_appearance(get_flat_pilot_icon(pilot, dir))
 		pilot_image.plane = FLOAT_PLANE
 		pilot_image.layer = FLOAT_LAYER
-		pilot_image.appearance_flags |= KEEP_TOGETHER
 		pilot_image.pixel_x = offsets[1]
 		pilot_image.pixel_y = offsets[2]
-		pilot_image.transform = null
-		flatten_pilot_layers(pilot_image)
 		if(has_mask)
 			pilot_image.filters = filter(type = "alpha", icon = icon(body.on_mech_icon, mask_state, dir), x = 8 - offsets[1], y = 8 - offsets[2])
 		. += pilot_image
 
+/obj/vehicle/sealed/mecha/modular
+	/// Flattened pictures of the pilots, by pilot ref: list(what they looked like, facing, icon).
+	var/list/flat_pilot_cache
+
 /**
- * A person's clothes and body are overlays with layers below their own (-29, -17...), meant to
- * sort among themselves. Copied into the exosuit, those would sort below the exosuit's own parts
- * unless the copy is drawn as one group, and the cage or canopy would hide everything but what
- * sticks out past it (the gloves). Re-layer them in the same order at the pilot's own layer, so
- * they're drawn straight after the pilot and before the next part, however they're grouped.
+ * `pilot` facing `facing`, flattened into one icon. Cached until they look different or face another
+ * way, since flattening a person is slow.
  */
-/obj/vehicle/sealed/mecha/modular/proc/flatten_pilot_layers(mutable_appearance/pilot_image)
-	var/list/layered = list()
-	for(var/overlay in pilot_image.overlays)
-		var/mutable_appearance/copy = new(overlay)
-		layered += copy
-	// Stable sort by layer, lowest first: that's the order they're meant to be drawn in.
-	for(var/i in 2 to length(layered))
-		var/mutable_appearance/moving = layered[i]
-		var/j = i - 1
-		while(j >= 1)
-			var/mutable_appearance/before = layered[j]
-			if(before.layer <= moving.layer)
+/obj/vehicle/sealed/mecha/modular/proc/get_flat_pilot_icon(mob/living/pilot, facing)
+	var/pilot_ref = REF(pilot)
+	var/look = REF(pilot.appearance)
+	var/list/cached = LAZYACCESS(flat_pilot_cache, pilot_ref)
+	if(cached && cached[1] == look && cached[2] == facing)
+		return cached[3]
+	var/icon/flat = modular_mech_flatten(pilot, facing)
+	LAZYSET(flat_pilot_cache, pilot_ref, list(look, facing, flat))
+	return flat
+
+/**
+ * Flattens `thing`'s appearance facing `facing` into one 32x32 icon. People are drawn mostly as
+ * nested overlays (blank containers holding tinted hair, limbs and clothes), which NTF's own
+ * getFlatIcon() can't handle (it returns an empty icon). This walks them: underlays, then the
+ * thing's own sprite, then its overlays in layer order, each tinted by its own or its parent's
+ * colour. Anything on another plane (emissive blockers) is left out.
+ */
+/proc/modular_mech_flatten(atom/thing, facing)
+	var/icon/canvas = icon('icons/blanks/32x32.dmi', "nothing")
+	modular_mech_flatten_into(canvas, thing.appearance, facing, null, 0, 0, thing.plane)
+	return canvas
+
+/proc/modular_mech_flatten_into(icon/canvas, image/piece, facing, parent_color, offset_x, offset_y, base_plane)
+	var/piece_color = piece.color || parent_color
+	var/x = offset_x + piece.pixel_x
+	var/y = offset_y + piece.pixel_y
+	for(var/image/under as anything in modular_mech_sorted_layers(piece.underlays, base_plane))
+		modular_mech_flatten_into(canvas, under, facing, piece_color, x, y, base_plane)
+	if(piece.icon && piece.icon_state && modular_mech_overlay_exists(piece.icon, piece.icon_state))
+		var/icon/sprite = icon(piece.icon, piece.icon_state, facing, 1)
+		if(istext(piece_color) && piece_color != "#ffffff" && piece_color != "#FFFFFF")
+			sprite.Blend(piece_color, ICON_MULTIPLY)
+		else if(islist(piece_color) && (length(piece_color) in list(9, 12, 16, 20)))
+			// Colour matrices (skin tones, some dyes).
+			sprite.MapColors(arglist(piece_color))
+		if(piece.alpha < 255)
+			sprite.ChangeOpacity(piece.alpha / 255)
+		canvas.Blend(sprite, ICON_OVERLAY, 1 + x, 1 + y)
+	for(var/image/over as anything in modular_mech_sorted_layers(piece.overlays, base_plane))
+		modular_mech_flatten_into(canvas, over, facing, piece_color, x, y, base_plane)
+
+/// `layers` (overlays or underlays) that draw with their parent, lowest layer first, ties in order.
+/proc/modular_mech_sorted_layers(list/layers, base_plane)
+	var/list/sorted = list()
+	for(var/image/layer_piece as anything in layers)
+		if(layer_piece.plane != FLOAT_PLANE && layer_piece.plane != base_plane)
+			continue
+		var/index = length(sorted) + 1
+		while(index > 1)
+			var/image/before = sorted[index - 1]
+			if(before.layer <= layer_piece.layer)
 				break
-			layered[j + 1] = before
-			j--
-		layered[j + 1] = moving
-	pilot_image.overlays.Cut()
-	for(var/mutable_appearance/copy as anything in layered)
-		// Only the ones drawn with the pilot. Anything on a plane of its own (the emissive blocker)
-		// keeps its plane and layer.
-		if(copy.plane == FLOAT_PLANE && copy.layer < 0)
-			copy.layer = FLOAT_LAYER
-		pilot_image.overlays += copy
+			index--
+		sorted.Insert(index, layer_piece)
+	return sorted
 
 /// Overlays for mounted equipment. Filled in by the hardpoint system.
 /obj/vehicle/sealed/mecha/modular/proc/get_equipment_overlays(behind = FALSE)
