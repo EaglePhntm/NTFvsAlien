@@ -75,6 +75,10 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 
 /atom/movable/screen/text/lobby/clickable/setup_character/Click()
 	. = ..()
+	var/mob/new_player/player = hud.mymob
+	if(player.client && CONFIG_GET(flag/usewhitelist) && !check_whitelist(player.client))
+		WHITELIST_MESSAGE(player.client)
+		return
 	hud.mymob.client?.prefs.ShowChoices(hud.mymob)
 
 /atom/movable/screen/text/lobby/clickable/setup_character/update_text()
@@ -111,7 +115,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 /atom/movable/screen/text/lobby/clickable/join_game/Click()
 	. = ..()
 	var/mob/new_player/player = hud.mymob
-	if(player.client && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(player.client))
+	if(player.client  && CONFIG_GET(flag/usewhitelist) && !check_whitelist(player.client))
 		WHITELIST_MESSAGE(player.client)
 		return
 	if(SSticker?.current_state > GAME_STATE_PREGAME)
@@ -128,7 +132,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 /atom/movable/screen/text/lobby/clickable/observe/Click()
 	. = ..()
 	var/mob/new_player/player = hud.mymob
-	if(player.client && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(player.client))
+	if(player.client  && CONFIG_GET(flag/usewhitelist) && !check_whitelist(player.client))
 		WHITELIST_MESSAGE(player.client)
 		return
 	player.try_to_observe()
@@ -140,7 +144,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 /atom/movable/screen/text/lobby/clickable/take_ssd_mob/Click()
 	. = ..()
 	var/mob/new_player/player = hud.mymob
-	if(player.client && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(player.client))
+	if(player.client  && CONFIG_GET(flag/usewhitelist) && !check_whitelist(player.client))
 		WHITELIST_MESSAGE(player.client)
 		return
 	player.take_ssd_mob()
@@ -152,7 +156,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 /atom/movable/screen/text/lobby/clickable/manifest/Click()
 	. = ..()
 	var/mob/new_player/player = hud.mymob
-	if(player.client && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(player.client))
+	if(player.client  && CONFIG_GET(flag/usewhitelist) && !check_whitelist(player.client))
 		WHITELIST_MESSAGE(player.client)
 		return
 	player.view_manifest()
@@ -164,7 +168,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 /atom/movable/screen/text/lobby/clickable/xenomanifest/Click()
 	. = ..()
 	var/mob/new_player/player = hud.mymob
-	if(player.client && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(player.client))
+	if(player.client  && CONFIG_GET(flag/usewhitelist) && !check_whitelist(player.client))
 		WHITELIST_MESSAGE(player.client)
 		return
 	player.view_xeno_manifest()

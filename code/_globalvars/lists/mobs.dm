@@ -52,7 +52,6 @@ GLOBAL_LIST_INIT_TYPED(xeno_caste_datums, /list/datum/xeno_caste, init_xeno_cast
 
 //ntf
 GLOBAL_LIST_EMPTY(bunker_passthrough) //for adding exceptions to the panic bunker
-GLOBAL_LIST_EMPTY(amia_bypass) //for adding exceptions to the amia whitelist
 
 /proc/init_xeno_caste_list()
 	. = list()

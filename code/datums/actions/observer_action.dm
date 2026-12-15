@@ -38,7 +38,7 @@
 /datum/action/observer_action/take_ssd_mob/action_activate()
 	var/mob/dead/observer/dead_owner = owner
 
-	if(owner.client && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(owner.client))
+	if(owner.client && CONFIG_GET(flag/usewhitelist) && !check_whitelist(owner.client))
 		WHITELIST_MESSAGE(owner.client)
 		return
 

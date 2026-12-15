@@ -74,12 +74,12 @@ GLOBAL_LIST_INIT(mode_to_pingid, list(
 	WRITE_FILE(rev_data_file, json)
 	log_game("Saved revision data : [json]")
 
-	amia_arbitrary_status_update(msg, pingid)
+	send_webhook_message_public(msg, pingid)
 
 /proc/status_update_maps_loaded()
 	GLOB.maps_loaded_data += "Mode: [GLOB.master_mode]\n"
 	GLOB.maps_loaded_data += "Players online: [length(GLOB.whitelisted_clients)]\n"
-	amia_arbitrary_status_update(GLOB.maps_loaded_data)
+	send_webhook_message_public(GLOB.maps_loaded_data)
 
 /proc/status_update_round_end(list/stats)
 	var/msg = "Round [replacetext(GLOB.log_directory, "data/logs/", "")] has ended!\nMode:[SSticker.mode.name]\nResult:[SSticker.mode.round_finished]\nPlayers online: [length(GLOB.whitelisted_clients)]\n"
@@ -88,7 +88,7 @@ GLOBAL_LIST_INIT(mode_to_pingid, list(
 	msg = replacetext(msg, "<span class='span_round_body'>", "")
 	msg = replacetext(msg, "</span>", "")
 	msg = splittext(msg, "\n")
-	send_long_status_update(msg, PINGID_NEW_ROUND_PING)
+	send_webhook_message_public(msg, PINGID_NEW_ROUND_PING)
 
 /proc/status_update_vote_started(initiator)
 	var/lines = list()
@@ -98,10 +98,10 @@ GLOBAL_LIST_INIT(mode_to_pingid, list(
 	for(var/choice in SSvote.choices)
 		lines += "- [choice]"
 	lines += "Players online: [length(GLOB.whitelisted_clients)]"
-	send_long_status_update(lines)
+	send_webhook_message_public(lines)
 
 /proc/status_update_vote_ended(result_text)
-	send_long_status_update(splittext(result_text, "\n"))
+	send_webhook_message_public(splittext(result_text, "\n"))
 
 GLOBAL_VAR(next_gamemode_pinged)
 GLOBAL_VAR(next_gamemode)
@@ -126,12 +126,12 @@ GLOBAL_VAR(next_gamemode)
 		msg += "Next gamemode: [mode]\n"
 		GLOB.next_gamemode_pinged = mode
 	msg += "Players online: [length(GLOB.whitelisted_clients)]"
-	amia_arbitrary_status_update(msg, pingid)
+	send_webhook_message_public(msg, pingid)
 
 /proc/status_update_heartbeat()
 	var/msg = "Players online: [length(GLOB.whitelisted_clients)]"
 	msg += "        Round time: [duration2text(world.time - SSticker.round_start_time)]"
-	amia_arbitrary_status_update(msg)
+	send_webhook_message_public(msg)
 
 /proc/send_long_status_update(list/lines, ping_id)
 	var/msg = ""
@@ -141,4 +141,4 @@ GLOBAL_VAR(next_gamemode)
 			break
 		msg += "[lines[1]]\n"
 		lines.Cut(1,2)
-	amia_arbitrary_status_update(msg, ping_id)
+	send_webhook_message_public(msg, ping_id)

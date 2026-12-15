@@ -150,66 +150,11 @@ ADMIN_VERB(remove_bunker_bypass, R_ADMIN, "Remove Bunker Bypass", "Revokes a cke
 /datum/controller/subsystem/persistence/Initialize()
 	LoadSeasonalItems()
 	LoadPanicBunker()
-	LoadAmiaBypass()
+	reload_whitelist()
 	return ..()
 
 ///Stores data at the end of the round
 /datum/controller/subsystem/persistence/CollectData()
 	SavePanicBunker()
-	SaveAmiaBypass()
+	save_whitelist()
 	. = ..()
-
-/datum/controller/subsystem/persistence/proc/SaveAmiaBypass()
-	var/json_file = file("data/amia_bypass.json")
-	var/list/file_data = list()
-	file_data = GLOB.amia_bypass
-	var/encoded_data = json_encode(file_data)
-	fdel(json_file)
-	WRITE_FILE(json_file, encoded_data)
-	log_game("Saved amia whitelist bypass data: [encoded_data]")
-
-/datum/controller/subsystem/persistence/proc/LoadAmiaBypass()
-	var/bypass_file = file("data/amia_bypass.json")
-	if(fexists(bypass_file))
-		var/json = file2text(bypass_file)
-		GLOB.amia_bypass = json_decode(json)
-		log_game("loaded amia whitelist bypass: [json]")
-
-ADMIN_VERB(add_amia_bypass, R_ADMIN, "Add Amia Bypass", "Allows a ckey to connect despite not being in the amia whitelist, persistently.", ADMIN_CATEGORY_SERVER)
-	if(!check_rights(R_ADMIN))
-		return
-
-	var/ckeytobypass = ckey(tgui_input_text(usr, "Enter ckey", "CKEY", null))
-	if(!ckeytobypass)
-		return
-
-	GLOB.amia_bypass |= ckeytobypass
-	GLOB.amia_bypass[ckeytobypass] = list()
-	GLOB.amia_bypass[ckeytobypass]["Time Added"] = time2text(world.realtime, "YYYY-MM-DD hh:mm:ss")
-	GLOB.amia_bypass[ckeytobypass]["Round Added"] = replacetext(GLOB.log_directory, "data/logs/", "")
-	GLOB.amia_bypass[ckeytobypass]["Added by"] = "[usr.ckey]"
-	SSpersistence.SaveAmiaBypass() //we can do this every time, it's okay
-	var/client/client_bypassed = GLOB.directory[ckeytobypass]
-	if(istype(client_bypassed))
-		GLOB.whitelisted_clients += client_bypassed
-		GLOB.whitelisted_clients[client_bypassed] = "amia bypass"
-		to_chat(client_bypassed, "Whitelist check passed.  Welcome.")
-	log_admin("[key_name(usr)] has added [ckeytobypass] to the persistent amia whitelist bypass list.")
-	message_admins("[key_name_admin(usr)] has added [ckeytobypass] to the persistent amia whitelist bypass list.")
-
-ADMIN_VERB(remove_amia_bypass, R_ADMIN, "Remove Amia Bypass", "Revokes a ckey's permission to bypass the amia whitelist, persistently.", ADMIN_CATEGORY_SERVER)
-	if(!check_rights(R_ADMIN))
-		return
-
-	var/ckeytobypass = ckey(tgui_input_text(usr, "Enter ckey", "CKEY", null))
-	if(!ckeytobypass)
-		return
-
-	GLOB.amia_bypass -= ckeytobypass
-	SSpersistence.SaveAmiaBypass()
-	var/client/client_bypassed = GLOB.directory[ckeytobypass]
-	if(istype(client_bypassed))
-		message_admins("[ckeytobypass] has been removed from the persistent amia whitelist bypass list, but they will still be treated as whitelisted until they reconnect.")
-		to_chat(usr, span_admin("If you need to refresh their whitelist status you can kick them."))
-	log_admin("[key_name(usr)] has removed [ckeytobypass] from the persistent amia whitelist bypass list.")
-	message_admins("[key_name_admin(usr)] has removed [ckeytobypass] from the persistent amia whitelist bypass list.")

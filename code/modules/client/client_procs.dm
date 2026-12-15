@@ -134,9 +134,6 @@
 
 	return ..()	//redirect to hsrc.Topic()
 
-GLOBAL_DATUM_INIT(new_client_amia_whitelist_callback, /datum/callback, CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(new_client_whitelist_check_callback)))
-GLOBAL_PROTECT(new_client_amia_whitelist_callback)
-
 /client/New(TopicData)
 	var/tdata = TopicData //save this for later use
 	TopicData = null	//Prevent calls to client.Topic from connect
@@ -392,56 +389,6 @@ GLOBAL_PROTECT(new_client_amia_whitelist_callback)
 	Master.UpdateTickRate()
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_CLIENT_CONNECT, src)
 	fully_created = TRUE
-
-
-	if(GLOB.admin_datums[ckey] || GLOB.deadmins[ckey])
-		log_admin("Skipped amia whitelist check for [key] because they are an admin.")
-		GLOB.whitelisted_clients += src
-		GLOB.whitelisted_clients[src] = "Admin"
-	else
-		if(check_whitelist(ckey))
-			log_admin("Skipped amia whitelist check for [key] because they are in the TGMC-style whitelist.")
-			GLOB.whitelisted_clients += src
-			GLOB.whitelisted_clients[src] = "WL"
-		else
-			if(ckey in GLOB.amia_bypass)
-				log_admin("Skipped amia whitelist check for [key] because of a matching amia bypass entry for them:[json_encode(list(ckey = GLOB.amia_bypass[ckey]))].")
-				GLOB.whitelisted_clients += src
-				GLOB.whitelisted_clients[src] = "amia bypass"
-			else
-				if(CONFIG_GET(flag/amia_whitelist_enabled))
-					if(CONFIG_GET(flag/amia_enabled))
-						log_admin("Looking up [key] in the amia whitelist...")
-						to_chat(src, span_notice("Attempting to look up your ckey ([ckey]) in the amia whitelist."))
-						amia_whitelistcheck(ckey, GLOB.new_client_amia_whitelist_callback)
-				else
-					log_admin("Skipped amia whitelist check for [key] because the amia whitelist is disabled.")
-					GLOB.whitelisted_clients += src
-					GLOB.whitelisted_clients[src] = "none - WL disabled"
-	if(src && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(src))
-		to_chat(src, span_notice("Whitelist check passed.  Welcome."))
-
-/proc/new_client_whitelist_check_callback(ckey, result)
-	var/client/client_checked = GLOB.directory[ckey]
-	if(!istype(client_checked))
-		//They already logged out
-		return
-	log_admin("Finished amia whitelist check for ckey:[ckey], result:[result]")
-	if((client_checked in GLOB.whitelisted_clients))
-		log_admin("ckey:[ckey] was already marked as whitelisted (reason: [GLOB.whitelisted_clients[client_checked]]) when a whitelist lookup for them [result].")
-	switch(result)
-		if("Passed")
-			to_chat(client_checked, span_notice("Whitelist check passed.  You are registered in the amia whitelist and should now have access to play on the server."))
-			if(!(client_checked in GLOB.whitelisted_clients))
-				GLOB.whitelisted_clients += client_checked
-				GLOB.whitelisted_clients[client_checked] = "amia"
-		if("Failed")
-			to_chat(client_checked, span_notice("Whitelist check failed.  You are not registered in the amia whitelist."))
-		if("Errored")
-			to_chat(client_checked, span_notice("There was an error while checking if you are registered in the amia whitelist.  Try reconnecting, and if this keeps happening, inform admins."))
-		if("Skipped")
-			to_chat(client_checked, span_notice("Unable to check if you are registered in the amia whitelist because the bot is currently down or turned off."))
-	return
 
 //////////////////
 //  DISCONNECT  //

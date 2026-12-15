@@ -815,7 +815,7 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 	return FALSE
 
 /datum/game_mode/proc/CanLateSpawn(mob/new_player/NP, datum/job/job)
-	if(NP.client && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(NP.client))
+	if(NP.client && CONFIG_GET(flag/usewhitelist) && !check_whitelist(NP.client))
 		WHITELIST_MESSAGE(NP.client)
 		return FALSE
 	if(!isnewplayer(NP))

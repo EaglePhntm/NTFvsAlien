@@ -315,7 +315,6 @@ GLOBAL_VAR(restart_counter)
 	return
 	#endif
 
-	log_world("World rebooting with [length(GLOB.amia_requests_outstanding)] outstanding amia requests")
 	if(check_hard_reboot())
 		log_world("World hard rebooted at [time_stamp()]")
 		shutdown_logging() // See comment below.
@@ -353,10 +352,10 @@ GLOBAL_VAR(restart_counter)
 		// If you didn't see a server name, or the master controller
 		// is stilling initing, we don't update the hub.
 		return
-	var/name_without_wl = replacetext(server_name, "(WL at Discord)", "")
-	if(CONFIG_GET(flag/amia_whitelist_enabled))
+	var/name_without_wl = replacetext(server_name, "(WL)", "")
+	if(CONFIG_GET(flag/usewhitelist))
 		if(server_name == name_without_wl)
-			server_name += "(WL at Discord)"
+			server_name += "(WL)"
 	else
 		server_name = name_without_wl
 	server_name = trim(server_name)
