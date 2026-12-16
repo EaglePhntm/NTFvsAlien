@@ -115,128 +115,19 @@
 	drop_carried(drop_turf)
 
 /**
- * Drill heads for the modular drill. They wear out.
- */
-/obj/item/mech_drill_head
-	name = "steel drill head"
-	desc = "A replaceable drill head for an exosuit drill."
-	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
-	icon_state = "mech_drill"
-	w_class = WEIGHT_CLASS_NORMAL
-	/// MECH_DRILL_BASIC cuts walls; MECH_DRILL_HARDENED also cuts reinforced walls.
-	var/drill_level = MECH_DRILL_BASIC
-	/// Delay between drilling hits on objects and mobs.
-	var/drill_delay = 7
-	var/durability = 150
-	var/max_durability = 150
-
-/obj/item/mech_drill_head/examine(mob/user)
-	. = ..()
-	. += span_notice("It is [round(100 * durability / max_durability)]% intact.")
-	if(drill_level >= MECH_DRILL_HARDENED)
-		. += span_notice("It is hard enough to cut reinforced walls.")
-
-/obj/item/mech_drill_head/plasteel
-	name = "plasteel drill head"
-	color = "#b0b8c8"
-	drill_delay = 5
-	durability = 300
-	max_durability = 300
-
-/obj/item/mech_drill_head/titanium
-	name = "titanium drill head"
-	color = "#d8d8e0"
-	drill_level = MECH_DRILL_HARDENED
-	drill_delay = 4
-	durability = 450
-	max_durability = 450
-
-/obj/item/mech_drill_head/diamond
-	name = "diamond drill head"
-	color = "#9fe8ff"
-	drill_level = MECH_DRILL_HARDENED
-	drill_delay = 3
-	durability = 1000
-	max_durability = 1000
-
-/**
- * Drill that takes replaceable heads. No head, or a worn-out head, means no drilling.
+ * The exosuit drill: NTF's mech drill, sized for exosuit hands. Cuts walls (not reinforced ones).
  */
 /obj/item/mecha_parts/mecha_equipment/drill/modular
 	name = "exosuit drill"
-	desc = "A heavy exosuit drill with a replaceable head."
+	desc = "A heavy exosuit drill."
 	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
 	icon_state = "mech_drill"
 	mech_overlay_state = "mech_drill"
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
-	var/obj/item/mech_drill_head/head
-	/// Head fitted on Initialize.
-	var/head_type = /obj/item/mech_drill_head
-
-/obj/item/mecha_parts/mecha_equipment/drill/modular/Initialize(mapload)
-	. = ..()
-	if(head_type)
-		head = new head_type(src)
-
-/obj/item/mecha_parts/mecha_equipment/drill/modular/Destroy()
-	QDEL_NULL(head)
-	return ..()
+	drill_delay = 5
 
 /obj/item/mecha_parts/mecha_equipment/drill/modular/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
 	return FALSE
-
-/obj/item/mecha_parts/mecha_equipment/drill/modular/Exited(atom/movable/gone, direction)
-	. = ..()
-	if(gone == head)
-		head = null
-
-/obj/item/mecha_parts/mecha_equipment/drill/modular/examine(mob/user)
-	. = ..()
-	. += head ? span_notice("It has \a [head] fitted ([round(100 * head.durability / head.max_durability)]% intact).") : span_warning("It has no drill head.")
-
-/obj/item/mecha_parts/mecha_equipment/drill/modular/attackby(obj/item/attacking_item, mob/user, params)
-	if(istype(attacking_item, /obj/item/mech_drill_head))
-		fit_head(attacking_item, user)
-		return TRUE
-	return ..()
-
-/// Fits a new head, dropping the old one. Returns TRUE on success.
-/obj/item/mecha_parts/mecha_equipment/drill/modular/proc/fit_head(obj/item/mech_drill_head/new_head, mob/user)
-	if(user && !user.transferItemToLoc(new_head, src))
-		return FALSE
-	if(!user)
-		new_head.forceMove(src)
-	var/obj/item/mech_drill_head/old_head = head
-	head = new_head
-	if(old_head)
-		old_head.forceMove(get_turf(src))
-		user?.put_in_hands(old_head)
-	if(user)
-		to_chat(user, span_notice("You fit [new_head] to [src][old_head ? ", replacing [old_head]" : ""]."))
-	playsound(src, 'sound/items/ratchet.ogg', 50, TRUE)
-	return TRUE
-
-/obj/item/mecha_parts/mecha_equipment/drill/modular/action_checks(atom/target)
-	. = ..()
-	if(!.)
-		return
-	if(!head || head.durability <= 0)
-		to_chat(chassis.occupants, "[icon2html(src, chassis.occupants)][span_warning("[head ? "[head] is worn out." : "[src] has no drill head."]")]")
-		return FALSE
-
-/obj/item/mecha_parts/mecha_equipment/drill/modular/action(mob/source, atom/target, list/modifiers)
-	if(!head)
-		return action_checks(target)
-	drill_level = head.drill_level
-	drill_delay = head.drill_delay
-	. = ..()
-	if(head && .)
-		head.durability = max(0, head.durability - 1)
-		if(!head.durability)
-			to_chat(chassis?.occupants, "[icon2html(src, chassis?.occupants)][span_danger("[head] has worn out!")]")
-
-/obj/item/mecha_parts/mecha_equipment/drill/modular/get_hud_status_value()
-	return head ? head.durability / head.max_durability : 0
 
 /**
  * Exosuit flash. Blinds and confuses everyone looking at the exosuit nearby.

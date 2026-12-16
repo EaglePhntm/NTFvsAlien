@@ -144,7 +144,7 @@
 	equip.mounted_hardpoint = null
 	var/obj/item/mecha_parts/mecha_equipment/weapon/gun = equip
 	if(istype(gun))
-		gun.set_full_auto(FALSE)
+		gun.set_full_auto(null)
 	if(!QDELING(src))
 		update_appearance()
 		update_hud()

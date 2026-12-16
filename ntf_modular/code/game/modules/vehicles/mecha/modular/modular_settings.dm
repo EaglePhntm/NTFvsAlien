@@ -9,7 +9,7 @@
  * - Auto-reload: weapons reload from the ammo cache shortly after they run dry (needs power).
  * - Auto hatch: the hatch shuts shortly after a pilot climbs in, once there's power.
  * - Close hatch on entry, safe hands on exit, low-power alarm, and smashing through obstacles.
- * - Burst guns: full auto (default) or their own bursts.
+ * - Guns: full auto (default) or bursts.
  * - Spotlight: colour (colour picker), hue (turned in steps) and brightness (also sets reach).
  */
 
@@ -74,7 +74,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	var/spotlight_hue = 0
 	/// Spotlight brightness in percent. Brighter reaches further and drains more power.
 	var/spotlight_brightness = 100
-	/// Burst-firing guns fire full auto instead.
+	/// Guns fire full auto. Off, they fire in bursts (see set_full_auto()).
 	var/burst_weapons_full_auto = TRUE
 
 /*
@@ -450,7 +450,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 			"smash: [bumpsmash ? "on" : "off"]" = "bumpsmash",
 			"auto crawl: [auto_crawl ? "on" : "off"]" = "auto_crawl",
 			"pivot turn: [uses_pivot_turn() ? "on" : "off"]" = "pivot_turn",
-			"burst guns: [burst_weapons_full_auto ? "full auto" : "burst"]" = "burst_mode",
+			"guns: [burst_weapons_full_auto ? "full auto" : "bursts"]" = "burst_mode",
 			"spotlight" = "spotlight",
 			"defaults" = "defaults",
 		)
@@ -484,7 +484,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 				pivot_turn_choice = !uses_pivot_turn()
 			if("burst_mode")
 				set_burst_weapons_full_auto(!burst_weapons_full_auto)
-				balloon_alert(user, "burst guns: [burst_weapons_full_auto ? "full auto" : "burst"]")
+				balloon_alert(user, "guns: [burst_weapons_full_auto ? "full auto" : "bursts"]")
 			if("spotlight")
 				open_spotlight_menu(user)
 				return
@@ -510,7 +510,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	start_hotkey_capture(user, picked)
 	return TRUE
 
-/// Sets whether burst-firing guns fire full auto, and switches the mounted ones over.
+/// Sets whether guns fire full auto or in bursts, and switches the mounted ones over.
 /obj/vehicle/sealed/mecha/modular/proc/set_burst_weapons_full_auto(full_auto)
 	burst_weapons_full_auto = full_auto
 	for(var/obj/item/mecha_parts/mecha_equipment/weapon/gun in flat_equipment)

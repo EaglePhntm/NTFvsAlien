@@ -369,9 +369,9 @@
 		var/list/landing_legs = get_leg_parts()
 		if(length(landing_legs))
 			for(var/obj/item/mech_part/legs/leg as anything in landing_legs)
-				apply_part_damage(leg, impact / length(landing_legs), BRUTE)
+				apply_part_damage(leg, impact / length(landing_legs))
 		else
-			apply_part_damage(body, impact, BRUTE)
+			apply_part_damage(body, impact)
 	if(!QDELETED(src))
 		try_topple(fall_damage ? 50 * levels : 10, "lands badly")
 

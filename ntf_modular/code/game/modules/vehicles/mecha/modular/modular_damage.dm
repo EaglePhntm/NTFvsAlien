@@ -34,7 +34,7 @@
  */
 /obj/vehicle/sealed/mecha/modular/proc/hit_limb(obj/item/mech_part/part, amount, damage_type)
 	if(!part.is_wrecked())
-		amount = part.take_part_damage(amount, damage_type == BURN ? BURN : BRUTE)
+		amount = part.take_part_damage(amount)
 	if(amount <= 0 || QDELETED(part) || part.owner != src || part.integrated)
 		return
 	part.sever_damage += amount
@@ -62,13 +62,12 @@
 	var/list/parts = get_parts()
 	if(!length(parts) || amount <= 0)
 		return
-	var/part_damage_type = damage_type == BURN ? BURN : BRUTE
 	if(spread)
 		var/total_weight = 0
 		for(var/obj/item/mech_part/part as anything in parts)
 			total_weight += part.w_class
 		for(var/obj/item/mech_part/part as anything in parts)
-			apply_part_damage(part, amount * part.w_class / total_weight, part_damage_type)
+			apply_part_damage(part, amount * part.w_class / total_weight)
 		return
 	var/obj/item/mech_part/target
 	if(zone)
@@ -78,13 +77,13 @@
 		for(var/obj/item/mech_part/part as anything in parts)
 			weights[part] = part == body ? 4 : 1
 		target = pick_weight(weights)
-	apply_part_damage(target, amount, part_damage_type)
+	apply_part_damage(target, amount)
 
 /// Damages one part. Damage past what the part can take is lost: it never spills onto another part.
-/obj/vehicle/sealed/mecha/modular/proc/apply_part_damage(obj/item/mech_part/part, amount, damage_type)
+/obj/vehicle/sealed/mecha/modular/proc/apply_part_damage(obj/item/mech_part/part, amount)
 	if(!part)
 		return
-	part.take_part_damage(amount, damage_type)
+	part.take_part_damage(amount)
 
 /obj/vehicle/sealed/mecha/modular
 	/// Damage type (BRUTE, BURN...) while damage is really being taken, so shields only apply to that. Null otherwise.
@@ -156,7 +155,7 @@
 	soft_armor = fallback_armor
 	if(!. || QDELETED(src))
 		return
-	apply_part_damage(body, ., damage_type)
+	apply_part_damage(body, .)
 	if(prob(30))
 		playsound(src, body.damage_sound, 40, TRUE)
 
@@ -215,7 +214,7 @@
 	var/shielded = apply_shields(total, damage_type, attack_dir)
 	var/through = shielded / total
 	for(var/obj/item/mech_part/part as anything in shares)
-		apply_part_damage(part, shares[part] * through, damage_type == BURN ? BURN : BRUTE)
+		apply_part_damage(part, shares[part] * through)
 	if(prob(30))
 		playsound(src, body.damage_sound, 40, TRUE)
 	return shares[body] * through
@@ -437,12 +436,6 @@
 	if(istype(W, /obj/item/mecha_parts/mecha_equipment))
 		try_mount_from(W, user)
 		return
-	// Cable coil rewires the part aimed at (or the most burnt one) while the panel is open.
-	if(istype(W, /obj/item/stack/cable_coil) && parts_accessible())
-		var/obj/item/mech_part/burnt = get_repair_target(user, BURN)
-		if(burnt)
-			burnt.repair_wiring(W, user)
-			return
 	if(isliving(user))
 		var/mob/living/living_user = user
 		pending_hit_zone = living_user.zone_selected
@@ -481,30 +474,31 @@
 	for(var/obj/item/mech_part/part as anything in get_parts())
 		part.emp_act(severity)
 
-// With the panel open, welding repairs the part aimed at (or the most damaged one); with nothing
-// left to fix on the parts, or the panel shut, it patches the chassis's frame as on any exosuit.
+// Welding repairs the part aimed at (or the most damaged one); with nothing left to fix on the parts,
+// it patches the chassis's frame as on any exosuit.
 /obj/vehicle/sealed/mecha/modular/welder_act(mob/living/user, obj/item/W)
-	if(user.a_intent == INTENT_HARM || !parts_accessible())
+	if(user.a_intent == INTENT_HARM)
 		return ..()
-	var/obj/item/mech_part/damaged = get_repair_target(user, BRUTE)
+	var/obj/item/mech_part/damaged = get_repair_target(user)
 	if(!damaged)
 		return ..()
 	. = TRUE
-	damaged.welder_act(user, W)
+	damaged.weld_repair(user, W, src)
+	update_hud()
 
 /**
- * Which part a repair of `damage_type` (BRUTE for welding, BURN for rewiring) goes to: the one the
- * user aims at (arm and leg zones by side, head for sensors, anything else the chassis) if it has
- * that damage, otherwise the part with the most of it. Built-in parts count. Null if nothing needs it.
+ * Which part a repair goes to: the one the user aims at (arm and leg zones by side, head for
+ * sensors, anything else the chassis) if it's damaged, otherwise the most damaged part. Built-in
+ * parts count. Null if nothing needs it.
  */
-/obj/vehicle/sealed/mecha/modular/proc/get_repair_target(mob/living/user, damage_type)
+/obj/vehicle/sealed/mecha/modular/proc/get_repair_target(mob/living/user)
 	var/obj/item/mech_part/aimed = zone_to_part(user?.zone_selected)
-	if(aimed && (damage_type == BURN ? aimed.burn_damage : aimed.brute_damage))
+	if(aimed?.damage)
 		return aimed
 	var/obj/item/mech_part/worst
 	var/worst_amount = 0
 	for(var/obj/item/mech_part/part as anything in get_parts())
-		var/amount = damage_type == BURN ? part.burn_damage : part.brute_damage
+		var/amount = part.damage
 		if(amount > worst_amount)
 			worst = part
 			worst_amount = amount
@@ -513,8 +507,7 @@
 /obj/vehicle/sealed/mecha/modular/full_repair(charge_cell)
 	. = ..()
 	for(var/obj/item/mech_part/part as anything in get_parts())
-		part.brute_damage = 0
-		part.burn_damage = 0
+		part.damage = 0
 		part.update_health()
 
 /*
@@ -726,3 +719,41 @@
 	for(var/obj/item/mech_part/part as anything in get_parts())
 		if(part != body && !part.integrated)
 			. += part
+
+/*
+ * Fire and acid on the ground. NTF's mechs shrug both off; modular exosuits get their legs burnt
+ * (the chassis, with no legs), at most once a second, through each part's fire or acid armour.
+ */
+
+/obj/vehicle/sealed/mecha/modular/fire_act(burn_level)
+	. = ..()
+	if(burn_level <= 0 || TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_GROUND_FIRE))
+		return
+	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_GROUND_FIRE, 1 SECONDS)
+	burn_from_below(burn_level * MECH_GROUND_FIRE_DAMAGE_MULT, FIRE)
+
+/obj/vehicle/sealed/mecha/modular/acid_spray_act(mob/living/carbon/xenomorph/xeno, skip_cooldown)
+	if(!skip_cooldown && TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_GROUND_ACID))
+		return TRUE
+	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_GROUND_ACID, 1 SECONDS)
+	burn_from_below(xeno.xeno_caste.acid_spray_structure_damage * MECH_GROUND_ACID_DAMAGE_MULT, ACID)
+	return TRUE
+
+/// `amount` of burn damage, through `armor_type`, shared between the legs, or the chassis if it
+/// has none. Returns the damage done.
+/obj/vehicle/sealed/mecha/modular/proc/burn_from_below(amount, armor_type)
+	if(amount <= 0 || (resistance_flags & INDESTRUCTIBLE) || obj_integrity <= 0)
+		return 0
+	var/list/legs = get_leg_parts()
+	if(!length(legs))
+		return take_damage(amount, BURN, armor_type)
+	. = 0
+	for(var/obj/item/mech_part/legs/leg as anything in legs)
+		. += take_limb_damage(leg, amount / length(legs), BURN, armor_type, FALSE)
+
+// Xeno slashes land on the part the xeno aims at, as a person's blows do.
+/obj/vehicle/sealed/mecha/modular/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
+	pending_hit_zone = xeno_attacker.zone_selected
+	. = ..()
+	pending_hit_zone = null
+

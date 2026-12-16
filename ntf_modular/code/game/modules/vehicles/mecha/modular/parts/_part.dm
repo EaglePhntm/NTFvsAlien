@@ -22,10 +22,8 @@
 	var/on_mech_state
 	/// Short description used in the exosuit's examine text.
 	var/exosuit_desc_string
-	/// Physical damage taken.
-	var/brute_damage = 0
-	/// Electrical and heat damage taken.
-	var/burn_damage = 0
+	/// Damage taken.
+	var/damage = 0
 	/// Damage at which the part is wrecked.
 	var/max_damage = 60
 	/// One of the MECH_PART_* damage states.
@@ -70,10 +68,10 @@
 	if(!paired)
 		. += span_notice("It can go on either side of an exosuit. Aim at the side you want when fitting it.")
 
-/// This part's armour as an armour datum. Fire, acid and bio protection come from the exosuit itself.
+/// This part's armour as an armour datum. Fire and acid armour default to NTF's greyscale mechs'.
 /obj/item/mech_part/proc/get_part_armor()
 	if(!part_armor_datum)
-		var/list/full = list(MELEE = 0, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 100, ACID = 100)
+		var/list/full = list(MELEE = 0, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = MECH_PART_FIRE_ARMOR, ACID = MECH_PART_ACID_ARMOR)
 		for(var/armor_type in part_armor)
 			full[armor_type] = part_armor[armor_type]
 		part_armor_datum = getArmor(arglist(full))
@@ -110,7 +108,7 @@
 	return
 
 /obj/item/mech_part/proc/get_total_damage()
-	return min(brute_damage + burn_damage, max_damage)
+	return min(damage, max_damage)
 
 /// TRUE if the part is too damaged to work.
 /obj/item/mech_part/proc/is_wrecked()
@@ -121,29 +119,21 @@
  *
  * Returns the damage that did not fit because the part was already at max damage.
  */
-/obj/item/mech_part/proc/take_part_damage(amount, damage_type = BRUTE)
+/obj/item/mech_part/proc/take_part_damage(amount)
 	if(amount <= 0)
 		return 0
 	var/room = max_damage - get_total_damage()
 	var/absorbed = min(room, amount)
-	if(damage_type == BURN)
-		burn_damage += absorbed
-	else
-		brute_damage += absorbed
+	damage += absorbed
 	update_health()
 	return amount - absorbed
 
-/// Repairs damage of one type. Returns the amount repaired.
-/obj/item/mech_part/proc/repair_part_damage(amount, damage_type = BRUTE)
+/// Repairs damage. Returns the amount repaired.
+/obj/item/mech_part/proc/repair_part_damage(amount)
 	if(amount <= 0)
 		return 0
-	. = 0
-	if(damage_type == BURN)
-		. = min(burn_damage, amount)
-		burn_damage -= .
-	else
-		. = min(brute_damage, amount)
-		brute_damage -= .
+	. = min(damage, amount)
+	damage -= .
 	update_health()
 
 /obj/item/mech_part/proc/update_health()
@@ -224,21 +214,25 @@
 
 /obj/item/mech_part/welder_act(mob/living/user, obj/item/tool)
 	. = TRUE
-	if(!brute_damage)
+	weld_repair(user, tool, owner || src)
+
+/// Welds this part's damage, 15 at a time, until it's fixed or the user stops. Done at `where`
+/// (the exosuit it's on, or the part itself).
+/obj/item/mech_part/proc/weld_repair(mob/living/user, obj/item/tool, atom/where)
+	if(!damage)
 		to_chat(user, span_notice("[src] has no damage to weld."))
-		return
+		return FALSE
 	if(!tool.tool_start_check(user, amount = 1))
-		return
+		return FALSE
 	user.visible_message(span_notice("[user] begins welding the damage on [src]."), span_notice("You begin welding the damage on [src]."))
-	if(!tool.use_tool(src, user, 2 SECONDS, amount = 1, volume = 50))
-		return
-	repair_part_damage(15, BRUTE)
-	to_chat(user, span_notice("You mend some of the damage to [src]."))
+	while(damage)
+		if(!tool.use_tool(where, user, 2 SECONDS, amount = 1, volume = 50))
+			return TRUE
+		repair_part_damage(15)
+	to_chat(user, span_notice("You finish welding [src]."))
+	return TRUE
 
 /obj/item/mech_part/attackby(obj/item/tool, mob/user, params)
-	if(istype(tool, /obj/item/stack/cable_coil))
-		repair_wiring(tool, user)
-		return TRUE
 	if(try_install_subpart(tool, user))
 		return TRUE
 	return ..()
@@ -247,25 +241,9 @@
 /obj/item/mech_part/proc/try_install_subpart(obj/item/thing, mob/user)
 	return FALSE
 
-/obj/item/mech_part/proc/repair_wiring(obj/item/stack/cable_coil/coil, mob/user)
-	if(!burn_damage)
-		to_chat(user, span_notice("[src]'s wiring doesn't need replacing."))
-		return
-	if(coil.get_amount() < 3)
-		to_chat(user, span_warning("You need at least 3 lengths of cable to rewire [src]."))
-		return
-	user.visible_message(span_notice("[user] begins replacing the wiring of [src]."), span_notice("You begin replacing the wiring of [src]."))
-	if(!do_after(user, 2 SECONDS, NONE, src, BUSY_ICON_GENERIC) || !burn_damage)
-		return
-	if(QDELETED(coil) || !coil.use(3))
-		return
-	repair_part_damage(25, BURN)
-	playsound(src, 'sound/items/deconstruct.ogg', 25, TRUE)
-	to_chat(user, span_notice("You replace some of [src]'s wiring."))
-
 /obj/item/mech_part/emp_act(severity)
 	. = ..()
-	take_part_damage(rand(10 - severity * 3, 15 - severity * 4), BURN)
+	take_part_damage(rand(10 - severity * 3, 15 - severity * 4))
 
 /// Recolours the part. Returns TRUE if the colour changed.
 /obj/item/mech_part/proc/set_part_color(new_color)

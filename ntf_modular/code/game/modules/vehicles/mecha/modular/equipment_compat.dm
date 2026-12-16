@@ -202,9 +202,7 @@
 		if(part.get_total_damage() > 0 && (!worst || part.get_total_damage() > worst.get_total_damage()))
 			worst = part
 	if(worst)
-		var/fixed = worst.repair_part_damage(amount, BRUTE)
-		if(fixed < amount)
-			worst.repair_part_damage(amount - fixed, BURN)
+		worst.repair_part_damage(amount)
 		repaired = TRUE
 	if(repaired && exosuit.use_power(energy_drain))
 		exosuit.hud_set_mecha_health()

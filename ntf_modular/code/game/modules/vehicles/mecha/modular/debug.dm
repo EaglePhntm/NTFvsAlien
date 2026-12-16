@@ -39,7 +39,6 @@
 	new /obj/item/mecha_parts/mecha_equipment/mech_machete(here)
 	new /obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark(here)
 	new /obj/item/mecha_parts/mecha_equipment/drill/modular(here)
-	new /obj/item/mech_drill_head/titanium(here)
 	new /obj/item/mecha_parts/mecha_equipment/mender(here)
 	new /obj/item/mecha_parts/mecha_equipment/ballistic_shield(here)
 	new /obj/item/mecha_parts/mecha_equipment/shield_generator(here)

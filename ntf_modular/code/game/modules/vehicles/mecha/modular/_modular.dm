@@ -504,16 +504,6 @@
 			target = body
 		else
 			target = head || body
-	else if(istype(thing, /obj/item/mech_drill_head))
-		if(!parts_accessible())
-			to_chat(user, span_warning("Open [src]'s maintenance panel first."))
-			return TRUE
-		var/obj/item/mecha_parts/mecha_equipment/drill/modular/drill = locate() in flat_equipment
-		if(!drill)
-			to_chat(user, span_warning("[src] has no drill to fit [thing] to."))
-			return TRUE
-		drill.fit_head(thing, user)
-		return TRUE
 	else if(istype(thing, /obj/item/mech_software_board))
 		if(!parts_accessible())
 			to_chat(user, span_warning("Open [src]'s maintenance panel first."))
