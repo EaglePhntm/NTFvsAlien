@@ -91,7 +91,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(input_hivenumber)
 		hivenumber = input_hivenumber
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	name = "[hive.prefix][name]"
+	name = "[hive.prefix] [name]"
 	if(hive.color)
 		color = hive.color
 		add_filter("hive_color", 10, outline_filter(1, hive.color))

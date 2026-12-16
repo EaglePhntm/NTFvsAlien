@@ -33,10 +33,42 @@
 
 	update_xeno_gender(src, TRUE)
 
+/mob/living/carbon/xenomorph/proc/sync_genital_overlay_alpha(animation_time = 0, override_alpha = null)
+	if(genital_overlay)
+		var/overlay_alpha = alpha
+		if(!isnull(override_alpha))
+			overlay_alpha = override_alpha
+		else
+			var/datum/component/seethrough_mob/transparency = GetComponent(/datum/component/seethrough_mob)
+			if(transparency?.is_active)
+				overlay_alpha = transparency.target_alpha
+		if(animation_time)
+			animate(genital_overlay, alpha = overlay_alpha, time = animation_time)
+		else
+			genital_overlay.alpha = overlay_alpha
+
+/mob/living/carbon/xenomorph/proc/sync_genital_overlay_color()
+	if(genital_overlay)
+		genital_overlay.color = color
+
+/mob/living/carbon/xenomorph/proc/set_xeno_alpha(new_alpha)
+	alpha = new_alpha
+	sync_genital_overlay_alpha()
+
+/mob/living/carbon/xenomorph/smokecloak_on(smokecloak_alpha)
+	. = ..()
+	set_xeno_alpha(alpha)
+
+/mob/living/carbon/xenomorph/smokecloak_off()
+	. = ..()
+	set_xeno_alpha(alpha)
+
 /mob/living/carbon/xenomorph/proc/update_xeno_gender(mob/living/carbon/xenomorph/user = src, swapping = FALSE)
 	remove_overlay(GENITAL_LAYER)
 	if(QDELETED(user)||QDELETED(src))
 		return
+	sync_genital_overlay_alpha()
+	sync_genital_overlay_color()
 	var/xgen = client?.prefs?.xenogender
 	if(swapping)
 		if(!COOLDOWN_FINISHED(src, gender_swap_cooldown))
@@ -66,7 +98,6 @@
 			xgen = 3
 		if("Futa")
 			xgen = 4
-	genital_overlay.layer = layer + 0.3
 	genital_overlay.vis_flags |= VIS_HIDE
 	genital_overlay.icon = src.icon
 	genital_overlay.icon_state = "none"

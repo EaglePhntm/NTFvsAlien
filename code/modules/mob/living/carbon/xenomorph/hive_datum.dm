@@ -235,6 +235,7 @@
 		var/mob/living/carbon/xenomorph/x = user
 		if(x == living_xeno_ruler)
 			.["user_ruler"] = user
+	.["user_can_banish"] = can_user_banish_xenos(user)
 
 
 
@@ -276,6 +277,9 @@
 	var/mob/living/carbon/xenomorph/xeno_target = locate(params["xeno"])
 	if(QDELETED(xeno_target))
 		return
+
+	if(action == "Banish")
+		return banish_xeno_to_forsaken(usr, xeno_target)
 
 	switch(action)
 		if("Evolve")
@@ -355,9 +359,13 @@
 
 /datum/hive_status/proc/post_add(mob/living/carbon/xenomorph/X)
 	X.color = color
+	X.sync_forsaken_hive_join_verb(hivenumber)
+	X.sync_genital_overlay_color()
 
 /datum/hive_status/proc/post_removal(mob/living/carbon/xenomorph/X)
 	X.color = null
+	X.sync_forsaken_hive_join_verb(XENO_HIVE_NONE)
+	X.sync_genital_overlay_color()
 
 // for clean transfers between hives
 /mob/living/carbon/xenomorph/transfer_to_hive(hivenumber)
@@ -1364,8 +1372,10 @@ to_chat will check for valid clients itself already so no need to double check f
 	X.remove_language(/datum/language/common)
 	X.remove_component(/datum/component/xeno_iff)
 
+/*
 /datum/hive_status/corrupted/can_xeno_message()
 	return TRUE // can always talk in hivemind
+*/
 
 /mob/living/carbon/xenomorph/queen/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
@@ -1449,7 +1459,7 @@ to_chat will check for valid clients itself already so no need to double check f
 	name = "Alpha"
 	hivenumber = XENO_HIVE_ALPHA
 	prefix = "Alpha"
-	color = "#cccc00"
+	color = "#ff0000"
 	allied_factions = list()
 
 /mob/living/carbon/xenomorph/queen/Alpha
@@ -1525,7 +1535,7 @@ to_chat will check for valid clients itself already so no need to double check f
 	name = "Beta"
 	hivenumber = XENO_HIVE_BETA
 	prefix = "Beta"
-	color = "#9999ff"
+	color = "#bfbfff"
 	allied_factions = list()
 
 /mob/living/carbon/xenomorph/queen/Beta
@@ -1601,7 +1611,7 @@ to_chat will check for valid clients itself already so no need to double check f
 	name = "Zeta"
 	hivenumber = XENO_HIVE_ZETA
 	prefix = "Zeta"
-	color = "#606060"
+	color = "#FF00EB"
 	allied_factions = list()
 
 /mob/living/carbon/xenomorph/queen/Zeta
@@ -1711,8 +1721,8 @@ to_chat will check for valid clients itself already so no need to double check f
 	name = "Forsaken"
 	hivenumber = XENO_HIVE_FORSAKEN
 	prefix = "Forsaken "
-	color = "#5b3f5b"
-	allied_factions = list(FACTION_CLF, FACTION_XENO)
+	color = "#FF9000"
+	allied_factions = list()
 
 /mob/living/carbon/xenomorph/queen/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN

@@ -528,8 +528,8 @@ Make the CM proud!"}
 	new_human.wear_id.update_label()
 
 //be assigned to jobs for colony management
-/datum/job/icc/administrator
-	title = "CM Colony Administrator"
+/datum/job/icc/department_head
+	title = "Colony Department Head"
 	paygrade = "CM6"
 	comm_title = "ADMN"
 	total_positions = 1
@@ -562,13 +562,13 @@ Make the CM proud!"}
 
 	minimap_icon = "staffofficer"
 
-/datum/job/icc/administrator/get_spawn_message_information(mob/M)
+/datum/job/icc/department_head/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"Your job is to ensure the colony is running as intended, usually you will be assigned to a department in colony or for CM itself, by a CM commander, \
+	. += {"Your job is to ensure the colony usually you will be assigned to a department in colony or for CM itself, by a CM commander, \
 	but if there isn't enough administrators you may need to oversee the entire colony departments..."}
 
-/datum/job/icc/administrator/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
+/datum/job/icc/department_head/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()
 	if(!ishuman(new_mob))
 		return
@@ -588,10 +588,11 @@ Make the CM proud!"}
 		if(18001 to INFINITY) // 300 hrs
 			new_human.wear_id.paygrade = "O5"
 	new_human.wear_id.update_label()
+	new_human.put_in_any_hand_if_possible(new /obj/item/paper/jobnamer(new_human), FALSE)
 
 /datum/outfit/job/administrator
-	name = "CM Colony Administrator"
-	jobtype = /datum/job/icc/administrator
+	name = "Colony Department Head"
+	jobtype = /datum/job/icc/department_head
 
 	id = /obj/item/card/id/silver
 	belt = /obj/item/storage/holster/belt/pistol/m4a3/officer

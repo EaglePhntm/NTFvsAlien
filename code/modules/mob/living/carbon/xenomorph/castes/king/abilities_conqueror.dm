@@ -873,7 +873,7 @@
 	xeno_owner.set_canmove(FALSE)
 	xeno_owner.status_flags |= (GODMODE|INCORPOREAL)
 	xeno_owner.add_pass_flags(PASS_GLASS|PASS_GRILLE|PASS_XENO|PASS_WALKOVER|PASS_TANK|PASSABLE|HOVERING, CONQUEROR_ABILITY_TRAIT)
-	xeno_owner.alpha = 0
+	xeno_owner.set_xeno_alpha(0)
 	playsound(xeno_owner.loc, 'sound/effects/alien/conqueror/domination_reappearance.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
 	new /obj/effect/temp_visual/conqueror/reappearance(xeno_owner.loc)
 	xeno_owner.forceMove(valid_turfs[check_distance])
@@ -886,7 +886,7 @@
 	xeno_owner.set_canmove(TRUE)
 	xeno_owner.status_flags &= ~(GODMODE|INCORPOREAL)
 	xeno_owner.remove_pass_flags(PASS_GLASS|PASS_GRILLE|PASS_XENO|PASS_WALKOVER|PASS_TANK|PASSABLE|HOVERING, CONQUEROR_ABILITY_TRAIT)
-	xeno_owner.alpha = initial(xeno_owner.alpha)
+	xeno_owner.set_xeno_alpha(initial(xeno_owner.alpha))
 	playsound(xeno_owner, 'sound/effects/alien/behemoth/landslide_roar.ogg', 45, TRUE)
 	playsound(xeno_owner.loc, 'sound/effects/alien/conqueror/domination_reappearance.ogg', 10, TRUE, SUPER_SHORT_SOUND_RANGE)
 	new /obj/effect/temp_visual/conqueror/reappearance(xeno_owner.loc)
@@ -1056,7 +1056,7 @@
 		return
 	if(xeno_owner.buckled)
 		xeno_owner.buckled.unbuckle_mob(xeno_owner, TRUE)
-	xeno_owner.alpha = 0
+	xeno_owner.set_xeno_alpha(0)
 	xeno_owner.set_canmove(FALSE)
 	xeno_owner.status_flags |= (GODMODE|INCORPOREAL)
 	playsound(xeno_owner, 'sound/effects/alien/conqueror/obliteration_roar.ogg', 35, TRUE, 15)
@@ -1108,7 +1108,7 @@
 	REMOVE_TRAIT(xeno_owner, TRAIT_NOPLASMAREGEN, CONQUEROR_OBLITERATION_TRAIT)
 	STOP_PROCESSING(SSprocessing, src)
 	ability_range = initial(ability_range)
-	xeno_owner.alpha = initial(xeno_owner.alpha)
+	xeno_owner.set_xeno_alpha(initial(xeno_owner.alpha))
 	xeno_owner.status_flags &= ~(GODMODE|INCORPOREAL)
 	UnregisterSignal(xeno_owner, list(COMSIG_QDELETING, COMSIG_MOB_DEATH))
 	if(toggled)

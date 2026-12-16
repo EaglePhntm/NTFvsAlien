@@ -188,7 +188,7 @@
 		X.pass_flags = initial(X.pass_flags)
 		X.density = TRUE
 		REMOVE_TRAIT(X, TRAIT_HANDS_BLOCKED, X)
-		X.alpha = 255
+		X.set_xeno_alpha(255)
 		X.remove_filter("displacement_filter")
 		X.update_wounds()
 		X.update_icon()
@@ -203,7 +203,7 @@
 		light.set_flicker(4 SECONDS, 2, 3, rand(2,4))
 	ADD_TRAIT(X, TRAIT_HANDS_BLOCKED, X)
 	X.status_flags = INCORPOREAL
-	X.alpha = SCOUT_CLOAK_WALK_ALPHA
+	X.set_xeno_alpha(SCOUT_CLOAK_WALK_ALPHA)
 	X.add_filter("displacement_filter", 20, color_matrix_filter(rgb(108, 0, 108)))
 	X.pass_flags = PASS_MOB|PASS_XENO|PASS_FIRE|PASS_LOW_STRUCTURE|PASS_TANK|PASS_DEFENSIVE_STRUCTURE|PASS_GLASS|PASS_GRILLE
 	X.density = FALSE

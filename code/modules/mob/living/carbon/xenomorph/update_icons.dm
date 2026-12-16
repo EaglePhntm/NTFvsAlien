@@ -196,6 +196,7 @@
 /atom/movable/vis_obj/xeno_wounds/genital_overlay
 	layer = ABOVE_MOB_LAYER
 	icon = null
+	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_ID|VIS_INHERIT_PLANE|VIS_INHERIT_LAYER
 	var/mob/living/carbon/xenomorph/owner
 
 /atom/movable/vis_obj/xeno_wounds/genital_overlay/Initialize(mapload, new_owner)

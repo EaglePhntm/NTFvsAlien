@@ -14,7 +14,8 @@
 	var/icon_state = client?.prefs?.sex_pref_hud_icon
 	if(!(icon_state in list("freeuse bottom", "freeuse top", "freeuse switch")))
 		return
-	sex_pref_hud_overlay = image('ntf_modular/icons/mob/hud/human.dmi', src, icon_state)
+	var/icon_file = isxeno(src) ? 'ntf_modular/icons/mob/hud/xeno.dmi' : 'ntf_modular/icons/mob/hud/human.dmi'
+	sex_pref_hud_overlay = image(icon_file, src, icon_state)
 	shared_hud.overlays += sex_pref_hud_overlay
 
 /mob/proc/clear_sex_pref_hud_icon()

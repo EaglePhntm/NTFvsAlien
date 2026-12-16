@@ -327,4 +327,4 @@
 
 /obj/effect/landmark/start/job/som/icc_admin
 	icon_state = "som_staff_officer"
-	job = /datum/job/icc/administrator
+	job = /datum/job/icc/department_head

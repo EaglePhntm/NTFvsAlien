@@ -83,4 +83,4 @@
 /datum/supply_packs/operations/job_namer
 	name = "ID job title change documents."
 	contains = list(/obj/item/paper/jobnamer)
-	cost = 10
+	cost = 5

@@ -31,7 +31,7 @@
 	if(_hivenumber) ///because admins can spawn them
 		hivenumber = _hivenumber
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	name = "[hive.prefix][name]"
+	name = "[hive.prefix] [name]"
 	if(hive.color)
 		color = gradient(COLOR_BLACK, hive.color, 0.5)
 		add_filter("hive_color", 10, outline_filter(1, hive.color))

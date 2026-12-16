@@ -33,7 +33,7 @@
 		proximity_monitor = new(src, XENO_STRUCTURE_DETECTION_RANGE)
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
 	if(hive)
-		name = "[hive.prefix][name]"
+		name = "[hive.prefix] [name]"
 		if(hive.color)
 			color = gradient(COLOR_BLACK, hive.color, 0.5)
 

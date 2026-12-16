@@ -48,7 +48,7 @@
 	if(_hivenumber) ///because admins can spawn them
 		hivenumber = _hivenumber
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	name = "[hive.prefix][name]"
+	name = "[hive.prefix] [name]"
 	if(hive.color)
 		color = hive.color //they are dark asf already so we wont gradient it.
 	START_PROCESSING(SSslowprocess, src)
