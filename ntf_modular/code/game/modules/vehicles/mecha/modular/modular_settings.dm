@@ -60,6 +60,8 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	var/auto_close_hatch = FALSE
 	/// Hands go back to safe when the pilot climbs out.
 	var/safe_hands_on_exit = TRUE
+	/// Hands that were armed when they were safed on exit, armed again for the next pilot.
+	var/list/hands_armed_at_exit
 	/// Warn the pilot when the cell drops below this percentage. 0 is off.
 	var/low_power_alarm = 25
 	/// TRUE once the low-power alarm has gone off, until the cell is back above the threshold.
@@ -117,12 +119,19 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 		return
 	RegisterSignal(M, COMSIG_MOB_KEYDOWN, PROC_REF(on_pilot_key_down), override = TRUE)
 	schedule_auto_close(M)
+	// Hands safed when the last pilot climbed out are armed again, as they were left.
+	if(length(hands_armed_at_exit) && LAZYLEN(occupants) == 1)
+		for(var/hardpoint in hands_armed_at_exit)
+			if(hardpoints[hardpoint] && !armed_hands[hardpoint])
+				set_hand_armed(hardpoint, TRUE)
+	hands_armed_at_exit = null
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	UnregisterSignal(M, COMSIG_MOB_KEYDOWN)
 	LAZYREMOVE(hotkey_capture, M)
 	. = ..()
 	if(safe_hands_on_exit && !LAZYLEN(occupants) && length(armed_hands))
+		hands_armed_at_exit = armed_hands.Copy()
 		armed_hands = list()
 		update_hud()
 
@@ -439,6 +448,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 			"safe on exit: [safe_hands_on_exit ? "on" : "off"]" = "safe_exit",
 			"low power: [low_power_alarm ? "[low_power_alarm]%" : "off"]" = "low_power",
 			"smash: [bumpsmash ? "on" : "off"]" = "bumpsmash",
+			"auto crawl: [auto_crawl ? "on" : "off"]" = "auto_crawl",
 			"burst guns: [burst_weapons_full_auto ? "full auto" : "burst"]" = "burst_mode",
 			"spotlight" = "spotlight",
 			"defaults" = "defaults",
@@ -467,6 +477,8 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 				low_power_warned = FALSE
 			if("bumpsmash")
 				bumpsmash = !bumpsmash
+			if("auto_crawl")
+				auto_crawl = !auto_crawl
 			if("burst_mode")
 				set_burst_weapons_full_auto(!burst_weapons_full_auto)
 				balloon_alert(user, "burst guns: [burst_weapons_full_auto ? "full auto" : "burst"]")
@@ -508,6 +520,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	auto_reload = initial(auto_reload)
 	auto_close_hatch = initial(auto_close_hatch)
 	safe_hands_on_exit = initial(safe_hands_on_exit)
+	auto_crawl = initial(auto_crawl)
 	low_power_alarm = initial(low_power_alarm)
 	low_power_warned = FALSE
 	bumpsmash = initial(bumpsmash)

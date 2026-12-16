@@ -409,7 +409,6 @@
 		var/obj/item/mecha_parts/mecha_equipment/equip = hardpoints[hardpoint]
 		if(!equip)
 			continue
-		visible_message(span_danger("[equip] tears loose from [src]'s wrecked [part.name] and crashes to the ground!"))
 		equip.detach(drop_location())
 
 /// Blinds or unblinds a pilot depending on the sensors.

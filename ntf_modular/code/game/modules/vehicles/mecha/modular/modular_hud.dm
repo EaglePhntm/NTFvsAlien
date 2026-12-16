@@ -512,8 +512,8 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 	cut_overlays()
 	// Each arm and leg is shown on its own side. The diagram faces the viewer, like a person's health
 	// doll: the exosuit's left side is on the right. A pair (quadlegs, tracks) colours both sides.
-	add_overlay(get_part_overlay(icon(icon, "dam_head"), owner.head))
-	add_overlay(get_part_overlay(icon(icon, "dam_body"), owner.body))
+	add_overlay(get_part_overlay(get_doll_half("dam_head"), owner.head))
+	add_overlay(get_part_overlay(get_doll_half("dam_body"), owner.body))
 	add_overlay(get_part_overlay(get_doll_half("dam_arms", MECH_SIDE_LEFT), owner.left_arm))
 	add_overlay(get_part_overlay(get_doll_half("dam_arms", MECH_SIDE_RIGHT), owner.right_arm))
 	add_overlay(get_part_overlay(get_doll_half("dam_legs", MECH_SIDE_LEFT), owner.left_leg))
@@ -539,8 +539,9 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 
 GLOBAL_LIST_EMPTY(modular_mech_doll_halves)
 
-/// One side's half of a symmetric doll state (the arms or the legs), cut down the middle. The
-/// exosuit's left is the viewer's right.
+/// One side's half of a symmetric doll state (the arms or the legs), cut down the middle, or the whole
+/// state with no `side`. The exosuit's left is the viewer's right. Cached: a new icon every update
+/// would be sent to the pilot's client as a new picture each time.
 /atom/movable/screen/modular_mech/health/proc/get_doll_half(state, side)
 	var/key = "[state]-[side]"
 	var/icon/half = GLOB.modular_mech_doll_halves[key]
@@ -549,7 +550,7 @@ GLOBAL_LIST_EMPTY(modular_mech_doll_halves)
 	half = icon(icon, state)
 	if(side == MECH_SIDE_LEFT)
 		half.DrawBox(null, 1, 1, 16, 32)
-	else
+	else if(side == MECH_SIDE_RIGHT)
 		half.DrawBox(null, 17, 1, 32, 32)
 	GLOB.modular_mech_doll_halves[key] = half
 	return half

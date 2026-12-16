@@ -46,7 +46,6 @@
 	var/turf/here = drop_location()
 	var/was_leg = istype(part, /obj/item/mech_part/legs)
 	var/part_name = "[part.side ? "[part.side] " : ""][part.name]"
-	visible_message(span_danger("[src]'s [part_name] [part.p_are()] blown off, crashing to the ground!"), blind_message = span_hear("You hear a shriek of tearing metal and a heavy crash."))
 	playsound(src, 'sound/mecha/critdestr.ogg', 60, TRUE)
 	if(LAZYLEN(occupants))
 		to_chat(occupants, "[icon2html(src, occupants)][span_userdanger("[capitalize(part_name)] lost!")]")

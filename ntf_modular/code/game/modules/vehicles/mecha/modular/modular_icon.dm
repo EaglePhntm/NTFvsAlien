@@ -94,6 +94,28 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	GLOB.modular_mech_half_icon_cache[key] = result
 	return result
 
+/// A single arm's or leg's item sprite: the pair's held sprite with the other side cut away, recentred.
+/// Keeps the state's name, so code that reads icon_state is unaffected. Cached.
+/proc/get_modular_mech_single_item_icon(icon_file, state)
+	var/key = "item-[icon_file]-[state]"
+	if(key in GLOB.modular_mech_half_icon_cache)
+		return GLOB.modular_mech_half_icon_cache[key]
+	var/icon/frame = icon(icon_file, state, SOUTH, 1)
+	var/width = frame.Width()
+	var/half = round(width / 2)
+	// Facing south, the exosuit's left arm or leg is on the viewer's right.
+	frame.DrawBox(null, 1, 1, half, frame.Height())
+	frame.Shift(WEST, round(half / 2))
+	var/icon/result = new
+	result.Insert(frame, state)
+	GLOB.modular_mech_half_icon_cache[key] = result
+	return result
+
+/obj/item/mech_part/Initialize(mapload)
+	. = ..()
+	if(!paired && icon_exists(icon, icon_state))
+		icon = get_modular_mech_single_item_icon(icon, icon_state)
+
 /// Like get_modular_mech_image(), for one side of a sprite (see get_modular_mech_half_icon()).
 /proc/get_modular_mech_half_image(state, icon_file, side, paint, decal, borrowed_mask_state)
 	var/key = "half-[icon_file]-[state]-[side]-[paint || "none"]-[decal || "none"]-[borrowed_mask_state || "own"]"
@@ -219,13 +241,14 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		var/list/offsets = body.pilot_positions[seat]["[dir]"]
 		// Drawn as one flat picture: a copy of the person, with their body and clothes as nested
 		// sub-layers, ends up under the exosuit's parts in game, all but the sleeves hidden.
-		var/mutable_appearance/pilot_image = mutable_appearance(get_flat_pilot_icon(pilot, dir))
+		// The cockpit cut-out is baked in here too, rather than left to a filter: drawn by the client,
+		// the filter's mask didn't line up and left only a few of the pilot's pixels showing.
+		var/mutable_appearance/pilot_image = mutable_appearance(get_flat_pilot_icon(pilot, dir, has_mask ? mask_state : null, offsets))
 		pilot_image.plane = FLOAT_PLANE
 		pilot_image.layer = FLOAT_LAYER
-		pilot_image.pixel_x = offsets[1]
-		pilot_image.pixel_y = offsets[2]
-		if(has_mask)
-			pilot_image.filters = filter(type = "alpha", icon = icon(body.on_mech_icon, mask_state, dir), x = 8 - offsets[1], y = 8 - offsets[2])
+		if(!has_mask)
+			pilot_image.pixel_x = offsets[1]
+			pilot_image.pixel_y = offsets[2]
 		. += pilot_image
 
 /obj/vehicle/sealed/mecha/modular
@@ -233,17 +256,26 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	var/list/flat_pilot_cache
 
 /**
- * `pilot` facing `facing`, flattened into one icon. Cached until they look different or face another
- * way, since flattening a person is slow.
+ * `pilot` facing `facing`, flattened into one icon. With a `mask_state`, they're drawn at `offsets`
+ * on a canvas the size of the exosuit's sprite and cut to its cockpit; without, the icon is the
+ * pilot alone. Cached until they look different, face another way or the cockpit changes, since
+ * flattening a person is slow.
  */
-/obj/vehicle/sealed/mecha/modular/proc/get_flat_pilot_icon(mob/living/pilot, facing)
+/obj/vehicle/sealed/mecha/modular/proc/get_flat_pilot_icon(mob/living/pilot, facing, mask_state, list/offsets)
 	var/pilot_ref = REF(pilot)
-	var/look = REF(pilot.appearance)
+	var/look = "[REF(pilot.appearance)]-[facing]-[mask_state]-[offsets?[1]]-[offsets?[2]]"
 	var/list/cached = LAZYACCESS(flat_pilot_cache, pilot_ref)
-	if(cached && cached[1] == look && cached[2] == facing)
-		return cached[3]
+	if(cached && cached[1] == look)
+		return cached[2]
 	var/icon/flat = modular_mech_flatten(pilot, facing)
-	LAZYSET(flat_pilot_cache, pilot_ref, list(look, facing, flat))
+	if(mask_state)
+		var/icon/mask = icon(body.on_mech_icon, mask_state, facing)
+		var/icon/canvas = icon('icons/blanks/32x32.dmi', "nothing")
+		canvas.Scale(mask.Width(), mask.Height())
+		canvas.Blend(flat, ICON_OVERLAY, offsets[1] + 1, offsets[2] + 1)
+		canvas.AddAlphaMask(mask)
+		flat = canvas
+	LAZYSET(flat_pilot_cache, pilot_ref, list(look, flat))
 	return flat
 
 /**
@@ -264,8 +296,9 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	var/y = offset_y + piece.pixel_y
 	for(var/image/under as anything in modular_mech_sorted_layers(piece.underlays, base_plane))
 		modular_mech_flatten_into(canvas, under, facing, piece_color, x, y, base_plane)
-	if(piece.icon && piece.icon_state && modular_mech_overlay_exists(piece.icon, piece.icon_state))
-		var/icon/sprite = icon(piece.icon, piece.icon_state, facing, 1)
+	var/state = modular_mech_drawn_state(piece.icon, piece.icon_state)
+	if(!isnull(state))
+		var/icon/sprite = icon(piece.icon, state, facing, 1)
 		if(istext(piece_color) && piece_color != "#ffffff" && piece_color != "#FFFFFF")
 			sprite.Blend(piece_color, ICON_MULTIPLY)
 		else if(islist(piece_color) && (length(piece_color) in list(9, 12, 16, 20)))
@@ -276,6 +309,22 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		canvas.Blend(sprite, ICON_OVERLAY, 1 + x, 1 + y)
 	for(var/image/over as anything in modular_mech_sorted_layers(piece.overlays, base_plane))
 		modular_mech_flatten_into(canvas, over, facing, piece_color, x, y, base_plane)
+
+/**
+ * The state BYOND actually draws for `icon_state` in `icon_file`: that state, or the unnamed one when
+ * it has no such state (a person's body is a generated icon with only an unnamed state, while their
+ * icon_state stays "body_m_s"), or null if neither exists. Reads the icon's own states each time:
+ * generated icons can share a file name with the icon they were made from.
+ */
+/proc/modular_mech_drawn_state(icon_file, icon_state)
+	if(!icon_file)
+		return null
+	var/list/states = icon_states(icon_file)
+	if(icon_state && (icon_state in states))
+		return icon_state
+	if("" in states)
+		return ""
+	return null
 
 /// `layers` (overlays or underlays) that draw with their parent, lowest layer first, ties in order.
 /proc/modular_mech_sorted_layers(list/layers, base_plane)

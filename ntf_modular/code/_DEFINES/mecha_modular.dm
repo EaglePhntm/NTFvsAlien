@@ -164,3 +164,41 @@
 /// Gravitational catapult modes (equipment/foundation_equipment.dm).
 #define MECH_CATAPULT_SINGLE "single"
 #define MECH_CATAPULT_AREA "area"
+
+/// Jumping and climbing (modular_jump.dm).
+/// Mass, in get_tow_mass() units, of an exosuit light enough to jump at its legs' full agility.
+#define MECH_JUMP_LIGHT_MASS 3500
+/// Jump potential needed to actually clear anything. Below it a jump is a hop on the spot.
+#define MECH_JUMP_MIN_POTENTIAL 1
+/// Jump potential needed to clear an obstacle and land beyond it in one go.
+#define MECH_JUMP_LONG_POTENTIAL 3
+/// Jump potential at which clearing an obstacle carries no risk of a fall.
+#define MECH_JUMP_SAFE_POTENTIAL 4
+/// Chance to fall, in percent, per point of jump potential short of MECH_JUMP_SAFE_POTENTIAL.
+#define MECH_JUMP_RISK_PER_POINT 12
+/// Strongest window (by max integrity) a jumping exosuit crashes through: a reinforced one.
+#define MECH_JUMP_WINDOW_BREAK_INTEGRITY 100
+/// Chance to fall after slamming into something too strong to crash through mid-jump.
+#define MECH_JUMP_SLAM_TOPPLE 60
+/// Damage the exosuit takes slamming into something mid-jump.
+#define MECH_JUMP_SLAM_DAMAGE 20
+/// Time between jumps.
+#define MECH_JUMP_COOLDOWN (2 SECONDS)
+/// Time in the air per tile of a jump.
+#define MECH_JUMP_STEP_TIME (0.25 SECONDS)
+/// Time spider legs take to crawl over an obstacle.
+#define MECH_CRAWL_TIME (1.5 SECONDS)
+/// Time other legs take to clamber over an obstacle.
+#define MECH_CLIMB_TIME (2.5 SECONDS)
+/// Chance, in percent, that other legs fail to clamber over an obstacle.
+#define MECH_CLIMB_FAIL_CHANCE 40
+/// Chance to fall when clambering fails.
+#define MECH_CLIMB_FAIL_TOPPLE 50
+/// Chance to fall even when clambering works.
+#define MECH_CLIMB_TOPPLE 15
+/// Cooldown between jumps.
+#define COOLDOWN_MECHA_JUMP "modular_mech_jump"
+/// Source for the pass flags a jumping or climbing exosuit gets.
+#define MECHA_JUMP_TRAIT "modular_mech_jump"
+/// Steps in a row that count as a full run-up.
+#define MECH_JUMP_MAX_MOMENTUM 3

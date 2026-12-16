@@ -1,0 +1,264 @@
+/*
+ * Jumping, crawling and clambering over low cover.
+ *
+ * The pilot's jump key does what the legs allow:
+ * - Light and combat legs jump. How well is their jump potential: the legs' agility, cut down by the
+ *   exosuit's weight, and by how fast it's going (a standing jump has less in it than one off a
+ *   run-up). Enough of it clears tables, window frames, railings and other low cover; with plenty
+ *   it clears an obstacle and lands beyond it, with less the exosuit hops up onto it and steps off
+ *   after. Short of a safe jump, each obstacle cleared risks a fall on landing. A jumping exosuit
+ *   crashes through windows up to a reinforced one; anything stronger stops it dead, and may
+ *   knock it over.
+ * - Spider legs can't jump, but crawl over low cover on the same terms. With auto crawl on (in the
+ *   settings), walking into low cover crawls over it.
+ * - Other legs only manage a hop on the spot. Facing low cover, the jump key clambers over it
+ *   instead: slow, and it fails often, sometimes ending with the exosuit on its side.
+ */
+
+/obj/item/mech_part/legs
+	/// How well these legs jump. Zero: they can't, beyond a hop on the spot (they clamber instead).
+	var/jump_agility = 0
+	/// Crawls over low cover instead of jumping (spider legs), with jump_agility as its agility.
+	var/crawls = FALSE
+
+/obj/vehicle/sealed/mecha/modular
+	/// In the air.
+	var/jumping = FALSE
+	/// Crawling or clambering over something.
+	var/climbing = FALSE
+	/// Steps taken in a row in the same direction, up to MECH_JUMP_MAX_MOMENTUM.
+	var/momentum = 0
+	/// When the last step was taken.
+	var/last_step_time = 0
+	/// Direction of the last step.
+	var/last_step_dir = 0
+	/// Spider legs crawl over low cover they walk into.
+	var/auto_crawl = TRUE
+
+/obj/vehicle/sealed/mecha/modular/add_occupant(mob/M, control_flags)
+	. = ..()
+	if(.)
+		RegisterSignal(M, COMSIG_KB_LIVING_JUMP_DOWN, PROC_REF(on_pilot_jump), override = TRUE)
+
+/obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
+	UnregisterSignal(M, COMSIG_KB_LIVING_JUMP_DOWN)
+	return ..()
+
+/obj/vehicle/sealed/mecha/modular/proc/on_pilot_jump(mob/living/pilot)
+	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(try_jump), pilot)
+
+// Steps build up a run-up; nothing moves the exosuit by hand while it's in the air or climbing.
+/obj/vehicle/sealed/mecha/modular/vehicle_move(mob/living/user, direction, forcerotate = FALSE)
+	if(jumping || climbing)
+		return FALSE
+	var/atom/old_loc = loc
+	. = ..()
+	if(loc == old_loc)
+		return
+	var/in_stride = (direction == last_step_dir) && (world.time - last_step_time <= move_delay * 2 + 2)
+	momentum = in_stride ? min(momentum + 1, MECH_JUMP_MAX_MOMENTUM) : 1
+	last_step_time = world.time
+	last_step_dir = direction
+
+// Spider legs with auto crawl on crawl over low cover they walk into.
+/obj/vehicle/sealed/mecha/modular/Bump(atom/obstacle)
+	if(auto_crawl && !jumping && !climbing && ismovable(obstacle) && is_low_cover(obstacle) && get_crawling_legs())
+		var/list/drivers = return_drivers()
+		if(length(drivers))
+			INVOKE_ASYNC(src, PROC_REF(climb_over_cover), drivers[1], get_turf(obstacle))
+			return
+	return ..()
+
+/// TRUE for cover low enough to jump, crawl or clamber over: tables, window frames, railings.
+/proc/is_low_cover(atom/movable/thing)
+	return thing.density && thing.is_jumpable()
+
+/// The low cover on `target` blocking the way, or null.
+/obj/vehicle/sealed/mecha/modular/proc/get_low_cover(turf/target)
+	for(var/atom/movable/thing in target)
+		if(is_low_cover(thing))
+			return thing
+
+/// The working legs, if they're spider legs (they crawl), or null.
+/obj/vehicle/sealed/mecha/modular/proc/get_crawling_legs()
+	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
+		if(leg.crawls && leg.is_functional())
+			return leg
+
+/**
+ * How well the exosuit can jump (or crawl) right now: the worst working leg's agility, scaled by
+ * the exosuit's weight and, unless crawling, its run-up. Light legs on a light exosuit at full tilt
+ * come to about 4.5; at a standstill, or on a mid-weight exosuit, nearer 3; combat legs, 1 to 2.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/get_jump_potential(crawling = FALSE)
+	if(get_working_leg_sides() < 2)
+		return 0
+	var/agility = INFINITY
+	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
+		agility = min(agility, leg.jump_agility)
+	if(!agility || agility == INFINITY)
+		return 0
+	var/weight = clamp(MECH_JUMP_LIGHT_MASS / max(get_tow_mass(), 1), 0.3, 1.2)
+	if(crawling)
+		return agility * weight
+	// A run-up counts only while it's still going.
+	var/stride = (world.time - last_step_time <= move_delay * 2 + 2) ? momentum : 0
+	var/run_up = 0.7 + 0.1 * stride
+	return agility * weight * run_up
+
+/// Chance, in percent, of a fall clearing one obstacle at `potential`.
+/proc/mech_jump_risk(potential)
+	return max(0, (MECH_JUMP_SAFE_POTENTIAL - potential) * MECH_JUMP_RISK_PER_POINT)
+
+/// The jump key: a jump, a hop on the spot, or a clamber over the low cover ahead, by the legs.
+/obj/vehicle/sealed/mecha/modular/proc/try_jump(mob/living/pilot)
+	if(jumping || climbing || flipped || power != MECH_POWER_ON || !(pilot in occupants) || pilot.stat != CONSCIOUS)
+		return FALSE
+	if(TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_JUMP))
+		return FALSE
+	if(get_working_leg_sides() < 2)
+		balloon_alert(pilot, "legs can't take it")
+		return FALSE
+	var/turf/ahead = get_step(src, dir)
+	if(get_crawling_legs())
+		if(ahead && get_low_cover(ahead))
+			return climb_over_cover(pilot, ahead)
+		balloon_alert(pilot, "spider legs can't jump")
+		return FALSE
+	var/potential = get_jump_potential()
+	if(potential < MECH_JUMP_MIN_POTENTIAL)
+		if(ahead && get_low_cover(ahead))
+			return climb_over_cover(pilot, ahead)
+		hop()
+		return TRUE
+	return jump(potential)
+
+/// A hop on the spot: all the jump some legs have in them.
+/obj/vehicle/sealed/mecha/modular/proc/hop()
+	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_JUMP, MECH_JUMP_COOLDOWN)
+	playsound(src, 'sound/mecha/mechstep.ogg', 50, TRUE)
+	animate(src, pixel_z = pixel_z + 4, time = 0.15 SECONDS, easing = CIRCULAR_EASING|EASE_OUT, flags = ANIMATION_PARALLEL)
+	animate(pixel_z = pixel_z, time = 0.15 SECONDS, easing = CIRCULAR_EASING|EASE_IN)
+
+/**
+ * Jumps forward with `potential`: two tiles with a long jump, one otherwise, clearing low cover on
+ * the way. Ends early against anything it can't get past.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/jump(potential)
+	var/reach = potential >= MECH_JUMP_LONG_POTENTIAL ? 2 : 1
+	var/height = 6 + 3 * reach
+	var/air_time = MECH_JUMP_STEP_TIME * (reach + 1)
+	jumping = TRUE
+	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_JUMP, MECH_JUMP_COOLDOWN)
+	visible_message(span_warning("[src] leaps forward!"))
+	playsound(src, 'sound/mecha/powerloader_step.ogg', 60, TRUE)
+	add_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
+	var/base_z = pixel_z
+	animate(src, pixel_z = base_z + height, time = air_time / 2, easing = CIRCULAR_EASING|EASE_OUT, flags = ANIMATION_PARALLEL)
+	animate(pixel_z = base_z, time = air_time / 2, easing = CIRCULAR_EASING|EASE_IN)
+	var/cleared = 0
+	var/slammed = FALSE
+	for(var/i in 1 to reach)
+		sleep(MECH_JUMP_STEP_TIME)
+		if(QDELETED(src) || flipped)
+			break
+		var/turf/next = get_step(src, dir)
+		if(!next)
+			break
+		if(!jump_through_windows(next))
+			slammed = TRUE
+			break
+		var/had_cover = !!get_low_cover(next)
+		var/turf/before = loc
+		Move(next, dir)
+		if(loc == before)
+			break
+		if(had_cover)
+			cleared++
+	sleep(MECH_JUMP_STEP_TIME)
+	remove_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
+	jumping = FALSE
+	if(QDELETED(src))
+		return TRUE
+	pixel_z = base_z
+	momentum = 0
+	playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
+	if(slammed)
+		return TRUE
+	// A clumsy jump can come down badly on whatever it cleared.
+	for(var/i in 1 to cleared)
+		if(try_topple(mech_jump_risk(potential), "lands badly", MECH_FLIP_FRONT))
+			break
+	return TRUE
+
+/**
+ * Before a jump carries the exosuit onto `next`: crashes through the windows in the way, if they're
+ * no stronger than a reinforced window. Anything stronger stops the jump: the exosuit slams into it,
+ * and may go over. Returns FALSE if the jump stops here.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/jump_through_windows(turf/next)
+	var/list/obj/structure/window/in_the_way = list()
+	var/travel = get_dir(loc, next)
+	for(var/obj/structure/window/window in next)
+		if(window.density && (window.is_full_window() || window.dir == REVERSE_DIR(travel)))
+			in_the_way += window
+	for(var/obj/structure/window/window in loc)
+		if(window.density && !window.is_full_window() && window.dir == travel)
+			in_the_way += window
+	for(var/obj/structure/window/window as anything in in_the_way)
+		if(window.max_integrity > MECH_JUMP_WINDOW_BREAK_INTEGRITY || (window.resistance_flags & (INDESTRUCTIBLE|UNACIDABLE)))
+			slam_into(window)
+			return FALSE
+		visible_message(span_danger("[src] crashes through [window]!"))
+		window.deconstruct(FALSE)
+	// Walls and anything else solid stop the jump too.
+	if(next.density)
+		slam_into(next)
+		return FALSE
+	return TRUE
+
+/// Slams into `obstacle` mid-jump.
+/obj/vehicle/sealed/mecha/modular/proc/slam_into(atom/obstacle)
+	visible_message(span_danger("[src] slams into [obstacle]!"))
+	playsound(src, 'sound/effects/metal_crash.ogg', 70, TRUE)
+	take_damage(MECH_JUMP_SLAM_DAMAGE, BRUTE, MELEE)
+	try_topple(MECH_JUMP_SLAM_TOPPLE, "slams into [obstacle]", MECH_FLIP_BACK)
+
+/**
+ * Crawls (spider legs) or clambers (everything else) over the low cover on `target`. Crawling goes
+ * by the same jump potential as a jump, and risks a fall the same way. Clambering is slow, fails
+ * often and can end with the exosuit on its side.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/climb_over_cover(mob/living/pilot, turf/target)
+	if(jumping || climbing || flipped || power != MECH_POWER_ON || !target)
+		return FALSE
+	var/atom/movable/cover = get_low_cover(target)
+	if(!cover || get_dist(src, target) != 1)
+		return FALSE
+	var/crawling = !!get_crawling_legs()
+	if(crawling && get_jump_potential(TRUE) < MECH_JUMP_MIN_POTENTIAL)
+		balloon_alert(pilot, "too heavy to crawl over")
+		return FALSE
+	climbing = TRUE
+	setDir(get_dir(src, target))
+	visible_message(span_notice("[src] starts to [crawling ? "crawl" : "clamber"] over [cover]."))
+	var/done = do_after(pilot, crawling ? MECH_CRAWL_TIME : MECH_CLIMB_TIME, NONE, src, BUSY_ICON_GENERIC, extra_checks = CALLBACK(src, PROC_REF(can_keep_climbing), pilot, target))
+	climbing = FALSE
+	if(!done)
+		return FALSE
+	if(!crawling && prob(MECH_CLIMB_FAIL_CHANCE))
+		visible_message(span_warning("[src] can't get a footing on [cover]!"))
+		try_topple(MECH_CLIMB_FAIL_TOPPLE, "loses its footing on [cover]", MECH_FLIP_BACK)
+		return FALSE
+	add_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
+	Move(target, get_dir(src, target))
+	remove_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
+	if(loc != target)
+		return FALSE
+	playsound(src, 'sound/mecha/mechstep.ogg', 50, TRUE)
+	try_topple(crawling ? mech_jump_risk(get_jump_potential(TRUE)) : MECH_CLIMB_TOPPLE, "topples off [cover]", MECH_FLIP_FRONT)
+	return TRUE
+
+/obj/vehicle/sealed/mecha/modular/proc/can_keep_climbing(mob/living/pilot, turf/target)
+	return !flipped && power == MECH_POWER_ON && (pilot in occupants) && get_dist(src, target) == 1 && get_low_cover(target)

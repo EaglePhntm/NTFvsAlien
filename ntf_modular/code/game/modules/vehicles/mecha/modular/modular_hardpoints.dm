@@ -436,6 +436,8 @@ GLOBAL_LIST_EMPTY(modular_mech_overlay_state_cache)
 	var/key = "[icon_file]"
 	var/list/states = GLOB.modular_mech_overlay_state_cache[key]
 	if(!states)
-		states = icon_states(icon_file)
+		states = list()
+		for(var/existing in icon_states(icon_file))
+			states[existing] = TRUE
 		GLOB.modular_mech_overlay_state_cache[key] = states
-	return state in states
+	return states[state]

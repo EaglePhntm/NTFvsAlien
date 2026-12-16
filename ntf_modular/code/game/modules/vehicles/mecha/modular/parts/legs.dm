@@ -97,6 +97,7 @@
 	max_fall_damage = 0
 	turn_sound = 'sound/mecha/mechmove01.ogg'
 	stability = 20
+	jump_agility = 4
 	footprint = 1
 
 /obj/item/mech_part/legs/heavy
@@ -124,6 +125,7 @@
 	power_use = 10
 	turn_sound = 'sound/mecha/mechmove03.ogg'
 	stability = 40
+	jump_agility = 3
 	footprint = 2
 
 /*
@@ -145,6 +147,8 @@
 	allow_diagonal = TRUE
 	turn_sound = 'sound/mecha/mechmove03.ogg'
 	stability = 70
+	jump_agility = 3
+	crawls = TRUE
 	footprint = 3
 	tow_traction = 1.5
 	tow_braced = TRUE
