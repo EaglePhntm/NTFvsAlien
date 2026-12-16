@@ -50,7 +50,7 @@ endmap
 map icy_caves
         minplayers 1
 #SECTOR_ALPHA_ONLY
-	disabled
+	default
 endmap
 
 map research_outpost
@@ -215,5 +215,4 @@ map gleichseitig_16_flashpoints_winter
 endmap
 map sector_alpha
 	minplayers 0
-	default
 endmap

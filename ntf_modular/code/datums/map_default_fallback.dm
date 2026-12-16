@@ -22,7 +22,12 @@
 /datum/controller/subsystem/mapping/Initialize()
 	if(!initialized)
 		use_config_default_maps(configs)
+		if(length(GLOB.fresh_start_map_types))
+			fresh_start_map_vote()
 	return ..()
+
+/// Map types that had no next-map file this boot: a fresh server (see fresh_start_map_vote.dm).
+GLOBAL_LIST_EMPTY(fresh_start_map_types)
 
 /// Swaps each hard-coded fallback in `map_configs` for the config's `default` map of that type, if it has one.
 /proc/use_config_default_maps(list/map_configs)
@@ -32,6 +37,7 @@
 		var/datum/map_config/current = map_configs[maptype]
 		if(!current?.builtin_fallback)
 			continue
+		GLOB.fresh_start_map_types |= maptype
 		var/datum/map_config/default_map = global.config?.defaultmaps?[maptype]
 		if(!default_map || default_map.defaulted)
 			continue
