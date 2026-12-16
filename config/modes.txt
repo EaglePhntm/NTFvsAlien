@@ -2,7 +2,7 @@
 
 mode Crash
 	requiredplayers 4
-	votable 0
+	votable 1
 endmode
 
 mode Nuclear War
@@ -46,7 +46,7 @@ endmode
 
 mode Colony Fall
 	requiredplayers 8
-	votable 0
+	votable 1
 endmode
 
 mode Prison Fall
@@ -101,7 +101,7 @@ endmode
 
 mode Secret of Life - Classic
 	requiredplayers 0
-	votable 0
+	votable 1
 endmode
 
 mode Secret of Life - NTF vs Cult
@@ -111,5 +111,5 @@ endmode
 
 mode Encounter
 	requiredplayers 4
-	votable 0
+	votable 1
 endmode

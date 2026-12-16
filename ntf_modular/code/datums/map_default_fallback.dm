@@ -8,6 +8,10 @@
 //
 // SSmapping reads the next-map files in PreInit, before the config is loaded, so the swap happens in
 // SSmapping's Initialize, once the config's defaults are known.
+//
+// The rule this adds up to: every round is the default maps unless players voted for others at the end of the
+// round before. The saved next-map files are used once and deleted (consume_next_map_files), and a map vote
+// with no votes picks the default (fresh_start_map_vote.dm).
 
 /// Set when this config is the hard-coded fallback, loaded because the next-map file was missing.
 /datum/map_config/var/builtin_fallback = FALSE
@@ -22,12 +26,23 @@
 /datum/controller/subsystem/mapping/Initialize()
 	if(!initialized)
 		use_config_default_maps(configs)
-		if(length(GLOB.fresh_start_map_types))
-			fresh_start_map_vote()
+		consume_next_map_files()
 	return ..()
 
-/// Map types that had no next-map file this boot: a fresh server (see fresh_start_map_vote.dm).
-GLOBAL_LIST_EMPTY(fresh_start_map_types)
+/**
+ * The saved next maps (data/next_map.json, next_ship.json) are for one round only. Once this round has loaded
+ * them they're deleted, so the round after goes back to the default maps unless a map vote (or an admin) picks
+ * others. Without this, a round that ended with no map vote (an admin restart, a crash) kept the old map forever.
+ */
+/proc/consume_next_map_files()
+#ifndef UNIT_TESTS
+	for(var/maptype in list(GROUND_MAP, SHIP_MAP))
+		var/filename = MAP_TO_FILENAME[maptype]
+		if(!fexists(filename))
+			continue
+		fdel(filename)
+		log_world("Loaded [filename] for this round and removed it: the next round uses the default map unless a vote picks another.")
+#endif
 
 /// Swaps each hard-coded fallback in `map_configs` for the config's `default` map of that type, if it has one.
 /proc/use_config_default_maps(list/map_configs)
@@ -37,7 +52,6 @@ GLOBAL_LIST_EMPTY(fresh_start_map_types)
 		var/datum/map_config/current = map_configs[maptype]
 		if(!current?.builtin_fallback)
 			continue
-		GLOB.fresh_start_map_types |= maptype
 		var/datum/map_config/default_map = global.config?.defaultmaps?[maptype]
 		if(!default_map || default_map.defaulted)
 			continue
