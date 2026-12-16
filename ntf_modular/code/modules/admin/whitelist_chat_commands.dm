@@ -1,6 +1,7 @@
 // Discord (TGS chat) admin commands and extras for the USEWHITELIST connection whitelist:
 //   whitelist <ckey>          adds them to config/whitelist.txt and the loaded list (works at once, survives a restart)
 //   unwhitelist <ckey>        takes them off
+//   checkwhitelist [ckey]     whether they can get past the whitelist and why (no argument: how many are listed)
 //   whitelist_admins [on|off] whether admins must be on the whitelist too (no argument: show the setting)
 //   kick <ckey> [reason]      disconnects a player
 // Like the other admin chat commands, they only work from a TGS admin channel. With SECURE_CHAT_COMMANDS on in config.txt
@@ -113,6 +114,44 @@
 	log_admin("[sender.friendly_name] removed [target_ckey] from the whitelist via chat command.")
 	message_admins("[sender.friendly_name] removed [target_ckey] from the whitelist via chat command.")
 	return new /datum/tgs_message_content("Removed `[target_ckey]` from the whitelist. If they're connected right now they stay on until they leave.[whitelist_off_note()]")
+
+
+/datum/tgs_chat_command/validated/checkwhitelist
+	name = "checkwhitelist"
+	help_text = "Shows whether a ckey can get past the whitelist, and why. Usage: checkwhitelist <ckey>"
+	required_rights = R_ADMIN
+
+/datum/tgs_chat_command/validated/checkwhitelist/Validated_Run(datum/tgs_chat_user/sender, params)
+	var/target_ckey = ckey(params)
+	if(!target_ckey)
+		var/count = 0
+		for(var/line in file2list(WHITELISTFILE))
+			if(line && !findtextEx(line, "#", 1, 2) && ckey(line))
+				count++
+		return new /datum/tgs_message_content("[count] ckey(s) on the whitelist.[whitelist_off_note()]\nUsage: checkwhitelist <ckey>")
+
+	var/listed = whitelist_file_has(target_ckey)
+	var/admin = GLOB.admin_datums[target_ckey] || GLOB.deadmins[target_ckey]
+	var/list/reply = list()
+	reply += "`[target_ckey]` is [listed ? "**on** the whitelist" : "**not** on the whitelist"][admin ? ", and is an admin" : ""]."
+
+	var/verdict
+	if(!CONFIG_GET(flag/usewhitelist))
+		verdict = "can connect (the whitelist is off)"
+	else if(check_whitelist(target_ckey))
+		verdict = "can connect"
+	else if(admin && !CONFIG_GET(flag/whitelist_admins))
+		verdict = "can connect (admins bypass the whitelist)"
+	else if(admin)
+		verdict = "will be refused (admins have to be whitelisted: WHITELIST_ADMINS is on)"
+	else
+		verdict = "will be refused"
+	reply += "They [verdict]."
+	if(GLOB.directory[target_ckey])
+		reply += "They're connected right now."
+	if(listed && CONFIG_GET(flag/usewhitelist) && !check_whitelist(target_ckey))
+		reply += "Their line in whitelist.txt hasn't been loaded yet: use Reload Whitelist in game, or `whitelist [target_ckey]`."
+	return new /datum/tgs_message_content(jointext(reply, "\n"))
 
 
 /datum/tgs_chat_command/validated/whitelist_admins
