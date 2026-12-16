@@ -8,12 +8,12 @@
 GLOBAL_LIST_EMPTY(swarm_drone_claims)
 
 /// Chance a natural swarm is friendly to one human faction instead of hostile to all.
-#define SWARM_FRIENDLY_CHANCE 30
+#define SWARM_FRIENDLY_CHANCE 10
 
 /datum/round_event_control/colony_disaster/drone_swarm
 	name = "Drone swarm"
 	typepath = /datum/round_event/drone_swarm
-	earliest_start = 25 MINUTES
+	earliest_start = 45 MINUTES
 	/// Set by an admin forcing the event: the factions the swarm leaves alone. An empty list is a fully hostile swarm.
 	var/list/admin_friendly_factions
 
@@ -88,8 +88,8 @@ GLOBAL_LIST_EMPTY(swarm_drone_claims)
 	if(length(friendly_factions))
 		colony_disaster_radio(friendly_factions, "Drone Control", "Friendly strike drone swarm entering the AO, IFF keyed to our forces. It will dive on hostiles and xenomorphs caught in the open. Keep clear of its targets, and don't shoot our drones.")
 	if(length(hostile_factions))
-		colony_disaster_radio(hostile_factions, "Sensor Network", "Warning: [length(friendly_factions) ? "hostile" : "unidentified"] drone swarm detected over the AO, about [length(drones)] contacts. They dive at anything in the open and detonate. Get under a roof or shoot them down.")
-	colony_disaster_hive_message("Buzzing metal things fill the sky. They dive at sisters caught in the open and burst. Stay under the roof of the hive or tear them down.")
+		colony_disaster_radio(hostile_factions, "Sensor Network", "Warning: [length(friendly_factions) ? "hostile" : "unidentified"] approximately [length(drones)] low-altitude aerial contacts detected on passover with AO. Seek shelter.")
+	colony_disaster_hive_message("Buzzing metal things fill the sky. Stay under the roof of the hive or tear them down.")
 
 /// Time's up: the surviving drones fly off.
 /datum/round_event/drone_swarm/proc/recall()

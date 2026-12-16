@@ -4,6 +4,7 @@
 /datum/round_event_control/colony_disaster/artillery
 	name = "Artillery barrage"
 	typepath = /datum/round_event/colony_artillery
+	earliest_start = 30 MINUTES
 	/// Set by an admin forcing the event: the barrage centres here instead of on a random zone.
 	var/turf/admin_center
 
@@ -45,8 +46,8 @@
 		return
 	shell_count = clamp(10 + round(current_players / 5), 10, 24)
 	var/area/zone = get_area(center)
-	colony_disaster_radio(colony_disaster_human_factions(), "Sensor Network", "Incoming artillery! Counter-battery radar tracks shells inbound on [zone.name], impact in [warning_time / 10] seconds. Clear the area!")
-	colony_disaster_hive_message("The sky screams. Fire is about to rain on [zone.name]. Get the sisters out of there!", center)
+	colony_disaster_radio(colony_disaster_human_factions(), "Sensor Network", "Counter-battery RADAR detecting possible shells inbound to [zone.name], impact in [warning_time / 10] seconds. Seek shelter.")
+	colony_disaster_hive_message("The sky screams. Fire is about to rain on [zone.name].", center)
 	notify_ghosts("Artillery is about to shell [zone.name]!", source = center, action = NOTIFY_JUMP, header = "Artillery barrage")
 	addtimer(CALLBACK(src, PROC_REF(fire_shell)), warning_time)
 

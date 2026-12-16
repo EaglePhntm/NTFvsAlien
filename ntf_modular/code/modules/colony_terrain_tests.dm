@@ -54,34 +54,65 @@
 	var/turf/open/ground/grass/mapped = wet.ChangeTurf(/turf/open/ground/grass/grassy_mud)
 	TEST_ASSERT(mapped.mud_stage == 4, "mapped grassy mud started at stage [mapped.mud_stage]")
 
-	// Every weather state works, and clouds dim the daylight.
+	// Every TGMC weather the extras know, plus the colony's own events, dims the daylight while it's on.
 	var/datum/controller/subsystem/colony_weather/weather = SScolony_weather
 	var/list/old_levels = weather.ground_levels
 	weather.ground_levels = list(start.z)
 	var/area/test_area = get_area(start)
 	var/old_ceiling = test_area.ceiling
 	test_area.ceiling = CEILING_NONE
-	TEST_ASSERT(length(weather.states) == 5, "there are [length(weather.states)] weather states, not 5")
-	for(var/state_name in weather.states)
-		weather.set_weather(state_name)
-		TEST_ASSERT(weather.current?.name == state_name, "couldn't set the weather to [state_name]")
-		weather.update_viewers()
-		var/list/light = SSdaylight.get_phase_light_state()
-		TEST_ASSERT(islist(light) && isnum(light["intensity"]), "the daylight hook broke under [state_name]")
-	weather.set_weather("Clear")
+	weather.apply_effects(null, TRUE)
 	var/clear_light = SSdaylight.get_phase_light_state()["intensity"]
-	weather.set_weather("Thunderstorm")
-	var/storm_light = SSdaylight.get_phase_light_state()["intensity"]
-	TEST_ASSERT(storm_light < clear_light || clear_light <= 0, "a storm ([storm_light]) isn't darker than a clear sky ([clear_light])")
+	TEST_ASSERT(weather.light_multiplier == 1 && weather.fog_alpha == 0 && GLOB.mud_wear_multiplier == 1, "a clear sky still has weather effects")
+	for(var/weather_type in weather.effects_by_type)
+		var/datum/weather/test_weather = new weather_type(list(start.z))
+		test_weather.stage = MAIN_STAGE
+		TEST_ASSERT(weather.effects_by_type_of(test_weather) == weather.effects_by_type[weather_type], "[weather_type] got another weather's effects")
+		weather.apply_effects(test_weather, TRUE)
+		weather.update_viewers()
+		var/light = SSdaylight.get_phase_light_state()["intensity"]
+		TEST_ASSERT(light < clear_light || clear_light <= 0, "[weather_type] doesn't dim the daylight ([light] vs [clear_light])")
+		test_weather.stage = STARTUP_STAGE
+		weather.apply_effects(test_weather)
+		TEST_ASSERT(weather.strength == 0.5, "[weather_type] isn't at half strength while it gathers")
+		qdel(test_weather)
+	// Rain makes mud, and the thunderstorm brings thunder.
+	var/datum/weather/storm = new /datum/weather/acid_rain/harmless/colony_storm(list(start.z))
+	storm.stage = MAIN_STAGE
+	weather.apply_effects(storm, TRUE)
 	TEST_ASSERT(GLOB.mud_wear_multiplier > 1, "a storm doesn't make mud wear faster")
+	TEST_ASSERT(weather.effects_by_type_of(storm).thunder_min > 0, "the thunderstorm has no thunder")
+	// With two weathers going at once, the extras follow the darker one, whichever comes first.
+	var/datum/weather/overcast = new /datum/weather/colony_sky/overcast(list(start.z))
+	overcast.stage = MAIN_STAGE
+	SSweather.processing.Insert(1, overcast)
+	SSweather.processing += storm
+	weather.update_active()
+	TEST_ASSERT(weather.active == storm, "with overcast and a storm both on, the extras follow [weather.active?.name]")
+	SSweather.processing -= overcast
+	SSweather.processing -= storm
+	weather.update_active()
+	TEST_ASSERT(isnull(weather.active), "the extras still follow a weather that's gone")
+	qdel(overcast)
+	qdel(storm)
+	// The colony's own events only go on maps that ask for them, so TGMC's maps keep their usual weather.
+	for(var/datum/weather/colony_type AS in list(/datum/weather/acid_rain/harmless/colony_storm, /datum/weather/colony_sky/fog, /datum/weather/colony_sky/overcast))
+		TEST_ASSERT(initial(colony_type.target_trait) == "weather_colony", "[colony_type] would run on maps that didn't ask for it")
 
 	// Lightning hurts whoever it hits.
 	var/burn_before = walker.getFireLoss()
 	weather.lightning_strike(start)
 	TEST_ASSERT(walker.getFireLoss() > burn_before, "lightning didn't burn the person it hit")
-	weather.thunder()
+	weather.thunder(FALSE)
 
-	weather.set_weather("Clear", FALSE)
+	// Out of a test the light eases toward the weather rather than jumping.
+	weather.apply_effects(null, TRUE)
+	var/datum/weather/easing_storm = new /datum/weather/acid_rain/harmless/colony_storm(list(start.z))
+	easing_storm.stage = MAIN_STAGE
+	weather.apply_effects(easing_storm)
+	TEST_ASSERT(weather.light_multiplier > weather.target_light_multiplier && weather.light_multiplier < 1, "the storm's dimming didn't ease in ([weather.light_multiplier] toward [weather.target_light_multiplier])")
+	weather.apply_effects(null, TRUE)
+	qdel(easing_storm)
 	weather.ground_levels = old_levels
 	test_area.ceiling = old_ceiling
 	mapped.ChangeTurf(old_wet_type)
