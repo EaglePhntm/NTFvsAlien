@@ -336,30 +336,60 @@
 			mob_exit(occupant)
 
 /*
- * Burst fire. NTF's burst-firing mech guns fire full auto on modular exosuits instead, at about the
- * same average rate of fire. The exosuit's settings menu can switch them back to bursts
- * (see burst_weapons_full_auto in modular_settings.dm). Taken off, a gun bursts again.
+ * Full auto or bursts, from the exosuit's settings (see burst_weapons_full_auto in
+ * modular_settings.dm). Full auto: every gun that isn't single-shot fires full auto, burst guns at
+ * about the same average rate as their bursts. Bursts: burst guns fire their own bursts, full-auto
+ * guns MECH_BURST_SHOTS at a time, at their own rate, then pause as long as a burst takes. Taken off,
+ * a gun fires its own way again. Single-shot guns are never changed.
  */
 
 /// TRUE if this gun bursts by default.
 /obj/item/mecha_parts/mecha_equipment/weapon/proc/is_burst_weapon()
 	return initial(fire_mode) == GUN_FIREMODE_BURSTFIRE || initial(fire_mode) == GUN_FIREMODE_AUTOBURST
 
-/// Switches a burst gun to full auto (TRUE) or back to its own bursts (FALSE).
+/// Sets the gun to full auto (TRUE), bursts (FALSE), or its own way of firing (null). Returns TRUE
+/// if it changed.
 /obj/item/mecha_parts/mecha_equipment/weapon/proc/set_full_auto(full_auto)
-	if(!is_burst_weapon())
+	if(initial(fire_mode) == GUN_FIREMODE_SEMIAUTO)
 		return FALSE
-	var/new_mode = full_auto ? GUN_FIREMODE_AUTOMATIC : initial(fire_mode)
-	if(fire_mode == new_mode)
+	var/new_mode = initial(fire_mode)
+	var/shots = initial(burst_amount)
+	var/shot_delay = initial(projectile_burst_delay)
+	var/auto_delay = initial(projectile_delay)
+	var/burst_pause = initial(projectile_delay)
+	if(full_auto)
+		new_mode = GUN_FIREMODE_AUTOMATIC
+		if(is_burst_weapon())
+			// One shot every (burst + pause) / shots: the same rounds per second as bursting.
+			auto_delay = max(shot_delay, round((auto_delay + (shots - 1) * shot_delay) / max(shots, 1), 0.05 SECONDS))
+	else if(!isnull(full_auto) && !is_burst_weapon())
+		new_mode = GUN_FIREMODE_AUTOBURST
+		shots = MECH_BURST_SHOTS
+		shot_delay = initial(projectile_delay)
+		burst_pause = initial(projectile_delay) * MECH_BURST_SHOTS
+	if(fire_mode == new_mode && burst_amount == shots)
 		return FALSE
 	if(current_firer) // Mid-burst: stop first.
 		reset_fire()
 	fire_mode = new_mode
+	burst_amount = shots
+	projectile_burst_delay = shot_delay
 	SEND_SIGNAL(src, COMSIG_GUN_FIRE_MODE_TOGGLE, new_mode)
-	// One shot every (burst + pause) / shots: the same rounds per second as bursting.
-	var/auto_delay = max(projectile_burst_delay, round((projectile_delay + (burst_amount - 1) * projectile_burst_delay) / max(burst_amount, 1), 0.05 SECONDS))
-	SEND_SIGNAL(src, COMSIG_GUN_AUTOFIREDELAY_MODIFIED, full_auto ? auto_delay : projectile_delay)
+	SEND_SIGNAL(src, COMSIG_GUN_AUTOFIREDELAY_MODIFIED, auto_delay)
+	SEND_SIGNAL(src, COMSIG_GUN_BURST_SHOTS_TO_FIRE_MODIFIED, shots)
+	SEND_SIGNAL(src, COMSIG_GUN_BURST_SHOT_DELAY_MODIFIED, shot_delay)
+	SEND_SIGNAL(src, COMSIG_GUN_AUTO_BURST_SHOT_DELAY_MODIFIED, burst_pause)
 	return TRUE
+
+/*
+ * Reloading. NTF's ballistic mech guns start reloading themselves the moment they run dry. On
+ * modular exosuits that's left to the auto-reload setting (see auto_reload_weapons()), and to the
+ * pilot's reload buttons and hotkeys.
+ */
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/attempt_rearm(mob/living/user)
+	if(istype(chassis, /obj/vehicle/sealed/mecha/modular))
+		return FALSE
+	return ..()
 
 /*
  * Exosuits are solid to xenos. NTF lets a xeno on help intent swap places with any mech it bumps,
