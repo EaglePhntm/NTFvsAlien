@@ -31,7 +31,7 @@
 
 
 /datum/keybinding/living/look_up
-	hotkey_keys = list("L")
+	hotkey_keys = list("ShiftF")
 	name = "look up"
 	full_name = "Look Up"
 	description = "Look up at the next z-level.  Only works if directly below open space."
@@ -56,7 +56,7 @@
 	return TRUE
 
 /datum/keybinding/living/look_down
-	hotkey_keys = list(";")
+	hotkey_keys = list("ShiftC")
 	name = "look down"
 	full_name = "Look Down"
 	description = "Look down at the previous z-level.  Only works if directly above open space."
