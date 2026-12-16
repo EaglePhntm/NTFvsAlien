@@ -653,6 +653,8 @@
 		return
 	holder.icon_state = ""
 	holder.overlays.Cut()
+	var/static/list/job_hud_states = icon_states('icons/mob/hud/job.dmi')
+	var/static/list/modular_job_hud_states = icon_states('ntf_modular/icons/mob/hud/job.dmi')
 
 	if(assigned_squad)
 		var/squad_color = assigned_squad.color
@@ -661,14 +663,14 @@
 			var/image/IMG = image('icons/mob/hud/job.dmi', src, "")
 			IMG.color = squad_color
 			holder.overlays += IMG
-			holder.overlays += image('icons/mob/hud/job.dmi', src, "[rank]")
-			if(assigned_squad?.squad_leader == src)
-				holder.overlays += image('icons/mob/hud/job.dmi', src, "leader_trim")
-			//paste our modular shit over it if it is available fuck it.
-			var/image/IMGover = image('ntf_modular/icons/mob/hud/job.dmi', src, "")
-			IMGover.color = squad_color
-			holder.overlays += IMGover
-			holder.overlays += image('icons/mob/hud/job.dmi', src, "[rank]")
+			if("" in modular_job_hud_states)
+				var/image/IMGover = image('ntf_modular/icons/mob/hud/job.dmi', src, "")
+				IMGover.color = squad_color
+				holder.overlays += IMGover
+			if(rank in modular_job_hud_states)
+				holder.overlays += image('ntf_modular/icons/mob/hud/job.dmi', src, "[rank]")
+			else if(rank in job_hud_states)
+				holder.overlays += image('icons/mob/hud/job.dmi', src, "[rank]")
 			if(assigned_squad?.squad_leader == src)
 				holder.overlays += image('icons/mob/hud/job.dmi', src, "leader_trim")
 		var/fireteam = wear_id?.assigned_fireteam
@@ -678,7 +680,10 @@
 			holder.overlays += IMG2
 
 	else if(job.job_flags & JOB_FLAG_PROVIDES_SQUAD_HUD)
-		holder.overlays += image('icons/mob/hud/job.dmi', src, "[job.comm_title]")
+		if(job.comm_title in modular_job_hud_states)
+			holder.overlays += image('ntf_modular/icons/mob/hud/job.dmi', src, "[job.comm_title]")
+		else if(job.comm_title in job_hud_states)
+			holder.overlays += image('icons/mob/hud/job.dmi', src, "[job.comm_title]")
 
 	var/minutes = client?.get_exp_living(pure_numeric = TRUE)
 	if(client && minutes < SPROUT_MAX_MINUTES) // 10 hours in minutes

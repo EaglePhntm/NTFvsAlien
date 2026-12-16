@@ -270,7 +270,8 @@
 /datum/game_mode/infestation/secret_of_life/post_setup()
 	. = ..()
 	for(var/i in GLOB.xeno_resin_silo_turfs)
-		new /obj/structure/xeno/pherotower(i)
+		if(!spawn_xeno_shit)
+			new /obj/structure/xeno/pherotower(i)
 		if(prob(75))
 			new /mob/living/carbon/human/species/monkey(i)
 

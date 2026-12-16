@@ -47,7 +47,6 @@
 
 	DIRECT_OUTPUT(src, link(CONFIG_GET(string/rulesurl)))
 
-
 /client/verb/discord()
 	set name = "discord"
 	set hidden = TRUE

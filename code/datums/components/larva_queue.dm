@@ -9,16 +9,15 @@
 	var/list/positions = list()
 	/// Our queue action
 	var/datum/action/join_larva_queue/action = null
-	/// Hive we're queueing for
-	var/datum/hive_status/hive
+	/// Hives whose queue sizes can update the action display
+	var/list/tracked_hives = list()
 
-/datum/component/larva_queue/Initialize(datum/hive_status/hive)
+/datum/component/larva_queue/Initialize(datum/hive_status/initial_hive)
 	. = ..()
 	if (QDELETED(parent)) // Client disconnect fuckery
 		return COMPONENT_INCOMPATIBLE
-	if(!istype(hive))
+	if(!istype(initial_hive))
 		return COMPONENT_INCOMPATIBLE
-	src.hive = hive
 
 	var/client/client = parent
 	var/mob/double_check = client.mob // Clients always have a mob
@@ -27,14 +26,21 @@
 
 	waiter = client
 	action = new
-	action.HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	action.HS = initial_hive
 	add_queue_action()
-	RegisterSignal(hive, COMSIG_HIVE_LARVA_UPDATE, PROC_REF(update_button_maptext))
-	update_button_maptext(hive, LAZYLEN(hive.candidates))
+	for(var/hivenumber in GLOB.hive_datums)
+		var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
+		if(!istype(hive))
+			continue
+		RegisterSignal(hive, COMSIG_HIVE_LARVA_UPDATE, PROC_REF(update_button_maptext))
+		tracked_hives += hive
+	update_button_maptext(initial_hive, LAZYLEN(initial_hive.candidates))
 
 /datum/component/larva_queue/Destroy(force, silent)
-	UnregisterSignal(hive, COMSIG_HIVE_LARVA_UPDATE)
-	hive = null
+	for(var/datum/hive_status/hive as anything in tracked_hives)
+		if(!QDELETED(hive))
+			UnregisterSignal(hive, COMSIG_HIVE_LARVA_UPDATE)
+	tracked_hives.Cut()
 	return ..()
 
 /datum/component/larva_queue/RegisterWithParent()
@@ -42,6 +48,7 @@
 	RegisterSignal(parent, COMSIG_CLIENT_MOB_LOGOUT, PROC_REF(remove_queue_action))
 	RegisterSignal(parent, COMSIG_CLIENT_SET_LARVA_QUEUE_POSITION, PROC_REF(set_queue_position))
 	RegisterSignal(parent, COMSIG_CLIENT_GET_LARVA_QUEUE_POSITION, PROC_REF(get_queue_position))
+	update_button_maptext(action.HS, LAZYLEN(action.HS.candidates))
 
 /datum/component/larva_queue/UnregisterFromParent()
 	UnregisterSignal(parent, list(
@@ -82,8 +89,7 @@
 			action.give_action(waiter.mob)
 		if(!action.HS)
 			action.HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
-		if (action.HS.hivenumber in positions)
-			action.set_toggle(TRUE)
+		action.update_button_icon()
 	else
 		// Leave the queue since they logged into an ineligible mob
 		for(var/hivenumber in GLOB.hive_datums)
@@ -119,19 +125,14 @@
 		action.HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
 	if(action.HS.hivenumber != hivenumber)
 		return
-	action.button.maptext = MAPTEXT_TINY_UNICODE(span_center("[new_position]/[LAZYLEN(action.HS.candidates)]"))
-	action.button.maptext_x = 1
-	action.button.maptext_y = 3
-	if (new_position == 0) // No longer in queue
-		action.set_toggle(FALSE)
-		action.button.maptext = null
+	action.update_button_icon()
 
 /datum/component/larva_queue/proc/update_button_maptext(datum/hive_status/hive, queue_size)
-	var/position = positions[hive.hivenumber]
-	if(!position)
-		action.position_text = "[queue_size]"
+	SIGNAL_HANDLER
+	if(action.HS != hive)
 		return
-	action.position_text = "[position]/[queue_size]"
+	var/position = positions[hive.hivenumber]
+	action.position_text = position ? "[position]/[queue_size]" : "[queue_size]"
 	action.update_button_icon()
 
 /// Action for joining the larva queue
@@ -154,15 +155,8 @@
 	HS.add_to_larva_candidate_queue(owner.client)
 	update_button_icon()
 
-/datum/action/join_larva_queue/update_button_icon()
-	. = ..()
-	if(!.)
-		return
-	set_toggle(FALSE)
-
 /datum/action/join_larva_queue/give_action(mob/M)
 	. = ..()
-
 	var/mutable_appearance/larva_queue_maptext = mutable_appearance(icon = null, icon_state = null, layer = ACTION_LAYER_MAPTEXT)
 	visual_references[VREF_IMAGE_ONTOP] = larva_queue_maptext
 	larva_queue_maptext.maptext = MAPTEXT_TINY_UNICODE(span_center("0"))
@@ -170,25 +164,27 @@
 
 /datum/action/join_larva_queue/remove_action(mob/M)
 	. = ..()
-	button.cut_overlay(visual_references[VREF_IMAGE_ONTOP])
-	visual_references -= VREF_IMAGE_ONTOP
+	if(visual_references[VREF_IMAGE_ONTOP])
+		button.cut_overlay(visual_references[VREF_IMAGE_ONTOP])
+		visual_references -= VREF_IMAGE_ONTOP
 
 /datum/action/join_larva_queue/update_button_icon()
+	. = ..()
+	if(!.)
+		return
 	if(!visual_references.Find(VREF_IMAGE_ONTOP))
-		return ..()
+		return
+	var/larva_position = SEND_SIGNAL(owner.client, COMSIG_CLIENT_GET_LARVA_QUEUE_POSITION, HS.hivenumber)
+	set_toggle(!!larva_position)
+	if(larva_position)
+		position_text = "[larva_position]/[LAZYLEN(HS.candidates)]"
+	else
+		position_text = "[LAZYLEN(HS.candidates)]"
 	button.cut_overlay(visual_references[VREF_IMAGE_ONTOP])
 	var/mutable_appearance/larva_queue_maptext = visual_references[VREF_IMAGE_ONTOP]
 	larva_queue_maptext.maptext = MAPTEXT_TINY_UNICODE(span_center(position_text))
 	button.add_overlay(visual_references[VREF_IMAGE_ONTOP])
-	var/larva_position = SEND_SIGNAL(owner.client, COMSIG_CLIENT_GET_LARVA_QUEUE_POSITION, HS.hivenumber)
-	set_toggle(!!larva_position)
-	if(larva_position)
-		button.maptext = MAPTEXT_TINY_UNICODE(span_center("[larva_position]/[LAZYLEN(HS.candidates)]"))
-	else
-		button.maptext = ""
 	button.color = HS.color
-
-	return ..()
 
 /datum/action/join_larva_queue/alternate_action_activate()
 	ASYNC

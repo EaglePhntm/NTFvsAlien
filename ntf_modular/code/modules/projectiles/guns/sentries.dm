@@ -333,7 +333,7 @@ GLOBAL_VAR_INIT(ads_intercept_range, 9)
 
 /obj/item/weapon/gun/sentry/ads_system/premade
 	faction = FACTION_TERRAGOV
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOY_ON_INITIALIZE|DEPLOYED_NO_PICKUP
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 
 /obj/item/storage/box/crate/sentry/ads
 	name = "\improper ACADS01 air defense sentry crate"

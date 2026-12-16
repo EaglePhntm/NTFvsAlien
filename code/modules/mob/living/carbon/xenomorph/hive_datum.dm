@@ -1230,6 +1230,7 @@ to_chat will check for valid clients itself already so no need to double check f
 	SEND_SIGNAL(waiter, COMSIG_CLIENT_SET_LARVA_QUEUE_POSITION, new_position, hivenumber)
 	to_chat(waiter, span_warning("There are either no burrowed larva, you are on your xeno respawn timer, or there are no silos. You are in position [new_position] to become a Xenomorph."))
 	give_larva_to_next_in_queue() //Updates the queue for xeno respawn timer
+	update_larva_queue()
 	return TRUE
 
 /// Remove a client from the larva candidate queue
@@ -1241,10 +1242,7 @@ to_chat will check for valid clients itself already so no need to double check f
 	UnregisterSignal(waiter, COMSIG_QDELETING)
 	SEND_SIGNAL(waiter, COMSIG_CLIENT_SET_LARVA_QUEUE_POSITION, 0, hivenumber)
 	to_chat(waiter, span_warning("You left the Larva queue."))
-	var/client/client_in_queue
-	for(var/i in 1 to LAZYLEN(candidates))
-		client_in_queue = LAZYACCESS(candidates, i)
-		SEND_SIGNAL(client_in_queue, COMSIG_CLIENT_SET_LARVA_QUEUE_POSITION, i, hivenumber)
+	update_larva_queue()
 
 /// Propose larvas until their is no more candidates, or no more burrowed
 /datum/hive_status/proc/give_larva_to_next_in_queue()
@@ -1289,14 +1287,13 @@ to_chat will check for valid clients itself already so no need to double check f
 	if(slot_occupied - slot_really_taken > 0)
 		log_game("Freeing [slot_occupied - slot_really_taken] [xeno_job.title] slots because we failed to assign them to the next people in the larva queue.")
 		xeno_job.free_job_positions(slot_occupied - slot_really_taken)
-	for(var/i in 1 to LAZYLEN(candidates))
-		client_in_queue = LAZYACCESS(candidates, i)
-		SEND_SIGNAL(client_in_queue, COMSIG_CLIENT_SET_LARVA_QUEUE_POSITION, i, hivenumber)
+	update_larva_queue()
 
 /// Remove ref to avoid hard del and null error
 /datum/hive_status/proc/cleanup_waiter(datum/source)
 	SIGNAL_HANDLER
 	LAZYREMOVE(candidates, source)
+	update_larva_queue()
 
 ///Attempt to give a larva to the next in line, if not possible, free the xeno position and propose it to another candidate
 /datum/hive_status/proc/try_to_give_larva(client/next_in_line)
@@ -1311,7 +1308,7 @@ to_chat will check for valid clients itself already so no need to double check f
 	var/amount = LAZYLEN(candidates)
 	for(var/i in 1 to amount)
 		client_in_queue = LAZYACCESS(candidates, i)
-		SEND_SIGNAL(client_in_queue, COMSIG_CLIENT_SET_LARVA_QUEUE_POSITION, i)
+		SEND_SIGNAL(client_in_queue, COMSIG_CLIENT_SET_LARVA_QUEUE_POSITION, i, hivenumber)
 	SEND_SIGNAL(src, COMSIG_HIVE_LARVA_UPDATE, amount)
 
 ///updates and sets the t2 and t3 xeno limits

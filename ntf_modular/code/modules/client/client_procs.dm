@@ -41,15 +41,17 @@
 		var/mob/living/carbon/human/hum = hmob
 		if(hum.dead_ticks > GLOB.time_before_dnr || SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES)
 			the_cost /= 2
+	var/reclone_time_remaining = max((reclone_start_time + reclone_time) - world.time, 0)
 	var/the_question = "You can now reclone for [the_cost] supply points cost, All your equipment will be with you if you do. If you choose to stay, you can pop this up again by using the 'ghost' verb from your body, whether you are alive and nested or dead-dead. You can still freely ghost around and return to your body."
-	if(world.time < (reclone_start_time + reclone_time))
-		the_question = "A new body is growing, You will be able to reclone in [DisplayTimeText((reclone_start_time + reclone_time) - world.time)], keeping your equipment, You can choose to stay for now or ghost and re-enter your body freely... You can pop this up again by using the 'ghost' verb."
+	if(reclone_time_remaining)
+		the_question = "A new body is growing, You will be able to reclone in [DisplayTimeText(reclone_time_remaining)], keeping your equipment, You can choose to stay for now or ghost and re-enter your body freely... You can pop this up again by using the 'ghost' verb."
 	to_chat(src, span_notice(replacetext(the_question, "'ghost' verb", "'[span_bold("ghost")]' verb")))
 	var/choice = tgui_input_list(src, the_question, "Recloning", list("Reclone", "Recalculate", "Ghost","Stay in body"), "Stay in body")
 	switch(choice)
 		if("Reclone")
-			if(world.time < (reclone_start_time + reclone_time))
-				to_chat(src, span_warning("You need to wait [DisplayTimeText((reclone_start_time + reclone_time) - world.time)]."))
+			reclone_time_remaining = max((reclone_start_time + reclone_time) - world.time, 0)
+			if(reclone_time_remaining)
+				to_chat(src, span_warning("You need to wait [DisplayTimeText(reclone_time_remaining)]."))
 				return
 
 			if(QDELETED(hmob) || !ishuman(hmob) || (hmob.stat != DEAD && !CHECK_BITFIELD(hmob.restrained_flags, RESTRAINED_XENO_NEST)))
@@ -178,7 +180,9 @@
 				var/mob/living/carbon/human/hum = hmob
 				if(hum.dead_ticks > GLOB.time_before_dnr || SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES)
 					theoritical_cost /= 2
-			var/recalc_question = "Your new reclone timer would be re-set to [DisplayTimeText((theoritical_reclone_start_time + theoritical_reclone_time) - world.time)] (Old: [DisplayTimeText((reclone_start_time + reclone_time) - world.time)]) and points cost would be [theoritical_cost] (Old: [the_cost]) considering the current circumstances, Do you accept this?"
+			var/theoritical_reclone_time_remaining = max((theoritical_reclone_start_time + theoritical_reclone_time) - world.time, 0)
+			reclone_time_remaining = max((reclone_start_time + reclone_time) - world.time, 0)
+			var/recalc_question = "Your new reclone timer would be re-set to [DisplayTimeText(theoritical_reclone_time_remaining)] (Old: [DisplayTimeText(reclone_time_remaining)]) and points cost would be [theoritical_cost] (Old: [the_cost]) considering the current circumstances, Do you accept this?"
 			var/recalc_choice = tgui_input_list(src, recalc_question, "Recalculate Reclone", list("Accept", "Do Not"), "Do Not")
 			switch(recalc_choice)
 				if("Accept")
