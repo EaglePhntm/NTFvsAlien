@@ -534,10 +534,10 @@
 	buckling_mob.set_lying_angle(0)
 	buckled_mob_density = buckling_mob.density
 	buckling_mob.density = FALSE
-	buckling_x = buckle_x["[dir]"]
-	buckling_y = buckle_y["[dir]"]
-	buckling_mob.pixel_x = buckle_x["[dir]"]
-	buckling_mob.pixel_y = buckle_y["[dir]"]
+	buckling_w = buckle_x["[dir]"]
+	buckling_z = buckle_y["[dir]"]
+	buckling_mob.pixel_w = buckling_w
+	buckling_mob.pixel_z = buckling_z
 	pixel_y = buckle_y["[dir]"]
 	pixel_x = buckle_x["[dir]"]
 	if(dir == NORTH)
@@ -563,8 +563,8 @@
 			limbz.invisible = initial(limbz.invisible)
 		hmob.remove_overlay(BODYPARTS_LAYER)
 		hmob.update_body(TRUE, TRUE)
-	buckled_mob.pixel_y = initial(buckled_mob.pixel_y)
-	buckled_mob.pixel_x = initial(buckled_mob.pixel_x)
+	buckled_mob.pixel_z = initial(buckled_mob.pixel_z)
+	buckled_mob.pixel_w = initial(buckled_mob.pixel_w)
 	buckled_mob.density = buckled_mob_density
 	buckled_mob.layer = initial(buckled_mob.layer)
 	update_overlays()

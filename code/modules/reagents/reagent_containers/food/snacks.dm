@@ -229,12 +229,14 @@
 
 /obj/item/reagent_containers/food/snacks/examine(mob/user)
 	. = ..()
-	if(user.stat == DEAD) // Let ghosts get a little taste too :)
-		. += span_notice("[user.taste(reagents, "statpanel")]")
+	if(isliving(user))
+		var/mob/living/living_user = user
+		if(living_user.stat == DEAD)
+			. += span_notice("[living_user.taste(reagents)]")
 
 // Here to serve as a preview for how things taste in the character creator
-/obj/item/reagent_containers/food/snacks/proc/view_taste_message(mob/user, type)
-	user.taste(reagents, type)
+/obj/item/reagent_containers/food/snacks/proc/view_taste_message(mob/living/user, type)
+	user.taste(reagents)
 
 //////////////////////////////////////////////////
 ////////////////////////////////////////////Snacks

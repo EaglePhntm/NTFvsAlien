@@ -234,12 +234,12 @@ SUBSYSTEM_DEF(vote)
 			if(timeleft(shipmap_timer_id))
 				//the votes are already queued, skip this
 				return
-			var/datum/map_config/VM = config.maplist[GROUND_MAP][.]
+			VM = config.maplist[GROUND_MAP][.]
 			SSmapping.changemap(VM, GROUND_MAP)
 			SEND_SIGNAL(src, COMSIG_GROUNDMAP_VOTE_RESULT, .)
 		if(SSVOTE_SHIPMAP)
 			SEND_SIGNAL(src, COMSIG_SHIPMAP_VOTE_RESULT, .)
-			var/datum/map_config/VM = config.maplist[SHIP_MAP][.]
+			VM = config.maplist[SHIP_MAP][.]
 			SSmapping.changemap(VM, SHIP_MAP)
 
 			if(force_groundmap_vote)

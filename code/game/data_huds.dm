@@ -665,7 +665,7 @@
 			if(assigned_squad?.squad_leader == src)
 				holder.overlays += image('icons/mob/hud/job.dmi', src, "leader_trim")
 			//paste our modular shit over it if it is available fuck it.
-			var/image/IMGover = image('ntf_modular/mob/hud/job.dmi', src, "")
+			var/image/IMGover = image('ntf_modular/icons/mob/hud/job.dmi', src, "")
 			IMGover.color = squad_color
 			holder.overlays += IMGover
 			holder.overlays += image('icons/mob/hud/job.dmi', src, "[rank]")

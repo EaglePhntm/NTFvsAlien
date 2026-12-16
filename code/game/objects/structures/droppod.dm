@@ -154,13 +154,13 @@ GLOBAL_DATUM(droppod_reservation, /datum/turf_reservation/transit/droppod)
 		return
 	for(var/datum/action/innate/action AS in interaction_actions)
 		action.give_action(buckling_mob)
-	buckling_mob.pixel_y = 7
+	buckling_mob.pixel_z = 7
 
 /obj/structure/droppod/post_unbuckle_mob(mob/living/buckled_mob)
 	. = ..()
 	for(var/datum/action/innate/action AS in interaction_actions)
 		action.remove_action(buckled_mob)
-	buckled_mob.pixel_y = initial(buckled_mob.pixel_y)
+	buckled_mob.pixel_z = initial(buckled_mob.pixel_z)
 
 ///sets target of this drop pod and notifies the user if it's a valid target
 /obj/structure/droppod/proc/set_target(new_x, new_y)

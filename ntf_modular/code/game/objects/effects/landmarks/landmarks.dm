@@ -74,6 +74,6 @@
 	for(var/obj/structure/barricade/cade AS in loc.contents)
 		if(!istype(cade))
 			continue
-		if(!cade.is_wired && cade.can_wire)
+		if(!(cade.barricade_flags & BARRICADE_IS_WIRED) && (cade.barricade_flags & BARRICADE_CAN_WIRE))
 			cade.wire()
 	qdel(src)

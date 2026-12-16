@@ -22,7 +22,7 @@
 	return TRUE
 
 /obj/structure/barricade/solid/deployable/proc/check_space_to_deploy(mob/user, turf/location, direction, obj/deploy_type)
-	if((item_flags & DEPLOY_ON_INITIALIZE) && (item_flags & DEPLOYED_NO_PICKUP))
+	if((barricade_flags & DEPLOY_ON_INITIALIZE) && (barricade_flags & DEPLOYED_NO_PICKUP))
 		return TRUE
 	if(location.density)
 		return FALSE
@@ -45,7 +45,7 @@
 	return TRUE
 
 /obj/vehicle/unmanned/deployable/proc/check_space_to_deploy(mob/user, turf/location, direction, obj/deploy_type)
-	if((item_flags & DEPLOY_ON_INITIALIZE) && (item_flags & DEPLOYED_NO_PICKUP))
+	if((barricade_flags & DEPLOY_ON_INITIALIZE) && (barricade_flags & DEPLOYED_NO_PICKUP))
 		return TRUE
 	if(location.density)
 		return FALSE

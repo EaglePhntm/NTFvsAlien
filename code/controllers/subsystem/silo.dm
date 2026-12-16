@@ -40,8 +40,8 @@ SUBSYSTEM_DEF(silo)
 			continue
 		active_humans ++
 	for(var/hivenumber in GLOB.hive_datums)
-		var/datum/job/xeno_job = SSjob.GetJobType(GLOB.hivenumber_to_job_type[hivenumber])
-		var/active_xenos = xeno_job.total_positions - xeno_job.current_positions //burrowed
+		var/datum/job/hive_xeno_job = SSjob.GetJobType(GLOB.hivenumber_to_job_type[hivenumber])
+		var/active_xenos = hive_xeno_job.total_positions - hive_xeno_job.current_positions //burrowed
 		for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list_hive[hivenumber])
 			if(xeno.xeno_caste.caste_flags & CASTE_IS_A_MINION)
 				continue

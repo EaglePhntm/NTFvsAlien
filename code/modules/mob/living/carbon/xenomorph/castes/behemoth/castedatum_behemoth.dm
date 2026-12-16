@@ -82,7 +82,7 @@
 		/datum/action/ability/activable/xeno/behemoth_seize,
 		/datum/action/ability/activable/xeno/landslide,
 		/datum/action/ability/activable/xeno/geocrush,
-		/datum/action/ability/xeno_action/primal_wrath
+		/datum/action/ability/xeno_action/primal_wrath,
 		/datum/action/ability/activable/xeno/devour,
 		/datum/action/ability/activable/xeno/tail_stab,
 		/datum/action/ability/xeno_action/create_edible_jelly,

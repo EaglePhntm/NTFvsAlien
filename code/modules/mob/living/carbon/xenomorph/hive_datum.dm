@@ -1857,9 +1857,6 @@ to_chat will check for valid clients itself already so no need to double check f
 /obj/item/stack/req_jelly/get_xeno_hivenumber()
 	return hivenumber
 
-/obj/item/reagent_containers/food/snacks/nutrient_jelly/get_xeno_hivenumber()
-	return hivenumber
-
 /mob/living/carbon/human/get_xeno_hivenumber()
 	if(faction == FACTION_ZOMBIE)
 		return FACTION_ZOMBIE
