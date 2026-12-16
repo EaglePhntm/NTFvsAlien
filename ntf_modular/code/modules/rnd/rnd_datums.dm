@@ -32,6 +32,8 @@
 	var/list/experiment_ids = list()
 	/// Researched from the start.
 	var/starting = FALSE
+	/// Its picture in the tree: an icon name from the R&D console's science sheet (see eris.scss).
+	var/ui_icon = "rd"
 
 	/**
 	 * A hidden tech: rolled into the tree on some rounds only, and shown as "Unknown" until revealed
@@ -80,6 +82,8 @@
 	var/build_time = 5 SECONDS
 	/// If `build_path` doesn't exist here, leave the design out quietly instead of reporting it.
 	var/optional = FALSE
+	/// Its picture's name in the design spritesheet. Hashed, so the sheet doesn't name hidden techs' designs.
+	var/icon_key
 
 /// Turns a text `build_path` into a type and fills in the name. FALSE if what it builds doesn't exist.
 /datum/rnd_design/proc/resolve_build_path()
@@ -95,6 +99,7 @@
 	// Item names can carry BYOND's \improper and \proper markers, which show up as junk in the UI.
 	name = strip_improper(name)
 	desc = strip_improper(desc)
+	icon_key = "d[copytext(md5("[id]"), 1, 11)]"
 	return TRUE
 
 /datum/rnd_design/proc/ui_entry()
@@ -112,6 +117,7 @@
 		"machines" = machines,
 		"materials" = materials,
 		"time" = build_time / 10,
+		"icon" = icon_key,
 	)
 
 /**

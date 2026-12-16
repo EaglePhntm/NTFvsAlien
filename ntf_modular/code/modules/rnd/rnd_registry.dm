@@ -198,6 +198,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 		"depth" = node.depth,
 		"row" = node.row,
 		"hidden" = node.hidden,
+		"icon" = node.ui_icon,
 	)
 
 /// What players see of a hidden tech before it's revealed: its place in the tree, nothing else.
@@ -207,6 +208,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 	entry["desc"] = ""
 	entry["group"] = "Unknown"
 	entry["cost"] = 0
+	entry["icon"] = ""
 	entry["designs"] = list()
 	entry["experiments"] = list()
 	return entry

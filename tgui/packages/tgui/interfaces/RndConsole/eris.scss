@@ -1,0 +1,1213 @@
+// The look of CEV Eris's NanoUI (nano/css/shared.css, layout_default.css, icons.css and its images),
+// ported for the R&D screens. Only the styling: every class here lives under .theme-eris or .NanoUI.
+// CEV Eris: https://github.com/discordia-space/CEV-Eris (AGPL-3.0 code; images under its own terms).
+// The images come in as CSS variables set by NanoWindow (eris_images.ts): loose image files never reach
+// players, and data URIs written here would be copied into the JS bundle as well.
+
+.theme-eris {
+  --color-text: #ffffff;
+  --titlebar-background: #272727;
+  --titlebar-text: #e9c183;
+  --titlebar-shadow-core: #161616;
+  --titlebar-shadow-color: #232323;
+  --font-family: Verdana, Geneva, sans-serif;
+
+  .Layout__content {
+    background: #272727 var(--eris-background) 50% 0 repeat-x;
+  }
+
+  .TitleBar {
+    background:
+      var(--eris-title-fluff) no-repeat right 57px center,
+      #272727 var(--eris-header-pattern) 0 5% repeat;
+    box-shadow: 0px 6px 6px #232323;
+  }
+
+  .TitleBar__title {
+    font-family: Verdana, Geneva, sans-serif;
+    font-size: 16px;
+    color: #e9c183;
+  }
+
+  // NanoUI's 24px status eye instead of the Font Awesome one.
+  .TitleBar__statusIcon {
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px;
+    margin: 0 8px 0 12px;
+    color: transparent !important;
+    background: var(--eris-status-icons) 0 0 no-repeat;
+
+    &.color-average {
+      background-position: 0 -24px;
+    }
+
+    &.color-bad {
+      background-position: 0 -48px;
+    }
+  }
+}
+
+.NanoUI {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 12px;
+  line-height: 170%;
+  color: #ffffff;
+  user-select: none;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    padding: 12px 0 6px 0;
+    color: #ffffff;
+    clear: both;
+    font-weight: bold;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  h3 {
+    font-size: 14px;
+  }
+  h5 {
+    font-size: 10px;
+  }
+
+  hr {
+    background-color: #40628a;
+    height: 1px;
+    border: 0;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 2px;
+  }
+
+  table.fixed {
+    table-layout: fixed;
+    td {
+      overflow: hidden;
+    }
+  }
+
+  th {
+    font-weight: bold;
+    text-align: center;
+  }
+  td {
+    vertical-align: top;
+  }
+  small {
+    font-size: 10px;
+  }
+
+  .link {
+    float: left;
+    min-width: 15px;
+    height: 16px;
+    text-align: center;
+    color: #ffffff;
+    text-decoration: none;
+    background: #40628a;
+    border: 1px solid #161616;
+    padding: 0px 4px 4px 4px;
+    margin: 0 2px 2px 0;
+    cursor: default;
+    white-space: nowrap;
+    line-height: 170%;
+    &.hasIcon {
+      padding: 0px 4px 4px 0px;
+    }
+    &.onlyIcon {
+      padding: 0px 0px 4px 0px;
+    }
+    &.linkActive:hover {
+      background: #405a8c;
+    }
+    &.selected,
+    &.selected:hover {
+      color: #ffffff;
+      background: #2f943c;
+    }
+    &.disabled,
+    &.disabled:hover {
+      color: #ffffff;
+      background: #999999;
+      border-color: #666666;
+    }
+    &.redButton {
+      background: #b00e0e;
+    }
+  }
+
+  .uiIcon16 {
+    float: left;
+    width: 16px;
+    height: 16px;
+    margin: 2px 2px 0 2px;
+    background-image: var(--eris-icons16);
+  }
+
+  .white {
+    color: white;
+  }
+  .good {
+    color: #4f7529;
+  }
+  .average {
+    color: #cd6500;
+  }
+  .bad {
+    color: #ee0000;
+  }
+  .unimportant {
+    color: #808080;
+  }
+  .highlight {
+    color: #8ba5c4;
+  }
+
+  .notice {
+    position: relative;
+    background: var(--eris-notice) 50% 50%;
+    color: #000000;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: bold;
+    padding: 3px 4px 3px 4px;
+    margin: 4px 0 4px 0;
+    clear: both;
+  }
+
+  .item {
+    width: 100%;
+    margin: 4px 0 0 0;
+    clear: both;
+    overflow: auto;
+  }
+
+  .itemContent {
+    float: left;
+    width: 69%;
+  }
+  .itemLabel {
+    float: left;
+    width: 30%;
+    color: #e9c183;
+  }
+
+  .statusDisplayItem {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #40628a;
+    padding: 1px;
+    margin: 0px 4px;
+    overflow: hidden;
+  }
+
+  .statusDisplayRecords {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #40628a;
+    padding: 4px;
+    margin: 3px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .displayBar {
+    position: relative;
+    width: 100%;
+    height: 16px;
+    float: left;
+    margin: 0 5px 0 0;
+    overflow: hidden;
+    line-height: 17px;
+    padding: 1px;
+    border: 1px solid #40628a;
+    background: #272727;
+    box-sizing: border-box;
+    height: 20px;
+  }
+
+  .displayBarText {
+    position: absolute;
+    top: 0;
+    right: 3px;
+    color: #ffffff;
+    font-weight: normal;
+  }
+
+  .displayBarFill {
+    width: 0%;
+    height: 100%;
+    background: #40628a;
+    overflow: hidden;
+    float: left;
+    &.good {
+      background: #4f7529;
+    }
+    &.average {
+      background: #cd6500;
+    }
+    &.bad {
+      background: #b00e0e;
+    }
+  }
+
+  .fixedLeft {
+    width: 110px;
+    float: left;
+  }
+  .sciMenuButton {
+    width: 300px;
+    float: left;
+  }
+  .floatRight {
+    float: right;
+  }
+  .clearBoth {
+    clear: both;
+  }
+
+  .nanoMap {
+    background: var(--eris-map-background) repeat;
+    border: 1px solid #40628a;
+    overflow: auto;
+    position: relative;
+    padding: 10px;
+    margin: 5px 0;
+  }
+
+  #sciTechTreeContainer {
+    width: 99%;
+    height: 590px;
+    box-sizing: border-box;
+  }
+
+  // Tooltips of description
+  .withToolTip .ImTooltip {
+    display: none;
+    padding: 10px;
+    margin-left: 8px;
+    width: 200px;
+    z-index: 999;
+    background: #717177;
+    border: 4px solid #666;
+    border-radius: 0px 5px;
+    color: #d1d1dd;
+    text-align: center;
+    white-space: pre-line;
+    line-height: 140%;
+  }
+  .withToolTip:hover .ImTooltip {
+    display: block;
+    position: absolute;
+  }
+
+  .sciTechTreeIcon {
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    background-repeat: no-repeat;
+  }
+
+  .sciIcon {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    background-image: var(--eris-science);
+    background-repeat: no-repeat;
+  }
+
+  .sciUnknown {
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 32px;
+    color: #e9c183;
+  }
+
+  .link.sciTechTreeIconBox {
+    width: 32px;
+    height: 32px;
+  }
+  .link.sciTechResearched {
+    background: #2f943c;
+    &:hover {
+      background: #3fb44c;
+    }
+  }
+  .link.sciTechCantResearch {
+    background: #942f3c;
+    &:hover {
+      background: #b43f4c;
+    }
+  }
+  .link.sciTechSelected {
+    background: #3333cc;
+    &:hover {
+      background: #3333cf;
+    }
+  }
+
+  .sciLine {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  // Item pictures from the design spritesheet, shown at 24px like Eris's.
+  .designIcon {
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    > span {
+      display: block;
+      transform: scale(0.75);
+      transform-origin: 0 0;
+    }
+  }
+
+  .nanoInput {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #40628a;
+    font-family: Verdana, Geneva, sans-serif;
+    font-size: 12px;
+    height: 16px;
+    padding: 0 4px;
+    float: left;
+    margin: 0 2px 2px 0;
+  }
+
+  .uiIcon16.icon-blank {
+    background-position: 16px 16px;
+  }
+  .uiIcon16.icon-carat-1-n {
+    background-position: 0 0;
+  }
+  .uiIcon16.icon-carat-1-ne {
+    background-position: -16px 0;
+  }
+  .uiIcon16.icon-carat-1-e {
+    background-position: -32px 0;
+  }
+  .uiIcon16.icon-carat-1-se {
+    background-position: -48px 0;
+  }
+  .uiIcon16.icon-carat-1-s {
+    background-position: -64px 0;
+  }
+  .uiIcon16.icon-carat-1-sw {
+    background-position: -80px 0;
+  }
+  .uiIcon16.icon-carat-1-w {
+    background-position: -96px 0;
+  }
+  .uiIcon16.icon-carat-1-nw {
+    background-position: -112px 0;
+  }
+  .uiIcon16.icon-carat-2-n-s {
+    background-position: -128px 0;
+  }
+  .uiIcon16.icon-carat-2-e-w {
+    background-position: -144px 0;
+  }
+  .uiIcon16.icon-triangle-1-n {
+    background-position: 0 -16px;
+  }
+  .uiIcon16.icon-triangle-1-ne {
+    background-position: -16px -16px;
+  }
+  .uiIcon16.icon-triangle-1-e {
+    background-position: -32px -16px;
+  }
+  .uiIcon16.icon-triangle-1-se {
+    background-position: -48px -16px;
+  }
+  .uiIcon16.icon-triangle-1-s {
+    background-position: -64px -16px;
+  }
+  .uiIcon16.icon-triangle-1-sw {
+    background-position: -80px -16px;
+  }
+  .uiIcon16.icon-triangle-1-w {
+    background-position: -96px -16px;
+  }
+  .uiIcon16.icon-triangle-1-nw {
+    background-position: -112px -16px;
+  }
+  .uiIcon16.icon-triangle-2-n-s {
+    background-position: -128px -16px;
+  }
+  .uiIcon16.icon-triangle-2-e-w {
+    background-position: -144px -16px;
+  }
+  .uiIcon16.icon-arrow-1-n {
+    background-position: 0 -32px;
+  }
+  .uiIcon16.icon-arrow-1-ne {
+    background-position: -16px -32px;
+  }
+  .uiIcon16.icon-arrow-1-e {
+    background-position: -32px -32px;
+  }
+  .uiIcon16.icon-arrow-1-se {
+    background-position: -48px -32px;
+  }
+  .uiIcon16.icon-arrow-1-s {
+    background-position: -64px -32px;
+  }
+  .uiIcon16.icon-arrow-1-sw {
+    background-position: -80px -32px;
+  }
+  .uiIcon16.icon-arrow-1-w {
+    background-position: -96px -32px;
+  }
+  .uiIcon16.icon-arrow-1-nw {
+    background-position: -112px -32px;
+  }
+  .uiIcon16.icon-arrow-2-n-s {
+    background-position: -128px -32px;
+  }
+  .uiIcon16.icon-arrow-2-ne-sw {
+    background-position: -144px -32px;
+  }
+  .uiIcon16.icon-arrow-2-e-w {
+    background-position: -160px -32px;
+  }
+  .uiIcon16.icon-arrow-2-se-nw {
+    background-position: -176px -32px;
+  }
+  .uiIcon16.icon-arrowstop-1-n {
+    background-position: -192px -32px;
+  }
+  .uiIcon16.icon-arrowstop-1-e {
+    background-position: -208px -32px;
+  }
+  .uiIcon16.icon-arrowstop-1-s {
+    background-position: -224px -32px;
+  }
+  .uiIcon16.icon-arrowstop-1-w {
+    background-position: -240px -32px;
+  }
+  .uiIcon16.icon-arrowthick-1-n {
+    background-position: 0 -48px;
+  }
+  .uiIcon16.icon-arrowthick-1-ne {
+    background-position: -16px -48px;
+  }
+  .uiIcon16.icon-arrowthick-1-e {
+    background-position: -32px -48px;
+  }
+  .uiIcon16.icon-arrowthick-1-se {
+    background-position: -48px -48px;
+  }
+  .uiIcon16.icon-arrowthick-1-s {
+    background-position: -64px -48px;
+  }
+  .uiIcon16.icon-arrowthick-1-sw {
+    background-position: -80px -48px;
+  }
+  .uiIcon16.icon-arrowthick-1-w {
+    background-position: -96px -48px;
+  }
+  .uiIcon16.icon-arrowthick-1-nw {
+    background-position: -112px -48px;
+  }
+  .uiIcon16.icon-arrowthick-2-n-s {
+    background-position: -128px -48px;
+  }
+  .uiIcon16.icon-arrowthick-2-ne-sw {
+    background-position: -144px -48px;
+  }
+  .uiIcon16.icon-arrowthick-2-e-w {
+    background-position: -160px -48px;
+  }
+  .uiIcon16.icon-arrowthick-2-se-nw {
+    background-position: -176px -48px;
+  }
+  .uiIcon16.icon-arrowthickstop-1-n {
+    background-position: -192px -48px;
+  }
+  .uiIcon16.icon-arrowthickstop-1-e {
+    background-position: -208px -48px;
+  }
+  .uiIcon16.icon-arrowthickstop-1-s {
+    background-position: -224px -48px;
+  }
+  .uiIcon16.icon-arrowthickstop-1-w {
+    background-position: -240px -48px;
+  }
+  .uiIcon16.icon-arrowreturnthick-1-w {
+    background-position: 0 -64px;
+  }
+  .uiIcon16.icon-arrowreturnthick-1-n {
+    background-position: -16px -64px;
+  }
+  .uiIcon16.icon-arrowreturnthick-1-e {
+    background-position: -32px -64px;
+  }
+  .uiIcon16.icon-arrowreturnthick-1-s {
+    background-position: -48px -64px;
+  }
+  .uiIcon16.icon-arrowreturn-1-w {
+    background-position: -64px -64px;
+  }
+  .uiIcon16.icon-arrowreturn-1-n {
+    background-position: -80px -64px;
+  }
+  .uiIcon16.icon-arrowreturn-1-e {
+    background-position: -96px -64px;
+  }
+  .uiIcon16.icon-arrowreturn-1-s {
+    background-position: -112px -64px;
+  }
+  .uiIcon16.icon-arrowrefresh-1-w {
+    background-position: -128px -64px;
+  }
+  .uiIcon16.icon-arrowrefresh-1-n {
+    background-position: -144px -64px;
+  }
+  .uiIcon16.icon-arrowrefresh-1-e {
+    background-position: -160px -64px;
+  }
+  .uiIcon16.icon-arrowrefresh-1-s {
+    background-position: -176px -64px;
+  }
+  .uiIcon16.icon-arrow-4 {
+    background-position: 0 -80px;
+  }
+  .uiIcon16.icon-arrow-4-diag {
+    background-position: -16px -80px;
+  }
+  .uiIcon16.icon-extlink {
+    background-position: -32px -80px;
+  }
+  .uiIcon16.icon-newwin {
+    background-position: -48px -80px;
+  }
+  .uiIcon16.icon-refresh {
+    background-position: -64px -80px;
+  }
+  .uiIcon16.icon-shuffle {
+    background-position: -80px -80px;
+  }
+  .uiIcon16.icon-transfer-e-w {
+    background-position: -96px -80px;
+  }
+  .uiIcon16.icon-transferthick-e-w {
+    background-position: -112px -80px;
+  }
+  .uiIcon16.icon-radiation {
+    background-position: -128px -80px;
+  }
+  .uiIcon16.icon-folder-collapsed {
+    background-position: 0 -96px;
+  }
+  .uiIcon16.icon-folder-open {
+    background-position: -16px -96px;
+  }
+  .uiIcon16.icon-document {
+    background-position: -32px -96px;
+  }
+  .uiIcon16.icon-document-b {
+    background-position: -48px -96px;
+  }
+  .uiIcon16.icon-note {
+    background-position: -64px -96px;
+  }
+  .uiIcon16.icon-mail-closed {
+    background-position: -80px -96px;
+  }
+  .uiIcon16.icon-mail-open {
+    background-position: -96px -96px;
+  }
+  .uiIcon16.icon-suitcase {
+    background-position: -112px -96px;
+  }
+  .uiIcon16.icon-comment {
+    background-position: -128px -96px;
+  }
+  .uiIcon16.icon-person {
+    background-position: -144px -96px;
+  }
+  .uiIcon16.icon-print {
+    background-position: -160px -96px;
+  }
+  .uiIcon16.icon-trash {
+    background-position: -176px -96px;
+  }
+  .uiIcon16.icon-locked {
+    background-position: -192px -96px;
+  }
+  .uiIcon16.icon-unlocked {
+    background-position: -208px -96px;
+  }
+  .uiIcon16.icon-bookmark {
+    background-position: -224px -96px;
+  }
+  .uiIcon16.icon-tag {
+    background-position: -240px -96px;
+  }
+  .uiIcon16.icon-home {
+    background-position: 0 -112px;
+  }
+  .uiIcon16.icon-flag {
+    background-position: -16px -112px;
+  }
+  .uiIcon16.icon-calendar {
+    background-position: -32px -112px;
+  }
+  .uiIcon16.icon-cart {
+    background-position: -48px -112px;
+  }
+  .uiIcon16.icon-pencil {
+    background-position: -64px -112px;
+  }
+  .uiIcon16.icon-clock {
+    background-position: -80px -112px;
+  }
+  .uiIcon16.icon-disk {
+    background-position: -96px -112px;
+  }
+  .uiIcon16.icon-calculator {
+    background-position: -112px -112px;
+  }
+  .uiIcon16.icon-zoomin {
+    background-position: -128px -112px;
+  }
+  .uiIcon16.icon-zoomout {
+    background-position: -144px -112px;
+  }
+  .uiIcon16.icon-search {
+    background-position: -160px -112px;
+  }
+  .uiIcon16.icon-wrench {
+    background-position: -176px -112px;
+  }
+  .uiIcon16.icon-gear {
+    background-position: -192px -112px;
+  }
+  .uiIcon16.icon-heart {
+    background-position: -208px -112px;
+  }
+  .uiIcon16.icon-star {
+    background-position: -224px -112px;
+  }
+  .uiIcon16.icon-link {
+    background-position: -240px -112px;
+  }
+  .uiIcon16.icon-cancel {
+    background-position: 0 -128px;
+  }
+  .uiIcon16.icon-plus {
+    background-position: -16px -128px;
+  }
+  .uiIcon16.icon-plusthick {
+    background-position: -32px -128px;
+  }
+  .uiIcon16.icon-minus {
+    background-position: -48px -128px;
+  }
+  .uiIcon16.icon-minusthick {
+    background-position: -64px -128px;
+  }
+  .uiIcon16.icon-close {
+    background-position: -80px -128px;
+  }
+  .uiIcon16.icon-closethick {
+    background-position: -96px -128px;
+  }
+  .uiIcon16.icon-key {
+    background-position: -112px -128px;
+  }
+  .uiIcon16.icon-lightbulb {
+    background-position: -128px -128px;
+  }
+  .uiIcon16.icon-scissors {
+    background-position: -144px -128px;
+  }
+  .uiIcon16.icon-clipboard {
+    background-position: -160px -128px;
+  }
+  .uiIcon16.icon-copy {
+    background-position: -176px -128px;
+  }
+  .uiIcon16.icon-contact {
+    background-position: -192px -128px;
+  }
+  .uiIcon16.icon-image {
+    background-position: -208px -128px;
+  }
+  .uiIcon16.icon-video {
+    background-position: -224px -128px;
+  }
+  .uiIcon16.icon-script {
+    background-position: -240px -128px;
+  }
+  .uiIcon16.icon-alert {
+    background-position: 0 -144px;
+  }
+  .uiIcon16.icon-info {
+    background-position: -16px -144px;
+  }
+  .uiIcon16.icon-notice {
+    background-position: -32px -144px;
+  }
+  .uiIcon16.icon-help {
+    background-position: -48px -144px;
+  }
+  .uiIcon16.icon-check {
+    background-position: -64px -144px;
+  }
+  .uiIcon16.icon-bullet {
+    background-position: -80px -144px;
+  }
+  .uiIcon16.icon-radio-on {
+    background-position: -96px -144px;
+  }
+  .uiIcon16.icon-radio-off {
+    background-position: -112px -144px;
+  }
+  .uiIcon16.icon-pin-w {
+    background-position: -128px -144px;
+  }
+  .uiIcon16.icon-pin-s {
+    background-position: -144px -144px;
+  }
+  .uiIcon16.icon-syringe {
+    background-position: -192px -144px;
+  }
+  .uiIcon16.icon-play {
+    background-position: 0 -160px;
+  }
+  .uiIcon16.icon-pause {
+    background-position: -16px -160px;
+  }
+  .uiIcon16.icon-seek-next {
+    background-position: -32px -160px;
+  }
+  .uiIcon16.icon-seek-prev {
+    background-position: -48px -160px;
+  }
+  .uiIcon16.icon-seek-end {
+    background-position: -64px -160px;
+  }
+  .uiIcon16.icon-seek-start {
+    background-position: -80px -160px;
+  }
+  .uiIcon16.icon-seek-first {
+    background-position: -80px -160px;
+  }
+  .uiIcon16.icon-stop {
+    background-position: -96px -160px;
+  }
+  .uiIcon16.icon-eject {
+    background-position: -112px -160px;
+  }
+  .uiIcon16.icon-volume-off {
+    background-position: -128px -160px;
+  }
+  .uiIcon16.icon-volume-on {
+    background-position: -144px -160px;
+  }
+  .uiIcon16.icon-power {
+    background-position: 0 -176px;
+  }
+  .uiIcon16.icon-signal-diag {
+    background-position: -16px -176px;
+  }
+  .uiIcon16.icon-signal {
+    background-position: -32px -176px;
+  }
+  .uiIcon16.icon-battery-0 {
+    background-position: -48px -176px;
+  }
+  .uiIcon16.icon-battery-1 {
+    background-position: -64px -176px;
+  }
+  .uiIcon16.icon-battery-2 {
+    background-position: -80px -176px;
+  }
+  .uiIcon16.icon-battery-3 {
+    background-position: -96px -176px;
+  }
+  .uiIcon16.icon-circle-plus {
+    background-position: 0 -192px;
+  }
+  .uiIcon16.icon-circle-minus {
+    background-position: -16px -192px;
+  }
+  .uiIcon16.icon-circle-close {
+    background-position: -32px -192px;
+  }
+  .uiIcon16.icon-circle-triangle-e {
+    background-position: -48px -192px;
+  }
+  .uiIcon16.icon-circle-triangle-s {
+    background-position: -64px -192px;
+  }
+  .uiIcon16.icon-circle-triangle-w {
+    background-position: -80px -192px;
+  }
+  .uiIcon16.icon-circle-triangle-n {
+    background-position: -96px -192px;
+  }
+  .uiIcon16.icon-circle-arrow-e {
+    background-position: -112px -192px;
+  }
+  .uiIcon16.icon-circle-arrow-s {
+    background-position: -128px -192px;
+  }
+  .uiIcon16.icon-circle-arrow-w {
+    background-position: -144px -192px;
+  }
+  .uiIcon16.icon-circle-arrow-n {
+    background-position: -160px -192px;
+  }
+  .uiIcon16.icon-circle-zoomin {
+    background-position: -176px -192px;
+  }
+  .uiIcon16.icon-circle-zoomout {
+    background-position: -192px -192px;
+  }
+  .uiIcon16.icon-circle-check {
+    background-position: -208px -192px;
+  }
+  .uiIcon16.icon-circlesmall-plus {
+    background-position: 0 -208px;
+  }
+  .uiIcon16.icon-circlesmall-minus {
+    background-position: -16px -208px;
+  }
+  .uiIcon16.icon-circlesmall-close {
+    background-position: -32px -208px;
+  }
+  .uiIcon16.icon-squaresmall-plus {
+    background-position: -48px -208px;
+  }
+  .uiIcon16.icon-squaresmall-minus {
+    background-position: -64px -208px;
+  }
+  .uiIcon16.icon-squaresmall-close {
+    background-position: -80px -208px;
+  }
+  .uiIcon16.icon-grip-dotted-vertical {
+    background-position: 0 -224px;
+  }
+  .uiIcon16.icon-grip-dotted-horizontal {
+    background-position: -16px -224px;
+  }
+  .uiIcon16.icon-grip-solid-vertical {
+    background-position: -32px -224px;
+  }
+  .uiIcon16.icon-grip-solid-horizontal {
+    background-position: -48px -224px;
+  }
+  .uiIcon16.icon-gripsmall-diagonal-se {
+    background-position: -64px -224px;
+  }
+  .uiIcon16.icon-grip-diagonal-se {
+    background-position: -80px -224px;
+  }
+  .sciIcon.sci-gun {
+    background-position: 0px 0px;
+  }
+  .sciIcon.sci-diamond {
+    background-position: -32px 0px;
+  }
+  .sciIcon.sci-cell {
+    background-position: -64px 0px;
+  }
+  .sciIcon.sci-wrench {
+    background-position: -96px 0px;
+  }
+  .sciIcon.sci-telescience {
+    background-position: -128px 0px;
+  }
+  .sciIcon.sci-monitoring {
+    background-position: -160px 0px;
+  }
+  .sciIcon.sci-rd {
+    background-position: -192px 0px;
+  }
+  .sciIcon.sci-tesla {
+    background-position: -224px 0px;
+  }
+  .sciIcon.sci-mob {
+    background-position: -32px 0px;
+  }
+  .sciIcon.sci-spaceheater {
+    background-position: 0px -32px;
+  }
+  .sciIcon.sci-pda {
+    background-position: -32px -32px;
+  }
+  .sciIcon.sci-goldpda {
+    background-position: -64px -32px;
+  }
+  .sciIcon.sci-advmop {
+    background-position: -96px -32px;
+  }
+  .sciIcon.sci-drill {
+    background-position: -128px -32px;
+  }
+  .sciIcon.sci-jackhammer {
+    background-position: -160px -32px;
+  }
+  .sciIcon.sci-advmatterbin {
+    background-position: -192px -32px;
+  }
+  .sciIcon.sci-supermatterbin {
+    background-position: -224px -32px;
+  }
+  .sciIcon.sci-bluespacematterbin {
+    background-position: 0px -64px;
+  }
+  .sciIcon.sci-rped {
+    background-position: -32px -64px;
+  }
+  .sciIcon.sci-jawsoflife {
+    background-position: -64px -64px;
+  }
+  .sciIcon.sci-Moebius_box1 {
+    background-position: -256px -0px;
+  }
+  .sciIcon.sci-healthanalyzer {
+    background-position: -96px -64px;
+  }
+  .sciIcon.sci-hydroponics {
+    background-position: -128px -64px;
+  }
+  .sciIcon.sci-microwave {
+    background-position: -160px -64px;
+  }
+  .sciIcon.sci-candymachine {
+    background-position: -192px -64px;
+  }
+  .sciIcon.sci-operationcomputer {
+    background-position: -224px -64px;
+  }
+  .sciIcon.sci-autolathe {
+    background-position: -256px -64px;
+  }
+  .sciIcon.sci-vialbox {
+    background-position: 0px -96px;
+  }
+  .sciIcon.sci-sleeper {
+    background-position: -32px -96px;
+  }
+  .sciIcon.sci-medhud {
+    background-position: -64px -96px;
+  }
+  .sciIcon.sci-handheldmonitor {
+    background-position: -96px -96px;
+  }
+  .sciIcon.sci-medbeacon {
+    background-position: -128px -96px;
+  }
+  .sciIcon.sci-rapidsyringegun {
+    background-position: -160px -96px;
+  }
+  .sciIcon.sci-scalpelmanager {
+    background-position: -192px -96px;
+  }
+  .sciIcon.sci-stunbaton {
+    background-position: -224px -96px;
+  }
+  .sciIcon.sci-seccomputer {
+    background-position: 0px -128px;
+  }
+  .sciIcon.sci-flash {
+    background-position: -32px -128px;
+  }
+  .sciIcon.sci-recharger {
+    background-position: -64px -128px;
+  }
+  .sciIcon.sci-ammobox {
+    background-position: -96px -128px;
+  }
+  .sciIcon.sci-submachinegun {
+    background-position: -128px -128px;
+  }
+  .sciIcon.sci-tempgun {
+    background-position: -160px -128px;
+  }
+  .sciIcon.sci-teslagun {
+    background-position: -192px -128px;
+  }
+  .sciIcon.sci-stunrevolver {
+    background-position: -224px -128px;
+  }
+  .sciIcon.sci-supercell {
+    background-position: 0px -160px;
+  }
+  .sciIcon.sci-hypercell {
+    background-position: -32px -160px;
+  }
+  .sciIcon.sci-bluespacecell {
+    background-position: -64px -160px;
+  }
+  .sciIcon.sci-solarcontrol {
+    background-position: -96px -160px;
+  }
+  .sciIcon.sci-generator {
+    background-position: -128px -160px;
+  }
+  .sciIcon.sci-supergenerator {
+    background-position: -160px -160px;
+  }
+  .sciIcon.sci-smes {
+    background-position: -192px -160px;
+  }
+  .sciIcon.sci-gps {
+    background-position: -224px -160px;
+  }
+  .sciIcon.sci-headset {
+    background-position: 0px -192px;
+  }
+  .sciIcon.sci-communications {
+    background-position: -32px -192px;
+  }
+  .sciIcon.sci-radiogrid {
+    background-position: -64px -192px;
+  }
+  .sciIcon.sci-bluespacething {
+    background-position: -96px -192px;
+  }
+  .sciIcon.sci-teleporter {
+    background-position: -128px -192px;
+  }
+  .sciIcon.sci-bluespacerped {
+    background-position: -160px -192px;
+  }
+  .sciIcon.sci-bagofholding {
+    background-position: -192px -192px;
+  }
+  .sciIcon.sci-cyborganalyzer {
+    background-position: -224px -192px;
+  }
+  .sciIcon.sci-ripley {
+    background-position: 0px -224px;
+  }
+  .sciIcon.sci-odyssey {
+    background-position: -32px -224px;
+  }
+  .sciIcon.sci-posbrain {
+    background-position: -64px -224px;
+  }
+  .sciIcon.sci-aicard {
+    background-position: -96px -224px;
+  }
+  .sciIcon.sci-gygax {
+    background-position: -128px -224px;
+  }
+  .sciIcon.sci-gygaxultra {
+    background-position: -160px -224px;
+  }
+  .sciIcon.sci-durand {
+    background-position: -192px -224px;
+  }
+  .sciIcon.sci-vindicator {
+    background-position: -224px -224px;
+  }
+  .sciIcon.sci-mechgrenadelauncher {
+    background-position: 0px -256px;
+  }
+  .sciIcon.sci-mechlaser {
+    background-position: -32px -256px;
+  }
+  .sciIcon.sci-mechrcd {
+    background-position: -64px -256px;
+  }
+  .sciIcon.sci-mecharmor {
+    background-position: -96px -256px;
+  }
+  .sciIcon.sci-mechteleporter {
+    background-position: -128px -256px;
+  }
+  .sciIcon.sci-rigscanner {
+    background-position: -160px -256px;
+  }
+  .sciIcon.sci-rigtaser {
+    background-position: -192px -256px;
+  }
+  .sciIcon.sci-rignuclearreactor {
+    background-position: -224px -256px;
+  }
+  .sciIcon.sci-shield {
+    background-position: 0px -288px;
+  }
+  .sciIcon.sci-fusion {
+    background-position: -32px -288px;
+  }
+  .sciIcon.sci-chemdisp {
+    background-position: -64px -288px;
+  }
+  .sciIcon.sci-binarykey {
+    background-position: -96px -288px;
+  }
+  .sciIcon.sci-night {
+    background-position: -256px -32px;
+  }
+  .sciIcon.sci-chamelion {
+    background-position: -128px -288px;
+  }
+  .sciIcon.sci-freedom {
+    background-position: -160px -288px;
+  }
+  .sciIcon.sci-module {
+    background-position: -192px -288px;
+  }
+  .sciIcon.sci-borgmodule {
+    background-position: -224px -288px;
+  }
+  .sciIcon.sci-plasmablock {
+    background-position: 0px -320px;
+  }
+  .sciIcon.sci-booster {
+    background-position: -32px -320px;
+  }
+  .sciIcon.sci-compensatedbarrel {
+    background-position: -64px -320px;
+  }
+  .sciIcon.sci-cellmount {
+    background-position: -96px -320px;
+  }
+  .sciIcon.sci-toxincoater {
+    background-position: -128px -320px;
+  }
+  .sciIcon.sci-mindswapper {
+    background-position: -160px -320px;
+  }
+  .sciIcon.sci-holdingpouch {
+    background-position: -192px -320px;
+  }
+  .sciIcon.sci-spiderlegs {
+    background-position: -224px -320px;
+  }
+  .sciIcon.sci-moebiushelm {
+    background-position: -256px -320px;
+  }
+  .sciIcon.sci-clarissa {
+    background-position: -0px -352px;
+  }
+  .sciIcon.sci-traumateam {
+    background-position: -32px -352px;
+  }
+  .sciIcon.sci-moetablet {
+    background-position: -64px -352px;
+  }
+  .sciIcon.sci-cybercoffin {
+    background-position: -96px -352px;
+  }
+}

@@ -1,31 +1,41 @@
-import { Stack } from 'tgui-core/components';
-
 import { useBackend } from '../backend';
-import { Window } from '../layouts';
-import { LatheBody, LatheData } from './RndConsole/LatheBody';
-import { PageHeader, usePageStack } from './RndConsole/nav';
+import { LatheData, LatheScreen } from './RndConsole/LatheScreen';
+import { NanoLink, NanoWindow } from './RndConsole/nano';
 
+const TITLES: Record<string, string> = {
+  protolathe: 'Protolathe',
+  'circuit imprinter': 'Circuit Imprinter',
+  'exosuit fabricator': 'Exosuit Fabricator',
+};
+
+/** A lathe's own window: Eris's construction screen plus the link to its console or server. */
 export const RndLathe = () => {
   const { act, data } = useBackend<LatheData>();
-  const title = data.name.charAt(0).toUpperCase() + data.name.slice(1);
-  const nav = usePageStack({ id: 'lathe', label: title });
+  const name = data.name.toLowerCase();
+  const title =
+    TITLES[name] || data.name.charAt(0).toUpperCase() + data.name.slice(1);
   return (
-    <Window width={560} height={480} title={title}>
-      <Window.Content>
-        <Stack vertical fill>
-          <Stack.Item>
-            <PageHeader nav={nav} />
-          </Stack.Item>
-          <Stack.Item grow basis={0} style={{ minHeight: 0 }}>
-            <LatheBody
-              data={data}
-              act={act}
-              sub={nav.stack[1]?.id}
-              open={nav.open}
-            />
-          </Stack.Item>
-        </Stack>
-      </Window.Content>
-    </Window>
+    <NanoWindow title={title} width={1000} height={640}>
+      <div className="item">
+        {data.host ? (
+          <>
+            <span className="average">Linked to:</span> {data.host}{' '}
+            <NanoLink icon="close" onClick={() => act('unlink')}>
+              Disconnect
+            </NanoLink>
+          </>
+        ) : (
+          <NanoLink icon="link" onClick={() => act('link_nearest')}>
+            Link to Nearest Console
+          </NanoLink>
+        )}
+      </div>
+      <LatheScreen
+        data={data}
+        act={act}
+        title={title}
+        multiples={name === 'protolathe'}
+      />
+    </NanoWindow>
   );
 };

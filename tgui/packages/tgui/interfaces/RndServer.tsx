@@ -1,13 +1,5 @@
-import {
-  Box,
-  Button,
-  LabeledList,
-  ProgressBar,
-  Section,
-} from 'tgui-core/components';
-
 import { useBackend } from '../backend';
-import { Window } from '../layouts';
+import { DisplayBar, NanoLink, NanoWindow } from './RndConsole/nano';
 import { LinkedMachine } from './RndConsole/types';
 
 type Data = {
@@ -57,122 +49,139 @@ const status = (data: Data): [string, string] => {
   return data.mains_power ? ['Running', 'good'] : ['On battery', 'average'];
 };
 
+/** The R&D server, in CEV Eris's NanoUI style. */
 export const RndServer = () => {
   const { act, data } = useBackend<Data>();
   const { web, disk } = data;
   const [text, color] = status(data);
 
   return (
-    <Window width={400} height={430} title={data.name}>
-      <Window.Content scrollable>
-        <Section
-          title="Server"
-          buttons={
-            <Button
-              compact
-              icon={data.research_enabled ? 'stop' : 'play'}
-              selected={data.research_enabled}
-              onClick={() => act('toggle_research')}
-            >
-              {data.research_enabled ? 'Stop' : 'Start'}
-            </Button>
-          }
-        >
-          <LabeledList>
-            <LabeledList.Item label="State">
-              <Box bold color={color}>
-                {text}
-              </Box>
-            </LabeledList.Item>
-            <LabeledList.Item label="Battery">
-              <ProgressBar
-                value={data.battery}
-                maxValue={100}
-                ranges={{ good: [60, 100], average: [20, 60], bad: [0, 20] }}
-              >
-                {data.battery}%{data.mains_power ? '' : ' (no mains)'}
-              </ProgressBar>
-            </LabeledList.Item>
-            {web && (
-              <LabeledList.Item label="Network">
-                {web.points.toLocaleString()} pts, +{web.rate}/min,{' '}
+    <NanoWindow title={data.name} width={560} height={560}>
+      <h3>Server Status</h3>
+      <div className="statusDisplayRecords">
+        <div className="item">
+          <div className="itemLabel">State:</div>
+          <div className="itemContent">
+            <span className={color}>{text}</span>
+          </div>
+        </div>
+        <div className="item">
+          <div className="itemLabel">Battery:</div>
+          <div className="itemContent">
+            <DisplayBar
+              value={data.battery}
+              max={100}
+              color={
+                data.battery > 60
+                  ? 'good'
+                  : data.battery > 20
+                    ? 'average'
+                    : 'bad'
+              }
+              text={`${data.battery}%${data.mains_power ? '' : ' (no mains)'}`}
+            />
+          </div>
+        </div>
+        {web && (
+          <>
+            <div className="item">
+              <div className="itemLabel">Network:</div>
+              <div className="itemContent">
+                {web.points.toLocaleString()} points, +{web.rate}/min,{' '}
                 {web.servers} server{web.servers === 1 ? '' : 's'}
-              </LabeledList.Item>
-            )}
-            {web && (
-              <LabeledList.Item label="Known">
-                {web.researched} nodes, {web.designs} designs
-              </LabeledList.Item>
-            )}
-          </LabeledList>
-        </Section>
-        <Section
-          title="Disk"
-          buttons={
-            disk && (
-              <Button compact icon="eject" onClick={() => act('eject_disk')} />
-            )
-          }
-        >
-          {!disk ? (
-            <Box color="label">Insert an R&D data disk.</Box>
-          ) : (
-            <>
-              <Box mb={0.5}>
+              </div>
+            </div>
+            <div className="item">
+              <div className="itemLabel">Database:</div>
+              <div className="itemContent">
+                {web.researched} technologies, {web.designs} designs
+              </div>
+            </div>
+          </>
+        )}
+        <div className="item">
+          <NanoLink
+            icon={data.research_enabled ? 'stop' : 'play'}
+            status={data.research_enabled ? 'selected' : null}
+            onClick={() => act('toggle_research')}
+          >
+            {data.research_enabled ? 'Research On' : 'Research Off'}
+          </NanoLink>
+        </div>
+      </div>
+      <h3>Disk Management</h3>
+      <div className="statusDisplayRecords">
+        {!disk ? (
+          'No disk detected'
+        ) : (
+          <>
+            <div className="item">
+              <div className="itemLabel">Disk:</div>
+              <div className="itemContent">
                 {disk.nodes || disk.designs
-                  ? `${disk.nodes} nodes, ${disk.designs} designs${disk.source ? ` (${disk.source})` : ''}`
+                  ? `${disk.nodes} technologies, ${disk.designs} designs${disk.source ? ` (${disk.source})` : ''}`
                   : 'Blank'}
-              </Box>
-              <Button
-                icon="download"
-                disabled={!data.generating}
+              </div>
+            </div>
+            <div className="item">
+              <NanoLink
+                icon="arrowthick-1-e"
+                status={data.generating ? null : 'disabled'}
                 onClick={() => act('copy_to_disk')}
-                tooltip="Overwrites the disk."
               >
-                Save to disk
-              </Button>
-              <Button
-                icon="upload"
-                disabled={!data.generating || !(disk.nodes || disk.designs)}
+                Copy Database to Disk
+              </NanoLink>
+              <NanoLink
+                icon="arrowthick-1-w"
+                status={
+                  data.generating && (disk.nodes || disk.designs)
+                    ? null
+                    : 'disabled'
+                }
                 onClick={() => act('load_from_disk')}
               >
-                Load disk
-              </Button>
-            </>
-          )}
-        </Section>
-        <Section
-          title={`Linked machines (${data.machines.length})`}
-          buttons={
-            <Button compact icon="link" onClick={() => act('link_nearby')}>
-              Link nearby
-            </Button>
-          }
-        >
-          {data.machines.map((machine) => (
-            <Box key={machine.ref}>
-              <Button
-                compact
-                icon="unlink"
-                onClick={() => act('unlink', { ref: machine.ref })}
-              />{' '}
-              {machine.name}{' '}
-              <Box inline color={machine.problem ? 'bad' : 'label'}>
-                {machine.problem || 'ready'}
-              </Box>
-            </Box>
-          ))}
-        </Section>
-        {!!web?.log.length && (
-          <Section title="Log">
-            {web.log.slice(0, 5).map((entry, index) => (
-              <Box key={index} color="label">
-                {entry}
-              </Box>
-            ))}
-          </Section>
+                Load Disk into Database
+              </NanoLink>
+              <NanoLink icon="eject" onClick={() => act('eject_disk')}>
+                Eject
+              </NanoLink>
+            </div>
+          </>
         )}
-      </Window.Content>
-    </Window>
+      </div>
+      <h3>Device Linkage</h3>
+      <div className="statusDisplayRecords">
+        <div className="item">
+          <NanoLink icon="link" onClick={() => act('link_nearby')}>
+            Re-sync with Nearby Devices
+          </NanoLink>
+        </div>
+        {data.machines.map((machine) => (
+          <div className="item" key={machine.ref}>
+            <NanoLink
+              icon="close"
+              onClick={() => act('unlink', { ref: machine.ref })}
+            >
+              Disconnect {machine.name}
+            </NanoLink>
+            <span className={machine.problem ? 'bad' : 'unimportant'}>
+              {machine.problem || 'ready'}
+            </span>
+          </div>
+        ))}
+      </div>
+      {!!web?.log.length && (
+        <>
+          <h3>Log</h3>
+          <div className="statusDisplayRecords">
+            {web.log.slice(0, 5).map((entry, index) => (
+              <div key={index} className="unimportant">
+                {entry}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </NanoWindow>
   );
 };

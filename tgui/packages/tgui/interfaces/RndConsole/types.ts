@@ -18,6 +18,8 @@ export type TechNode = {
   /** Position inside its column. */
   row: number;
   hidden: boolean;
+  /** Its picture: a name from the science icon sheet ("" for an unknown tech). */
+  icon: string;
 };
 
 export type Design = {
@@ -27,6 +29,8 @@ export type Design = {
   machines: string[];
   materials: Record<string, number>;
   time: number;
+  /** Its picture in the rnddesigns spritesheet. */
+  icon?: string;
 };
 
 export type Experiment = {
@@ -68,18 +72,6 @@ export type ServerSummary = {
   battery: number;
 };
 
-/** Labels and icons for the console's machine pages. */
-export const MACHINE_KINDS: {
-  kind: MachineKind;
-  label: string;
-  icon: string;
-}[] = [
-  { kind: 'protolathe', label: 'Protolathe', icon: 'industry' },
-  { kind: 'circuit_imprinter', label: 'Circuit Imprinter', icon: 'microchip' },
-  { kind: 'exofab', label: 'Exosuit Fabricator', icon: 'robot' },
-  { kind: 'analyzer', label: 'Destructive Analyzer', icon: 'microscope' },
-];
-
 export type RndWebData = {
   faction: string | null;
   points: number;
@@ -116,19 +108,6 @@ export const formatMaterials = (
       (material) => `${+(materials[material] / units).toFixed(2)} ${material}`,
     )
     .join(', ');
-
-/** 1500 -> "1.5k". */
-export const shortNumber = (value: number) =>
-  value >= 1000 ? `${+(value / 1000).toFixed(1)}k` : `${value}`;
-
-export const STATE_COLORS: Record<NodeState, string> = {
-  researched: '#2e8b4a',
-  available: '#2f6fb4',
-  locked: '#555a60',
-  unknown: '#7a6a3a',
-};
-
-export const PROTOTYPE_COLOR = '#c9a227';
 
 /** The tree with revealed hidden techs swapped in for their placeholders. */
 export const mergeNodes = (

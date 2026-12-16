@@ -8,6 +8,7 @@
 
 /datum/rnd_node/basic_research
 	id = "basic_research"
+	ui_icon = "rd"
 	name = "Basic Research"
 	desc = "The groundwork: standard machine parts, R&D machine boards and basic tools."
 	group = "Basics"
@@ -22,6 +23,7 @@
 
 /datum/rnd_node/engineering_1
 	id = "engineering_1"
+	ui_icon = "wrench"
 	name = "Engineering Design Mk I"
 	desc = "Better welding gear, power cells and portable generators."
 	group = "Engineering"
@@ -31,6 +33,7 @@
 
 /datum/rnd_node/engineering_2
 	id = "engineering_2"
+	ui_icon = "jawsoflife"
 	name = "Engineering Design Mk II"
 	desc = "Industrial tools and power monitoring."
 	group = "Engineering"
@@ -41,6 +44,7 @@
 
 /datum/rnd_node/engineering_3
 	id = "engineering_3"
+	ui_icon = "rped"
 	name = "Engineering Design Mk III"
 	desc = "Phoron-driven tools: the plasma cutter and the experimental welder."
 	group = "Engineering"
@@ -52,6 +56,7 @@
 
 /datum/rnd_node/power_1
 	id = "power_1"
+	ui_icon = "cell"
 	name = "Power Storage I"
 	desc = "Denser power cells and a handheld charger."
 	group = "Power"
@@ -62,6 +67,7 @@
 
 /datum/rnd_node/power_2
 	id = "power_2"
+	ui_icon = "supercell"
 	name = "Power Storage II"
 	desc = "Phoron-doped hyper-capacity cells."
 	group = "Power"
@@ -73,6 +79,7 @@
 
 /datum/rnd_node/phoron_1
 	id = "phoron_1"
+	ui_icon = "plasmablock"
 	name = "Phoron Research I"
 	desc = "Handling phoron safely, and larger lab glassware."
 	group = "Materials"
@@ -82,6 +89,7 @@
 
 /datum/rnd_node/phoron_2
 	id = "phoron_2"
+	ui_icon = "diamond"
 	name = "Phoron Research II"
 	desc = "Phoron-stabilised containment, such as bluespace beakers."
 	group = "Materials"
@@ -92,6 +100,7 @@
 
 /datum/rnd_node/parts_2
 	id = "parts_2"
+	ui_icon = "advmatterbin"
 	name = "Advanced Machine Parts"
 	desc = "Second-generation stock parts."
 	group = "Materials"
@@ -102,6 +111,7 @@
 
 /datum/rnd_node/parts_3
 	id = "parts_3"
+	ui_icon = "supermatterbin"
 	name = "Superior Machine Parts"
 	desc = "Third-generation stock parts."
 	group = "Materials"
@@ -113,6 +123,7 @@
 
 /datum/rnd_node/biotech_1
 	id = "biotech_1"
+	ui_icon = "healthanalyzer"
 	name = "Biotech I"
 	desc = "Basic diagnostic equipment."
 	group = "Biotech"
@@ -122,6 +133,7 @@
 
 /datum/rnd_node/biotech_2
 	id = "biotech_2"
+	ui_icon = "sleeper"
 	name = "Biotech II"
 	desc = "Field resuscitation and drug delivery."
 	group = "Biotech"
@@ -132,6 +144,7 @@
 
 /datum/rnd_node/combat_implants
 	id = "combat_implants"
+	ui_icon = "binarykey"
 	name = "Combat Implants"
 	desc = "Implants built on what the xenomorphs taught us."
 	group = "Biotech"
@@ -144,6 +157,7 @@
 
 /datum/rnd_node/xenobiology_1
 	id = "xenobiology_1"
+	ui_icon = "mob"
 	name = "Xenobiology I"
 	desc = "Field tools for studying the xenomorphs."
 	group = "Xenobiology"
@@ -154,6 +168,7 @@
 
 /datum/rnd_node/xenobiology_2
 	id = "xenobiology_2"
+	ui_icon = "vialbox"
 	name = "Xenobiology II"
 	desc = "Regenerative implants based on xenomorph tissue."
 	group = "Xenobiology"
@@ -166,6 +181,7 @@
 
 /datum/rnd_node/optics_1
 	id = "optics_1"
+	ui_icon = "night"
 	name = "Low-Light Optics"
 	desc = "Night vision goggles."
 	group = "Optics"
@@ -175,6 +191,7 @@
 
 /datum/rnd_node/optics_2
 	id = "optics_2"
+	ui_icon = "rigscanner"
 	name = "Thermal Optics"
 	desc = "Goggles that see body heat through walls."
 	group = "Optics"
@@ -186,6 +203,7 @@
 
 /datum/rnd_node/weapons_1
 	id = "weapons_1"
+	ui_icon = "stunbaton"
 	name = "Weapon Systems I"
 	desc = "Laser rifle cells and the experimental shoulder mount."
 	group = "Weapons"
@@ -196,6 +214,7 @@
 
 /datum/rnd_node/weapons_2
 	id = "weapons_2"
+	ui_icon = "submachinegun"
 	name = "Weapon Systems II"
 	desc = "Laser rifles."
 	group = "Weapons"
@@ -207,6 +226,7 @@
 
 /datum/rnd_node/exosuits_1
 	id = "exosuits_1"
+	ui_icon = "ripley"
 	name = "Exosuit Engineering I"
 	desc = "Power loader parts for the exosuit fabricator."
 	group = "Exosuits"
@@ -216,6 +236,7 @@
 
 /datum/rnd_node/exosuits_2
 	id = "exosuits_2"
+	ui_icon = "odyssey"
 	name = "Exosuit Engineering II"
 	desc = "Light frames and pods."
 	group = "Exosuits"
@@ -226,6 +247,7 @@
 
 /datum/rnd_node/exosuits_3
 	id = "exosuits_3"
+	ui_icon = "gygax"
 	name = "Combat Exosuits"
 	desc = "Armoured combat frames."
 	group = "Exosuits"
@@ -235,6 +257,7 @@
 
 /datum/rnd_node/exosuits_4
 	id = "exosuits_4"
+	ui_icon = "durand"
 	name = "Heavy Exosuits"
 	desc = "Heavy assault frames."
 	group = "Exosuits"
@@ -251,6 +274,7 @@
 
 /datum/rnd_node/hidden/plasma_weapons
 	id = "plasma_weapons"
+	ui_icon = "tempgun"
 	name = "Plasma Weaponry"
 	desc = "Magnetically contained plasma rifles and SMGs."
 	cost = 15000
@@ -260,6 +284,7 @@
 
 /datum/rnd_node/hidden/volkite_arms
 	id = "volkite_arms"
+	ui_icon = "stunrevolver"
 	name = "Volkite Arms"
 	desc = "Deflagrating heat-ray weapons, reverse-engineered."
 	cost = 15000
@@ -269,6 +294,7 @@
 
 /datum/rnd_node/hidden/tesla_weapons
 	id = "tesla_weapons"
+	ui_icon = "teslagun"
 	name = "Arc Weaponry"
 	desc = "A rifle that throws chained lightning."
 	cost = 12000
@@ -278,6 +304,7 @@
 
 /datum/rnd_node/hidden/personal_shielding
 	id = "personal_shielding"
+	ui_icon = "shield"
 	name = "Personal Shielding"
 	desc = "Armour-mounted energy shields."
 	cost = 14000
@@ -287,6 +314,7 @@
 
 /datum/rnd_node/hidden/jump_propulsion
 	id = "jump_propulsion"
+	ui_icon = "booster"
 	name = "Jump Propulsion"
 	desc = "Back-mounted jump jets."
 	cost = 12000
@@ -296,6 +324,7 @@
 
 /datum/rnd_node/hidden/active_camouflage
 	id = "active_camouflage"
+	ui_icon = "chamelion"
 	name = "Active Camouflage"
 	desc = "Light-bending implants and armour."
 	cost = 16000
@@ -305,6 +334,7 @@
 
 /datum/rnd_node/hidden/resin_synthesis
 	id = "resin_synthesis"
+	ui_icon = "toxincoater"
 	name = "Resin Synthesis"
 	desc = "Fire-proofing jelly grown from xenomorph resin."
 	cost = 10000
@@ -314,6 +344,7 @@
 
 /datum/rnd_node/hidden/autodoc_armor
 	id = "autodoc_armor"
+	ui_icon = "traumateam"
 	name = "Autodoc Armour"
 	desc = "Armour that treats its wearer."
 	cost = 12000

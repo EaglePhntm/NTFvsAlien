@@ -263,6 +263,8 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 			available += list(list(
 				"id" = id,
 				"name" = capitalize(design.name),
+				"desc" = design.desc,
+				"icon" = design.icon_key,
 				"category" = design.category,
 				"time" = round(design.build_time * time_coeff / 10, 0.1),
 				"cost" = design_cost(design),

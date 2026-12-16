@@ -1,132 +1,428 @@
-import { useRef, useState } from 'react';
-import { Box, Icon, NoticeBox, Stack } from 'tgui-core/components';
+import { useEffect, useState } from 'react';
 
 import { useBackend } from '../../backend';
-import { Window } from '../../layouts';
-import { PageHeader, usePageStack } from './nav';
+import { AnalyzerBox, AnalyzerData, ExperimentList } from './AnalyzerScreen';
+import { LatheData, LatheScreen } from './LatheScreen';
+import { BackLink, DisplayBar, NanoLink, NanoWindow } from './nano';
+import { tabOf, TechTreeScreen } from './TechTreeScreen';
 import {
-  DesignsPage,
-  HomePage,
-  LogPage,
-  MachinePage,
-  ServersPage,
-  SettingsPage,
-} from './pages';
-import { NodePage, ResearchPage } from './ResearchPage';
-import { Orientation } from './TechTree';
-import { MachineKind, RndStaticData, RndWebData } from './types';
+  LinkedMachine,
+  MachineKind,
+  mergeNodes,
+  RndStaticData,
+  RndWebData,
+  TechNode,
+} from './types';
 
 type Data = RndStaticData & RndWebData;
 
+type Screen = 'main' | 'tech_trees' | 'lathe' | 'experiments' | 'log';
+
+const LATHES: {
+  kind: MachineKind;
+  title: string;
+  menu: string;
+  icon: string;
+}[] = [
+  {
+    kind: 'protolathe',
+    title: 'Protolathe',
+    menu: 'Protolathe Construction Menu',
+    icon: 'image',
+  },
+  {
+    kind: 'circuit_imprinter',
+    title: 'Circuit Imprinter',
+    menu: 'Circuit Construction Menu',
+    icon: 'video',
+  },
+  {
+    kind: 'exofab',
+    title: 'Exosuit Fabricator',
+    menu: 'Exosuit Fabrication Menu',
+    icon: 'gear',
+  },
+];
+
+/** Asks the console for live data of one linked machine (null: none) while a screen shows it. */
+const useViewMachine = (ref: string | null) => {
+  const { act } = useBackend();
+  useEffect(() => {
+    act('view_machine', { ref });
+    return () => act('view_machine', { ref: null });
+  }, [ref]);
+};
+
 /**
- * The R&D console. Main shows only tiles; each opens a page, and pages open deeper pages (a lathe's
- * design category, a tech's details). Back and the breadcrumb at the top come back out.
+ * The R&D console, laid out like CEV Eris's: a main menu with the destructive analyzer and the
+ * research summary, then the research tree and each lathe on their own screens.
  */
 export const RndConsole = () => {
   const { data } = useBackend<Data>();
-  const nav = usePageStack({ id: 'main', label: 'Main' });
-  const [orientation, setOrientation] = useState<Orientation>('horizontal');
-  const panStore = useRef<{ x: number; y: number; orientation?: Orientation }>({
-    x: 0,
-    y: 0,
-  });
-  const { points, rate, online, is_rival, faction } = data;
-  const section = nav.stack[1]?.id;
-  const sub = nav.stack[2]?.id;
+  const [screen, setScreen] = useState<Screen>('main');
+  const [latheRef, setLatheRef] = useState<string | null>(null);
+  const back = () => setScreen('main');
 
   let content;
-  if (section === 'research') {
-    content = sub?.startsWith('node:') ? (
-      <NodePage
-        id={sub.slice(5)}
-        onSwitch={(id, label) => nav.replace(`node:${id}`, label)}
-      />
-    ) : (
-      <ResearchPage
-        orientation={orientation}
-        panStore={panStore.current}
-        onOpenNode={(id, label) => nav.open(`node:${id}`, label)}
-      />
-    );
-  } else if (section === 'designs') {
-    content = <DesignsPage sub={sub} open={nav.open} />;
-  } else if (section === 'servers') {
-    content = <ServersPage />;
-  } else if (section === 'settings') {
+  if (screen === 'tech_trees') {
+    content = <TechTreeScreen onBack={back} />;
+  } else if (screen === 'lathe') {
     content = (
-      <SettingsPage
-        sub={sub}
-        open={nav.open}
-        orientation={orientation}
-        onOrientation={setOrientation}
-      />
+      <LatheMenu machineRef={latheRef} onPick={setLatheRef} onBack={back} />
     );
-  } else if (section === 'log') {
-    content = <LogPage />;
-  } else if (section?.startsWith('machine:') || section?.startsWith('kind:')) {
-    const ref = section.startsWith('machine:') ? section.slice(8) : null;
-    const machine = data.machines.find((entry) => entry.ref === ref);
-    const kind = machine ? machine.kind : (section.slice(5) as MachineKind);
+  } else if (screen === 'experiments') {
+    content = <ExperimentsMenu onBack={back} />;
+  } else if (screen === 'log') {
     content = (
-      <MachinePage
-        key={section}
-        kind={kind}
-        machine={machine}
-        sub={sub}
-        open={nav.open}
-        onSettings={() =>
-          nav.goto([
-            { id: 'settings', label: 'Settings' },
-            { id: 'machines', label: 'Linked machines' },
-          ])
-        }
-      />
+      <>
+        <BackLink onClick={back} />
+        <h2>Research Log</h2>
+        <div className="statusDisplayRecords">
+          {(data.log || []).map((entry, index) => (
+            <div key={index}>{entry}</div>
+          ))}
+          {!data.log?.length && 'Nothing yet.'}
+        </div>
+      </>
     );
   } else {
-    content = <HomePage open={nav.open} />;
+    content = (
+      <MainMenu
+        go={(next, ref) => {
+          setLatheRef(ref || null);
+          setScreen(next);
+        }}
+      />
+    );
   }
 
   return (
-    <Window width={900} height={600} title="R&D Console">
-      <Window.Content>
-        <Stack vertical fill>
-          <Stack.Item>
-            <PageHeader
-              nav={nav}
-              right={
-                <Box>
-                  <Box inline color="label" mr={1}>
-                    {faction || 'Unclaimed'}
-                  </Box>
-                  <Box inline bold color="good">
-                    {points.toLocaleString()} pts
-                  </Box>
-                  <Box inline color="label" ml={0.5}>
-                    +{rate}/min
-                  </Box>
-                  <Icon
-                    name={online ? 'server' : 'power-off'}
-                    color={online ? 'good' : 'bad'}
-                    ml={1}
-                  />
-                </Box>
+    <NanoWindow title="R&D Console" width={1000} height={700}>
+      {!data.online && (
+        <div className="notice">
+          No research server running: research and printing are paused.
+        </div>
+      )}
+      {!!data.is_rival && (
+        <div className="notice">
+          Read-only: this is {data.faction}&apos;s network.
+        </div>
+      )}
+      {content}
+    </NanoWindow>
+  );
+};
+
+const MainMenu = (props: { go: (screen: Screen, ref?: string) => void }) => {
+  const { act, data } = useBackend<Data>();
+  const { go } = props;
+  const [showSettings, setShowSettings] = useState(false);
+  const [showLinks, setShowLinks] = useState(false);
+  const analyzer = data.machines.find((machine) => machine.kind === 'analyzer');
+  useViewMachine(analyzer?.ref || null);
+  const page = data.page_machine;
+  const analyzerData =
+    analyzer && page?.ref === analyzer.ref
+      ? (page as unknown as AnalyzerData)
+      : null;
+
+  return (
+    <table style={{ width: '100%' }}>
+      <tbody>
+        <tr>
+          <td>
+            <h2>R&amp;D Console Menu</h2>
+            <div className="item">
+              <NanoLink
+                icon="contact"
+                className="sciMenuButton"
+                onClick={() => go('tech_trees')}
+              >
+                Research
+              </NanoLink>
+            </div>
+            {LATHES.map((lathe) => {
+              const machine = data.machines.find(
+                (entry) => entry.kind === lathe.kind,
+              );
+              return (
+                <div className="item" key={lathe.kind}>
+                  <NanoLink
+                    icon={lathe.icon}
+                    status={machine ? null : 'disabled'}
+                    className={machine ? 'sciMenuButton' : undefined}
+                    onClick={() => go('lathe', machine?.ref)}
+                  >
+                    {lathe.menu}
+                  </NanoLink>
+                </div>
+              );
+            })}
+            <AnalyzerBox
+              data={analyzer ? analyzerData : null}
+              act={(op, params) =>
+                analyzer &&
+                act('machine_act', { ...params, ref: analyzer.ref, op })
               }
             />
-          </Stack.Item>
-          {(!online || !!is_rival) && (
-            <Stack.Item>
-              <NoticeBox danger={!online} mb={0}>
-                {!online
-                  ? 'No server running: research and printing paused.'
-                  : `Read-only: this is ${faction}'s network.`}
-              </NoticeBox>
-            </Stack.Item>
-          )}
-          <Stack.Item grow basis={0} style={{ minHeight: 0 }}>
-            {content}
-          </Stack.Item>
-        </Stack>
-      </Window.Content>
-    </Window>
+            <div className="item">
+              <NanoLink
+                icon="wrench"
+                className="sciMenuButton"
+                onClick={() => setShowSettings(!showSettings)}
+              >
+                Settings
+              </NanoLink>
+            </div>
+            {showSettings && (
+              <>
+                <div className="item">
+                  <NanoLink icon="script" onClick={() => go('experiments')}>
+                    Experiments
+                  </NanoLink>
+                </div>
+                <div className="item">
+                  <NanoLink icon="note" onClick={() => go('log')}>
+                    Research Log
+                  </NanoLink>
+                </div>
+              </>
+            )}
+            <div className="item">
+              <span className="unimportant">
+                Data disks are copied and loaded at the R&amp;D servers.
+              </span>
+            </div>
+            <div className="item">
+              <NanoLink
+                icon="link"
+                className="sciMenuButton"
+                onClick={() => setShowLinks(!showLinks)}
+              >
+                Device Linkage Menu
+              </NanoLink>
+            </div>
+            {showLinks && (
+              <>
+                <div className="item">
+                  <NanoLink icon="link" onClick={() => act('link_nearby')}>
+                    Re-sync with Nearby Devices
+                  </NanoLink>
+                </div>
+                {data.machines.map((machine) => (
+                  <MachineLinkRow key={machine.ref} machine={machine} />
+                ))}
+                {!data.machines.length && (
+                  <div className="item">No devices linked.</div>
+                )}
+              </>
+            )}
+          </td>
+          <td style={{ width: '450px' }}>
+            <ResearchSummary />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  );
+};
+
+const MachineLinkRow = (props: { machine: LinkedMachine }) => {
+  const { act } = useBackend();
+  const { machine } = props;
+  return (
+    <div className="item">
+      <NanoLink
+        icon="close"
+        onClick={() => act('unlink', { ref: machine.ref })}
+      >
+        Disconnect {machine.name}
+      </NanoLink>
+      <span className={machine.problem ? 'bad' : 'unimportant'}>
+        {machine.problem || machine.status}
+      </span>
+    </div>
+  );
+};
+
+/** The right column: points, each field's progress, and the servers. */
+const ResearchSummary = () => {
+  const { data } = useBackend<Data>();
+  const nodes = mergeNodes(data.nodes, data.revealed || {});
+  const byId: Record<string, TechNode> = {};
+  for (const node of nodes) {
+    byId[node.id] = node;
+  }
+  const researched = new Set(data.researched || []);
+  const fields: Record<string, { done: number; total: number }> = {};
+  for (const node of nodes) {
+    const field = tabOf(node, byId);
+    fields[field] ||= { done: 0, total: 0 };
+    fields[field].total++;
+    if (researched.has(node.id)) {
+      fields[field].done++;
+    }
+  }
+  return (
+    <>
+      <h2>Technology Research</h2>
+      <div className="statusDisplayRecords">
+        <div className="item">
+          <div className="itemContent" style={{ width: '100%' }}>
+            <table className="fixed" style={{ width: '100%' }}>
+              <tbody>
+                <tr>
+                  <td>
+                    <span className="average">Points</span>
+                  </td>
+                  <td>
+                    {data.points.toLocaleString()}{' '}
+                    <span className="unimportant">(+{data.rate}/min)</span>
+                  </td>
+                </tr>
+                {Object.keys(fields).map((field) => (
+                  <tr key={field}>
+                    <td>
+                      <span className="average">{field}</span>
+                    </td>
+                    <td>
+                      <div style={{ width: '95%' }}>
+                        <DisplayBar
+                          value={fields[field].done}
+                          max={fields[field].total}
+                          color="good"
+                          text={`${fields[field].done} / ${fields[field].total}`}
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h3>Research Servers</h3>
+      <div className="statusDisplayRecords">
+        {data.servers.map((server, index) => (
+          <div className="item" key={index}>
+            <div className="itemLabel">{server.name}</div>
+            <div className="itemContent">
+              <span
+                className={
+                  server.generating
+                    ? server.mains
+                      ? 'good'
+                      : 'average'
+                    : 'bad'
+                }
+              >
+                {server.generating
+                  ? server.mains
+                    ? 'Running'
+                    : 'On battery'
+                  : 'Offline'}
+              </span>{' '}
+              <span className="unimportant">{server.area}</span>
+              <DisplayBar
+                value={server.battery}
+                max={100}
+                color={
+                  server.battery > 50
+                    ? 'good'
+                    : server.battery > 20
+                      ? 'average'
+                      : 'bad'
+                }
+                text={`Battery ${server.battery}%`}
+              />
+            </div>
+          </div>
+        ))}
+        {!data.servers.length && 'No research servers.'}
+      </div>
+    </>
+  );
+};
+
+const LatheMenu = (props: {
+  machineRef: string | null;
+  onPick: (ref: string) => void;
+  onBack: () => void;
+}) => {
+  const { act, data } = useBackend<Data>();
+  const machine = data.machines.find((entry) => entry.ref === props.machineRef);
+  useViewMachine(machine?.ref || null);
+  const lathe =
+    LATHES.find((entry) => entry.kind === machine?.kind) || LATHES[0];
+  const siblings = data.machines.filter(
+    (entry) => entry.kind === machine?.kind,
+  );
+  const page = data.page_machine;
+  const latheData =
+    machine && page?.ref === machine.ref
+      ? (page as unknown as LatheData)
+      : null;
+
+  return (
+    <>
+      <BackLink onClick={props.onBack} />
+      {siblings.length > 1 && (
+        <div className="item">
+          {siblings.map((entry) => (
+            <NanoLink
+              key={entry.ref}
+              status={entry.ref === machine?.ref ? 'selected' : null}
+              onClick={() => props.onPick(entry.ref)}
+            >
+              {entry.name}
+            </NanoLink>
+          ))}
+        </div>
+      )}
+      {!machine ? (
+        <div className="notice">That device is no longer linked.</div>
+      ) : !latheData ? (
+        <div className="notice">Connecting...</div>
+      ) : (
+        <LatheScreen
+          data={latheData}
+          title={lathe.title}
+          multiples={lathe.kind === 'protolathe'}
+          act={(op, params) =>
+            act('machine_act', { ...params, ref: machine.ref, op })
+          }
+        />
+      )}
+    </>
+  );
+};
+
+const ExperimentsMenu = (props: { onBack: () => void }) => {
+  const { data } = useBackend<Data>();
+  const needed: Record<string, boolean> = {};
+  const researched = new Set(data.researched || []);
+  for (const node of mergeNodes(data.nodes, data.revealed || {})) {
+    if (!researched.has(node.id)) {
+      for (const id of node.experiments) {
+        needed[id] = true;
+      }
+    }
+  }
+  return (
+    <>
+      <BackLink onClick={props.onBack} />
+      <h2>Experiments</h2>
+      <p>
+        Scan these with the destructive analyzer. Each different thing scanned
+        counts once.
+      </p>
+      <ExperimentList
+        experiments={data.experiments}
+        needed={needed}
+        progress={data.experiment_progress || {}}
+        completed={data.completed_experiments || []}
+      />
+    </>
   );
 };
