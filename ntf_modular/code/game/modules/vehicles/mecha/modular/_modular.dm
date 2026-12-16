@@ -411,17 +411,11 @@
 			continue
 		equip.detach(drop_location())
 
-/// Blinds or unblinds a pilot depending on the sensors.
-/// TRUE if pilots can see out: working sensors, or a view straight out of the cockpit.
+/// TRUE if pilots can see out: working, powered sensors, or else a view straight out of the cockpit
+/// (an open hatch, glass, or no enclosure at all), whatever state the sensors are in.
 /obj/vehicle/sealed/mecha/modular/proc/pilot_can_see()
-	// No sensors at all: only what can be seen through the cockpit.
-	if(!head)
-		return !hatch_closed || !body || body.transparent_cabin || !body.is_enclosed()
-	if(!head.is_functional())
-		return FALSE
-	if(power == MECH_POWER_ON)
+	if(head?.is_functional() && power == MECH_POWER_ON)
 		return TRUE
-	// Powered off: the cameras are dark. Only see out through glass or an open hatch.
 	return !hatch_closed || !body || body.transparent_cabin || !body.is_enclosed()
 
 /// Blinds or unblinds a pilot depending on the sensors, power and hatch.

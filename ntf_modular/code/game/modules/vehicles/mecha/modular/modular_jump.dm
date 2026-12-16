@@ -24,6 +24,12 @@
 /obj/vehicle/sealed/mecha/modular
 	/// In the air.
 	var/jumping = FALSE
+	/// Steps still to take in the air this jump.
+	var/jump_steps_left = 0
+	/// Low cover cleared this jump, each a chance to come down badly.
+	var/jump_cleared = 0
+	/// Jump potential of the jump in progress.
+	var/jump_potential = 0
 	/// Crawling or clambering over something.
 	var/climbing = FALSE
 	/// Steps taken in a row in the same direction, up to MECH_JUMP_MAX_MOMENTUM.
@@ -50,12 +56,28 @@
 
 // Steps build up a run-up; nothing moves the exosuit by hand while it's in the air or climbing.
 /obj/vehicle/sealed/mecha/modular/vehicle_move(mob/living/user, direction, forcerotate = FALSE)
-	if(jumping || climbing)
+	if(climbing)
 		return FALSE
+	var/turf/next
+	var/had_cover = FALSE
+	if(jumping)
+		// In the air, the exosuit goes where it's steered, as far as the jump carries it.
+		if(jump_steps_left <= 0)
+			return FALSE
+		next = get_step(src, direction)
+		if(next && direction == dir)
+			if(!jump_through_windows(next))
+				land_jump(TRUE)
+				return FALSE
+			had_cover = !!get_low_cover(next)
 	var/atom/old_loc = loc
 	. = ..()
 	if(loc == old_loc)
 		return
+	if(jumping)
+		jump_steps_left--
+		if(had_cover)
+			jump_cleared++
 	var/in_stride = (direction == last_step_dir) && (world.time - last_step_time <= move_delay * 2 + 2)
 	momentum = in_stride ? min(momentum + 1, MECH_JUMP_MAX_MOMENTUM) : 1
 	last_step_time = world.time
@@ -142,55 +164,44 @@
 	animate(pixel_z = pixel_z, time = 0.15 SECONDS, easing = CIRCULAR_EASING|EASE_IN)
 
 /**
- * Jumps forward with `potential`: two tiles with a long jump, one otherwise, clearing low cover on
- * the way. Ends early against anything it can't get past.
+ * Leaps into the air with `potential`. The jump moves nothing by itself: the pilot steers it, and it
+ * carries the exosuit two steps on a long jump, one otherwise, over low cover and through weak
+ * windows (see vehicle_move()). It comes down when its air time is up, or against something solid.
  */
 /obj/vehicle/sealed/mecha/modular/proc/jump(potential)
 	var/reach = potential >= MECH_JUMP_LONG_POTENTIAL ? 2 : 1
 	var/height = 6 + 3 * reach
-	var/air_time = MECH_JUMP_STEP_TIME * (reach + 1)
+	// Long enough for the steps it has, at the exosuit's pace, and a moment to land.
+	var/air_time = reach * max(move_delay, MECH_JUMP_STEP_TIME) + MECH_JUMP_STEP_TIME
 	jumping = TRUE
+	jump_steps_left = reach
+	jump_cleared = 0
+	jump_potential = potential
 	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_JUMP, MECH_JUMP_COOLDOWN)
-	visible_message(span_warning("[src] leaps forward!"))
+	visible_message(span_warning("[src] leaps into the air!"))
 	playsound(src, 'sound/mecha/powerloader_step.ogg', 60, TRUE)
 	add_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
-	var/base_z = pixel_z
-	animate(src, pixel_z = base_z + height, time = air_time / 2, easing = CIRCULAR_EASING|EASE_OUT, flags = ANIMATION_PARALLEL)
-	animate(pixel_z = base_z, time = air_time / 2, easing = CIRCULAR_EASING|EASE_IN)
-	var/cleared = 0
-	var/slammed = FALSE
-	for(var/i in 1 to reach)
-		sleep(MECH_JUMP_STEP_TIME)
-		if(QDELETED(src) || flipped)
-			break
-		var/turf/next = get_step(src, dir)
-		if(!next)
-			break
-		if(!jump_through_windows(next))
-			slammed = TRUE
-			break
-		var/had_cover = !!get_low_cover(next)
-		var/turf/before = loc
-		Move(next, dir)
-		if(loc == before)
-			break
-		if(had_cover)
-			cleared++
-	sleep(MECH_JUMP_STEP_TIME)
-	remove_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
+	animate(src, pixel_z = pixel_z + height, time = air_time / 2, easing = CIRCULAR_EASING|EASE_OUT, flags = ANIMATION_PARALLEL)
+	animate(pixel_z = pixel_z, time = air_time / 2, easing = CIRCULAR_EASING|EASE_IN)
+	addtimer(CALLBACK(src, PROC_REF(land_jump)), air_time)
+	return TRUE
+
+/// Comes down from a jump. A clumsy jump can come down badly on whatever it cleared; one that
+/// `slammed` into something has had its fall chance already.
+/obj/vehicle/sealed/mecha/modular/proc/land_jump(slammed = FALSE)
+	if(!jumping || QDELETED(src))
+		return
 	jumping = FALSE
-	if(QDELETED(src))
-		return TRUE
-	pixel_z = base_z
+	jump_steps_left = 0
+	remove_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
 	momentum = 0
 	playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
 	if(slammed)
-		return TRUE
-	// A clumsy jump can come down badly on whatever it cleared.
-	for(var/i in 1 to cleared)
-		if(try_topple(mech_jump_risk(potential), "lands badly", MECH_FLIP_FRONT))
+		return
+	for(var/i in 1 to jump_cleared)
+		if(try_topple(mech_jump_risk(jump_potential), "lands badly", MECH_FLIP_FRONT))
 			break
-	return TRUE
+	jump_cleared = 0
 
 /**
  * Before a jump carries the exosuit onto `next`: crashes through the windows in the way, if they're

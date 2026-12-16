@@ -278,11 +278,15 @@
  * Equipment whose sprite comes in two pieces ("[state]" and "[state]_over", like the ballistic
  * shield) draws the first piece behind the exosuit (`behind` = TRUE) and the second in front.
  */
-/obj/vehicle/sealed/mecha/modular/get_equipment_overlays(behind = FALSE)
+/obj/vehicle/sealed/mecha/modular/get_equipment_overlays(behind = FALSE, under_pilot = FALSE)
 	. = list()
 	for(var/hardpoint in hardpoints)
 		var/obj/item/mecha_parts/mecha_equipment/equip = hardpoints[hardpoint]
 		if(!equip?.mech_overlay_state)
+			continue
+		// Head equipment (the spotlight) sits on the exosuit behind the pilot, as on Bay; everything
+		// else in front goes over the pilot.
+		if(!behind && ((hardpoint == HARDPOINT_HEAD) != under_pilot))
 			continue
 		var/state = "[equip.mech_overlay_state]_[hardpoint]"
 		if(!modular_mech_overlay_exists(equip.mech_overlay_icon, state))
@@ -308,7 +312,7 @@
 		. += get_modular_mech_equipment_image(state, equip.mech_overlay_icon, equip.takes_paint ? get_hardpoint_paint(hardpoint) : null)
 	// Energy shield bubble. It's projected in front of the exosuit, so facing away from the viewer
 	// (north) it goes behind the exosuit instead of over it.
-	if(behind == (dir == NORTH))
+	if(!under_pilot && behind == (dir == NORTH))
 		for(var/obj/item/mecha_parts/mecha_equipment/shield_generator/generator in flat_equipment)
 			if(generator.activated)
 				var/mutable_appearance/bubble = mutable_appearance('ntf_modular/icons/mecha/modular/shield.dmi', "shield")

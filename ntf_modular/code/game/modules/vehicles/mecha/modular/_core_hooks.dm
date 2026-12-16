@@ -377,3 +377,17 @@
 	. = ..()
 	if(. && density && isxeno(mover) && !(mover in buckled_mobs))
 		return FALSE
+
+/*
+ * NTF shows every mech's health and battery as bars beside it on the squad HUD. Modular exosuits
+ * keep that to their own pilot HUD: the bars are left blank.
+ */
+/obj/vehicle/sealed/mecha/modular/hud_set_mecha_health()
+	var/image/holder = hud_list[MACHINE_HEALTH_HUD]
+	if(holder)
+		holder.icon_state = null
+
+/obj/vehicle/sealed/mecha/modular/hud_set_mecha_battery()
+	var/image/holder = hud_list[MACHINE_AMMO_HUD]
+	if(holder)
+		holder.icon_state = null

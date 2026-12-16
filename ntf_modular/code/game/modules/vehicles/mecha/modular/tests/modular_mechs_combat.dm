@@ -57,6 +57,9 @@
 	TEST_ASSERT(mech.fall_over(MECH_FLIP_BACK, "test"), "fall_over() failed")
 	TEST_ASSERT_EQUAL(mech.flipped, MECH_FLIP_BACK, "Exosuit isn't lying on its back")
 	TEST_ASSERT_EQUAL(mech.flip_dir, SOUTH, "North-facing exosuit falling backwards should fall south")
+	// Shown side-on and turned onto its back, not squashed.
+	TEST_ASSERT_EQUAL(mech.dir, EAST, "An exosuit fallen backwards isn't shown side-on")
+	TEST_ASSERT_EQUAL(mech.facing_before_flip, NORTH, "The exosuit forgot which way it faced")
 	TEST_ASSERT(pilot in mech.occupants, "Pilot fell out of a locked cockpit")
 	TEST_ASSERT(!mech.fall_over(MECH_FLIP_FRONT, "test"), "A toppled exosuit toppled again")
 
@@ -66,7 +69,7 @@
 	COOLDOWN_RESET(mech, cooldown_vehicle_move)
 	mech.vehicle_move(null, EAST)
 	TEST_ASSERT_EQUAL(mech.loc, start, "Toppled exosuit moved")
-	TEST_ASSERT_EQUAL(mech.dir, NORTH, "Toppled exosuit turned")
+	TEST_ASSERT_EQUAL(mech.dir, EAST, "Toppled exosuit turned")
 	var/obj/item/mecha_parts/mecha_equipment/rifle = mech.hardpoints[HARDPOINT_RIGHT_HAND]
 	var/obj/item/mecha_parts/mecha_equipment/spotlight = mech.hardpoints[HARDPOINT_HEAD]
 	TEST_ASSERT(mech.can_use_equipment(null, rifle), "Toppled exosuit can't use its weapons")
@@ -86,6 +89,7 @@
 	var/obj/item/mecha_parts/mecha_equipment/modular_clamp/clamp = recovery.hardpoints[HARDPOINT_LEFT_HAND]
 	clamp.action(driver, mech, list())
 	TEST_ASSERT(!mech.flipped, "The recovery exosuit's clamp didn't right the toppled exosuit")
+	TEST_ASSERT_EQUAL(mech.dir, NORTH, "Set upright, the exosuit doesn't face the way it did before it fell")
 	TEST_ASSERT(mech.transform ~= matrix(), "Righted exosuit is still drawn lying down")
 	TEST_ASSERT(isnull(clamp.carrying), "The clamp picked up the exosuit instead of righting it")
 
@@ -884,9 +888,10 @@
 	TEST_ASSERT(armoured.wear_suit, "Couldn't put armour on the test dummy")
 	var/mob/living/carbon/human/bare = allocate_pilot(locate(corner.x + 1, corner.y + 1, corner.z))
 	pilot.zone_selected = BODY_ZONE_CHEST
-	mech.land_blow(armoured, pilot, 30)
-	mech.land_blow(bare, pilot, 30)
-	TEST_ASSERT(armoured.getBruteLoss() < bare.getBruteLoss(), "Armour didn't soften a punch ([armoured.getBruteLoss()] vs [bare.getBruteLoss()])")
+	// Compared by what each punch itself did: being knocked into something afterwards adds more.
+	var/through_armour = mech.land_blow(armoured, pilot, 30)
+	var/unarmoured = mech.land_blow(bare, pilot, 30)
+	TEST_ASSERT(through_armour < unarmoured, "Armour didn't soften a punch ([through_armour] vs [unarmoured])")
 	mech.remove_occupant(pilot)
 
 /datum/unit_test/modular_mech_loader_bar_and_xenos
@@ -903,6 +908,29 @@
 	loader.hatch_closed = TRUE
 	drawn = loader.update_overlays()
 	TEST_ASSERT((lowered in drawn) && !(raised in drawn), "With the hatch shut, the roll bar isn't down")
+	// Shut or open, the bar is drawn over the pilot, as on Bay.
+	var/mob/living/carbon/human/driver = allocate_pilot()
+	driver.forceMove(loader)
+	loader.add_occupant(driver)
+	for(var/closed in list(TRUE, FALSE))
+		loader.hatch_closed = closed
+		drawn = loader.update_overlays()
+		var/list/pilots = loader.get_pilot_overlays(closed)
+		TEST_ASSERT(length(pilots), "The power loader's pilot isn't drawn with the hatch [closed ? "shut" : "open"]")
+		var/pilot_index = 0
+		for(var/i in 1 to length(drawn))
+			var/mutable_appearance/piece = drawn[i]
+			if(piece.icon == pilots[1]:icon)
+				pilot_index = i
+		var/bar_index = drawn.Find(closed ? lowered : raised)
+		TEST_ASSERT(pilot_index && bar_index > pilot_index, "With the hatch [closed ? "shut" : "open"], the roll bar is drawn under the pilot")
+	loader.remove_occupant(driver)
+	// No health or battery bars beside it on the squad HUD, damaged or not.
+	loader.take_damage(10, BRUTE, MELEE)
+	loader.hud_set_mecha_battery()
+	var/image/health_bar = loader.hud_list[MACHINE_HEALTH_HUD]
+	var/image/battery_bar = loader.hud_list[MACHINE_AMMO_HUD]
+	TEST_ASSERT(!health_bar?.icon_state && !battery_bar?.icon_state, "The power loader shows squad HUD bars")
 	qdel(loader)
 
 	// Xenos can't walk through an exosuit, even on help intent.

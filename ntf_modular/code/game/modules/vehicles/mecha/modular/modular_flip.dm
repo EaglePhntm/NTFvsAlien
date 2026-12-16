@@ -23,6 +23,9 @@
 	var/flipped
 	/// Map direction the exosuit fell towards.
 	var/flip_dir
+	/// The way the exosuit faced when it went over, given back when it's set upright. While it's
+	/// down it may be turned to show a sprite that lies flat convincingly (see update_flip_transform()).
+	var/facing_before_flip
 
 /// Percent chance the exosuit stays upright when something tries to topple it.
 /obj/vehicle/sealed/mecha/modular/proc/get_stability()
@@ -94,6 +97,7 @@
 		return FALSE
 	flipped = side
 	flip_dir = mech_flip_side_to_dir(side, dir)
+	facing_before_flip = dir
 	visible_message(span_danger("[src] [cause] and crashes down onto its [side]!"), blind_message = span_hear("You hear a tremendous crash of metal."))
 	playsound(src, 'sound/effects/bang.ogg', 70, TRUE)
 	playsound(src, 'sound/effects/meteorimpact.ogg', 40, TRUE)
@@ -116,6 +120,9 @@
 		return FALSE
 	flipped = null
 	flip_dir = null
+	if(facing_before_flip)
+		setDir(facing_before_flip)
+	facing_before_flip = null
 	update_flip_transform()
 	playsound(src, 'sound/mecha/hydraulic.ogg', 50, TRUE)
 	playsound(src, left_leg?.step_sound || right_leg?.step_sound || 'sound/mecha/mechstep.ogg', 50, TRUE)
@@ -125,25 +132,34 @@
 	update_hud()
 	return TRUE
 
-/// Rotates the sprite to match `flip_dir`.
+/**
+ * Lays the sprite down to match how it fell. A fall across the screen (east or west) turns the
+ * sprite it's showing onto that side. A fall up or down the screen can't be shown that way without
+ * squashing the sprite, so the exosuit is shown from a side instead and that is turned: falling
+ * forward or back, its side view (face down or on its back); falling onto its left or right, its
+ * front view, turned onto that side.
+ */
 /obj/vehicle/sealed/mecha/modular/proc/update_flip_transform()
 	var/matrix/lying = matrix()
 	if(flipped)
+		var/turn_by = 0
 		switch(flip_dir)
 			if(EAST)
-				lying.Turn(90)
-				lying.Translate(0, -8)
+				turn_by = 90
 			if(WEST)
-				lying.Turn(-90)
-				lying.Translate(0, -8)
-			if(SOUTH)
-				// Face down towards the viewer: foreshortened.
-				lying.Scale(1, 0.55)
-				lying.Translate(0, -10)
+				turn_by = -90
 			else
-				// Lying away from the viewer: upside down and foreshortened.
-				lying.Scale(1, -0.55)
-				lying.Translate(0, -6)
+				if(flipped == MECH_FLIP_FRONT || flipped == MECH_FLIP_BACK)
+					// Side view facing east: turned clockwise it lies face down, the other way on its back.
+					setDir(EAST)
+					turn_by = flipped == MECH_FLIP_FRONT ? 90 : -90
+				else
+					// Front view, turned onto the side it fell on. Facing the viewer, its left is on the
+					// viewer's right, so it goes clockwise onto its left.
+					setDir(SOUTH)
+					turn_by = flipped == MECH_FLIP_LEFT ? 90 : -90
+		lying.Turn(turn_by)
+		lying.Translate(0, -8)
 	animate(src, transform = lying, time = flipped ? 0.3 SECONDS : 0.6 SECONDS, easing = flipped ? (BOUNCE_EASING | EASE_OUT) : SINE_EASING)
 
 /**

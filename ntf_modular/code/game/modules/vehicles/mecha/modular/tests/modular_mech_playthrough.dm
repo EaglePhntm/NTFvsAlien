@@ -275,9 +275,10 @@
 	mech.relaymove(player, EAST)
 	check(get_turf(mech) == legs_turf, "exosuit can't walk on wrecked legs")
 
-	say("18. Break the sensors: pilot goes blind")
+	say("18. Break the sensors: the loader's cage is open, so the pilot can still see out")
 	mech.head.take_part_damage(mech.head.max_damage, BRUTE)
-	check(player.fullscreens["modular_mech_blind"], "pilot blind")
+	mech.update_all_pilot_vision()
+	check(!player.fullscreens["modular_mech_blind"], "pilot still sees out of the open cage")
 
 	say("19. Get out, repair with the welder and cable")
 	player.put_in_hands(welder)

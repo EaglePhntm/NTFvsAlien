@@ -706,7 +706,12 @@
 /datum/unit_test/modular_mech_equipment_icons/Run()
 	var/obj/vehicle/sealed/mecha/modular/premade/combat/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat)
 	var/before = length(mech.get_equipment_overlays())
-	TEST_ASSERT_EQUAL(before, 4, "Combat exosuit's laser, taser, flash and spotlight aren't all drawn")
+	TEST_ASSERT_EQUAL(before, 3, "Combat exosuit's laser, taser and flash aren't all drawn over the pilot")
+	// The spotlight on its head goes behind the pilot, as on Bay.
+	var/list/under_pilot = mech.get_equipment_overlays(under_pilot = TRUE)
+	TEST_ASSERT_EQUAL(length(under_pilot), 1, "The combat exosuit's spotlight isn't drawn behind the pilot")
+	var/list/drawn = mech.update_overlays()
+	TEST_ASSERT(drawn.Find(under_pilot[1]) && drawn.Find(under_pilot[1]) < length(drawn) - 3, "The spotlight is drawn over everything")
 	var/obj/item/mecha_parts/mecha_equipment/taser = mech.hardpoints[HARDPOINT_RIGHT_HAND]
 	taser.detach(run_loc_floor_bottom_left)
 	TEST_ASSERT_EQUAL(length(mech.get_equipment_overlays()), before - 1, "Overlay stayed after unmounting")
@@ -767,6 +772,13 @@
 	TEST_ASSERT(mech.sensors_working(), "Sensor vision didn't come back on power up")
 	mech.head.take_part_damage(mech.head.max_damage, BRUTE)
 	TEST_ASSERT(!mech.sensors_working(), "Sensor vision stayed with wrecked sensors")
+	// Wrecked sensors: blind behind a shut hatch, but the pilot can still look out of an open one.
+	var/was_closed = mech.hatch_closed
+	mech.hatch_closed = TRUE
+	TEST_ASSERT(mech.body.transparent_cabin || !mech.pilot_can_see(), "Pilot can see out of a shut cockpit with wrecked sensors")
+	mech.hatch_closed = FALSE
+	TEST_ASSERT(mech.pilot_can_see(), "Pilot can't see out of an open hatch with wrecked sensors")
+	mech.hatch_closed = was_closed
 	mech.head.repair_part_damage(mech.head.max_damage, BRUTE)
 
 	// Damage diagram and power readout.

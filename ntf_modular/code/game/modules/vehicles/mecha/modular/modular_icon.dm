@@ -202,19 +202,16 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		layer_image = get_part_image(head)
 		if(layer_image)
 			. += layer_image
-	// A roll cage's lowered bar goes behind its pilot rather than over them (see pilot_over_hatch).
-	var/bar_behind_pilot = hatch_closed && body.pilot_over_hatch && !body.is_wrecked()
-	if(bar_behind_pilot)
-		layer_image = get_part_image(body, "_overlay")
-		if(layer_image)
-			. += layer_image
+	// As on Bay: head equipment, the pilot, then the legs, then the hatch (shut or open) over them,
+	// then the arms.
+	. += get_equipment_overlays(under_pilot = TRUE)
 	. += get_pilot_overlays(hatch_closed)
 	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
 		layer_image = get_part_image(leg)
 		if(layer_image)
 			. += layer_image
-	// A wrecked chassis has no canopy or cage left to draw. A roll cage's lowered bar is already drawn.
-	if(!body.is_wrecked() && !bar_behind_pilot)
+	// A wrecked chassis has no canopy or cage left to draw.
+	if(!body.is_wrecked())
 		layer_image = get_part_image(body, hatch_closed ? "_overlay" : "_overlay_open")
 		if(layer_image)
 			. += layer_image
@@ -342,7 +339,7 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	return sorted
 
 /// Overlays for mounted equipment. Filled in by the hardpoint system.
-/obj/vehicle/sealed/mecha/modular/proc/get_equipment_overlays(behind = FALSE)
+/obj/vehicle/sealed/mecha/modular/proc/get_equipment_overlays(behind = FALSE, under_pilot = FALSE)
 	return list()
 
 /obj/vehicle/sealed/mecha/modular/setDir(newdir)

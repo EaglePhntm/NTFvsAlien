@@ -332,3 +332,7 @@ DISCORD_WEBHOOK_ADMIN
 
 ## Only let in players listed in config/whitelist.txt (admins always get in). Comment out to let anyone in.
 USEWHITELIST
+
+## Uncomment to make admins be on config/whitelist.txt too (needs USEWHITELIST). Whitelist yourself first, or you're locked out.
+## Admins can switch it for the current round from Discord with "whitelist_admins on|off".
+#WHITELIST_ADMINS

@@ -21,6 +21,18 @@
 	mech.last_step_time = world.time
 	mech.last_step_dir = EAST
 
+/// Deletes `mech` and its pilots, so no pilot is left standing in the way of the next test.
+/proc/modular_mech_test_scrap(obj/vehicle/sealed/mecha/modular/mech)
+	for(var/mob/living/pilot in mech.occupants)
+		mech.remove_occupant(pilot)
+		qdel(pilot)
+	qdel(mech)
+
+/// One step `direction` by `mech`'s pilot, whatever the move cooldown.
+/proc/modular_mech_test_step(obj/vehicle/sealed/mecha/modular/mech, direction)
+	COOLDOWN_RESET(mech, cooldown_vehicle_move)
+	return mech.vehicle_move(mech.occupants[1], direction)
+
 /// Damage across all of `mech`'s parts, and its frame.
 /proc/modular_mech_test_total_damage(obj/vehicle/sealed/mecha/modular/mech)
 	. = mech.max_integrity - mech.obj_integrity
@@ -45,11 +57,18 @@
 	TEST_ASSERT(light.get_jump_potential() < potential, "A standing jump is as good as a running one")
 	modular_mech_test_run_up(light)
 	light.try_jump(light_pilot)
+	// The jump only lifts it: the pilot steers it over, two steps on a long jump and no more.
+	TEST_ASSERT(light.jumping && light.loc == corner, "The jump moved the exosuit by itself")
+	modular_mech_test_step(light, EAST)
+	modular_mech_test_step(light, EAST)
 	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The light exosuit didn't jump the table")
+	modular_mech_test_step(light, EAST)
+	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The light exosuit took a third step in the air")
+	light.land_jump()
 	TEST_ASSERT(!light.flipped, "A safe jump knocked the exosuit over")
 	TEST_ASSERT(!light.jumping && !(light.pass_flags & PASS_LOW_STRUCTURE), "The exosuit is still in the air after landing")
 	TEST_ASSERT(TIMER_COOLDOWN_RUNNING(light, COOLDOWN_MECHA_JUMP), "Jumping has no cooldown")
-	qdel(light)
+	modular_mech_test_scrap(light)
 
 	// Combat exosuit: a short hop up onto the table.
 	var/obj/vehicle/sealed/mecha/modular/premade/combat/combat = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/combat, corner)
@@ -57,8 +76,12 @@
 	potential = combat.get_jump_potential()
 	TEST_ASSERT(potential >= MECH_JUMP_MIN_POTENTIAL && potential < MECH_JUMP_LONG_POTENTIAL, "A combat exosuit's jump potential is [potential], not a short hop")
 	combat.try_jump(combat.occupants[1])
+	modular_mech_test_step(combat, EAST)
 	TEST_ASSERT_EQUAL(combat.loc, one_ahead, "The combat exosuit didn't hop onto the table")
-	qdel(combat)
+	modular_mech_test_step(combat, EAST)
+	TEST_ASSERT_EQUAL(combat.loc, one_ahead, "A short hop carried the combat exosuit two steps")
+	combat.land_jump()
+	modular_mech_test_scrap(combat)
 
 	// Power loader: no real jump. It hops on the spot, and clambers over the table instead.
 	var/obj/vehicle/sealed/mecha/modular/premade/powerloader/loader = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/powerloader, corner)
@@ -71,7 +94,7 @@
 	loader.try_jump(loader.occupants[1])
 	TEST_ASSERT(!loader.climbing, "The power loader is still clambering")
 	TEST_ASSERT(loader.loc == corner || loader.loc == one_ahead, "Clambering took the power loader somewhere odd")
-	qdel(loader)
+	modular_mech_test_scrap(loader)
 
 	// Spider legs: walking into the table crawls over it, with auto crawl on.
 	var/obj/vehicle/sealed/mecha/modular/premade/pod/crawler = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/pod, corner)
@@ -85,7 +108,7 @@
 	crawler.Bump(table)
 	sleep(MECH_CRAWL_TIME + 5)
 	TEST_ASSERT_EQUAL(crawler.loc, corner, "The crawler crawled over the table with auto crawl off")
-	qdel(crawler)
+	modular_mech_test_scrap(crawler)
 	qdel(table)
 
 /datum/unit_test/modular_mech_jump_windows
@@ -100,7 +123,10 @@
 	var/obj/vehicle/sealed/mecha/modular/premade/light/light = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/light, corner)
 	modular_mech_test_run_up(light)
 	light.try_jump(light.occupants[1])
+	modular_mech_test_step(light, EAST)
 	TEST_ASSERT(QDELETED(window), "The jump didn't break the reinforced window")
+	modular_mech_test_step(light, EAST)
+	light.land_jump()
 	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The exosuit didn't jump through the window")
 	for(var/obj/structure/window_frame/frame in one_ahead)
 		qdel(frame)
@@ -115,8 +141,10 @@
 	var/damage_before = modular_mech_test_total_damage(light)
 	modular_mech_test_run_up(light)
 	light.try_jump(light.occupants[1])
+	modular_mech_test_step(light, EAST)
 	TEST_ASSERT(!QDELETED(tough), "The jump broke a toughened window")
 	TEST_ASSERT_EQUAL(light.loc, corner, "The exosuit got past a toughened window")
+	TEST_ASSERT(!light.jumping, "Slamming into the window didn't end the jump")
 	TEST_ASSERT(modular_mech_test_total_damage(light) > damage_before, "Slamming into the window didn't hurt the exosuit")
 
 #endif
