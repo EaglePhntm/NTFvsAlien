@@ -390,7 +390,6 @@
 #include "code\modules\rnd\rnd_scanner.dm"
 #include "code\modules\rnd\rnd_server.dm"
 #include "code\modules\rnd\rnd_techweb.dm"
-#include "code\modules\rnd\rnd_tests.dm"
 #include "code\modules\rnd\rnd_ui_assets.dm"
 #include "code\modules\shuttle\candock_unreserved_dock.dm"
 #include "code\modules\status_updates\status_updates.dm"
