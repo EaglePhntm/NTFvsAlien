@@ -1,5 +1,5 @@
 /obj/structure/barricade/hitby(atom/movable/atom_movable)
-	if(atom_movable.throwing && is_wired)
+	if(atom_movable.throwing && (barricade_flags & BARRICADE_IS_WIRED))
 		if(iscarbon(atom_movable))
 			var/mob/living/carbon/living_carbon = atom_movable
 			if(living_carbon.mob_size <= MOB_SIZE_XENO) // so most of t3 xeno's are immune to that

@@ -113,6 +113,8 @@
 
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), get_turf(holder_obj), 'sound/items/fultext_deploy.ogg', 50, TRUE), 0.4 SECONDS)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), get_turf(holder_obj), 'sound/items/fultext_launch.ogg', 50, TRUE), 7.4 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(crate_fuckening), spirited_away), 7.5 SECONDS)
+
 	addtimer(CALLBACK(src, PROC_REF(cleanup_extraction)), 8 SECONDS)
 	if(ishuman(spirited_away))
 		var/mob/living/carbon/human/spirited_away_human = spirited_away
@@ -124,7 +126,7 @@
 			headset.disable_locator(9 SECONDS)
 		if(spirited_away_human.stat == CONSCIOUS)
 			spirited_away_human.visible_message(span_notice("[spirited_away_human] lets out a yelp as they are suddenly lifted off the air!"), span_warning("You let out a yelp as you are suddenly lifted off the air!"), null, 5)
-			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), get_turf(holder_obj), 'ntf_modular/sound/misc/kirby_scream_meme.ogg', 60, FALSE), 6.25 SECONDS)
+			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), get_turf(holder_obj), 'ntf_modular/sound/misc/kirby_scream_meme.ogg', 50, FALSE), 6.25 SECONDS)
 
 	flick("fulton_expand", baloon)
 	baloon.icon_state = "fulton_balloon"
@@ -144,6 +146,12 @@
 	baloon.icon_state = initial(baloon.icon_state)
 	active = FALSE
 
+/obj/item/fulton_extraction_pack/proc/crate_fuckening(var/atom/movable/spirited_away)
+	if(istype(spirited_away, /obj/structure/closet/crate))
+		var/obj/structure/closet/crate/scrate = spirited_away
+		if(!scrate.welded)
+			scrate.bust_open()
+
 /obj/item/fulton_extraction_pack/tank
 	name = "heavy tank fulton"
 	desc = "A heavy duty balloon intended to be used to extract severely damaged tanks and other large vehicles."
@@ -157,6 +165,18 @@
 	M.Scale(1.5, 1.5)
 	transform = M
 
+/obj/item/fulton_extraction_pack/tank/get_mechanics_info()
+	. = ..()
+	var/list/info_list = list()
+	info_list += "<U>How to use:</U>"
+	info_list += "1. Left click the wrecked vehicle with a stack of [ARMORED_WRECK_PLASTEEL_REQ] plasteel."
+	info_list += "2. Left click the wrecked vehicle with the heavy vehicle fulton to attach it."
+	info_list += "3. Once the fulton is attached, wrench the wrecked vehicle [ARMORED_WRECK_STAGE_MAX] times. Multiple people can do this action at the same time to speed up the process."
+	info_list += "Once wrenching is complete, the fulton will automatically activate, extracting the vehicle."
+	info_list += "The vehicle will be returned to the vehicle lift where it was originally purchased, in an operational state, ready for normal repairs and redeployment."
+
+	. += jointext(info_list, "<br>")
+
 /obj/item/fulton_extraction_pack/tank/extract(atom/movable/spirited_away, mob/living/user)
 	if(!isarmoredvehicle(spirited_away))
 		return ..()
@@ -169,6 +189,7 @@
 	user.temporarilyRemoveItemFromInventory(src) //Removes the item without qdeling it, qdeling it this early will break the rest of the procs
 	moveToNullspace()
 
+///Gets the wreck out of there
 /obj/item/fulton_extraction_pack/tank/proc/extract_vehicle(obj/vehicle/sealed/armored/spirited_away, mob/living/user)
 	SIGNAL_HANDLER
 	do_extract(spirited_away, user)
@@ -197,47 +218,47 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 //Overrides.
-/mob/living/carbon/xenomorph/fulton_act(mob/living/user, obj/item/I)
+/mob/living/carbon/xenomorph/fulton_act(mob/living/user, obj/item/tool)
 	if(!SSpoints)
 		balloon_alert(user, "Failed to link with destination")
 		return TRUE
 
-	var/obj/item/fulton_extraction_pack/ext_pack = I
+	var/obj/item/fulton_extraction_pack/ext_pack = tool
 	ext_pack.extract(src, user)
 	return TRUE
 
-/mob/living/carbon/human/fulton_act(mob/living/user, obj/item/I)
+/mob/living/carbon/human/fulton_act(mob/living/user, obj/item/tool)
 	if(!SSpoints)
 		balloon_alert(user, "Failed to link with destination")
 		return TRUE
 	if(!can_sell_human_body(src, user.faction))
 		balloon_alert(user, "High command not interested")
 		return TRUE
-	else if(istype(I, /obj/item/fulton_extraction_pack/adminbus/advanced))
-		var/obj/item/fulton_extraction_pack/adminbus/advanced/adv_pack = I
+	else if(istype(tool, /obj/item/fulton_extraction_pack/adminbus/advanced))
+		var/obj/item/fulton_extraction_pack/adminbus/advanced/adv_pack = tool
 		if(!adv_pack.linked_extraction_point)
 			balloon_alert(user, "No extraction point linked")
 			return TRUE
-	var/obj/item/fulton_extraction_pack/ext_pack = I
+	var/obj/item/fulton_extraction_pack/ext_pack = tool
 	ext_pack.extract(src, user)
 	return TRUE
 
 
-/obj/structure/table/fulton_act(mob/living/user, obj/item/I)
+/obj/structure/table/fulton_act(mob/living/user, obj/item/tool)
 	if(!flipped)
 		return FALSE //Place it in.
 	balloon_alert(user, "Cannot extract")
 	return TRUE
 
 
-/obj/structure/closet/fulton_act(mob/living/user, obj/item/I)
+/obj/structure/closet/fulton_act(mob/living/user, obj/item/tool)
 	if(opened)
 		return FALSE //Place it in.
 	balloon_alert(user, "Cannot extract")
 	return TRUE
 
 
-/obj/structure/closet/crate/fulton_act(mob/living/user, obj/item/I)
+/obj/structure/closet/crate/fulton_act(mob/living/user, obj/item/tool)
 	if(opened)
 		return FALSE //Place it in.
 
@@ -245,12 +266,7 @@
 		balloon_alert(user, "Failed to link with destination")
 		return TRUE
 
-	if(length(contents))
-		balloon_alert(user, "[src] not empty")
-		to_chat(user, span_warning("Maximum weight surpassed. Empty [src] in order to extract it."))
-		return TRUE
-
-	var/obj/item/fulton_extraction_pack/ext_pack = I
+	var/obj/item/fulton_extraction_pack/ext_pack = tool
 	ext_pack.extract(src, user)
 	return TRUE
 
@@ -369,9 +385,9 @@
 		QDEL_IN(src, 3 SECONDS)
 
 
-/obj/vehicle/sealed/armored/fulton_act(mob/living/user, obj/item/I)
+/obj/vehicle/sealed/armored/fulton_act(mob/living/user, obj/item/tool)
 	. = TRUE
-	if(!istype(I, /obj/item/fulton_extraction_pack/tank))
+	if(!istype(tool, /obj/item/fulton_extraction_pack/tank))
 		user.balloon_alert(user, "needs a bigger fulton!")
 		return
 	if((armored_flags & ARMORED_WRECK_PREP_STAGE_TWO))
@@ -387,7 +403,8 @@
 		return
 
 	armored_flags |= ARMORED_WRECK_PREP_STAGE_TWO
-	var/obj/item/fulton_extraction_pack/ext_pack = I
+	update_appearance(UPDATE_DESC)
+	var/obj/item/fulton_extraction_pack/ext_pack = tool
 	ext_pack.extract(src, user)
 	return TRUE
 
@@ -401,7 +418,7 @@
 	density = FALSE
 	drag_delay = 0
 
-/obj/structure/fulton_extraction_point/wrench_act(mob/living/user, obj/item/I)
+/obj/structure/fulton_extraction_point/wrench_act(mob/living/user, obj/item/tool)
 	if(!user.Adjacent(src))
 		return
 	playsound(loc, 'sound/items/ratchet.ogg', 25, 1)
@@ -425,3 +442,15 @@
 		name = "[initial(name)] ([get_area_name(linked_extraction_point.loc)])"
 	else
 		name = initial(name)
+
+/obj/item/fulton_extraction_pack/adminbus/advanced/get_mechanics_info()
+	. = ..()
+	var/list/info_list = list()
+	info_list += "<U>How to use:</U>"
+	info_list += "1. Left click a fulton recovery beacon often found in specific departments or can be ordered by requisitions."
+	info_list += "2. Left click anything not bolted down, alive or not."
+	info_list += "3. Send it home (Be careful when sending hostiles as they may cause damage)."
+	info_list += "(Fultoning without having a linked beacon will attempt to instead sell the item/personnel/xeno to high command.)"
+	info_list += "(Sending up unwelded crates will cause them to spill their contents.)"
+
+	. += jointext(info_list, "<br>")

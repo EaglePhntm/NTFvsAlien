@@ -484,6 +484,7 @@
 /obj/machinery/power/apc/mainship{
 	dir = 1
 	},
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship/blue{
 	dir = 6
 	},
@@ -502,6 +503,7 @@
 /obj/machinery/air_alarm{
 	dir = 1
 	},
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury/cic)
 "bT" = (
@@ -837,7 +839,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/weapon/gun/sentry/ads_system/premade,
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
 "CA" = (
@@ -935,10 +937,6 @@
 /obj/structure/bed/chair/dropship/passenger,
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
-"MW" = (
-/obj/item/weapon/gun/sentry/ads_system/premade,
-/turf/open/floor/mainship/sterile/dark,
-/area/shuttle/canterbury/medical)
 "MY" = (
 /turf/open/floor/mainship/blue/full,
 /area/shuttle/canterbury/cic)
@@ -1011,6 +1009,10 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"SS" = (
+/obj/effect/landmark/corrupted_larva,
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury)
 "TE" = (
 /obj/structure/cable,
 /obj/machinery/power/terminal,
@@ -1039,6 +1041,7 @@
 /area/shuttle/canterbury)
 "Ul" = (
 /obj/machinery/vending/nanomed,
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship/blue{
 	dir = 10
 	},
@@ -1290,7 +1293,7 @@ aI
 aA
 aA
 aA
-MW
+aA
 ap
 ah
 "}
@@ -1336,7 +1339,7 @@ uu
 bN
 al
 FZ
-ac
+SS
 ab
 uZ
 an

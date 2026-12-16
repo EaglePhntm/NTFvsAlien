@@ -1,7 +1,7 @@
 /datum/species/zombie
 	name = "Zombie"
 	icobase = 'icons/mob/human_races/r_husk.dmi'
-	total_health = 100
+	total_health = 60
 	species_flags = NO_BREATHE|NO_SCAN|NO_BLOOD|NO_POISON|NO_PAIN|NO_CHEM_METABOLIZATION|NO_STAMINA|HAS_UNDERWEAR|HEALTH_HUD_ALWAYS_DEAD|PARALYSE_RESISTANT|SPECIES_NO_HUG
 	lighting_cutoff = LIGHTING_CUTOFF_HIGH
 	inherent_traits = TRAIT_CRIT_IS_DEATH //so they dont stay alive when downed ig.
@@ -26,7 +26,7 @@
 	var/revive_time = 1 MINUTES
 
 	///How much burn and burn damage can you heal every Life tick (half a sec)
-	var/heal_rate = 7
+	var/heal_rate = 4
 	var/faction = FACTION_ZOMBIE
 	var/hivenumber = FACTION_ZOMBIE
 	var/claw_type = /obj/item/weapon/zombie_claw
@@ -163,7 +163,7 @@
 
 /datum/species/zombie/can_revive_to_crit(mob/living/carbon/human/human)
 	var/datum/limb/head/head = human.get_limb("head")
-	if((!SSticker.mode?.zombie_rebirth) || human.on_fire || !human.has_working_organs() || (head.limb_status & LIMB_DESTROYED) || isspaceturf(get_turf(human)))
+	if((!SSticker.mode?.zombie_rebirth) || human.is_on_fire() || !human.has_working_organs() || (head.limb_status & LIMB_DESTROYED) || isspaceturf(get_turf(human)))
 		SSmobs.stop_processing(human)
 		addtimer(CALLBACK(src, PROC_REF(fade_out_and_qdel_in), human), 20 SECONDS)
 		return FALSE

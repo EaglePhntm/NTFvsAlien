@@ -79,3 +79,8 @@
 	cost = 500
 	containertype = null
 	faction_lock = list(FACTION_SOM)
+
+/datum/supply_packs/operations/job_namer
+	name = "ID job title change documents."
+	contains = list(/obj/item/paper/jobnamer)
+	cost = 5

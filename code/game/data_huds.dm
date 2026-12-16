@@ -11,35 +11,35 @@
 	return
 
 /mob/living/carbon/human/add_to_all_mob_huds()
-	for(var/h in GLOB.huds)
-		if(istype(h, /datum/atom_hud/xeno)) //this one is xeno only
+	for(var/hud_key, hud in GLOB.huds)
+		if(istype(hud, /datum/atom_hud/xeno)) //this one is xeno only
 			continue
-		var/datum/atom_hud/hud = h
-		hud.add_to_hud(src)
+		var/datum/atom_hud/atom_hud = hud
+		atom_hud.add_to_hud(src)
 
 /mob/living/carbon/xenomorph/add_to_all_mob_huds()
-	for(var/h in GLOB.huds)
-		if(!istype(h, /datum/atom_hud/xeno) && !istype(h, /datum/atom_hud/xeno_human_shared))
+	for(var/hud_key, hud in GLOB.huds)
+		if(!istype(hud, /datum/atom_hud/xeno) && !istype(hud, /datum/atom_hud/xeno_human_shared))
 			continue
-		var/datum/atom_hud/hud = h
-		hud.add_to_hud(src)
+		var/datum/atom_hud/atom_hud = hud
+		atom_hud.add_to_hud(src)
 
 /atom/proc/remove_from_all_mob_huds()
 	return
 
 /mob/living/carbon/human/remove_from_all_mob_huds()
-	for(var/h in GLOB.huds)
-		if(istype(h, /datum/atom_hud/xeno))
+	for(var/hud_key, hud in GLOB.huds)
+		if(istype(hud, /datum/atom_hud/xeno))
 			continue
-		var/datum/atom_hud/hud = h
-		hud.remove_from_hud(src)
+		var/datum/atom_hud/atom_hud = hud
+		atom_hud.remove_from_hud(src)
 
 /mob/living/carbon/xenomorph/remove_from_all_mob_huds()
-	for(var/h in GLOB.huds)
-		if(!istype(h, /datum/atom_hud/xeno) && !istype(h, /datum/atom_hud/xeno_human_shared))
+	for(var/hud_key, hud in GLOB.huds)
+		if(!istype(hud, /datum/atom_hud/xeno) && !istype(hud, /datum/atom_hud/xeno_human_shared))
 			continue
-		var/datum/atom_hud/hud = h
-		hud.remove_from_hud(src)
+		var/datum/atom_hud/atom_hud = hud
+		atom_hud.remove_from_hud(src)
 
 /datum/atom_hud/simple //Naked-eye observable statuses.
 	hud_icons = list(STATUS_HUD_SIMPLE)
@@ -87,7 +87,7 @@
 /datum/atom_hud/medical/pain
 	hud_icons = list(PAIN_HUD)
 
-/mob/proc/med_hud_set_health()
+/mob/proc/med_hud_set_health() //todo: this shouldn't need to be in life()
 	return
 
 /mob/living/carbon/xenomorph/med_hud_set_health()
@@ -383,7 +383,7 @@
 				simple_status_hud.icon_state = "stagger"
 				status_hud.icon_state = "stagger"
 				return TRUE
-			if(slowdown)
+			if(is_slowed())
 				simple_status_hud.icon_state = "slowdown"
 				status_hud.icon_state = "slowdown"
 				return TRUE
@@ -487,7 +487,7 @@
 	if(stat == DEAD)
 		holder.icon_state = ""
 		return
-	switch(fire_stacks)
+	switch(amount_burning())
 		if(-INFINITY to 0)
 			holder.icon_state = ""
 		if(1 to 5)
@@ -590,9 +590,12 @@
 
 /mob/living/carbon/xenomorph/proc/hud_update_rank()
 	var/image/holder = hud_list[XENO_RANK_HUD]
+	holder.icon = 'icons/mob/hud/xeno.dmi'
 	holder.icon_state = ""
-	if(stat != DEAD && playtime_as_number() > 0 && client.prefs.show_xeno_rank)
-		holder.icon = 'icons/mob/hud/xeno.dmi'
+	var/minutes = client?.get_exp_living(pure_numeric = TRUE)
+	if(client && minutes < SPROUT_MAX_MINUTES)
+		holder.icon_state = "sprout"
+	else if(stat != DEAD && playtime_as_number() > 0 && client.prefs.show_xeno_rank)
 		holder.icon_state = "upgrade_[playtime_as_number()]"
 
 	hud_list[XENO_RANK_HUD] = holder
@@ -650,6 +653,8 @@
 		return
 	holder.icon_state = ""
 	holder.overlays.Cut()
+	var/static/list/job_hud_states = icon_states('icons/mob/hud/job.dmi')
+	var/static/list/modular_job_hud_states = icon_states('ntf_modular/icons/mob/hud/job.dmi')
 
 	if(assigned_squad)
 		var/squad_color = assigned_squad.color
@@ -658,7 +663,14 @@
 			var/image/IMG = image('icons/mob/hud/job.dmi', src, "")
 			IMG.color = squad_color
 			holder.overlays += IMG
-			holder.overlays += image('icons/mob/hud/job.dmi', src, "[rank]")
+			if("" in modular_job_hud_states)
+				var/image/IMGover = image('ntf_modular/icons/mob/hud/job.dmi', src, "")
+				IMGover.color = squad_color
+				holder.overlays += IMGover
+			if(rank in modular_job_hud_states)
+				holder.overlays += image('ntf_modular/icons/mob/hud/job.dmi', src, "[rank]")
+			else if(rank in job_hud_states)
+				holder.overlays += image('icons/mob/hud/job.dmi', src, "[rank]")
 			if(assigned_squad?.squad_leader == src)
 				holder.overlays += image('icons/mob/hud/job.dmi', src, "leader_trim")
 		var/fireteam = wear_id?.assigned_fireteam
@@ -668,7 +680,14 @@
 			holder.overlays += IMG2
 
 	else if(job.job_flags & JOB_FLAG_PROVIDES_SQUAD_HUD)
-		holder.overlays += image('icons/mob/hud/job.dmi', src, "[job.comm_title]")
+		if(job.comm_title in modular_job_hud_states)
+			holder.overlays += image('ntf_modular/icons/mob/hud/job.dmi', src, "[job.comm_title]")
+		else if(job.comm_title in job_hud_states)
+			holder.overlays += image('icons/mob/hud/job.dmi', src, "[job.comm_title]")
+
+	var/minutes = client?.get_exp_living(pure_numeric = TRUE)
+	if(client && minutes < SPROUT_MAX_MINUTES) // 10 hours in minutes
+		holder.overlays += image('icons/mob/hud/job.dmi', src, "sprout")
 
 	hud_list[hud_type] = holder
 

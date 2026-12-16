@@ -87,8 +87,8 @@
 	l_pocket = /obj/item/storage/pouch/general/medium
 
 /datum/outfit/job/survivor/administrator
-	name = "Local Colony Administrator"
-	jobtype = /datum/job/icc/administrator
+	name = "Colony Administrator"
+	jobtype = /datum/job/icc/department_head
 
 	id = /obj/item/card/id/silver
 	belt = /obj/item/storage/holster/belt/pistol/m4a3/officer

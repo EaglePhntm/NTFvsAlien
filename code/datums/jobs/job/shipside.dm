@@ -39,17 +39,17 @@
 		<b>Difficulty</b>: Hard<br /><br />
 		<b>You answer to</b> NTC High Command<br /><br />
 		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Lead the NTF platoon and complete your mission. Support the marines and communicate with your command staff, execute orders. Coordinate with Operations officer.
+		<b>Gamemode Availability</b>: Nuclear War, Sovl War<br />
+		<b>Duty</b>: Lead the NTF platoon and complete your mission. Support the mercs and communicate with your command staff, execute orders. Coordinate with Operations officer for your goals.
 	"}
 	minimap_icon = "captain"
 
 /datum/job/terragov/command/captain/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"As the Captain and Commander of the [SSmapping.configs[SHIP_MAP].map_name] you are held by higher standard and are expected to act competently. you report to NTC Management.
+	. += {"As the Captain and Commander of [SSmapping.configs[SHIP_MAP].map_owner_short]'s [SSmapping.configs[SHIP_MAP].map_name] you are held by higher standard and are expected to act competently. you report to [SSmapping.configs[SHIP_MAP].map_owner_short] Management.
 Your primary task is the safety of the ship and her crew, and ensuring the survival and success of the Operatives.
-Your first order of business should be briefing the marines on the mission they are about to undertake.
+Your first order of business should be briefing the mercs on the mission they are about to undertake.
 You should not be voluntarily leaving your vessel under any circumstances.
 If you require any help, use <b>Mentorhelp</b> to ask mentors about what you're supposed to do.
 Godspeed, Commander! And remember, you are not above the law."}
@@ -106,18 +106,18 @@ Godspeed, Commander! And remember, you are not above the law."}
 		<b>Difficulty</b>:Very Hard<br /><br />
 		<b>You answer to the</b> Captain<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		<b>Duty</b>: Lead your platoon on the field. Take advantage of the military staff and assets you will need for the mission, keep good relations between command and the marines. Assist the captain if available.
+		<b>Gamemode Availability</b>: Crash, Nuclear War, Sovl War<br />
+		<b>Duty</b>: Lead your platoon on the field. Take advantage of the military staff and assets you will need for the mission, keep good relations between command and the mercs. Assist the captain if available.
 	"}
 	minimap_icon = "fieldcommander"
 
 /datum/job/terragov/command/fieldcommander/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"You are charged with overseeing the operation on the ground, and are the highest-ranked deployed marine.
+	. += {"You are charged with overseeing the operation on the ground, and are the highest-ranked deployed soldier.
 Your duties are to ensure operatives hold when ordered, and push when they are cowering behind barricades.
 Do not ask your men to do anything you would not do side by side with them.
-Make the NTC proud!"}
+Make your corporation proud!"}
 
 /datum/job/terragov/command/fieldcommander/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()
@@ -175,11 +175,11 @@ Make the NTC proud!"}
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>: Medium<br /><br />
-		<b>You answer to the</b> Captain<br /><br />
-		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Take charge of one of the four squads, be their eyes and ears providing intel and additional shipside support via Orbital Bombardments.
+		<b>Difficulty</b>: Medium<br />
+		<b>You answer to the</b> Captain<br />
+		<b>Unlock Requirement</b>: 3 hours playtime (any role)<br />
+		<b>Gamemode Availability</b>: Nuclear War, Sovl War<br />
+		<b>Duty</b>: Provide shipside support by coordinating Orbital Bombardments and leadership from the safety of the ships CIC.
 	"}
 
 	minimap_icon = "staffofficer"
@@ -187,7 +187,7 @@ Make the NTC proud!"}
 /datum/job/terragov/command/staffofficer/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"Your job is to monitor the marines, man the CIC, and listen to your superior officers.
+	. += {"Your job is to monitor the mercs, man the CIC, and listen to your superior officers.
 You are in charge of logistics and the overwatch system. You are also in line to take command after the captain."}
 
 /datum/job/terragov/command/staffofficer/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
@@ -238,10 +238,10 @@ You are in charge of logistics and the overwatch system. You are also in line to
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>: Hard<br /><br />
-		<b>You answer to the</b> acting Command Staff<br /><br />
-		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
+		<b>Difficulty</b>: Hard<br />
+		<b>You answer to the</b> acting Command Staff<br />
+		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br />
+		<b>Gamemode Availability</b>: Nuclear War<br />
 		<b>Duty</b>: Pilot the Tadpole, a versatile dropship capable of fulfilling roles ranging from ambulance to mobile bunker.
 	"}
 	minimap_icon = "transportofficer"
@@ -268,7 +268,7 @@ You are in charge of logistics and the overwatch system. You are also in line to
 /datum/job/terragov/command/transportofficer/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"Your job is to provide mobile dropship support with the Tadpole, which is capable of both mass-transporting marines as well as holding vast amounts of equipment on it.
+	. += {"Your job is to provide mobile dropship support with the Tadpole, which is capable of both mass-transporting mercs as well as holding vast amounts of equipment on it.
 Try to ensure the Tadpole's survival. In the case of its destruction, you may request a repair board from requisitions or perform the role of Combat Engineer."}
 
 //Pilot Officer
@@ -293,10 +293,10 @@ Try to ensure the Tadpole's survival. In the case of its destruction, you may re
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>: Medium<br /><br />
+		<b>Difficulty</b>: Medium<br />
 		<b>You answer to the</b> acting Command Staff<br /><br />
-		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
+		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br />
+		<b>Gamemode Availability</b>: Nuclear War, Sovl War<br />
 		<b>Duty</b>: Pilot the Condor, a modular attack aircraft that provides close air support with a variety of weapons ranging from the inbuilt gatling to wing mounted rockets.
 	"}
 	minimap_icon = "pilot"
@@ -351,11 +351,11 @@ Though you are an officer, your authority is limited to the dropship and the Con
 		/datum/job/terragov/squad/specialist = SMARTIE_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>:Very Hard<br /><br />
-		<b>You answer to the</b> acting Command Staff<br /><br />
-		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Act as the spearhead of the operation
+		<b>Difficulty</b>:Very Hard<br />
+		<b>You answer to the</b> acting Command Staff<br />
+		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br />
+		<b>Gamemode Availability</b>: Sovl War<br />
+		<b>Duty</b>: Pilot the TGMCs fast and heavily armed but fragile modular mechs.
 	"}
 	minimap_icon = "mech_pilot"
 
@@ -428,8 +428,8 @@ Though you are an officer, your authority is limited to the dropship and the Con
 		<b>Difficulty</b>:Very Hard<br /><br />
 		<b>You answer to the</b> acting Command Staff<br /><br />
 		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Provide heavy fire support
+		<b>Gamemode Availability</b>: Sovl War<br /><br /><br />
+		<b>Duty</b>: Provide heavy fire support by operating the TGMC's Tank. You are expected to work as a team with your partner as either the gunner or driver.
 	"}
 	minimap_icon = "assault_crew"
 
@@ -487,18 +487,18 @@ Though you are an officer, your authority is limited to the dropship and the Con
 		/datum/job/terragov/squad/specialist = SMARTIE_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>:Very Hard<br /><br />
-		<b>You answer to the</b> acting Command Staff<br /><br />
-		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Transport and support the frontline troops
+		<b>Difficulty</b>:Very Hard<br />
+		<b>You answer to the</b> acting Command Staff<br />
+		<b>Unlock Requirement</b>: 25 hours playtime (any role)<br />
+		<b>Gamemode Availability</b>: Nuclear War<br /><br />
+		<b>Duty</b>: Transport and support the frontline troops with an APC or MRAP.
 	"}
 	minimap_icon = "transport_crew"
 
 /datum/job/terragov/command/transport_crewman/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += "You are a Transport Crewman from TRANSCo. You operate the NTF's transport vehciles to ensure that marines and equipment gets to the front in a timely and safe manner."
+	. += "You are a Transport Crewman from TRANSCo. You operate the NTF's transport vehciles to ensure that mercs and equipment gets to the front in a timely and safe manner."
 
 /datum/job/terragov/command/transport_crewman/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()
@@ -553,11 +553,11 @@ Though you are an officer, your authority is limited to the dropship and the Con
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>: Hard<br /><br />
-		<b>You answer to the</b> acting Command Staff<br /><br />
-		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Supervise the engineers and technicians on duty. Overview the ship’s engine. Teach what’s right and what’s wrong about engineering, cut corners and find places in any FOB that can easily be destroyed.
+		<b>Difficulty</b>: Hard<br />
+		<b>You answer to the</b> acting Command Staff<br />
+		<b>Unlock Requirement</b>: 10 hours playtime (any role)<br />
+		<b>Gamemode Availability</b>: Nuclear War, Sovl War<br />
+		<b>Duty</b>: Supervise the Ship, and ensure that the OB is loaded.
 	"}
 	minimap_icon = "cse"
 
@@ -614,8 +614,8 @@ You are also next in the chain of command, should the bridge crew fall in the li
 		<b>Difficulty</b>: Medium<br /><br />
 		<b>You answer to the</b> Chief Ship Engineer<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Maintain the ship, be in charge of the engines. Be the secondary engineer to a forward operating base, prepare the shipside defenses if needed. Help the Pilot Officer in preparing the dropship.
+		<b>Gamemode Availability</b>: Nuclear War, Sovl War<br /><br /><br />
+		<b>Duty</b>: Maintain the ship, and help Command Staff support the ground crew. Be the secondary engineer to a forward operating base, prepare the shipside defenses if needed. Help the Pilot Officer in preparing the dropship.
 	"}
 	minimap_icon = "st"
 
@@ -643,7 +643,7 @@ You are also next in the chain of command, should the bridge crew fall in the li
 /datum/job/terragov/engineering/tech/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += "Your job is to make sure the ship is operational, you should firstly focus on manning the requisitions line and later on to be ready to send supplies for marines who are groundside."
+	. += "Your job is to make sure the ship is operational, you should firstly focus on manning the requisitions line and later on to be ready to send supplies for mercs who are groundside."
 
 
 /datum/job/terragov/requisitions
@@ -683,10 +683,10 @@ You are also next in the chain of command, should the bridge crew fall in the li
 	)
 	html_description = {"
 		<b>Difficulty</b>: Medium<br /><br />
-		<b>You answer to the</b> acting Command Staff<br /><br />
-		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		Requisition supplies to the battlefield. Ensure that the marines are reparing miners for more points. Supply the marines with deluxe equipment to ensure success.
+		<b>You answer to the</b> acting Command Staff<br />
+		<b>Unlock Requirement</b>: 1 hour playtime (any role)<br />
+		<b>Gamemode Availability</b>: Nuclear War, Sovl War<br />
+		Requisition supplies to the battlefield. Ensure that the mercs are reparing miners for more supply points. Supply the mercs with premium equipment to ensure mission success.
 	"}
 	minimap_icon = "requisition"
 
@@ -715,8 +715,8 @@ You are also next in the chain of command, should the bridge crew fall in the li
 /datum/job/terragov/requisitions/officer/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"Your job is to dispense supplies to the marines, including weapon attachments.
-While you may request paperwork for supplies, do not go out of your way to screw with marines, unless you want to get deposed.
+	. += {"Your job is to dispense supplies to the mercs, including weapon attachments.
+While you may request paperwork for supplies, do not go out of your way to screw with mercs, unless you want to get deposed.
 A happy ship is a well-functioning ship."}
 
 
@@ -771,7 +771,7 @@ A happy ship is a well-functioning ship."}
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"You are the chief medical officer aboard the [SSmapping.configs[SHIP_MAP].map_name] and supervisor to the medical department.
 You have final authority over the medical department, medications, and treatments.
-Make sure that the doctors and nurses are doing their jobs and keeping the marines healthy and strong."}
+Make sure that the doctors and nurses are doing their jobs and keeping the mercs healthy and strong."}
 
 /datum/job/terragov/medical/professor/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()
@@ -821,10 +821,10 @@ Make sure that the doctors and nurses are doing their jobs and keeping the marin
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>: Medium<br /><br />
-		<b>You answer to the</b> Chief Medical Officer<br /><br />
-		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
+		<b>Difficulty</b>: Medium<br />
+		<b>You answer to the</b> Chief Medical Officer<br />
+		<b>Unlock Requirement</b>: Starting Role<br />
+		<b>Gamemode Availability</b>: Nuclear War, Sovl War<br />
 		<b>Duty</b>: Tend severely wounded patients to your aid in the form of surgery, repair broken bones and damaged organs, fix internal bleeding and prevent the birth of a xenomorph larva. Develop superior healing medicines.
 	"}
 	minimap_icon = "medical"
@@ -854,7 +854,7 @@ Make sure that the doctors and nurses are doing their jobs and keeping the marin
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"You are a doctor stationed aboard the [SSmapping.configs[SHIP_MAP].map_name].
-You are tasked with keeping the marines healthy and strong, usually in the form of surgery.
+You are tasked with keeping the mercs healthy and strong, usually in the form of surgery.
 You are also an expert when it comes to medication and treatment. If you do not know what you are doing, <b>mentorhelp</b> so a mentor can assist you."}
 
 //Researcher
@@ -886,8 +886,8 @@ You are also an expert when it comes to medication and treatment. If you do not 
 		<b>Difficulty</b>: Medium<br /><br />
 		<b>You answer to the</b> Ninetails Corporate Office<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Research extraterrestrial life aboard the ship if provided by Ninetails/NTF, synthesize chemicals for the benefit of the marines. Find out the cause of why and when. Learn new things for humankind. Act as a secondary medical officer in practice.
+		<b>Gamemode Availability</b>: Nuclear War, Sovl War<br />
+		<b>Duty</b>: Research extraterrestrial life aboard the ship if provided by Ninetails/NTF, synthesize chemicals for the benefit of the mercs. Find out the cause of why and when. Learn new things for humankind. Act as a secondary medical officer in practice.
 	"}
 	minimap_icon = "researcher"
 
@@ -897,7 +897,7 @@ You are also an expert when it comes to medication and treatment. If you do not 
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"You are a civilian, working for the Ninetails Corporation.
 You are tasked with deploying with the operatives and researching the remains of the colony to get funding for Requisitions.
-You are free to use any new technology you discover as you want, or give them out to the marines.
+You are free to use any new technology you discover as you want, or give them out to the mercs.
 If shipside medbay is unstaffed, you should consider working as a regular doctor until someone else is available to take over.
 It is also recommended that you gear up like a regular marine, or your 'internship' might be ending early..."}
 
@@ -954,7 +954,7 @@ It is also recommended that you gear up like a regular marine, or your 'internsh
 		<b>You answer to the</b> Ninetails Corporate Office, the CEO.<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Manage the operations along with command, do paperwork, Reply if you’re called.
+		<b>Duty</b>: Manage the operations along with command to achieve company goals, do paperwork, report your findings via faxes, Reply if you’re called.
 	"}
 	minimap_icon = "cl"
 
@@ -1022,8 +1022,8 @@ Use your office fax machine to communicate with corporate headquarters or to acq
 		<b>Difficulty</b>: Soul Crushing<br /><br />
 		<b>You answer to the</b> acting Command Staff and the human crew<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		<b>Duty</b>: Support and assist in every department of the Nine Tailed Fox, use your incredibly developed skills to help the marines during their missions. You can talk to other synthetics or the AI on the :n channel. Serve your purpose.
+		<b>Gamemode Availability</b>: Crash, Nuclear War, Sovl War<br />
+		<b>Duty</b>: Support and assist in every department of the Nine Tailed Fox, use your incredibly developed skills to help the mercs during their missions. You can talk to other synthetics or the AI on the :n channel. Serve your purpose.
 	"}
 	minimap_icon = "synth"
 
@@ -1044,7 +1044,7 @@ Use your office fax machine to communicate with corporate headquarters or to acq
 
 /datum/job/terragov/silicon/synthetic/return_spawn_type(datum/preferences/prefs)
 	if(prefs?.synthetic_type == "Early Synthetic")
-		return /mob/living/carbon/human/species/early_synthetic
+		return /mob/living/carbon/human/species/synthetic/early
 	if(prefs?.synthetic_type == "Robot")
 		return /mob/living/carbon/human/species/robot
 	return /mob/living/carbon/human/species/synthetic
@@ -1175,7 +1175,7 @@ Use your office fax machine to communicate with corporate headquarters or to acq
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"Your primary job is to support and assist all NTC departments and personnel on-board.
-However, your vision is limited through cameras from the ship or to marines groundside.
+However, your vision is limited through cameras from the ship or to mercs groundside.
 Recon any threats and report findings at various communication channels.
 If you require any help, use <b>Mentorhelp</b> to ask mentors about what you're supposed to do."}
 

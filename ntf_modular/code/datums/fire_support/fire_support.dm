@@ -129,9 +129,32 @@
 	cooldown_duration = 2 MINUTES
 	bino_cooldown_mult = 0.4
 
+/datum/fire_support/napalm_missile/solmode
+	fire_support_type = FIRESUPPORT_TYPE_NAPALM_MISSILE_SOLMODE
+	scatter_range = 1
+	uses = 1
+	cooldown_duration = 1 MINUTES
+	solmode_rearm_duration = 15 MINUTES
+
+/datum/fire_support/napalm_missile/select_target(turf/target_turf)
+	explosion(target_turf, 2, 3, 4, explosion_cause = name)
+	flame_radius(6, target_turf, 30, 60, 40, 20)
+	var/datum/effect_system/smoke_spread/phosphorus/warcrime = new
+	warcrime.set_up(6, target_turf, 5)
+	warcrime.start()
+
+/datum/fire_support/tfoot_missile/solmode
+	name = "Tanglefoot missile strike"
+	fire_support_type = FIRESUPPORT_TYPE_TFOOT_MISSILE_SOLMODE
+	uses = 1
+	cooldown_duration = 1 MINUTES
+	solmode_rearm_duration = 15 MINUTES
+
 /obj/item/binoculars/fire_support/extended
 	name = "pair of NTC command laser-designator"
 	desc = "A pair of binoculars, used to mark targets for tactical strikes, connected directly to factional ship systems and squadrons. Unique action to toggle mode. Ctrl+Click when using to target something."
+	fire_support_component_type = /datum/component/fire_support/extended
+	faction = FACTION_TERRAGOV
 	mode_list = list(
 		FIRESUPPORT_TYPE_GUN_SOLMODE,
 		FIRESUPPORT_TYPE_LASER_SOLMODE,
@@ -141,13 +164,12 @@
 		FIRESUPPORT_TYPE_SMOKE_MORTAR_SOLMODE,
 		FIRESUPPORT_TYPE_ACID_SMOKE_MORTAR_SOLMODE,
 		FIRESUPPORT_TYPE_CRUISE_MISSILE_SOLMODE,
+		FIRESUPPORT_TYPE_NAPALM_MISSILE_SOLMODE,
+		FIRESUPPORT_TYPE_TFOOT_MISSILE_SOLMODE,
 		FIRESUPPORT_TYPE_SUPPLY_POD_SOLMODE,
 		FIRESUPPORT_TYPE_SENTRY_POD_SOLMODE,
 	)
-	var/bino_cooldown = 30 SECONDS
-	var/bino_cooldown_timer = 0
-	var/list/weapon_cooldowns = list()
-	faction = FACTION_TERRAGOV
+
 	color = COLOR_RED_GRAY //so its distinguishable hopefully
 
 /obj/item/binoculars/fire_support/extended/sl
@@ -160,6 +182,7 @@
 		FIRESUPPORT_TYPE_INCENDIARY_MORTAR_SOLMODE,
 		FIRESUPPORT_TYPE_SMOKE_MORTAR_SOLMODE,
 		FIRESUPPORT_TYPE_ACID_SMOKE_MORTAR_SOLMODE,
+		FIRESUPPORT_TYPE_TFOOT_MISSILE_SOLMODE,
 		FIRESUPPORT_TYPE_SUPPLY_POD_SOLMODE,
 		FIRESUPPORT_TYPE_SENTRY_POD_SOLMODE,
 	)
@@ -190,73 +213,3 @@
 		FIRESUPPORT_TYPE_SATRAPINE_SMOKE_MORTAR_SOLMODE,
 		FIRESUPPORT_TYPE_TELE_COPE_SOLMODE,
 	)
-
-/obj/item/binoculars/fire_support/extended/examine(mob/user)
-	. = ..()
-	if(!mode)
-		return
-	for(var/modething in mode_list)
-		var/datum/fire_support/themode = GLOB.fire_support_types[modething]
-		if(timeleft(themode.rearm_timer))
-			. += span_warning("-[themode.name] - full rearm in [round(timeleft(themode.rearm_timer) MILLISECONDS)] seconds.")
-
-/obj/item/binoculars/fire_support/extended/equipped(mob/user, slot)
-	. = ..()
-	if(user.faction != faction)
-		user.balloon_alert_to_viewers("drops [src] due to an electric shock!")
-		user.dropItemToGround(src)
-
-/obj/item/binoculars/fire_support/extended/acquire_target(atom/target, mob/living/carbon/human/user)
-	set waitfor = 0
-	//had issues with parent so fuck it
-	if(!(SSticker.mode.round_type_flags2 & MODE_2_CAMPAIGN_LITE_SUPPORT))
-		if(mode && !mode.always_available)
-			user.balloon_alert(user, "This fire-support is not available for this mission.")
-			return
-	if(!(COOLDOWN_FINISHED(src, bino_cooldown_timer)))
-		balloon_alert(user, "Too soon! Systems recalibrating... [round((bino_cooldown_timer - world.time)/10)]s")
-		return
-	if(user.do_actions)
-		balloon_alert_to_viewers("busy!")
-		return
-	if(is_mainship_level(user.z))
-		user.balloon_alert(user, "can't use these here!")
-		return
-	if(faction && user.faction != faction)
-		balloon_alert_to_viewers("security locks engaged")
-		return
-	if(laser_overlay)
-		to_chat(user, span_warning("You're already targeting something."))
-		return
-	if(!bino_checks(target, user))
-		return
-	if(!can_see_target(target, user))
-		balloon_alert_to_viewers("no clear view!")
-		return
-
-	playsound(src, 'sound/effects/nightvision.ogg', 35)
-	to_chat(user, span_notice("INITIATING LASER TARGETING. Stand still."))
-	target_atom = target
-	laser_overlay = image('icons/obj/items/projectiles.dmi', icon_state = "sniper_laser", layer =-LASER_LAYER)
-	target_atom.apply_fire_support_laser(laser_overlay)
-	if(!do_after(user, target_acquisition_delay, NONE, user, BUSY_ICON_HOSTILE, extra_checks = CALLBACK(src, PROC_REF(can_see_target), target, user)))
-		to_chat(user, span_danger("You lose sight of your target!"))
-		playsound(user,'sound/machines/click.ogg', 25, 1)
-		unset_target()
-		return
-	if(!bino_checks(target, user))
-		return
-
-	playsound(src, 'sound/effects/binoctarget.ogg', 35)
-	mode.initiate_fire_support(get_turf(target_atom), user)
-	unset_target()
-	if(mode && mode.solmode_rearm_duration && !timeleft(mode.rearm_timer)) //start rearming timer after first use.
-		mode.rearm_timer = addtimer(CALLBACK(src, PROC_REF(recharge_weapon), mode, user), mode.solmode_rearm_duration, TIMER_STOPPABLE)
-	COOLDOWN_START(src, bino_cooldown_timer, (bino_cooldown * mode.bino_cooldown_mult))
-
-/obj/item/binoculars/fire_support/extended/proc/recharge_weapon(var/datum/fire_support/weapontype, mob/living/carbon/human/user)
-	playsound(loc, 'sound/effects/radiostatic.ogg', 50, TRUE)
-	weapontype.enable_firesupport(initial(weapontype.uses) - weapontype.uses)
-	if(user.get_active_held_item(src)) //if still holding this shit
-		balloon_alert(user, "[weapontype] fully rearmed.")
-		to_chat(user, span_notice("[weapontype] fully rearmed."))

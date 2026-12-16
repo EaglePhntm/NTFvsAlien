@@ -78,9 +78,14 @@
 
 /atom/movable/screen/ghost/reenter_corpse/Click()
 	var/mob/dead/observer/ghost = usr
-	var/larva_position = SEND_SIGNAL(usr.client, COMSIG_CLIENT_GET_LARVA_QUEUE_POSITION)
-	if (larva_position) // If non-zero, we're in queue
-		var/confirm = tgui_alert(usr, "Returning to your corpse will make you leave the larva queue. Position: [larva_position]", "Confirm.", list("Yes", "No"))
+	var/list/queue_positions = list()
+	for(var/hivenumber in GLOB.hive_datums)
+		var/larva_position = SEND_SIGNAL(usr.client, COMSIG_CLIENT_GET_LARVA_QUEUE_POSITION, hivenumber)
+		if(larva_position)
+			var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
+			queue_positions += "[hive.name]: [larva_position]"
+	if(length(queue_positions))
+		var/confirm = tgui_alert(usr, "Returning to your corpse will make you leave the larva queue(s): [english_list(queue_positions)]", "Confirm.", list("Yes", "No"))
 		if (confirm != "Yes")
 			return
 	ghost.reenter_corpse()

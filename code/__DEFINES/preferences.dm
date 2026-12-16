@@ -123,6 +123,12 @@
 	"Phantom City (Earth)",\
 	"Nomad (Earth)",\
 	"Local (Colony born)",\
+	"Frozen City (Earth)",\
+	"Zhaladusk (Earth)",\
+	"Crater City (Earth)",\
+	"Mars Labor Colony (Mars)",\
+	"Mars Colony (Mars)",\
+	"An old world county(Post-Apoc Earth)",\
 	"Foreign (Another Planet Somehow)"\
 	)
 
@@ -190,8 +196,8 @@
 	)
 
 #define BE_SPECIAL_FLAGS list(\
-	"Join as Chestburster" = BE_ALIEN,\
-	"Take Own Chestburster" = BE_ALIEN_UNREVIVABLE,\
+	"Join as (Chest?)burster" = BE_ALIEN,\
+	"Take Own (Chest?)burster" = BE_ALIEN_UNREVIVABLE,\
 	"End of Round Deathmatch" = BE_DEATHMATCH,\
 	"Become Hive Target" = BE_HIVE_TARGET,\
 	"Receive Hive Target" = BE_HIVE_TARGET_XENO,\

@@ -61,13 +61,13 @@
 		/datum/action/ability/activable/xeno/possession,
 	)
 
-/datum/xeno_caste/hivemind/on_caste_applied(mob/xenomorph)
+/datum/xeno_caste/hivemind/on_caste_applied(mob/living/carbon/xenomorph/xenomorph)
 	var/mob/living/carbon/xenomorph/hivemind/hivemind = xenomorph
 	if(hivemind.is_combat_form())
 		return ..()
 	return
 
-/datum/xeno_caste/hivemind/on_caste_removed(mob/xenomorph)
+/datum/xeno_caste/hivemind/on_caste_removed(mob/living/carbon/xenomorph/xenomorph)
 	var/mob/living/carbon/xenomorph/hivemind/hivemind = xenomorph
 	if(hivemind.is_combat_form())
 		return ..()

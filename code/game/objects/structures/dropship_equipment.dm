@@ -52,10 +52,7 @@
 	if(installed_equipment || attached_clamp.loaded != loaded_equipment)
 		return
 	to_chat(user, span_notice("You install [loaded_equipment] on [src]."))
-	loaded_equipment.forceMove(loc)
-	attached_clamp.loaded = null
-	playsound(loc, 'sound/machines/hydraulics_2.ogg', 40, 1)
-	attached_clamp.update_icon()
+	attached_clamp.do_unload(loc)
 	installed_equipment = loaded_equipment
 	loaded_equipment.ship_base = src
 
@@ -431,7 +428,7 @@
 	/// Whether the system is currently enabled to activate on landing or not
 	var/enabled = FALSE
 	/// What type of smoke to use
-	var/obj/item/explosive/grenade/smokebomb/drain/pellet/pellet_type
+	var/obj/item/explosive/grenade/smokebomb/drain/pellet/pellet_type = /obj/item/explosive/grenade/smokebomb/drain/pellet
 	/// Cooldown for emitting smoke
 	var/cooldown_length = 10 MINUTES
 	COOLDOWN_DECLARE(use_cooldown)
@@ -485,11 +482,11 @@
 		return
 	if(!COOLDOWN_FINISHED(src, use_cooldown))
 		console.say("Emitter system recharging. Unable to deploy smoke.")
-		playsound(console, 'sound/machines/buzz-sigh.ogg', 25)
+		playsound(console, 'sound/machines/buzz-sigh.ogg', 25, FALSE, MEDIUM_SOUND_RANGE)
 		return
 
-	pellet_type = new(landing_spot)
-	pellet_type.activate()
+	var/obj/item/explosive/grenade/smokebomb/drain/pellet/pellet = new pellet_type(landing_spot)
+	pellet.activate()
 
 	COOLDOWN_START(src, use_cooldown, cooldown_length)
 	update_appearance()
@@ -837,7 +834,7 @@
 		ammo_equipped.ammo_count = max(ammo_equipped.ammo_count-ammo_equipped.ammo_used_per_firing, 0)
 	update_icon()
 
-/obj/structure/dropship_equipment/cas/weapon/proc/open_fire(obj/selected_target, attackdir, faction)
+/obj/structure/dropship_equipment/cas/weapon/proc/open_fire(obj/selected_target, attackdir, mob/firer, faction)
 	var/turf/target_turf = get_turf(selected_target)
 	if(firing_sound)
 		playsound(loc, firing_sound, 70, TRUE)
@@ -862,7 +859,7 @@
 
 	//Marine-only visuals
 	var/predicted_dangerous_turfs = SA.get_turfs_to_impact(target_turf, attackdir)
-	if(faction == FACTION_TERRAGOV)
+	if(firer.faction == FACTION_TERRAGOV)
 		for(var/turf/impact in predicted_dangerous_turfs)
 			effects_to_delete += new /obj/effect/overlay/blinking_laser/marine/lines(impact)
 	else
@@ -874,7 +871,7 @@
 		log_combat(user, selected_target, "shot (CAS)", SA, "(Will land in [ammo_travelling_time/(1 SECONDS)] seconds) (fired from [logdetails(src)], linked console is [logdetails(linked_console)])")
 	else
 		log_attack("???UNKNOWN??? shot (CAS) [logdetails(selected_target)] with [logdetails(SA)] (Will land in [ammo_travelling_time/(1 SECONDS)] seconds) (fired from [logdetails(src)], linked console is [logdetails(linked_console)])")
-	addtimer(CALLBACK(SA, TYPE_PROC_REF(/obj/structure/ship_ammo, detonate_on), target_turf, attackdir), ammo_travelling_time)
+	addtimer(CALLBACK(SA, TYPE_PROC_REF(/obj/structure/ship_ammo, detonate_on), target_turf, attackdir, firer), ammo_travelling_time)
 	QDEL_LIST_IN(effects_to_delete, ammo_travelling_time)
 
 /obj/structure/dropship_equipment/cas/weapon/heavygun

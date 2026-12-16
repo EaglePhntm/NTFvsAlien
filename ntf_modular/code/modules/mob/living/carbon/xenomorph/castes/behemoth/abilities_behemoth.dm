@@ -61,14 +61,14 @@
 	)
 	/// The maximum amount of Earth Pillars that can be active at once.
 	maximum_pillars = 2
-	pillar_type = /obj/structure/earth_pillar/siege
+	pillar_type = /obj/structure/xeno/earth_pillar/siege
 
 #define SIEGE_PILLAR_SPREAD_RADIUS EARTH_PILLAR_SPREAD_RADIUS/2
 
-/obj/structure/earth_pillar/siege
+/obj/structure/xeno/earth_pillar/siege
 	name = "siege pillar"
 
-/obj/structure/earth_pillar/siege/tail_stab_act(mob/living/carbon/xenomorph/xeno, damage, target_zone, penetration, structure_damage_multiplier, stab_description, disorientamount, can_hit_turf)
+/obj/structure/xeno/earth_pillar/siege/tail_stab_act(mob/living/carbon/xenomorph/xeno, damage, target_zone, penetration, structure_damage_multiplier, stab_description, disorientamount, can_hit_turf)
 	if(xeno.blunt_stab)
 		stab_description = "strong tail-whip"
 		var/the_direction = xeno.dir
@@ -86,7 +86,7 @@
 	behemoth_area_attack(proj.firer, affected_turfs, damage_multiplier = EARTH_PILLAR_SPREAD_DAMAGE_MULTIPLIER)
 
 /// Deletes the pillar and creates a projectile on the same tile, to be fired at the target atom.
-/obj/structure/earth_pillar/siege/throw_pillar(atom/target_atom, landslide)
+/obj/structure/xeno/earth_pillar/siege/throw_pillar(atom/target_atom, landslide)
 	if(!isxeno(usr) || !in_range(src, usr) || target_atom == src || warning_flashes < initial(warning_flashes))
 		return
 	SEND_SIGNAL(src, COMSIG_XENOABILITY_EARTH_PILLAR_THROW)
@@ -139,12 +139,12 @@
 	if(isturf(crushed))
 		charger.Knockdown(0.7 SECONDS)
 		playsound(charger, pick('sound/effects/bang.ogg','sound/effects/metal_crash.ogg','sound/effects/meteorimpact.ogg'), 25, 1)
-		charger.add_slowdown(4)
+		charger.adjust_slowdown(4)
 		charger.adjust_stagger(4)
 		charger.do_jitter_animation(1500, 2 SECONDS)
 	else if(isliving(crushed)) //not as effective as crusher againt people
 		speed_down(2)
-		charger.add_slowdown(2)
+		charger.adjust_slowdown(2)
 
 // ***************************************
 // *********** Shard Burst

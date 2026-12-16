@@ -117,7 +117,7 @@
 		L.Paralyze(450 SECONDS)
 		addtimer(CALLBACK(src, PROC_REF(surrender_end), user), 90 SECONDS, TIMER_STOPPABLE)
 		if(SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES)
-			L.ExtinguishMob()
+			L.extinguish_mob()
 			L.status_flags |= GODMODE
 			ADD_TRAIT(L, TRAIT_SURRENDERING, "surrender")
 		else
@@ -135,7 +135,7 @@
 
 
 /datum/emote/living/carbon/xenomorph/xurrender/proc/surrender_end(mob/living/user)
-	user.ExtinguishMob()
+	user.extinguish_mob()
 	user.status_flags &= ~GODMODE
 	REMOVE_TRAIT(user, TRAIT_SURRENDERING, "surrender")
 
@@ -156,7 +156,7 @@
 		L.Paralyze(450 SECONDS)
 		addtimer(CALLBACK(src, PROC_REF(surrender_end), user), 90 SECONDS, TIMER_STOPPABLE)
 		if(SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES)
-			L.ExtinguishMob()
+			L.extinguish_mob()
 			L.status_flags |= GODMODE
 			ADD_TRAIT(L, TRAIT_SURRENDERING, "surrender")
 		else
@@ -172,7 +172,7 @@
 	user.add_emote_overlay(submitting, 90 SECONDS) //Xenos need to be stunned for longer, dont change this
 
 /datum/emote/living/carbon/xenomorph/xubmit/proc/surrender_end(mob/living/user)
-	user.ExtinguishMob()
+	user.extinguish_mob()
 	user.status_flags &= ~GODMODE
 	REMOVE_TRAIT(user, TRAIT_SURRENDERING, "surrender")
 
@@ -192,14 +192,14 @@
 		L.Paralyze(90 SECONDS)
 		addtimer(CALLBACK(src, PROC_REF(surrender_end), user), 90 SECONDS, TIMER_STOPPABLE)
 		if(SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES)
-			L.ExtinguishMob()
+			L.extinguish_mob()
 			L.status_flags |= GODMODE
 			ADD_TRAIT(L, TRAIT_SURRENDERING, "surrender")
 		else
 			return
 
 /datum/emote/living/carbon/human/surrender/proc/surrender_end(mob/living/user)
-	user.ExtinguishMob()
+	user.extinguish_mob()
 	user.status_flags &= ~GODMODE
 	REMOVE_TRAIT(user, TRAIT_SURRENDERING, "surrender")
 
@@ -227,14 +227,14 @@
 		L.Paralyze(90 SECONDS)
 		addtimer(CALLBACK(src, PROC_REF(surrender_end), user), 90 SECONDS, TIMER_STOPPABLE)
 		if(SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES)
-			L.ExtinguishMob()
+			L.extinguish_mob()
 			L.status_flags |= GODMODE
 			ADD_TRAIT(L, TRAIT_SURRENDERING, "surrender")
 		else
 			return
 
 /datum/emote/living/carbon/human/submit/proc/surrender_end(mob/living/user)
-	user.ExtinguishMob()
+	user.extinguish_mob()
 	user.status_flags &= ~GODMODE
 	REMOVE_TRAIT(user, TRAIT_SURRENDERING, "surrender")
 

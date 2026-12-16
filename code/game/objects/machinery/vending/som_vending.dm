@@ -6,7 +6,7 @@
 	icon_vend = "marinearmory-vend"
 	icon_deny = "marinearmory"
 	wrenchable = FALSE
-	product_ads = ""
+	product_slogans = ""
 	isshared = TRUE
 
 	products = list(
@@ -546,7 +546,7 @@
 	icon_vend = "surplus_armor_vend"
 	icon_deny = "surplus_armor_deny"
 	isshared = TRUE
-	product_ads = "You are out of uniform, marine! Where is your armor? Don't have any? You expect me to believe that, maggot?;Why wear heavy armor and unable to chase the enemy when you can go light and zoom by your peers?;Thank your armor later when you didn't die!;I remember PAS, do you remember PAS?;Time to paint the rainbow!;So many selections to choose from!"
+	product_slogans = "You are out of uniform, marine! Where is your armor? Don't have any? You expect me to believe that, maggot?;Why wear heavy armor and unable to chase the enemy when you can go light and zoom by your peers?;Thank your armor later when you didn't die!;I remember PAS, do you remember PAS?;Time to paint the rainbow!;So many selections to choose from!"
 	products = list(
 		"General Armors" = list(
 			/obj/item/clothing/head/modular/som = -1,

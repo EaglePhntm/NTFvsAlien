@@ -68,8 +68,9 @@
 				if(C.get_amount() < 5)
 					to_chat(huser, span_warning("You need five lengths of cable to add them to the frame."))
 					return
-				playsound(loc, 'sound/items/Deconstruct.ogg', 25, 1)
-				huser.visible_message(span_notice("[huser] starts adding cables to [src]."),
+
+				playsound(loc, 'sound/items/deconstruct.ogg', 25, 1, MEDIUM_SOUND_RANGE)
+				user.visible_message(span_notice("[user] starts adding cables to [src]."),
 				span_notice("You start adding cables to [src]."))
 				if(do_after(huser, 20 * (-3 * huser.skills.getRating(SKILL_CONSTRUCTION)), IGNORE_HAND|IGNORE_HELD_ITEM, BUSY_ICON_BUILD) && state == 0)
 					if(C && istype(C) && C.use(5))

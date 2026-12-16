@@ -103,6 +103,7 @@
 /obj/effect/landmark/start/job/crash/squadmarine,
 /obj/effect/landmark/start/job/crash/squadmarine,
 /obj/effect/landmark/start/latejoin,
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury{
 	name = "The Eagle"
@@ -155,6 +156,7 @@
 /obj/effect/landmark{
 	name = "JoinLate"
 	},
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/plating/plating_catwalk,
 /area/shuttle/canterbury{
 	name = "The Eagle"
@@ -290,6 +292,7 @@
 /obj/effect/landmark/start/job/crash/squadmarine,
 /obj/effect/landmark/start/job/crash/squadmarine,
 /obj/effect/landmark/start/job/crash/squadmarine,
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury{
 	name = "The Eagle"
@@ -372,6 +375,7 @@
 /obj/effect/landmark/start/job/synthetic,
 /obj/effect/landmark/start/job/synthetic,
 /obj/effect/landmark/start/job/synthetic,
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury{
 	name = "The Eagle"
@@ -383,6 +387,7 @@
 /obj/effect/landmark/start/job/staffofficer,
 /obj/effect/landmark/start/job/staffofficer,
 /obj/effect/landmark/start/latejoin,
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury{
 	name = "The Eagle"
@@ -495,6 +500,7 @@
 /obj/effect/landmark{
 	name = "JoinLate"
 	},
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury{
 	name = "The Eagle"
@@ -652,6 +658,7 @@
 /obj/effect/landmark{
 	name = "JoinLate"
 	},
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury{
 	name = "The Eagle"

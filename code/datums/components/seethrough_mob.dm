@@ -19,7 +19,7 @@
 	///The associated action
 	var/datum/action/toggle_seethrough/action
 
-/datum/component/seethrough_mob/Initialize(target_alpha = 170, animation_time = 0.5 SECONDS, clickthrough = TRUE)
+/datum/component/seethrough_mob/Initialize(target_alpha = SEETHROUGH_MOB_ALPHA, animation_time = 0.5 SECONDS, clickthrough = TRUE)
 	. = ..()
 
 	if(!ismob(parent))
@@ -74,10 +74,15 @@
 	if(clickthrough)
 		//Special plane so we can click through the overlay
 		SET_PLANE_EXPLICIT(trickery_image, SEETHROUGH_PLANE, fool)
+		RegisterSignal(fool, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_z_changed))
 
 	fool.client.images += trickery_image
 
 	animate(trickery_image, alpha = target_alpha, time = animation_time)
+
+	if(istype(fool, /mob/living/carbon/xenomorph))
+		var/mob/living/carbon/xenomorph/xeno = fool
+		xeno.sync_genital_overlay_alpha(animation_time, target_alpha)
 
 	RegisterSignal(fool, COMSIG_MOB_LOGOUT, PROC_REF(on_client_disconnect))
 
@@ -85,10 +90,13 @@
 /datum/component/seethrough_mob/proc/untrick_mob()
 	var/mob/fool = parent
 	animate(trickery_image, alpha = 255, time = animation_time)
-	UnregisterSignal(fool, COMSIG_MOB_LOGOUT)
+	UnregisterSignal(fool, list(COMSIG_MOB_LOGOUT, COMSIG_MOVABLE_Z_CHANGED))
 
 	//after playing the fade-in animation, remove the image and the trick atom
 	addtimer(CALLBACK(src, PROC_REF(clear_image), trickery_image, fool.client), animation_time)
+	if(istype(fool, /mob/living/carbon/xenomorph))
+		var/mob/living/carbon/xenomorph/xeno = fool
+		xeno.sync_genital_overlay_alpha(animation_time, fool.alpha)
 
 ///Remove the image and the trick atom
 /datum/component/seethrough_mob/proc/clear_image(image/removee, client/remove_from)
@@ -109,6 +117,14 @@
 	for(var/atom/movable/screen/plane_master/seethrough as anything in our_hud.get_true_plane_masters(SEETHROUGH_PLANE))
 		seethrough.hide_plane(fool)
 	is_active = FALSE
+
+///Update plane offsets when we change Z levels so we dont turn into a black blob
+/datum/component/seethrough_mob/proc/on_z_changed(datum/source)
+	SIGNAL_HANDLER
+	var/mob/fool = parent
+	fool.client?.images -= trickery_image
+	SET_PLANE_EXPLICIT(trickery_image, SEETHROUGH_PLANE, fool)
+	fool.client?.images += trickery_image
 
 /datum/component/seethrough_mob/proc/toggle_active()
 	is_active = !is_active

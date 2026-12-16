@@ -150,6 +150,9 @@
 /datum/preferences/ui_data(mob/user)
 	var/list/data = list()
 	data["tabIndex"] = tab_index
+	var/list/sex_preferences_data = sex_preferences_ui_data()
+	for(var/key in sex_preferences_data)
+		data[key] = sex_preferences_data[key]
 	if(!path)
 		. = data
 		CRASH("no path")
@@ -435,6 +438,13 @@
 		return
 	var/client/current_client = CLIENT_FROM_VAR(usr)
 	var/mob/user = current_client.mob
+
+	if(action == "togglePreference" || action == "setHudIcon")
+		if(!handle_sex_preferences_ui_action(user, action, params))
+			return FALSE
+		SStgui.update_uis(src)
+		SEND_SIGNAL(current_client, COMSIG_CLIENT_PREFERENCES_UIACTED)
+		return TRUE
 
 	if(handle_character_creator_accessory_action(action, user, params))
 		save_preferences()
@@ -1372,8 +1382,8 @@
 			if(!my_hud)
 				return
 
-			for(var/group_key as anything in my_hud.master_groups)
-				var/datum/plane_master_group/group = my_hud.master_groups[group_key]
+			for(var/group_key, _group in my_hud.master_groups)
+				var/datum/plane_master_group/group = _group
 				group.build_planes_offset(my_hud, my_hud.current_plane_offset)
 
 		if("multiz_performance")
@@ -1382,8 +1392,8 @@
 			if(!my_hud)
 				return
 
-			for(var/group_key as anything in my_hud.master_groups)
-				var/datum/plane_master_group/group = my_hud.master_groups[group_key]
+			for(var/group_key, _group in my_hud.master_groups)
+				var/datum/plane_master_group/group = _group
 				group.build_planes_offset(my_hud, my_hud.current_plane_offset)
 
 		if("set_keybind")

@@ -44,6 +44,7 @@ type InputPack = {
   user_xeno: boolean;
   user_index: number;
   user_ruler: boolean;
+  user_can_banish: boolean;
   user_watched_xeno: string;
   user_evolution: number;
   user_purchase_perms?: boolean;
@@ -732,6 +733,7 @@ const XenoList = (_props: any) => {
     static_info,
     user_ref,
     user_ruler,
+    user_can_banish,
     user_watched_xeno,
     user_tracked,
   } = data;
@@ -784,7 +786,7 @@ const XenoList = (_props: any) => {
   const row_height = '16px';
   const ssd_width = '16px';
   const ssd_mr = '4px';
-  const action_width = '54px';
+  const action_width = '74px';
   const action_mr = '4px';
   const leader_width = '16px';
   const leader_mr = '6px';
@@ -873,6 +875,7 @@ const XenoList = (_props: any) => {
                     <ActionButtons
                       target_ref={entry.ref}
                       is_ruler={user_ruler}
+                      can_banish={user_can_banish}
                       watched_xeno={user_watched_xeno}
                       can_transfer_plasma={static_entry.can_transfer_plasma}
                     />
@@ -992,6 +995,7 @@ const XenoList = (_props: any) => {
 type ActionButtonProps = {
   target_ref: string;
   is_ruler: boolean;
+  can_banish: boolean;
   watched_xeno: string;
   can_transfer_plasma: boolean;
 };
@@ -1051,6 +1055,21 @@ const ActionButtons = (props: ActionButtonProps) => {
             onClick={() => act('Plasma', { xeno: props.target_ref })}
           />
         </Flex.Item>
+        {props.can_banish && (
+          <Flex.Item grow>
+            <Button
+              fluid
+              height="16px"
+              fontSize={0.75}
+              tooltip="Banish to Forsaken"
+              align="center"
+              verticalAlignContent="middle"
+              icon="ban"
+              color="bad"
+              onClick={() => act('Banish', { xeno: props.target_ref })}
+            />
+          </Flex.Item>
+        )}
       </Flex>
     );
   }

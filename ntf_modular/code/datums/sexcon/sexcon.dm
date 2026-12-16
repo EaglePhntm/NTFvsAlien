@@ -1092,21 +1092,6 @@
 			do_until_finished = !do_until_finished
 	show_ui()
 
-/mob/living/Topic(href, href_list)
-	. = ..()
-	if(.)
-		return
-	if(!client)
-		return
-	if(href_list["sex_prefs_toggle_on"])
-		ENABLE_BITFIELD(client.prefs.sex_pref_flags, text2num(href_list["sex_prefs_toggle_on"]))
-		. = TRUE
-	if(href_list["sex_prefs_toggle_off"])
-		DISABLE_BITFIELD(client.prefs.sex_pref_flags, text2num(href_list["sex_prefs_toggle_off"]))
-		. = TRUE
-	if(. && usr?.client)
-		sex_prefs()
-
 /datum/sex_controller/proc/try_stop_current_action()
 	if(!current_action)
 		return

@@ -1,3 +1,5 @@
+environment = "tgmc.dme"
+
 [langserver]
 dreamchecker = true
 

@@ -15,24 +15,24 @@
 	human_user.changeNext_move(CLICK_CD_UNARMED)
 	switch(human_user.a_intent)
 		if(INTENT_HELP)
-			if(on_fire && human_user != src)
-				fire_stacks = max(fire_stacks - 1, 0)
-				playsound(src.loc, 'sound/weapons/thudswoosh.ogg', 25, 1, 7)
+			var/datum/status_effect/stacking/fire/burning = has_status_effect(STATUS_EFFECT_BURNING)
+			if(burning && burning.is_ignited && human_user != src)
+				adjust_burning(-1)
+				playsound(src.loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, SHORT_SOUND_RANGE)
 				human_user.visible_message(span_danger("[human_user] tries to put out the fire on [src]!"), \
 					span_warning("You try to put out the fire on [src]!"), null, 5)
-				if(fire_stacks <= 0)
+				if(!is_on_fire())
 					human_user.visible_message(span_danger("[human_user] has successfully extinguished the fire on [src]!"), \
 						span_notice("You extinguished the fire on [src]."), null, 5)
-					ExtinguishMob()
 				return TRUE
 
-			var/datum/status_effect/stacking/melting_fire/burning = has_status_effect(STATUS_EFFECT_MELTING_FIRE)
-			if(burning && human_user != src)
-				playsound(src.loc, 'sound/weapons/thudswoosh.ogg', 25, 1, 7)
+			var/datum/status_effect/stacking/melting_fire/melting_fire = has_status_effect(STATUS_EFFECT_MELTING_FIRE)
+			if(melting_fire && human_user != src)
+				playsound(src.loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, SHORT_SOUND_RANGE)
 				human_user.visible_message(span_danger("[human_user] tries to put out the fire on [src]!"), \
 				span_warning("You try to put out the fire on [src]!"), null, 5)
-				burning.add_stacks(-PYROGEN_ASSIST_REMOVAL_STRENGTH)
-				if(QDELETED(burning))
+				melting_fire.add_stacks(-PYROGEN_ASSIST_REMOVAL_STRENGTH)
+				if(QDELETED(melting_fire))
 					human_user.visible_message(span_danger("[human_user] has successfully extinguished the fire on [src]!"), \
 					span_notice("You extinguished the fire on [src]."), null, 5)
 				return TRUE
@@ -115,7 +115,7 @@
 
 			if(!human_user.melee_damage || !target_zone)
 				human_user.do_attack_animation(src)
-				playsound(loc, attack.miss_sound, 25, TRUE)
+				playsound(loc, attack.miss_sound, 25, TRUE, MEDIUM_SOUND_RANGE)
 				visible_message(span_danger("[human_user] [attack_verb] at [src], but misses!"), null, null, 5)
 				log_combat(human_user, src, "[attack_verb]", "(missed)")
 				if(!human_user.mind?.bypass_ff && !mind?.bypass_ff && human_user.faction == faction)
@@ -131,7 +131,7 @@
 			if(!lying_angle)
 				damage = rand(1, max_dmg)
 
-			playsound(loc, attack.attack_sound, 25, TRUE)
+			playsound(loc, attack.attack_sound, 25, TRUE, MEDIUM_SOUND_RANGE)
 
 			visible_message(span_danger("[human_user] [attack_verb] [src]!"), null, null, 5)
 			var/list/hit_report = list()
@@ -169,7 +169,7 @@
 
 			if (randn <= 25)
 				apply_effect(3 SECONDS, EFFECT_PARALYZE)
-				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, 1, 7)
+				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, SHORT_SOUND_RANGE)
 				visible_message(span_danger("[human_user] pushes [src] over!"), null, null, 5)
 				log_combat(human_user, src, "pushed")
 				return
@@ -182,12 +182,12 @@
 				else
 					drop_held_item()
 					visible_message(span_danger("[human_user] disarms [src]!"), null, null, 5)
-				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, 1, 7)
+				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, SHORT_SOUND_RANGE)
 				log_combat(user, src, "disarmed")
 				return
 
 
-			playsound(loc, 'sound/weapons/punchmiss.ogg', 25, 1, 7)
+			playsound(loc, 'sound/weapons/punchmiss.ogg', 25, TRUE, SHORT_SOUND_RANGE)
 			visible_message(span_danger("[human_user] attempts to disarm [src]!"), null, null, 5)
 			log_combat(human_user, src, "missed a disarm")
 

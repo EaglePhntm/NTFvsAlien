@@ -105,7 +105,7 @@
 	ParalyzeNoChain(1 SECONDS) //Short stun
 	*/
 	adjust_stagger(STAMINA_EXHAUSTION_STAGGER_DURATION)
-	add_slowdown(STAMINA_EXHAUSTION_DEBUFF_STACKS)
+	slowdown(STAMINA_EXHAUSTION_DEBUFF_STACKS)
 	adjust_blurriness(STAMINA_EXHAUSTION_DEBUFF_STACKS)
 	COOLDOWN_START(src, last_stamina_exhaustion, LIVING_STAMINA_EXHAUSTION_COOLDOWN - (skills.getRating(SKILL_STAMINA) * STAMINA_SKILL_COOLDOWN_MOD)) //set the cooldown.
 
@@ -175,32 +175,6 @@
 
 /mob/living/proc/set_Losebreath(amount, forced = FALSE)
 	return
-
-/mob/living/proc/getDrowsyness()
-	return drowsyness
-
-/mob/living/proc/drowsy(amount)
-	if(status_flags & GODMODE)
-		return FALSE
-	setDrowsyness(max(getDrowsyness(), amount))
-
-/mob/living/proc/adjustDrowsyness(amount)
-	if(status_flags & GODMODE)
-		return FALSE
-	setDrowsyness(max(getDrowsyness() + amount, 0))
-
-/mob/living/proc/setDrowsyness(amount)
-	if(status_flags & GODMODE)
-		return FALSE
-	if(drowsyness == amount)
-		return
-	. = drowsyness //Old value
-	drowsyness = amount
-	if(drowsyness)
-		if(!.)
-			add_movespeed_modifier(MOVESPEED_ID_DROWSINESS, TRUE, 0, NONE, TRUE, 6)
-		return
-	remove_movespeed_modifier(MOVESPEED_ID_DROWSINESS)
 
 ///Adjusts the blood volume, with respect to the minimum and maximum values
 /mob/living/proc/adjust_blood_volume(amount)
@@ -299,8 +273,7 @@
 	setCloneLoss(0)
 	setBrainLoss(0)
 	remove_all_status_effect()
-	ExtinguishMob()
-	fire_stacks = 0
+	extinguish_mob()
 	if(admin_revive)
 		sexcon?.set_arousal(0)
 
@@ -352,7 +325,7 @@
 	set_nutrition(400)
 	setTraumatic_Shock(0)
 	setShock_Stage(0)
-	drunkenness = 0
+	set_drunkenness(0)
 	disabilities = 0
 
 	if(handcuffed && !initial(handcuffed))
@@ -428,10 +401,11 @@
 	do_jitter_animation(1000)
 	if(!client)
 		if(should_offer_to_ghost)
-			if(!iszombie(src) && !should_zombify)
+			var/offering_zombie = should_zombify || iszombie(src)
+			if(!offering_zombie || SSticker.mode?.can_ghosts_join_as_zombies())
 				offer_mob()
-			addtimer(CALLBACK(src, PROC_REF(finish_revive_to_crit), FALSE, should_zombify), 10 SECONDS)
-			return
+				addtimer(CALLBACK(src, PROC_REF(finish_revive_to_crit), FALSE, should_zombify), 10 SECONDS)
+				return
 	if(should_zombify)
 		if(!iszombie(src))
 			set_species("Strong zombie")

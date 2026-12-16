@@ -112,7 +112,6 @@
 		/datum/job/icc_squad/leader = 2,
 		/datum/job/icc/commander = 1,
 		/datum/job/icc/fieldcommander = 1,
-		/datum/job/icc/administrator = 4,
 		/datum/job/terragov/civilian/liaison_archercorp = 1,
 		/datum/job/terragov/civilian/liaison_novamed = 1,
 		/datum/job/terragov/civilian/liaison_transco = 1,
@@ -270,7 +269,8 @@
 /datum/game_mode/infestation/secret_of_life/post_setup()
 	. = ..()
 	for(var/i in GLOB.xeno_resin_silo_turfs)
-		new /obj/structure/xeno/pherotower(i)
+		if(!spawn_xeno_shit)
+			new /obj/structure/xeno/pherotower(i)
 		if(prob(75))
 			new /mob/living/carbon/human/species/monkey(i)
 
@@ -817,7 +817,6 @@ alt gamemodes
 		/datum/job/icc_squad/leader = 2,
 		/datum/job/icc/commander = 1,
 		/datum/job/icc/fieldcommander = 1,
-		/datum/job/icc/administrator = 4,
 		/datum/job/terragov/civilian/liaison_archercorp = 1,
 		/datum/job/terragov/civilian/liaison_novamed = 1,
 		/datum/job/terragov/civilian/liaison_transco = 1,

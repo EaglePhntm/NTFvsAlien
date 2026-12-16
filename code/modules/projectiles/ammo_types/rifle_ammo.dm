@@ -24,6 +24,7 @@
 
 /datum/ammo/bullet/rifle/ap
 	name = "armor-piercing rifle bullet"
+	icon_state = "bullet_green"
 	hud_state = "rifle_ap"
 	damage = 25
 	penetration = 15
@@ -44,6 +45,7 @@
 
 /datum/ammo/bullet/rifle/heavy
 	name = "heavy rifle bullet"
+	icon_state = "bullet_large"
 	hud_state = "rifle_heavy"
 	damage = 30
 	penetration = 10
@@ -51,6 +53,7 @@
 
 /datum/ammo/bullet/rifle/heavy/ap
 	name = "heavy armor-piercing rifle bullet"
+	icon_state = "bullet_large_green"
 	hud_state = "rifle_ap"
 	damage = 25
 	penetration = 30
@@ -64,6 +67,7 @@
 
 /datum/ammo/bullet/rifle/repeater
 	name = "heavy impact rifle bullet"
+	icon_state = "bullet_large"
 	hud_state = "sniper"
 	damage = 70
 	penetration = 20
@@ -74,6 +78,7 @@
 
 /datum/ammo/bullet/rifle/incendiary
 	name = "incendiary rifle bullet"
+	icon_state = "bullet_red"
 	hud_state = "rifle_fire"
 	damage_type = BURN
 	shrapnel_chance = 0
@@ -106,6 +111,7 @@
 
 /datum/ammo/bullet/rifle/som_big
 	name = "heavy rifle bullet"
+	icon_state = "bullet_large"
 	hud_state = "hivelo"
 	hud_state_empty = "hivelo_empty"
 	damage_falloff = 0.5
@@ -120,6 +126,7 @@
 
 /datum/ammo/bullet/rifle/som_big/incendiary
 	name = "heavy incendiary bullet"
+	icon_state = "bullet_large_red"
 	hud_state = "hivelo_fire"
 	damage = 40
 	penetration = 10
@@ -132,6 +139,7 @@
 
 /datum/ammo/bullet/rifle/som_big/anti_armour
 	name = "heavy AT bullet"
+	icon_state = "bullet_large_green"
 	hud_state = "hivelo_impact"
 	damage = 40
 	penetration = 45
@@ -166,6 +174,7 @@
 
 /datum/ammo/bullet/rifle/tx8/incendiary
 	name = "high velocity incendiary bullet"
+	icon_state = "bullet_red"
 	hud_state = "hivelo_fire"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_INCENDIARY|AMMO_PASS_THROUGH_MOB
 	damage = 25
@@ -175,6 +184,7 @@
 
 /datum/ammo/bullet/rifle/tx8/impact
 	name = "high velocity impact bullet"
+	icon_state = "bullet_green"
 	hud_state = "hivelo_impact"
 	damage = 30
 	penetration = 20
@@ -199,6 +209,7 @@
 
 /datum/ammo/bullet/rifle/standard_dmr
 	name = "marksman bullet"
+	icon_state = "bullet_large"
 	hud_state = "hivelo"
 	hud_state_empty = "hivelo_empty"
 	damage_falloff = 0.5
@@ -212,6 +223,7 @@
 
 /datum/ammo/bullet/rifle/garand
 	name = "heavy marksman bullet"
+	icon_state = "bullet_large"
 	hud_state = "sniper"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_SNIPER
 	damage = 75
@@ -266,3 +278,15 @@
 	damage = 36.5
 	penetration = 12.5
 	sundering = 1.5
+
+/datum/ammo/bullet/rifle/vehicle_machinegun
+	name = "machinegun bullet"
+	hud_state = "rifle_heavy"
+	icon_state = "bullet_large"
+	damage = 30
+	penetration = 12.5
+	sundering = 1
+	damage_falloff = 0.5
+
+/datum/ammo/bullet/rifle/vehicle_machinegun/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
+	staggerstun(target_mob, proj, max_range = 12, slowdown = 0.5)

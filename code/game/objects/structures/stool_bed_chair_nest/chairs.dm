@@ -17,7 +17,7 @@
 	desc = "A rectangular metallic frame sitting on four legs with a back panel. Designed to fit the sitting position, more or less comfortably."
 	icon_state = "chair"
 	buckle_lying = 0
-	buckling_y = 0
+	buckling_z = 0
 	max_integrity = 20
 	layer = BELOW_TABLE_LAYER
 	var/propelled = 0 //Check for fire-extinguisher-driven chairs
@@ -48,7 +48,7 @@
 		buckled_mob.setDir(direction)
 
 /obj/structure/bed/chair/proc/handle_layer()
-	if(LAZYLEN(buckled_mobs) && dir == NORTH)
+	if(LAZYLEN(buckled_mobs) && dir == NORTH) //todo: this should be replaced with having actual overlays for chairs, to work for all dirs
 		layer = FLY_LAYER
 	else
 		layer = initial(layer)
@@ -121,7 +121,7 @@
 
 		user.visible_message(span_notice("[user] begins welding down \the [src]."),
 		span_notice("You begin welding down \the [src]."))
-		if(!I.use_tool(src, user, 5 SECONDS, 1, 25, null, BUSY_ICON_FRIENDLY))
+		if(!I.use_tool(src, user, 5 SECONDS, 0, 25, null, BUSY_ICON_FRIENDLY))
 			return
 		user.visible_message(span_notice("[user] welds down \the [src]."),
 		span_notice("You weld down \the [src]."))
@@ -275,7 +275,7 @@
 	occupant.apply_effect(6 SECONDS * armor_modifier, EFFECT_STUTTER)
 	occupant.apply_damage(10 * armor_modifier, BRUTE, def_zone)
 	UPDATEHEALTH(occupant)
-	playsound(src.loc, 'sound/weapons/punch1.ogg', 25, 1)
+	playsound(src.loc, 'sound/weapons/punch1.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 	if(isliving(A))
 		var/mob/living/victim = A
 		def_zone = ran_zone()
@@ -394,9 +394,7 @@
 			if(DROPSHIP_CHAIR_UNBUCKLED)
 				user.visible_message(span_warning("[user] begins loosening the bolts on \the [src]."),
 				span_warning("You begin loosening the bolts on \the [src]."))
-				playsound(loc, 'sound/items/ratchet.ogg', 25, 1)
-
-				if(!do_after(user, 20, TRUE, src, BUSY_ICON_BUILD))
+				if(!I.use_tool(src, user, 2 SECONDS, user_display = BUSY_ICON_BUILD))
 					return
 
 				user.visible_message(span_warning("[user] loosens the bolts on \the [src], folding it into the decking."),
@@ -406,9 +404,7 @@
 			if(DROPSHIP_CHAIR_FOLDED)
 				user.visible_message(span_warning("[user] begins unfolding \the [src]."),
 				span_warning("You begin unfolding \the [src]."))
-				playsound(loc, 'sound/items/ratchet.ogg', 25, 1)
-
-				if(!do_after(user, 20, TRUE, src, BUSY_ICON_BUILD))
+				if(!I.use_tool(src, user, 2 SECONDS, user_display = BUSY_ICON_BUILD))
 					return
 
 				user.visible_message(span_warning("[user] unfolds \the [src] from the floor and tightens the bolts."),
@@ -426,7 +422,7 @@
 
 		user.visible_message(span_warning("[user] begins repairing \the [src]."),
 		span_warning("You begin repairing \the [src]."))
-		if(!I.use_tool(src, user, 2 SECONDS, 1, 25, null, BUSY_ICON_BUILD))
+		if(!I.use_tool(src, user, 2 SECONDS, 0, 25, null, BUSY_ICON_BUILD))
 			return
 
 		user.visible_message(span_warning("[user] repairs \the [src]."),
@@ -451,11 +447,11 @@
 		unbuckle_all_mobs(TRUE)
 	return ..()
 
-/obj/structure/bed/chair/dropship/doublewide/welder_act(mob/living/user, obj/item/I)
+/obj/structure/bed/chair/dropship/doublewide/welder_act(mob/user, obj/item/tool)
 	if(LAZYLEN(buckled_mobs))
 		balloon_alert(user, "someone's sitting in it!")
 		return
-	welder_repair_act(user, I, 130, 1 SECONDS, 0, SKILL_ENGINEER_METAL, 1)
+	welder_repair_act(user, tool, 130, 1 SECONDS, 0, SKILL_ENGINEER_METAL, 1)
 	chair_state = DROPSHIP_CHAIR_UNBUCKLED
 	update_icon()
 	return
@@ -481,8 +477,8 @@
 	if(leader_chair && buckling_mob.skills.getRating(SKILL_LEADERSHIP) < SKILL_LEAD_TRAINED)
 		balloon_alert(buckling_mob, "you're not a leader!")
 		return FALSE
-	if(buckling_x)
-		src.pixel_x = buckling_x
+	if(buckling_w)
+		src.pixel_w = buckling_w
 	return ..()
 
 /obj/structure/bed/chair/dropship/doublewide/post_buckle_mob(mob/buckling_mob)
@@ -515,12 +511,12 @@
 	interactionmob.density = TRUE
 
 /obj/structure/bed/chair/dropship/doublewide/left
-	pixel_x = -8
-	buckling_x = -8
+	pixel_w = -8
+	buckling_w = -8
 
 /obj/structure/bed/chair/dropship/doublewide/right
-	pixel_x = 9
-	buckling_x = 9
+	pixel_w = 9
+	buckling_w = 9
 
 /obj/structure/bed/chair/dropship/doublewide/left/alpha
 	name = "Alpha Squad Leader's Chair"

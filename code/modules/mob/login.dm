@@ -43,6 +43,7 @@
 	reset_perspective(loc)
 
 	reload_huds()
+	update_sex_pref_hud_icon()
 	reload_fullscreens()
 
 	add_click_catcher()
@@ -71,3 +72,6 @@
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MOB_LOGIN, src)
 	client.init_verbs()
 	GLOB.mobs_by_ckey_list[ckey] = src
+
+	if(SSticker.IsPostgame())
+		client.screen += SSticker.reboot_hud

@@ -135,6 +135,7 @@ directive is properly returned.
 	orbiters = null // The component is attached to us normaly and will be deleted elsewhere
 
 	LAZYCLEARLIST(overlays)
+	managed_overlays = null
 
 	QDEL_NULL(light)
 
@@ -143,8 +144,8 @@ directive is properly returned.
 
 	if(alternate_appearances)
 		for(var/K in alternate_appearances)
-			var/datum/atom_hud/alternate_appearance/AA = alternate_appearances[K]
-			AA.remove_from_hud(src)
+			var/datum/atom_hud/alternate_appearance/AA = LAZYACCESS(alternate_appearances, K)
+			AA?.remove_from_hud(src)
 
 	return ..()
 
@@ -242,7 +243,7 @@ directive is properly returned.
 /atom/proc/is_drainable()
 	return reagents && CHECK_BITFIELD(reagents.reagent_flags, DRAINABLE)
 
-
+/// Called if something moved within range of any [/datum/proximity_monitor] that attached to us.
 /atom/proc/HasProximity(atom/movable/AM)
 	return
 
@@ -730,45 +731,6 @@ directive is properly returned.
 	SEND_SIGNAL(src, ATOM_RECALCULATE_STORAGE_SPACE)
 	return //Nothing to see here.
 
-// Tool-specific behavior procs. To be overridden in subtypes.
-/atom/proc/crowbar_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/multitool_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/multitool_check_buffer(user, obj/item/I, silent = FALSE)
-	if(!istype(I, /obj/item/tool/multitool))
-		if(user && !silent)
-			to_chat(user, span_warning("[I] has no data buffer!"))
-		return FALSE
-	return TRUE
-
-
-/atom/proc/screwdriver_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/wrench_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/wirecutter_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/welder_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/analyzer_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/fulton_act(mob/living/user, obj/item/I)
-	if(!isturf(loc))
-		return FALSE //Storage screens, worn containers, anything we want to be able to interact otherwise.
-	to_chat(user, span_warning("Cannot extract [src]."))
-	return TRUE
-
-/atom/proc/plasmacutter_act(mob/living/user, obj/item/I)
-	return FALSE
-
 ///This proc is called on atoms when they are loaded into a shuttle
 /atom/proc/connect_to_shuttle(obj/docking_port/mobile/port, obj/docking_port/stationary/dock, idnum, override=FALSE)
 	return
@@ -1011,7 +973,7 @@ directive is properly returned.
 ///What happens when with atom is melted by acid
 /atom/proc/do_acid_melt()
 	visible_message(span_xenodanger("[src] collapses under its own weight into a puddle of goop and undigested debris!"))
-	playsound(src, SFX_ACID_HIT, 25)
+	playsound(src, SFX_ACID_HIT, 25, FALSE, MEDIUM_SOUND_RANGE)
 
 /// Sets an alpha source before updating our alpha.
 /atom/proc/set_alpha_source(source, desired_alpha)

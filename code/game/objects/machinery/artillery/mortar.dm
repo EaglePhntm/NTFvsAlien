@@ -83,9 +83,7 @@
 	for (var/obj/item/binoculars/tactical/binoc in mortar?.linked_item_binoculars)
 		binoc.set_mortar(src)
 	impact_cam = new
-	if(impact_cam.status)
-		impact_cam.toggle_cam()
-	impact_cam.moveToNullspace()
+	impact_cam.forceMove(src)
 	impact_cam.c_tag = "[strip_improper(name)] #[++id_by_type[type]]"
 
 /obj/machinery/deployable/mortar/Destroy()
@@ -176,7 +174,7 @@
 	if((coords["targ_x"] != 0 && coords["targ_y"] != 0))
 		usr.visible_message(span_notice("[usr] adjusts [src]'s firing angle and distance."),
 		span_notice("You adjust [src]'s firing angle and distance to match the new coordinates."))
-		playsound(loc, 'sound/items/ratchet.ogg', 25, 1)
+		playsound(loc, 'sound/items/ratchet.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 
 /**
  * this proc is used because pointers suck and references would break the saving of coordinates.
@@ -222,7 +220,7 @@
 		span_notice("You start loading \a [mortar_shell.name] into [src]."))
 		playsound(loc, reload_sound, 50, 1)
 		busy = TRUE
-		if(!do_after(user, reload_time, TRUE, src, BUSY_ICON_HOSTILE))
+		if(!do_after(user, reload_time, NONE, src, BUSY_ICON_HOSTILE))
 			busy = FALSE
 			return
 
@@ -247,7 +245,7 @@
 		to_chat(AI, span_notice("NOTICE - [src] has been linked to your systems, allowing for remote targeting. Use shift click to set a target."))
 		user.transferItemToLoc(I, src)
 		AI.associate_artillery(src)
-		playsound(loc, 'sound/items/ratchet.ogg', 25, 1)
+		playsound(loc, 'sound/items/ratchet.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 		ai_targeter = I
 
 	if(istype(I, /obj/item/compass))
@@ -255,7 +253,7 @@
 		coords["targ_x"] = compass.target_turf.x
 		coords["targ_y"] = compass.target_turf.y
 		say("Targeting set by [user]. COORDINATES: X:[coords["targ_x"]] Y:[coords["targ_y"]] OFFSET: X:[coords["dial_x"]] Y:[coords["dial_y"]]")
-		playsound(loc, 'sound/items/ratchet.ogg', 25, 1)
+		playsound(loc, 'sound/items/ratchet.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 		return TRUE
 
 	if(!istype(I, /obj/item/binoculars/tactical))
@@ -268,7 +266,7 @@
 	balloon_alert(user, "unlinked")
 
 ///Start firing the gun on target and increase tally
-/obj/machinery/deployable/mortar/proc/begin_fire(atom/target, obj/item/mortal_shell/arty_shell, mob/user)
+/obj/machinery/deployable/mortar/proc/begin_fire(atom/target, obj/item/mortal_shell/arty_shell)
 	firing = TRUE
 	for(var/mob/M in GLOB.player_list)
 		if(get_dist(M , src) <= 7)
@@ -289,7 +287,7 @@
 	var/datum/ammo/ammo = GLOB.ammo_list[arty_shell.ammo_type]
 	shell.generate_bullet(ammo)
 	var/shell_range = min(get_dist_euclidean(src, target), ammo.max_range)
-	shell.fire_at(target, user, src, shell_range, ammo.shell_speed)
+	shell.fire_at(target, null, src, shell_range, ammo.shell_speed)
 
 	perform_firing_visuals()
 
@@ -297,14 +295,14 @@
 	//prevent runtime
 	if(fall_time < 0.5 SECONDS)
 		fall_time = 0.5 SECONDS
-	if(impact_cam.status)
+	if((impact_cam.camera_flags & CAMERA_TURNED_ON))
 		impact_cam.toggle_cam()
 	impact_cam.forceMove(get_turf(target))
-	if(!impact_cam.status)
+	if(!(impact_cam.camera_flags & CAMERA_TURNED_ON))
 		impact_cam.toggle_cam()
 	current_shots++
 	addtimer(CALLBACK(src, PROC_REF(falling), target, shell), fall_time)
-	addtimer(CALLBACK(src, PROC_REF(return_cam)), fall_time + 185 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(return_cam)), fall_time + 5 SECONDS)
 	addtimer(VARSET_CALLBACK(src, firing, FALSE), cool_off_time)
 
 ///Proc called by tactical binoculars to send targeting information.
@@ -312,7 +310,7 @@
 	coords["targ_x"] = T.x
 	coords["targ_y"] = T.y
 	say("Remote targeting set by [user]. COORDINATES: X:[coords["targ_x"]] Y:[coords["targ_y"]] OFFSET: X:[coords["dial_x"]] Y:[coords["dial_y"]]")
-	playsound(loc, 'sound/items/ratchet.ogg', 25, 1)
+	playsound(loc, 'sound/items/ratchet.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 
 ///perform any individual sprite-specific visuals here
 /obj/machinery/deployable/mortar/proc/perform_firing_visuals()
@@ -323,9 +321,9 @@
 /obj/machinery/deployable/mortar/proc/return_cam()
 	current_shots--
 	if(current_shots <= 0)
-		if(impact_cam.status)
+		if(impact_cam.camera_flags & CAMERA_TURNED_ON)
 			impact_cam.toggle_cam()
-		impact_cam.moveToNullspace()
+		impact_cam.forceMove(src)
 
 ///Begins fall animation for projectile and plays fall sound
 /obj/machinery/deployable/mortar/proc/falling(turf/T, atom/movable/projectile/shell)
@@ -354,7 +352,7 @@
 	UnregisterSignal(src, COMSIG_ITEM_UNDEPLOY)
 
 /obj/machinery/deployable/mortar/attack_hand_alternate(mob/living/user)
-	if(!Adjacent(user) || user.incapacitated() || !ishuman(user))
+	if(!Adjacent(user) || user.lying_angle || user.incapacitated() || !ishuman(user))
 		return
 
 	if(issynth(user) && !CONFIG_GET(flag/allow_synthetic_gun_use))
@@ -394,6 +392,7 @@
 	visible_message("[icon2html(src, viewers(src))] [span_danger("The [name] fires!")]")
 	var/turf/location = get_turf(src)
 	location.ceiling_debris_check(2)
+	log_game("[key_name(user)] has fired the [src] at [AREACOORD(target)]")
 
 	var/max_offset = round(abs((get_dist_euclidean(src,target)))/offset_per_turfs)
 	var/firing_spread = max_offset + spread
@@ -413,8 +412,7 @@
 	for(var/i = 1 to amount_to_fire)
 		var/turf/impact_turf = pick(turf_list)
 		in_chamber = chamber_items[next_chamber_position]
-		addtimer(CALLBACK(src, PROC_REF(begin_fire), impact_turf, in_chamber, user), fire_delay * i)
-		log_combat(user, src, "fired" , in_chamber," aiming at [AREACOORD(target)], will land at [AREACOORD(impact_turf)]")
+		addtimer(CALLBACK(src, PROC_REF(begin_fire), impact_turf, in_chamber), fire_delay * i)
 		next_chamber_position--
 		chamber_items -= in_chamber
 		if(istype(in_chamber, /obj/item/mortal_shell/howitzer/white_phos || /obj/item/mortal_shell/rocket/mlrs/gas))
@@ -434,7 +432,7 @@
 	name = "artillery camera"
 	network = list("terragovartillery")
 	alpha = 0 //we shouldn't be able to see this!
-	internal_light = FALSE
+	camera_flags = CAMERA_OPERATING
 	c_tag = "impact camera"
 	resistance_flags = RESIST_ALL
 
@@ -446,7 +444,7 @@
 	icon_state = "mortar"
 	max_integrity = 200
 	soft_armor = list(MELEE = 0, BULLET = 50, LASER = 50, ENERGY = 50, BOMB = 15, BIO = 100, FIRE = 0, ACID = 0)
-	item_flags = IS_DEPLOYABLE
+	deployment_flags = IS_DEPLOYABLE
 	/// What item is this going to deploy when we put down the mortar?
 	var/deployable_item = /obj/machinery/deployable/mortar
 	resistance_flags = RESIST_ALL
@@ -475,7 +473,8 @@
 	desc = "A manual, crew-operated mortar system intended to rain down 80mm goodness on anything it's aimed at. Needs to be set down first to fire. This one is a double barreled mortar that can hold 2 rounds, and is usually fitted in TAVs."
 	icon_state = "mortar_db"
 	max_integrity = 400
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
+	item_flags = TWOHANDED
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 	w_class = WEIGHT_CLASS_HUGE
 	deployable_item = /obj/machinery/deployable/mortar/double
 

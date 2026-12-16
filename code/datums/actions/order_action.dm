@@ -101,7 +101,7 @@ GLOBAL_LIST_INIT(order_to_message, list(
 	if(target == src)
 		return
 	var/hud_type = GLOB.faction_to_data_hud[faction]
-	var/datum/atom_hud/squad/squad_hud = GLOB.huds[hud_type]
+	var/datum/atom_hud/squad_hud = GLOB.huds[hud_type]
 	if(!squad_hud.hudusers[src])
 		return
 	var/atom/movable/screen/arrow/arrow_hud = new arrow_type

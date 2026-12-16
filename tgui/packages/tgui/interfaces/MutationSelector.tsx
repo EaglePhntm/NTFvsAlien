@@ -127,7 +127,7 @@ const MutationSection = (props: {
   const { cost, biomass, maximum_biomass } = data;
   return (
     <Collapsible
-      title={`${props.category_name} Mutations | ${props.category_name} Chambers: ${props.chambers}/3`}
+      title={`${props.category_name} Mutations | ${props.category_name} Chambers: ${props.chambers}/1`}
     >
       {props.mutations &&
         props.mutations.map((mutation) => (

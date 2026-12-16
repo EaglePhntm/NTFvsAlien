@@ -43,19 +43,25 @@
 	)
 	cooldown_duration = 6 SECONDS
 	stealth_duration = 10 SECONDS
-	disable_on_signals = list(
-		COMSIG_LIVING_IGNITED,
-		COMSIG_LIVING_ADD_VENTCRAWL,
-	)
+
 	stealth_flags = DIS_POUNCE_SLASH
 	sneak_attack_armor_pen = ASSASSIN_SNEAK_SLASH_ARMOR_PEN
+
+/datum/action/ability/xeno_action/stealth/phaseout/register_disable_signals()
+	disable_on_signals = list(
+		COMSIG_LIVING_IGNITED,
+		SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
+	)
+
+	// TODO: attack_alien() overrides are a mess and need a lot of work to make them require parentcalling
+	RegisterSignals(owner, disable_on_signals, PROC_REF(cancel_stealth))
 
 ///Updates or cancels stealth
 /datum/action/ability/xeno_action/stealth/phaseout/handle_stealth()
 	xeno_owner.set_alpha_source(ALPHA_SOURCE_HUNTER_STEALTH, HUNTER_STEALTH_STILL_ALPHA) // instant full stealth regardless of movement.
 	return
 
-/datum/action/ability/xeno_action/stealth/phaseout/handle_stealth_move()
+/datum/action/ability/xeno_action/stealth/phaseout/on_move()
 	if(!xeno_owner.plasma_stored)
 		to_chat(xeno_owner, span_xenodanger("We lack sufficient plasma to remain camouflaged."))
 		cancel_stealth()
@@ -90,7 +96,7 @@
 	var/death_mark_multiplier = 1
 	var/death_mark_damage_multiplier = 2
 	var/turn_off_lights = FALSE
-	var/light_off_range = 3
+	var/light_off_range = 5
 
 /datum/action/ability/activable/xeno/hunter_mark/assassin/can_use_ability(atom/A, silent = FALSE, override_flags)
 	var/mob/living/carbon/xenomorph/X = owner
@@ -171,7 +177,7 @@
 		if(whereweat.get_lumcount() > 0.3) //is it a lit turf
 			X.balloon_alert(X, "Light disorients us!")
 			X.adjust_stagger(6 SECONDS)
-			X.add_slowdown(4)
+			X.adjust_slowdown(4)
 		for(var/obj/machinery/light/light in GLOB.nightfall_toggleable_lights)
 			if(!istype(light))
 				continue
@@ -182,7 +188,7 @@
 		X.pass_flags = initial(X.pass_flags)
 		X.density = TRUE
 		REMOVE_TRAIT(X, TRAIT_HANDS_BLOCKED, X)
-		X.alpha = 255
+		X.set_xeno_alpha(255)
 		X.remove_filter("displacement_filter")
 		X.update_wounds()
 		X.update_icon()
@@ -197,7 +203,7 @@
 		light.set_flicker(4 SECONDS, 2, 3, rand(2,4))
 	ADD_TRAIT(X, TRAIT_HANDS_BLOCKED, X)
 	X.status_flags = INCORPOREAL
-	X.alpha = SCOUT_CLOAK_WALK_ALPHA
+	X.set_xeno_alpha(SCOUT_CLOAK_WALK_ALPHA)
 	X.add_filter("displacement_filter", 20, color_matrix_filter(rgb(108, 0, 108)))
 	X.pass_flags = PASS_MOB|PASS_XENO|PASS_FIRE|PASS_LOW_STRUCTURE|PASS_TANK|PASS_DEFENSIVE_STRUCTURE|PASS_GLASS|PASS_GRILLE
 	X.density = FALSE

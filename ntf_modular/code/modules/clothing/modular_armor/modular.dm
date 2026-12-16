@@ -101,7 +101,7 @@
 	)
 
 /obj/item/clothing/suit/modular/xenonauten/light/bikini/neutral/vsd
-	name = "\improper Crasher MT-B/69 bikini armor"
+	name = "\improper Kurogane MT-B/69 bikini armor"
 	desc = "An unusal armor made by the " + FACTION_VSD + ", apparently based on an NTC design. light bikini armor with modular attachments made to work in many enviroments. Alt-Click to remove attached items. Use it to toggle the built-in flashlight."
 
 /obj/item/clothing/suit/modular/xenonauten/light/bikini/neutral/icc

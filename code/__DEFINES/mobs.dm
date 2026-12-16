@@ -112,10 +112,16 @@ GLOBAL_VAR_INIT(max_larva_count_per_mob, 3) //Added for adminbus reasons
 
 //Nutrition
 
+///Serious negative effects
 #define NUTRITION_STARVING 150
+///Mild negative effects
 #define NUTRITION_HUNGRY 250
+///Healthy level of nutrition
 #define NUTRITION_WELLFED 400
-#define NUTRITION_OVERFED 500
+///You're fat at this level
+#define NUTRITION_OVERFED 450
+///Maximum fat
+#define NUTRITION_MAX 550
 
 //=================================================
 /*
@@ -166,6 +172,8 @@ GLOBAL_VAR_INIT(max_larva_count_per_mob, 3) //Added for adminbus reasons
 #define COLD_GAS_DAMAGE_LEVEL_2 0.6 //Amount of damage applied when the current breath's temperature passes the 200K point
 #define COLD_GAS_DAMAGE_LEVEL_3 1.2 //Amount of damage applied when the current breath's temperature passes the 120K point
 
+///Below this is considered cryo levels of cold
+#define UPPER_CRYO_TEMP 170
 //=================================================
 
 //disabilities
@@ -604,7 +612,6 @@ GLOBAL_LIST_INIT(layers_to_offset, list(
 
 
 #define XENO_DEFAULT_VENT_ENTER_TIME 4.5 SECONDS //Standard time for a xeno to enter a vent.
-#define XENO_DEFAULT_VENT_EXIT_TIME 2 SECONDS //Standard time for a xeno to exit a vent.
 #define XENO_DEFAULT_ACID_PUDDLE_DAMAGE 14 //Standard damage dealt by acid puddles
 #define XENO_ACID_WELL_FILL_TIME 2 SECONDS //How long it takes to add a charge to an acid pool
 #define XENO_ACID_WELL_FILL_COST 150 //Cost in plasma to apply a charge to an acid pool
@@ -686,7 +693,7 @@ GLOBAL_LIST_INIT(layers_to_offset, list(
 #define CASTE_CAN_BE_LEADER (1<<2) // Can we be selected as a hive leader (not to be confused with hive ruler)?
 #define CASTE_CAN_HEAL_WITHOUT_QUEEN (1<<3) // Can we ignore the healing penalty associated with having a hive ruler not being on the same z-level as us? Only matters on gamemodes where hive rulers are optional.
 #define CASTE_CAN_CORRUPT_GENERATOR (1<<4) // Can we corrupt a generator?
-#define CASTE_CAN_RIDE_CRUSHER (1<<5) // Can we ride a crusher (or behemoth)?
+#define CASTE_CAN_RIDE_CRUSHER (1<<5) // Can we ride a crusher?
 #define CASTE_CAN_BE_RULER (1<<6) // Caste can become a ruler if no queen / shrike / king exists in the hive.
 #define CASTE_CAN_BE_QUEEN_HEALED (1<<7) // Does nothing.
 #define CASTE_CAN_HOLD_JELLY (1<<8) // Can we hold fireproof jelly in our hands?
@@ -867,6 +874,9 @@ GLOBAL_LIST_INIT(layers_to_offset, list(
 #define HIVELORD_TUNNEL_MIN_TRAVEL_TIME 2 SECONDS
 #define HIVELORD_TUNNEL_SMALL_MAX_TRAVEL_TIME 4 SECONDS
 #define HIVELORD_TUNNEL_LARGE_MAX_TRAVEL_TIME 6 SECONDS
+///Extra travel time added per z level crossed when travelling between tunnels on different floors of a multi-z map
+#define HIVELORD_TUNNEL_Z_LEVEL_TRAVEL_TIME 1 SECONDS
+#define SEETHROUGH_MOB_ALPHA 170
 #define HIVELORD_TUNNEL_DIG_TIME 10 SECONDS
 #define HIVELORD_TUNNEL_SET_LIMIT 8
 #define HIVELORD_RECOVERY_PYLON_SET_LIMIT 4
@@ -943,6 +953,18 @@ GLOBAL_LIST_INIT(layers_to_offset, list(
 #define DANCER_MAX_IMPALE_MULT 2.5 //the maximum multiplier dancer impale can gain from debuffs
 #define DANCER_NONHUMAN_IMPALE_MULT 1.5//the flat damage multiplier done by impale to non-carbon targets
 #define DANCER_DODGE_BATONPASS_CD 7 SECONDS//the cooldown value added to dodge by Baton Pass
+
+// Behemoth mutation defines
+/// Maximum amount of Earth Pillars that we can create with this mutation active.
+#define FOUNDATIONS_MAXIMUM_AMOUNT 2
+/// Health reduction applied to Earth Pillars as a percentage.
+#define FOUNDATIONS_HEALTH_REDUCTION 0.4
+/// Additional damage provided by Earth Might as a percentage.
+#define EARTH_MIGHT_ADDITIONAL_DAMAGE 1.3
+/// Amount of damage done to Earth Pillars as a percentage
+#define EARTH_MIGHT_PILLAR_DAMAGE 0.5
+/// Additional range given to Seize.
+#define GUIDED_CLAIM_ADDITIONAL_RANGE 2
 
 //misc
 

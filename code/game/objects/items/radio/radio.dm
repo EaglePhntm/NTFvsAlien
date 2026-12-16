@@ -17,7 +17,7 @@
 	///if FALSE, broadcasting and listening dont matter and this radio shouldnt do anything
 	VAR_PROTECTED/on = TRUE
 	///the "default" radio frequency this radio is set to, listens and transmits to this frequency by default. wont work if the channel is encrypted
-	VAR_PROTECTED/frequency = FREQ_CIV_GENERAL
+	var/frequency = FREQ_CIV_GENERAL
 
 	/// Whether the radio will transmit dialogue it hears nearby into its radio channel.
 	VAR_PROTECTED/broadcasting = FALSE
@@ -88,9 +88,6 @@
 	SEND_SIGNAL(src, COMSIG_RADIO_NEW_FREQUENCY, args)
 	remove_radio(src, frequency)
 	frequency = add_radio(src, new_frequency)
-
-/obj/item/radio/proc/get_initial_frequency()
-	return initial(src.frequency)
 
 ///simple getter for the on variable. necessary due to VAR_PROTECTED
 /obj/item/radio/proc/is_on()
@@ -307,6 +304,8 @@
 		radio_disruption = CAVE_MINOR_INTERFERENCE
 		if(A.ceiling >= CEILING_DEEP_UNDERGROUND)
 			radio_disruption = CAVE_FULL_INTERFERENCE
+		if(A.area_flags & BETTER_RADIO)
+			radio_disruption --
 
 	var/list/inplace_interference = list(radio_disruption)
 	SEND_SIGNAL(talking_movable, COMSIG_CAVE_INTERFERENCE_CHECK, inplace_interference)
@@ -338,7 +337,7 @@
 	// Okay, the signal was never processed, send a mundane broadcast.
 	signal.data["compression"] = 0
 	signal.transmission_method = TRANSMISSION_RADIO
-	signal.levels = list(T.z)
+	signal.levels = SSmapping.get_connected_levels(T)
 	signal.broadcast()
 
 
@@ -372,6 +371,8 @@
 			radio_disruption = CAVE_MINOR_INTERFERENCE //Unused for this case but may aswell create parity on what the value of the var is.
 			if(A.ceiling >= CEILING_DEEP_UNDERGROUND)
 				radio_disruption = CAVE_FULL_INTERFERENCE
+			if(A.area_flags & BETTER_RADIO)
+				radio_disruption --
 		var/list/potential_owners = get_nested_locs(src) //Sometimes not equipped, sometimes not even equippable, sometimes in storage, this feels like it's an okay way to do it.
 		var/mob/living/found_owner
 		for(var/mob/living/candidate in potential_owners)

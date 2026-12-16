@@ -163,7 +163,7 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 	miner_upgrade_type = upgrade.uptype
 	user.visible_message(span_notice("[user] attaches the [miner_upgrade_type] to the [src]!"))
 	qdel(upgrade)
-	playsound(loc,'sound/items/screwdriver.ogg', 25, TRUE)
+	playsound(loc,'sound/items/screwdriver.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
 	update_icon()
 
 /obj/machinery/miner/attackby(obj/item/I,mob/user,params)
@@ -181,9 +181,9 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 	. = TRUE
 	sabotage(user, I)
 
-/obj/machinery/miner/welder_act(mob/living/user, obj/item/I)
+/obj/machinery/miner/welder_act(mob/user, obj/item/tool)
 	. = ..()
-	var/obj/item/tool/weldingtool/weldingtool = I
+	var/obj/item/tool/weldingtool/weldingtool = tool
 	if((miner_status == MINER_RUNNING) && miner_upgrade_type)
 		if(!weldingtool.remove_fuel(2,user))
 			to_chat(user, span_info("You need more welding fuel to complete this task!"))
@@ -224,7 +224,7 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 			return FALSE
 	user.visible_message(span_notice("[user] starts welding [src]'s internal damage."),
 	span_notice("You start welding [src]'s internal damage."))
-	if(!I.use_tool(src, user, 20 SECONDS, 2, 25, null, BUSY_ICON_BUILD))
+	if(!tool.use_tool(src, user, 20 SECONDS, 2, 25, null, BUSY_ICON_BUILD))
 		return
 	if(miner_status != MINER_DESTROYED)
 		return FALSE
@@ -235,7 +235,7 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 	record_miner_repair(user)
 	return TRUE
 
-/obj/machinery/miner/wirecutter_act(mob/living/user, obj/item/I)
+/obj/machinery/miner/wirecutter_act(mob/user, obj/item/tool)
 	if(miner_status != MINER_MEDIUM_DAMAGE)
 		return
 	if(user.faction != FACTION_TERRAGOV && user.faction != FACTION_SOM && user.faction != FACTION_ICC)
@@ -247,14 +247,12 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 		var/fumbling_time = 10 SECONDS - 2 SECONDS * user.skills.getRating(SKILL_ENGINEER)
 		if(!do_after(user, fumbling_time, NONE, src, BUSY_ICON_UNSKILLED))
 			return FALSE
-	playsound(loc, 'sound/items/wirecutter.ogg', 25, TRUE)
 	user.visible_message(span_notice("[user] starts securing [src]'s wiring."),
 	span_notice("You start securing [src]'s wiring."))
-	if(!do_after(user, 120, NONE, src, BUSY_ICON_BUILD))
+	if(!tool.use_tool(src, user, 1.2 SECONDS, user_display = BUSY_ICON_BUILD))
 		return FALSE
 	if(miner_status != MINER_MEDIUM_DAMAGE)
 		return FALSE
-	playsound(loc, 'sound/items/wirecutter.ogg', 25, TRUE)
 	miner_integrity = 0.66 * max_miner_integrity
 	set_miner_status()
 	user.visible_message(span_notice("[user] secures [src]'s wiring."),
@@ -305,6 +303,7 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 	if ((user.faction != FACTION_CLF) && !can_capture(user))
 		user.visible_message(span_warning("Under the current truce, your faction is forbidden from seizing additional miners of this type. Only when war is declared may this restriction be lifted."))
 		return FALSE
+/obj/machinery/miner/wrench_act(mob/user, obj/item/tool)
 	if(miner_status != MINER_SMALL_DAMAGE)
 		return
 	if(user.skills.getRating(SKILL_ENGINEER) < SKILL_ENGINEER_ENGI)
@@ -313,14 +312,12 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 		var/fumbling_time = 10 SECONDS - 2 SECONDS * user.skills.getRating(SKILL_ENGINEER)
 		if(!do_after(user, fumbling_time, NONE, src, BUSY_ICON_UNSKILLED))
 			return FALSE
-	playsound(loc, 'sound/items/ratchet.ogg', 25, TRUE)
 	user.visible_message(span_notice("[user] starts repairing [src]'s tubing and plating."),
 	span_notice("You start repairing [src]'s tubing and plating."))
-	if(!do_after(user, 150, NONE, src, BUSY_ICON_BUILD))
+	if(!tool.use_tool(src, user, 1.5 SECONDS, user_display = BUSY_ICON_BUILD))
 		return FALSE
 	if(miner_status != MINER_SMALL_DAMAGE)
 		return FALSE
-	playsound(loc, 'sound/items/ratchet.ogg', 25, TRUE)
 	miner_integrity = max_miner_integrity
 	faction = user.faction
 	log_combat(user, src, "claimed", addition = "for [faction]")
@@ -424,7 +421,7 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 		stored_mineral += 1
 		add_tick = 0
 		say("[stored_mineral] Ore shipment\s is ready to be exported.")
-		playsound(loc,'sound/machines/ping.ogg', 20, FALSE)
+		playsound(loc,'sound/machines/ping.ogg', 20, FALSE, MEDIUM_SOUND_RANGE)
 	if(stored_mineral >= 8)	//Stores 8 boxes worth of minerals
 		stop_processing()
 	else
@@ -447,7 +444,7 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 		xeno_attacker.do_attack_animation(src, ATTACK_EFFECT_CLAW)
 		xeno_attacker.visible_message(span_danger("[xeno_attacker] slashes \the [src]!"), \
 		span_danger("We slash \the [src]!"), null, 5)
-		playsound(loc, SFX_ALIEN_CLAW_METAL, 25, TRUE)
+		playsound(loc, SFX_ALIEN_CLAW_METAL, 25, TRUE, MEDIUM_SOUND_RANGE)
 		miner_integrity -= 25
 		log_combat(xeno_attacker, src, "damaged")
 		set_miner_status()

@@ -4701,7 +4701,7 @@
 	},
 /obj/structure/bed,
 /obj/structure/bed{
-	buckling_y = 13;
+	buckling_z = 13;
 	pixel_y = 13
 	},
 /obj/machinery/camera/autoname/mainship,
@@ -6943,8 +6943,8 @@
 	},
 /obj/item/storage/backpack{
 	anchored = 1;
-	desc = "This Souto minifridge is padlocked shut.";
-	name = "\improper Souto minifridge";
+	desc = "This Fizu minifridge is padlocked shut.";
+	name = "\improper Fizu minifridge";
 	pixel_x = 7;
 	pixel_y = 8
 	},

@@ -342,8 +342,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 		return FALSE
 
 /datum/hive_upgrade/building/mutation_chamber
-	/// The maximum amount of buildings that can exist before being disallowed from buying more.
-	var/max_chambers = MUTATION_CHAMBER_MAXIMUM
+	psypoint_cost = MUTATION_CHAMBER_COST
 
 /datum/hive_upgrade/building/mutation_chamber/can_buy(mob/living/carbon/xenomorph/buyer, silent = TRUE)
 	. = ..()
@@ -356,50 +355,47 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 
 /datum/hive_upgrade/building/mutation_chamber/shell
 	name = "Shell Mutation Chamber"
-	desc = "Constructs a chamber that allows xenos to buy survival mutations. Build up to 3 structures to increase mutation power."
+	desc = "Constructs a chamber that allows xenos to buy survival mutations."
 	icon = "shell"
-	psypoint_cost = MUTATION_SHELL_CHAMBER_COST
 	building_type = /obj/structure/xeno/mutation_chamber/shell
 
 /datum/hive_upgrade/building/mutation_chamber/shell/can_buy(mob/living/carbon/xenomorph/buyer, silent = TRUE)
 	. = ..()
 	if(!.)
 		return FALSE
-	if(length(buyer.get_hive().shell_chambers) >= max_chambers)
+	if(length(buyer.get_hive()?.shell_chambers))
 		if(!silent)
-			to_chat(buyer, span_xenowarning("Hive cannot support more than [max_chambers] active shell chambers!"))
+			to_chat(buyer, span_xenowarning("Hive cannot support more than one shell chamber!"))
 		return FALSE
 
 /datum/hive_upgrade/building/mutation_chamber/spur
 	name = "Spur Mutation Chamber"
-	desc = "Constructs a chamber that allows xenos to buy attack mutations. Build up to 3 structures to increase mutation power."
+	desc = "Constructs a chamber that allows xenos to buy attack mutations."
 	icon = "spur"
-	psypoint_cost = MUTATION_SPUR_CHAMBER_COST
 	building_type = /obj/structure/xeno/mutation_chamber/spur
 
 /datum/hive_upgrade/building/mutation_chamber/spur/can_buy(mob/living/carbon/xenomorph/buyer, silent = TRUE)
 	. = ..()
 	if(!.)
 		return FALSE
-	if(length(buyer.get_hive().spur_chambers) >= max_chambers)
+	if(length(buyer.get_hive()?.spur_chambers))
 		if(!silent)
-			to_chat(buyer, span_xenowarning("Hive cannot support more than [max_chambers] active spur chambers!"))
+			to_chat(buyer, span_xenowarning("Hive cannot support more than one spur chamber!"))
 		return FALSE
 
 /datum/hive_upgrade/building/mutation_chamber/veil
 	name = "Veil Mutation Chamber"
-	desc = "Constructs a chamber that allows xenos to buy utility mutations. Build up to 3 structures to increase mutation power."
+	desc = "Constructs a chamber that allows xenos to buy utility mutations."
 	icon = "veil"
-	psypoint_cost = MUTATION_VEIL_CHAMBER_COST
 	building_type = /obj/structure/xeno/mutation_chamber/veil
 
 /datum/hive_upgrade/building/mutation_chamber/veil/can_buy(mob/living/carbon/xenomorph/buyer, silent = TRUE)
 	. = ..()
 	if(!.)
 		return FALSE
-	if(length(buyer.get_hive().veil_chambers) >= max_chambers)
+	if(length(buyer.get_hive()?.veil_chambers))
 		if(!silent)
-			to_chat(buyer, span_xenowarning("Hive cannot support more than [max_chambers] active veil chambers!"))
+			to_chat(buyer, span_xenowarning("Hive cannot support more than one veil chamber!"))
 		return FALSE
 
 /datum/hive_upgrade/building/tunnel
@@ -416,7 +412,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 	. = ..()
 	if(!.)
 		return
-	playsound(get_turf(buyer), 'sound/weapons/pierce.ogg', 25, 1)
+	playsound(get_turf(buyer), 'sound/weapons/pierce.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 
 /datum/hive_upgrade/defence
 	category = "Defences"
@@ -592,6 +588,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 	for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list_hive[hivenumber])
 		if(xeno.xeno_caste.caste_flags & CASTE_IS_A_MINION)
 			continue
+
 		if(((ability::parent_type) in xeno.xeno_caste.actions) && !ability::cooldown_duration)
 			continue
 		xeno.add_ability(ability)

@@ -161,10 +161,11 @@ const UpgradeEntry = (props: UpgradeEntryProps) => {
         <Button
           mr={1}
           tooltip={
-            upgrade_cost + (istactical ? ' Tactical' : ' Strategic') + ' Points'
+            upgrade_cost + (istactical ? ' tactical' : ' strategic') + ' points'
           }
           disabled={upgrade_cost > psy_points}
           onClick={() => act('buy', { buyname: upgrade_name })}
+          color={istactical ? 'purple' : 'violet'}
         >
           Claim Blessing
         </Button>

@@ -55,11 +55,7 @@
 
 
 /datum/mind/Destroy(force, ...)
-	var/occurences = SSticker.minds.RemoveAll(src)
-	if(occurences > 1)
-		stack_trace("[logdetails(src)][REF(src)] found more than once in SSticker.minds while deleting!")
-	else if (occurences < 1 && !isnewplayer(current))
-		stack_trace("[logdetails(src)][REF(src)] not found in SSticker.minds while deleting!")
+	SSticker.minds -= src
 	current = null
 	return ..()
 

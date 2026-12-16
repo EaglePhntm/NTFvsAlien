@@ -82,7 +82,7 @@
 		var/mob/living/carbon/C = L
 		if(C.get_blood_volume() < BLOOD_VOLUME_NORMAL)
 			C.adjust_blood_volume(blood_gain)
-		C.add_slowdown(0.2,2)
+		C.adjust_slowdown(0.2,2)
 
 	return ..()
 
@@ -168,12 +168,12 @@
 
 /datum/reagent/medicine/adrenaline/on_mob_life(mob/living/L, metabolism)
 	L.reagent_shock_modifier += PAIN_REDUCTION_MEDIUM
-	L.adjustDrowsyness(-0.5 SECONDS)
+	L.adjust_drowziness(5)
 	L.AdjustUnconscious(-2 SECONDS)
 	L.AdjustStun(-2 SECONDS)
 	L.AdjustParalyzed(-2 SECONDS)
 	L.adjustToxLoss(0.8 * effect_str)
-	L.hallucination = max(0, L.hallucination - 10)
+	L.set_hallucination(max(0, L.amount_hallucinating() - 10))
 	switch(current_cycle)
 		if(1 to 10)
 			L.adjustStaminaLoss(-7.5 * effect_str)

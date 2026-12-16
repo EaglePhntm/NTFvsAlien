@@ -5,14 +5,13 @@
 	icon = 'ntf_modular/icons/Xeno/castes/behemoth.dmi'
 	icon_state = "Behemoth Walking"
 	bubble_icon = "alienleft"
-	health = 750
-	maxHealth = 750
-	plasma_stored = 200
+	health = 450
+	maxHealth = 450
+	plasma_stored = 300
 	tier = XENO_TIER_THREE
 	upgrade = XENO_UPGRADE_NORMAL
-	drag_delay = 6
+	drag_delay = 5
 	mob_size = MOB_SIZE_BIG
-	max_buckled_mobs = 2
 	pixel_x = -28.5
 	footstep_type = FOOTSTEP_XENO_HEAVY
 

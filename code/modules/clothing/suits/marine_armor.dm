@@ -131,8 +131,8 @@
 	desc = "A light piece of armor used by dropship pilots to protect themselves while flying in the cockpit. Excels in protecting the wearer against high-velocity solid projectiles."
 	icon_state = "pilot_chest"
 	worn_icon_state = "pilot_chest"
-	soft_armor = list(MELEE = 40, BULLET = 50, LASER = 50, ENERGY = 25, BOMB = 30, BIO = 5, FIRE = 25, ACID = 30)
-	slowdown = 0.25
+	soft_armor = MARINE_ARMOR_FLAK
+	slowdown = SLOWDOWN_ARMOR_FLAK
 	item_map_variant_flags = NONE
 
 /obj/item/clothing/suit/storage/marine/mech_pilot
@@ -1009,7 +1009,7 @@
 //===========================V.S.D================================
 
 /obj/item/clothing/suit/storage/marine/vsd
-	name = "\improper Crasher MT-L/43 ballistic armor"
+	name = "\improper Kurogane MT-L/43 ballistic armor"
 	desc = "The Kurogane Neuro-Kinetics's main body armor. Protects the user from most bullet calibers."
 	icon = 'icons/mob/clothing/suits/ert_suits.dmi'
 	worn_icon_list = list(
@@ -1023,22 +1023,23 @@
 	armor_features_flags = NONE
 
 /obj/item/clothing/suit/storage/marine/vsd/alt
-	name = "\improper Crasher MT-L/43/A ballistic armor"
+	name = "\improper Kurogane MT-L/44 ballistic armor"
 	icon_state = "vsd_armor_alt"
 	worn_icon_state = "vsd_armor_alt"
+
 /obj/item/clothing/suit/storage/marine/vsd/desert
-	name = "Crasher multi-threat light ballistic armor"
+	name = "Kurogane multi-threat light ballistic armor"
 	icon_state = "vsd_main_larmor_d"
 	worn_icon_state = "vsd_main_larmor_d"
 
 /obj/item/clothing/suit/storage/marine/vsd/secondary
-	name = "Crasher multi-threat light ballistic armor"
+	name = "Kurogane multi-threat light ballistic armor"
 	icon_state = "vsd_secondary_larmor"
 	worn_icon_state = "vsd_secondary_larmor"
 
 
 /obj/item/clothing/suit/storage/marine/vsd/marmor
-	name = "\improper Crasher MT-M/43 ballistic armor"
+	name = "\improper Kurogane MT-M/43 ballistic armor"
 	desc = "The Kurogane Neuro-Kinetics's uncommon use body armor, used usually by engineers. Protects the user from most bullet calibers."
 	slowdown = SLOWDOWN_ARMOR_MEDIUM
 	icon_state = "vsd_armor_medium"
@@ -1046,17 +1047,17 @@
 	soft_armor = MARINE_ARMOR_MEDIUM
 
 /obj/item/clothing/suit/storage/marine/vsd/marmor/desert
-	name = "Crasher multi-threat medium-set ballistic armor"
+	name = "Kurogane multi-threat medium-set ballistic armor"
 	icon_state = "vsd_marmor_d"
 	worn_icon_state = "vsd_marmor_d"
 
 /obj/item/clothing/suit/storage/marine/vsd/marmor/upp
-	name = "Crasher multi-threat medium-set ballistic armor"
+	name = "Kurogane multi-threat medium-set ballistic armor"
 	icon_state = "vsd_marmor_upp"
 	worn_icon_state = "vsd_marmor_upp"
 
 /obj/item/clothing/suit/storage/marine/vsd/harmor
-	name = "\improper Crasher MT-H/43 powered ballistic armor"
+	name = "\improper Kurogane MT-H/43 powered ballistic armor"
 	icon = 'icons/mob/clothing/suits/ert_suits.dmi'
 	desc = "The Kurogane Neuro-Kinetics's heavy armor, rarely given to the grunts. Protects the user from most bullet calibers."
 	slowdown = SLOWDOWN_ARMOR_HEAVY
@@ -1065,12 +1066,12 @@
 	soft_armor = MARINE_ARMOR_HEAVY
 
 /obj/item/clothing/suit/storage/marine/vsd/harmor/upp
-	name = "Crasher multi-threat heavy-set ballistic armor"
+	name = "Kurogane multi-threat heavy-set ballistic armor"
 	icon_state = "vsd_harmor_upp"
 	worn_icon_state = "vsd_harmor_upp"
 
 /obj/item/clothing/suit/storage/marine/vsd/juggernaut
-	name = "\improper Crasher MT-H/43 'Ares' powered ballistic armor"
+	name = "\improper Kurogane MT-H/43 'Ares' powered ballistic armor"
 	desc = "The Kurogane Neuro-Kinetics's juggernaut set, given to the best and trusted veterans. Protects the user from almost all bullet calibers."
 	icon = 'icons/mob/clothing/suits/ert_suits.dmi'
 	slowdown = SLOWDOWN_ARMOR_VERY_HEAVY
@@ -1086,7 +1087,7 @@
 	AddElement(/datum/element/limb_support)
 
 /obj/item/clothing/suit/storage/marine/vsd/eod
-	name = "\improper Crasher MT-H/43 'Zeus' powered explosive-defensive armor"
+	name = "\improper Kurogane MT-H/43 'Zeus' powered explosive-defensive armor"
 	desc = "The Kurogane Neuro-Kinetics's EOD-based armor, protects the user from most threats and heavily protects them against explosives."
 	icon = 'icons/mob/clothing/suits/ert_suits.dmi'
 	slowdown = SLOWDOWN_ARMOR_VERY_HEAVY
@@ -1096,7 +1097,7 @@
 	soft_armor = list(MELEE = 60, BULLET = 75, LASER = 75, ENERGY = 65, BOMB = 90, BIO = 60, FIRE = 60, ACID = 65)
 
 /obj/item/clothing/suit/storage/marine/vsd/flamer
-	name = "\improper Crasher MT-H/43 'Apollo' powered fire-protected armor"
+	name = "\improper Kurogane MT-H/43 'Apollo' powered fire-protected armor"
 	desc = "The Kurogane Neuro-Kinetics's flamer armor, protects the user from most threats and suits them against fire and heat."
 	icon = 'icons/mob/clothing/suits/ert_suits.dmi'
 	slowdown = SLOWDOWN_ARMOR_VERY_HEAVY

@@ -105,8 +105,22 @@
 			DEATHTIME_MESSAGE(usr)
 			return
 
-	if(tgui_alert(usr, "This will return you to the lobby so you can rejoin.  You will not be able to reclone.  Are you sure you wish to continue?", "Return to lobby", list("Yes", "No")) != "Yes")
+	var/mob/living/carbon/human/reclone_body
+	if(ishuman(src))
+		reclone_body = src
+	else if(isobserver(src))
+		var/mob/dead/observer/ghost = src
+		reclone_body = ghost.can_reenter_corpse?.resolve()
+	if(client && ishuman(reclone_body) && (reclone_body.stat == DEAD || CHECK_BITFIELD(reclone_body.restrained_flags, RESTRAINED_XENO_NEST)))
+		var/respawn_choice = tgui_alert(usr, "Choose whether to return to the lobby or open the recloning menu. Returning to the lobby prevents this body from being revived.", "Respawn", list("Reclone", "Return to lobby", "Cancel"))
+		if(respawn_choice == "Reclone")
+			INVOKE_ASYNC(client, TYPE_PROC_REF(/client, ask_reclone), FALSE)
+			return
+		if(respawn_choice != "Return to lobby")
+			return
+	else if(tgui_alert(usr, "This will return you to the lobby so you can rejoin. You will not be able to reclone.  Are you sure you wish to continue?", "Return to lobby", list("Yes", "No")) != "Yes")
 		return
+
 	var/mob/living/carbon/human/humancorpse = src
 	var/mob/dead/observer/ghost = src
 	if(isobserver(ghost))
@@ -307,74 +321,3 @@
 	TIMER_COOLDOWN_START(src, COOLDOWN_POINT, 1 SECONDS)
 	point_to_atom(pointed_atom)
 	return TRUE
-
-/mob/living/verb/sex_prefs()
-	set name = "Sex Prefs"
-	set desc = "Open a panel that allows toggling preferences for sex mechanics."
-	set category = "IC"
-	var/list/dat = list()
-	var/flags = client.prefs.sex_pref_flags
-	dat += "<center>Some of those are purely visual/message changes that do not alter the function, while some will cause have other negative effects instead of arousal etc.</center>"
-	if(flags & SEXPREF_BURSTSCREAMS)
-		dat += "<center>Larva burst screams : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_BURSTSCREAMS]'>Disable</a></center>"
-	else
-		dat += "<center>Larva burst screams : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_BURSTSCREAMS]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_APHRO)
-		dat += "<center>Aphrodisiacs : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_APHRO]'>Disable</a></center>"
-	else
-		dat += "<center>Aphrodisiacs : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_APHRO]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		dat += "<center>Lewd Facehuggers (Will go into rough sex territory, disabling will re-enable chestbursters.) : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_FACEHUGGER_LEWD]'>Disable</a></center>"
-	else
-		dat += "<center>Lewd Facehuggers (Will go into rough sex territory, disabling will re-enable chestbursters.) : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_FACEHUGGER_LEWD]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_TENTACLE_NEST)
-		dat += "<center>Lewd Tentacle Nests : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_FACEHUGGER_LEWD]'>Disable</a></center>"
-	else
-		dat += "<center>Lewd Tentacle Nests : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_FACEHUGGER_LEWD]'>Enable</a>|Disabled</center>"
-	dat += "<center>--------------------------</center>"
-	if(flags & SEXPREF_ROUGH_SEX)
-		dat += "<center>Harm from rough/forceful sex : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_ROUGH_SEX]'>Disable</a></center>"
-	else
-		dat += "<center>Harm from rough/forceful sex : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_ROUGH_SEX]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_CHOKING)
-		dat += "<center>Oxygen loss from rough oral : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_CHOKING]'>Disable</a></center>"
-	else
-		dat += "<center>Oxygen loss from rough oral : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_CHOKING]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_STAMINA_DRAIN)
-		dat += "<center>Having stamina drained via sex : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_STAMINA_DRAIN]'>Disable</a></center>"
-	else
-		dat += "<center>Having stamina drained via sex : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_STAMINA_DRAIN]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_BLOOD_DRAIN)
-		dat += "<center>Having blood/life drained via sex : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_BLOOD_DRAIN]'>Disable</a></center>"
-	else
-		dat += "<center>Having blood/life drained via sex : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_BLOOD_DRAIN]'>Enable</a>|Disabled</center>"
-	dat += "<center>--------------------------</center>"
-	if(flags & SEXPREF_QUICK_SEX)
-		dat += "<center>Initiating quick-sex yourself : Enabled|<a href='?_src_=usr;quick_sex_toggle_off=[SEXPREF_QUICK_SEX]'>Disable</a></center>"
-	else
-		dat += "<center>Initiating quick-sex yourself  : <a href='?_src_=usr;quick_sex_toggle_on=[SEXPREF_QUICK_SEX]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_QUICK_SEX_HEAL)
-		dat += "<center>Being healed via quick-sex : Enabled|<a href='?_src_=usr;quick_sex_toggle_off=[SEXPREF_QUICK_SEX_HEAL]'>Disable</a></center>"
-	else
-		dat += "<center>Being healed via quick-sex : <a href='?_src_=usr;quick_sex_toggle_on=[SEXPREF_QUICK_SEX_HEAL]'>Enable</a>|Disabled</center>"
-
-	var/datum/browser/popup = new(usr, "sexharmprefs", "<center>Sex Preferences</center>", 400, 150)
-	popup.set_content(dat.Join())
-	popup.open()
-
-/mob/living/Topic(href, href_list)
-	. = ..()
-	if(.)
-		return
-	if(!client)
-		return
-	if(href_list["sex_prefs_toggle_on"])
-		ENABLE_BITFIELD(client.prefs.sex_pref_flags, text2num(href_list["sex_prefs_toggle_on"]))
-		client.prefs.save_preferences() 
-		. = TRUE
-	if(href_list["sex_prefs_toggle_off"])
-		DISABLE_BITFIELD(client.prefs.sex_pref_flags, text2num(href_list["sex_prefs_toggle_off"]))
-		client.prefs.save_preferences()  
-		. = TRUE
-	if(. && usr?.client)
-		sex_prefs()

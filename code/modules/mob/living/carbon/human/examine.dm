@@ -180,11 +180,12 @@
 
 	//jitters
 	if(stat != DEAD)
-		if(jitteriness >= 300)
+		var/jitter_level = amount_jittered()
+		if(jitter_level >= 300)
 			msg += "[span_boldwarning("<B>[t_He] [t_is] convulsing violently!</B>")]\n"
-		else if(jitteriness >= 200)
+		else if(jitter_level >= 200)
 			msg += "[span_warning("[t_He] [t_is] extremely jittery.")]\n"
-		else if(jitteriness >= 100)
+		else if(jitter_level >= 100)
 			msg += "[span_warning("[t_He] [t_is] twitching ever so slightly.")]\n"
 
 	//splints
@@ -294,11 +295,11 @@
 			else
 				msg += "[span_deadsay("<b><i>[t_He] [t_is] absolutely fucked up, with streaks of sickening, deformed flesh on [t_his] skin!</b></i>")]\n"
 
-	if(fire_stacks > 0)
+	if(amount_burning() > 0)
 		msg += "[t_He] [t_is] covered in something flammable.\n"
-	if(fire_stacks < 0)
+	if(amount_burning() < 0)
 		msg += "[t_He] look[p_s()] a little soaked.\n"
-	if(on_fire)
+	if(is_on_fire())
 		msg += "[span_boldwarning("[t_He] [t_is] on fire!")]\n"
 	if(has_status_effect(STATUS_EFFECT_AMBROSIA_RESIDUE))
 		msg += "[span_warning("A glossy amber resin clings to [t_his] recently mended wounds.")]\n"
@@ -624,6 +625,13 @@
 		if(embryocount < 1)
 			if(reagents.get_reagent_amount(/datum/reagent/consumable/larvajelly))
 				msg += "Growth toxin: Makes the little ones grow faster while affected, but the host has no little ones inside..\n"
+
+		if(stat == DEAD)
+			var/implanted_larvas
+			for(var/mob/living/carbon/xenomorph/larva/implanted in contents)
+				implanted_larvas++
+			if(implanted_larvas)
+				msg += "[span_xenowarning("We sense that [t_he] has <b>[implanted_larvas]</b> larva(s) are still alive inside [t_him] that we can dig out.")]\n"
 
 //defiler specific examine info
 		if(istype(user, /mob/living/carbon/xenomorph/defiler))
