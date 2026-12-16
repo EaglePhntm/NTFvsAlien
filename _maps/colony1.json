@@ -11,6 +11,8 @@
     "armor": "ice",
 	"quickbuilds": 2100,
 	"announce_text": "",
+	"map_owner": "Ninetails Corporation",
+	"map_owner_short": "NTC",
 	"traits":[{
 		"weather_snowstorm": true
 	}]

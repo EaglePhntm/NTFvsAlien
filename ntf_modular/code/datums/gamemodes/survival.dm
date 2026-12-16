@@ -81,8 +81,8 @@
 	to_chat("all", span_round_header("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
 	to_chat("all", span_information("The brave colonists from earth were just settling down in this colony in some part of the planet XF-69, Surely nothing will go out of the ordinary this shift. // Stick to roleplay requirements, nobody but security must be visibly armed in green alert."))
 	priority_announce(
-		message = "It's the beginning of another shift in [SSmapping.configs[GROUND_MAP].map_name]. Make Phantom City proud!",
-		title = "Good morning, crew.",
+		message = "It's the beginning of another shift in [SSmapping.configs[GROUND_MAP].map_name]. Make [SSmapping.configs[GROUND_MAP].map_owner] proud!",
+		title = "Good morning, Colonists.",
 		type = ANNOUNCEMENT_PRIORITY,
 		color_override = "blue"
 	)
