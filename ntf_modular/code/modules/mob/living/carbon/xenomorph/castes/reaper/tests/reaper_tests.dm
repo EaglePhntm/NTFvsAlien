@@ -172,6 +172,14 @@
 	var/mob/living/carbon/xenomorph/queen/queen = allocate(/mob/living/carbon/xenomorph/queen, run_loc_floor_top_right)
 	TEST_ASSERT(!reaper_can_revive_caste(queen), "A queen counts as raisable")
 
+	reaper.set_flesh(100)
+	var/hivenumber = reaper.get_xeno_hivenumber()
+	reanimate.start_hive_cooldown(hivenumber)
+	reanimate.ritual_broken(reaper, hivenumber)
+	TEST_ASSERT_EQUAL(reaper.flesh, 100 + REAPER_REVIVE_COST, "A broken binding didn't refund the flesh")
+	TEST_ASSERT_EQUAL(reaper_revive_cooldown_left(hivenumber), 0, "A broken binding left the hive's cooldown")
+	TEST_ASSERT(reanimate.action_cooldown_finished(), "A broken binding left the button on cooldown")
+
 	TEST_ASSERT(reanimate.finish_revive(sister), "The ritual's end didn't raise her")
 	TEST_ASSERT(sister.stat != DEAD, "She's still dead")
 
