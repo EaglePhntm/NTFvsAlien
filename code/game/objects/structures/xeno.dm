@@ -94,7 +94,7 @@
 		var/mob/living/carbon/xenomorph/xeno = crosser
 		xeno.next_move_slowdown += xeno?.xeno_caste?.weeds_speed_mod
 		return
-	if(issealedvehicle(crosser) ||ismecha(crosser) || istype(crosser, /obj/vehicle/unmanned))
+	if(issealedvehicle(crosser) || ismecha(crosser) || istype(crosser, /obj/vehicle/unmanned))
 		var/obj/vehicle/vehicle = crosser
 		COOLDOWN_INCREMENT(vehicle, cooldown_vehicle_move, slow_amount)
 		return

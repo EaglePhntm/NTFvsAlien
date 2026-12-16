@@ -105,10 +105,10 @@ SUBSYSTEM_DEF(weeds)
 			if(found_weed.parent_node && found_weed.parent_node != chosen_node && get_dist_euclidean_square(chosen_node, found_weed) >= get_dist_euclidean_square(found_weed.parent_node, found_weed))
 				return
 			// Similar enough? Just become the new parent.
-			if((found_weed.type == weed_to_spawn) && (found_weed.color_variant == found_weed.color_variant))
+			if((found_weed.type == weed_to_spawn) && (found_weed.color_variant == chosen_node.color_variant))
 				found_weed.set_parent_node(chosen_node)
 				return
 			// Otherwise, fully replace it.
 			found_weed.replace_weed(weed_to_spawn, chosen_node)
 			return
-	new weed_to_spawn(chosen_turf, chosen_node)
+	new weed_to_spawn(chosen_turf, chosen_node.hivenumber, chosen_node)
