@@ -201,7 +201,7 @@ export class Changelog extends Component {
             Here
           </a>
           {', recent GitHub contributors can be found '}
-          <a href="https://github.com/tgstation/TerraGov-Marine-Corps/pulse/monthly">
+          <a href="https://github.com/EaglePhntm/NTFvsAlien/pulse/monthly">
             here
           </a>
           .
@@ -252,7 +252,7 @@ export class Changelog extends Component {
           {' See the footer of '}
           <a
             href={
-              'https://github.com/tgstation/TerraGov-Marine-Corps/blob/master' +
+              'https://github.com/EaglePhntm/NTFvsAlien/blob/master' +
               '/code/__DEFINES/tgs.dm'
             }
           >
@@ -261,7 +261,7 @@ export class Changelog extends Component {
           {' and '}
           <a
             href={
-              'https://github.com/tgstation/TerraGov-Marine-Corps/blob/master' +
+              'https://github.com/EaglePhntm/NTFvsAlien/blob/master' +
               '/code/modules/tgs/LICENSE'
             }
           >
@@ -273,7 +273,7 @@ export class Changelog extends Component {
           {'Artwork added after'}
           <a
             href={
-              'https://github.com/tgstation/TerraGov-Marine-Corps/commit/92ee94da6e144d4420c1ec4f83a4ee785d61dc9b'
+              'https://github.com/EaglePhntm/NTFvsAlien/commit/92ee94da6e144d4420c1ec4f83a4ee785d61dc9b'
             }
           >
             -this commit-
