@@ -30,8 +30,16 @@
 
 /// One step `direction` by `mech`'s pilot, whatever the move cooldown.
 /proc/modular_mech_test_step(obj/vehicle/sealed/mecha/modular/mech, direction)
+	// A fall can throw the pilot out: then there's no one to step it.
+	if(!LAZYLEN(mech.occupants))
+		return FALSE
 	COOLDOWN_RESET(mech, cooldown_vehicle_move)
 	return mech.vehicle_move(mech.occupants[1], direction)
+
+/// Ends `mech`'s jump now, as its air time running out would.
+/proc/modular_mech_test_land(obj/vehicle/sealed/mecha/modular/mech)
+	var/datum/component/jump/jumper = mech.GetComponent(/datum/component/jump)
+	jumper.end_jump(mech, jumper.jumper_allow_pass_flags)
 
 /// Damage across all of `mech`'s parts, and its frame.
 /proc/modular_mech_test_total_damage(obj/vehicle/sealed/mecha/modular/mech)
@@ -56,7 +64,10 @@
 	light.momentum = 0
 	TEST_ASSERT(light.get_jump_potential() < potential, "A standing jump is as good as a running one")
 	modular_mech_test_run_up(light)
+	var/ground_z = light.pixel_z
 	light.try_jump(light_pilot)
+	// The rise and fall are one animation: the exosuit's own height is back to the ground already.
+	TEST_ASSERT_EQUAL(light.pixel_z, ground_z, "The jump leaves the exosuit hanging in the air")
 	// The jump only lifts it: the pilot steers it over, two steps on a long jump and no more.
 	TEST_ASSERT(light.jumping && light.loc == corner, "The jump moved the exosuit by itself")
 	modular_mech_test_step(light, EAST)
@@ -64,10 +75,11 @@
 	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The light exosuit didn't jump the table")
 	modular_mech_test_step(light, EAST)
 	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The light exosuit took a third step in the air")
-	light.land_jump()
+	modular_mech_test_land(light)
 	TEST_ASSERT(!light.flipped, "A safe jump knocked the exosuit over")
 	TEST_ASSERT(!light.jumping && !(light.pass_flags & PASS_LOW_STRUCTURE), "The exosuit is still in the air after landing")
 	TEST_ASSERT(TIMER_COOLDOWN_RUNNING(light, COOLDOWN_MECHA_JUMP), "Jumping has no cooldown")
+	TEST_ASSERT_EQUAL(light.pixel_z, ground_z, "The exosuit didn't come back down")
 	modular_mech_test_scrap(light)
 
 	// Combat exosuit: a short hop up onto the table.
@@ -80,7 +92,7 @@
 	TEST_ASSERT_EQUAL(combat.loc, one_ahead, "The combat exosuit didn't hop onto the table")
 	modular_mech_test_step(combat, EAST)
 	TEST_ASSERT_EQUAL(combat.loc, one_ahead, "A short hop carried the combat exosuit two steps")
-	combat.land_jump()
+	modular_mech_test_land(combat)
 	modular_mech_test_scrap(combat)
 
 	// Power loader: no real jump. It hops on the spot, and clambers over the table instead.
@@ -126,7 +138,7 @@
 	modular_mech_test_step(light, EAST)
 	TEST_ASSERT(QDELETED(window), "The jump didn't break the reinforced window")
 	modular_mech_test_step(light, EAST)
-	light.land_jump()
+	modular_mech_test_land(light)
 	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The exosuit didn't jump through the window")
 	for(var/obj/structure/window_frame/frame in one_ahead)
 		qdel(frame)
@@ -144,7 +156,46 @@
 	modular_mech_test_step(light, EAST)
 	TEST_ASSERT(!QDELETED(tough), "The jump broke a toughened window")
 	TEST_ASSERT_EQUAL(light.loc, corner, "The exosuit got past a toughened window")
-	TEST_ASSERT(!light.jumping, "Slamming into the window didn't end the jump")
+	modular_mech_test_step(light, EAST)
+	TEST_ASSERT_EQUAL(light.loc, corner, "The exosuit carried on after slamming into the window")
 	TEST_ASSERT(modular_mech_test_total_damage(light) > damage_before, "Slamming into the window didn't hurt the exosuit")
+
+/datum/unit_test/modular_mech_pivot_turn
+
+/// Light legs and quadlegs pivot turn by default: they step off on the same step they turn. Other
+/// legs turn on the spot first. The pilot can switch it either way.
+/datum/unit_test/modular_mech_pivot_turn/Run()
+	var/turf/corner = run_loc_floor_bottom_left
+	var/turf/above = locate(corner.x, corner.y + 1, corner.z)
+	var/obj/vehicle/sealed/mecha/modular/premade/light/light = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/light, corner)
+	TEST_ASSERT(light.uses_pivot_turn(), "Light legs don't pivot turn")
+	modular_mech_test_step(light, NORTH)
+	TEST_ASSERT_EQUAL(light.loc, above, "Turning north didn't step the light exosuit north")
+	TEST_ASSERT_EQUAL(light.dir, NORTH, "The light exosuit didn't turn north")
+	light.pivot_turn_choice = FALSE
+	modular_mech_test_step(light, EAST)
+	TEST_ASSERT_EQUAL(light.loc, above, "Pivot turning switched off, the light exosuit still stepped off as it turned")
+	modular_mech_test_scrap(light)
+
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/combat = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/combat, corner)
+	TEST_ASSERT(!combat.uses_pivot_turn(), "Combat legs pivot turn")
+	modular_mech_test_step(combat, NORTH)
+	TEST_ASSERT_EQUAL(combat.loc, corner, "The combat exosuit stepped off as it turned")
+	TEST_ASSERT_EQUAL(combat.dir, NORTH, "The combat exosuit didn't turn")
+	modular_mech_test_scrap(combat)
+
+	var/obj/vehicle/sealed/mecha/modular/premade/pod/pod = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/pod, corner)
+	TEST_ASSERT(pod.uses_pivot_turn(), "Quadlegs don't pivot turn")
+	modular_mech_test_scrap(pod)
+
+/datum/unit_test/modular_mech_exit_time
+
+/// Getting out takes as long as the chassis takes to climb into.
+/datum/unit_test/modular_mech_exit_time/Run()
+	var/obj/vehicle/sealed/mecha/modular/premade/powerloader/loader = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/powerloader, run_loc_floor_bottom_left)
+	loader.hatch_locked = TRUE
+	loader.resisted_against(loader.occupants[1])
+	TEST_ASSERT_EQUAL(loader.exit_delay, loader.body.climb_time, "Getting out doesn't take the chassis's climb time")
+	modular_mech_test_scrap(loader)
 
 #endif

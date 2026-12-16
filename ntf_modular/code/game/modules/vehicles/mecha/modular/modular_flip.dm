@@ -376,6 +376,7 @@
 		try_topple(fall_damage ? 50 * levels : 10, "lands badly")
 
 /obj/vehicle/sealed/mecha/modular/ex_act(severity, epicenter_dist, impact_range)
+	blast_open_cockpit(severity, epicenter_dist, impact_range)
 	. = ..()
 	if(QDELETED(src))
 		return
@@ -386,3 +387,17 @@
 			try_topple(40, "is blown off its feet")
 		if(EXPLODE_LIGHT)
 			try_topple(10, "is rocked by the blast")
+
+/**
+ * Pilots in an open cockpit (a cage, an open seat, or any cockpit with its hatch open) are caught by
+ * an explosion as if they stood in it. The chassis's cover (pilot_coverage) is the chance it takes
+ * the worst of it, a step lighter for them.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/blast_open_cockpit(severity, epicenter_dist, impact_range)
+	if(body?.is_enclosed() && is_hatch_closed())
+		return
+	var/cover = body ? body.pilot_coverage : 0
+	for(var/mob/living/pilot in occupants)
+		var/pilot_severity = prob(cover) ? severity + 1 : severity
+		if(pilot_severity <= EXPLODE_WEAK)
+			pilot.ex_act(pilot_severity, epicenter_dist, impact_range)

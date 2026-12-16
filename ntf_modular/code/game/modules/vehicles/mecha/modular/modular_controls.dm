@@ -176,12 +176,24 @@
 /obj/vehicle/sealed/mecha/modular/get_enter_delay(mob/M)
 	return body ? body.climb_time : ..()
 
-// A locked hatch keeps the pilot in. Forced exits (destruction, death) ignore it.
+// A locked hatch keeps the pilot in. Forced exits (destruction, death) ignore it. Getting out takes
+// as long as climbing in.
 /obj/vehicle/sealed/mecha/modular/resisted_against(mob/living/user)
+	exit_delay = body ? body.climb_time : initial(exit_delay)
 	if(hatch_locked)
 		to_chat(user, span_warning("The [body?.hatch_descriptor || "hatch"] is locked."))
 		return FALSE
 	return ..()
+
+/// Getting out without the HUD, for when it fails to load: in the Object tab, or typed as Exit-Exosuit.
+/obj/vehicle/sealed/mecha/modular/verb/exit_exosuit()
+	set name = "Exit Exosuit"
+	set category = "Object"
+	set src = usr.loc
+	var/mob/living/pilot = usr
+	if(!istype(pilot) || !(pilot in occupants) || is_currently_ejecting)
+		return
+	resisted_against(pilot)
 
 // Pilots drag the exosuit onto a tile next to it to climb out there.
 /obj/vehicle/sealed/mecha/modular/MouseDrop(atom/over, src_location, over_location, src_control, over_control, params)

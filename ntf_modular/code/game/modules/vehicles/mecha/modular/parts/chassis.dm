@@ -25,12 +25,20 @@
 	var/pilot_exposure = 50
 	/// Hits on the chest from behind go through this much of the chassis's armour: the frame and
 	/// machinery are out in the open back there.
-	var/rear_armor_multiplier = 0.5
+	var/rear_armor_multiplier = 0.75
 	/// A shot from behind that reaches a pilot goes through the frame first: this share of its
 	/// damage hits the exosuit and the rest the pilot.
 	var/rear_frame_share = 0.5
 	/// Pilots can be seen through the cockpit.
 	var/transparent_cabin = FALSE
+	/// Pilots are cut to the chassis's own sprite (its cockpit tub) instead of a "_pilot_mask" state:
+	/// for sprites without one, whose cockpit the canopy covers when shut (the light chassis).
+	var/pilot_masked_by_body = FALSE
+	/// How much of the pilot shows through the visor glass of the shut canopy, 0-255, or 0 for none
+	/// (for canopies whose glass is solid in the sprite: the light chassis's).
+	var/visor_alpha = 0
+	/// The sensors aren't drawn: the chassis's own sprite has them built in (the pod).
+	var/hides_head = FALSE
 	/// Pilots are drawn on the exosuit when they can be seen. Only for chassis whose sprites have
 	/// a "[icon_state]_pilot_mask" state to cut the pilot to the cockpit; other sprites don't fit a pilot.
 	var/show_pilot = FALSE
@@ -200,7 +208,7 @@
 	pilot_coverage = 40
 	max_damage = 100
 	power_use = 0
-	climb_time = 0.6 SECONDS
+	climb_time = 0.5 SECONDS
 	width = 2
 	cockpit_side = null
 	pilot_positions = list(
@@ -217,11 +225,14 @@
 	icon_state = "light_body"
 	hatch_descriptor = "canopy"
 	transparent_cabin = TRUE
+	show_pilot = TRUE
+	pilot_masked_by_body = TRUE
+	visor_alpha = 140
 	max_damage = 100
 	power_use = 5
 	has_hardpoints = list(HARDPOINT_BACK, HARDPOINT_LEFT_SHOULDER)
 	damage_sound = 'sound/effects/Glasshit.ogg'
-	climb_time = 1.5 SECONDS
+	climb_time = 1 SECONDS
 	width = 1
 	pilot_positions = list(
 		list("1" = list(8, 0), "2" = list(8, 0), "4" = list(3, 0), "8" = list(13, 0)),
@@ -238,6 +249,7 @@
 	hatch_descriptor = "hatch"
 	transparent_cabin = TRUE
 	show_pilot = TRUE
+	hides_head = TRUE
 	max_damage = 150
 	power_use = 5
 	has_hardpoints = list(HARDPOINT_BACK)
@@ -258,6 +270,7 @@
 	max_damage = 300
 	mech_health = 500
 	power_use = 50
+	climb_time = 2 SECONDS
 	has_hardpoints = list(HARDPOINT_BACK)
 	width = 3
 	pilot_positions = list(
@@ -276,6 +289,7 @@
 	max_damage = 200
 	mech_health = 400
 	power_use = 40
+	climb_time = 1.5 SECONDS
 	width = 2
 	pilot_positions = list(
 		list("1" = list(8, 8), "2" = list(8, 8), "4" = list(4, 8), "8" = list(12, 8)),
@@ -318,7 +332,9 @@
 	climb_time = 1 SECONDS
 	width = 1 // Low to the ground: hard to tip.
 	pilot_positions = list(
-		list("1" = list(8, 15), "2" = list(8, 20), "4" = list(0, 16), "8" = list(16, 16)),
+		// The pilot stands on the deck behind the handlebars, like on a quad bike: seen from behind,
+		// in front of them.
+		list("1" = list(8, 20), "2" = list(8, 20), "4" = list(0, 16), "8" = list(16, 16)),
 	)
 
 /obj/item/mech_part/chassis/crawler/prebuild()
@@ -345,6 +361,6 @@
 	max_damage = 250
 	mech_health = 600
 	power_use = 30
-	climb_time = 3 SECONDS
+	climb_time = 2 SECONDS
 	width = 2
 

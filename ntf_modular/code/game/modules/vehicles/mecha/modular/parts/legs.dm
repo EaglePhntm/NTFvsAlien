@@ -32,6 +32,8 @@
 	var/tow_braced = FALSE
 	/// Heavy equipment doesn't slow these legs down (tracks).
 	var/ignores_load = FALSE
+	/// Pivot turn by default: the exosuit steps off in a new direction on the same step it turns.
+	var/pivot_turn = FALSE
 	var/step_sound = 'sound/mecha/mechstep.ogg'
 	var/turn_sound = 'sound/mecha/mechturn.ogg'
 
@@ -77,7 +79,7 @@
 	desc = "Wide-set and stable, but not particularly fast. Fits either side of an exosuit."
 	max_damage = 50
 	move_delay = 3
-	turn_delay = 4
+	turn_delay = 3
 	power_use = 5
 	step_sound = 'sound/mecha/powerloader_step.ogg'
 	turn_sound = 'sound/mecha/powerloader_turn2.ogg'
@@ -98,6 +100,7 @@
 	turn_sound = 'sound/mecha/mechmove01.ogg'
 	stability = 20
 	jump_agility = 4
+	pivot_turn = TRUE
 	footprint = 1
 
 /obj/item/mech_part/legs/heavy
@@ -148,6 +151,7 @@
 	turn_sound = 'sound/mecha/mechmove03.ogg'
 	stability = 70
 	jump_agility = 3
+	pivot_turn = TRUE
 	crawls = TRUE
 	footprint = 3
 	tow_traction = 1.5
@@ -163,7 +167,7 @@
 	paired = TRUE
 	max_damage = 200
 	move_delay = 1
-	turn_delay = 7
+	turn_delay = 5
 	power_use = 150
 	step_sound = 'sound/mecha/mechmove04.ogg'
 	turn_sound = 'sound/mecha/mechmove04.ogg'

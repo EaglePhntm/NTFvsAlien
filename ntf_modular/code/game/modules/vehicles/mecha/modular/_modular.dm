@@ -395,10 +395,7 @@
 /obj/vehicle/sealed/mecha/modular/proc/part_state_changed(obj/item/mech_part/part, previous_state)
 	if(part.damage_state > previous_state && LAZYLEN(occupants))
 		if(part.is_wrecked())
-			to_chat(occupants, "[icon2html(src, occupants)][span_userdanger("[capitalize(part.name)] [part.p_have()] been wrecked!")]")
 			SEND_SOUND(occupants, sound('sound/machines/warning-buzzer.ogg', volume = 50))
-		else if(part.damage_state == MECH_PART_DAMAGED_BAD)
-			to_chat(occupants, "[icon2html(src, occupants)][span_danger("[capitalize(part.name)] [part.p_are()] badly damaged.")]")
 	if(part.is_wrecked() && previous_state != MECH_PART_WRECKED && part != body)
 		drop_part_equipment(part)
 	refresh_parts()
@@ -439,6 +436,7 @@
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	M.clear_fullscreen("modular_mech_blind", 0)
 	LAZYREMOVE(flat_pilot_cache, REF(M))
+	LAZYREMOVE(visor_pilot_cache, REF(M))
 	return ..()
 
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
@@ -633,31 +631,23 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	if(punching_hand ? clicked_arm?.is_functional() : has_working_arm())
 		return TRUE
 	if(!TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_MESSAGE))
-		var/problem = "Arms are not responding!"
-		if(punching_hand)
-			var/side = punching_hand == HARDPOINT_LEFT_HAND ? MECH_SIDE_LEFT : MECH_SIDE_RIGHT
-			problem = clicked_arm ? "[capitalize(side)] arm is not responding!" : "No [side] arm to punch with!"
-		to_chat(user, "[icon2html(src, user)][span_warning(problem)]")
+		to_chat(user, span_warning("Error: Effector unit is not responding!"))
 		TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
 	return FALSE
 
 /obj/vehicle/sealed/mecha/modular/vehicle_move(mob/living/user, direction, forcerotate = FALSE)
 	if(!get_working_leg_sides())
 		if(!TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_MESSAGE))
-			var/problem = length(get_leg_parts()) ? "Propulsion is not responding!" : "No legs fitted: the exosuit can't move!"
-			to_chat(occupants, "[icon2html(src, occupants)][span_warning(problem)]")
+			to_chat(occupants, span_warning("Error: propulsion unit is not responding!"))
 			TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
 		return FALSE
 	var/atom/old_loc = loc
 	var/old_dir = dir
-	// The base mech won't move without a scanning module and capacitor. Modular exosuits use
-	// neither: stand-ins are lent for the move only.
-	if(!GLOB.modular_mech_gait_stand_in)
-		GLOB.modular_mech_gait_stand_in = new
-	scanmod = GLOB.modular_mech_gait_stand_in
-	if(!GLOB.modular_mech_capacitor_stand_in)
-		GLOB.modular_mech_capacitor_stand_in = new
-	capacitor = GLOB.modular_mech_capacitor_stand_in
+	pivot_step = uses_pivot_turn()
+	// The base mech won't move without its scanning module and capacitor slots filled. Modular
+	// exosuits have neither: the exosuit fills them itself for the move only.
+	scanmod = src
+	capacitor = src
 	. = ..()
 	scanmod = null
 	capacitor = null
@@ -665,10 +655,18 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	if(loc == old_loc && dir != old_dir)
 		COOLDOWN_START(src, cooldown_vehicle_move, turn_delay)
 
-/// Stands in for the scanning module the base mech needs to move. Never placed anywhere.
-GLOBAL_DATUM(modular_mech_gait_stand_in, /obj/item/stock_parts/scanning_module)
-/// Stands in for the capacitor the base mech needs to move. Never placed anywhere.
-GLOBAL_DATUM(modular_mech_capacitor_stand_in, /obj/item/stock_parts/capacitor)
+/// Pivot turning: steps off in a new direction on the same step it turns. The pilot's setting, or
+/// by default what the legs do (light legs and quadlegs).
+/obj/vehicle/sealed/mecha/modular/proc/uses_pivot_turn()
+	if(!isnull(pivot_turn_choice))
+		return pivot_turn_choice
+	var/list/leg_parts = get_leg_parts()
+	if(!length(leg_parts))
+		return FALSE
+	for(var/obj/item/mech_part/legs/leg as anything in leg_parts)
+		if(!leg.pivot_turn)
+			return FALSE
+	return TRUE
 
 /obj/vehicle/sealed/mecha/modular/multitool_act(mob/living/user, obj/item/tool)
 	. = TRUE

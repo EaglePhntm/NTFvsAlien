@@ -198,7 +198,7 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	var/image/layer_image = get_part_image(body)
 	if(layer_image)
 		. += layer_image
-	if(head)
+	if(head && !body.hides_head)
 		layer_image = get_part_image(head)
 		if(layer_image)
 			. += layer_image
@@ -215,19 +215,23 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		layer_image = get_part_image(body, hatch_closed ? "_overlay" : "_overlay_open")
 		if(layer_image)
 			. += layer_image
+		// Glimpsed through the visor of a shut canopy (the light chassis).
+		if(hatch_closed && body.visor_alpha)
+			. += get_pilot_overlays(hatch_closed, through_visor = TRUE)
 	for(var/obj/item/mech_part/arms/arm as anything in get_arm_parts())
 		layer_image = get_part_image(arm)
 		if(layer_image)
 			. += layer_image
 	. += get_equipment_overlays()
 
-/// Pilots seen through open or transparent cockpits.
-/obj/vehicle/sealed/mecha/modular/proc/get_pilot_overlays(hatch_closed)
+/// Pilots seen through open or transparent cockpits. `through_visor`: only what shows through the
+/// visor glass of the shut canopy, faintly.
+/obj/vehicle/sealed/mecha/modular/proc/get_pilot_overlays(hatch_closed, through_visor = FALSE)
 	. = list()
 	if(!body || !body.show_pilot || !(body.transparent_cabin || !body.is_enclosed() || !hatch_closed))
 		return
-	var/mask_state = "[body.icon_state]_pilot_mask[hatch_closed ? "" : "_open"]"
-	var/has_mask = (mask_state in GLOB.modular_mech_icon_states)
+	var/mask_state = body.pilot_masked_by_body ? body.icon_state : "[body.icon_state]_pilot_mask[hatch_closed ? "" : "_open"]"
+	var/has_mask = body.pilot_masked_by_body || body.has_pilot_mask(mask_state)
 	var/seat = 0
 	for(var/mob/living/pilot as anything in occupants)
 		if(!ishuman(pilot))
@@ -240,13 +244,75 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		// sub-layers, ends up under the exosuit's parts in game, all but the sleeves hidden.
 		// The cockpit cut-out is baked in here too, rather than left to a filter: drawn by the client,
 		// the filter's mask didn't line up and left only a few of the pilot's pixels showing.
-		var/mutable_appearance/pilot_image = mutable_appearance(get_flat_pilot_icon(pilot, dir, has_mask ? mask_state : null, offsets))
+		var/icon/pilot_icon = get_flat_pilot_icon(pilot, dir, has_mask ? mask_state : null, offsets)
+		if(through_visor)
+			if(!has_mask)
+				continue
+			pilot_icon = get_visor_pilot_icon(pilot, pilot_icon)
+			if(!pilot_icon)
+				continue
+		var/mutable_appearance/pilot_image = mutable_appearance(pilot_icon)
+		if(through_visor)
+			pilot_image.alpha = body.visor_alpha
 		pilot_image.plane = FLOAT_PLANE
 		pilot_image.layer = FLOAT_LAYER
 		if(!has_mask)
 			pilot_image.pixel_x = offsets[1]
 			pilot_image.pixel_y = offsets[2]
 		. += pilot_image
+
+/obj/vehicle/sealed/mecha/modular
+	/// `pilot`'s picture cut to the visor, by pilot ref: list(the picture it was cut from, the cut).
+	var/list/visor_pilot_cache
+
+/// `pilot_icon` (the pilot's picture in the cockpit, filed under the exosuit's facing) cut to the
+/// visor glass of the shut canopy, or null if it has none facing this way.
+/obj/vehicle/sealed/mecha/modular/proc/get_visor_pilot_icon(mob/living/pilot, icon/pilot_icon)
+	var/list/cached = LAZYACCESS(visor_pilot_cache, REF(pilot))
+	if(cached && cached[1] == pilot_icon)
+		return cached[2]
+	var/icon/visor = body.get_visor_mask(dir)
+	var/icon/seen
+	if(visor)
+		var/icon/cut = icon(pilot_icon, "", dir, 1)
+		cut.AddAlphaMask(visor)
+		// Filed under the facing, as the pilot's picture is.
+		seen = icon('icons/blanks/32x32.dmi', "nothing")
+		seen.Scale(cut.Width(), cut.Height())
+		seen.Insert(cut, "", dir)
+	LAZYSET(visor_pilot_cache, REF(pilot), list(pilot_icon, seen))
+	return seen
+
+/// Cut-outs of the visor glass in chassis canopies, by "[icon_state]-[dir]". Null if none.
+GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
+
+/**
+ * The visor glass (its blue pixels) in this chassis's shut canopy sprite facing `facing`, as a mask
+ * the size of the sprite, or null if the canopy has no glass that way. Worked out once per facing.
+ */
+/obj/item/mech_part/chassis/proc/get_visor_mask(facing)
+	var/key = "[icon_state]-[facing]"
+	if(key in GLOB.modular_mech_visor_masks)
+		return GLOB.modular_mech_visor_masks[key]
+	var/icon/canopy = icon(on_mech_icon, "[icon_state]_overlay", facing, 1)
+	var/icon/mask = icon('icons/blanks/32x32.dmi', "nothing")
+	mask.Scale(canopy.Width(), canopy.Height())
+	var/found = FALSE
+	for(var/x in 1 to canopy.Width())
+		for(var/y in 1 to canopy.Height())
+			var/colour = canopy.GetPixel(x, y)
+			if(!colour)
+				continue
+			var/list/rgb = rgb2num(colour)
+			if(rgb[3] > 150 && rgb[1] < 120)
+				mask.DrawBox("#ffffff", x, y)
+				found = TRUE
+	GLOB.modular_mech_visor_masks[key] = found ? mask : null
+	return GLOB.modular_mech_visor_masks[key]
+
+/// TRUE if the chassis' sprite has a cockpit cut-out for its pilots (`mask_state`, or the shut one).
+/obj/item/mech_part/chassis/proc/has_pilot_mask(mask_state = "[icon_state]_pilot_mask")
+	return mask_state in GLOB.modular_mech_icon_states
 
 /obj/vehicle/sealed/mecha/modular
 	/// Flattened pictures of the pilots, by pilot ref: list(what they looked like, facing, icon).
@@ -272,8 +338,13 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		canvas.Blend(flat, ICON_OVERLAY, offsets[1] + 1, offsets[2] + 1)
 		canvas.AddAlphaMask(mask)
 		flat = canvas
-	LAZYSET(flat_pilot_cache, pilot_ref, list(look, flat))
-	return flat
+	// Filed under the direction it was drawn for, so it's drawn the same way by anything that asks
+	// for that direction (the exosuit faces it whenever this is shown).
+	var/icon/facing_icon = icon('icons/blanks/32x32.dmi', "nothing")
+	facing_icon.Scale(flat.Width(), flat.Height())
+	facing_icon.Insert(flat, "", facing)
+	LAZYSET(flat_pilot_cache, pilot_ref, list(look, facing_icon))
+	return facing_icon
 
 /**
  * Flattens `thing`'s appearance facing `facing` into one 32x32 icon. People are drawn mostly as

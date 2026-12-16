@@ -30,6 +30,8 @@
 	var/jump_cleared = 0
 	/// Jump potential of the jump in progress.
 	var/jump_potential = 0
+	/// This jump slammed into something, and has had its fall chance already.
+	var/jump_slammed = FALSE
 	/// Crawling or clambering over something.
 	var/climbing = FALSE
 	/// Steps taken in a row in the same direction, up to MECH_JUMP_MAX_MOMENTUM.
@@ -40,6 +42,8 @@
 	var/last_step_dir = 0
 	/// Spider legs crawl over low cover they walk into.
 	var/auto_crawl = TRUE
+	/// Pivot turning, set by the pilot, or null for what the legs do by default.
+	var/pivot_turn_choice
 
 /obj/vehicle/sealed/mecha/modular/add_occupant(mob/M, control_flags)
 	. = ..()
@@ -67,7 +71,8 @@
 		next = get_step(src, direction)
 		if(next && direction == dir)
 			if(!jump_through_windows(next))
-				land_jump(TRUE)
+				jump_slammed = TRUE
+				jump_steps_left = 0
 				return FALSE
 			had_cover = !!get_low_cover(next)
 	var/atom/old_loc = loc
@@ -156,52 +161,58 @@
 		return TRUE
 	return jump(potential)
 
+/// The exosuit's jump component, the same one NTF's other mechs jump with. It's driven from
+/// try_jump() only, so the pilot's jump key goes through the legs' checks first.
+/obj/vehicle/sealed/mecha/modular/proc/get_jump_component()
+	var/datum/component/jump/jumper = GetComponent(/datum/component/jump)
+	if(!jumper)
+		jumper = AddComponent(/datum/component/jump)
+		jumper.UnregisterSignal(src, COMSIG_VEHICLE_GRANT_CONTROL_FLAG)
+	return jumper
+
 /// A hop on the spot: all the jump some legs have in them.
 /obj/vehicle/sealed/mecha/modular/proc/hop()
-	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_JUMP, MECH_JUMP_COOLDOWN)
-	playsound(src, 'sound/mecha/mechstep.ogg', 50, TRUE)
-	animate(src, pixel_z = pixel_z + 4, time = 0.15 SECONDS, easing = CIRCULAR_EASING|EASE_OUT, flags = ANIMATION_PARALLEL)
-	animate(pixel_z = pixel_z, time = 0.15 SECONDS, easing = CIRCULAR_EASING|EASE_IN)
+	leave_ground(0, 0.4 SECONDS, 5, NONE)
 
 /**
  * Leaps into the air with `potential`. The jump moves nothing by itself: the pilot steers it, and it
  * carries the exosuit two steps on a long jump, one otherwise, over low cover and through weak
- * windows (see vehicle_move()). It comes down when its air time is up, or against something solid.
+ * windows (see vehicle_move()). It comes down when its air time is up.
  */
 /obj/vehicle/sealed/mecha/modular/proc/jump(potential)
 	var/reach = potential >= MECH_JUMP_LONG_POTENTIAL ? 2 : 1
-	var/height = 6 + 3 * reach
+	jump_potential = potential
 	// Long enough for the steps it has, at the exosuit's pace, and a moment to land.
 	var/air_time = reach * max(move_delay, MECH_JUMP_STEP_TIME) + MECH_JUMP_STEP_TIME
-	jumping = TRUE
-	jump_steps_left = reach
-	jump_cleared = 0
-	jump_potential = potential
-	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_JUMP, MECH_JUMP_COOLDOWN)
-	visible_message(span_warning("[src] leaps into the air!"))
-	playsound(src, 'sound/mecha/powerloader_step.ogg', 60, TRUE)
-	add_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
-	animate(src, pixel_z = pixel_z + height, time = air_time / 2, easing = CIRCULAR_EASING|EASE_OUT, flags = ANIMATION_PARALLEL)
-	animate(pixel_z = pixel_z, time = air_time / 2, easing = CIRCULAR_EASING|EASE_IN)
-	addtimer(CALLBACK(src, PROC_REF(land_jump)), air_time)
+	leave_ground(reach, air_time, 8 + 4 * reach, PASS_LOW_STRUCTURE|PASS_FIRE|PASS_TANK)
 	return TRUE
 
-/// Comes down from a jump. A clumsy jump can come down badly on whatever it cleared; one that
-/// `slammed` into something has had its fall chance already.
-/obj/vehicle/sealed/mecha/modular/proc/land_jump(slammed = FALSE)
-	if(!jumping || QDELETED(src))
+/// Jumps with NTF's jump component, `steps` steps of steering, and the pass flags it gets in the air.
+/obj/vehicle/sealed/mecha/modular/proc/leave_ground(steps, air_time, height, air_pass_flags)
+	var/datum/component/jump/jumper = get_jump_component()
+	jumper.set_vars(air_time, MECH_JUMP_COOLDOWN, 0, height, null, JUMP_SHADOW, air_pass_flags)
+	jumping = TRUE
+	jump_steps_left = steps
+	jump_cleared = 0
+	jump_slammed = FALSE
+	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_JUMP, MECH_JUMP_COOLDOWN)
+	jumper.do_jump(src)
+
+// Landing: NTF's dust and stomp, then a clumsy jump can come down badly on whatever it cleared.
+/obj/vehicle/sealed/mecha/modular/on_jump_land()
+	. = ..()
+	if(!jumping)
 		return
 	jumping = FALSE
 	jump_steps_left = 0
-	remove_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
 	momentum = 0
-	playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
-	if(slammed)
+	if(jump_slammed)
 		return
-	for(var/i in 1 to jump_cleared)
+	var/cleared = jump_cleared
+	jump_cleared = 0
+	for(var/i in 1 to cleared)
 		if(try_topple(mech_jump_risk(jump_potential), "lands badly", MECH_FLIP_FRONT))
 			break
-	jump_cleared = 0
 
 /**
  * Before a jump carries the exosuit onto `next`: crashes through the windows in the way, if they're

@@ -449,6 +449,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 			"low power: [low_power_alarm ? "[low_power_alarm]%" : "off"]" = "low_power",
 			"smash: [bumpsmash ? "on" : "off"]" = "bumpsmash",
 			"auto crawl: [auto_crawl ? "on" : "off"]" = "auto_crawl",
+			"pivot turn: [uses_pivot_turn() ? "on" : "off"]" = "pivot_turn",
 			"burst guns: [burst_weapons_full_auto ? "full auto" : "burst"]" = "burst_mode",
 			"spotlight" = "spotlight",
 			"defaults" = "defaults",
@@ -479,6 +480,8 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 				bumpsmash = !bumpsmash
 			if("auto_crawl")
 				auto_crawl = !auto_crawl
+			if("pivot_turn")
+				pivot_turn_choice = !uses_pivot_turn()
 			if("burst_mode")
 				set_burst_weapons_full_auto(!burst_weapons_full_auto)
 				balloon_alert(user, "burst guns: [burst_weapons_full_auto ? "full auto" : "burst"]")
@@ -521,6 +524,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	auto_close_hatch = initial(auto_close_hatch)
 	safe_hands_on_exit = initial(safe_hands_on_exit)
 	auto_crawl = initial(auto_crawl)
+	pivot_turn_choice = null
 	low_power_alarm = initial(low_power_alarm)
 	low_power_warned = FALSE
 	bumpsmash = initial(bumpsmash)

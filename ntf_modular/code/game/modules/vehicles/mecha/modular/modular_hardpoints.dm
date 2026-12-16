@@ -284,9 +284,10 @@
 		var/obj/item/mecha_parts/mecha_equipment/equip = hardpoints[hardpoint]
 		if(!equip?.mech_overlay_state)
 			continue
-		// Head equipment (the spotlight) sits on the exosuit behind the pilot, as on Bay; everything
-		// else in front goes over the pilot.
-		if(!behind && ((hardpoint == HARDPOINT_HEAD) != under_pilot))
+		// Head equipment (the spotlight) sits on the exosuit behind the pilot, as on Bay, and so does
+		// back equipment (the winch) unless the exosuit faces away. Everything else goes over the pilot.
+		var/sits_under_pilot = hardpoint == HARDPOINT_HEAD || (hardpoint == HARDPOINT_BACK && dir != NORTH)
+		if(!behind && (sits_under_pilot != under_pilot))
 			continue
 		var/state = "[equip.mech_overlay_state]_[hardpoint]"
 		if(!modular_mech_overlay_exists(equip.mech_overlay_icon, state))

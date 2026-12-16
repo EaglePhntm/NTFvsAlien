@@ -947,4 +947,34 @@
 	step(drone, WEST)
 	TEST_ASSERT_EQUAL(drone.loc, start, "A xeno on harm intent walked into the exosuit")
 
+/datum/unit_test/modular_mech_open_cockpit_blasts
+
+/// Pilots of every chassis with an open cockpit (and of a sealed one with its hatch open) are caught
+/// by an explosion as if they stood in it; a sealed cockpit with its hatch shut keeps it off them.
+/datum/unit_test/modular_mech_open_cockpit_blasts/Run()
+	var/turf/corner = run_loc_floor_bottom_left
+	var/open_chassis = 0
+	for(var/obj/vehicle/sealed/mecha/modular/premade/mech_type as anything in subtypesof(/obj/vehicle/sealed/mecha/modular/premade))
+		var/obj/vehicle/sealed/mecha/modular/mech = allocate_jumping_mech(mech_type, corner)
+		if(mech.body.is_enclosed())
+			modular_mech_test_scrap(mech)
+			continue
+		open_chassis++
+		var/mob/living/carbon/human/pilot = mech.occupants[1]
+		mech.blast_open_cockpit(EXPLODE_LIGHT)
+		var/hurt = pilot.getBruteLoss() + pilot.getFireLoss()
+		TEST_ASSERT(hurt >= 30, "The pilot of [mech_type]'s open cockpit took only [hurt] damage from a light explosion")
+		modular_mech_test_scrap(mech)
+	TEST_ASSERT(open_chassis >= 2, "Only [open_chassis] premade exosuits have open cockpits: the power loader and crawler should")
+
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/combat = allocate_jumping_mech(/obj/vehicle/sealed/mecha/modular/premade/combat, corner)
+	var/mob/living/carbon/human/combat_pilot = combat.occupants[1]
+	combat.hatch_closed = TRUE
+	combat.blast_open_cockpit(EXPLODE_LIGHT)
+	TEST_ASSERT_EQUAL(combat_pilot.getBruteLoss() + combat_pilot.getFireLoss(), 0, "A blast reached the pilot through a shut hatch")
+	combat.hatch_closed = FALSE
+	combat.blast_open_cockpit(EXPLODE_LIGHT)
+	TEST_ASSERT(combat_pilot.getBruteLoss() + combat_pilot.getFireLoss() > 0, "A blast didn't reach the pilot through an open hatch")
+	modular_mech_test_scrap(combat)
+
 #endif
