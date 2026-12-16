@@ -2,8 +2,11 @@
 //   whitelist <ckey>          adds them to config/whitelist.txt and the loaded list (works at once, survives a restart)
 //   unwhitelist <ckey>        takes them off
 //   checkwhitelist [ckey]     whether they can get past the whitelist and why (no argument: how many are listed)
+//   listwhitelist             lists every ckey on the whitelist
 //   whitelist_admins [on|off] whether admins must be on the whitelist too (no argument: show the setting)
 //   kick <ckey> [reason]      disconnects a player
+//   addadmin <ckey> <rank>    makes them an admin (in config/admins.txt) and whitelists them; no arguments lists the ranks
+//   removeadmin <ckey>        takes them out of config/admins.txt
 // Like the other admin chat commands, they only work from a TGS admin channel. With SECURE_CHAT_COMMANDS on in config.txt
 // (and the database up), the sender's Discord account must also be linked to a game admin with R_ADMIN.
 // Also: an admin getting past the whitelist is announced on every connection, not just their first of the round.
@@ -154,6 +157,35 @@
 	return new /datum/tgs_message_content(jointext(reply, "\n"))
 
 
+/datum/tgs_chat_command/validated/listwhitelist
+	name = "listwhitelist"
+	help_text = "Lists every ckey on the whitelist."
+	required_rights = R_ADMIN
+
+/datum/tgs_chat_command/validated/listwhitelist/Validated_Run(datum/tgs_chat_user/sender, params)
+	var/list/listed = list()
+	for(var/line in file2list(WHITELISTFILE))
+		if(!line || findtextEx(line, "#", 1, 2))
+			continue
+		var/entry = ckey(line)
+		if(entry)
+			listed |= entry
+	if(!length(listed))
+		return new /datum/tgs_message_content("The whitelist is empty ([WHITELISTFILE]).[whitelist_off_note()]")
+
+	sortTim(listed, GLOBAL_PROC_REF(cmp_text_asc))
+	// Discord messages are capped at 2000 characters.
+	var/list/shown = list()
+	var/used = 0
+	for(var/entry in listed)
+		if(used + length(entry) + 2 > 1700)
+			break
+		shown += entry
+		used += length(entry) + 2
+	var/more = length(listed) - length(shown)
+	return new /datum/tgs_message_content("[length(listed)] ckey(s) on the whitelist ([WHITELISTFILE]):\n[jointext(shown, ", ")][more ? "\n...and [more] more." : ""][whitelist_off_note()]")
+
+
 /datum/tgs_chat_command/validated/whitelist_admins
 	name = "whitelist_admins"
 	help_text = "Whether admins must be on the whitelist to connect. Usage: whitelist_admins \[on|off] (no argument shows the setting)"
@@ -210,6 +242,117 @@
 	message_admins(kicked)
 	return new /datum/tgs_message_content("Kicked `[target_ckey]`. They can reconnect unless they're banned or not on the whitelist.")
 
+
+// Admins from Discord. They edit config/admins.txt (the file load_admins() always reads, as "ckey = Rank" lines) and reload
+// admins. Admins only in the database are left alone. These need R_PERMISSIONS when SECURE_CHAT_COMMANDS is on; with it off,
+// anyone who can post in the TGS admin channel can use them.
+#define ADMINSFILE "config/admins.txt"
+
+/datum/tgs_chat_command/validated/addadmin
+	name = "addadmin"
+	help_text = "Makes a ckey an admin with the given rank, and whitelists them. Usage: addadmin <ckey> <rank> (no arguments lists the ranks)"
+	required_rights = R_PERMISSIONS
+
+/datum/tgs_chat_command/validated/addadmin/Validated_Run(datum/tgs_chat_user/sender, params)
+	var/list/rank_names = list()
+	for(var/datum/admin_rank/rank as anything in GLOB.admin_ranks)
+		rank_names += rank.name
+	var/list/words = splittext(trim(params), " ")
+	var/target_ckey = length(words) ? ckey(words[1]) : null
+	var/rank_wanted = length(words) > 1 ? trim(jointext(words, " ", 2)) : ""
+	if(!target_ckey || !rank_wanted)
+		return new /datum/tgs_message_content("Usage: addadmin <ckey> <rank>\nRanks: [jointext(rank_names, ", ")]")
+
+	var/rank_name
+	for(var/name in rank_names)
+		if(lowertext(name) == lowertext(rank_wanted))
+			rank_name = name
+			break
+	if(!rank_name)
+		return new /datum/tgs_message_content("There's no rank called `[rank_wanted]`. Ranks: [jointext(rank_names, ", ")]")
+
+	// Replace any line they already have, so there's only ever one.
+	var/list/lines = admins_file_lines_without(target_ckey)
+	lines += "[target_ckey] = [rank_name]"
+	if(!rewrite_text_file(ADMINSFILE, lines))
+		return new /datum/tgs_message_content("Error: couldn't write to [ADMINSFILE]. Nothing was changed.")
+
+	var/whitelisted = whitelist_add_ckey(target_ckey)
+	reload_admins_async()
+
+	var/added = "[sender.friendly_name] made [target_ckey] an admin ([rank_name]) via chat command."
+	log_admin(added)
+	message_admins(added)
+	return new /datum/tgs_message_content("`[target_ckey]` is now an admin: [rank_name].[whitelisted ? " Also added them to the whitelist." : ""] If they're connected, they have it now.")
+
+
+/datum/tgs_chat_command/validated/removeadmin
+	name = "removeadmin"
+	help_text = "Takes admin away from a ckey (removes them from admins.txt). Usage: removeadmin <ckey>"
+	required_rights = R_PERMISSIONS
+
+/datum/tgs_chat_command/validated/removeadmin/Validated_Run(datum/tgs_chat_user/sender, params)
+	var/target_ckey = ckey(params)
+	if(!target_ckey)
+		return new /datum/tgs_message_content("Usage: removeadmin <ckey>")
+
+	var/list/all_lines = splittext(file2text(ADMINSFILE), "\n")
+	var/list/lines = admins_file_lines_without(target_ckey)
+	if(length(lines) == length(all_lines))
+		var/in_db = (GLOB.admin_datums[target_ckey] || GLOB.deadmins[target_ckey]) ? " They're an admin, so they must come from the database: remove them with the Permissions Panel in game." : ""
+		return new /datum/tgs_message_content("`[target_ckey]` isn't in [ADMINSFILE].[in_db]")
+	if(!rewrite_text_file(ADMINSFILE, lines))
+		return new /datum/tgs_message_content("Error: couldn't write to [ADMINSFILE]. Nothing was changed.")
+
+	reload_admins_async()
+
+	var/removed = "[sender.friendly_name] removed [target_ckey] from admins.txt via chat command."
+	log_admin(removed)
+	message_admins(removed)
+	return new /datum/tgs_message_content("Removed `[target_ckey]` from [ADMINSFILE]. They're still on the whitelist (use `unwhitelist` for that), and if they're also an admin in the database they stay one until removed with the Permissions Panel.")
+
+/// The lines of admins.txt, minus any "ckey = Rank" line for this ckey. Comments and everything else are kept as they are.
+/proc/admins_file_lines_without(target_ckey)
+	var/list/kept = list()
+	var/regex/admin_line = new(@"^(?!#)(.+?)\s+=\s+(.+)")
+	for(var/line in splittext(file2text(ADMINSFILE), "\n"))
+		if(admin_line.Find(line) && ckey(admin_line.group[1]) == target_ckey)
+			continue
+		kept += line
+	// Drop trailing blank lines, so repeated edits don't pile them up.
+	while(length(kept) && !trim(kept[length(kept)]))
+		kept.len--
+	return kept
+
+/proc/reload_admins_async()
+	set waitfor = FALSE
+	load_admins()
+
+#undef ADMINSFILE
+
+
+/// Adds a ckey to whitelist.txt and the loaded list. Returns TRUE if it was added, FALSE if it was already there or the write failed.
+/proc/whitelist_add_ckey(target_ckey)
+	if(whitelist_file_has(target_ckey))
+		return FALSE
+	var/existing = file2text(WHITELISTFILE)
+	var/prefix = (length(existing) && copytext(existing, -1) != "\n") ? "\n" : ""
+	if(!text2file("[prefix][target_ckey]", WHITELISTFILE))
+		return FALSE
+	if(!GLOB.whitelist)
+		GLOB.whitelist = list()
+	GLOB.whitelist |= target_ckey
+	return TRUE
+
+/// Replaces a text file's contents with these lines. Writes a temporary file first, so a failed write can't lose the file.
+/proc/rewrite_text_file(path, list/lines)
+	var/temp_file = "[path].tmp"
+	fdel(temp_file)
+	if(!text2file(jointext(lines, "\n"), temp_file) || !fcopy(temp_file, path))
+		fdel(temp_file)
+		return FALSE
+	fdel(temp_file)
+	return TRUE
 
 /// Whether config/whitelist.txt lists this ckey. Reads the file rather than GLOB.whitelist, which is only loaded when USEWHITELIST is on.
 /proc/whitelist_file_has(target_ckey)
