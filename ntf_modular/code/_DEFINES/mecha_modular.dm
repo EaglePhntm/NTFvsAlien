@@ -65,9 +65,6 @@
 /// Fraction of the parts' power_use drained per second while an exosuit is powered on.
 #define MODULAR_MECH_IDLE_DRAIN_MULT 0.05
 
-// Drill head hardness. Must match DRILL_BASIC / DRILL_HARDENED in code/modules/vehicles/mecha/equipment/tools/mining_tools.dm.
-#define MECH_DRILL_BASIC 1
-#define MECH_DRILL_HARDENED 2
 
 // Sides a modular exosuit can topple onto, relative to the way it faces.
 #define MECH_FLIP_FRONT "front"
@@ -202,3 +199,18 @@
 #define MECHA_JUMP_TRAIT "modular_mech_jump"
 /// Steps in a row that count as a full run-up.
 #define MECH_JUMP_MAX_MOMENTUM 3
+
+/// Shots in a burst, for full-auto guns set to fire in bursts.
+#define MECH_BURST_SHOTS 3
+
+/// Fire armour on exosuit parts that don't set their own (as on NTF's greyscale mechs).
+#define MECH_PART_FIRE_ARMOR 25
+/// Acid armour on exosuit parts that don't set their own (as on NTF's greyscale mechs).
+#define MECH_PART_ACID_ARMOR 30
+/// Ground fire burns an exosuit's legs for this much of its burn level, once a second.
+#define MECH_GROUND_FIRE_DAMAGE_MULT 0.3
+/// Acid spray burns an exosuit's legs for this much of the spray's structure damage.
+#define MECH_GROUND_ACID_DAMAGE_MULT 0.5
+#define COOLDOWN_MECHA_GROUND_FIRE "modular_mech_ground_fire"
+#define COOLDOWN_MECHA_GROUND_ACID "modular_mech_ground_acid"
+
