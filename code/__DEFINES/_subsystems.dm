@@ -169,5 +169,6 @@
 #define SSVOTE_SHIPMAP "shipmap"
 #define SSVOTE_GROUNDMAP "groundmap"
 #define SSVOTE_RESTART "restart"
+#define SSVOTE_ENDROUND "endround"
 #define SSVOTE_CUSTOM "custom"
 

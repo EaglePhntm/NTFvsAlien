@@ -49,7 +49,7 @@
 	hud_used?.rest_icon?.update_icon()
 
 
-/mob/living/human/verb/rclone()
+/mob/living/human/verb/reclone()
 	set category = "OOC"
 	set name = "Reclone"
 

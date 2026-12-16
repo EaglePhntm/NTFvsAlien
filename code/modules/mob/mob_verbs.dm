@@ -105,8 +105,22 @@
 			DEATHTIME_MESSAGE(usr)
 			return
 
-	if(tgui_alert(usr, "This will return you to the lobby so you can rejoin.  You will not be able to reclone.  Are you sure you wish to continue?", "Return to lobby", list("Yes", "No")) != "Yes")
+	var/mob/living/carbon/human/reclone_body
+	if(ishuman(src))
+		reclone_body = src
+	else if(isobserver(src))
+		var/mob/dead/observer/ghost = src
+		reclone_body = ghost.can_reenter_corpse?.resolve()
+	if(client && ishuman(reclone_body) && (reclone_body.stat == DEAD || CHECK_BITFIELD(reclone_body.restrained_flags, RESTRAINED_XENO_NEST)))
+		var/respawn_choice = tgui_alert(usr, "Choose whether to return to the lobby or open the recloning menu. Returning to the lobby prevents this body from being revived.", "Respawn", list("Reclone", "Return to lobby", "Cancel"))
+		if(respawn_choice == "Reclone")
+			INVOKE_ASYNC(client, TYPE_PROC_REF(/client, ask_reclone), FALSE)
+			return
+		if(respawn_choice != "Return to lobby")
+			return
+	else if(tgui_alert(usr, "This will return you to the lobby so you can rejoin. You will not be able to reclone.  Are you sure you wish to continue?", "Return to lobby", list("Yes", "No")) != "Yes")
 		return
+
 	var/mob/living/carbon/human/humancorpse = src
 	var/mob/dead/observer/ghost = src
 	if(isobserver(ghost))
@@ -324,9 +338,9 @@
 	else
 		dat += "<center>Aphrodisiacs : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_APHRO]'>Enable</a>|Disabled</center>"
 	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		dat += "<center>Lewd Facehuggers (Will go into rough sex territory, disabling will re-enable chestbursters.) : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_FACEHUGGER_LEWD]'>Disable</a></center>"
+		dat += "<center>Lewd Facehuggers (incl. Rough sex, disabling will re-enable chestbursters.) : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_FACEHUGGER_LEWD]'>Disable</a></center>"
 	else
-		dat += "<center>Lewd Facehuggers (Will go into rough sex territory, disabling will re-enable chestbursters.) : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_FACEHUGGER_LEWD]'>Enable</a>|Disabled</center>"
+		dat += "<center>Lewd Facehuggers (incl. Rough sex, disabling will re-enable chestbursters.) : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_FACEHUGGER_LEWD]'>Enable</a>|Disabled</center>"
 	if(flags & SEXPREF_TENTACLE_NEST)
 		dat += "<center>Lewd Tentacle Nests : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_FACEHUGGER_LEWD]'>Disable</a></center>"
 	else
@@ -370,11 +384,11 @@
 		return
 	if(href_list["sex_prefs_toggle_on"])
 		ENABLE_BITFIELD(client.prefs.sex_pref_flags, text2num(href_list["sex_prefs_toggle_on"]))
-		client.prefs.save_preferences() 
+		client.prefs.save_preferences()
 		. = TRUE
 	if(href_list["sex_prefs_toggle_off"])
 		DISABLE_BITFIELD(client.prefs.sex_pref_flags, text2num(href_list["sex_prefs_toggle_off"]))
-		client.prefs.save_preferences()  
+		client.prefs.save_preferences()
 		. = TRUE
 	if(. && usr?.client)
 		sex_prefs()

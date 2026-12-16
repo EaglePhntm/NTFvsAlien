@@ -87,7 +87,7 @@ SUBSYSTEM_DEF(vote)
 			if(!C || C.is_afk())
 				non_voters -= non_voter_ckey
 		if(length(non_voters) > 0)
-			if(mode == SSVOTE_RESTART)
+			if(mode == SSVOTE_RESTART || mode == SSVOTE_ENDROUND)
 				choices["Continue Playing"] += length(non_voters)
 				if(choices["Continue Playing"] >= greatest_votes)
 					greatest_votes = choices["Continue Playing"]
@@ -175,6 +175,9 @@ SUBSYSTEM_DEF(vote)
 		if(SSVOTE_RESTART)
 			if(. == "Restart Round")
 				restart = TRUE
+		if(SSVOTE_ENDROUND)
+			if(. == "End Round and Restart")
+				endround = TRUE
 		if(SSVOTE_GAMEMODE)
 			SSticker.save_mode(.) //changes the next game mode
 			SEND_SIGNAL(src, COMSIG_GAMEMODE_VOTE_RESULT, .)
@@ -259,6 +262,20 @@ SUBSYSTEM_DEF(vote)
 		else
 			to_chat(world, "<span style='boltnotice'>Notice:Restart vote will not restart the server automatically because there are active admins on.</span>")
 			message_admins("A restart vote has passed, but there are active admins on with +SERVER, so it has been canceled. If you wish, you may restart the server.")
+	if(endround)
+		var/active_admins = FALSE
+		for(var/client/C in GLOB.admins)
+			if(!C.is_afk() && check_rights_for(C, R_SERVER))
+				active_admins = TRUE
+				break
+		if(!active_admins)
+			SSticker.force_ending = TRUE
+			SSticker.mode.round_finished = "Democracy"
+		else
+			to_chat(world, "<span style='boltnotice'>Notice:End round vote will not end the round automatically because there are active admins on.</span>")
+			message_admins("An end round vote has passed, but there are active admins on with +SERVER, so it has been canceled. If you wish, you may end the round.")
+			if(!("Democracy" in SSticker.mode.round_end_states))
+				SSticker.mode.round_end_states.Insert(1, "Democracy")
 
 /// Register the vote of one player
 /datum/controller/subsystem/vote/proc/submit_vote(vote)
@@ -319,6 +336,11 @@ SUBSYSTEM_DEF(vote)
 		var/list/voteweights_by_map_name = list()
 		switch(vote_type)
 			if(SSVOTE_RESTART)
+				choices.Add("Restart Round", "Continue Playing")
+				if((world.time - SSticker.round_start_time) < 2 HOURS)
+					to_chat(world, "Voteweight for \"Restart Round\" reduced to 0.5 because round duration is less than 2 hours.")
+					voteweights_by_choice["Restart Round"] = 0.5
+			if(SSVOTE_ENDROUND)
 				choices.Add("End Round and Restart", "Continue Playing")
 				if((world.time - SSticker.round_start_time) < 2 HOURS)
 					to_chat(world, "Voteweight for \"End Round and Restart\" reduced to 0.5 because round duration is less than 2 hours.")
@@ -373,6 +395,7 @@ SUBSYSTEM_DEF(vote)
 					shuffle_choices = TRUE
 				for(var/valid_map in maps)
 					choices.Add(valid_map)
+					voteweights_by_choice[valid_map] = voteweights_by_map_name[valid_map]
 			if(SSVOTE_SHIPMAP)
 				multiple_vote = TRUE
 				if(!lower_admin && SSmapping.shipmap_voted)
@@ -401,6 +424,7 @@ SUBSYSTEM_DEF(vote)
 					shuffle_choices = TRUE
 				for(var/valid_map in maps)
 					choices.Add(valid_map)
+					voteweights_by_choice[valid_map] = voteweights_by_map_name[valid_map]
 			if(SSVOTE_CUSTOM)
 				question = stripped_input(usr, "What is the vote for?")
 				if(!question)
@@ -552,6 +576,12 @@ SUBSYSTEM_DEF(vote)
 					to_chat(usr, span_userdanger("You can not start this vote before 1 hour in to a round, unless you are an admin."))
 					return
 				initiate_vote(SSVOTE_RESTART,usr.key)
+		if("endround")
+			if(CONFIG_GET(flag/allow_vote_endround) || usr.client.holder)
+				if(!upper_admin && (world.time < 1 HOURS))
+					to_chat(usr, span_userdanger("You can not start this vote before 1 hour in to a round, unless you are an admin."))
+					return
+				initiate_vote(SSVOTE_ENDROUND,usr.key)
 		if("gamemode")
 			if(CONFIG_GET(flag/allow_vote_mode) || usr.client.holder)
 				if(!upper_admin && (world.time < 1 HOURS))

@@ -96,7 +96,6 @@
 /datum/mutation_upgrade/proc/get_total_structures()
 	if(!xenomorph_owner?.get_hive() || !required_structure)
 		return 0
-	var/datum/hive_status/hive = xenomorph_owner.get_hive()
 	switch(required_structure)
 		if(MUTATION_SHELL)
 			return length(xenomorph_owner.get_hive()?.shell_chambers)

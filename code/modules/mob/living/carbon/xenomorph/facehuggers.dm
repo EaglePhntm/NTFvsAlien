@@ -408,9 +408,10 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 			T.set_trap_type(TRAP_HUGGER)
 			go_idle(TRUE)
 			return FALSE
+		kill_hugger()
+		return FALSE
 
-	kill_hugger()
-	return FALSE
+	return TRUE
 
 /obj/item/clothing/mask/facehugger/HasProximity(atom/movable/AM)
 	if(iscarbon(AM))

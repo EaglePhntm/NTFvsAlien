@@ -76,7 +76,7 @@
 	if(iszombie(new_mob) && !SSticker.mode?.can_ghosts_join_as_zombies())
 		return FALSE
 
-	if(new_mob.stat == DEAD)
+	if(new_mob.stat == DEAD && (length(new_mob.ckey_history) && !(owner.key in new_mob.ckey_history)))
 		to_chat(owner, span_warning("You cannot join if the mob is dead."))
 		return FALSE
 

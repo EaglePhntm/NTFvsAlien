@@ -253,7 +253,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 		return
 
 /mob/proc/ghostize(can_reenter_corpse = TRUE, aghosting = FALSE, force_lobby = FALSE)
-	if(!key)
+	if(!key || isaghost(src))
 		return FALSE
 	if(isobserver(src) && !force_lobby)
 		return FALSE
@@ -279,7 +279,6 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 		. = new_player
 		qdel(mind)
 	else
-		var/mob/dead/observer/reenterable_ghost = new(src)
 		var/turf/T = get_turf(src)
 
 		if(client)
@@ -732,7 +731,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 		for(var/mob/possible_target AS in available_targets)
 			if(!istype(possible_target) || possible_target.faction != faction)
 				available_targets -= possible_target
-	var/mob/target = tgui_input_list(usr, "Please select a mob:", "Observe", GLOB.mob_living_list)
+	var/mob/target = tgui_input_list(usr, "Please select a mob:", "Observe", available_targets)
 	if(!target)
 		return
 

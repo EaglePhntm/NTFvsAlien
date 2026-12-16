@@ -275,7 +275,6 @@ SUBSYSTEM_DEF(garbage)
 	++delslasttick
 	++totaldels
 	var/type = D.type
-	var/refID = text_ref(D)
 	var/datum/qdel_item/I = items[type]
 	var/detail = D.dump_harddel_info()
 	if(detail)
