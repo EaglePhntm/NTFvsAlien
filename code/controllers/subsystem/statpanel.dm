@@ -30,6 +30,7 @@ SUBSYSTEM_DEF(statpanels)
 			"Round Duration: [DisplayTimeText(world.time - SSticker.round_start_time)]",
 			"Operation Time: [GAME_YEAR]-[stationTimestamp("MM-DD hh:mm:ss")]",
 			"Time Dilation: [round(SStime_track.time_dilation_current,1)]% AVG:([round(SStime_track.time_dilation_avg_fast,1)]%, [round(SStime_track.time_dilation_avg,1)]%, [round(SStime_track.time_dilation_avg_slow,1)]%)"
+			"Colony Affiliation: [SSmapping.configs[GROUND_MAP].map_owner] ([SSmapping.configs[GROUND_MAP].map_owner_short])"
 		)
 
 		src.currentrun = GLOB.clients.Copy()

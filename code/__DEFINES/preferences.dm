@@ -123,6 +123,12 @@
 	"Phantom City (Earth)",\
 	"Nomad (Earth)",\
 	"Local (Colony born)",\
+	"Frozen City (Earth)",\
+	"Zhaladusk (Earth)",\
+	"Crater City (Earth)",\
+	"Mars Labor Colony (Mars)",\
+	"Mars Colony (Mars)",\
+	"An old world county(Post-Apoc Earth)",\
 	"Foreign (Another Planet Somehow)"\
 	)
 

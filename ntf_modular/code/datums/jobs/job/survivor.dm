@@ -98,3 +98,10 @@
 	comm_title = "ADMN"
 	total_positions = 1
 	outfit = /datum/outfit/job/survivor/administrator
+
+/datum/job/survivor/admin/get_spawn_message_information(mob/M)
+	. = ..()
+	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
+	. += {"Your job is to manage the colony, colony wages and colony announcements, call in the CM or otherwise if needed., \
+	...Or you can sell off the colony to some faction and bail out filthy rich off world and escape this place,
+	possibilities are endless."}
