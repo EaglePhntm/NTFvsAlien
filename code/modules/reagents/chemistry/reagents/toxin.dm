@@ -233,10 +233,10 @@
 			if(prob(10))
 				L.emote("yawn")
 				L.KnockdownNoChain(10 SECONDS)
-			L.drowsy(20)
+			L.set_drowziness(20)
 		if(9 to 80)
 			L.Sleeping(30 SECONDS) //previously knockdown, no good for a soporific.
-			L.drowsy(30)
+			L.set_drowziness(30)
 		if(81 to INFINITY)
 			L.adjust_drowziness(2)
 	L.reagent_pain_modifier += PAIN_REDUCTION_HEAVY

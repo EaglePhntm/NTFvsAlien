@@ -6,10 +6,10 @@
 
 
 // non destructively tastes a reagent container
-/mob/proc/taste(datum/reagents/from, type = "chat")
-	SHOULD_NOT_SLEEP(TRUE)
+/mob/living/proc/taste(datum/reagents/from)
 	if(TIMER_COOLDOWN_RUNNING(src, COOLDOWN_TASTE))
 		return
+	TIMER_COOLDOWN_START(src, COOLDOWN_TASTE, 15 SECONDS)
 
 	var/taste_sensitivity = get_taste_sensitivity()
 	var/text_output = from.generate_taste_message(taste_sensitivity)

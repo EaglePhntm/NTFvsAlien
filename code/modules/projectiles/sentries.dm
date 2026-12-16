@@ -386,7 +386,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 			notice = "<b>ALERT! [src] at: [AREACOORD_NO_Z(src)] has been destroyed!</b>"
 
 	playsound(loc, 'sound/machines/warning-buzzer.ogg', 50)
-	radio.talk_into(src, "[notice]", faction_to_radio[faction])
+	radio.talk_into(src, "[notice]", GLOB.faction_to_radio[faction])
 
 /obj/machinery/deployable/mounted/sentry/process()
 	update_icon()

@@ -16,13 +16,14 @@ GLOBAL_LIST_INIT(hvx_munition_types, list(
 	w_class = WEIGHT_CLASS_SMALL
 	///firemodes available for these binos
 	var/list/mode_list
+	var/fire_support_component_type = /datum/component/fire_support
 
 /obj/item/binoculars/fire_support/Initialize(mapload)
 	. = ..()
 	if(!length(mode_list))
 		mode_list = GLOB.hvx_munition_types
 	update_icon()
-	AddComponent(/datum/component/fire_support, mode_list)
+	AddComponent(fire_support_component_type, mode_list)
 
 /obj/item/binoculars/fire_support/onzoom(mob/living/user)
 	. = ..()

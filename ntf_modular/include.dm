@@ -262,6 +262,7 @@
 #include "code\modules\projectiles\guns\sentries.dm"
 #include "code\modules\projectiles\guns\smgs.dm"
 #include "code\modules\reagents\chemistry\reagents.dm"
+#include "code\modules\reagents\reagent_containers\food\snacks.dm"
 #include "code\modules\reagents\reagent_containers\glass\glass.dm"
 #include "code\modules\reqs\supplypacks\clothing_packs.dm"
 #include "code\modules\reqs\supplypacks\engineering_packs.dm"

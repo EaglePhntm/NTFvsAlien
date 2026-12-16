@@ -94,7 +94,7 @@
 /obj/structure/mecha_wreckage/welder_act(mob/user, obj/item/tool)
 	..()
 	. = TRUE
-	if(!I.use_tool(src, user, 0, volume=50))
+	if(!tool.use_tool(src, user, 0, volume=50))
 		return
 
 	if(is_repairable && repair_stage == REPAIR_STAGE4)

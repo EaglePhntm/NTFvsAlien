@@ -923,7 +923,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(damage)
 		hugged.apply_damage(damage, BRUTE, blocked = MELEE, sharp = TRUE, updating_health = TRUE) //Token brute for the injection
 	hugged.reagents.add_reagent(injected_chemical_type, amount_injected, no_overdose = TRUE)
-	playsound(M, 'sound/effects/spray3.ogg', 25, 1, MEDIUM_SOUND_RANGE)
+	playsound(src, 'sound/effects/spray3.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 	hugged.visible_message(span_danger("[src] penetrates [hugged] with its sharp probscius!"), span_danger("[src] penetrates you with a sharp probscius before falling down!"))
 	leaping = FALSE
 	go_idle() //We're a bit slow on the recovery

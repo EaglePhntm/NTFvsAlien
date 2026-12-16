@@ -212,3 +212,92 @@
 
 /mob/living/carbon/remove_fire_support_laser(image/laser_overlay)
 	remove_overlay(LASER_LAYER)
+
+
+/datum/component/fire_support/extended
+	var/bino_cooldown = 30 SECONDS
+	var/bino_cooldown_timer = 0
+	var/list/weapon_cooldowns = list()
+
+/datum/component/fire_support/extended/RegisterWithParent()
+	. = ..()
+	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(on_item_equipped))
+
+/datum/component/fire_support/extended/UnregisterFromParent()
+	UnregisterSignal(parent, COMSIG_ITEM_EQUIPPED)
+	return ..()
+
+/datum/component/fire_support/extended/proc/on_item_equipped(datum/source, mob/user, slot)
+	SIGNAL_HANDLER
+	var/obj/item/binoculars/fire_support/binoculars = parent
+	if(user.faction != binoculars.faction)
+		user.balloon_alert_to_viewers("drops [binoculars] due to an electric shock!")
+		user.dropItemToGround(binoculars)
+
+/datum/component/fire_support/extended/on_examine(datum/source, mob/user, list/examine_text)
+	SIGNAL_HANDLER
+	. = ..()
+	if(!mode)
+		return
+	for(var/modething in mode_list)
+		var/datum/fire_support/themode = GLOB.fire_support_types[modething]
+		if(timeleft(themode.rearm_timer))
+			examine_text += span_warning("-[themode.name] - full rearm in [round(timeleft(themode.rearm_timer) MILLISECONDS)] seconds.")
+
+/datum/component/fire_support/extended/acquire_target(atom/target, mob/living/carbon/human/user)
+	set waitfor = 0
+	var/obj/item/binoculars/fire_support/binoculars = parent
+	var/atom/anchor = get_anchor(user)
+	if(!(SSticker.mode.round_type_flags2 & MODE_2_CAMPAIGN_LITE_SUPPORT))
+		if(mode && !mode.always_available)
+			anchor.balloon_alert(user, "This fire-support is not available for this mission.")
+			return
+	if(!(COOLDOWN_FINISHED(src, bino_cooldown_timer)))
+		binoculars.balloon_alert(user, "Too soon! Systems recalibrating... [round((bino_cooldown_timer - world.time)/10)]s")
+		return
+	if(user.do_actions)
+		binoculars.balloon_alert_to_viewers("busy!")
+		return
+	if(is_mainship_level(anchor.z))
+		binoculars.balloon_alert(user, "can't use these here!")
+		return
+	if(binoculars.faction && user.faction != binoculars.faction)
+		binoculars.balloon_alert_to_viewers("security locks engaged")
+		return
+	if(laser_overlay)
+		to_chat(user, span_warning("You're already targeting something."))
+		return
+	if(!bino_checks(target, user))
+		return
+	if(!can_see_target(target, user))
+		binoculars.balloon_alert_to_viewers("no clear view!")
+		return
+
+	playsound(binoculars, 'sound/effects/nightvision.ogg', 35)
+	to_chat(user, span_notice("INITIATING LASER TARGETING. Stand still."))
+	target_atom = target
+	laser_overlay = image('icons/obj/items/projectiles.dmi', icon_state = "sniper_laser", layer =-LASER_LAYER)
+	target_atom.apply_fire_support_laser(laser_overlay)
+	if(!do_after(user, target_acquisition_delay, NONE, anchor, BUSY_ICON_HOSTILE, extra_checks = CALLBACK(src, PROC_REF(can_see_target), target, user)))
+		to_chat(user, span_danger("You lose sight of your target!"))
+		playsound(user, 'sound/machines/click.ogg', 25, 1)
+		unset_target()
+		return
+	if(!bino_checks(target, user))
+		unset_target()
+		return
+
+	playsound(binoculars, 'sound/effects/binoctarget.ogg', 35)
+	mode.initiate_fire_support(get_turf(target_atom), user)
+	unset_target()
+	if(mode && mode.solmode_rearm_duration && !timeleft(mode.rearm_timer)) //start rearming timer after first use.
+		mode.rearm_timer = addtimer(CALLBACK(src, PROC_REF(recharge_weapon), mode, user), mode.solmode_rearm_duration, TIMER_STOPPABLE)
+	COOLDOWN_START(src, bino_cooldown_timer, (bino_cooldown * mode.bino_cooldown_mult))
+
+/datum/component/fire_support/extended/proc/recharge_weapon(var/datum/fire_support/weapontype, mob/living/carbon/human/user)
+	var/obj/item/binoculars/fire_support/binoculars = parent
+	playsound(binoculars.loc, 'sound/effects/radiostatic.ogg', 50, TRUE)
+	weapontype.enable_firesupport(initial(weapontype.uses) - weapontype.uses)
+	if(user.get_active_held_item() == binoculars)
+		binoculars.balloon_alert(user, "[weapontype] fully rearmed.")
+		to_chat(user, span_notice("[weapontype] fully rearmed."))

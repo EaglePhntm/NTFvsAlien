@@ -74,6 +74,8 @@
 #define FIRESUPPORT_TYPE_INCENDIARY_MORTAR_SOM_SOLMODE "incendiary_mortar_som_solmode"
 #define FIRESUPPORT_TYPE_SMOKE_MORTAR_SOM_SOLMODE "smoke_mortar_som_solmode"
 #define FIRESUPPORT_TYPE_SATRAPINE_SMOKE_MORTAR_SOLMODE "satrapine_smoke_mortar_solmode"
+#define FIRESUPPORT_TYPE_NAPALM_MISSILE_SOLMODE "napalm_missile_solmode"
+#define FIRESUPPORT_TYPE_TFOOT_MISSILE_SOLMODE "tfoot_missile_solmode"
 
 ///Assoc list of firesupport types
 GLOBAL_LIST_INIT(fire_support_types, list(
@@ -120,4 +122,6 @@ GLOBAL_LIST_INIT(fire_support_types, list(
 	FIRESUPPORT_TYPE_INCENDIARY_MORTAR_SOM_SOLMODE = new /datum/fire_support/mortar/incendiary/som/solmode,
 	FIRESUPPORT_TYPE_SMOKE_MORTAR_SOM_SOLMODE = new /datum/fire_support/mortar/smoke/som/solmode,
 	FIRESUPPORT_TYPE_SATRAPINE_SMOKE_MORTAR_SOLMODE = new /datum/fire_support/mortar/smoke/satrapine/solmode,
+	FIRESUPPORT_TYPE_NAPALM_MISSILE_SOLMODE = new /datum/fire_support/napalm_missile/solmode,
+	FIRESUPPORT_TYPE_TFOOT_MISSILE_SOLMODE = new /datum/fire_support/tfoot_missile/solmode,
 	))
