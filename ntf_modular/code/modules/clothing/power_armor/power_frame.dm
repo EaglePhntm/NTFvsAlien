@@ -92,8 +92,6 @@
 	suit = null
 	return ..()
 
-// Handling, from a baseline plus what's fitted. The weight is the suit's slowdown, plates included.
-
 /datum/power_frame/proc/get_weight()
 	return max(0, suit.slowdown)
 

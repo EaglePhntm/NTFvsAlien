@@ -51,7 +51,7 @@
 
 /obj/vehicle/sealed/mecha/modular/premade/heavy
 	name = "heavy exosuit"
-	desc = "A heavily armoured exosuit, built to take punishment and hand it back."
+	desc = "A heavily armoured exosuit."
 	body_type = /obj/item/mech_part/chassis/heavy
 	arms_type = /obj/item/mech_part/arms/heavy
 	legs_type = /obj/item/mech_part/legs/heavy
@@ -87,6 +87,11 @@
 	legs_type = /obj/item/mech_part/legs/spider
 	head_type = /obj/item/mech_part/sensors/light
 	paint = "#b8b8a8"
+	initial_systems = list(
+		HARDPOINT_HEAD = /obj/item/mecha_parts/mecha_equipment/spotlight,
+		HARDPOINT_LEFT_HAND = /obj/item/mecha_parts/mecha_equipment/modular_clamp,
+		HARDPOINT_RIGHT_HAND = /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter,
+	)
 
 /obj/vehicle/sealed/mecha/modular/premade/security
 	name = "security exosuit"
@@ -104,12 +109,11 @@
 		HARDPOINT_RIGHT_SHOULDER = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/pdw,
 	)
 
-/// After CEV-Eris's "Walker": the crawler chassis on heavy legs, a crossbow and a stun baton in its claws.
 /obj/vehicle/sealed/mecha/modular/premade/crawler
 	name = "crawler exosuit"
-	desc = "A low, heavily armoured walker with a crossbow and a stun baton in its built-in claws. Its pilot rides in the open, covered only from the front."
+	desc = "A crawler exosuit, the chassis is a solid block of armor, however, it's only protected from the front."
 	body_type = /obj/item/mech_part/chassis/crawler
-	legs_type = /obj/item/mech_part/legs/heavy
+	legs_type = /obj/item/mech_part/legs/tracks
 	paint = "#5c5c4a"
 	initial_systems = list(
 		HARDPOINT_LEFT_HAND = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/crossbow/loaded,
@@ -118,8 +122,7 @@
 
 /obj/vehicle/sealed/mecha/modular/premade/heavy_weapons
 	name = "heavy weapons exosuit"
-	desc = "A reinforced chassis on armoured tracks, carrying a machine gun and an anti-materiel rifle. Very hard to knock over."
-	body_type = /obj/item/mech_part/chassis/heavy
+	desc = "A reinforced chassis on armoured tracks, carrying a machine gun and an anti-materiel rifle.
 	arms_type = /obj/item/mech_part/arms/heavy
 	legs_type = /obj/item/mech_part/legs/tracks
 	head_type = /obj/item/mech_part/sensors/heavy
@@ -133,7 +136,7 @@
 
 /obj/vehicle/sealed/mecha/modular/premade/recovery
 	name = "recovery exosuit"
-	desc = "An open-cage loader on wide tracks with a clamp in each hand and a towing winch on its back. Built to haul toppled exosuits back onto their feet, and wrecks out of the way."
+	desc = "An open-cage loader on wide tracks with a clamp in each hand and a towing winch on its back."
 	body_type = /obj/item/mech_part/chassis/powerloader
 	arms_type = /obj/item/mech_part/arms/powerloader
 	legs_type = /obj/item/mech_part/legs/tracks
@@ -149,7 +152,7 @@
 
 /obj/vehicle/sealed/mecha/modular/premade/scout
 	name = "scout exosuit"
-	desc = "A light, fast exosuit with combat sensors, a PDW in hand and a rifle on the shoulder. Falls over if you look at it wrong."
+	desc = "A light, fast exosuit with combat sensors, a PDW in hand and a rifle on the shoulder."
 	body_type = /obj/item/mech_part/chassis/light
 	arms_type = /obj/item/mech_part/arms/light
 	legs_type = /obj/item/mech_part/legs/light

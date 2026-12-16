@@ -185,6 +185,8 @@
 	contains = list(/obj/item/ammo_magazine/rifle/m16_cmag)
 	cost = 10
 
+/*
+
 // SS13 mech wrecks
 
 /datum/supply_packs/imports/gygax_wreck
@@ -322,6 +324,10 @@
 	name = "Exosuit Minigun Ammo"
 	contains = list(/obj/item/mecha_ammo/vendable/small_minigun)
 	cost = 75
+
+*/
+
+// Commenting out the non-modular exosuits
 
 ///
 

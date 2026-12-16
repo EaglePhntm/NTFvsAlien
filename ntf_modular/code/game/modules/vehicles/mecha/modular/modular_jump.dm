@@ -1,20 +1,3 @@
-/*
- * Jumping, crawling and clambering over low cover.
- *
- * The pilot's jump key does what the legs allow:
- * - Light and combat legs jump. How well is their jump potential: the legs' agility, cut down by the
- *   exosuit's weight, and by how fast it's going (a standing jump has less in it than one off a
- *   run-up). Enough of it clears tables, window frames, railings and other low cover; with plenty
- *   it clears an obstacle and lands beyond it, with less the exosuit hops up onto it and steps off
- *   after. Short of a safe jump, each obstacle cleared risks a fall on landing. A jumping exosuit
- *   crashes through windows up to a reinforced one; anything stronger stops it dead, and may
- *   knock it over.
- * - Spider legs can't jump, but crawl over low cover on the same terms. With auto crawl on (in the
- *   settings), walking into low cover crawls over it.
- * - Other legs only manage a hop on the spot. Facing low cover, the jump key clambers over it
- *   instead: slow, and it fails often, sometimes ending with the exosuit on its side.
- */
-
 /obj/item/mech_part/legs
 	/// How well these legs jump. Zero: they can't, beyond a hop on the spot (they clamber instead).
 	var/jump_agility = 0

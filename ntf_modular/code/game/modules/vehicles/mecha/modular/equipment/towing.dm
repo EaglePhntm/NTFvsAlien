@@ -1,39 +1,3 @@
-/*
- * Towing winch. A back-mounted drum of steel cable with a hook on the end.
- *
- * Select it and click something within MECH_TOW_HOOK_RANGE to throw the hook onto it; click it
- * again (or use the hardpoint button's menu) to let go. The line is drawn as a chain between them.
- *
- * The line has a length: the distance when it was hooked on. Inside that it hangs slack and
- * nothing happens. When something tries to stretch it, the line goes taut and the two ends pull on
- * each other. Whichever end gives way moves; if neither does, the line takes the strain, and past
- * MECH_TOW_LINE_STRENGTH it snaps, whipping fragments of cable out from both ends.
- *
- * - The load's resistance is its move_resist, scaled by its size (a small item drags easily, a
- *   dense structure less so), or a modular exosuit's own footing. Anything anchored won't budge.
- * - The exosuit's mass comes from its parts and equipment. Its legs set how hard it can pull and
- *   how firmly it stands (tracks best, then quadlegs, then ordinary legs; hopping on one leg or with
- *   none at all is poor).
- *
- * Three modes, switched from the hardpoint button:
- * - Tow: the line's length is fixed. Walk away and it tightens; the load is hauled along behind if
- *   the legs can pull it, otherwise the exosuit can't take the step. Hauling slows the exosuit down.
- * - Winch: the motor reels in a tile of line every MECH_TOW_REEL_DELAY (it needs power), pulling
- *   with MECH_TOW_WINCH_FORCE. A load lighter than the exosuit's footing is reeled in; a load that's
- *   heavier drags the exosuit towards it instead, and unless its legs are braced for it (quadlegs,
- *   tracks) it's likely to be yanked off its feet.
- * - Slack (free spool): the drum lets line out as the ends move apart, up to MECH_TOW_HOOK_RANGE.
- *   Walk off to put distance in, then switch to winch to reel the load in from there.
- *
- * The line shows its strain: grey when slack, warming to red as it nears breaking. A snapped line
- * whips across anyone standing along it as well as throwing fragments. People dragged along are
- * knocked off their feet, unless they're big. Anyone can cut the line with wirecutters by working
- * on whatever's hooked (MECH_TOW_CUT_TIME).
- *
- * Something hooked that walks away pulls too: with more force than the exosuit's footing it drags
- * the exosuit along, otherwise the line holds it back. A hooked person can work the hook loose
- * (resist).
- */
 /obj/item/mecha_parts/mecha_equipment/towing_winch
 	name = "exosuit towing winch"
 	desc = "A motorised drum of steel cable with a heavy hook on the end, for dragging wrecks, crates and anything else out of the way. Back-mounted."

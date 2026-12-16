@@ -1,6 +1,204 @@
+
+// Gravity gun shouldn't actually exist in game
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult
+	name = "exosuit gravitational catapult"
+	desc = "A hand-mounted gravitational catapult. Locks onto a single object and flings it, or shoves everything around a spot away at once."
+	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
+	icon_state = "mech_wholegen"
+	mech_overlay_state = "mech_clamp"
+	range = MECHA_MELEE | MECHA_RANGED
+	equip_cooldown = 3 SECONDS
+	energy_drain = 150
+	required_software = MECH_SOFTWARE_UTILITY
+	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
+	/// MECH_CATAPULT_SINGLE or MECH_CATAPULT_AREA.
+	var/mode = MECH_CATAPULT_SINGLE
+	/// What it's locked onto, in single-target mode.
+	var/atom/movable/locked
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
+	return FALSE
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/detach(atom/moveto)
+	set_locked(null)
+	return ..()
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/Destroy()
+	set_locked(null)
+	return ..()
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/proc/set_locked(atom/movable/new_locked)
+	if(locked)
+		UnregisterSignal(locked, COMSIG_QDELETING)
+	locked = new_locked
+	if(locked)
+		RegisterSignal(locked, COMSIG_QDELETING, PROC_REF(on_locked_deleted))
+	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	if(istype(mech))
+		mech.update_hud()
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/proc/on_locked_deleted(datum/source)
+	SIGNAL_HANDLER
+	set_locked(null)
+
+/// TRUE if the catapult can move `thing`: loose, on the floor, and not the exosuit itself or anyone in it.
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/proc/can_throw(atom/movable/thing)
+	if(!istype(thing) || thing.anchored || thing == chassis || !isturf(thing.loc) || thing.move_resist >= INFINITY)
+		return FALSE
+	if(iseffect(thing) || istype(thing, /atom/movable/projectile))
+		return FALSE
+	return TRUE
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/action(mob/source, atom/target, list/modifiers)
+	if(!action_checks(target))
+		return FALSE
+	switch(mode)
+		if(MECH_CATAPULT_SINGLE)
+			if(!locked)
+				var/atom/movable/thing = target
+				if(!can_throw(thing))
+					to_chat(source, "[icon2html(chassis, source)][span_warning("Unable to lock onto [target].")]")
+					return FALSE
+				set_locked(thing)
+				to_chat(source, "[icon2html(chassis, source)][span_notice("Locked onto [thing].")]")
+				playsound(chassis, 'sound/effects/empulse.ogg', 30, TRUE)
+				return TRUE
+			if(target == locked || !(locked in view(7, chassis)) || !can_throw(locked))
+				to_chat(source, "[icon2html(chassis, source)][span_notice("Lock on [locked] released.")]")
+				set_locked(null)
+				return TRUE
+			var/atom/movable/thrown = locked
+			set_locked(null)
+			chassis.visible_message(span_danger("[chassis] flings [thrown] with its gravitational catapult!"))
+			playsound(chassis, 'sound/weapons/emitter2.ogg', 50, TRUE)
+			thrown.throw_at(target, 14, 1.5, source)
+			log_combat(source, thrown, "threw", src, "at [AREACOORD(target)]")
+			return ..()
+		if(MECH_CATAPULT_AREA)
+			var/turf/centre = get_turf(target)
+			if(!centre)
+				return FALSE
+			chassis.visible_message(span_danger("[chassis] sends out a gravitational shockwave!"))
+			playsound(centre, 'sound/effects/bamf.ogg', 50, TRUE)
+			for(var/atom/movable/thing in range(3, centre))
+				if(!can_throw(thing))
+					continue
+				var/push_dir = get_dir(centre, thing) || pick(GLOB.alldirs)
+				var/push_range = 5 - get_dist(thing, centre)
+				// Walk the landing spot out a tile at a time, stopping short of walls, space and the
+				// edge of the map (NTF won't throw at those).
+				var/turf/landing = get_turf(thing)
+				for(var/i in 1 to push_range)
+					var/turf/next = get_step(landing, push_dir)
+					if(!next || next.density || isspaceturf(next))
+						break
+					landing = next
+				if(landing != thing.loc)
+					thing.throw_at(landing, push_range, 2, source)
+			log_combat(source, centre, "used an area throw on", src)
+			// Throwing everything costs a bit more.
+			chassis.use_power(energy_drain)
+			return ..()
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/can_hud_toggle()
+	return TRUE
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/get_hud_control_label()
+	return "mode"
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/hud_toggle(mob/user)
+	mode = mode == MECH_CATAPULT_SINGLE ? MECH_CATAPULT_AREA : MECH_CATAPULT_SINGLE
+	set_locked(null)
+	if(user)
+		chassis?.balloon_alert(user, "[mode == MECH_CATAPULT_SINGLE ? "single" : "area"] mode")
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/get_hud_state_text()
+	if(mode == MECH_CATAPULT_AREA)
+		return "AREA"
+	return locked ? "LOCKED" : "SINGLE"
+
+/obj/item/mecha_parts/mecha_equipment/gravity_catapult/get_hud_status_value()
+	return null
+
+/**
+ * # Mech machete
+ *
+ * A slab of sharpened steel for a hand. Click someone or something next to the exosuit to hack at
+ * it; a blow knocks anyone smaller than the exosuit back a step. Its hardpoint button winds up a
+ * spinning sweep that hits everyone around the exosuit.
+ */
+/obj/item/mecha_parts/mecha_equipment/mech_machete
+	name = "exosuit machete"
+	desc = "That thing was too big to be called a machete. Too big, too thick, too heavy, and too rough, it was more like a large hunk of iron."
+	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
+	icon_state = "mech_blade"
+	mech_overlay_state = "mech_blade"
+	range = MECHA_MELEE
+	equip_cooldown = 1 SECONDS
+	energy_drain = 10
+	harmful = TRUE
+	required_software = MECH_SOFTWARE_UTILITY
+	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
+	/// Damage of each blow.
+	var/blade_force = 50
+	/// Armour penetration of each blow on people.
+	var/blade_penetration = 35
+	/// Winding up a sweep.
+	var/sweeping = FALSE
+
+/obj/item/mecha_parts/mecha_equipment/mech_machete/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
+	return FALSE
+
+/obj/item/mecha_parts/mecha_equipment/mech_machete/action(mob/source, atom/target, list/modifiers)
+	if(!action_checks(target) || !chassis.Adjacent(target) || target == chassis)
+		return FALSE
+	hack(target, source)
+	return ..()
+
+/// One blow at `target`, with the exosuit's weight behind it.
+/obj/item/mecha_parts/mecha_equipment/mech_machete/proc/hack(atom/target, mob/user)
+	playsound(chassis, 'sound/mecha/mechmove03.ogg', 35, TRUE)
+	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	if(!istype(mech))
+		return
+	// A sharp, heavy blow: through armour, and it bowls over anyone short of a big xeno.
+	mech.land_blow(target, user, blade_force, blade_penetration, TRUE, MOB_SIZE_XENO, 'sound/weapons/bladeslice.ogg', "hacks at")
+
+/obj/item/mecha_parts/mecha_equipment/mech_machete/can_hud_toggle()
+	return TRUE
+
+/obj/item/mecha_parts/mecha_equipment/mech_machete/get_hud_control_label()
+	return "sweep"
+
+/// The sweep: winds up, then hits everyone around the exosuit as it spins.
+/obj/item/mecha_parts/mecha_equipment/mech_machete/hud_toggle(mob/user)
+	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	if(!istype(mech) || sweeping || !user)
+		return
+	if(TIMER_COOLDOWN_RUNNING(mech, COOLDOWN_MECHA_EQUIPMENT(cooldown_key)) || !mech.has_charge(energy_drain * 3))
+		return
+	sweeping = TRUE
+	mech.visible_message(span_danger("[mech] swings [src] back, winding up a sweeping blow!"), blind_message = span_hear("You hear the loud hissing of hydraulics!"))
+	playsound(mech, 'sound/mecha/mechmove03.ogg', 35, TRUE)
+	var/ready = do_after(user, 1.2 SECONDS, NONE, mech, BUSY_ICON_DANGER)
+	sweeping = FALSE
+	if(!ready || QDELETED(mech) || chassis != mech || !(user in mech.occupants) || mech.power != MECH_POWER_ON || mech.flipped)
+		return
+	mech.use_power(energy_drain * 3)
+	TIMER_COOLDOWN_START(mech, COOLDOWN_MECHA_EQUIPMENT(cooldown_key), 3 SECONDS)
+	for(var/mob/living/victim in orange(1, mech))
+		if(victim.stat == DEAD)
+			continue
+		hack(victim, user)
+	mech.SpinAnimation(3, 1)
+	playsound(mech, 'sound/mecha/mechturn.ogg', 40, TRUE)
+
+/obj/item/mecha_parts/mecha_equipment/mech_machete/get_hud_status_value()
+	return null
+
 /*
  * Exosuit weapons from CEV-Eris (sprites CC BY-SA 3.0): the "Compliance" stun baton and the
- * mounted crossbow. Hand hardpoints only. Modular exosuits only.
+ * mounted crossbow.
  */
 
 /**

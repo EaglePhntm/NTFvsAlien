@@ -1,15 +1,3 @@
-/**
- * # Exosuit ballistics
- *
- * Bay-style mounted firearms for modular exosuits. They're NTF ballistic mech weapons underneath,
- * so they fire NTF ammunition, keep a loaded belt plus a reserve, reload from the reserve from the
- * HUD (click the selected hardpoint again, or right-click it), and take matching exosuit ammo
- * boxes by hand. Automatic ones keep firing while the mouse button is held.
- *
- * On a shoulder they fire along the hardpoint's set aim instead of at the cursor (modular_aim.dm).
- *
- * Modular exosuits only.
- */
 /obj/item/mecha_parts/mecha_equipment
 	/// Overlay state to use on hardpoints that `mech_overlay_state` has no sprite for.
 	var/mech_overlay_fallback

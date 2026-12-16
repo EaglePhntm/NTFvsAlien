@@ -1,16 +1,3 @@
-/**
- * # Exosuit spotlight
- *
- * Modular exosuits have no built-in lights. This mounts a light on the head or a shoulder, with two
- * modes, as on Foundation:
- * - Floodlight: lights up all round the exosuit (the exosuit's own light).
- * - Spotlight: throws a beam ahead, lighting the ground up to MECH_SPOTLIGHT_BEAM_REACH tiles in front
- *   (stopping short of walls). It follows the exosuit as it walks and turns.
- *
- * Clicking its hardpoint button switches it on and off; right-clicking it switches the mode. Colour
- * and brightness come from the exosuit's settings. Runs off the exosuit's power, and goes dark when
- * the exosuit powers down.
- */
 /obj/item/mecha_parts/mecha_equipment/spotlight
 	name = "exosuit spotlight"
 	desc = "A high-powered light for an exosuit's head or shoulder. Works as a floodlight all round, or as a spotlight thrown ahead."

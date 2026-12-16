@@ -1,14 +1,3 @@
-/*
- * Requisitions supply packs for modular exosuits.
- *
- * On Daedalus these parts were printed at an exosuit fabricator. NTF has no research or exosuit
- * fabricator, so they're bought from requisitions instead, under "Modular Exosuits". Civilian-grade
- * parts are cheap; combat-grade parts and weapons cost more.
- *
- * Chassis arrive without a power cell: fit one by hand (the "Exosuit power cell" pack has one).
- * The premade exosuits arrive complete.
- */
-
 /datum/supply_packs/modular_exosuit
 	group = "Modular Exosuits"
 	containertype = /obj/structure/closet/crate/supply
@@ -62,198 +51,175 @@
 	cost = 50
 
 /datum/supply_packs/modular_exosuit/arms_powerloader
-	name = "Exosuit Arm"
+	name = "powerloader arm"
 	contains = list(/obj/item/mech_part/arms/powerloader)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/arms_light
-	name = "Light Exosuit Arm"
+	name = "light arm"
 	contains = list(/obj/item/mech_part/arms/light)
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/arms_combat
-	name = "Combat Exosuit Arm"
+	name = "combat arm"
 	contains = list(/obj/item/mech_part/arms/combat)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/arms_heavy
-	name = "Heavy Exosuit Arm"
+	name = "heavy arm"
 	contains = list(/obj/item/mech_part/arms/heavy)
 	cost = 20
 
 /datum/supply_packs/modular_exosuit/legs_powerloader
-	name = "Exosuit Leg"
+	name = "powerloader leg"
 	contains = list(/obj/item/mech_part/legs/powerloader)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/legs_light
-	name = "Light Exosuit Leg"
+	name = "light leg"
 	contains = list(/obj/item/mech_part/legs/light)
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/legs_spider
-	name = "Exosuit Quadlegs"
+	name = "quadlegs"
 	contains = list(/obj/item/mech_part/legs/spider)
 	cost = 20
 
 /datum/supply_packs/modular_exosuit/legs_tracks
-	name = "Exosuit Tracks"
+	name = "tracks"
 	contains = list(/obj/item/mech_part/legs/tracks)
 	cost = 30
 
 /datum/supply_packs/modular_exosuit/legs_combat
-	name = "Combat Exosuit Leg"
+	name = "combat leg"
 	contains = list(/obj/item/mech_part/legs/combat)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/legs_heavy
-	name = "Heavy Exosuit Leg"
+	name = "heavy leg"
 	contains = list(/obj/item/mech_part/legs/heavy)
 	cost = 20
 
 /datum/supply_packs/modular_exosuit/sensors_powerloader
-	name = "Exosuit Sensors"
+	name = "powerloader sensors"
 	contains = list(/obj/item/mech_part/sensors/powerloader)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/sensors_light
-	name = "Light Exosuit Sensors"
+	name = "night-vision sensors"
 	contains = list(/obj/item/mech_part/sensors/light)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/sensors_combat
-	name = "Combat Exosuit Sensors"
+	name = "infrared sensors"
 	contains = list(/obj/item/mech_part/sensors/combat)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/sensors_heavy
-	name = "Heavy Exosuit Sensors"
+	name = "armored sensors"
 	contains = list(/obj/item/mech_part/sensors/heavy)
 	cost = 20
 
 /datum/supply_packs/modular_exosuit/software_module
-	name = "Exosuit Control Module"
+	name = "exosuit control module"
 	contains = list(/obj/item/mech_software_module)
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/software_utility
-	name = "Exosuit Software (Utility)"
+	name = "Exosuit Software (Utility) (Inert into control module"
 	contains = list(/obj/item/mech_software_board/utility)
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/software_engineering
-	name = "Exosuit Software (Engineering)"
+	name = "Exosuit Software (Engineering) (Insert into control module)"
 	contains = list(/obj/item/mech_software_board/engineering)
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/software_medical
-	name = "Exosuit Software (Medical)"
+	name = "Exosuit Software (Medical) (Insert into control module)"
 	contains = list(/obj/item/mech_software_board/medical)
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/combat/software_weapons
-	name = "Exosuit Software (Weapons)"
+	name = "Exosuit Software (Weapons) (Insert into control module)"
 	contains = list(/obj/item/mech_software_board/weapons)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/clamp
-	name = "Exosuit Clamp"
+	name = "exosuit hydraulic clamp"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/modular_clamp)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/towing_winch
-	name = "Exosuit Towing Winch"
+	name = "towing winch"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/towing_winch)
 	cost = 15
 
-/datum/supply_packs/modular_exosuit/gravity_catapult
-	name = "Exosuit Gravitational Catapult"
-	contains = list(/obj/item/mecha_parts/mecha_equipment/gravity_catapult)
-	cost = 30
-
-/datum/supply_packs/modular_exosuit/rotary_plasma_cutter
-	name = "Exosuit Rotary Plasma Cutter"
-	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/rotary)
-	cost = 25
-
-/datum/supply_packs/modular_exosuit/combat/machete
-	name = "Exosuit Machete"
-	contains = list(/obj/item/mecha_parts/mecha_equipment/mech_machete)
-	cost = 15
+///datum/supply_packs/modular_exosuit/combat/machete
+//	name = "Exosuit Machete"
+//	contains = list(/obj/item/mecha_parts/mecha_equipment/mech_machete)
+//	cost = 15
 
 /datum/supply_packs/modular_exosuit/combat/bulwark_shield
-	name = "Exosuit Bulwark Shield"
+	name = "energy shield"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark)
 	cost = 45
 
 /datum/supply_packs/modular_exosuit/spotlight
-	name = "Exosuit Spotlight"
+	name = "spotlights"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/spotlight)
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/drill
-	name = "Exosuit Drill (Replaceable Head)"
+	name = "exosuit drill"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/drill/modular)
-	cost = 10
-
-/datum/supply_packs/modular_exosuit/drill_head_steel
-	name = "Steel Drill Head"
-	contains = list(/obj/item/mech_drill_head)
-	cost = 5
-
-/datum/supply_packs/modular_exosuit/drill_head_plasteel
-	name = "Plasteel Drill Head"
-	contains = list(/obj/item/mech_drill_head/plasteel)
-	cost = 5
-
-/datum/supply_packs/modular_exosuit/drill_head_titanium
-	name = "Titanium Drill Head"
-	contains = list(/obj/item/mech_drill_head/titanium)
-	cost = 10
-
-/datum/supply_packs/modular_exosuit/drill_head_diamond
-	name = "Diamond Drill Head"
-	contains = list(/obj/item/mech_drill_head/diamond)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/sleeper
 	name = "Mounted Exosuit Sleeper"
-	notes = "Back hardpoint. Needs medical software."
+	notes = "Requires: Medical Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/medical/sleeper)
 	cost = 20
 
 /datum/supply_packs/modular_exosuit/mender
 	name = "Exosuit Mender"
+	notes = "Requires: Medical Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/mender)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/plasma_cutter
 	name = "Mounted Plasma Cutter"
+	notes = "Requires: Utility Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/combat/taser
 	name = "Mounted Taser Carbine"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/taser)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/combat/laser
 	name = "Mounted Laser Carbine"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/laser)
 	cost = 20
 
 /datum/supply_packs/modular_exosuit/combat/ion
 	name = "Mounted Ion Rifle"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/ion)
 	cost = 20
 
 /datum/supply_packs/modular_exosuit/combat/flash
 	name = "Exosuit Flash"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/mech_flash)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/combat/ballistic_shield
 	name = "Exosuit Ballistic Shield"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/ballistic_shield)
 	cost = 40
 
@@ -264,51 +230,56 @@
 
 /datum/supply_packs/modular_exosuit/combat/pdw
 	name = "Mounted PDW"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/pdw)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/combat/rifle
 	name = "Mounted Assault Rifle"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/rifle)
 	cost = 20
 
 /datum/supply_packs/modular_exosuit/combat/machine_gun
 	name = "Mounted Machine Gun"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/machine_gun)
 	cost = 30
 
 /datum/supply_packs/modular_exosuit/combat/antimateriel
 	name = "Mounted Anti-Materiel Rifle"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/antimateriel)
 	cost = 40
 
 /datum/supply_packs/modular_exosuit/combat/grenade_launcher
 	name = "Mounted Grenade Launcher"
+	notes = "Requires: Weapons Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/grenade_launcher)
 	cost = 30
 
 /datum/supply_packs/modular_exosuit/combat/ammo_57
-	name = "Exosuit Ammo Box"
+	name = "exosuit 5.7x28mm ammo"
 	contains = list(/obj/item/mecha_ammo/exosuit_57)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/combat/ammo_556
-	name = "Exosuit Ammo Box"
+	name = "exosuit 5.56x45mm NATO ammo"
 	contains = list(/obj/item/mecha_ammo/exosuit_556)
 	cost = 10
 
 /datum/supply_packs/modular_exosuit/combat/ammo_762
-	name = "Exosuit Ammo Box"
+	name = "exosuit 7.62x51mm NATO ammo"
 	contains = list(/obj/item/mecha_ammo/exosuit_762)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/combat/ammo_50bmg
-	name = "Exosuit Ammo Box"
+	name = "exosuit 12.7x99mm NATO ammo"
 	contains = list(/obj/item/mecha_ammo/exosuit_50bmg)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/combat/ammo_40mm
-	name = "Exosuit Grenade Crate"
+	name = "exosuit grenades pack"
 	contains = list(/obj/item/mecha_ammo/exosuit_40mm)
 	cost = 15
 
@@ -318,12 +289,12 @@
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/combat/crossbow
-	name = "Exosuit Crossbow"
+	name = "exosuit bow (arrows not included)"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/crossbow)
 	cost = 15
 
 /datum/supply_packs/modular_exosuit/combat/stun_baton
-	name = "Exosuit Stun Baton"
+	name = "exosuit shock baton"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/stun_baton)
 	cost = 15
 

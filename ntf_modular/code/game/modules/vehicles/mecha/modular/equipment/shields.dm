@@ -36,25 +36,18 @@
 
 /obj/item/mecha_parts/mecha_equipment/ballistic_shield
 	name = "exosuit ballistic shield"
-	desc = "A telescopic slab of hardened steel plate, unfolded by electromagnets. It stops anything that can't punch through it outright, and wears down with every hit. Requires power to unfold."
+	desc = "A telescoped ballistic shield, about half an inch of plasteel, using electromagnets to unfold and maintain position."
 	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
 	icon_state = "mech_shield"
 	mech_overlay_icon = 'ntf_modular/icons/mecha/modular/ballistic_shield.dmi'
 	mech_overlay_state = "mech_shield"
-	// Bare armour plate: keeps its own colour.
-	takes_paint = FALSE
-	// One big plate: held on the far side, the exosuit stands in front of it.
+	takes_paint = TRUE
 	hides_behind_on_far_side = TRUE
 	max_integrity = 400
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
-	/// The plate's armour when whole. A hit whose penetration doesn't beat it is stopped dead; one
-	/// that does goes through, slowed. Steel stops bullets and blades well and lasers less so.
-	var/list/plate_armor = list(MELEE = 70, BULLET = 45, LASER = 35, ENERGY = 30, BOMB = 50)
-	/// Share of its rating a plate worn down to nothing still has: dented and holed, it stops less.
+	var/list/plate_armor = list(MELEE = 70, BULLET = 50, LASER = 50, ENERGY = 15, BOMB = 35)
 	var/worn_rating = 0.5
-	/// Share of a stopped hit's damage the plate itself takes as dents and spalling.
 	var/stop_wear = 0.5
-	/// Unfolded and held up. Only a raised shield blocks.
 	var/raised = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/ballistic_shield/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
@@ -246,3 +239,28 @@
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator/get_hud_state_text()
 	return activated ? "UP" : "DOWN"
+
+/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark
+	name = "exosuit bulwark shield"
+	desc = "A slab of hardened plasteel, about an inch thick, bolted securely into the exosuit's wrist."
+	mech_overlay_icon = 'ntf_modular/icons/mecha/modular/ballistic_shield_bulwark.dmi'
+	mech_overlay_state = "mech_shield"
+	// Two-piece sprite: the handle behind the exosuit, the plate in front.
+	hides_behind_on_far_side = FALSE
+	max_integrity = 600
+	slowdown = 1
+	plate_armor = list(MELEE = 80, BULLET = 60, LASER = 50, ENERGY = 35, BOMB = 60)
+	raised = TRUE
+
+// Nothing to fold: always up, power or not.
+/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark/set_raised(new_raised, mob/user)
+	return FALSE
+
+/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark/can_hud_toggle()
+	return FALSE
+
+/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark/hud_instant_toggle()
+	return FALSE
+
+/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark/get_hud_state_text()
+	return "UP"
