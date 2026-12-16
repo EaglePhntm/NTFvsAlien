@@ -157,6 +157,7 @@ Your primary goal is to serve the hive, and ultimate goal is to liberate the col
 	access = ALL_CLF_ACCESS
 	minimal_access = ALL_CLF_ACCESS
 	display_order = JOB_DISPLAY_ORDER_SYNTHETIC
+	faction = FACTION_CLF
 	outfit = /datum/outfit/job/civilian/synthetic/clf
 	exp_requirements = XP_REQ_EXPERIENCED
 	exp_type = EXP_TYPE_REGULAR_ALL

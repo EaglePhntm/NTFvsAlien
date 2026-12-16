@@ -681,6 +681,7 @@ You are also an expert when it comes to botany and hydroponics. If you do not kn
 	access = ALL_SOM_ACCESS
 	minimal_access = ALL_SOM_ACCESS
 	display_order = JOB_DISPLAY_ORDER_SYNTHETIC
+	faction = FACTION_SOM
 	outfit = /datum/outfit/job/civilian/synthetic/som
 	exp_requirements = XP_REQ_EXPERIENCED
 	exp_type = EXP_TYPE_REGULAR_ALL
