@@ -196,7 +196,7 @@
 			continue
 		potential_hostiles += nearby_human
 	for (var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(src, TURRET_SCAN_RANGE, TRUE))
-		if(GLOB.hive_datums[hivenumber] == nearby_xeno.hive)
+		if(GLOB.hive_datums[hivenumber] == nearby_xeno.get_hive())
 			continue
 		if(nearby_xeno.stat == DEAD)
 			continue

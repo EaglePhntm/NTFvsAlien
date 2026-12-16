@@ -61,9 +61,9 @@
 	var/datum/aura_bearer/recovery_aura
 
 /datum/mutation_upgrade/veil/benevolence/on_mutation_enabled()
-	frenzy_aura = SSaura.add_emitter(xenomorph_owner, AURA_XENO_FRENZY, radius, power, -1, FACTION_XENO, xenomorph_owner.hivenumber)
-	warding_aura = SSaura.add_emitter(xenomorph_owner, AURA_XENO_WARDING, radius, power, -1, FACTION_XENO, xenomorph_owner.hivenumber)
-	recovery_aura = SSaura.add_emitter(xenomorph_owner, AURA_XENO_RECOVERY, radius, power, -1, FACTION_XENO, xenomorph_owner.hivenumber)
+	frenzy_aura = SSaura.add_emitter(xenomorph_owner, AURA_XENO_FRENZY, radius, power, -1, FACTION_XENO, xenomorph_owner.get_xeno_hivenumber())
+	warding_aura = SSaura.add_emitter(xenomorph_owner, AURA_XENO_WARDING, radius, power, -1, FACTION_XENO, xenomorph_owner.get_xeno_hivenumber())
+	recovery_aura = SSaura.add_emitter(xenomorph_owner, AURA_XENO_RECOVERY, radius, power, -1, FACTION_XENO, xenomorph_owner.get_xeno_hivenumber())
 
 /datum/mutation_upgrade/veil/benevolence/on_mutation_disabled()
 	if(frenzy_aura)

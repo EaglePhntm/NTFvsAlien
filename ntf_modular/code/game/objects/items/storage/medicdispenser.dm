@@ -85,7 +85,7 @@
 		if((human.species.species_flags & ROBOTIC_LIMBS)) // can only affect nonrobots
 			continue
 		RegisterSignal(human, COMSIG_QDELETING, PROC_REF(on_affecting_qdel))
-		affecting_list[human] = beam(human, "medbeam", maxdistance = 3)
+		affecting_list[human] = beam(human, "medbeam", max_distance = 3)
 		RegisterSignal(affecting_list[human], COMSIG_QDELETING, PROC_REF(on_beam_qdel))
 		human.playsound_local(get_turf(src), 'sound/machines/dispenser/dispenser_heal.ogg', 30)
 	for(var/turf/turfs AS in RANGE_TURFS(2, src))
@@ -97,7 +97,7 @@
 	SIGNAL_HANDLER
 	if(COOLDOWN_FINISHED(src, sex_boost_cd))
 		for(var/mob/living/person in affecting_list)
-			affecting_list[person] = beam(person, "plasmabeam", maxdistance = 3, time = 1.9 SECONDS)
+			affecting_list[person] = beam(person, "plasmabeam", max_distance = 3, time = 1.9 SECONDS)
 		do_healing(1) //additive with being carried usually since it runs independently from process
 		COOLDOWN_START(src, sex_boost_cd, 1.9 SECONDS)
 
@@ -125,7 +125,7 @@
 			do_thrust_animate(src, climbed_mob)
 			do_thrust_animate(climbed_mob,src) //carries them up with the machine
 			for(var/mob/living/person in affecting_list)
-				affecting_list[person] = beam(person, "bsa_beam", maxdistance = 3, time = 1.9 SECONDS)
+				affecting_list[person] = beam(person, "bsa_beam", max_distance = 3, time = 1.9 SECONDS)
 			var/usedverb = "into [climbed_mob]'s ass!" //i guess everyone have an ass
 			if(climbed_mob.sexcon.can_use_penis())
 				usedverb = "around [climbed_mob]'s cock!"
@@ -168,7 +168,7 @@
 
 	RegisterSignal(entering, COMSIG_QDELETING, PROC_REF(on_affecting_qdel))
 	entering.playsound_local(get_turf(src), 'sound/machines/dispenser/dispenser_heal.ogg', 30)
-	affecting_list[entering] = beam(entering, "medbeam", maxdistance = 3)
+	affecting_list[entering] = beam(entering, "medbeam", max_distance = 3)
 	RegisterSignal(affecting_list[entering], COMSIG_QDELETING, PROC_REF(on_beam_qdel))
 
 /obj/item/storage/backpack/dispenser/medic

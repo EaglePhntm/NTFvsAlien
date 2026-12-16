@@ -43,12 +43,18 @@
 	)
 	cooldown_duration = 6 SECONDS
 	stealth_duration = 10 SECONDS
+
+	stealth_flags = DIS_POUNCE_SLASH
+	sneak_attack_armor_pen = ASSASSIN_SNEAK_SLASH_ARMOR_PEN
+
+/datum/action/ability/xeno_action/stealth/phaseout/register_disable_signals()
 	disable_on_signals = list(
 		COMSIG_LIVING_IGNITED,
 		SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
 	)
-	stealth_flags = DIS_POUNCE_SLASH
-	sneak_attack_armor_pen = ASSASSIN_SNEAK_SLASH_ARMOR_PEN
+
+	// TODO: attack_alien() overrides are a mess and need a lot of work to make them require parentcalling
+	RegisterSignals(owner, disable_on_signals, PROC_REF(cancel_stealth))
 
 ///Updates or cancels stealth
 /datum/action/ability/xeno_action/stealth/phaseout/handle_stealth()

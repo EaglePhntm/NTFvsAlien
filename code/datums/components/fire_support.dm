@@ -235,7 +235,6 @@
 		user.dropItemToGround(binoculars)
 
 /datum/component/fire_support/extended/on_examine(datum/source, mob/user, list/examine_text)
-	SIGNAL_HANDLER
 	. = ..()
 	if(!mode)
 		return

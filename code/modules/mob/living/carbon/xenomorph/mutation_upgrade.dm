@@ -94,16 +94,16 @@
 
 /// Gets the total amount of structures for the mutation.
 /datum/mutation_upgrade/proc/get_total_structures()
-	if(!xenomorph_owner?.hive || !required_structure)
+	if(!xenomorph_owner?.get_hive() || !required_structure)
 		return 0
 	var/datum/hive_status/hive = xenomorph_owner.get_hive()
 	switch(required_structure)
 		if(MUTATION_SHELL)
-			return length(xenomorph_owner.hive.shell_chambers)
+			return length(xenomorph_owner.get_hive()?.shell_chambers)
 		if(MUTATION_SPUR)
-			return length(xenomorph_owner.hive.spur_chambers)
+			return length(xenomorph_owner.get_hive()?.spur_chambers)
 		if(MUTATION_VEIL)
-			return length(xenomorph_owner.hive.veil_chambers)
+			return length(xenomorph_owner.get_hive()?.veil_chambers)
 
 /**
  * Shell

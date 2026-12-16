@@ -363,7 +363,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 	. = ..()
 	if(!.)
 		return FALSE
-	if(length(buyer.hive.shell_chambers))
+	if(length(buyer.get_hive()?.shell_chambers))
 		if(!silent)
 			to_chat(buyer, span_xenowarning("Hive cannot support more than one shell chamber!"))
 		return FALSE
@@ -378,7 +378,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 	. = ..()
 	if(!.)
 		return FALSE
-	if(length(buyer.hive.spur_chambers))
+	if(length(buyer.get_hive()?.spur_chambers))
 		if(!silent)
 			to_chat(buyer, span_xenowarning("Hive cannot support more than one spur chamber!"))
 		return FALSE
@@ -393,7 +393,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 	. = ..()
 	if(!.)
 		return FALSE
-	if(length(buyer.hive.veil_chambers))
+	if(length(buyer.get_hive()?.veil_chambers))
 		if(!silent)
 			to_chat(buyer, span_xenowarning("Hive cannot support more than one veil chamber!"))
 		return FALSE

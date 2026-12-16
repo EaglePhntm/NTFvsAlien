@@ -103,19 +103,9 @@
 	RegisterSignal(owner, COMSIG_XENOMORPH_DISARM_LIVING, PROC_REF(sneak_attack_slash))
 	RegisterSignal(owner, COMSIG_XENOMORPH_ZONE_SELECT, PROC_REF(sneak_attack_zone))
 	RegisterSignal(owner, COMSIG_XENOMORPH_PLASMA_REGEN, PROC_REF(plasma_regen))
-	if(!length(disable_on_signals))
-		disable_on_signals = list(
-			COMSIG_XENOMORPH_GRAB,
-			COMSIG_XENOMORPH_THROW_HIT,
-			COMSIG_LIVING_IGNITED,
-			SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
-			SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT),
-			SIGNAL_ADDTRAIT(TRAIT_FLOORED),
-			COMSIG_XENOABILITY_MIRAGE_SWAP
-		)
 
-	// TODO: attack_alien() overrides are a mess and need a lot of work to make them require parentcalling
-	RegisterSignals(owner, disable_on_signals, PROC_REF(cancel_stealth))
+	register_disable_signals() //necessary for assassin's stuff
+
 	if(stealth_flags & DIS_OBJ_SLASH)
 		RegisterSignal(owner, COMSIG_XENOMORPH_ATTACK_OBJ, PROC_REF(on_obj_attack))
 
@@ -127,6 +117,20 @@
 	addtimer(CALLBACK(src, PROC_REF(sneak_attack_cooldown)), HUNTER_POUNCE_SNEAKATTACK_DELAY)
 
 	START_PROCESSING(SSprocessing, src)
+
+/datum/action/ability/xeno_action/stealth/proc/register_disable_signals()
+	disable_on_signals = list(
+		COMSIG_XENOMORPH_GRAB,
+		COMSIG_XENOMORPH_THROW_HIT,
+		COMSIG_LIVING_IGNITED,
+		SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
+		SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT),
+		SIGNAL_ADDTRAIT(TRAIT_FLOORED),
+		COMSIG_XENOABILITY_MIRAGE_SWAP
+	)
+
+	// TODO: attack_alien() overrides are a mess and need a lot of work to make them require parentcalling
+	RegisterSignals(owner, disable_on_signals, PROC_REF(cancel_stealth))
 
 /datum/action/ability/xeno_action/stealth/process()
 	if(!stealth)
