@@ -1,9 +1,49 @@
-// Discord (TGS chat) commands for the USEWHITELIST connection whitelist: "whitelist <ckey>" and "unwhitelist <ckey>".
-// They edit config/whitelist.txt and the loaded list together, so a change takes effect straight away and survives a restart.
+// Discord (TGS chat) admin commands and extras for the USEWHITELIST connection whitelist:
+//   whitelist <ckey>          adds them to config/whitelist.txt and the loaded list (works at once, survives a restart)
+//   unwhitelist <ckey>        takes them off
+//   whitelist_admins [on|off] whether admins must be on the whitelist too (no argument: show the setting)
+//   kick <ckey> [reason]      disconnects a player
 // Like the other admin chat commands, they only work from a TGS admin channel. With SECURE_CHAT_COMMANDS on in config.txt
 // (and the database up), the sender's Discord account must also be linked to a game admin with R_ADMIN.
+// Also: an admin getting past the whitelist is announced on every connection, not just their first of the round.
 
 #define WHITELISTFILE "[global.config.directory]/whitelist.txt"
+
+/// WHITELIST_ADMINS in config.txt: admins must be on the whitelist to connect, like everyone else. Off by default.
+/datum/config_entry/flag/whitelist_admins
+	default = FALSE
+
+// Runs before the base IsBanned (in code/modules/admin/IsBanned.dm), which lets admins past the whitelist but only
+// announces it the first time they connect in a round.
+/world/IsBanned(key, address, computer_id, type, real_bans_only = FALSE)
+	var/ckey = ckey(key)
+	if(!ckey || real_bans_only || type == "world" || !address || !computer_id || !CONFIG_GET(flag/usewhitelist))
+		return ..()
+
+	// Same counting as the base proc, so we can tell when it will announce the bypass itself.
+	var/static/list/seen = list()
+	var/first_time = !seen[ckey]++
+
+	if(GLOB.directory[ckey]) // Already connected: the base proc doesn't check the whitelist for them.
+		return ..()
+	if(check_whitelist(ckey) || !(GLOB.admin_datums[ckey] || GLOB.deadmins[ckey]))
+		return ..()
+
+	// An admin who isn't on the whitelist.
+	if(CONFIG_GET(flag/whitelist_admins))
+		var/refused = "The admin [key] was refused: not on the whitelist, and admins have to be (WHITELIST_ADMINS is on)."
+		log_access("Failed Login: [key] - Admin not on whitelist (WHITELIST_ADMINS)")
+		log_admin(refused)
+		message_admins(span_adminnotice(refused))
+		send2adminchat("Whitelist", refused)
+		return list("reason" = "whitelist", "desc" = "\nReason: You are not on the white list for this server. Admins have to be on it too right now.")
+
+	var/bypass = "The admin [key] has been allowed to bypass the whitelist"
+	send2adminchat("Whitelist", bypass)
+	if(!first_time) // The base proc announces (and logs) the first one; it logs every one.
+		message_admins(span_adminnotice(bypass))
+		addclientmessage(ckey, span_adminnotice("You have been allowed to bypass the whitelist"))
+	return ..()
 
 /datum/tgs_chat_command/validated/whitelist
 	name = "whitelist"
@@ -73,6 +113,63 @@
 	log_admin("[sender.friendly_name] removed [target_ckey] from the whitelist via chat command.")
 	message_admins("[sender.friendly_name] removed [target_ckey] from the whitelist via chat command.")
 	return new /datum/tgs_message_content("Removed `[target_ckey]` from the whitelist. If they're connected right now they stay on until they leave.[whitelist_off_note()]")
+
+
+/datum/tgs_chat_command/validated/whitelist_admins
+	name = "whitelist_admins"
+	help_text = "Whether admins must be on the whitelist to connect. Usage: whitelist_admins \[on|off] (no argument shows the setting)"
+	required_rights = R_ADMIN
+
+/datum/tgs_chat_command/validated/whitelist_admins/Validated_Run(datum/tgs_chat_user/sender, params)
+	var/choice = lowertext(trim(params))
+	if(choice && choice != "on" && choice != "off")
+		return new /datum/tgs_message_content("Usage: whitelist_admins \[on|off]")
+
+	if(choice)
+		CONFIG_SET(flag/whitelist_admins, choice == "on")
+		var/changed = "[sender.friendly_name] turned [choice] whitelist enforcement for admins via chat command."
+		log_admin(changed)
+		message_admins(changed)
+
+	var/list/reply = list("Admins have to be on the whitelist: **[CONFIG_GET(flag/whitelist_admins) ? "on" : "off"]**.")
+	if(choice)
+		reply += "This lasts until the server restarts. To make it stick, [choice == "on" ? "add a line `WHITELIST_ADMINS`" : "comment out `WHITELIST_ADMINS`"] in config.txt."
+	if(!CONFIG_GET(flag/usewhitelist))
+		reply += "USEWHITELIST is off in config.txt, so nobody is being checked at the moment."
+	else if(CONFIG_GET(flag/whitelist_admins))
+		var/list/locked_out = list()
+		for(var/admin_ckey in GLOB.admin_datums | GLOB.deadmins)
+			if(!check_whitelist(admin_ckey))
+				locked_out += admin_ckey
+		if(length(locked_out))
+			reply += "These admins aren't on the whitelist and will be refused: [jointext(locked_out, ", ")]"
+	return new /datum/tgs_message_content(jointext(reply, "\n"))
+
+
+/datum/tgs_chat_command/validated/kick
+	name = "kick"
+	help_text = "Disconnects a player. Usage: kick <ckey> \[reason]"
+	required_rights = R_ADMIN
+
+/datum/tgs_chat_command/validated/kick/Validated_Run(datum/tgs_chat_user/sender, params)
+	var/list/words = splittext(trim(params), " ")
+	var/target_ckey = length(words) ? ckey(words[1]) : null
+	if(!target_ckey)
+		return new /datum/tgs_message_content("Usage: kick <ckey> \[reason]")
+	var/reason = length(words) > 1 ? trim(jointext(words, " ", 2)) : ""
+
+	var/client/target = GLOB.directory[target_ckey]
+	if(!target)
+		return new /datum/tgs_message_content("`[target_ckey]` isn't connected.")
+
+	var/target_name = key_name(target)
+	to_chat_immediate(target, span_danger("You have been kicked from the server by an admin.[reason ? " Reason: [reason]" : ""]"))
+	qdel(target)
+
+	var/kicked = "[sender.friendly_name] kicked [target_name] via chat command.[reason ? " Reason: [reason]" : ""]"
+	log_admin(kicked)
+	message_admins(kicked)
+	return new /datum/tgs_message_content("Kicked `[target_ckey]`. They can reconnect unless they're banned or not on the whitelist.")
 
 
 /// Whether config/whitelist.txt lists this ckey. Reads the file rather than GLOB.whitelist, which is only loaded when USEWHITELIST is on.
