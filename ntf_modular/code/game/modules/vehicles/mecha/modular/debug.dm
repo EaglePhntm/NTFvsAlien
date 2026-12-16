@@ -38,7 +38,6 @@
 	new /obj/item/mecha_parts/mecha_equipment/gravity_catapult(here)
 	new /obj/item/mecha_parts/mecha_equipment/mech_machete(here)
 	new /obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark(here)
-	new /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/rotary(here)
 	new /obj/item/mecha_parts/mecha_equipment/drill/modular(here)
 	new /obj/item/mech_drill_head/titanium(here)
 	new /obj/item/mecha_parts/mecha_equipment/mender(here)

@@ -122,7 +122,7 @@
 
 /obj/vehicle/sealed/mecha/modular/premade/heavy_weapons
 	name = "heavy weapons exosuit"
-	desc = "A reinforced chassis on armoured tracks, carrying a machine gun and an anti-materiel rifle.
+	desc = "A reinforced chassis on armoured tracks, carrying a machine gun and an anti-materiel rifle."
 	arms_type = /obj/item/mech_part/arms/heavy
 	legs_type = /obj/item/mech_part/legs/tracks
 	head_type = /obj/item/mech_part/sensors/heavy
