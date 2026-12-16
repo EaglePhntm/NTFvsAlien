@@ -29,7 +29,7 @@ SUBSYSTEM_DEF(statpanels)
 			"Server Time: [time2text(world.timeofday, "YYYY-MM-DD hh:mm:ss")]",
 			"Round Duration: [DisplayTimeText(world.time - SSticker.round_start_time)]",
 			"Operation Time: [GAME_YEAR]-[stationTimestamp("MM-DD hh:mm:ss")]",
-			"Time Dilation: [round(SStime_track.time_dilation_current,1)]% AVG:([round(SStime_track.time_dilation_avg_fast,1)]%, [round(SStime_track.time_dilation_avg,1)]%, [round(SStime_track.time_dilation_avg_slow,1)]%)"
+			"Time Dilation: [round(SStime_track.time_dilation_current,1)]% AVG:([round(SStime_track.time_dilation_avg_fast,1)]%, [round(SStime_track.time_dilation_avg,1)]%, [round(SStime_track.time_dilation_avg_slow,1)]%)",
 			"Colony Affiliation: [SSmapping.configs[GROUND_MAP].map_owner] ([SSmapping.configs[GROUND_MAP].map_owner_short])"
 		)
 
