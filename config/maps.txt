@@ -48,8 +48,8 @@ map vapor_processing
 endmap
 
 map icy_caves
-        minplayers 1
 #SECTOR_ALPHA_ONLY
+	minplayers 0
 	default
 endmap
 
