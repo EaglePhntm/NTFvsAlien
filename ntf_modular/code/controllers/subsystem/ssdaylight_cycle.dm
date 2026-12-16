@@ -9,8 +9,7 @@
  * - The light is re-aimed every few seconds and animated in between, so it changes smoothly rather
  *   than jumping every few minutes.
  * - The clock is its own: it can be set, paused and sped up or slowed down without jumps.
- * - Players on the ground get a line in chat when the time of day changes, and everyone sees the
- *   colony time in the Status tab.
+ * - Everyone sees the colony time in the Status tab.
  *
  * Admins: Admin > Fun > "Time of Day" does all of it from one menu.
  *
@@ -26,15 +25,12 @@
 	var/color = "#ffffff"
 	/// 0 (black) to 1 (full daylight).
 	var/intensity = 1
-	/// Said to players on the ground when this phase starts. Only for keyframes that start a phase.
-	var/message
 
-/datum/daylight_keyframe/New(hours, phase, color, intensity, message)
+/datum/daylight_keyframe/New(hours, phase, color, intensity)
 	time = hours HOURS
 	src.phase = phase
 	src.color = color
 	src.intensity = intensity
-	src.message = message
 
 /datum/controller/subsystem/daylight
 	/// How many real minutes a whole 24-hour day takes. Change it in-round with the Time of Day menu.
@@ -55,7 +51,7 @@
 	var/light_update_interval = 5 SECONDS
 	/// world.time the light is re-aimed next.
 	var/next_light_update = 0
-	/// The phase players were last told about.
+	/// The phase the clock was last in, to spot when it moves into a new one.
 	var/last_announced_phase
 	/// Whether outdoor turfs were last set lit (TRUE) or unlit. Saves redoing every turf on every light step.
 	var/areas_lit_state
@@ -68,25 +64,26 @@
 	last_announced_phase = phase_at(time_of_day())
 	RegisterSignal(SSdcs, COMSIG_GLOB_MOB_GET_STATUS_TAB_ITEMS, PROC_REF(add_status_tab_time))
 
-/// The day's light. Change the colours, brightness and times here.
+/// The day's light. Change the colours, brightness and times here. Each line: hour, phase name (null for an
+/// in-between step), colour, brightness from 0 to 1.
 /datum/controller/subsystem/daylight/proc/build_keyframes()
 	light_keyframes = list(
 		new /datum/daylight_keyframe(0, null, "#0c1530", 0.06),
 		new /datum/daylight_keyframe(4, "Early Morning", "#121c38", 0.07),
 		new /datum/daylight_keyframe(5, null, "#2a2c4e", 0.14),
-		new /datum/daylight_keyframe(5.75, "Dawn", "#6b4a6e", 0.28, "The sky to the east starts to pale. Dawn is coming."),
+		new /datum/daylight_keyframe(5.75, "Dawn", "#6b4a6e", 0.28),
 		new /datum/daylight_keyframe(6.25, null, "#e0866a", 0.5),
-		new /datum/daylight_keyframe(6.75, "Morning", "#ffc98f", 0.72, "The sun rises over the colony."),
+		new /datum/daylight_keyframe(6.75, "Morning", "#ffc98f", 0.72),
 		new /datum/daylight_keyframe(8.5, null, "#fff0dc", 0.95),
 		new /datum/daylight_keyframe(11, null, "#ffffff", 1),
-		new /datum/daylight_keyframe(12, "Afternoon", "#ffffff", 1, "The sun is high overhead."),
+		new /datum/daylight_keyframe(12, "Afternoon", "#ffffff", 1),
 		new /datum/daylight_keyframe(15, null, "#fff6e6", 0.98),
-		new /datum/daylight_keyframe(16, "Late Afternoon", "#ffe7c2", 0.93, "The shadows lengthen as the afternoon wears on."),
+		new /datum/daylight_keyframe(16, "Late Afternoon", "#ffe7c2", 0.93),
 		new /datum/daylight_keyframe(17.75, null, "#ffc27a", 0.75),
 		new /datum/daylight_keyframe(18.5, null, "#ff8f5a", 0.52),
-		new /datum/daylight_keyframe(19, "Twilight", "#b0607a", 0.34, "The sun sinks below the horizon. Twilight settles over the colony."),
+		new /datum/daylight_keyframe(19, "Twilight", "#b0607a", 0.34),
 		new /datum/daylight_keyframe(19.67, null, "#4a4278", 0.18),
-		new /datum/daylight_keyframe(20.5, "Night", "#18224a", 0.09, "Night falls. It's dark out there."),
+		new /datum/daylight_keyframe(20.5, "Night", "#18224a", 0.09),
 		new /datum/daylight_keyframe(23, null, "#0c1530", 0.06),
 	)
 	// SSdaylight's own phase list, rebuilt from the keyframes, so current_phase and next_phase still work.
@@ -114,7 +111,7 @@
 	clock_started = TRUE
 	clock_anchor = world.time
 
-/// Sets the time of day. The light follows over `transition` and no phase message is sent.
+/// Sets the time of day. The light follows over `transition`.
 /datum/controller/subsystem/daylight/proc/set_time_of_day(new_time, transition = 5 SECONDS)
 	clock_time = MODULUS(new_time, 24 HOURS)
 	clock_anchor = world.time
@@ -264,7 +261,7 @@
 	set_target(state["intensity"], state["color"], light_update_interval)
 	next_light_update = world.time + light_update_interval
 
-/// Tells players on the ground when the time of day moves into a new phase.
+/// Logs the time of day moving into a new phase and sends the phase signals. Nothing is said to players.
 /datum/controller/subsystem/daylight/proc/check_phase_change()
 	var/phase_name = phase_at(time_of_day())
 	if(phase_name == last_announced_phase)
@@ -279,14 +276,6 @@
 		if("Early Morning")
 			SEND_SIGNAL(src, COMSIG_DAYLIGHT_NEW_DAY)
 	log_game("Time of day: [phase_name] at [time_text()] (was [old_phase]).")
-	var/datum/daylight_keyframe/keyframe = phase_keyframe(phase_name)
-	if(!keyframe?.message)
-		return
-	var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
-	for(var/mob/listener AS in GLOB.player_list)
-		var/turf/listener_turf = get_turf(listener)
-		if(listener_turf && (listener_turf.z in ground_levels))
-			to_chat(listener, span_notice(keyframe.message))
 
 /datum/controller/subsystem/daylight/proc/add_status_tab_time(datum/source, mob/viewer, list/items)
 	SIGNAL_HANDLER

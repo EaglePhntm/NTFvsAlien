@@ -6,7 +6,7 @@
  * parts are cheap; combat-grade parts and weapons cost more.
  *
  * Chassis arrive without a power cell: fit one by hand (the "Exosuit power cell" pack has one).
- * No other stock parts are used. The premade exosuits arrive complete.
+ * The premade exosuits arrive complete.
  */
 
 /datum/supply_packs/modular_exosuit
@@ -19,8 +19,8 @@
 /datum/supply_packs/modular_exosuit/premade
 	containertype = null
 
-/// The one stock part a bare exosuit needs: the chassis's power cell.
-/datum/supply_packs/modular_exosuit/stock_parts_kit
+/// A power cell for a bare exosuit chassis.
+/datum/supply_packs/modular_exosuit/power_cell
 	name = "Exosuit power cell"
 	notes = "A high-capacity cell for a bare exosuit chassis."
 	contains = list(/obj/item/cell/high)
