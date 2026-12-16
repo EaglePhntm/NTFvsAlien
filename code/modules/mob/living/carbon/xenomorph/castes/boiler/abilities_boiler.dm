@@ -63,7 +63,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 	/// The offset in a direction for zoom_in.
 	var/tile_offset = 7
 	/// The size of the zoom for zoom_in.
-	var/view_size = 4
+	var/view_size = 16
 
 /datum/action/ability/xeno_action/toggle_long_range/remove_action(mob/living/carbon/xenomorph/removed_from_xenomorph)
 	if(xeno_owner.xeno_flags & XENO_ZOOMED)
@@ -428,7 +428,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 	P.generate_bullet(xeno_owner.ammo)
 	P.proj_max_range += bonus_max_range
 	P.fire_at(target, xeno_owner, xeno_owner, xeno_owner.ammo.max_range + bonus_max_range, xeno_owner.ammo.shell_speed)
-	playsound(xeno_owner, 'sound/effects/blobattack.ogg', 25, 1)
+	playsound(xeno_owner, 'sound/effects/blobattack.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 
 	var/unique_glob = TRUE
 	switch(xeno_owner.ammo.type)
@@ -510,7 +510,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 	ability_cost = 200
 	cooldown_duration = 32 SECONDS // 32 is the default Bombard cooldown.
 	use_state_flags = ABILITY_USE_BUSY|ABILITY_USE_LYING
-	keybind_flags = ABILITY_KEYBIND_USE_ABILITY | ABILITY_IGNORE_SELECTED_ABILITY
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_ACID_SHROUD,
 		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_ACID_SHROUD_SELECT,
@@ -627,7 +627,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 
 	carbon_target.apply_damage(steam_damage * stacks, damagetype = BURN, blocked = ACID)
 	xenomorph_spray(get_turf(carbon_target), 5 SECONDS, steam_damage * stacks)
-	playsound(carbon_target, 'sound/voice/alien/hiss2.ogg', 25)
+	playsound(carbon_target, 'sound/voice/alien/hiss2.ogg', 25, FALSE, MEDIUM_SOUND_RANGE)
 	to_chat(carbon_target, span_danger("You are burned by the hot steam!")) //I'm just going to operate under the assumption that xvx combat will never be a meaningful thing.
 
 	switch(stacks)
@@ -690,7 +690,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 		return FALSE
 	if(!line_of_sight(owner, target, 7))
 		return FALSE
-	if(!can_use_action(override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_action())
 		return FALSE
 	if(target.get_xeno_hivenumber() == owner.get_xeno_hivenumber())
 		return FALSE
@@ -728,8 +728,11 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 	desc = "Spit a steam smokescreen to cover your advance or retreat. Direct hits stagger and slow."
 	ability_cost = 350
 	cooldown_duration = 75 SECONDS
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
+	target_flags = ABILITY_TURF_TARGET
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_SMOKESCREEN_SPIT,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_SMOKESCREEN_SPIT_SELECT,
 	)
 	/// The amount of time for the do_after.
 	var/cast_time = 3 SECONDS
@@ -779,7 +782,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 		return FALSE
 	if(get_dist(target, owner) < 5 || get_dist(target, owner) > 13)
 		return FALSE
-	if(!can_use_ability(target, override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_ability(target))
 		return FALSE
 	if(!line_of_sight(owner, target))
 		return FALSE
@@ -805,6 +808,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 	cooldown_duration = 20 SECONDS
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_ACID_DASH,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_ACID_DASH_SELECT,
 	)
 	paralyze_duration = 1 SECONDS
 	charge_range = BOILER_CHARGEDISTANCE
@@ -855,7 +859,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 	RegisterSignal(xeno_owner, COMSIG_XENO_OBJ_THROW_HIT, PROC_REF(obj_hit))
 	RegisterSignal(xeno_owner, COMSIG_MOVABLE_POST_THROW, PROC_REF(charge_complete))
 	RegisterSignal(xeno_owner, COMSIG_XENOMORPH_LEAP_BUMP, PROC_REF(mob_hit))
-	RegisterSignal(xeno_owner, COMSIG_MOVABLE_MOVED, PROC_REF(acid_steps)) // We drop acid on every tile we pass through.
+	RegisterSignal(xeno_owner, COMSIG_MOVABLE_MOVED, PROC_REF(on_move)) // We drop acid on every tile we pass through.
 	xeno_owner.xeno_flags |= XENO_LEAPING // This has to come before throw_at, which checks impact. So we don't do end-charge specials when thrown.
 	xeno_owner.add_pass_flags(charge_pass_flags, type)
 	xeno_owner.throw_at(A, charge_range, 2, xeno_owner)
@@ -884,8 +888,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 	recast_decay_timer_id = addtimer(CALLBACK(src, PROC_REF(recast_decayed)), 2 SECONDS, TIMER_UNIQUE|TIMER_STOPPABLE)
 
 /// Drops an acid puddle on the current owner's tile which uses the owner caste's acid_spray_damage. Creates opaque gas if gas_trail_duration is set.
-/datum/action/ability/activable/xeno/charge/acid_dash/proc/acid_steps(atom/A, atom/OldLoc, Dir, Forced)
-	SIGNAL_HANDLER
+/datum/action/ability/activable/xeno/charge/acid_dash/on_move(atom/source, atom/old_loc, move_dir, forced)
 	xenomorph_spray(get_turf(xeno_owner), 5 SECONDS, xeno_owner.xeno_caste.acid_spray_damage, xeno_owner, FALSE, do_acid_spray_act)
 	if(!gas_trail_duration || xeno_owner.stat != CONSCIOUS)
 		return
@@ -912,8 +915,11 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 	desc = "Fire a high pressure glob of acid that knocks back, stuns, and shatters the target."
 	ability_cost = 75
 	cooldown_duration = 25 SECONDS
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
+	target_flags = ABILITY_HUMAN_TARGET
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_HIGH_PRESSURE_SPIT,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_HIGH_PRESSURE_SPIT_SELECT,
 	)
 
 /datum/action/ability/activable/xeno/high_pressure_spit/use_ability(atom/target)
@@ -926,7 +932,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 
 	playsound(X.loc, 'sound/voice/alien/hiss2.ogg', 50, 1)
 
-	var/datum/ammo/xeno/acid/heavy/high_pressure_spit/high_pressure_spit = GLOB.ammo_list[/datum/ammo/xeno/acid/heavy/high_pressure_spit]
+	var/datum/ammo/xeno/acid/drop_acid/heavy/high_pressure_spit/high_pressure_spit = GLOB.ammo_list[/datum/ammo/xeno/acid/drop_acid/heavy/high_pressure_spit]
 
 	var/atom/movable/projectile/newspit = new(get_turf(X))
 	newspit.generate_bullet(high_pressure_spit)

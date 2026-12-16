@@ -216,8 +216,29 @@
 	var/charges = 12
 	status = 0
 
-/obj/item/weapon/baton/stunprod/attack(mob/M, mob/user)
-	if(isxeno(user))
+/obj/item/weapon/stunprod/suicide_act(mob/user)
+	user.visible_message(span_danger("[user] is putting the live [src] in [user.p_their()] mouth! It looks like [p_theyre()] trying to commit suicide."))
+	return FIRELOSS
+
+/obj/item/weapon/stunprod/update_icon_state()
+	. = ..()
+	if(status)
+		icon_state = "stunbaton_active"
+	else
+		icon_state = "stunbaton"
+
+/obj/item/weapon/stunprod/attack_self(mob/user)
+	if(charges > 0)
+		status = !status
+		to_chat(user, span_notice("\The [src] is now [status ? "on" : "off"]."))
+		playsound(loc, SFX_SPARKS, 15, 1, SHORT_SOUND_RANGE)
+		update_icon()
+	else
+		status = 0
+		to_chat(user, span_warning("\The [src] is out of charge."))
+
+/obj/item/weapon/stunprod/attack(mob/M, mob/user)
+	if(user.a_intent == INTENT_HARM)
 		return
 
 	if(!status)
@@ -243,7 +264,8 @@
 
 		charges -= 1
 		log_combat(user, L, "stunned", src)
-		playsound(loc, 'sound/weapons/egloves.ogg', 25, 1)
+
+		playsound(loc, 'sound/weapons/egloves.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 		if(charges < 1)
 			status = 0
 			update_icon()

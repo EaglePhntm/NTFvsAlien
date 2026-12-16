@@ -34,9 +34,22 @@
 
 /obj/machinery/computer/camera_advanced/overwatch/military/Destroy()
 	QDEL_NULL(order_action)
-	selected_target = null
+	set_selected_target(null)
 	marked_lase = null
 	return ..()
+
+/obj/machinery/computer/camera_advanced/overwatch/military/proc/set_selected_target(obj/new_target)
+	if(selected_target == new_target)
+		return
+	if(selected_target)
+		UnregisterSignal(selected_target, COMSIG_QDELETING)
+	selected_target = new_target
+	if(selected_target)
+		RegisterSignal(selected_target, COMSIG_QDELETING, PROC_REF(clear_selected_target))
+
+/obj/machinery/computer/camera_advanced/overwatch/military/proc/clear_selected_target(datum/source)
+	SIGNAL_HANDLER
+	set_selected_target(null)
 
 /obj/machinery/computer/camera_advanced/overwatch/military/give_actions(mob/living/user)
 	. = ..()
@@ -145,11 +158,11 @@
 
 	switch(href_list["operation"])
 		if("logout_main")
-			selected_target = null
+			set_selected_target(null)
 		if("back")
 			current_squad = null
 		if("use_cam")
-			selected_target = locate(href_list["selected_target"])
+			set_selected_target(locate(href_list["selected_target"]))
 		if("message")
 			if(current_squad && operator == usr)
 				if(TIMER_COOLDOWN_RUNNING(operator, COOLDOWN_HUD_ORDER))
@@ -261,7 +274,7 @@
 		dat += "[span_warning("None")]<br>"
 	else if(!(selected_target in target_list) && !(selected_target in GLOB.active_orbital_beacons)) // Or available
 		dat += "[span_warning("None")]<br>"
-		selected_target = null
+		set_selected_target(null)
 	else
 		dat += "<font color='green'>[selected_target.name]</font><br>"
 	dat += "<A href='byond://?src=[text_ref(src)];operation=dropbomb'>\[FIRE!\]</a><br>"
@@ -287,7 +300,7 @@
 		dat += "[span_warning("None")]<br>"
 	else if(!(selected_target in target_list) && !(selected_target in GLOB.active_orbital_beacons)) // Or available
 		dat += "[span_warning("None")]<br>"
-		selected_target = null
+		set_selected_target(null)
 	else
 		dat += "<font color='green'>[selected_target.name]</font><br>"
 	dat += "<A href='byond://?src=[text_ref(src)];operation=shootrailgun'>\[FIRE!\]</a><br>"
@@ -341,7 +354,7 @@
 			SSminimaps.add_marker(laser_target, MINIMAP_FLAG_ALL, image('icons/UI_icons/map_blips.dmi', null, "ob_warning", MINIMAP_LOCATOR_LAYER))
 			addtimer(CALLBACK(src, PROC_REF(remove_mark_from_lase)), 30 SECONDS)
 		if(FIRE_LASE)
-			selected_target = laser_target
+			set_selected_target(laser_target)
 			handle_bombard()
 		if(ORBITAL_SPOTLIGHT)
 			attempt_spotlight(source, turf_target, params)
@@ -449,7 +462,7 @@
 
 	for(var/mob/living/silicon/ai/AI AS in GLOB.ai_list)
 		to_chat(AI, span_warning("NOTICE - Orbital bombardment triggered from overwatch consoles. Warhead type: [warhead_type]. Target: [AREACOORD_NO_Z(T)]"))
-		playsound(AI,'sound/machines/triple_beep.ogg', 25, 1, 20)
+		playsound(AI,'sound/machines/triple_beep.ogg', 25, 1, LOUD_SOUND_RANGE)
 
 	if(A)
 		log_attack("[key_name(operator)] fired a [warhead_type]in for squad [current_squad] in [AREACOORD(T)].")
@@ -457,7 +470,7 @@
 	visible_message(span_boldnotice("Orbital bombardment request accepted. Orbital cannons are now calibrating."))
 	send_to_squads("ORBITAL BOMBARDMENT INBOUND AT [get_area(selected_target)]! Type: [warhead_type]!")
 	if(selected_target)
-		playsound(selected_target.loc,'sound/effects/alert.ogg', 50, 1, 20)  //mostly used to warn xenos as the new ob sounds have a quiet beginning
+		playsound(selected_target.loc,'sound/effects/alert.ogg', 50, 1, LOUD_SOUND_RANGE)  //mostly used to warn xenos as the new ob sounds have a quiet beginning
 
 	addtimer(CALLBACK(src, PROC_REF(do_fire_bombard), T, operator), 3.1 SECONDS)
 

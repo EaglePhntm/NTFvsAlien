@@ -13,7 +13,7 @@
 	ghostize()
 	clear_fullscreens()
 	if(mind)
-		if(src == mind.current)
+		if(mind.current == src)
 			mind.current = null
 		mind = null
 	if(hud_used)
@@ -731,12 +731,14 @@
 		else
 			unset_interaction()
 	interactee = AM
+	SEND_SIGNAL(interactee, COMSIG_DATUM_INTERACT_SET, src)
 	interactee.on_set_interaction(src)
 
 
 /mob/proc/unset_interaction()
 	if(interactee)
 		interactee.on_unset_interaction(src)
+		SEND_SIGNAL(interactee, COMSIG_DATUM_INTERACT_UNSET, src)
 		interactee = null
 
 

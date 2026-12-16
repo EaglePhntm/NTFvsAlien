@@ -64,21 +64,23 @@
 		toggle(TRUE)
 	time_on += 0.2 SECONDS
 	switch(time_on)
-		if(1 SECONDS to 6 SECONDS)
+		if(1 SECONDS to 5 SECONDS)
 			if(COOLDOWN_FINISHED(src, alertcooldown))
 				to_chat(implant_owner, span_alert("You feel your spine tingle."))
 				COOLDOWN_START(src, alertcooldown, 10 SECONDS)
-			implant_owner.hallucination += 1
-		if(6.1 SECONDS to 15 SECONDS)
+			implant_owner.adjust_hallucination(2)
+			implant_owner.adjustFireLoss(1)
+		if(5 SECONDS to 8 SECONDS)
 			if(COOLDOWN_FINISHED(src, alertcooldown) || !exerted)
 				to_chat(implant_owner, span_userdanger("Your spine and brain feel like they're burning!"))
 				COOLDOWN_START(src, alertcooldown, 3 SECONDS)
 			exerted = TRUE
 			implant_owner.set_drugginess(10)
-			implant_owner.hallucination += 10
-			if(time_on > 7 SECONDS)
+			implant_owner.adjust_hallucination(10)
+			if(time_on > 7.4 SECONDS)
+				implant_owner.adjustCloneLoss(1)
 				implant_owner.adjustFireLoss(1)
-		if(15.1 SECONDS to INFINITY)
+		if(8 SECONDS to INFINITY)
 			implant_owner.adjustFireLoss(2)
 			if(COOLDOWN_FINISHED(src, alertcooldown) || !exerted)
 				to_chat(implant_owner, span_userdanger("Your heart starts pounding and you start to rapidly cough up blood!"))
@@ -98,7 +100,7 @@
 ///Turns it off or on
 /obj/item/implant/sandevistan/proc/toggle(silent = FALSE)
 	if(!active)
-		playsound(implant_owner, 'sound/effects/spinal_implant_on.ogg', 60)
+		playsound(implant_owner, 'sound/effects/spinal_implant_on.ogg', 60, FALSE, MEDIUM_SOUND_RANGE)
 		implant_owner.add_movespeed_modifier(type, priority = 100, multiplicative_slowdown = speed_modifier)
 		implant_owner.next_move_modifier -= action_modifier
 		RegisterSignal(implant_owner, MOB_GET_DO_AFTER_COEFFICIENT, PROC_REF(apply_do_after_mod))
@@ -109,7 +111,7 @@
 		START_PROCESSING(SSfastprocess, src)
 		GLOB.round_statistics.sandevistan_uses++
 	else
-		playsound(implant_owner, 'sound/effects/spinal_implant_off.ogg', 70)
+		playsound(implant_owner, 'sound/effects/spinal_implant_off.ogg', 70, FALSE, MEDIUM_SOUND_RANGE)
 		implant_owner.next_move_modifier += action_modifier
 		UnregisterSignal(implant_owner, list(MOB_GET_DO_AFTER_COEFFICIENT, MOB_GET_MISS_CHANCE_MOD))
 		implant_owner.remove_movespeed_modifier(type)
@@ -134,7 +136,7 @@
 //todo: make a generic activable/implant parent type
 /datum/action/ability/activable/sandevistan
 	action_icon = 'icons/obj/items/implants.dmi'
-	keybind_flags = ABILITY_KEYBIND_USE_ABILITY|ABILITY_IGNORE_SELECTED_ABILITY
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	use_state_flags = ABILITY_USE_STAGGERED|ABILITY_USE_INCAP|ABILITY_USE_LYING|ABILITY_USE_BUCKLED|ABILITY_USE_BUSY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_IMPLANT_ABILITY_SANDEVISTAN,

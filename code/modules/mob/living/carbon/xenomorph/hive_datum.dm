@@ -7,8 +7,12 @@
 	///Timer for caste evolution after the last one died, CASTE = TIMER
 	var/list/caste_death_timers = list()
 	var/color = null
+	/// The prefix added to the name of any xenomorph that is part of this hive.
 	var/prefix = ""
 	var/hive_flags = NONE
+	///Max number of leaders that can be set
+	var/max_xeno_leaders = 4
+	///Current xeno leaders
 	var/list/xeno_leader_list = list()
 	/// /datum/xeno_caste = list(xeno mobs)
 	var/list/list/xenos_by_typepath = list()
@@ -55,14 +59,6 @@
 /datum/hive_status/New()
 	. = ..()
 	LAZYINITLIST(candidates)
-	/*
-	for(var/datum/xeno_caste/caste_type AS in subtypesof(/datum/xeno_caste))
-		if(caste_type.upgrade != XENO_UPGRADE_BASETYPE)
-			continue
-		if(caste_type.type != caste_type.base_strain_type)
-			continue
-			xenos_by_typepath[caste_type] = list()
-	*/
 
 	for(var/datum/xeno_caste/caste_type AS in subtypesof(/datum/xeno_caste))
 		if(caste_type.upgrade == XENO_UPGRADE_BASETYPE)
@@ -502,6 +498,10 @@
 	apply_melee_stat_buff()
 	apply_health_stat_buff()
 
+	LAZYOR(GLOB.alive_xeno_list_hive[HS.hivenumber], src)
+
+	sync_hive_abilities()
+
 /mob/living/carbon/xenomorph/hivemind/add_to_hive(datum/hive_status/HS, force = FALSE, prevent_ruler=FALSE)
 	. = ..()
 	if(!GLOB.xeno_structures_by_hive[HS.hivenumber])
@@ -546,6 +546,13 @@
 			return FALSE
 	else
 		remove_from_lists(X)
+
+	LAZYREMOVE(GLOB.alive_xeno_list_hive[hivenumber], X)
+
+	for(var/datum/action/ability/ability AS in X.mob_abilities)
+		if(ability.type in hive_abilities)
+			ability.remove_action(X)
+			qdel(ability)
 
 	nuke_hud_timer?.remove_from(X)
 	post_removal(X)
@@ -597,7 +604,8 @@
 
 	SSdirection.stop_tracking(hive.hivenumber, src)
 
-	LAZYREMOVE(GLOB.alive_xeno_list_hive[hivenumber], src)
+	LAZYREMOVE(GLOB.alive_xeno_list_hive[hive.hivenumber], src)
+
 	var/datum/hive_status/reference_hive = hive
 	hive = null
 	hivenumber = XENO_HIVE_NONE // failsafe value
@@ -655,6 +663,12 @@
 	SIGNAL_HANDLER
 	LAZYREMOVE(xenos_by_zlevel["[old_z]"], X)
 	LAZYADD(xenos_by_zlevel["[new_z]"], X)
+	if(old_z && new_z && (new_z in SSmapping.get_connected_levels(old_z)))
+		return
+	if(X == living_xeno_ruler)
+		update_leader_pheromones()
+	else if(X.xeno_flags & XENO_LEADER)
+		X.handle_xeno_leader_pheromones(living_xeno_ruler)
 
 // ***************************************
 // *********** Xeno upgrades
@@ -666,7 +680,7 @@
 
 ///attempts to have devolver devolve target
 /datum/hive_status/proc/attempt_deevolve(mob/living/carbon/xenomorph/devolver, mob/living/carbon/xenomorph/target)
-	if(target.is_ventcrawling)
+	if(HAS_TRAIT(target, TRAIT_MOVE_VENTCRAWLING))
 		to_chat(devolver, span_xenonotice("Cannot deevolve, [target] is ventcrawling."))
 		return
 
@@ -697,7 +711,7 @@
 	if(!devolver.check_concious_state())
 		return
 
-	if(target.is_ventcrawling)
+	if(HAS_TRAIT(target, TRAIT_MOVE_VENTCRAWLING))
 		return
 
 	if(!isturf(target.loc))
@@ -752,6 +766,8 @@
 	add_to_lists(X)
 	X.apply_melee_stat_buff()
 	X.apply_health_stat_buff()
+	if(X.xeno_flags & XENO_LEADER)
+		X.handle_xeno_leader_pheromones(living_xeno_ruler)
 	return TRUE
 
 
@@ -782,6 +798,7 @@
 	for(var/mob/living/carbon/xenomorph/leader AS in xeno_leader_list)
 		remove_leader(leader)
 		leader.hud_set_queen_overwatch()
+		leader.update_leader_icon(FALSE)
 	ruler.hud_set_queen_overwatch()
 	INVOKE_NEXT_TICK_UNIQUE(src, PROC_REF(update_ruler))
 	return TRUE
@@ -1289,6 +1306,14 @@ to_chat will check for valid clients itself already so no need to double check f
 		return FALSE
 	return TRUE
 
+/datum/hive_status/proc/update_larva_queue()
+	var/client/client_in_queue
+	var/amount = LAZYLEN(candidates)
+	for(var/i in 1 to amount)
+		client_in_queue = LAZYACCESS(candidates, i)
+		SEND_SIGNAL(client_in_queue, COMSIG_CLIENT_SET_LARVA_QUEUE_POSITION, i)
+	SEND_SIGNAL(src, COMSIG_HIVE_LARVA_UPDATE, amount)
+
 ///updates and sets the t2 and t3 xeno limits
 /datum/hive_status/proc/update_tier_limits()
 	var/zeros = get_total_tier_zeros()
@@ -1325,7 +1350,7 @@ to_chat will check for valid clients itself already so no need to double check f
 /datum/hive_status/corrupted
 	name = "Corrupted"
 	hivenumber = XENO_HIVE_CORRUPTED
-	prefix = "Corrupted "
+	prefix = "Corrupted"
 	color = "#00ff80"
 	allied_factions = list(FACTION_TERRAGOV, FACTION_NANOTRASEN, FACTION_ICC)
 
@@ -1384,6 +1409,12 @@ to_chat will check for valid clients itself already so no need to double check f
 /mob/living/carbon/xenomorph/larva/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
 
+/mob/living/carbon/xenomorph/larva/Corrupted/iff/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/xeno_iff, TGMC_LOYALIST_IFF)
+	offer_mob()
+	LAZYOR(GLOB.ssd_living_mobs, src)
+
 /mob/living/carbon/xenomorph/praetorian/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
 
@@ -1420,7 +1451,7 @@ to_chat will check for valid clients itself already so no need to double check f
 /datum/hive_status/alpha
 	name = "Alpha"
 	hivenumber = XENO_HIVE_ALPHA
-	prefix = "Alpha "
+	prefix = "Alpha"
 	color = "#cccc00"
 	allied_factions = list()
 
@@ -1496,7 +1527,7 @@ to_chat will check for valid clients itself already so no need to double check f
 /datum/hive_status/beta
 	name = "Beta"
 	hivenumber = XENO_HIVE_BETA
-	prefix = "Beta "
+	prefix = "Beta"
 	color = "#9999ff"
 	allied_factions = list()
 
@@ -1572,7 +1603,7 @@ to_chat will check for valid clients itself already so no need to double check f
 /datum/hive_status/zeta
 	name = "Zeta"
 	hivenumber = XENO_HIVE_ZETA
-	prefix = "Zeta "
+	prefix = "Zeta"
 	color = "#606060"
 	allied_factions = list()
 
@@ -1663,7 +1694,7 @@ to_chat will check for valid clients itself already so no need to double check f
 /datum/hive_status/corrupted/fallen
 	name = "Fallen"
 	hivenumber = XENO_HIVE_FALLEN
-	prefix = "Fallen "
+	prefix = "Fallen"
 	color = "#8046ba"
 	allied_factions = list()
 
@@ -1828,3 +1859,10 @@ to_chat will check for valid clients itself already so no need to double check f
 
 /obj/item/reagent_containers/food/snacks/nutrient_jelly/get_xeno_hivenumber()
 	return hivenumber
+
+/mob/living/carbon/human/get_xeno_hivenumber()
+	if(faction == FACTION_ZOMBIE)
+		return FACTION_ZOMBIE
+	if(faction == FACTION_TERRAGOV)
+		return XENO_HIVE_CORRUPTED//Conditioned to think they are the same hive
+	return FALSE

@@ -389,6 +389,13 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 		kill_hugger()
 		return FALSE
 
+	if(isxeno(loc))
+		return TRUE
+	if(ishuman(loc))
+		var/mob/living/carbon/human/human_carrier = loc
+		if(human_carrier.wear_mask == src)
+			return TRUE
+
 	if(isturf(loc))
 		var/obj/alien/egg/hugger/E = locate() in loc
 		if(E?.insert_new_hugger(src))
@@ -401,10 +408,9 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 			T.set_trap_type(TRAP_HUGGER)
 			go_idle(TRUE)
 			return FALSE
-		kill_hugger()
-		return FALSE
 
-	return TRUE
+	kill_hugger()
+	return FALSE
 
 /obj/item/clothing/mask/facehugger/HasProximity(atom/movable/AM)
 	if(iscarbon(AM))
@@ -471,7 +477,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	else
 		if(!issamexenohive(victim))
 			victim.adjust_stagger(3 SECONDS)
-			victim.add_slowdown(3)
+			victim.adjust_slowdown(3)
 		pre_leap(activate_time)
 
 	leaping = FALSE
@@ -533,7 +539,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(!can_implant_embryo(src))
 		return FALSE // False if we are at the max embryos.
 
-	if(on_fire)
+	if(is_on_fire())
 		return FALSE
 
 	if(check_mask)
@@ -726,7 +732,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(target_hole == HOLE_MOUTH)
 		if(ishuman(user))
 			var/hugsound = user.gender == FEMALE ? SFX_FEMALE_HUGGED : SFX_MALE_HUGGED
-			playsound(loc, hugsound, 25, 0)
+			playsound(loc, hugsound, 25, 0, MEDIUM_SOUND_RANGE)
 	var/flags = SEXPREF_ALL
 	if(user.client)
 		flags = user.client.prefs.sex_pref_flags
@@ -765,7 +771,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 		kill_hugger()
 	else
 		reset_attach_status(as_planned)
-		playsound(loc, 'sound/voice/alien/facehugger_dies.ogg', 25, 1)
+		playsound(loc, 'sound/voice/alien/facehugger_dies.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 		activetimer = addtimer(CALLBACK(src, PROC_REF(go_active)), activate_time, TIMER_STOPPABLE|TIMER_UNIQUE)
 		update_icon()
 	if(as_planned)
@@ -810,7 +816,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 		set_fire_immunity(FALSE)
 
 	update_icon()
-	playsound(loc, 'sound/voice/alien/facehugger_dies.ogg', 25, 1)
+	playsound(loc, 'sound/voice/alien/facehugger_dies.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 
 	layer = BELOW_MOB_LAYER //so dead hugger appears below live hugger if stacked on same tile.
 
@@ -917,7 +923,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(damage)
 		hugged.apply_damage(damage, BRUTE, blocked = MELEE, sharp = TRUE, updating_health = TRUE) //Token brute for the injection
 	hugged.reagents.add_reagent(injected_chemical_type, amount_injected, no_overdose = TRUE)
-	playsound(hugged, 'sound/effects/spray3.ogg', 25, 1)
+	playsound(M, 'sound/effects/spray3.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 	hugged.visible_message(span_danger("[src] penetrates [hugged] with its sharp probscius!"), span_danger("[src] penetrates you with a sharp probscius before falling down!"))
 	leaping = FALSE
 	go_idle() //We're a bit slow on the recovery
@@ -1002,7 +1008,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 			continue
 
 		target.adjust_stagger(3 SECONDS)
-		target.add_slowdown(15)
+		target.slowdown(15)
 		var/basedamage = 100
 		basedamage = target.modify_by_armor(basedamage, BIO, 0, BODY_ZONE_HEAD)
 		var/damage = min(basedamage, max(0, 50 - target.getStaminaLoss()))

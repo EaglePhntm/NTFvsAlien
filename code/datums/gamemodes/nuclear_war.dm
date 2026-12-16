@@ -5,7 +5,7 @@
 	round_type_flags = MODE_INFESTATION|MODE_LATE_OPENING_SHUTTER_TIMER|MODE_XENO_RULER|MODE_PSY_POINTS|MODE_PSY_POINTS_ADVANCED|MODE_HIJACK_POSSIBLE|MODE_SILO_RESPAWN|MODE_SILOS_SPAWN_MINIONS|MODE_ALLOW_XENO_QUICKBUILD|MODE_FORCE_CUSTOMSQUAD_UI|MODE_MUTATIONS_OBTAINABLE
 	round_type_flags2 = MODE_2_NO_ABDUCT
 	xeno_abilities_flags = ABILITY_NUCLEARWAR
-	time_between_round = 48 HOURS
+	time_between_round = 3 HOURS
 	valid_job_types = list(
 		/datum/job/terragov/command/captain = 1,
 		/datum/job/terragov/command/fieldcommander = 1,
@@ -95,12 +95,6 @@
 	priority_announce("The hive has collapsed due to lack of rulership.  Marines win!", "Orphan hivemind collapse", type = ANNOUNCEMENT_PRIORITY)
 	round_finished = MODE_INFESTATION_M_MAJOR
 
-///Returns the time left before the hivemind collapses due to being orphaned
-/datum/game_mode/infestation/nuclear_war/get_hivemind_collapse_countdown()
-	var/eta = timeleft(orphan_hive_timer) MILLISECONDS
-	return !isnull(eta) ? round(eta) : 0
-
-///Checks if the conditions for silo collapse have been met and starts/stops the countdown timer accordingly
 /datum/game_mode/infestation/nuclear_war/update_silo_death_timer(datum/hive_status/silo_owner)
 	if(!(silo_owner.hive_flags & HIVE_CAN_COLLAPSE_FROM_SILO))
 		return
@@ -132,22 +126,7 @@
 	silo_owner.xeno_message("We don't have any silos or corrupted generators! The hive will collapse if nothing is done.", "xenoannounce", 6, TRUE)
 	priority_announce("Psychic distress waves detected from the xenomorph hive, imminent hive collapse in [NUCLEAR_WAR_SILO_COLLAPSE/10] seconds. Prevent xenomorphs from laying a new silo or recorrupting generators.", "Imminent Hive Collapse Detected", type = ANNOUNCEMENT_PRIORITY)
 	siloless_hive_timer = addtimer(CALLBACK(src, PROC_REF(siloless_hive_collapse)), NUCLEAR_WAR_SILO_COLLAPSE, TIMER_STOPPABLE)
-	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_SILOLESS_COLLAPSE)
-
-///Called by [/proc/update_silo_death_timer] after [NUCLEAR_WAR_SILO_COLLAPSE] elapses to end the round
-/datum/game_mode/infestation/nuclear_war/siloless_hive_collapse()
-	if(!(round_type_flags & MODE_INFESTATION))
-		return
-	if(round_finished)
-		return
-	if(round_stage == INFESTATION_MARINE_CRASHING)
-		return
-	round_finished = MODE_INFESTATION_M_MAJOR
-
-///Returns the time left before the hive collapses due to lack of silos or corrupted generators
-/datum/game_mode/infestation/nuclear_war/get_siloless_collapse_countdown()
-	var/eta = timeleft(siloless_hive_timer) MILLISECONDS
-	return !isnull(eta) ? round(eta) : 0
+	signal_siloless_collapse()
 
 /datum/game_mode/infestation/nuclear_war/check_finished()
 	if(round_finished)

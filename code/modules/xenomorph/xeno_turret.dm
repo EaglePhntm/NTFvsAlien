@@ -14,7 +14,7 @@
 	xeno_structure_flags = IGNORE_WEED_REMOVAL|HAS_OVERLAY
 	allow_pass_flags = PASS_AIR|PASS_THROW
 	///What kind of spit it uses
-	var/datum/ammo/ammo = /datum/ammo/xeno/acid/heavy/turret
+	var/datum/ammo/ammo = /datum/ammo/xeno/acid/drop_acid/turret
 	///Range of the turret
 	var/range = 7
 	///Target of the turret
@@ -132,7 +132,7 @@
 
 	damage *= max(0, multiplier)
 	take_damage(damage, I.damtype, MELEE)
-	playsound(src, SFX_ALIEN_RESIN_BREAK, 25)
+	playsound(src, SFX_ALIEN_RESIN_BREAK, 25, FALSE, MEDIUM_SOUND_RANGE)
 
 ///Signal handler for hard del of hostile
 /obj/structure/xeno/xeno_turret/proc/unset_hostile()
@@ -172,16 +172,21 @@
 		buffer_distance = get_dist(nearby_hostile, src)
 		if(distance <= buffer_distance) //If we already found a target that's closer
 			continue
-		if(check_path(get_step_towards(src, nearby_hostile), nearby_hostile, PASS_PROJECTILE) != get_turf(nearby_hostile)) //xeno turret seems to not care about actual sight, for whatever reason
-			continue
+		var/turf/hostile_turf = get_turf(nearby_hostile)
+		if(hostile_turf.z == z)
+			if(check_path(get_step_towards(src, nearby_hostile), nearby_hostile, PASS_PROJECTILE) != hostile_turf) //xeno turret seems to not care about actual sight, for whatever reason
+				continue
+		else
+			var/turf/shot_origin = get_multiz_shot_origin(src, nearby_hostile)
+			if(!shot_origin || check_path(shot_origin, nearby_hostile, PASS_PROJECTILE) != hostile_turf)
+				continue
 		distance = buffer_distance
 		. = nearby_hostile
 
 ///Populates the target list on process
 /obj/structure/xeno/xeno_turret/proc/scan()
 	potential_hostiles.Cut()
-	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	for (var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(src, TURRET_SCAN_RANGE))
+	for (var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(src, TURRET_SCAN_RANGE, TRUE))
 		if(nearby_human.stat == DEAD)
 			continue
 		if(issamexenohive(nearby_human))
@@ -189,30 +194,18 @@
 		if(nearby_human.faction in hive?.allied_factions)
 			continue
 		potential_hostiles += nearby_human
-	for (var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(src, TURRET_SCAN_RANGE))
-		if(issamexenohive(nearby_xeno))
+	for (var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(src, TURRET_SCAN_RANGE, TRUE))
+		if(GLOB.hive_datums[hivenumber] == nearby_xeno.hive)
 			continue
 		if(nearby_xeno.stat == DEAD)
 			continue
 		potential_hostiles += nearby_xeno
-	for(var/obj/vehicle/sealed/armored/tank AS in GLOB.tank_list)
-		if(tank.z == z && get_dist(tank, src) <= TURRET_SCAN_RANGE)
-			var/list/driver_list = tank.return_drivers()
-			if(!length(driver_list))
-				continue
-			var/mob/living/carbon/human/human_occupant = driver_list[1]
-			if(human_occupant.faction in hive?.allied_factions)
-				continue
-			potential_hostiles += tank
+	var/list/connected_levels = SSmapping.get_connected_levels(z)
 	for(var/obj/vehicle/unmanned/vehicle AS in GLOB.unmanned_vehicles)
-		if(vehicle.z == z && get_dist(vehicle, src) <= TURRET_SCAN_RANGE)
-			if(vehicle.faction in hive?.allied_factions)
-				continue
+		if((vehicle.z in connected_levels) && get_dist(vehicle, src) <= TURRET_SCAN_RANGE)
 			potential_hostiles += vehicle
 	for(var/obj/vehicle/sealed/mecha/mech AS in GLOB.mechas_list)
-		if(mech.z == z && get_dist(mech, src) <= TURRET_SCAN_RANGE)
-			if(mech.faction in hive?.allied_factions)
-				continue
+		if((mech.z in connected_levels) && get_dist(mech, src) <= TURRET_SCAN_RANGE)
 			potential_hostiles += mech
 	for(var/obj/vehicle/ridden/ridden AS in GLOB.ridden_vehicles_list)
 		if(ridden.z == z && get_dist(ridden, src) <= TURRET_SCAN_RANGE)

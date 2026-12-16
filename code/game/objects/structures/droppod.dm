@@ -1,4 +1,4 @@
-GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transit, /turf/open/space, /turf/open/ground/empty, /turf/open/liquid/lava))) // Don't drop at these tiles.
+GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transit, /turf/open/space, /turf/open/ground/empty, /turf/open/liquid/lava, /turf/open/openspace))) // Don't drop at these tiles.
 GLOBAL_DATUM(droppod_reservation, /datum/turf_reservation/transit/droppod)
 
 ///Time drop pod spends in the transit z, mostly for visual flavor
@@ -174,11 +174,12 @@ GLOBAL_DATUM(droppod_reservation, /datum/turf_reservation/transit/droppod)
 ///Updates the z-level this pod drops to
 /obj/structure/droppod/proc/change_targeted_z(datum/source, new_z)
 	SIGNAL_HANDLER
-	for(var/mob/dropper AS in buckled_mobs)
-		unbuckle_mob(dropper)
 	target_z = new_z
 	target_x = 1
 	target_y = 1
+	if(length(buckled_mobs))
+		for(var/datum/action/innate/set_drop_target/action in interaction_actions)
+			action.update_targetted_z()
 
 ///returns boolean if the currently set target/optionally passed turf are valid to drop to
 /obj/structure/droppod/proc/checklanding(mob/user, optional_turf)
@@ -347,7 +348,7 @@ GLOBAL_DATUM(droppod_reservation, /datum/turf_reservation/transit/droppod)
 	var/turf/user_turf = get_turf(user)
 	deadchat_broadcast(" has landed at [AREACOORD(targetturf)][user ? " (Launched by [user][FOLLOW_OR_TURF_LINK(null, user, user_turf)])":""]!", src, src, targetturf)
 	explosion(targetturf, light_impact_range = 2, explosion_cause=user)
-	playsound(targetturf, 'sound/effects/droppod_impact.ogg', 100)
+	playsound(targetturf, 'sound/effects/droppod_impact.ogg', 100, FALSE, LOUD_SOUND_RANGE)
 	addtimer(CALLBACK(src, PROC_REF(completedrop), user), 7) //dramatic effect
 	if(explosive_entry)
 		explosion(targetturf, 0, 2, 3, 4, protect_epicenter = TRUE, smoke = TRUE, explosion_cause = "damaged pod")
@@ -609,8 +610,10 @@ GLOBAL_DATUM(droppod_reservation, /datum/turf_reservation/transit/droppod)
 	var/turf/mech_turf = stored_object ? get_turf(stored_object) : null
 	deadchat_broadcast(" has landed at [AREACOORD(targetturf)][user ? "(launched by [user][FOLLOW_OR_TURF_LINK(null, user, user_turf)])": ""][stored_object ? "(carrying [stored_object][FOLLOW_OR_TURF_LINK(null, stored_object, mech_turf)])":""]!", src, src, targetturf)
 	explosion(targetturf, 1, 2, explosion_cause=user) //A mech just dropped onto your head from orbit
-	playsound(targetturf, 'sound/effects/droppod_impact.ogg', 100)
+	playsound(targetturf, 'sound/effects/droppod_impact.ogg', 100, VERY_LOUD_SOUND_RANGE)
 	addtimer(CALLBACK(src, PROC_REF(completedrop), user), 7) //dramatic effect
+
+
 
 /datum/action/innate/launch_droppod
 	name = "Begin Launch"
@@ -626,11 +629,21 @@ GLOBAL_DATUM(droppod_reservation, /datum/turf_reservation/transit/droppod)
 	name = "Set drop pod target"
 	action_icon = 'icons/mob/actions/actions_mecha.dmi'
 	action_icon_state = "mech_zoom_off"
-	///Locks activating this action again while choosing to prevent signal shenanigan runtimes.
-	var/choosing = FALSE
+	///Map currently being polled; it can be on a different z-level than the pod's target.
+	var/atom/movable/screen/minimap/choosing_map
+	///The floor indicator and buttons shown with the map when it has z levels above or below it
+	var/datum/minimap_z_controls/z_controls
+
+/datum/action/innate/set_drop_target/New(Target)
+	. = ..()
+	z_controls = new(CALLBACK(target, TYPE_PROC_REF(/obj/structure/droppod, change_targeted_z), null))
+
+/datum/action/innate/set_drop_target/Destroy()
+	QDEL_NULL(z_controls)
+	return ..()
 
 /datum/action/innate/set_drop_target/can_use_action(silent, override_flags, selecting)
-	if(choosing)
+	if(choosing_map)
 		return FALSE
 	return ..()
 
@@ -642,25 +655,41 @@ GLOBAL_DATUM(droppod_reservation, /datum/turf_reservation/transit/droppod)
 		return
 	var/minimapflag = GLOB.faction_to_minimap_flag[owner.faction] || MINIMAP_FLAG_MARINE
 	var/atom/movable/screen/minimap/map = SSminimaps.fetch_minimap_object(pod.target_z, minimapflag)
-
+	choosing_map = map
 	owner.client.screen += map
-	choosing = TRUE
+	z_controls.show_to(owner, pod.target_z)
 	var/list/polled_coords = map.get_coords_from_click(owner)
 	owner?.client?.screen -= map
-	choosing = FALSE
+	// A z-change may have already started polling a replacement map.
+	if(choosing_map == map)
+		z_controls.hide_from(owner)
+		choosing_map = null
 	if(!polled_coords)
 		return
 	pod.set_target(polled_coords[1], polled_coords[2])
 
+///cancels a choosing operation
+/datum/action/innate/set_drop_target/proc/stop_choosing()
+	if(!choosing_map)
+		return
+	var/minimapflag = GLOB.faction_to_minimap_flag[owner.faction] || MINIMAP_FLAG_MARINE
+	var/atom/movable/screen/minimap/map = SSminimaps.fetch_minimap_object(pod.target_z, minimapflag)
+	owner?.client?.screen -= map
+	z_controls.hide_from(owner)
+	map.UnregisterSignal(owner, COMSIG_MOB_CLICKON)
+	map.stop_polling[owner] = TRUE
+	choosing_map = null
+
 /datum/action/innate/set_drop_target/remove_action(mob/M)
-	if(choosing)
-		var/obj/structure/droppod/pod = target
-		var/minimapflag = GLOB.faction_to_minimap_flag[owner.faction] || MINIMAP_FLAG_MARINE
-		var/atom/movable/screen/minimap/map = SSminimaps.fetch_minimap_object(pod.target_z, minimapflag)
-		owner.client?.screen -= map
-		map.UnregisterSignal(owner, COMSIG_MOB_CLICKON)
-		choosing = FALSE
+	stop_choosing()
 	return ..()
+
+/datum/action/innate/set_drop_target/proc/update_targetted_z()
+	set waitfor = FALSE
+	if(!choosing_map)
+		return
+	stop_choosing()
+	Activate()
 
 /obj/structure/drop_pod_launcher
 	name = "Zeus pod launch bay"

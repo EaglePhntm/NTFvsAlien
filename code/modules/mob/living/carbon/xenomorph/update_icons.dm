@@ -3,11 +3,14 @@
 	if(I)
 		//TODO THIS SHOULD USE THE API!
 		overlays += I
+		SEND_SIGNAL(src, COMSIG_CARBON_APPLY_OVERLAY, cache_index, I)
 
 /mob/living/carbon/xenomorph/remove_overlay(cache_index)
-	if(overlays_standing[cache_index])
-		overlays -= overlays_standing[cache_index]
+	var/I = overlays_standing[cache_index]
+	if(I)
+		overlays -= I
 		overlays_standing[cache_index] = null
+		SEND_SIGNAL(src, COMSIG_CARBON_REMOVE_OVERLAY, cache_index, I)
 
 /mob/living/carbon/xenomorph/proc/handle_special_state()
 	return FALSE
@@ -36,13 +39,18 @@
 				icon_state = "[xeno_caste.caste_name][is_a_rouny ? " rouny" : ""] Running"
 			else
 				icon_state = "[xeno_caste.caste_name][is_a_rouny ? " rouny" : ""] Walking"
-	update_fire() //the fire overlay depends on the xeno's stance, so we must update it.
+		update_fire() //the fire overlay depends on the xeno's stance, so we must update it.
 	update_wounds()
 	INVOKE_ASYNC(src, PROC_REF(update_xeno_gender))
 	update_snowflake_overlays()
 
 	hud_set_sunder()
 	hud_set_firestacks()
+
+/mob/living/carbon/xenomorph/set_lying_angle(new_lying)
+	. = ..()
+	if(is_on_fire())
+		update_fire()
 
 /mob/living/carbon/xenomorph/regenerate_icons()
 	..()
@@ -94,8 +102,8 @@
 /mob/living/carbon/xenomorph/update_fire()
 	if(!fire_overlay)
 		return
-	var/fire_light = min(fire_stacks * 0.2 , 3)
-	if(!on_fire)
+	var/fire_light = min(amount_burning() * 0.2 , 3)
+	if(!is_on_fire())
 		fire_light = 0
 	if(fire_light == fire_luminosity)
 		return
@@ -227,14 +235,14 @@
 
 /atom/movable/vis_obj/xeno_wounds/fire_overlay/update_icon()
 	. = ..()
-	if(!owner.on_fire || HAS_TRAIT(owner, TRAIT_BURROWED))
+	if(!owner.is_on_fire() || HAS_TRAIT(owner, TRAIT_BURROWED))
 		update_flame_light(0)
 	else
 		update_flame_light(owner.fire_luminosity)
 
 /atom/movable/vis_obj/xeno_wounds/fire_overlay/update_icon_state()
 	. = ..()
-	if(!owner.on_fire)
+	if(!owner.is_on_fire())
 		icon_state = ""
 		return
 	if(HAS_TRAIT(owner, TRAIT_BURROWED))
@@ -247,7 +255,7 @@
 
 /atom/movable/vis_obj/xeno_wounds/fire_overlay/update_overlays()
 	. = ..()
-	if(!owner.on_fire || HAS_TRAIT(owner, TRAIT_BURROWED))
+	if(!owner.is_on_fire() || HAS_TRAIT(owner, TRAIT_BURROWED))
 		return
 	. += emissive_appearance(icon, icon_state, src)
 

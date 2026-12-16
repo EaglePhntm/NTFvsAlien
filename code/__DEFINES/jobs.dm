@@ -283,3 +283,5 @@ GLOBAL_LIST_INIT(default_marine_points, list(
 #define PAYGRADE_FULL 0
 /// Short paygrade, e.g. "PFC"
 #define PAYGRADE_SHORT 1
+/// 30 hours in minutes
+#define SPROUT_MAX_MINUTES 1800

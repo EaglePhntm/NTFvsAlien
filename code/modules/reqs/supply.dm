@@ -857,6 +857,8 @@ GLOBAL_LIST_INIT(armored_guntypes, armored_init_guntypes())
 	for(var/obj/vehicle/sealed/armored/vehtype AS in typesof(/obj/vehicle/sealed/armored))
 		var/flags = vehtype::armored_flags
 
+		if(vehtype in SSticker?.mode?.vehicle_black_list)
+			continue
 		if(flags & ARMORED_PURCHASABLE_TRANSPORT)
 			if(user.skills.getRating(SKILL_LARGE_VEHICLE) < SKILL_LARGE_VEHICLE_EXPERIENCED)
 				continue

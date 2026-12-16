@@ -11,17 +11,23 @@ SUBSYSTEM_DEF(silo)
 	return SS_INIT_SUCCESS
 
 /datum/controller/subsystem/silo/fire(resumed = 0)
-	var/list/active_zs = list()
+	var/datum/job/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
+
+	var/list/z_list = list()
 	if(SSmonitor.gamestate == SHIPSIDE)
-		active_zs += SSmapping.levels_by_trait(ZTRAIT_MARINE_MAIN_SHIP)
+		z_list = SSmapping.levels_by_trait(ZTRAIT_MARINE_MAIN_SHIP)
 	else
-		active_zs += SSmapping.levels_by_trait(ZTRAIT_GROUND)
+		z_list = SSmapping.levels_by_trait(ZTRAIT_GROUND)
+
 	var/active_humans = 0
 	var/list/human_list = list()
-	for(var/active_z in active_zs)
-		human_list += GLOB.humans_by_zlevel["[active_z]"]
+	for(var/z in z_list)
+		if(!length(GLOB.humans_by_zlevel["[z]"]))
+			continue
+		human_list += GLOB.humans_by_zlevel["[z]"]
+
 	for(var/obj/vehicle/sealed/armored/tank AS in GLOB.tank_list)
-		if(!(tank.z in active_zs))
+		if(!(tank.z in z_list))
 			continue
 		if(tank.armored_flags & ARMORED_IS_WRECK)
 			continue

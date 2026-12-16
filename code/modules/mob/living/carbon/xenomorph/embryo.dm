@@ -167,7 +167,7 @@
 		log_combat(affected_mob, null, "had their embryo advance to stage [stage]")
 		var/mob/living/carbon/C = affected_mob
 		C.med_hud_set_status()
-		affected_mob.jitter(stage * 5)
+		affected_mob.adjust_jitter(stage * 5)
 	var/flags = SEXPREF_ALL
 	if(affected_mob.client)
 		flags = affected_mob?.client.prefs.sex_pref_flags

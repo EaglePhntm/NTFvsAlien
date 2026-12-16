@@ -52,10 +52,10 @@ Make your way to the cafeteria for some post-cryosleep chow, and then get equipp
 		<b>Difficulty</b>: Easy<br /><br />
 		<b>You answer to the</b> acting Squad Leader<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		Ninetails' Squad Operatives make up the bread and butter of Ninetails' fighting forces. They are fitted with the standard arsenal that the NTC offers, and they can take up a variety of roles, being a sniper, a pyrotechnician, a machinegunner, rifleman and more. They’re often high in numbers and divided into squads, but they’re the lowest ranking individuals, with a low degree of skill, not adapt to engineering or medical roles. Still, they are not limited to the arsenal they can take on the field to deal whatever threat that lurks against Terra.
+		<b>Gamemode Availability</b>: Crash, Nuclear War, Sovl War<br /><br />
+		Corporate Council's standard mercenaries of any of the involved corporations, they make the bulk of their forces. Basically hiring anyone that can hold a gun. They are fitted with the standard arsenal that the collective offers, and they can take up a variety of roles, being a sniper, a pyrotechnician, a machinegunner, rifleman and more. They’re often high in numbers and divided into squads, but they’re the lowest ranking individuals, with a low degree of skill, not adapt to engineering or medical roles. Still, they are not limited to the arsenal they can take on the field to deal whatever threat that lurks against their corporation.
 		<br /><br />
-		<b>Duty</b>: Carry out orders made by your acting Squad Leader, deal with any threats that oppose the NTC.
+		<b>Duty</b>: Carry out orders made by your acting Squad Leader, deal with any threats that oppose your corporation.
 	"}
 	minimap_icon = "private"
 
@@ -84,7 +84,7 @@ Make your way to the cafeteria for some post-cryosleep chow, and then get equipp
 /datum/job/terragov/squad/standard/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += "You are a rank-and-file operative of the NTC, and that is your strength. What you lack alone, you gain standing shoulder to shoulder with the men and women of the Nine Tailed Fox PMC. Ooh-rah!"
+	. += "You are a rank-and-file mercenary operative of one of the corporations of your choosing, What you lack alone, you gain standing shoulder to shoulder with the men and women of your PMC. Ooh-rah!"
 
 /datum/job/terragov/squad/standard/npc
 	multiple_outfits = TRUE
@@ -117,10 +117,10 @@ Make your way to the cafeteria for some post-cryosleep chow, and then get equipp
 		<b>Difficulty</b>: Easy<br /><br />
 		<b>You answer to the</b> acting Squad Leader<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		Ninetails' Squad Operatives make up the bread and butter of Ninetails' fighting forces. They are fitted with the standard arsenal that the NTC offers, and they can take up a variety of roles, being a sniper, a pyrotechnician, a machinegunner, rifleman and more. They’re often high in numbers and divided into squads, but they’re the lowest ranking individuals, with a low degree of skill, not adapt to engineering or medical roles. Still, they are not limited to the arsenal they can take on the field to deal whatever threat that lurks against Terra.
+		<b>Gamemode Availability</b>: Crash, Nuclear War, Sovl War<br /><br />
+		Corporate Council's standard mercenaries with a little bit more training on the unusual kind, while you are not a morale officer you still have extra duties to upheld.
 		<br /><br />
-		<b>Duty</b>: Carry out orders made by your acting Squad Leader, deal with any threats that oppose the NTC.
+		<b>Duty</b>: Carry out orders made by your acting Squad Leader, deal with any threats that oppose your corporation, increase morale.
 	"}
 	minimap_icon = "slut"
 
@@ -147,8 +147,7 @@ Make your way to the cafeteria for some post-cryosleep chow, and then get equipp
 /datum/job/terragov/squad/slut/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"\nYou are a rank-and-file marine of the NTC with a twist, your job is to be a marine yet also a 'trench-wive' or well, if you are a male 'trench-husband'?
-You can use some non lethal ammunition to 'tactically' do things to people, Spread those legs! Ooh-rah!"}
+	. += {"\nYou are a rank-and-file marine of the corpo council with a twist, your job is to be a marine yet also a 'trench-wive' or well, if you are a male 'trench-husband'? Spread those legs! Ooh-rah!"}
 
 //Squad Engineer
 /datum/job/terragov/squad/engineer
@@ -171,12 +170,12 @@ You can use some non lethal ammunition to 'tactically' do things to people, Spre
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>: Medium<br /><br />
-		<b>You answer to the</b> acting Squad Leader<br /><br />
-		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		A mastermind of on-field construction, often regarded as the answer on whether the FOB succeeds or not, Squad Engineers are the people who construct the Forward Operating Base (FOB) and guard whatever threat that endangers the marines. In addition to this, they are also in charge of repairing power generators on the field as well as mining drills for requisitions. They have a high degree of engineering skill, meaning they can deploy and repair barricades faster than regular marines.
-		<br /><br />
+		<b>Difficulty</b>: Medium<br />
+		<b>You answer to the</b> acting Squad Leader<br />
+		<b>Unlock Requirement</b>: Starting Role<br />
+		<b>Gamemode Availability</b>: Crash, Nuclear War, Sovl War<br />
+		A mastermind of on-field construction, often regarded as the answer on whether the FOB succeeds or not, Squad Engineers are the people who construct the Forward Operating Base (FOB), frontline defenses and repair power generators and mining drills. In addition to this, they are also responsible for operating Terragovs' artillery. They have a high degree of engineering skill, meaning they can deploy and repair barricades faster than regular marines.
+		<br />
 		<b>Duty</b>: Construct and reinforce the FOB that has been ordered by your acting Squad Leader, fix power generators and mining drills in the AO and stay on guard for any dangers that threaten your FOB.
 	"}
 	minimap_icon = "engi"
@@ -231,20 +230,20 @@ You can use some non lethal ammunition to 'tactically' do things to people, Spre
 		/datum/job/terragov/squad/engineer = SMARTIE_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>: Hard<br /><br />
-		<b>You answer to the</b> acting Squad Leader<br /><br />
-		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		Corpsman are the vital line between life and death of a marine’s life should a marine be wounded in battle, if provided they do not run away. While marines treat themselves, it is the corpsmen who will treat injuries beyond what a normal person can do. With a higher degree of medical skill compared to a normal marine, they are capable of doing medical actions faster and reviving with defibrillators will heal more on each attempt. They can also perform surgery, in an event if there are no acting medical officers onboard.
-		<br /><br />
-		<b>Duty</b>: Tend the injuries of your fellow marines or related personnel, keep them at fighting strength. Evacuate those who are incapacitated or rendered incapable of fighting due to severe wounds or larvae infections.
+		<b>Difficulty</b>: Hard<br />
+		<b>You answer to the</b> acting Squad Leader<br />
+		<b>Unlock Requirement</b>: Starting Role<br />
+		<b>Gamemode Availability</b>: Crash, Nuclear War, Sovl War<br />
+		Corpsman are the vital line between life and death of a marine’s life should a marine be wounded or they fall in battle. While marines treat themselves, it is the corpsmen who will treat injuries beyond what a normal person can do. With a higher degree of medical skill compared to a normal marine, they are capable of doing medical actions faster and reviving with defibrillators will heal more on each attempt. They can also perform surgery, in an event if there are no acting medical officers onboard.
+		<br />
+		<b>Duty</b>: Tend the injuries of your fellow marines or related personnel, keep them at fighting strength. Revive the dead and	evacuate those who are incapacitated or rendered incapable of fighting due to severe wounds or larvae infections.
 	"}
 	minimap_icon = "medic"
 
 /datum/job/terragov/squad/corpsman/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += "You must tend the wounds of your squad mates and make sure they are healthy and active. You may not be a fully-fledged doctor, but you stand between life and death when it matters."
+	. += "You must tend the wounds of your squad mates and make sure they are healthy and active. You may not be a fully-fledged doctor, but you stand between life and death when it matters, where it matters."
 
 /datum/job/terragov/squad/corpsman/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()
@@ -292,7 +291,7 @@ You can use some non lethal ammunition to 'tactically' do things to people, Spre
 		<b>You answer to the</b> acting Squad Leader<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		When it comes to heavy firepower during the early stages of an operation, NTC has provided the squad with Smartgunners. They are those who trained to operate smart weapons, built-in IFF weapons that provides covering and suppressive fire even directly behind the marines. Squad Smartgunners are best when fighting behind marines, as they can act as shields or during a hectic crossfire.
+		When it comes to heavy firepower during the early stages of an operation, Your corporation have provided the squad with Smartgunners. They are those who trained to operate smart weapons, built-in IFF weapons that provides covering and suppressive fire even directly behind the marines. Squad Smartgunners are best when fighting behind marines, as they can act as shields or during a hectic crossfire.
 		<br /><br />
 		<b>Duty</b>: Be the backline of your pointmen, provide heavy weapons support with your smart weapon.
 	"}
@@ -352,7 +351,7 @@ You can use some non lethal ammunition to 'tactically' do things to people, Spre
 /datum/job/terragov/squad/specialist/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += "You are one of the few chosen, extensively trained operatives that are usually sent out on solo stealth missions. Trained to use special equipment and perform masterful CQC. You are somewhat versatile and can serve a variety of roles."
+	. += "You are one of the few gifted, extensively trained operatives that are usually sent out on important solo missions. Trained to use special equipment and perform masterful CQC. You are somewhat versatile and can serve a variety of roles. However you are also equally valuable to your squad, and you should be careful not to get yourself killed. You are a spec-ops, and you are expected to perform like one."
 
 /datum/job/terragov/squad/specialist/after_spawn(mob/living/carbon/C, mob/user, latejoin = FALSE)
 	. = ..()
@@ -400,20 +399,20 @@ You can use some non lethal ammunition to 'tactically' do things to people, Spre
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	html_description = {"
-		<b>Difficulty</b>: Hard<br /><br />
-		<b>You answer to the</b> acting Command Staff<br /><br />
-		<b>Unlock Requirement</b>: 3 hours playtime (any role)<br /><br />
-		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		Squad Leaders are basically the boss of any able-bodied squad. Though while they are not trained compared to engineers, corpsmen and smartgunners, they are (usually) capable of leading the squad. They have access to command assets such as a ship railgun, orbital bombardment as examples.
-		<br /><br />
-		<b>Duty</b>: Be a responsible leader of your squad, make sure your squad communicates frequently all the time and ensure they are working together for the task at hand. Stay safe, as you’re a valuable leader.
+		<b>Difficulty</b>: Hard<br />
+		<b>You answer to the</b> acting Command Staff<br />
+		<b>Unlock Requirement</b>: 3 hours playtime (any role)<br />
+		<b>Gamemode Availability</b>: Crash, Nuclear War, Sovl War<br />
+		Squad Leaders are basically the boss of any able-bodied squad. Though while they are not trained compared to engineers, corpsmen and smartgunners, they are (usually) capable of leading the squad. They have access to command assets such as a ship railgun, orbital bombardment and announcements.
+		<br />
+		<b>Duty</b>: Be a responsible leader of your squad, make sure your squad communicates frequently and ensure they are working together for the task at hand. Use Fire Support such as the Orbital Railgun and Orbital Bombardment. Stay safe, as you’re a valuable leader.
 	"}
 	minimap_icon = "leader"
 
 /datum/job/terragov/squad/leader/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += "You are responsible for the men and women of your squad. Make sure they are on task, working together, and communicating. You are also in charge of communicating with command and letting them know about the situation first hand. Keep out of harm's way."
+	. += "You are responsible for the men and women of your squad. Make sure they are on task, working together, and communicating. You are also in charge of fulfilling wishes of command and letting them know about the situation first hand. Keep out of harm's way."
 
 /datum/job/terragov/squad/leader/after_spawn(mob/living/carbon/C, mob/user, latejoin = FALSE)
 	. = ..()
@@ -519,3 +518,7 @@ You can use some non lethal ammunition to 'tactically' do things to people, Spre
 		if(60001 to INFINITY)
 			new_human.wear_id.paygrade = "E8E"
 
+/datum/job/terragov/security/security_officer/get_spawn_message_information(mob/M)
+	. = ..()
+	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
+	. += "You were either an officer of Phantom City Justice Force or formerly an operative, you are trained to act as a Military Police Officer, and you are expected to maintain order among the personnel. You are also expected to assist the FC in any way possible, and to follow their orders."

@@ -75,9 +75,11 @@
 
 	ability_cost = 100
 	cooldown_duration = 20 SECONDS
-	target_flags = ABILITY_MOB_TARGET
+	target_flags = ABILITY_HUMAN_TARGET
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_DEFILE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_DEFILE_SELECT,
 	)
 
 /datum/action/ability/activable/xeno/defile/on_cooldown_finish()
@@ -115,7 +117,7 @@
 	add_cooldown()
 	xeno_owner.face_atom(living_target)
 	xeno_owner.do_attack_animation(living_target)
-	playsound(living_target, 'sound/effects/spray3.ogg', 15, TRUE)
+	playsound(living_target, 'sound/effects/spray3.ogg', 15, TRUE, SHORT_SOUND_RANGE)
 	playsound(living_target, pick('sound/voice/alien/drool1.ogg', 'sound/voice/alien/drool2.ogg'), 15, 1)
 	to_chat(xeno_owner, span_xenodanger("Our stinger successfully discharges accelerant into our victim."))
 	to_chat(living_target, span_danger("You feel horrible pain as something sharp forcibly pierces your thorax."))
@@ -176,7 +178,7 @@
 
 	ability_cost = 200
 	cooldown_duration = 40 SECONDS
-	keybind_flags = ABILITY_KEYBIND_USE_ABILITY|ABILITY_IGNORE_SELECTED_ABILITY
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_EMIT_NEUROGAS,
 	)
@@ -268,7 +270,7 @@
 		toggle_particles(FALSE)
 		return
 	var/turf/T = get_turf(xeno_owner)
-	playsound(T, 'sound/effects/smoke.ogg', 25)
+	playsound(T, 'sound/effects/smoke.ogg', 25, FALSE, MEDIUM_SOUND_RANGE)
 	if(time_left > 1)
 		emitted_gas.set_up(radius, T)
 	else //last emission is larger
@@ -450,7 +452,6 @@
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_REAGENT_SLASH,
 	)
-	target_flags = ABILITY_MOB_TARGET
 	/// How many remaining reagent slashes does this xenomorph have?
 	var/reagent_slash_count = 0
 	/// How much units is injected on slash?
@@ -508,7 +509,7 @@
 	var/mob/living/carbon/carbon_target = target
 
 	carbon_target.reagents.add_reagent(reagent_slash_reagent, reagent_slash_amount)
-	playsound(carbon_target, 'sound/effects/spray3.ogg', 15, TRUE)
+	playsound(carbon_target, 'sound/effects/spray3.ogg', 15, TRUE, SHORT_SOUND_RANGE)
 	xeno_owner.visible_message(carbon_target, span_danger("[carbon_target] is pricked by [xeno_owner]'s spines!"))
 
 	GLOB.round_statistics.defiler_reagent_slashes++ //Statistics
@@ -556,8 +557,11 @@
 
 	cooldown_duration = 20 SECONDS
 	ability_cost = 175
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
+	target_flags = ABILITY_HUMAN_TARGET
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_TENTACLE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_TENTACLE_SELECT,
 	)
 	///reference to beam tentacle
 	var/datum/beam/tentacle
@@ -588,18 +592,23 @@
 		return TRUE
 	if(get_dist(current, target_turf) > TENTACLE_ABILITY_RANGE)
 		return FALSE
+	if(current.z != target_turf.z)
+		current = locate(current.x, current.y, target_turf.z)
 	current = get_step_towards(current, target_turf)
-	while((current != target_turf))
+
+	var/step_count = 0
+	while((current != target_turf) && step_count <= TENTACLE_ABILITY_RANGE)
 		if(current.density)
 			if(!silent)
 				target.balloon_alert(owner, "can't reach!")
 			return FALSE
+		step_count ++
 		current = get_step_towards(current, target_turf)
 
 
 /datum/action/ability/activable/xeno/tentacle/use_ability(atom/movable/target)
 	var/atom/movable/tentacle_end/tentacle_end = new (get_turf(owner))
-	tentacle = owner.beam(tentacle_end,"curse0",'icons/effects/beam.dmi')
+	tentacle = owner.beam(tentacle_end, icon_state = "curse0")
 	RegisterSignals(tentacle_end, list(COMSIG_MOVABLE_POST_THROW, COMSIG_MOVABLE_IMPACT), PROC_REF(finish_grab))
 	tentacle_end.throw_at(target, TENTACLE_ABILITY_RANGE * 1.5, 3, owner, FALSE) //Too hard to hit if just TENTACLE_ABILITY_RANGE
 	succeed_activate()
@@ -614,7 +623,7 @@
 		owner.balloon_alert(owner, "grab failed!")
 		clear_cooldown()
 		return
-	tentacle = owner.beam(target, "curse0",'icons/effects/beam.dmi')
+	tentacle = owner.beam(target, icon_state = "curse0")
 	playsound(target, 'sound/effects/blobattack.ogg', 40, 1)
 	to_chat(owner, span_warning("We grab [target] with a tentacle!"))
 	target.balloon_alert_to_viewers("grabbed!")

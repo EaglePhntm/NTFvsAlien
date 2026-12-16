@@ -112,7 +112,7 @@
 		span_xenonotice("We regurgitate a pulsating node and plant it on the ground!"), null, 5)
 	new weed_type(T, xeno_owner.hivenumber)
 	last_weeded_turf = T
-	playsound(T, SFX_ALIEN_RESIN_BUILD, 25)
+	playsound(T, SFX_ALIEN_RESIN_BUILD, 25, FALSE, MEDIUM_SOUND_RANGE)
 	GLOB.round_statistics.weeds_planted++
 	SSblackbox.record_feedback("tally", "round_statistics", 1, "weeds_planted")
 	if(owner.client)
@@ -159,19 +159,19 @@
 		auto_weeding = FALSE
 		to_chat(owner, span_xenonotice("We will no longer automatically plant weeds."))
 		return
-	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(weed_on_move))
+	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(on_move))
 	RegisterSignal(owner, COMSIG_MOB_DEATH, PROC_REF(toggle_auto_weeding))
 	auto_weeding = TRUE
 	to_chat(owner, span_xenonotice("We will now automatically plant weeds."))
 
 ///Used for performing automatic weeding
-/datum/action/ability/activable/xeno/plant_weeds/proc/weed_on_move(datum/source)
+/datum/action/ability/activable/xeno/plant_weeds/on_move(atom/source, atom/old_loc, move_dir, forced)
 	var/mob/living/carbon/xenomorph/xeno_owner = owner
 	if(xeno_owner.loc_weeds_type)
 		return
 	if(get_dist(owner, last_weeded_turf) < AUTO_WEEDING_MIN_DIST)
 		return
-	if(!can_use_ability(xeno_owner.loc, TRUE, ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_ability(xeno_owner.loc, TRUE))
 		return
 	plant_weeds(owner)
 
@@ -193,7 +193,7 @@
 	return TRUE
 
 /datum/action/ability/activable/xeno/plant_weeds/ai_should_use(target)
-	if(!can_use_action(override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_action())
 		return FALSE
 	var/mob/living/carbon/xenomorph/owner_xeno = owner
 	if(owner_xeno.loc_weeds_type)
@@ -448,7 +448,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		xeno_owner.visible_message(span_xenowarning("\The [xeno_owner] regurgitates a thick substance and shapes it into \a [initial(AM.name)]!"), \
 		span_xenonotice("We regurgitate some resin and shape it into \a [initial(AM.name)]."), null, 5)
 	if(sound)
-		playsound(get_turf(owner), sound, 25)
+		playsound(get_turf(owner), sound, 25, FALSE, MEDIUM_SOUND_RANGE)
 	if(new_resin)
 		if(CHECK_BITFIELD(weed_flags, WEED_USES_PLASMA))
 			add_cooldown(SSmonitor.gamestate == SHUTTERS_CLOSED ? get_cooldown()/2 : get_cooldown())
@@ -515,7 +515,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	QDEL_NULL(xeno_owner.current_aura)
 	xeno_owner.current_aura = SSaura.add_emitter(xeno_owner, phero_choice, 6 + (xeno_owner.xeno_caste.aura_strength * 2) + bonus_flat_range, xeno_owner.xeno_caste.aura_strength + bonus_flat_strength, -1, xeno_owner.faction, xeno_owner.get_xeno_hivenumber())
 	xeno_owner.balloon_alert(xeno_owner, "[lowertext(phero_choice)]")
-	playsound(xeno_owner.loc, SFX_ALIEN_DROOL, 25)
+	playsound(xeno_owner.loc, SFX_ALIEN_DROOL, 25, FALSE, MEDIUM_SOUND_RANGE)
 
 	var/datum/hive_status/hive = xeno_owner.get_hive()
 	if(hive.living_xeno_ruler == xeno_owner)
@@ -584,10 +584,12 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	var/plasma_transfer_amount = PLASMA_TRANSFER_AMOUNT
 	var/transfer_delay = 2 SECONDS
 	var/max_range = 2
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_TRANSFER_PLASMA,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_TRANSFER_PLASMA_SELECT,
 	)
-	target_flags = ABILITY_MOB_TARGET
+	target_flags = ABILITY_XENO_TARGET
 
 /datum/action/ability/activable/xeno/transfer_plasma/can_use_ability(atom/A, silent = FALSE, override_flags)
 	. = ..()
@@ -623,7 +625,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	to_chat(xeno_owner, span_notice("We start focusing our plasma towards [target]."))
 	new /obj/effect/temp_visual/transfer_plasma(get_turf(xeno_owner)) //Cool SFX that confirms our source and our target
 	new /obj/effect/temp_visual/transfer_plasma(get_turf(target)) //Cool SFX that confirms our source and our target
-	playsound(xeno_owner, SFX_ALIEN_DROOL, 25)
+	playsound(xeno_owner, SFX_ALIEN_DROOL, 25, FALSE, MEDIUM_SOUND_RANGE)
 
 	xeno_owner.face_atom(target) //Face our target so we don't look silly
 
@@ -633,7 +635,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(!can_use_ability(A))
 		return fail_activate()
 
-	target.beam(xeno_owner,"drain_life", time = 1 SECONDS, maxdistance = 10) //visual SFX
+	target.beam(xeno_owner, icon_state = "drain_life", time = 1 SECONDS, max_distance = 10, override_origin_pixel_x = 0, override_target_pixel_x = 0) //visual SFX
 	target.add_filter(TRANSFER_PLASMA_OUTLINE, 3, outline_filter(1, COLOR_STRONG_MAGENTA))
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/datum, remove_filter), TRANSFER_PLASMA_OUTLINE), 1 SECONDS) //Failsafe blur removal
 
@@ -658,7 +660,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		target.AdjustParalyzed(-6 SECONDS)
 		to_chat(target, span_notice("Your body tenses as alien plasma restores some of your stamina."))
 	to_chat(xeno_owner, span_xenodanger("We have transferred [amount] units of plasma to [target]. We now have [xeno_owner.plasma_stored]/[xeno_owner.xeno_caste.plasma_max]."))
-	playsound(xeno_owner, SFX_ALIEN_DROOL, 25)
+	playsound(xeno_owner, SFX_ALIEN_DROOL, 25, FALSE, MEDIUM_SOUND_RANGE)
 
 //A continuous beam version
 /datum/action/ability/activable/xeno/transfer_plasma/beam
@@ -697,14 +699,14 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	to_chat(xeno_owner, span_notice("We start focusing our plasma towards [transfer_target]."))
 	new /obj/effect/temp_visual/transfer_plasma(get_turf(xeno_owner)) //Cool SFX that confirms our source and our transfer_target
 	new /obj/effect/temp_visual/transfer_plasma(get_turf(transfer_target)) //Cool SFX that confirms our source and our transfer_target
-	playsound(xeno_owner, SFX_ALIEN_DROOL, 25)
+	playsound(xeno_owner, SFX_ALIEN_DROOL, 25, FALSE, MEDIUM_SOUND_RANGE)
 
 	xeno_owner.face_atom(transfer_target) //Face our transfer_target so we don't look silly
 
 	if(!do_after(xeno_owner, transfer_delay, IGNORE_LOC_CHANGE, null, BUSY_ICON_FRIENDLY, extra_checks = CALLBACK(src, PROC_REF(usage_check), transfer_target)))
 		return fail_activate()
 
-	beam_holder = transfer_target.beam(xeno_owner,"drain_life", maxdistance = 10) //visual SFX
+	beam_holder = transfer_target.beam(xeno_owner, icon_state = "drain_life", max_distance = 10, override_origin_pixel_x = 0, override_target_pixel_x = 0) //visual SFX
 	transfer_target.add_filter(TRANSFER_PLASMA_OUTLINE, 3, outline_filter(1, COLOR_STRONG_MAGENTA))
 	cycle_plasma()
 
@@ -743,7 +745,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 /datum/action/ability/activable/xeno/transfer_plasma/beam/proc/finish_cycle()
 	transfer_target.remove_filter(TRANSFER_PLASMA_OUTLINE)
 	QDEL_NULL(beam_holder)
-	playsound(xeno_owner, SFX_ALIEN_DROOL, 25)
+	playsound(xeno_owner, SFX_ALIEN_DROOL, 25, FALSE, MEDIUM_SOUND_RANGE)
 	transfer_target = null
 	cycle_timer = null
 
@@ -827,7 +829,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		log_combat(xeno_owner, A, "spat on", addition="with corrosive acid")
 	xeno_owner.visible_message(span_xenowarning("\The [xeno_owner] vomits globs of vile stuff all over \the [A]. It begins to sizzle and melt under the bubbling mess of acid!"), \
 	span_xenowarning("We vomit globs of vile stuff all over \the [A]. It begins to sizzle and melt under the bubbling mess of acid!"), null, 5)
-	playsound(xeno_owner.loc, "sound/bullets/acid_impact1.ogg", 25)
+	playsound(xeno_owner.loc, "sound/bullets/acid_impact1.ogg", 25, FALSE, MEDIUM_SOUND_RANGE)
 	if(owner.client)
 		var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
 		personal_statistics.acid_applied++
@@ -845,8 +847,10 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 
 
 /datum/action/ability/activable/xeno/spray_acid
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_SPRAY_ACID,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_SPRAY_ACID_SELECT,
 	)
 	use_state_flags = ABILITY_USE_BUCKLED
 	action_icon_state = "spray_acid"
@@ -959,7 +963,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 /datum/action/ability/activable/xeno/xeno_spit/use_ability(atom/A)
 	if(owner.client) //If its not an ai it will register to listen for clicks instead of use this proc. We want to call start_fire from here only if the owner is an ai.
 		return
-	start_fire(object = A, can_use_ability_flags = ABILITY_IGNORE_SELECTED_ABILITY)
+	start_fire(object = A)
 
 ///Starts the xeno firing.
 /datum/action/ability/activable/xeno/xeno_spit/proc/start_fire(datum/source, atom/object, turf/location, control, params, can_use_ability_flags)
@@ -992,7 +996,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 /datum/action/ability/activable/xeno/xeno_spit/proc/fire()
 	var/turf/current_turf = get_turf(owner)
 	var/sound_to_play = pick(1, 2) == 1 ? 'sound/voice/alien/spitacid.ogg' : 'sound/voice/alien/spitacid2.ogg'
-	playsound(xeno_owner.loc, sound_to_play, 25, 1)
+	playsound(xeno_owner.loc, sound_to_play, 25, 1, MEDIUM_SOUND_RANGE)
 
 	var/atom/movable/projectile/newspit = new /atom/movable/projectile(current_turf)
 	ability_cost = xeno_owner.ammo.spit_cost
@@ -1046,6 +1050,8 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(!iscarbon(target))
 		return FALSE
 	if(get_dist(target, owner) > 6)
+		return FALSE
+	if(!can_use_ability(target))
 		return FALSE
 	if(!line_of_sight(owner, target))
 		return FALSE
@@ -1103,10 +1109,12 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	desc = "A channeled melee attack that injects the target with neurotoxin over a few seconds, temporarily stunning them."
 	cooldown_duration = 12 SECONDS
 	ability_cost = 150
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_NEUROTOX_STING,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_NEUROTOX_STING_SELECT,
 	)
-	target_flags = ABILITY_MOB_TARGET
+	target_flags = ABILITY_HUMAN_TARGET
 	use_state_flags = ABILITY_USE_BUCKLED
 	/// Whatever our victim is injected with.
 	var/sting_chemical = /datum/reagent/toxin/xeno_neurotoxin
@@ -1171,6 +1179,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	cooldown_duration = 25 SECONDS
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_OZELOMELYN_STING,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_OZELOMELYN_STING_SELECT,
 	)
 	ability_cost = 100
 	sting_chemical = /datum/reagent/toxin/xeno_ozelomelyn
@@ -1277,7 +1286,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	else
 		advanced_plant_egg(current_turf, xeno, user)
 
-	playsound(current_turf, 'sound/effects/splat.ogg', 15, 1)
+	playsound(current_turf, 'sound/effects/splat.ogg', 15, 1, SHORT_SOUND_RANGE)
 
 	succeed_activate()
 	add_cooldown()
@@ -1390,10 +1399,13 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	desc = "Drain the victim of its life force to gain larva and psych points"
 	ability_cost = 50
 	use_state_flags = ABILITY_USE_STAGGERED|ABILITY_USE_FORTIFIED|ABILITY_USE_CRESTED //can't use while staggered, defender fortified or crest down
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_HEADBITE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_HEADBITE_SELECT,
 	)
 	gamemode_flags = ABILITY_ALL_GAMEMODE
+	target_flags = ABILITY_HUMAN_TARGET
 	///How much larva points it gives (10 points for one larva in NW)
 	var/larva_point_reward = 1
 	var/drain_time = 5 SECONDS
@@ -1413,7 +1425,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		return FALSE
 	if(!xeno_owner.Adjacent(victim)) //checks if owner next to target
 		return FALSE
-	if(xeno_owner.on_fire)
+	if(xeno_owner.is_on_fire())
 		if(!silent)
 			to_chat(xeno_owner, span_warning("We're too busy being on fire to do this!"))
 		return FALSE
@@ -1452,6 +1464,8 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 			to_chat(xeno_owner, span_warning("We cannot psydrain our allies!"))
 		return FALSE
 
+/datum/action/ability/activable/xeno/psydrain/use_ability(mob/M)
+	var/mob/living/carbon/victim = M
 	xeno_owner.face_atom(victim) //Face towards the target so we don't look silly
 	xeno_owner.visible_message(span_xenowarning("\The [xeno_owner] begins opening its mouth and extending a second jaw towards \the [victim]."), \
 	span_danger("We slowly drain \the [victim]'s life force!"), null, 20)
@@ -1467,11 +1481,12 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		xeno_owner.stop_sound_channel(channel)
 		return FALSE
 	xeno_owner.stop_sound_channel(channel)
-	succeed_activate() //dew it
 
 	if(HAS_TRAIT(victim, TRAIT_PSY_DRAINED) || victim.getCloneLoss() >= 20)
 		to_chat(xeno_owner, span_warning("Someone drained the life force of our victim before we could do it!"))
 		return fail_activate()
+
+	succeed_activate() //dew it
 
 	playsound(xeno_owner, 'sound/magic/end_of_psy_drain.ogg', 40)
 
@@ -1610,9 +1625,12 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	action_icon_state = "regurgitate"
 	desc = "Devour your victim to cocoon it in your belly. This cocoon will automatically be ejected later, and while the marine inside it still has life force it will give psychic points."
 	use_state_flags = ABILITY_USE_STAGGERED|ABILITY_USE_FORTIFIED|ABILITY_USE_CRESTED //can't use while staggered, defender fortified or crest down
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_REGURGITATE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_REGURGITATE_SELECT,
 	)
+	target_flags = ABILITY_HUMAN_TARGET
 	ability_cost = 100
 	gamemode_flags = ABILITY_ALL_GAMEMODE
 	///In how much time the cocoon will be ejected
@@ -1652,13 +1670,10 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		if(!silent)
 			to_chat(owner, span_warning("[victim] is buckled to something."))
 		return FALSE
+			to_chat(xeno_owner, span_warning("We're too busy being on fire to do this!"))
 	if(victim.getCloneLoss() >= 20) // So xenomorphs don't spam it on people
 		if(!silent)
 			to_chat(xeno_owner, span_warning("We can't cacoon something thats lifeforce is already weak."))
-		return FALSE
-	if(xeno_owner.on_fire)
-		if(!silent)
-			to_chat(xeno_owner, span_warning("We're too busy being on fire to do this!"))
 		return FALSE
 	if(xeno_owner.eaten_mob) //Only one thing in the stomach at a time, please
 		if(!silent)
@@ -1902,96 +1917,25 @@ GLOBAL_LIST_INIT(pattern_images_list, list(
 		starty = starty + 1
 	return turfs
 
-///XRF STUFF
+// ***************************************
+// *********** Xeno Warnings
+// ***************************************
+/obj/effect/temp_visual/xeno_warning
+	icon = 'icons/xeno/Effects.dmi'
+	icon_state = "generic_warning"
+	layer = BELOW_MOB_LAYER
 
-/datum/action/ability/xeno_action/create_edible_jelly
-	name = "Create Edible Jelly"
-	action_icon = 'ntf_modular/icons/Xeno/actions/general.dmi'
-	action_icon_state = "edible_biomass"
-	desc = "Create edible jelly for hosts."
-	ability_cost = 50
-	cooldown_duration = 15 SECONDS
-	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_CREATE_EDIBLE_JELLY,
-	)
-
-/datum/action/ability/xeno_action/create_edible_jelly/can_use_action(silent = FALSE, override_flags)
+/obj/effect/temp_visual/xeno_warning/Initialize(mapload, _duration = 0.5 SECONDS, _color = COLOR_VIOLET)
 	. = ..()
-	if(!.)
-		return
-	if(owner.l_hand || owner.r_hand)
-		if(!silent)
-			owner.balloon_alert(owner, "Cannot create jelly, need empty hands")
-		return FALSE
+	duration = _duration
+	color = _color
+	animate(src, time = duration - 0.5 SECONDS)
+	animate(alpha = 0, time = 0.5 SECONDS, easing = CIRCULAR_EASING|EASE_OUT)
+	notify_ai_hazard()
 
-/datum/action/ability/xeno_action/create_edible_jelly/action_activate()
-	var/obj/item/reagent_containers/food/snacks/nutrient_jelly/jelly = new(owner.loc, owner.get_xeno_hivenumber())
-
-	var/datum/preferences/prefs = owner.client.prefs
-
-	if(prefs?.xeno_edible_jelly_name)
-		jelly.name = owner.client.prefs.xeno_edible_jelly_name
-
-	// Change the colors on our greyscale
-	var/jellyhex = "#[num2hex(prefs.r_jelly, 2)][num2hex(prefs.g_jelly, 2)][num2hex(prefs.b_jelly, 2)]"
-	jelly.set_greyscale_colors(jellyhex)
-	jelly.update_icon()
-
-	// Fallback chromatic sprite
-	// action_icon_state = "edible_biomass"
-
-	if(prefs?.xeno_edible_jelly_desc)
-		jelly.desc = prefs.xeno_edible_jelly_desc
-
-
-	if(prefs?.xeno_edible_jelly_flavors)
-
-		jelly.tastes =  new /list(0)
-
-		// Split the player's tastes lists into individual string with the use of commas
-		var/newFlaves[] = splittext(prefs.xeno_edible_jelly_flavors, ",")
-
-		// Iterating through those individual flavors to add them to our list'n such.
-		for(var/flavor in newFlaves)
-			flavor = trim(flavor, 256) // Remove whitespace
-
-			// Associative list, so in the index that's defined by each flavor's name.
-			// Makes each flavor's strength equal to the length of newFlaves to ensure they're tasted.
-			jelly.tastes[flavor] = newFlaves.len
-
-		// Refresh the individual reagents taste values to agree. Coding this was painful.
-		jelly.refresh_taste()
-
-	jelly.hivenumber = owner.get_xeno_hivenumber()
-	owner.put_in_hands(jelly)
-	to_chat(owner, span_xenonotice("We secrete a gelatinous mash of nutrients.")) // Yummy... :drool:
-	add_cooldown()
-	succeed_activate()
-
-
-// Cannot guarantee whether living or dead, human or xeno since the preeview button can be clicked from anywhere.
-/mob/proc/edible_jelly_preview(type)
-	var/obj/item/reagent_containers/food/snacks/nutrient_jelly/jelly = new()
-
-	if(client.prefs?.xeno_edible_jelly_flavors)
-
-		jelly.tastes =  new /list(0)
-
-		// Split the player's tastes lists into individual string with the use of commas
-		var/newFlaves[] = splittext(client.prefs.xeno_edible_jelly_flavors, ",")
-
-		// Iterating through those individual flavors to add them to our list'n such.
-		for(var/flavor in newFlaves)
-			flavor = trim(flavor, 256) // Remove whitespace
-
-			// Associative list, so in the index that's defined by each flavor's name.
-			// Makes each flavor's strength equal to the length of newFlaves to ensure they're tasted.
-			jelly.tastes[flavor] = newFlaves.len
-
-		// Refresh the individual reagents taste values to agree. Coding this was painful.
-		jelly.refresh_taste()
-
-	jelly.view_taste_message(src, type)
-
-	// Clean up after ourselves.
-	qdel(jelly)
+/// Warns nearby players, in any way or form, of an incoming ability and the range it will affect.
+/proc/xeno_warning(list/turf/target_turfs, duration, color)
+	if(!length(target_turfs))
+		CRASH("do_warning([length(target_turfs)]): improper argument")
+	for(var/turf/target_turf AS in target_turfs)
+		new /obj/effect/temp_visual/xeno_warning(target_turf, duration, color)

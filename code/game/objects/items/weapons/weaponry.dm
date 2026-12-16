@@ -12,6 +12,7 @@
 /obj/item/weapon/banhammer/attack(mob/M as mob, mob/user as mob)
 	to_chat(M, "<font color='red'><b> You have been banned FOR NO REISIN by [user]<b></font>")
 	to_chat(user, "<font color='red'> You have <b>BANNED</b> [M]</font>")
+	playsound(loc, 'sound/effects/adminhelp.ogg', 20)
 
 /obj/item/weapon/banhammer/suicide_act(mob/user)
 	user.visible_message(span_danger("[user] is hitting [p_them()]self with the [name]! It looks like [user.p_theyre()] trying to ban [p_them()]self from life."))
@@ -62,11 +63,11 @@
 
 /obj/item/weapon/baseballbat/equipped(mob/user, slot)
 	. = ..()
-	user.AddComponent(/datum/component/throw_parry, null, TRUE, src)
+	user.AddComponentFrom("[REF(src)]", /datum/component/throw_parry, TRUE, src)
 
 /obj/item/weapon/baseballbat/dropped(mob/user)
 	. = ..()
-	user.remove_component(/datum/component/throw_parry)
+	user.RemoveComponentSource("[REF(src)]", /datum/component/throw_parry)
 
 /obj/item/weapon/baseballbat/on_parry_throw(atom/reflector, atom/movable/thrown)
 	reflector.visible_message(span_warning("[reflector] smashes [thrown] with [src]!"))
@@ -88,6 +89,7 @@
 	worn_icon_state = null
 	hitsound = null
 	w_class = WEIGHT_CLASS_TINY
+	item_flags = ITEM_ACTIVATABLE
 	force = 8
 	sharp = 0
 	edge = 0
@@ -102,28 +104,32 @@
 	AddElement(/datum/element/scalping)
 	AddElement(/datum/element/shrapnel_removal, 15 SECONDS)
 
-/obj/item/weapon/butterfly/attack_self(mob/user)
-	active = !active
+/obj/item/weapon/butterfly/update_icon_state()
+	if(active)
+		icon_state = "butterflyknife_open"
+	else
+		icon_state = initial(icon_state)
+
+/obj/item/weapon/butterfly/toggle_active(new_state, mob/user)
+	. = ..()
 	if(active)
 		to_chat(user, span_notice("You flip out your [src]."))
-		playsound(user, 'sound/weapons/flipblade.ogg', 15, 1)
+		playsound(user, 'sound/weapons/flipblade.ogg', 15, 1, SHORT_SOUND_RANGE)
 		force = 15
 		throwforce = 12
 		edge = TRUE
 		sharp = IS_SHARP_ITEM_ACCURATE
 		hitsound = 'sound/weapons/bladeslice.ogg'
-		icon_state += "_open"
 		w_class = WEIGHT_CLASS_NORMAL
 		attack_verb = list("attacks", "slashes", "stabs", "slices", "tears", "rips", "dices", "cuts")
-		return
-	to_chat(user, span_notice("The [src] can now be concealed."))
-	force = initial(force)
-	edge = FALSE
-	sharp = IS_NOT_SHARP_ITEM
-	hitsound = initial(hitsound)
-	icon_state = initial(icon_state)
-	w_class = initial(w_class)
-	attack_verb = initial(attack_verb)
+	else
+		to_chat(user, span_notice("The [src] can now be concealed."))
+		force = initial(force)
+		edge = FALSE
+		sharp = IS_NOT_SHARP_ITEM
+		hitsound = initial(hitsound)
+		w_class = initial(w_class)
+		attack_verb = initial(attack_verb)
 
 /obj/item/weapon/butterfly/switchblade
 	name = "switchblade"

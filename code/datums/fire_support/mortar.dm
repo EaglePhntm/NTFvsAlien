@@ -68,7 +68,7 @@
 /datum/fire_support/mortar/smoke/do_impact(turf/target_turf)
 	var/datum/effect_system/smoke_spread/smoke = new smoketype()
 	playsound(target_turf, SFX_EXPLOSION_SMALL, 50)
-	playsound(target_turf, 'sound/effects/smoke_bomb.ogg', 25, TRUE)
+	playsound(target_turf, 'sound/effects/smoke_bomb.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,target_turf))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
 			continue

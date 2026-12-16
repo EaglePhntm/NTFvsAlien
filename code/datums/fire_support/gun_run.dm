@@ -28,7 +28,7 @@
 ///Takes the top 3 turfs and miniguns them, then repeats until none left
 /datum/fire_support/gau/proc/strafe_turfs(list/strafelist)
 	var/turf/strafed
-	playsound(strafelist[1], 'sound/weapons/gauimpact.ogg', 40, 1, 20, falloff = 3)
+	playsound(strafelist[1], 'sound/weapons/gauimpact.ogg', 40, TRUE, LOUD_SOUND_RANGE, 3)
 	for(var/i=1 to 3)
 		strafed = strafelist[1]
 		strafelist -= strafed
@@ -38,9 +38,13 @@
 	if(length(strafelist))
 		addtimer(CALLBACK(src, PROC_REF(strafe_turfs), strafelist), 0.2 SECONDS)
 
-/datum/fire_support/gau/unlimited
-	fire_support_type = FIRESUPPORT_TYPE_GUN_UNLIMITED
-	uses = -1
+/datum/fire_support/gau/standard
+	fire_support_type = FIRESUPPORT_TYPE_GUN_STANDARD
+	fire_support_flags = FIRESUPPORT_AVAILABLE|FIRESUPPORT_ROUNDSTART
+	cooldown_duration = 20 SECONDS
+	uses = 12
+	purchase_cost = 20
+	description = "A gun run using 30mm cannons. Capable of strafing large areas for respectable damage. The cheap and cheerful munition of choice for over 150 years among the TGMC."
 
 /datum/fire_support/laser
 	name = "Laser run"
@@ -50,6 +54,8 @@
 	icon_state = "cas_laser"
 	initiate_chat_message = "TARGET ACQUIRED LASER RUN INBOUND."
 	initiate_screen_message = "Target received, laser run inbound."
+	///damage done to mobs
+	var/mob_damage = 100
 
 /datum/fire_support/laser/do_impact(turf/target_turf)
 	var/turf/start_turf = locate(clamp(target_turf.x + rand(-3, 3), 1, world.maxx), clamp(target_turf.y - 6, 1, world.maxy), target_turf.z)
@@ -61,24 +67,20 @@
 ///lases each turf in the line one by one
 /datum/fire_support/laser/proc/strafe_turfs(list/strafelist)
 	var/turf/strafed = strafelist[1]
-	playsound(strafed, 'sound/effects/pred_vision.ogg', 30, 1)
-	for(var/target in strafed)
-		if(isliving(target))
-			var/mob/living/living_target = target
-			living_target.adjustFireLoss(100)
-			living_target.adjust_fire_stacks(20)
-			living_target.IgniteMob()
-		else if(ismecha(target))
-			var/obj/vehicle/sealed/mecha/mech_target = target
-			mech_target.take_damage(300, BURN, LASER, TRUE, null, 50)
-		else if(isobj(target))
-			var/obj/obj_target = target
-			obj_target.take_damage(120, BURN, LASER, TRUE, null, 50)
-	strafed.ignite(5, 30)
+	strafed.laser_strafe_act(damage = mob_damage)
 
 	strafelist -= strafed
 	if(length(strafelist))
 		INVOKE_NEXT_TICK(src, PROC_REF(strafe_turfs), strafelist)
+
+/datum/fire_support/laser/standard
+	fire_support_type = FIRESUPPORT_TYPE_LASER_STANDARD
+	fire_support_flags = FIRESUPPORT_AVAILABLE|FIRESUPPORT_ROUNDSTART
+	cooldown_duration = 20 SECONDS
+	uses = 4
+	mob_damage = 120
+	purchase_cost = 30
+	description = "A series of powerful incendiary lasers. Causes huge damage and ignition along the path of the lasers, but is difficult to precisely target."
 
 /datum/fire_support/volkite
 	name = "Volkite gun run"
@@ -114,7 +116,7 @@
 ///Takes the top 3 turfs and miniguns them, then repeats until none left
 /datum/fire_support/volkite/proc/strafe_turfs(list/strafelist)
 	var/turf/strafed
-	playsound(strafelist[1], 'sound/weapons/guns/fire/volkite_4.ogg', 60, FALSE, 25, falloff = 3)
+	playsound(strafelist[1], 'sound/weapons/guns/fire/volkite_4.ogg', 60, FALSE, LOUD_SOUND_RANGE, 3)
 	strafed = strafelist[1]
 	strafelist -= strafed
 	explosion(strafed, light_impact_range = 2, flame_range = 2, throw_range = 0, explosion_cause=name)

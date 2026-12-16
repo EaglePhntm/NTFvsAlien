@@ -71,3 +71,6 @@
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MOB_LOGIN, src)
 	client.init_verbs()
 	GLOB.mobs_by_ckey_list[ckey] = src
+
+	if(SSticker.IsPostgame())
+		client.screen += SSticker.reboot_hud

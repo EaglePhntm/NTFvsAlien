@@ -68,20 +68,34 @@
 	if(H.health <= -80) //Paralyzes when near death
 		H.Paralyze(6 SECONDS)
 
-/datum/species/synthetic/on_species_gain(mob/living/carbon/human/H, datum/species/old_species)
+/datum/species/synthetic/handle_unique_behavior(mob/living/carbon/human/human)
+	if(human.health >= custom_crit_threshold || human.stat == DEAD)
+		return
+	human.apply_effect(3 SECONDS, EFFECT_STUTTER)
+	var/counter_burn_mod = (1 + (-burn_mod + 1))
+	var/damage_min = (total_health * crit_damage_percentage_low) * counter_burn_mod
+	var/damage_max = (total_health * crit_damage_percentage_high) * counter_burn_mod
+	human.adjustFireLossByPart(rand(damage_min, damage_max), BODY_ZONE_CHEST)
+	if(prob(12))
+		human.visible_message(
+			span_danger("[human] shudders violently and shoots out sparks!"),
+			span_warning("Critical damage sustained. Internal temperature regulation systems offline. Shutdown imminent. <b>Estimated integrity: [round(human.health)]%.</b>"),
+		)
+		do_sparks(4, TRUE, human)
+
+/datum/species/synthetic/on_species_gain(mob/living/carbon/human/human, datum/species/old_species)
 	. = ..()
-	var/datum/atom_hud/AH = GLOB.huds[DATA_HUD_MEDICAL_ADVANCED_SYNTH]
-	AH.add_hud_to(H)
-	H.health_threshold_crit = -100 // They overheat below SYNTHETIC_CRIT_THRESHOLD
+	var/datum/atom_hud/atom_hud = GLOB.huds[DATA_HUD_MEDICAL_ADVANCED_SYNTH]
+	atom_hud.add_hud_to(human)
+	human.health_threshold_crit = -100 // They overheat below custom_crit_threshold
 
-
-/datum/species/synthetic/post_species_loss(mob/living/carbon/human/H)
+/datum/species/synthetic/post_species_loss(mob/living/carbon/human/human)
 	. = ..()
-	var/datum/atom_hud/AH = GLOB.huds[DATA_HUD_MEDICAL_ADVANCED_SYNTH]
-	AH.remove_hud_from(H)
-	H.health_threshold_crit = -50
+	var/datum/atom_hud/atom_hud = GLOB.huds[DATA_HUD_MEDICAL_ADVANCED_SYNTH]
+	atom_hud.remove_hud_from(human)
+	human.health_threshold_crit = -50
 
-/mob/living/carbon/human/species/synthetic/binarycheck(mob/H)
+/mob/living/carbon/human/species/synthetic/binarycheck(mob/human)
 	return TRUE
 
 /datum/species/synthetic/prefs_name(datum/preferences/prefs)
@@ -96,12 +110,12 @@
 				. = "Jeri"
 		to_chat(prefs.parent, span_warning("You forgot to set your synthetic name in your preferences. Please do so next time."))
 
-/datum/species/early_synthetic // Worse at medical, better at engineering. Tougher in general than later synthetics
+/datum/species/synthetic/early
 	name = "Early Synthetic"
 	default_language_holder = /datum/language_holder/synthetic
 	unarmed_type = /datum/unarmed_attack/punch
 	slowdown = 1.15 //Slower than Late Synths
-	total_health = 225 //Tough boys, very tough boys
+	total_health = 200 //Tough boys, very tough boys
 	brute_mod = 0.6
 	burn_mod = 0.6
 	limb_type = SPECIES_LIMB_HUMAN

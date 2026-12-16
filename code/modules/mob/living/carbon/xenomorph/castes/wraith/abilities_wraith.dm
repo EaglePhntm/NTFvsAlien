@@ -478,7 +478,7 @@ GLOBAL_LIST_INIT(wraith_banish_very_short_duration_list, typecacheof(list(
 	portal_one = new(get_turf(owner))
 	succeed_activate()
 	add_cooldown()
-	playsound(owner.loc, 'sound/effects/portal_opening.ogg', 20)
+	playsound(owner.loc, 'sound/effects/portal_opening.ogg', 20, FALSE, MEDIUM_SOUND_RANGE)
 	if(portal_two)
 		link_portals()
 
@@ -489,7 +489,7 @@ GLOBAL_LIST_INIT(wraith_banish_very_short_duration_list, typecacheof(list(
 	portal_two = new(get_turf(owner), TRUE)
 	succeed_activate()
 	add_cooldown()
-	playsound(owner.loc, 'sound/effects/portal_opening.ogg', 20)
+	playsound(owner.loc, 'sound/effects/portal_opening.ogg', 20, FALSE, MEDIUM_SOUND_RANGE)
 	if(portal_one)
 		link_portals()
 
@@ -574,7 +574,7 @@ GLOBAL_LIST_INIT(wraith_banish_very_short_duration_list, typecacheof(list(
 	COOLDOWN_START(linked_portal, portal_cooldown, 1)
 	crosser.remove_pass_flags(PASS_MOB, PORTAL_TRAIT)
 	RegisterSignal(crosser, COMSIG_MOVABLE_MOVED, PROC_REF(do_teleport_atom))
-	playsound(loc, 'sound/effects/portal.ogg', 20)
+	playsound(loc, 'sound/effects/portal.ogg', 20, FALSE, MEDIUM_SOUND_RANGE)
 
 /// Signal handler to teleport the crossing atom when its move is done
 /obj/effect/wraith_portal/proc/do_teleport_atom(atom/movable/crosser)
@@ -590,7 +590,7 @@ GLOBAL_LIST_INIT(wraith_banish_very_short_duration_list, typecacheof(list(
 /// Signal handler for teleporting a crossing bullet
 /obj/effect/wraith_portal/proc/teleport_bullet(datum/source, atom/movable/projectile/bullet)
 	SIGNAL_HANDLER
-	playsound(loc, 'sound/effects/portal.ogg', 20)
+	playsound(loc, 'sound/effects/portal.ogg', 20, FALSE, MEDIUM_SOUND_RANGE)
 	var/new_range = bullet.proj_max_range - bullet.distance_travelled
 	if(new_range <= 0)
 		bullet.loc = get_turf(linked_portal)
@@ -695,8 +695,8 @@ GLOBAL_LIST_INIT(wraith_banish_very_short_duration_list, typecacheof(list(
 	last_target_locs_list = list(get_turf(A))
 	target_initial_brute_damage = targeted.getBruteLoss()
 	target_initial_burn_damage = targeted.getFireLoss()
-	target_initial_fire_stacks = targeted.fire_stacks
-	target_initial_on_fire = targeted.on_fire
+	target_initial_fire_stacks = targeted.amount_burning()
+	target_initial_on_fire = targeted.is_on_fire()
 	if(isxeno(A))
 		var/mob/living/carbon/xenomorph/xeno_target = targeted
 		target_initial_sunder = xeno_target.sunder
@@ -742,10 +742,9 @@ GLOBAL_LIST_INIT(wraith_banish_very_short_duration_list, typecacheof(list(
 		REMOVE_TRAIT(owner, TRAIT_IMMOBILE, TIMESHIFT_TRAIT)
 		targeted.heal_overall_damage(targeted.getBruteLoss() - target_initial_brute_damage, targeted.getFireLoss() - target_initial_burn_damage, updating_health = TRUE)
 		if(target_initial_on_fire && target_initial_fire_stacks >= 0)
-			targeted.fire_stacks = target_initial_fire_stacks
-			targeted.IgniteMob()
+			targeted.set_burning(target_initial_fire_stacks)
 		else
-			targeted.ExtinguishMob()
+			targeted.extinguish_mob()
 		if(isxeno(targeted))
 			var/mob/living/carbon/xenomorph/xeno_target = targeted
 			xeno_target.sunder = target_initial_sunder

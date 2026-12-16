@@ -21,7 +21,7 @@
 	if(!do_after(xeno_owner, 5, NONE, target, BUSY_ICON_DANGER))
 		return fail_activate()
 
-	if(!can_use_ability(A, TRUE, override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_ability(A, TRUE))
 		return fail_activate()
 
 	GLOB.round_statistics.praetorian_acid_sprays++
@@ -29,7 +29,7 @@
 
 	succeed_activate()
 
-	playsound(xeno_owner.loc, 'sound/effects/refill.ogg', 25, 1)
+	playsound(xeno_owner.loc, 'sound/effects/refill.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 	xeno_owner.visible_message(span_xenowarning("\The [xeno_owner] spews forth a wide cone of acid!"), \
 	span_xenowarning("We spew forth a cone of acid!"), null, 5)
 
@@ -53,7 +53,7 @@
 		return FALSE
 	if(!line_of_sight(owner, target, 3))
 		return FALSE
-	if(!can_use_ability(target, override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_ability(target))
 		return FALSE
 	if(target.get_xeno_hivenumber() == owner.get_xeno_hivenumber())
 		return FALSE
@@ -146,35 +146,12 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 // ***************************************
 // *********** Slime Grenade
 // ***************************************
-/datum/action/ability/xeno_action/sticky_grenade
+/datum/action/ability/activable/xeno/toxic_grenade/sticky
 	name = "Slime grenade"
-	action_icon_state = "gas mine"
-	action_icon = 'icons/Xeno/actions/sentinel.dmi'
 	desc = "Throws a lump of compressed acid to stick to a target, which will then leave a trail of acid behind them. Will explode in a 3x3 of acid if not stuck."
 	ability_cost = 75
 	cooldown_duration = 45 SECONDS
-	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_TOXIC_GRENADE,
-	)
-	///Type of nade to be thrown
-	var/nade_type = /obj/item/explosive/grenade/sticky/xeno/acid
-
-/datum/action/ability/xeno_action/sticky_grenade/can_use_action(silent, override_flags, selecting)
-	. = ..()
-	if(!.)
-		return
-	if(owner.l_hand || owner.r_hand)
-		if(!silent)
-			owner.balloon_alert(owner, "Cannot create grenade, need empty hands")
-		return FALSE
-
-/datum/action/ability/xeno_action/sticky_grenade/action_activate()
-	var/obj/item/explosive/grenade/sticky/xeno/acid/nade = new(owner.loc)
-	owner.put_in_hands(nade)
-	to_chat(owner, span_xenonotice("We vomit up a sticky lump.")) // Ewww...
-	add_cooldown()
-	succeed_activate()
-	nade.activate(owner)
+	nade_type = /obj/item/explosive/grenade/sticky/xeno/acid
 
 // ***************************************
 // *********** Dodge
@@ -216,8 +193,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	succeed_activate()
 	add_cooldown()
 
-/// Automatically bumps living non-xenos if bump attacks are on.
-/datum/action/ability/xeno_action/dodge/proc/on_move(datum/source)
+/datum/action/ability/xeno_action/dodge/on_move(atom/source, atom/old_loc, move_dir, forced)
 	if(owner.stat == DEAD)
 		return FALSE
 	if(!xeno_owner.client?.prefs?.toggle_bump_attacking)
@@ -266,8 +242,10 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	desc = "Skewer an object next to you with your tail. The more debuffs on a living target, the greater the damage done. Penetrates the armor of marked targets."
 	ability_cost = 150
 	cooldown_duration = 15 SECONDS
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_IMPALE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_IMPALE_SELECT,
 	)
 
 /datum/action/ability/activable/xeno/impale/can_use_ability(atom/A, silent = FALSE, override_flags)
@@ -323,7 +301,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	//tier 1 debuffs
 	if(living_target.IsStaggered())
 		adjusted_mult += 0.15
-	if(living_target.IsSlowed())
+	if(living_target.is_slowed())
 		adjusted_mult += 0.15
 	if(living_target.IsConfused())
 		adjusted_mult += 0.15
@@ -344,6 +322,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		adjusted_mult += 0.5
 	return adjusted_mult
 
+#define DANCER_TAIL_SPIN_FILTER "dancer_tail_sweeps"
 
 // ***************************************
 // *********** Tail Trip
@@ -365,13 +344,13 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 /datum/action/ability/activable/xeno/tail_trip/use_ability(atom/target_atom)
 	. = ..()
 
-	xeno_owner.add_filter("dancer_tail_trip", 2, gauss_blur_filter(1)) //Add cool SFX
+	xeno_owner.add_filter(DANCER_TAIL_SPIN_FILTER, 2, gauss_blur_filter(1)) //Add cool SFX
 	var/obj/effect/temp_visual/tail_swing/swing = new
 	xeno_owner.vis_contents += swing
 
 	xeno_owner.spin(DEFENDER_REFLECT_TIME, 1)
 	xeno_owner.emote("tail")
-	xeno_owner.AddComponent(/datum/component/throw_parry, DEFENDER_REFLECT_TIME)
+	xeno_owner.AddComponentFrom(name, /datum/component/throw_parry)
 	playsound(xeno_owner,pick('sound/effects/alien/tail_swipe1.ogg','sound/effects/alien/tail_swipe2.ogg','sound/effects/alien/tail_swipe3.ogg'), 25, 1) //Sound effects
 	xeno_owner.visible_message(span_danger("\The [xeno_owner] sweeps its tail in a low circle!"))
 
@@ -379,11 +358,11 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	var/list/inrange = orange(1, xeno_owner)
 	var/melting_fire_stacks
 	if(spreads_fire && xeno_owner.is_on_fire())
-		melting_fire_stacks += xeno_owner.fire_stacks
+		melting_fire_stacks += xeno_owner.amount_burning()
 		var/datum/status_effect/stacking/melting_fire/melting_fire = xeno_owner.has_status_effect(STATUS_EFFECT_MELTING_FIRE)
 		if(melting_fire)
 			melting_fire_stacks += melting_fire.stacks
-		xeno_owner.ExtinguishMob()
+		xeno_owner.extinguish_mob()
 
 	for (var/mob/living/carbon/human/living_target in inrange)
 		if(living_target.stat == DEAD)
@@ -403,10 +382,18 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 			else
 				living_target.apply_status_effect(STATUS_EFFECT_MELTING_FIRE, melting_fire_stacks)
 
-	addtimer(CALLBACK(xeno_owner, TYPE_PROC_REF(/datum, remove_filter), "dancer_tail_trip"), DEFENDER_REFLECT_TIME)
+	addtimer(CALLBACK(src, PROC_REF(finish_spin)), DEFENDER_REFLECT_TIME)
 	addtimer(CALLBACK(src, PROC_REF(remove_swing), swing), 3 SECONDS)
 	succeed_activate()
 	add_cooldown()
+
+///Finishes spin effects
+/datum/action/ability/activable/xeno/tail_trip/proc/finish_spin(datum/source)
+	SIGNAL_HANDLER
+	if(!xeno_owner)
+		return
+	xeno_owner.RemoveComponentSource(name, /datum/component/throw_parry)
+	xeno_owner.remove_filter(DANCER_TAIL_SPIN_FILTER)
 
 ///Garbage collects the swing attack vis_overlay created during use_ability
 /datum/action/ability/activable/xeno/tail_trip/proc/remove_swing(swing_visual)
@@ -421,6 +408,8 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	layer = ABOVE_ALL_MOB_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	appearance_flags = APPEARANCE_UI_IGNORE_ALPHA | KEEP_APART
+
+#undef DANCER_TAIL_SPIN_FILTER
 
 // ***************************************
 // *********** Tail Hook
@@ -449,7 +438,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	var/obj/effect/temp_visual/tail_hook/hook = new
 	xeno_owner.vis_contents += hook
 	xeno_owner.spin(0.8 SECONDS, 1)
-	xeno_owner.AddComponent(/datum/component/throw_parry, DEFENDER_REFLECT_TIME)
+	xeno_owner.AddComponentFrom(name, /datum/component/throw_parry)
 
 	playsound(xeno_owner,pick('sound/effects/alien/tail_swipe1.ogg','sound/effects/alien/tail_swipe2.ogg','sound/effects/alien/tail_swipe3.ogg'), 25, 1) //Sound effects
 	xeno_owner.visible_message(span_danger("\The [xeno_owner] swings the hook on its tail through the air!"))
@@ -458,11 +447,11 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	var/list/inrange = orange(2, xeno_owner)
 	var/melting_fire_stacks
 	if(spreads_fire && xeno_owner.is_on_fire())
-		melting_fire_stacks += xeno_owner.fire_stacks
+		melting_fire_stacks += xeno_owner.amount_burning()
 		var/datum/status_effect/stacking/melting_fire/melting_fire = xeno_owner.has_status_effect(STATUS_EFFECT_MELTING_FIRE)
 		if(melting_fire)
 			melting_fire_stacks += melting_fire.stacks
-		xeno_owner.ExtinguishMob()
+		xeno_owner.extinguish_mob()
 
 	for (var/mob/living/carbon/human/living_target in inrange)
 		var/start_turf = get_step(xeno_owner, get_cardinal_dir(xeno_owner, living_target))
@@ -481,7 +470,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 			living_target.throw_at(xeno_owner, pull_distance, 3, xeno_owner)
 		else if(pull_distance < 0) // Outward (negative)
 			living_target.knockback(xeno_owner, -pull_distance, 1)
-		living_target.adjust_slowdown(buffed? 0.9 : 0.3)
+		living_target.slowdown(buffed? 0.9 : 0.3)
 		if(buffed)
 			living_target.AdjustKnockdown(0.1 SECONDS)
 		if(melting_fire_stacks)
@@ -492,8 +481,16 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 				living_target.apply_status_effect(STATUS_EFFECT_MELTING_FIRE, melting_fire_stacks)
 
 	addtimer(CALLBACK(src, PROC_REF(remove_swing), hook), 3 SECONDS) //Remove cool SFX
+	addtimer(CALLBACK(src, PROC_REF(finish_spin)), DEFENDER_REFLECT_TIME)
 	succeed_activate()
 	add_cooldown()
+
+///Finishes spin effects
+/datum/action/ability/activable/xeno/tail_hook/proc/finish_spin(datum/source)
+	SIGNAL_HANDLER
+	if(!xeno_owner)
+		return
+	xeno_owner.RemoveComponentSource(name, /datum/component/throw_parry)
 
 ///Garbage collects the swing attack vis_overlay created during use_ability
 /datum/action/ability/activable/xeno/tail_hook/proc/remove_swing(swing_visual)
@@ -523,7 +520,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_BATONPASS,
 	)
 	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
-\
+
 /datum/action/ability/activable/xeno/baton_pass/use_ability(atom/target)
 
 	var/obj/effect/temp_visual/baton_pass/baton = new
@@ -563,6 +560,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 // ***************************************
 
 /datum/action/ability/activable/xeno/oppressor
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	// If the affected hit a wall while being thrown, what percentage of the owner's melee damage should be dealt to them?
 	var/wallbang_multiplier = 0
 
@@ -596,6 +594,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	cooldown_duration = 18 SECONDS
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_ABDUCT,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_ABDUCT_SELECT,
 	)
 	/// A list of turfs that will be used to get mobs who will get affected by the ability.
 	var/list/turf/turf_line
@@ -618,7 +617,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		if(!silent)
 			A.balloon_alert(xeno_owner, "already abducting")
 		return FALSE
-	if(A.z != xeno_owner.z)
+	if(A.z - xeno_owner.z > 1)
 		return FALSE
 	var/distance = get_dist(xeno_owner, A)
 	if(distance > 9) //offscreen funny
@@ -627,8 +626,9 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		if(!silent)
 			A.balloon_alert(xeno_owner, "too short")
 		return FALSE
-	var/start_turf = get_step(xeno_owner, get_cardinal_dir(xeno_owner, A))
-	if(check_path(xeno_owner, start_turf, PASS_THROW) != start_turf)
+	var/turf/start_turf = get_step(xeno_owner, get_cardinal_dir(xeno_owner, A))
+	start_turf = locate(start_turf.x, start_turf.y, A.z)
+	if(check_path(locate(xeno_owner.x, xeno_owner.y, A.z), start_turf, PASS_THROW) != start_turf)
 		if(!silent)
 			A.balloon_alert(xeno_owner, "path blocked")
 		return FALSE
@@ -638,11 +638,15 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	var/turf/xeno_turf = get_turf(xeno_owner)
 
 	xeno_owner.face_atom(targetted_turf)
-	if(!do_after(owner, 0.2 SECONDS, IGNORE_HELD_ITEM, owner, BUSY_ICON_DANGER) || !can_use_ability(targetted_turf, TRUE, ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!do_after(owner, 0.2 SECONDS, IGNORE_HELD_ITEM, owner, BUSY_ICON_DANGER) || !can_use_ability(targetted_turf, TRUE))
 		add_cooldown(cooldown_duration * 0.5)
 		return
 	xeno_owner.face_atom(targetted_turf)
-	turf_line = get_traversal_line(get_step(xeno_turf, get_cardinal_dir(xeno_turf, targetted_turf)), check_path(xeno_turf, targetted_turf, PASS_THROW))
+
+	var/start_turf = locate(xeno_turf.x, xeno_turf.y, A.z)
+	start_turf = get_step(start_turf, get_cardinal_dir(xeno_owner, A))
+
+	turf_line = get_traversal_line(get_step(start_turf, get_cardinal_dir(xeno_owner, A)), check_path(start_turf, targetted_turf, PASS_THROW))
 	LAZYINITLIST(telegraphed_atoms)
 	for(var/i = 1 to length(turf_line))
 		var/turf/turf_from_line = turf_line[i]
@@ -666,7 +670,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	. = ..()
 	var/mob/living/carbon/human/human_source = source
 	human_source.Paralyze(0.2 SECONDS * last_known_multiplier)
-	human_source.add_slowdown(0.6 * last_known_multiplier)
+	human_source.slowdown(0.6 * last_known_multiplier)
 	human_source.adjust_stagger(1 SECONDS * last_known_multiplier)
 	REMOVE_TRAIT(human_source, TRAIT_IMMOBILE, THROW_TRAIT)
 	human_source.allow_pass_flags &= ~(PASS_MOB|PASS_XENO)
@@ -676,10 +680,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	SIGNAL_HANDLER
 	var/list/mob/living/carbon/human/human_mobs = list()
 	for(var/turf/turf_from_line AS in turf_line)
-		for(var/atom/movable/target AS in turf_from_line.contents)
-			if(!ishuman(target))
-				continue
-			var/mob/living/carbon/human/human_mob = target
+		for(var/mob/living/carbon/human/human_mob in turf_from_line.contents)
 			if(human_mob.stat == DEAD)
 				continue
 			if(human_mob.get_move_resist() >= MOVE_FORCE_OVERPOWERING)
@@ -692,10 +693,10 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		for(var/mob/living/carbon/human/human_mob in human_mobs)
 			RegisterSignal(human_mob, COMSIG_MOVABLE_POST_THROW, PROC_REF(on_post_throw))
 			ADD_TRAIT(human_mob, TRAIT_IMMOBILE, THROW_TRAIT) // Given that this throw will be slow compared to other abilities, we do not want humans to move DURING it.
-			human_mob.throw_at(turf_line[1], 6, 2, xeno_owner, TRUE)
+			human_mob.throw_at(turf_line[1], OPPRESSOR_ADBDUCT_RANGE, 2, xeno_owner, TRUE)
 			INVOKE_ASYNC(human_mob, TYPE_PROC_REF(/mob/living/carbon/human, apply_damage), xeno_owner.xeno_caste.melee_damage * xeno_owner.xeno_melee_damage_modifier, STAMINA, null, 0, FALSE, FALSE, TRUE, 0, owner)
-		xeno_owner.add_slowdown(0.3 * last_known_multiplier)
-		playsound(human_mobs[human_mobs.len], 'sound/voice/alien/pounce.ogg', 25, TRUE)
+		xeno_owner.slowdown(0.3 * last_known_multiplier)
+		playsound(human_mobs[human_mobs.len], 'sound/voice/alien/pounce.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
 	succeed_activate()
 	add_cooldown()
 	cleanup_variables()
@@ -707,7 +708,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	add_cooldown()
 	cleanup_variables()
 	xeno_owner.Knockdown(1 SECONDS)
-	xeno_owner.add_slowdown(0.9)
+	xeno_owner.slowdown(0.9)
 
 /// Cleans up any unneeded variables, signals, and undoes any traits that the ability gave.
 /datum/action/ability/activable/xeno/oppressor/abduct/proc/cleanup_variables()
@@ -729,6 +730,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 /obj/effect/xeno/abduct_warning
 	icon = 'icons/Xeno/Effects.dmi'
 	icon_state = "abduct_hook"
+	anchored = TRUE
 
 /obj/effect/xeno/abduct_warning/Initialize(mapload)
 	. = ..()
@@ -748,6 +750,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	cooldown_duration = 10 SECONDS
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_DISLOCATE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_DISLOCATE_SELECT,
 	)
 	target_flags = ABILITY_MOB_TARGET
 
@@ -782,7 +785,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	carbon_target.Shake(duration = 0.1 SECONDS)
 	xeno_owner.do_attack_animation(carbon_target)
 	new /obj/effect/temp_visual/warrior/punch/weak(get_turf(carbon_target))
-	playsound(target, 'sound/weapons/punch1.ogg', 25, TRUE)
+	playsound(target, 'sound/weapons/punch1.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
 
 	RegisterSignal(carbon_target, COMSIG_MOVABLE_IMPACT, PROC_REF(on_throw_impact))
 	RegisterSignal(carbon_target, COMSIG_MOVABLE_POST_THROW, PROC_REF(on_post_throw))
@@ -812,6 +815,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_ITEM_THROW,
 	)
 	use_state_flags = ABILITY_USE_STAGGERED
+	keybind_flags = NONE //we really need to be able to select a specific item for this to be useful
 	/// If they have moved at least a single tile since picking up an item.
 	var/has_moved_already = FALSE
 	/// If we are holding an item.
@@ -884,9 +888,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	var/obj/item/item_source = source
 	item_source.throwforce -= min(item_source.w_class * 15, 90)
 
-/// On move, drop the item if they moved once already. Otherwise, set it so that they'll drop the item if they move again.
-/datum/action/ability/activable/xeno/item_throw/proc/on_move()
-	SIGNAL_HANDLER
+/datum/action/ability/activable/xeno/item_throw/on_move(atom/source, atom/old_loc, move_dir, forced)
 	if(!has_moved_already)
 		has_moved_already = TRUE
 		return
@@ -954,7 +956,6 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	desc = "Knock back humans that are in front of you."
 	ability_cost = 50
 	cooldown_duration = 11 SECONDS
-	keybind_flags = ABILITY_KEYBIND_USE_ABILITY | ABILITY_IGNORE_SELECTED_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_TAIL_LASH,
 		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_TAIL_LASH_SELECT,
@@ -1003,6 +1004,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	cooldown_duration = 10 SECONDS
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_ADVANCE_OPPRESSOR,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_ADVANCE_OPPRESSOR_SELECT,
 	)
 	/// How long does it take to complete the do_after?
 	var/cast_time = 0.8 SECONDS
@@ -1046,9 +1048,8 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	living_source.Paralyze(paralyze_duration)
 
 /// Shake the turf under for cool points.
-/datum/action/ability/activable/xeno/oppressor/advance/proc/on_move(datum/source)
-	SIGNAL_HANDLER
-	var/turf/current_turf = get_turf(source)
+/datum/action/ability/activable/xeno/oppressor/advance/on_move(atom/source, atom/old_loc, move_dir, forced)
+	var/turf/current_turf = get_turf(xeno_owner)
 	current_turf.Shake(duration = 0.2 SECONDS)
 
 /// Ends the charge when hitting an object.

@@ -107,6 +107,9 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 
 
 /mob/dead/observer/Destroy()
+	for(var/mob/dead/observer/ghost in GLOB.player_list)
+		ghost.client?.images -= list(ghostimage_default, ghostimage_simple)
+
 	GLOB.ghost_images_default -= ghostimage_default
 	QDEL_NULL(ghostimage_default)
 
@@ -116,6 +119,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 	updateallghostimages()
 
 	QDEL_NULL(orbit_menu)
+	clean_observetarget()
 	GLOB.observer_list -= src //"wait isnt this done in logout?" Yes it is but because this is clients thats unreliable so we do it again here
 	if(z)
 		var/list/deadlist = SSmobs.dead_players_by_zlevel[z]
@@ -254,6 +258,12 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 	if(isobserver(src) && !force_lobby)
 		return FALSE
 	SEND_SIGNAL(SSdcs, COMSIG_MOB_GHOSTIZE, src, can_reenter_corpse)
+	var/turf/new_turf = get_turf(src)
+	if(!new_turf)
+		new_turf = SAFEPICK(GLOB.latejoin)
+	var/mob/dead/observer/ghost = new()
+	if(new_turf)
+		ghost.abstract_move(new_turf)
 
 	if(force_lobby || ((!SSticker.mode || CHECK_BITFIELD(SSticker.mode.round_type_flags2, MODE_2_NO_GHOSTS_STRICT)) && !(client && check_rights_for(client, R_ADMIN))))
 		if(client)
@@ -327,6 +337,11 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 		log_game("Marking [logdetails(H)] as undefibbable because ghostize was called on them with can_reenter_corpse set to FALSE.")
 		H.set_undefibbable()
 	mind = null
+
+	if(!new_turf) //stack trace down here so you can still reenter your corpse
+		stack_trace("no latejoin landmark detected")
+
+	return ghost
 
 /mob/living/ghostize(can_reenter_corpse = TRUE, aghosting = FALSE, force_lobby = FALSE)
 	if(aghosting)
@@ -599,7 +614,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 	set name = "Add View Range"
 	set hidden = TRUE
 	if(input)
-		client.rescale_view(input, 15, 21)
+		client.rescale_view(input * 2, 0, 30)
 
 
 /mob/dead/observer/verb/toggle_darkness()

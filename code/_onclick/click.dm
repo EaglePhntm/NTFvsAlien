@@ -316,7 +316,7 @@
 
 	if(!selected_ability)
 		return FALSE
-	A = ability_target(A)
+	A = selected_ability.ability_target(A)
 	if(selected_ability.can_use_ability(A))
 		selected_ability.use_ability(A)
 
@@ -338,14 +338,14 @@ if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
 	. = ..()
 	if(client && !(client.prefs.toggles_gameplay & MIDDLESHIFTCLICKING) || !selected_ability)
 		return FALSE
-	A = ability_target(A)
+	A = selected_ability.ability_target(A)
 	if(selected_ability.can_use_ability(A))
 		selected_ability.use_ability(A)
 
 /mob/living/carbon/xenomorph/RightClickOn(atom/A)
 	. = ..()
 	if(selected_ability) //If we have a selected ability that we can use, return TRUE
-		A = ability_target(A)
+		A = selected_ability.ability_target(A)
 		if(selected_ability.can_use_ability(A))
 			selected_ability.use_ability(A)
 			return !CHECK_BITFIELD(selected_ability.use_state_flags, ABILITY_DO_AFTER_ATTACK)
@@ -421,7 +421,7 @@ if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
 	if(client?.prefs.toggles_gameplay & MIDDLESHIFTCLICKING)
 		return ..()
 	if(selected_ability)
-		A = ability_target(A)
+		A = selected_ability.ability_target(A)
 		if(selected_ability.can_use_ability(A))
 			selected_ability.use_ability(A)
 		return TRUE
@@ -435,7 +435,7 @@ if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
 /mob/living/carbon/xenomorph/ShiftClickOn(atom/A)
 	if(!selected_ability || (client?.prefs.toggles_gameplay & MIDDLESHIFTCLICKING))
 		return ..()
-	A = ability_target(A)
+	A = selected_ability.ability_target(A)
 	if(selected_ability.can_use_ability(A))
 		selected_ability.use_ability(A)
 	return TRUE
