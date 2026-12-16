@@ -1,5 +1,6 @@
 /mob/living/carbon/xenomorph/behemoth
 	blunt_stab = TRUE
+	var/wrath_stored = 0
 
 /mob/living/carbon/xenomorph/behemoth/sieger
 	icon_state = "Behemoth Sieger Walking"

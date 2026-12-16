@@ -127,6 +127,7 @@
 		action.button.maptext = null
 
 /datum/component/larva_queue/proc/update_button_maptext(datum/hive_status/hive, queue_size)
+	var/position = positions[hive.hivenumber]
 	if(!position)
 		action.position_text = "[queue_size]"
 		return

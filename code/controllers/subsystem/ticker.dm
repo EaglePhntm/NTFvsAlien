@@ -118,7 +118,7 @@ SUBSYSTEM_DEF(ticker)
 			if(setup_failed)
 				current_state = GAME_STATE_STARTUP
 				time_left = null
-				start_at = world.time + (CONFIG_GET(number/lobby_countdown) * 10)
+				start_at = world.time + (CONFIG_GET(number/lobby_countdown) * 1 SECONDS)
 				start_immediately = FALSE
 				Master.SetRunLevel(RUNLEVEL_LOBBY)
 
@@ -126,7 +126,7 @@ SUBSYSTEM_DEF(ticker)
 			mode.process(wait * 0.1)
 			check_queue()
 
-			if(!roundend_check_paused && mode.check_finished(force_ending) || force_ending)
+			if(force_ending || (!roundend_check_paused && mode.check_finished(force_ending)))
 				current_state = GAME_STATE_FINISHED
 				SSblackbox.Seal()
 				seal_persistent_medals()
@@ -135,7 +135,7 @@ SUBSYSTEM_DEF(ticker)
 				GLOB.round_statistics.groundside_time_total = (world.time - GLOB.round_statistics.groundside_time_start)
 				declare_completion(force_ending)
 				world.TgsTriggerEvent("tg-Roundend", wait_for_completion = TRUE)
-				addtimer(CALLBACK(SSvote, TYPE_PROC_REF(/datum/controller/subsystem/vote, automatic_vote)), (2 + CONFIG_GET(number/mission_end_countdown)) SECONDS)
+				addtimer(CALLBACK(SSvote, TYPE_PROC_REF(/datum/controller/subsystem/vote, initiate_vote), SSVOTE_GAMEMODE, null, TRUE, TRUE), (2 + CONFIG_GET(number/mission_end_countdown)) SECONDS)
 				addtimer(CALLBACK(src, PROC_REF(Reboot), "Round ended.", 30 SECONDS), (CONFIG_GET(number/vote_period) * 3 + (9 + CONFIG_GET(number/mission_end_countdown)) SECONDS))
 				Master.SetRunLevel(RUNLEVEL_POSTGAME)
 				for(var/client/C AS in GLOB.clients)
@@ -477,7 +477,9 @@ SUBSYSTEM_DEF(ticker)
 	///The reference to the end of round sound that we have chosen.
 	var/sound/end_of_round_sound_ref = sound(round_end_sound)
 	for(var/mob/M AS in GLOB.player_list)
-		if(M.client.prefs?.toggles_sound & SOUND_NOENDOFROUND)
+		if(!M.client)
+			continue
+		if(M.client?.prefs?.toggles_sound & SOUND_NOENDOFROUND)
 			continue
 		SEND_SOUND(M.client, end_of_round_sound_ref)
 

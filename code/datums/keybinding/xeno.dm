@@ -1717,19 +1717,6 @@
 	description = "Destroy active Earth Pillars, from oldest to newest."
 	keybind_signal = COMSIG_XENOABILITY_EARTH_RISER_ALTERNATE
 
-/datum/keybinding/xeno/behemoth_seize
-	name = "Targeted Seize"
-	full_name = "Behemoth: Seize (Targeted)"
-	description = "Dash towards a target Earth Pillar and grab it."
-	keybind_signal = COMSIG_XENOABILITY_BEHEMOTH_SEIZE
-
-/datum/keybinding/xeno/behemoth_seize_alternate
-	name = "Seize Nearest"
-	full_name = "Behemoth: Seize (Nearest)"
-	description = "Dash towards the nearest Earth Pillar and grab it."
-	keybind_signal = COMSIG_XENOABILITY_BEHEMOTH_SEIZE_ALTERNATE
-	hotkey_keys = list("E")
-
 /datum/keybinding/xeno/landslide
 	name = "Landslide"
 	full_name = "Behemoth: Landslide"
@@ -1737,31 +1724,12 @@
 	keybind_signal = COMSIG_XENOABILITY_LANDSLIDE
 	hotkey_keys = list("C")
 
-/datum/keybinding/xeno/geocrush
-	name = "Geocrush"
-	full_name = "Behemoth: Geocrush"
-	description = "Attack a target, dealing heavy damage and applying various debuffs."
-	keybind_signal = COMSIG_XENOABILITY_GEOCRUSH
-	hotkey_keys = list("Z")
-
 /datum/keybinding/xeno/primal_wrath
 	name = "Primal Wrath"
 	full_name = "Behemoth: Primal Wrath"
 	description = "Recover all damage recently received, and gain a brief moment of invulnerability, in exchange for a stacking debuff."
 	keybind_signal = COMSIG_XENOABILITY_PRIMAL_WRATH
 	hotkey_keys = list("F")
-
-/datum/keybinding/xeno/landslide_select
-	name = "Landslide_select"
-	full_name = "Behemoth: Select Landslide"
-	description = "Charge forward in the nearest cardinal direction, affecting eligible targets in a wide path."
-	keybind_signal = COMSIG_XENOABILITY_LANDSLIDE_SELECT
-
-/datum/keybinding/xeno/geocrush_select
-	name = "Geocrush_select"
-	full_name = "Behemoth: Select Geocrush"
-	description = "Attack a target, dealing heavy damage and applying various debuffs."
-	keybind_signal = COMSIG_XENOABILITY_GEOCRUSH_SELECT
 
 /datum/keybinding/xeno/firecharge
 	name = "Fire Charge"

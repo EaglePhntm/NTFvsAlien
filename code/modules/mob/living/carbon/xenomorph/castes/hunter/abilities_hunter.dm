@@ -37,15 +37,7 @@
 	///Stealth timer ID
 	var/stealth_timer
 	///Stealth disabler signals
-	var/disable_on_signals = list(
-		COMSIG_XENOMORPH_GRAB,
-		COMSIG_XENOMORPH_THROW_HIT,
-		COMSIG_LIVING_IGNITED,
-		SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
-		SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT),
-		SIGNAL_ADDTRAIT(TRAIT_FLOORED),
-		COMSIG_XENOABILITY_MIRAGE_SWAP
-	)
+	var/disable_on_signals = list()
 	///Flag for stealth behaviors
 	var/stealth_flags = DIS_OBJ_SLASH|DIS_MOB_SLASH|DIS_POUNCE|DIS_POUNCE_SLASH|WALK_ONLY_AP
 	///Sneak attack armor penetration value
@@ -111,6 +103,16 @@
 	RegisterSignal(owner, COMSIG_XENOMORPH_DISARM_LIVING, PROC_REF(sneak_attack_slash))
 	RegisterSignal(owner, COMSIG_XENOMORPH_ZONE_SELECT, PROC_REF(sneak_attack_zone))
 	RegisterSignal(owner, COMSIG_XENOMORPH_PLASMA_REGEN, PROC_REF(plasma_regen))
+	if(!length(disable_on_signals))
+		disable_on_signals = list(
+			COMSIG_XENOMORPH_GRAB,
+			COMSIG_XENOMORPH_THROW_HIT,
+			COMSIG_LIVING_IGNITED,
+			SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
+			SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT),
+			SIGNAL_ADDTRAIT(TRAIT_FLOORED),
+			COMSIG_XENOABILITY_MIRAGE_SWAP
+		)
 
 	// TODO: attack_alien() overrides are a mess and need a lot of work to make them require parentcalling
 	RegisterSignals(owner, disable_on_signals, PROC_REF(cancel_stealth))
@@ -179,7 +181,6 @@
 	playsound(owner, 'sound/effects/alien/new_larva.ogg', 25, 0, 1)
 
 /datum/action/ability/xeno_action/stealth/on_move(atom/source, atom/old_loc, move_dir, forced)
-	SIGNAL_HANDLER
 	var/plasma_to_use
 	if(owner.m_intent == MOVE_INTENT_WALK)
 		plasma_to_use = (HUNTER_STEALTH_WALK_PLASMADRAIN * movement_cost_multiplier)
@@ -230,10 +231,10 @@
 		if(mark?.marked_target == M)
 			to_chat(owner, span_xenodanger("We strike our death mark with a calculated pounce."))
 			M.adjust_stagger(6 SECONDS)
-			M.add_slowdown(3)
+			M.adjust_slowdown(3)
 		else
 			M.adjust_stagger(3 SECONDS)
-			M.add_slowdown(2)
+			M.adjust_slowdown(2)
 		to_chat(owner, span_xenodanger("Pouncing from the shadows, we stagger our victim."))
 	if(stealth_flags & DIS_POUNCE_SLASH)
 		cancel_stealth()
@@ -271,7 +272,7 @@
 		paralyzesecs *= 2
 		armor_mod += sneak_attack_armor_pen //should double it.
 	target.adjust_stagger(staggerslow_stacks)
-	target.add_slowdown(staggerslow_stacks)
+	target.adjust_slowdown(staggerslow_stacks)
 	if(blinding_stacks)
 		target.blind_eyes(blinding_stacks)
 	if(paralyzesecs)

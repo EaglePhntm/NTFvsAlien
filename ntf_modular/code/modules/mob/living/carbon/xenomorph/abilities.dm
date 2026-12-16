@@ -521,7 +521,7 @@
 	if(HAS_TRAIT(target, TRAIT_HAULED))
 		to_chat(owner_xeno, span_warning("They are already being hauled by someone else."))
 		return FALSE
-	if(owner_xeno.on_fire)
+	if(owner_xeno.is_on_fire())
 		if(!silent)
 			to_chat(owner_xeno, span_warning("We're too busy being on fire to do this!"))
 		return FALSE
@@ -962,7 +962,7 @@
 		xeno.do_attack_animation(src, ATTACK_EFFECT_SMASH)
 
 	adjust_stagger(disorientamount SECONDS)
-	add_slowdown(disorientamount)
+	adjust_slowdown(disorientamount)
 	adjust_blurriness(disorientamount)
 
 	shake_camera(src, 2, 1)
@@ -1041,3 +1041,97 @@ GLOBAL_LIST_INIT(xeno_resin_keys, list(
 		span_notice("We stop the effort of expanding our senses."), null, 5)
 	xeno_owner.xeno_flags &= ~XENO_CAN_MOVE_ZOOMED
 	xeno_owner.zoom_out()
+
+///XRF STUFF
+
+/datum/action/ability/xeno_action/create_edible_jelly
+	name = "Create Edible Jelly"
+	action_icon = 'ntf_modular/icons/Xeno/actions/general.dmi'
+	action_icon_state = "edible_biomass"
+	desc = "Create edible jelly for hosts."
+	ability_cost = 50
+	cooldown_duration = 15 SECONDS
+	keybinding_signals = list(
+		KEYBINDING_NORMAL = COMSIG_XENOABILITY_CREATE_EDIBLE_JELLY,
+	)
+
+/datum/action/ability/xeno_action/create_edible_jelly/can_use_action(silent = FALSE, override_flags)
+	. = ..()
+	if(!.)
+		return
+	if(owner.l_hand || owner.r_hand)
+		if(!silent)
+			owner.balloon_alert(owner, "Cannot create jelly, need empty hands")
+		return FALSE
+
+/datum/action/ability/xeno_action/create_edible_jelly/action_activate()
+	var/obj/item/reagent_containers/food/snacks/nutrient_jelly/jelly = new(owner.loc, owner.get_xeno_hivenumber())
+
+	var/datum/preferences/prefs = owner.client.prefs
+
+	if(prefs?.xeno_edible_jelly_name)
+		jelly.name = owner.client.prefs.xeno_edible_jelly_name
+
+	// Change the colors on our greyscale
+	var/jellyhex = "#[num2hex(prefs.r_jelly, 2)][num2hex(prefs.g_jelly, 2)][num2hex(prefs.b_jelly, 2)]"
+	jelly.set_greyscale_colors(jellyhex)
+	jelly.update_icon()
+
+	// Fallback chromatic sprite
+	// action_icon_state = "edible_biomass"
+
+	if(prefs?.xeno_edible_jelly_desc)
+		jelly.desc = prefs.xeno_edible_jelly_desc
+
+
+	if(prefs?.xeno_edible_jelly_flavors)
+
+		jelly.tastes =  new /list(0)
+
+		// Split the player's tastes lists into individual string with the use of commas
+		var/newFlaves[] = splittext(prefs.xeno_edible_jelly_flavors, ",")
+
+		// Iterating through those individual flavors to add them to our list'n such.
+		for(var/flavor in newFlaves)
+			flavor = trim(flavor, 256) // Remove whitespace
+
+			// Associative list, so in the index that's defined by each flavor's name.
+			// Makes each flavor's strength equal to the length of newFlaves to ensure they're tasted.
+			jelly.tastes[flavor] = newFlaves.len
+
+		// Refresh the individual reagents taste values to agree. Coding this was painful.
+		jelly.refresh_taste()
+
+	jelly.get_xeno_hivenumber() = owner.get_xeno_hivenumber()
+	owner.put_in_hands(jelly)
+	to_chat(owner, span_xenonotice("We secrete a gelatinous mash of nutrients.")) // Yummy... :drool:
+	add_cooldown()
+	succeed_activate()
+
+
+// Cannot guarantee whether living or dead, human or xeno since the preeview button can be clicked from anywhere.
+/mob/proc/edible_jelly_preview(type)
+	var/obj/item/reagent_containers/food/snacks/nutrient_jelly/jelly = new()
+
+	if(client.prefs?.xeno_edible_jelly_flavors)
+
+		jelly.tastes =  new /list(0)
+
+		// Split the player's tastes lists into individual string with the use of commas
+		var/newFlaves[] = splittext(client.prefs.xeno_edible_jelly_flavors, ",")
+
+		// Iterating through those individual flavors to add them to our list'n such.
+		for(var/flavor in newFlaves)
+			flavor = trim(flavor, 256) // Remove whitespace
+
+			// Associative list, so in the index that's defined by each flavor's name.
+			// Makes each flavor's strength equal to the length of newFlaves to ensure they're tasted.
+			jelly.tastes[flavor] = newFlaves.len
+
+		// Refresh the individual reagents taste values to agree. Coding this was painful.
+		jelly.refresh_taste()
+
+	jelly.view_taste_message(src, type)
+
+	// Clean up after ourselves.
+	qdel(jelly)

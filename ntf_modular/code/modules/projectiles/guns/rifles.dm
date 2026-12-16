@@ -115,11 +115,11 @@
 	if(iscarbon(target_mob) && !isxeno(target_mob))
 		var/mob/living/carbon/carbon_victim = target_mob
 		carbon_victim.reagents.add_reagent(/datum/reagent/toxin/sleeptoxin, rand(8,10), no_overdose = TRUE)
-		carbon_victim.add_slowdown(0.2,1)
+		carbon_victim.adjust_slowdown(0.2,1)
 	else if(isxeno(target_mob))
 		var/mob/living/carbon/xenomorph/xtarg = target_mob
 		xtarg.use_stun_health(proj.damage * (xtarg.xeno_caste.max_health/200))
-		xtarg.add_slowdown(0.2,1)
+		xtarg.adjust_slowdown(0.2,1)
 
 /datum/ammo/bullet/sniper/pfc/bluescreen
 	name = "high caliber bluescreen rifle bullet"
@@ -137,7 +137,7 @@
 	var/mob/living/carbon/human/human_victim = target_mob
 	if(human_victim.species.species_flags & ROBOTIC_LIMBS)
 		human_victim.adjustStaminaLoss(proj.damage)
-		human_victim.add_slowdown(0.2,1)
+		human_victim.adjust_slowdown(0.2,1)
 		human_victim.AdjustStun(0.5 SECONDS)
 		if(human_victim.getStaminaLoss() > 20)
 			human_victim.overlay_fullscreen_timer(human_victim.getStaminaLoss(), 10, "glitch", /atom/movable/screen/fullscreen/robot_glitch)
@@ -150,7 +150,7 @@
 		human_victim.adjustStaminaLoss(proj.damage/2)
 		human_victim.AdjustStun(0.25 SECONDS)
 		human_victim.jitter(3)
-		human_victim.add_slowdown(0.1,1)
+		human_victim.adjust_slowdown(0.1,1)
 		human_victim.visible_message(span_warning("[human_victim] shakes with an electric shock!"), span_warning("You feel lightning mess up your nerves, locking your body!"), span_notice("You hear a clanker glitching."))
 
 /datum/ammo/bullet/sniper/pfc/bluescreen/on_hit_obj(obj/target_obj, atom/movable/projectile/proj)
@@ -352,7 +352,7 @@
 		empulse(target_mob.loc, 0,0,0,1)
 	if(human_victim.species.species_flags & ROBOTIC_LIMBS)
 		human_victim.adjustStaminaLoss(proj.damage)
-		human_victim.add_slowdown(0.2,1)
+		human_victim.adjust_slowdown(0.2,1)
 		human_victim.AdjustStun(0.1 SECONDS)
 		if(human_victim.getStaminaLoss() > 20)
 			human_victim.overlay_fullscreen_timer(human_victim.getStaminaLoss(), 10, "glitch", /atom/movable/screen/fullscreen/robot_glitch)
@@ -365,7 +365,7 @@
 		human_victim.adjustStaminaLoss(proj.damage/2)
 		human_victim.AdjustStun(0.1 SECONDS)
 		human_victim.jitter(3)
-		human_victim.add_slowdown(0.1,1)
+		human_victim.adjust_slowdown(0.1,1)
 		human_victim.visible_message(span_warning("[human_victim] shakes with an electric shock!"), span_warning("You feel lightning mess up your nerves, locking your body!"), span_notice("You hear a clanker glitching."))
 
 //smart mag
@@ -1212,7 +1212,7 @@
 		empulse(target_mob.loc, 0,0,0,1)
 	if(human_victim.species.species_flags & ROBOTIC_LIMBS)
 		human_victim.adjustStaminaLoss(proj.damage)
-		human_victim.add_slowdown(0.2,1)
+		human_victim.adjust_slowdown(0.2,1)
 		human_victim.AdjustStun(0.1 SECONDS)
 		if(human_victim.getStaminaLoss() > 25)
 			human_victim.overlay_fullscreen_timer(human_victim.getStaminaLoss(), 10, "glitch", /atom/movable/screen/fullscreen/robot_glitch)
@@ -1225,7 +1225,7 @@
 		human_victim.adjustStaminaLoss(proj.damage/2)
 		human_victim.AdjustStun(0.1 SECONDS)
 		human_victim.jitter(3)
-		human_victim.add_slowdown(0.1,1)
+		human_victim.adjust_slowdown(0.1,1)
 		human_victim.visible_message(span_warning("[human_victim] shakes with an electric shock!"), span_warning("You feel lightning mess up your nerves, locking your body!"), span_notice("You hear a clanker glitching."))
 
 /obj/item/ammo_magazine/rifle/mpar
@@ -1359,7 +1359,7 @@
 		slot_r_hand_str = 'ntf_modular/icons/mob/inhands/guns/energy_right_64.dmi',
 	)
 	caliber = CALIBER_PLASMA
-	max_shots = 20
+	max_rounds = 20
 	reload_sound = 'sound/weapons/guns/interact/tp14_reload.ogg'
 	fire_sound = 'sound/weapons/guns/fire/laser3.ogg'
 	default_ammo_type = /obj/item/ammo_magazine/rifle/plasma_dmr

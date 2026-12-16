@@ -98,7 +98,7 @@
 			sound = 'sound/weapons/thudswoosh.ogg'
 			X.visible_message("<span class='danger'>The spiderling clings to [src]!</span>",
 			"<span class='danger'>We grasp [src] and hold them still!</span>", null, 5)
-			add_slowdown(0.2,2)
+			adjust_slowdown(0.2,2)
 			playsound(loc, sound, 25, TRUE, 7)
 
 		if(IsParalyzed())
@@ -123,7 +123,7 @@
 			apply_damage(damage_to_deal, STAMINA, BODY_ZONE_CHEST, armor_block, FALSE, FALSE, TRUE, armor_pen, X)
 			X.visible_message("<span class='danger'>[X] wrestles [src]-!</span>",
 			"<span class='danger'>We wrestle [src]!</span>", null, 5)
-			add_slowdown(0.4,2)
+			adjust_slowdown(0.4,2)
 			if(stamina_loss >= maxHealth * STAMINA_LOSS_LIMIT_MULTIPLIER) //same as regular stamina exhaustion stun.
 				if(!IsParalyzed())
 					visible_message(null, "<span class='danger'>You are too weakened to keep resisting [X], you slump to the ground!</span>")
@@ -147,12 +147,12 @@
 				visible_message(null, "<span class='danger'>The spiderlings are clinging to you and slowing you down!</span>")
 				X.visible_message("<span class='danger'>[X] grasps [src] and holds them still!</span>",
 					"<span class='danger'>We slam [src] to the ground!</span>", null, 5)
-				add_slowdown(0.2,2)
+				adjust_slowdown(0.2,2)
 		else
 			sound = 'sound/weapons/punchmiss.ogg'
 			X.visible_message("<span class='danger'>[X] attempted to disarm [src] but they resist!</span>",
 			"<span class='danger'>We attempt to disarm [src] but it resisted!</span>", null, 5)
-			add_slowdown(0.4,2)
+			adjust_slowdown(0.4,2)
 
 
 	log_combat(X, src, "disarmed")
@@ -363,14 +363,14 @@
 	switch(xeno_attacker.a_intent)
 		if(INTENT_HELP)
 			if(is_on_fire())
-				fire_stacks = max(fire_stacks - 1, 0)
+				adjust_burning(-1)
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, 1, 7)
 				xeno_attacker.visible_message(span_danger("[xeno_attacker] tries to put out the fire on [src]!"), \
 					span_warning("We try to put out the fire on [src]!"), null, 5)
-				if(fire_stacks <= 0)
+				if(!is_on_fire())
 					xeno_attacker.visible_message(span_danger("[xeno_attacker] has successfully extinguished the fire on [src]!"), \
 						span_notice("We extinguished the fire on [src]."), null, 5)
-					ExtinguishMob()
+					extinguish_mob()
 				return TRUE
 			xeno_attacker.visible_message(span_notice("\The [xeno_attacker] caresses [src] with [xeno_attacker.p_their()] hand."), \
 			span_notice("We caress [src] with our hand."), null, 5)

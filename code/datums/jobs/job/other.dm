@@ -120,6 +120,7 @@
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_ADDTOMANIFEST
 	job_category = JOB_CAT_CIVILIAN
 
+
 /datum/outfit/job/prisoner
 	id = /obj/item/card/id
 	w_uniform = /obj/item/clothing/under/rank/prisoner
@@ -175,6 +176,7 @@
 	faction = FACTION_TERRAGOV
 	job_category = JOB_CAT_CIVILIAN
 
+
 /datum/outfit/job/worker
 	id = /obj/item/card/id
 	w_uniform = /obj/item/clothing/under/colonist
@@ -210,6 +212,7 @@
 	faction = FACTION_TERRAGOV
 	job_category = JOB_CAT_CIVILIAN
 
+
 /datum/outfit/job/mo
 	id = /obj/item/card/id
 	w_uniform = /obj/item/clothing/under/marine/officer/logistics
@@ -242,6 +245,7 @@
 	faction = FACTION_TERRAGOV
 	job_category = JOB_CAT_CIVILIAN
 
+
 /datum/outfit/job/offduty
 	id = /obj/item/card/id
 	w_uniform = /obj/item/clothing/under/colonist
@@ -269,6 +273,6 @@
 	var/obj/item/card/id/id_data = H.wear_id
 	if(!istype(id_data, /obj/item/card/id))
 		return
-	id_data.assignment = "Off-Duty [jobtitle]"
+	id_data.assignment = "[jobtitle]"
 	id_data.update_label()
 	qdel(src)

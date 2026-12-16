@@ -2,800 +2,156 @@
 	name = "Behemoth"
 	duration = 10 SECONDS
 
-
-// ***************************************
-// *********** Earth Pillar
-// ***************************************
-#define COMSIG_EARTH_PILLAR_DESTROY "earth_pillar_destroy"
-#define EARTH_PILLAR_CLIMB_DELAY 1.5 SECONDS
-#define EARTH_PILLAR_REPAIR_DELAY 1.4 SECONDS
-#define EARTH_PILLAR_REPAIR_AMOUNT 0.1 // percent
-
-/obj/structure/xeno/earth_pillar
-	name = "earth pillar"
-	icon = 'icons/effects/effects.dmi'
-	icon_state = "earth_pillar"
+/obj/effect/temp_visual/behemoth/stomp
+	icon_state = "behemoth_stomp"
+	duration = 0.5 SECONDS
 	layer = MOB_BELOW_PIGGYBACK_LAYER
-	density = TRUE
-	coverage = INFINITY
-	max_integrity = 500
-	soft_armor = list(MELEE = 40, BULLET = 40, LASER = 40, ENERGY = 40, BOMB = 0, BIO = 100, FIRE = 100, ACID = 0)
-	hit_sound = SFX_BEHEMOTH_EARTH_PILLAR_HIT
-	destroy_sound = 'sound/effects/alien/behemoth/earth_pillar_destroyed.ogg'
-	obj_flags = CAN_BE_HIT|BLOCKS_CONSTRUCTION
-	xeno_structure_flags = IGNORE_WEED_REMOVAL|DEPART_DESTRUCTION_IMMUNE
-	allow_pass_flags = PASS_LOW_STRUCTURE|PASS_THROW|PASS_AIR|PASS_WALKOVER
-	hud_possible = list(HEALTH_HUD_XENO)
-	/// The xeno owner that created this object. NOT the holder.
-	var/mob/living/carbon/xenomorph/xeno_owner
-	/// The atom that's currently holding this object.
-	var/mob/living/carbon/xenomorph/current_holder
-	/// References the dummy item created when this object is held.
-	var/obj/item/pillar_item/dummy_item
-	/// Visual overlay applied over this object. Mostly used for warning flashes.
-	var/obj/effect/pillar_flash/flash_visual
-	/// Cooldown for exploding so that we don't get infinite loops.
-	COOLDOWN_DECLARE(explosion_cooldown)
 
-/obj/structure/xeno/earth_pillar/Initialize(mapload, _hivenumber, mob/living/carbon/xenomorph/new_owner, health_reduction)
+/obj/effect/temp_visual/behemoth/stomp/Initialize(mapload)
 	. = ..()
-	if(health_reduction)
-		max_integrity -= floor(max_integrity * health_reduction)
-		obj_integrity = max_integrity
-	transform = matrix(rand(1, 360), MATRIX_ROTATE) // Variety is the spice of life.
-	xeno_owner = new_owner
-	flash_visual = new
-	flash_visual.alpha = 0
-	flash_visual.layer = layer + 0.01
-	vis_contents += flash_visual
-	AddComponent(/datum/component/climbable, EARTH_PILLAR_CLIMB_DELAY)
-	setup_connections()
-	RegisterSignal(src, COMSIG_MOVABLE_PRE_THROW, PROC_REF(pre_throw))
-	prepare_huds()
-	// We add this to ALL player huds. Everyone can see its health.
-	for(var/datum/atom_hud/player_hud in GLOB.huds)
-		player_hud.add_to_hud(src)
-	update_visuals()
-	RegisterSignals(src, list(COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_EX_ACT, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_ATTACK_HAND_ALTERNATE, COMSIG_ATOM_ATTACKBY), PROC_REF(update_visuals))
+	var/matrix/current_matrix = matrix()
+	transform = current_matrix.Scale(0.6, 0.6)
+	current_matrix.Scale(2.2, 2.2)
+	animate(src, alpha = 0, transform = current_matrix, time = duration - 0.1 SECONDS, easing = CIRCULAR_EASING|EASE_OUT)
 
-/obj/structure/xeno/earth_pillar/Destroy()
-	vis_contents -= flash_visual
-	QDEL_NULL(flash_visual)
-	playsound(loc, 'sound/effects/alien/behemoth/earth_pillar_destroyed.ogg', 40, TRUE)
-	new /obj/effect/temp_visual/behemoth/earth_pillar/creation/destruction(loc)
-	if(xeno_owner)
-		xeno_owner = null
-	if(current_holder)
-		force_drop()
-	if(dummy_item)
-		QDEL_NULL(dummy_item)
-	return ..()
-
-// Adds interactions specifically for Behemoths.
-/obj/structure/xeno/earth_pillar/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = xeno_attacker.xeno_caste.melee_damage_type, armor_type = xeno_attacker.xeno_caste.melee_damage_armor, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
-	// If you're not a Behemoth, then you're unworthy of the rock. Begone, pleb.
-	if(!isxenobehemoth(xeno_attacker))
-		return
-	// Using grab intent on a rock will let us grab it.
-	if(xeno_attacker.a_intent == INTENT_GRAB)
-		when_grabbed(xeno_attacker)
-		return
-	// Repairs the rock if it's damaged.
-	if(xeno_attacker.a_intent == INTENT_HELP)
-		// If it's at full integrity, then we don't need to do this.
-		if(obj_integrity >= max_integrity)
-			balloon_alert(xeno_attacker, "No repairs needed")
-			return
-		// While loop to make this repeat until we cancel it or finish repairing it.
-		while(do_after(xeno_attacker, EARTH_PILLAR_REPAIR_DELAY, NONE, src, BUSY_ICON_CLOCK))
-			var/repair_amount = max_integrity * EARTH_PILLAR_REPAIR_AMOUNT
-			repair_damage(repair_amount, xeno_attacker)
-			var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_attacker.ckey]
-			xeno_stats.earth_pillar_repairs += repair_amount
-			playsound(src, SFX_BEHEMOTH_EARTH_PILLAR_HIT, 15, TRUE, 5)
-			// If it's back to full integrity, we can stop.
-			if(obj_integrity >= max_integrity)
-				balloon_alert(xeno_attacker, "Fully repaired ([obj_integrity]/[max_integrity])")
-				return
-			balloon_alert(xeno_attacker, "+[repair_amount] ([obj_integrity]/[max_integrity])")
-	// Otherwise, we just get a cute little fluff interaction of the Behemoth eating rock.
-	xeno_attacker.do_attack_animation(src)
-	do_jitter_animation(jitter_loops = 1)
-	playsound(src, 'sound/effects/alien/behemoth/earth_pillar_eating.ogg', 30, TRUE)
-	xeno_attacker.visible_message(span_xenowarning("\The [xeno_attacker] eats away at the [src.name]!"), \
-	span_xenonotice(BEHEMOTH_ROCK_EATING_MESSAGES), null, 5)
-	return TRUE
-
-// This isn't caught by signals, so we just add this to make sure the visuals update correctly.
-/obj/structure/xeno/earth_pillar/take_damage(damage_amount, damage_type, armor_type, effects, attack_dir, armour_penetration, mob/living/blame_mob)
+/obj/effect/temp_visual/behemoth/stomp/west/Initialize(mapload, direction)
 	. = ..()
-	update_visuals()
+	switch(direction)
+		if(NORTH)
+			pixel_x += 12
+			pixel_y += 1
+		if(SOUTH)
+			pixel_x -= 10
+			pixel_y -= 1
+		if(WEST)
+			pixel_x -= 25
+			pixel_y -= 1
+		if(EAST)
+			pixel_x += 32
+			pixel_y -= 1
 
-/// Enables connections used to check for climbing and other stuff.
-/obj/structure/xeno/earth_pillar/proc/setup_connections()
-	var/static/list/connections = list(
-		COMSIG_OBJ_TRY_ALLOW_THROUGH = PROC_REF(can_climb_over),
-		COMSIG_FIND_FOOTSTEP_SOUND = TYPE_PROC_REF(/atom/movable, footstep_override),
-		COMSIG_TURF_CHECK_COVERED = TYPE_PROC_REF(/atom/movable, turf_cover_check),
-	)
-	AddElement(/datum/element/connect_loc, connections)
+/obj/effect/temp_visual/behemoth/stomp/east/Initialize(mapload, direction)
+	. = ..()
+	switch(direction)
+		if(NORTH)
+			pixel_x -= 12
+			pixel_y += 1
+		if(SOUTH)
+			pixel_x += 10
+			pixel_y -= 1
+		if(WEST)
+			pixel_x -= 11
+			pixel_y -= 1
+		if(EAST)
+			pixel_x += 18
+			pixel_y -= 1
 
-/// Prepares this object to be thrown.
-/obj/structure/xeno/earth_pillar/proc/pre_throw(datum/source)
-	SIGNAL_HANDLER
-	pixel_y = initial(pixel_y)
-	RemoveElement(/datum/element/connect_loc)
-	RegisterSignal(src, COMSIG_MOVABLE_POST_THROW, PROC_REF(post_throw))
+/obj/effect/temp_visual/behemoth/crack
+	icon_state = "behemoth_crack"
+	duration = 5.5 SECONDS
+	layer = BELOW_OBJ_LAYER
 
-/// Cleans up after this object is thrown.
-/obj/structure/xeno/earth_pillar/proc/post_throw(datum/source)
-	SIGNAL_HANDLER
-	setup_connections()
-	// COMSIG_MOVABLE_MOVED is used when Geocrush hits an Earth Pillar.
-	// Refer to the geocrush_act proc further below in this file.
-	UnregisterSignal(src, list(COMSIG_MOVABLE_POST_THROW, COMSIG_MOVABLE_MOVED))
+/obj/effect/temp_visual/behemoth/crack/Initialize(mapload)
+	. = ..()
+	layer += 0.01
+	animate(src, time = duration - 1 SECONDS)
+	animate(alpha = 0, time = 1 SECONDS)
 
-/// Applies various changes when this object is held.
-/obj/structure/xeno/earth_pillar/proc/when_grabbed(mob/grabber)
-	anchored = FALSE
-	density = FALSE
-	obj_flags = NONE
-	resistance_flags = RESIST_ALL
-	layer = ABOVE_ALL_MOB_LAYER
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	pixel_y = 20
-	current_holder = grabber
-	current_holder.held_pillar = src
-	RegisterSignals(current_holder, list(COMSIG_QDELETING, COMSIG_MOB_DEATH), PROC_REF(force_drop))
-	RegisterSignal(current_holder, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, PROC_REF(update_glide))
-	RegisterSignal(current_holder, COMSIG_MOVABLE_MOVED, PROC_REF(holder_moved))
-	forceMove(current_holder.loc)
-	dummy_item = new(current_holder.loc)
-	RegisterSignal(dummy_item, COMSIG_ITEM_ATTACK_TURF, PROC_REF(dummy_attack))
-	RegisterSignal(dummy_item, COMSIG_ITEM_REMOVED_INVENTORY, PROC_REF(force_drop))
-	current_holder.put_in_active_hand(dummy_item)
+/obj/effect/temp_visual/behemoth/warning
+	icon = 'icons/xeno/Effects.dmi'
+	icon_state = "generic_warning"
+	layer = BELOW_MOB_LAYER
+	color = COLOR_ORANGE
 
-/// Resets all changes made when this object is dropped.
-/obj/structure/xeno/earth_pillar/proc/when_dropped(datum/source, turf/dropped_turf)
-	SIGNAL_HANDLER
-	alpha = initial(alpha) // Changed by Earth Riser.
-	anchored = initial(anchored)
-	density = initial(density)
-	obj_flags = initial(obj_flags)
-	resistance_flags = initial(resistance_flags)
-	layer = initial(layer)
-	mouse_opacity = initial(mouse_opacity)
-	pixel_y = initial(pixel_y)
-	reset_glide_size()
-	UnregisterSignal(current_holder, list(COMSIG_QDELETING, COMSIG_MOB_DEATH, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, COMSIG_MOVABLE_MOVED))
-	forceMove(dropped_turf ? dropped_turf : current_holder.loc)
-	current_holder.held_pillar = null
-	current_holder = null
-	if(dummy_item)
-		QDEL_NULL(dummy_item)
+/obj/effect/temp_visual/behemoth/warning/Initialize(mapload, warning_duration)
+	. = ..()
+	notify_ai_hazard()
+	if(warning_duration)
+		duration = warning_duration
+	animate(src, time = duration - 0.5 SECONDS)
+	animate(alpha = 0, time = 0.5 SECONDS, easing = CIRCULAR_EASING|EASE_OUT)
 
-/// Forces the object to be dropped.
-/obj/structure/xeno/earth_pillar/proc/force_drop(datum/source)
-	SIGNAL_HANDLER
-	when_dropped(current_holder)
-
-/// Updates the glide size to match our current holder's. Results in SMOOTH movement.
-/obj/structure/xeno/earth_pillar/proc/update_glide(datum/source, target)
-	SIGNAL_HANDLER
-	set_glide_size(target)
-
-/// Whenever the current holder moves, this object will follow.
-/obj/structure/xeno/earth_pillar/proc/holder_moved(datum/source, atom/old_loc, movement_dir, forced, list/old_locs)
-	SIGNAL_HANDLER
-	forceMove(current_holder.loc)
-
-/// When the dummy item is used to attack a turf, this object will be dropped on it.
-/obj/structure/xeno/earth_pillar/proc/dummy_attack(datum/source, turf/attacked_turf, atom/user)
-	SIGNAL_HANDLER
-	if(current_holder.a_intent != INTENT_GRAB)
-		return
-	when_dropped(current_holder, attacked_turf)
-
-/// Updates appearances, and the HUD elements.
-/obj/structure/xeno/earth_pillar/proc/update_visuals(datum/source)
-	SIGNAL_HANDLER
-	update_appearance()
-	var/image/holder = hud_list[HEALTH_HUD_XENO]
-	if(!holder)
-		return
-	holder.pixel_x = -8
-	holder.icon = 'icons/mob/hud/xeno_health.dmi'
-	holder.icon_state = "health[obj_integrity ? max(round(obj_integrity * 100 / max_integrity, 10), 1) : 0]"
-
-/// Makes the overlay flash to warn of an incoming action.
-/obj/structure/xeno/earth_pillar/proc/warning_flash()
-	animate(flash_visual, 0, flags = ANIMATION_END_NOW, alpha = initial(alpha))
-	animate(0.2 SECONDS, alpha = 0)
-
-/obj/item/pillar_item
-	name = "Earth Pillar"
-	icon = 'icons/effects/effects.dmi'
-	icon_state = "earth_pillar_held"
-	item_flags = NOBLUDGEON|DELONDROP|ITEM_ABSTRACT
-
-/obj/effect/pillar_flash
-	icon = 'icons/effects/effects.dmi'
-	icon_state = "pillar_flash"
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	appearance_flags = TILE_BOUND
+/obj/effect/temp_visual/behemoth/warning/enhanced
+	color = COLOR_VIVID_RED
 
 
 // ***************************************
-// *********** Seize
+// *********** Roll
 // ***************************************
-#define SEIZE_PASS_FLAGS (PASS_LOW_STRUCTURE|PASS_MOB|PASS_XENO)
-#define SEIZE_SPEED 1
+#define BEHEMOTH_ROLL_WIND_UP 2 SECONDS
 
-/datum/action/ability/activable/xeno/behemoth_seize
-	name = "Seize"
-	desc = "Dash towards a target Earth Pillar and grab it. Alternate use finds the nearest one for this purpose."
-	action_icon = 'icons/Xeno/actions/runner.dmi'
-	action_icon_state = "pounce"
-	ability_cost = 40
-	cooldown_duration = 12 SECONDS
-	use_state_flags = ABILITY_USE_BUCKLED
+/datum/action/ability/xeno_action/ready_charge/behemoth_roll
+	name = "Roll"
+	desc = "Toggles Rolling on or off. This can be used to displace talls but won't deal any damage."
+	charge_type = CHARGE_BEHEMOTH
+	speed_per_step = 0.35
+	steps_for_charge = 4
+	max_steps_buildup = 4
+	crush_living_damage = 0
+	plasma_use_multiplier = 0
+	agile_charge = TRUE
+	should_start_on = FALSE
 	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_BEHEMOTH_SEIZE,
-		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_BEHEMOTH_SEIZE_ALTERNATE,
+		KEYBINDING_NORMAL = COMSIG_XENOABILITY_BEHEMOTH_ROLL,
 	)
-	/// The range of this action, in tiles.
-	var/action_range = 3
 
-/datum/action/ability/activable/xeno/behemoth_seize/can_use_action(silent, override_flags, selecting)
+/datum/action/ability/xeno_action/ready_charge/behemoth_roll/action_activate()
+	if(charge_ability_on)
+		charge_off()
+		return
+	if(!do_after(owner, BEHEMOTH_ROLL_WIND_UP, IGNORE_HELD_ITEM, owner, BUSY_ICON_HOSTILE, BUSY_ICON_HOSTILE))
+		return
+	charge_on()
+
+/datum/action/ability/xeno_action/ready_charge/behemoth_roll/charge_off(verbose = TRUE)
 	. = ..()
-	if(!.)
-		return
-	// Shouldn't be able to use this ability if you can't move.
-	if(!xeno_owner.canmove)
-		return FALSE
+	xeno_owner.behemoth_charging = FALSE
+	REMOVE_TRAIT(xeno_owner, TRAIT_SILENT_FOOTSTEPS, XENO_TRAIT)
+	xeno_owner.update_icons()
+	add_cooldown(15 SECONDS)
 
-/datum/action/ability/activable/xeno/behemoth_seize/use_ability(atom/target)
+/datum/action/ability/xeno_action/ready_charge/behemoth_roll/charge_on(verbose = TRUE)
 	. = ..()
-	// If it's not an Earth Pillar, we don't care about it.
-	if(!isearthpillar(target))
-		xeno_owner.balloon_alert(xeno_owner, "Not an Earth Pillar")
-		return
-	if(!line_of_sight(xeno_owner, target, WORLD_VIEW_NUM))
-		xeno_owner.balloon_alert(xeno_owner, "No line of sight")
-		return
-	// Using this ability will automatically unbuckle us, to ensure it can happen.
-	if(xeno_owner.buckled)
-		xeno_owner.buckled.unbuckle_mob(xeno_owner, TRUE, FALSE)
-	dash_to_pillar(target)
-
-/// This ability's alternate use will try to find the nearest target and seize it.
-/datum/action/ability/activable/xeno/behemoth_seize/alternate_action_activate()
-	// Make sure we can actually use this ability before moving on.
-	if(!can_use_action(TRUE))
-		return
-	var/obj/structure/xeno/earth_pillar/pillar_target
-	for(var/turf/turf_checked AS in RANGE_TURFS(action_range, xeno_owner))
-		if(!line_of_sight(xeno_owner, turf_checked, action_range))
-			continue
-		for(var/atom/movable/movable_checked in turf_checked)
-			if(!isearthpillar(movable_checked))
-				continue
-			var/obj/structure/xeno/earth_pillar/pillar_checked = movable_checked
-			// If someone's already holding this pillar, then it's an invalid target. Keep looking.
-			if(pillar_checked.current_holder)
-				continue
-			// We got a target, so we can move on.
-			pillar_target = pillar_checked
-			break
-	// If we don't have a target at this point, then the ability fails.
-	if(!pillar_target)
-		xeno_owner.balloon_alert(xeno_owner, "No pillar within range")
-		return
-	dash_to_pillar(pillar_target)
-
-/// Dashes towards the nearest Earth Pillar in range and tries to grab it.
-/datum/action/ability/activable/xeno/behemoth_seize/proc/dash_to_pillar(obj/structure/xeno/earth_pillar/target)
-	// If we're already holding a pillar, drop it so we can grab the one we're targeting.
-	if(xeno_owner.held_pillar)
-		// If we're holding a pillar, but don't have the dummy item given by it, then it means we threw it.
-		// In this scenario, we're not ready for grabbing another pillar, so we abort.
-		if(!xeno_owner.held_pillar.dummy_item)
-			return
-		xeno_owner.held_pillar.when_dropped(xeno_owner)
-	xeno_owner.add_pass_flags(SEIZE_PASS_FLAGS, XENO_TRAIT)
-	RegisterSignal(xeno_owner, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(pre_move))
-	RegisterSignal(xeno_owner, COMSIG_MOVABLE_POST_THROW, PROC_REF(post_throw))
-	xeno_owner.throw_at(target, action_range, SEIZE_SPEED, xeno_owner, targetted_throw = TRUE)
-	target.warning_flash()
-	var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-	xeno_stats.seize_uses++
-	add_cooldown()
-	succeed_activate()
-
-/// Checks if there's an Earth Pillar in the tile we're about to move into, and grabs it if so, allowing movement to continue uninterrupted.
-/datum/action/ability/activable/xeno/behemoth_seize/proc/pre_move(datum/source, atom/new_loc, direction)
-	SIGNAL_HANDLER
-	for(var/atom/movable/movable_checked AS in new_loc)
-		if(!isearthpillar(movable_checked))
-			continue
-		var/obj/structure/xeno/earth_pillar/pillar_grabbed = movable_checked
-		pillar_grabbed.when_grabbed(xeno_owner)
-		xeno_owner.stop_throw() // We already have a pillar, so this ability should stop.
-
-/// Cleans up after a throw is done.
-/datum/action/ability/activable/xeno/behemoth_seize/proc/post_throw(datum/source)
-	SIGNAL_HANDLER
-	UnregisterSignal(xeno_owner, list(COMSIG_MOVABLE_PRE_MOVE, COMSIG_MOVABLE_POST_THROW))
-	xeno_owner.remove_pass_flags(SEIZE_PASS_FLAGS, XENO_TRAIT)
-
-
-// ***************************************
-// *********** Earth Riser
-// ***************************************
-#define EARTH_RISER_CREATION_RANGE 2 // tiles
-#define EARTH_RISER_CREATION_COST 100
-#define EARTH_RISER_THROW_DURATION 1.2 SECONDS
-#define EARTH_RISER_THROW_RANGE 5 // tiles
-#define EARTH_RISER_THROW_RADIUS 2 // tiles
-#define EARTH_RISER_THROW_KNOCKDOWN 1 SECONDS
-#define EARTH_RISER_THROW_STAGGER 5 // stacks
-#define EARTH_RISER_THROW_SLOWDOWN 5 // stacks
-#define EARTH_RISER_THROW_COOLDOWN 10 SECONDS
-#define EARTH_RISER_THROW_COST 20
-
-/datum/action/ability/activable/xeno/earth_riser
-	name = "Earth Riser"
-	desc = "Create or interact with an Earth Pillar. If holding one, you will instead throw it."
-	action_icon = 'icons/Xeno/actions/behemoth.dmi'
-	action_icon_state = "earth_riser"
-	cooldown_duration = 45 SECONDS
-	use_state_flags = ABILITY_USE_LYING|ABILITY_USE_BUCKLED|ABILITY_IGNORE_PLASMA|ABILITY_IGNORE_COOLDOWN
-	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_EARTH_RISER,
-		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_EARTH_RISER_ALTERNATE,
-	)
-	/// List containing all currently active pillars created by this ability.
-	var/list/obj/structure/xeno/earth_pillar/active_pillars
-	/// The maximum amount of pillars that we can have active.
-	/// Anything above the initial amount is assumed to be the result of a Shell mutation.
-	var/creation_limit = 1
-
-/datum/action/ability/activable/xeno/earth_riser/give_action(mob/living/L)
-	. = ..()
-	LAZYINITLIST(active_pillars)
-	RegisterSignal(xeno_owner, COMSIG_MOB_DEATH, PROC_REF(clear_pillars))
-	visual_references[VREF_MUTABLE_EARTH_PILLAR] = mutable_appearance(null, null, ACTION_LAYER_MAPTEXT, appearance_flags = RESET_COLOR)
-
-/datum/action/ability/activable/xeno/earth_riser/remove_action(mob/living/L)
-	clear_pillars()
-	return ..()
-
-/datum/action/ability/activable/xeno/earth_riser/clean_action()
-	clear_pillars()
-	return ..()
-
-/datum/action/ability/activable/xeno/earth_riser/update_button_icon()
-	. = ..()
-	if(!. || !visual_references[VREF_MUTABLE_EARTH_PILLAR])
-		return
-	var/mutable_appearance/counter = visual_references[VREF_MUTABLE_EARTH_PILLAR]
-	button.cut_overlay(counter)
-	if(!creation_limit)
-		return
-	var/condition = creation_limit > 2 ? TRUE : FALSE
-	counter.icon = condition ? null : action_icon
-	counter.icon_state = condition ? null : "pillar_counter_[creation_limit][LAZYLEN(active_pillars)]" // for example, pillar_counter_11 means we have 1 pillar as a limit and 1 active pillar.
-	counter.pixel_x = condition ? 16 : initial(counter.pixel_x)
-	counter.pixel_y = condition ? -4 : initial(counter.pixel_y)
-	counter.maptext = condition ? MAPTEXT("["[LAZYLEN(active_pillars)]/[creation_limit]"]") : null
-	visual_references[VREF_MUTABLE_EARTH_PILLAR] = counter
-	button.add_overlay(counter)
-
-// Handles ability checks instead, mostly because we need the final target in the event of target correction.
-// We also check for plasma costs and cooldowns here because some parts of this ability ignore them.
-/datum/action/ability/activable/xeno/earth_riser/use_ability(atom/target)
-	. = ..()
-	if(!xeno_owner.incapacitated())
-		// If we're holding an Earth Pillar, then we want to throw it.
-		if(xeno_owner.held_pillar)
-			if(xeno_owner.plasma_stored < EARTH_RISER_THROW_COST)
-				xeno_owner.balloon_alert(xeno_owner, "Need [EARTH_RISER_THROW_COST - xeno_owner.plasma_stored] more plasma")
-				return
-			if(!action_cooldown_finished())
-				xeno_owner.balloon_alert(xeno_owner, "Wait [cooldown_remaining()] seconds!")
-				return
-			if(!line_of_sight(xeno_owner, target, WORLD_VIEW_NUM))
-				xeno_owner.balloon_alert(xeno_owner, "No line of sight")
-				return
-			throw_pillar(get_turf(target))
-			return
-		// If our target is an Earth Pillar, then we want to grab it. Plasma and cooldown are irrelevant for this.
-		if(isearthpillar(target) && xeno_owner.Adjacent(target))
-			var/obj/structure/xeno/earth_pillar/target_pillar = target
-			target_pillar.when_grabbed(xeno_owner)
-			return
-	if(length(active_pillars) >= creation_limit)
-		xeno_owner.balloon_alert(xeno_owner, "Creation limit reached ([creation_limit])")
-		return
-	if(xeno_owner.plasma_stored < EARTH_RISER_CREATION_COST)
-		xeno_owner.balloon_alert(xeno_owner, "Need [EARTH_RISER_CREATION_COST - xeno_owner.plasma_stored] more plasma")
-		return
-	if(!action_cooldown_finished())
-		xeno_owner.balloon_alert(xeno_owner, "Wait [cooldown_remaining()] seconds!")
-		return
-	target = get_turf(target)
-	if((xeno_owner.client?.prefs?.toggles_gameplay & DIRECTIONAL_ATTACKS) && get_dist(xeno_owner, target) > EARTH_RISER_CREATION_RANGE) // When directional attacks are enabled, if the distance to our target exceeds the range, we correct the target.
-		var/list/turf/line_to_target = get_line(xeno_owner, target)
-		target = line_to_target[EARTH_RISER_CREATION_RANGE + 1] // Gives us the intended tile.
-	if(!line_of_sight(xeno_owner, target, WORLD_VIEW_NUM)) // Check it again after correcting the target.
-		xeno_owner.balloon_alert(xeno_owner, "No line of sight")
-		return
-	for(var/atom/atom_checked AS in target)
-		if(!isobj(atom_checked))
-			continue
-		var/obj/object_checked = atom_checked
-		if(object_checked.density && !(object_checked.allow_pass_flags & (PASS_MOB|PASS_XENO)) || object_checked.obj_flags & BLOCKS_CONSTRUCTION)
-			xeno_owner.balloon_alert(xeno_owner, "Blocked")
-			return
-	create_pillar(target)
-
-/// If there are any active pillars, destroys the oldest one.
-/datum/action/ability/activable/xeno/earth_riser/alternate_action_activate()
-	if(!can_use_action(FALSE))
-		return
-	if(!length(active_pillars))
-		xeno_owner.balloon_alert(xeno_owner, "No active pillars")
-		return
-	var/obj/structure/xeno/earth_pillar/oldest_pillar = popleft(active_pillars)
-	qdel(oldest_pillar)
-
-/// Deletes all active pillars.
-/datum/action/ability/activable/xeno/earth_riser/proc/clear_pillars(datum/source)
-	SIGNAL_HANDLER
-	if(length(active_pillars))
-		QDEL_LAZYLIST(active_pillars)
-	update_button_icon()
-
-/// Creates an Earth Pillar at the target location.
-/datum/action/ability/activable/xeno/earth_riser/proc/create_pillar(turf/target)
-	for(var/atom/atom_checked AS in target)
-		if(!isliving(atom_checked))
-			continue
-		step_away(atom_checked, target, 1, 1) // Displaced by a pillar spawning underneath.
-	var/obj/structure/xeno/earth_pillar/new_pillar = new(target, xeno_owner.hivenumber, xeno_owner, creation_limit > initial(creation_limit) ? FOUNDATIONS_HEALTH_REDUCTION : FALSE)
-	active_pillars += new_pillar
-	RegisterSignal(new_pillar, COMSIG_QDELETING, PROC_REF(pillar_deleted))
-	var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-	xeno_stats.earth_pillars_created++
-	var/animation_time = 0.6 SECONDS
-	animate(new_pillar, animation_time / 2, easing = SINE_EASING|EASE_OUT, pixel_z = new_pillar.pixel_z + 15)
-	animate(animation_time / 2, easing = SINE_EASING|EASE_IN, flags = ANIMATION_CONTINUE, pixel_z = initial(new_pillar.pixel_z))
-	playsound(xeno_owner, 'sound/effects/alien/behemoth/earth_pillar_landing.ogg', 30, TRUE)
-	new /obj/effect/temp_visual/behemoth/earth_pillar/creation(target)
-	add_cooldown(1 SECONDS)
-	succeed_activate(EARTH_RISER_CREATION_COST)
-
-/// Removes our reference to a pillar when it is deleted.
-/datum/action/ability/activable/xeno/earth_riser/proc/pillar_deleted(datum/source)
-	SIGNAL_HANDLER
-	active_pillars -= source
-	add_cooldown()
-
-/// 'Throws' our currently held pillar towards a target.
-/datum/action/ability/activable/xeno/earth_riser/proc/throw_pillar(turf/target)
-	xeno_owner.held_pillar.alpha = 0
-	QDEL_NULL(xeno_owner.held_pillar.dummy_item)
-	var/obj/effect/temp_visual/behemoth/earth_pillar/thrown/throw_visual = new(xeno_owner.loc)
-	var/animation_time = EARTH_RISER_THROW_DURATION - 0.21 SECONDS // For some reason the animation sequence below is taking longer than the given duration. BYOND fuckery?
-	animate(throw_visual, animation_time / 2, easing = CIRCULAR_EASING|EASE_OUT, pixel_z = xeno_owner.held_pillar.y + 40 - get_dist(xeno_owner.held_pillar, target) * 6)
-	animate(animation_time / 2, easing = CIRCULAR_EASING|EASE_IN, flags = ANIMATION_CONTINUE, pixel_z = (target.y - xeno_owner.held_pillar.y) * ICON_SIZE_Y)
-	animate(animation_time, flags = ANIMATION_PARALLEL, pixel_w = (target.x - xeno_owner.held_pillar.x) * ICON_SIZE_X)
-	var/list/turf/affected_turfs = filled_circle_turfs(target, EARTH_RISER_THROW_RADIUS)
-	for(var/turf/turf_checked AS in affected_turfs)
-		for(var/atom/movable/movable_checked AS in turf_checked)
-			if(!isearthpillar(movable_checked))
-				continue
-			affected_turfs += filled_circle_turfs(turf_checked, EARTH_RISER_THROW_RADIUS) // Other pillars will mirror the explosion, and we'd like to include them in warnings.
-			var/obj/structure/xeno/earth_pillar/affected_pillar = movable_checked
-			affected_pillar.warning_flash()
-	var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-	xeno_stats.earth_pillars_thrown++
-	xeno_warning(affected_turfs, EARTH_RISER_THROW_DURATION, COLOR_DARK_MODERATE_ORANGE)
-	addtimer(CALLBACK(src, PROC_REF(pillar_post_throw), target), EARTH_RISER_THROW_DURATION)
-	add_cooldown(EARTH_RISER_THROW_COOLDOWN)
-	succeed_activate(EARTH_RISER_THROW_COST)
-
-/// Handles anything that should happen after the pillar's throw concludes.
-/datum/action/ability/activable/xeno/earth_riser/proc/pillar_post_throw(turf/target)
-	playsound(xeno_owner, 'sound/effects/alien/behemoth/earth_pillar_landing.ogg', 30, TRUE)
-	new /obj/effect/temp_visual/behemoth/earth_pillar/landing(target)
-	pillar_landing(target, list(xeno_owner.held_pillar))
-	xeno_owner.held_pillar.when_dropped(xeno_owner, target)
-
-/// When the pillar lands after being thrown, it will apply various effects around it.
-/datum/action/ability/activable/xeno/earth_riser/proc/pillar_landing(turf/target, list/pillars_hit)
-	for(var/turf/turf_checked AS in filled_circle_turfs(target, EARTH_RISER_THROW_RADIUS))
-		for(var/atom/movable/movable_checked AS in turf_checked)
-			if(isearthpillar(movable_checked) && movable_checked.density && !(movable_checked in pillars_hit))
-				pillars_hit += movable_checked
-				pillar_landing(movable_checked.loc, pillars_hit) // Pillars hit by this will mirror this proc. pillars_hit ensures this doesn't repeat infinitely.
-				continue
-			if(!isliving(movable_checked) || xeno_owner.issamexenohive(movable_checked))
-				continue
-			var/mob/living/hit_living = movable_checked
-			if(hit_living.stat == DEAD)
-				continue
-			if(hit_living.loc == get_turf(target)) // Additional effects if a pillar lands on top of someone.
-				hit_living.AdjustKnockdown(EARTH_RISER_THROW_KNOCKDOWN)
-				hit_living.apply_damage(xeno_owner.xeno_caste.melee_damage * xeno_owner.xeno_melee_damage_modifier, BRUTE, xeno_owner.zone_selected, NONE, FALSE, FALSE, TRUE, xeno_owner.xeno_caste.melee_ap, xeno_owner)
-			hit_living.adjust_stagger(EARTH_RISER_THROW_STAGGER)
-			hit_living.slowdown(EARTH_RISER_THROW_SLOWDOWN)
-			hit_living.apply_damage(xeno_owner.xeno_caste.melee_damage * xeno_owner.xeno_melee_damage_modifier, STAMINA, xeno_owner.zone_selected, NONE, FALSE, FALSE, TRUE, xeno_owner.xeno_caste.melee_ap, xeno_owner)
-			step_towards(hit_living, target, get_dist(hit_living, target) - 1) // Drags you in.
-
-/obj/effect/temp_visual/behemoth/earth_pillar
-	name = "Earth Pillar"
-	icon = 'icons/effects/effects.dmi'
-	layer = ABOVE_MOB_LAYER
-
-/obj/effect/temp_visual/behemoth/earth_pillar/creation
-	icon = 'icons/effects/96x96.dmi'
-	icon_state = "pillar_creation"
-	duration = 0.4 SECONDS
-	pixel_w = -32
-	pixel_z = -32
-
-/obj/effect/temp_visual/behemoth/earth_pillar/creation/Initialize(mapload)
-	. = ..()
-	animate(src, duration, alpha = 0)
-	for(var/i in 1 to rand(6, 10))
-		new /obj/effect/temp_visual/behemoth/earth_pillar/debris(loc)
-
-/obj/effect/temp_visual/behemoth/earth_pillar/creation/destruction
-	pixel_z = -24
-
-/obj/effect/temp_visual/behemoth/earth_pillar/debris
-	icon_state = "pillar_debris"
-	layer = TANK_DECORATION_LAYER
-	duration = 4 SECONDS
-
-/obj/effect/temp_visual/behemoth/earth_pillar/debris/Initialize(mapload)
-	. = ..() // I fucking hate matrices so much holy SHIT
-	var/matrix/m1 = matrix(randfloat(0.4, 0.8), MATRIX_SCALE)
-	var/matrix/m2 = m1.Multiply(matrix(rand(1, 360), MATRIX_ROTATE))
-	transform = m2
-	var/new_z = pixel_z + rand(-10, 10)
-	animate(src, 0.4 SECONDS, easing = SINE_EASING|EASE_IN, pixel_z = new_z + rand(10, 40))
-	animate(0.6 SECONDS, easing = BOUNCE_EASING, flags = ANIMATION_CONTINUE, pixel_z = new_z)
-	animate(1 SECONDS, flags = ANIMATION_PARALLEL, pixel_w = pixel_w + rand(-50, 50), transform = m2.Multiply(matrix(rand(60, 1080), MATRIX_ROTATE)))
-	animate(2.5 SECONDS, flags = ANIMATION_CONTINUE)
-	animate(0.5 SECONDS, flags = ANIMATION_CONTINUE, alpha = 0)
-
-/obj/effect/temp_visual/behemoth/earth_pillar/thrown
-	icon_state = "earth_pillar"
-	duration = EARTH_RISER_THROW_DURATION
-
-/obj/effect/temp_visual/behemoth/earth_pillar/landing
-	icon = 'icons/effects/96x96.dmi'
-	icon_state = "pillar_landing"
-	duration = 0.53 SECONDS
-	pixel_w = -32
-	pixel_z = -42
-
-/obj/effect/temp_visual/behemoth/earth_pillar/landing/Initialize(mapload)
-	. = ..()
-	transform = matrix(0.7, MATRIX_SCALE)
-	animate(src, duration, alpha = 0)
+	xeno_owner.behemoth_charging = TRUE
+	ADD_TRAIT(xeno_owner, TRAIT_SILENT_FOOTSTEPS, XENO_TRAIT)
+	xeno_owner.update_icons()
+	for(var/mob/living/rider AS in xeno_owner.buckled_mobs)
+		xeno_owner.unbuckle_mob(rider)
 
 
 // ***************************************
 // *********** Landslide
 // ***************************************
-#define LANDSLIDE_RANGE 5
-#define LANDSLIDE_WIND_UP 0.5 SECONDS
-#define LANDSLIDE_SPEED 1
-#define LANDSLIDE_DAMAGE_MECHA_MODIFIER 1.5
-#define LANDSLIDE_DAMAGE_VEHICLE_MODIFIER 10
-#define LANDSLIDE_DAMAGE_LIVING_MULTIPLIER 0.8 // percent
-#define LANDSLIDE_KNOCKDOWN_DURATION 0.7 SECONDS
+#define LANDSLIDE_WIND_UP 0.8 SECONDS
+#define LANDSLIDE_ENHANCED_WIND_UP 0.4 SECONDS
+#define LANDSLIDE_RANGE 7
+#define LANDSLIDE_STEP_DELAY 1.5 //in deciseconds
+#define LANDSLIDE_ENHANCED_STEP_DELAY 0.5 //in deciseconds
+#define LANDSLIDE_ENDING_COLLISION_DELAY 0.3 SECONDS
+#define LANDSLIDE_KNOCKDOWN_DURATION 1 SECONDS
+#define LANDSLIDE_DAMAGE_MULTIPLIER 1.2
+#define LANDSLIDE_DAMAGE_VEHICLE_MODIFIER 20
+#define LANDSLIDE_DAMAGE_MECH_MODIFIER 2
+#define LANDSLIDE_OBJECT_INTEGRITY_THRESHOLD 150
 
-/datum/action/ability/activable/xeno/landslide
-	name = "Landslide"
-	desc = "Charge forward in the nearest cardinal direction, affecting eligible targets in a wide path."
-	action_icon = 'icons/Xeno/actions/behemoth.dmi'
-	action_icon_state = "landslide"
-	ability_cost = 40
-	cooldown_duration = 20 SECONDS
-	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
-	target_flags = ABILITY_TURF_TARGET
-	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_LANDSLIDE,
-		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_LANDSLIDE_SELECT,
-	)
-	/// List of atoms we've hit with Landslide, so that we don't affect them multiple times.
-	var/list/atoms_hit
-	/// Stores the visual effect for when we're charging.
-	var/obj/effect/landslide_charge/charge_visual
+#define LANDSLIDE_ENDED_CANCELLED (1<<0)
+#define LANDSLIDE_ENDED_NO_PLASMA (1<<1)
 
-/datum/action/ability/activable/xeno/landslide/on_cooldown_finish()
+/obj/effect/temp_visual/behemoth/crack/landslide/Initialize(mapload, direction, which_step)
 	. = ..()
-	if(xeno_owner.stat >= DEAD)
-		return
-	xeno_owner.playsound_local(xeno_owner, 'sound/effects/alien/new_larva.ogg', 20, 0)
-	xeno_owner.balloon_alert(xeno_owner, "[initial(name)] ready")
-
-/datum/action/ability/activable/xeno/landslide/can_use_action(silent, override_flags, selecting)
-	. = ..()
-	if(!.)
-		return
-	if(!xeno_owner.canmove)
-		return FALSE
-	return TRUE
-
-/datum/action/ability/activable/xeno/landslide/use_ability(atom/target)
-	. = ..()
-	if(!target)
-		return
-	var/direction = get_cardinal_dir(xeno_owner, target)
-	target = get_ranged_target_turf(target, direction, LANDSLIDE_RANGE)
-	// If the tile in front of us is blocked, or if we're targeting the tile we're on, we abort.
-	if(LinkBlocked(xeno_owner.loc, get_step(xeno_owner, direction), pass_flags_checked = PASS_AIR) || xeno_owner.loc == get_turf(target))
-		xeno_owner.balloon_alert(xeno_owner, "No space!")
-		return
-	xeno_owner.set_canmove(FALSE)
-	xeno_owner.face_atom(target)
-	playsound(xeno_owner, 'sound/effects/alien/behemoth/landslide_roar.ogg', 40, TRUE)
-	new /obj/effect/temp_visual/behemoth/landslide/dust(xeno_owner.loc, direction)
-	xeno_warning(get_affected_turfs(direction), LANDSLIDE_WIND_UP + 0.5 SECONDS, COLOR_ORANGE)
-	addtimer(CALLBACK(src, PROC_REF(start_charge), target, direction), LANDSLIDE_WIND_UP)
-	succeed_activate()
-	add_cooldown()
-
-/// Gets a list of the turfs affected by this ability.
-/datum/action/ability/activable/xeno/landslide/proc/get_affected_turfs(direction)
-	var/list/turf/affected_turfs = list()
-	for(var/angle in list(-90, 0, 90))
-		var/step = angle ? get_step(xeno_owner, turn(direction, angle)) : xeno_owner.loc
-		var/list/turf/turf_line = get_line(step, check_path(step, get_ranged_target_turf(step, direction, LANDSLIDE_RANGE + 1), pass_flags_checked = PASS_AIR))
-		affected_turfs += turf_line
-		for(var/turf/turf_checked AS in turf_line)
-			for(var/atom/movable/movable_checked AS in turf_checked)
-				if(!isearthpillar(movable_checked))
-					continue
-				// Pillars extend the range of the ability, and should have warnings too.
-				affected_turfs += get_line(movable_checked, check_path(movable_checked, get_ranged_target_turf(movable_checked, direction, LANDSLIDE_RANGE), pass_flags_checked = PASS_AIR))
-				var/obj/structure/xeno/earth_pillar/hit_pillar = movable_checked
-				hit_pillar.warning_flash()
-	return affected_turfs
-
-/// Throws the user towards a target after setting them up.
-/datum/action/ability/activable/xeno/landslide/proc/start_charge(target, direction)
-	var/animation_time = (LANDSLIDE_RANGE - (LANDSLIDE_SPEED - 1)) * 0.8 // This is a Hail Mary, by the way.
-	animate(xeno_owner, animation_time / 2, easing = CIRCULAR_EASING|EASE_OUT, flags = ANIMATION_END_NOW, pixel_z = xeno_owner.pixel_y + LANDSLIDE_RANGE)
-	animate(animation_time / 2, easing = CIRCULAR_EASING|EASE_IN, pixel_z = initial(xeno_owner.pixel_y))
-	RegisterSignal(xeno_owner, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(owner_pre_move))
-	RegisterSignal(xeno_owner, COMSIG_MOVABLE_MOVED, PROC_REF(on_move))
-	RegisterSignal(xeno_owner, COMSIG_MOVABLE_IMPACT, PROC_REF(owner_impact))
-	RegisterSignal(xeno_owner, COMSIG_MOVABLE_POST_THROW, PROC_REF(end_charge))
-	LAZYINITLIST(atoms_hit)
-	on_move(xeno_owner, xeno_owner.loc, direction) // Needed to catch things right next to us when we start our charge.
-	playsound(xeno_owner.loc, 'sound/effects/alien/behemoth/landslide_charge.ogg', 30, TRUE)
-	xeno_owner.throw_at(target, LANDSLIDE_RANGE, LANDSLIDE_SPEED, xeno_owner)
-	charge_visual = new(null, direction)
-	xeno_owner.vis_contents += charge_visual
-	animate(charge_visual, animation_time, alpha = 0)
-
-/// Checks if the tile we're about to move into doesn't have anything that can block us.
-/datum/action/ability/activable/xeno/landslide/proc/owner_pre_move(datum/source, atom/newloc, direction)
-	SIGNAL_HANDLER
-	for(var/atom/movable/movable_checked AS in get_turf(newloc))
-		if(movable_checked in atoms_hit)
-			continue
-		if(istype(movable_checked, /obj/structure/razorwire) && movable_checked.anchored) // Razorwire will stop our charge and entangle us. Effects partially mirrored from Crusher's charge.
-			end_charge()
-			var/obj/structure/razorwire/hit_razorwire = movable_checked
-			playsound(hit_razorwire.loc, 'sound/effects/barbed_wire_movement.ogg', 25, 1, MEDIUM_SOUND_RANGE)
-			var/razorwire_damage = xeno_owner.xeno_caste.melee_damage * xeno_owner.xeno_melee_damage_modifier
-			hit_razorwire.take_damage(razorwire_damage, xeno_owner.xeno_caste.melee_damage_type, xeno_owner.xeno_caste.melee_damage_armor, TRUE, get_dir(hit_razorwire, xeno_owner), xeno_owner.xeno_caste.melee_ap, xeno_owner)
-			var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-			xeno_stats.melee_damage += razorwire_damage
-			xeno_stats.landslide_damage += razorwire_damage
-			hit_razorwire.update_icon()
-			xeno_owner.forceMove(hit_razorwire.loc) // This automatically entangles us. Refer to razorwire's on_cross proc.
-			xeno_owner.Paralyze(0.5 SECONDS)
-			INVOKE_ASYNC(xeno_owner, TYPE_PROC_REF(/mob/living/carbon/xenomorph, apply_damage), RAZORWIRE_BASE_DAMAGE * RAZORWIRE_MIN_DAMAGE_MULT_MED, BRUTE, sharp = TRUE, updating_health = TRUE)
-			return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
-		if(istype(movable_checked, /obj/machinery/vending))
-			var/obj/machinery/vending/hit_vending = movable_checked
-			playsound(hit_vending.loc, 'sound/effects/meteorimpact.ogg', 30, TRUE)
-			hit_vending.tip_over()
-
-/datum/action/ability/activable/xeno/landslide/on_move(atom/source, atom/old_loc, move_dir, forced)
-	new /obj/effect/temp_visual/after_image(get_turf(old_loc), xeno_owner)
-	var/list/turf/target_turfs = list()
-	// Get the turfs we're affecting with our charge.
-	for(var/angle in list(-90, 45, 0, 45, 90))
-		target_turfs += get_step(xeno_owner, angle ? turn(move_dir, angle) : move_dir)
-	// Then we start checking those turfs and applying effects.
-	for(var/turf/target_turf AS in target_turfs)
-		for(var/atom/movable/target_movable AS in target_turf)
-			if(target_movable in atoms_hit)
-				continue
-			if(isliving(target_movable))
-				var/mob/living/target_living = target_movable
-				if(target_living.stat == DEAD || target_living.lying_angle || xeno_owner.issamexenohive(target_living))
-					continue
-				living_hit(target_living)
-				continue
-			if(isobj(target_movable))
-				if(istype(target_movable, /obj/structure/mineral_door/resin) || istype(target_movable, /obj/structure/razorwire)) // Exclusions. We go through resin doors, and razorwire stops us.
-					continue
-				var/obj/target_object = target_movable
-				if(!target_object.density || target_object.allow_pass_flags & PASS_MOB || target_object.resistance_flags & INDESTRUCTIBLE)
-					continue
-				if(isearthpillar(target_object)) // Pillars get thrown in the direction we're charging.
-					var/obj/structure/xeno/earth_pillar/target_pillar = target_object
-					RegisterSignal(target_pillar, COMSIG_MOVABLE_IMPACT, PROC_REF(pillar_hit))
-					target_pillar.throw_at(get_ranged_target_turf(target_pillar, move_dir, LANDSLIDE_RANGE), LANDSLIDE_RANGE, 1, xeno_owner)
-					atoms_hit += target_pillar
-					var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-					xeno_stats.earth_pillars_thrown++
-					continue
-				if(isvehicle(target_object)) // Vehicles take increased damage.
-					var/obj/vehicle/target_vehicle = target_object
-					var/vehicle_damage = xeno_owner.xeno_caste.melee_damage * xeno_owner.xeno_melee_damage_modifier * (ismecha(target_vehicle) ? LANDSLIDE_DAMAGE_MECHA_MODIFIER : LANDSLIDE_DAMAGE_VEHICLE_MODIFIER)
-					target_vehicle.take_damage(vehicle_damage, xeno_owner.xeno_caste.melee_damage_type, xeno_owner.xeno_caste.melee_damage_armor, null, get_dir(target_vehicle, xeno_owner), xeno_owner.xeno_caste.melee_ap, xeno_owner)
-					var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-					xeno_stats.melee_damage += vehicle_damage
-					xeno_stats.landslide_damage += vehicle_damage
-					atoms_hit += target_vehicle
-					continue
-
-/// Adds effects for when we make impact against something.
-/datum/action/ability/activable/xeno/landslide/proc/owner_impact(datum/source, atom/hit_atom, speed)
-	SIGNAL_HANDLER
-	var/turf/hit_turf = get_turf(hit_atom)
-	playsound(hit_turf, 'sound/effects/alien/behemoth/landslide_impact.ogg', 30, TRUE)
-	new /obj/effect/temp_visual/behemoth/landslide/impact(hit_turf, get_dir(hit_turf, xeno_owner))
-
-/// Adds effects for when we hit a living target.
-/datum/action/ability/activable/xeno/landslide/proc/living_hit(mob/living/hit_living)
-	SIGNAL_HANDLER
-	if(hit_living.buckled)
-		hit_living.buckled.unbuckle_mob(hit_living, TRUE)
-	playsound(hit_living.loc, 'sound/effects/alien/behemoth/landslide_hit.ogg', 30, TRUE)
-	INVOKE_ASYNC(hit_living, TYPE_PROC_REF(/mob, emote), "pain")
-	hit_living.Knockdown(LANDSLIDE_KNOCKDOWN_DURATION)
-	var/damage = xeno_owner.xeno_caste.melee_damage * xeno_owner.xeno_melee_damage_modifier * LANDSLIDE_DAMAGE_LIVING_MULTIPLIER
-	hit_living.apply_damage(damage, xeno_owner.xeno_caste.melee_damage_type, ran_zone(), xeno_owner.xeno_caste.melee_damage_armor, FALSE, FALSE, TRUE, xeno_owner.xeno_caste.melee_ap, xeno_owner)
-	var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-	xeno_stats.melee_damage += damage
-	xeno_stats.landslide_damage += damage
-	atoms_hit += hit_living
-
-/// Pillars making impact with an atom will mirror Landslide's effects.
-/datum/action/ability/activable/xeno/landslide/proc/pillar_hit(datum/source, atom/hit_atom, speed)
-	SIGNAL_HANDLER
-	UnregisterSignal(source, COMSIG_MOVABLE_IMPACT)
-	owner_impact(source, hit_atom, speed)
-	if(!isliving(hit_atom) || xeno_owner.issamexenohive(hit_atom))
-		return
-	var/mob/living/hit_living = hit_atom
-	if(hit_living.stat == DEAD)
-		return
-	hit_living.knockback(xeno_owner, 1, 1)
-	living_hit(hit_living)
-
-/// Handles any events that should happen when hitting a living target.
-/datum/action/ability/activable/xeno/landslide/proc/end_charge(datum/source)
-	SIGNAL_HANDLER
-	UnregisterSignal(xeno_owner, list(COMSIG_MOVABLE_PRE_MOVE, COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_IMPACT, COMSIG_MOVABLE_POST_THROW))
-	if(xeno_owner.throwing)
-		xeno_owner.stop_throw()
-	xeno_owner.set_canmove(TRUE)
-	xeno_owner.vis_contents -= charge_visual
-	QDEL_NULL(charge_visual)
-	LAZYNULL(atoms_hit)
+	switch(direction)
+		if(NORTH)
+			pixel_x += which_step? -12 : 12
+			pixel_y += 17
+		if(SOUTH)
+			pixel_x += which_step? 12 : -12
+			pixel_y -= 24
+		if(WEST)
+			pixel_x -= 16
+			pixel_y += which_step? -10 : 10
+		if(EAST)
+			pixel_x += 20
+			pixel_y += which_step? 10 : -10
 
 /obj/effect/temp_visual/behemoth/landslide/dust
 	icon = 'icons/effects/effects.dmi'
@@ -803,54 +159,56 @@
 	layer = MOB_BELOW_PIGGYBACK_LAYER
 	duration = 1.1 SECONDS
 
-/obj/effect/temp_visual/behemoth/landslide/dust/Initialize(mapload, direction)
+/obj/effect/temp_visual/behemoth/landslide/dust/Initialize(mapload, direction, which_step)
 	. = ..()
-	var/variant = pick(0, 1)
+	adjust_offsets(direction, which_step)
+	do_animation(direction)
+
+/// Adjusts pixel_x and pixel_y, based on direction, with hand-picked offsets.
+/obj/effect/temp_visual/behemoth/landslide/dust/proc/adjust_offsets(direction, which_step)
+	switch(direction)
+		if(NORTH)
+			pixel_x += which_step? -12 : 12
+			pixel_y -= 2
+		if(SOUTH)
+			pixel_x += which_step? -11 : 11
+			pixel_y -= 13
+		if(WEST)
+			pixel_x += which_step? -25 : -12
+			pixel_y -= 13
+		if(EAST)
+			pixel_x += which_step? 18 : 31
+			pixel_y -= 13
+
+/// Executes the animation for this object.
+/obj/effect/temp_visual/behemoth/landslide/dust/proc/do_animation(direction)
 	var/pixel_mod = 10
-	var/animation_time = duration - duration * 0.2
-	switch(direction) // Hand picked offsets. Will need adjustments if Behemoth's sprite ever changes.
+	switch(direction)
 		if(NORTH)
-			pixel_w += variant ? -12 : 12
-			pixel_z -= 2
-			animate(src, animation_time, easing = CIRCULAR_EASING|EASE_OUT, alpha = 0, pixel_z = pixel_z - pixel_mod)
+			animate(src, alpha = 0, pixel_y = pixel_y - pixel_mod, time = duration - duration * 0.2, easing = CIRCULAR_EASING|EASE_OUT)
 		if(SOUTH)
-			pixel_w += variant ? -11 : 11
-			pixel_z -= 13
-			animate(src, animation_time, easing = CIRCULAR_EASING|EASE_OUT, alpha = 0, pixel_z = pixel_z + pixel_mod)
+			animate(src, alpha = 0, pixel_y = pixel_y + pixel_mod, time = duration - duration * 0.2, easing = CIRCULAR_EASING|EASE_OUT)
 		if(WEST)
-			pixel_w += variant ? -25 : -12
-			pixel_z -= 13
-			animate(src, animation_time, easing = CIRCULAR_EASING|EASE_OUT, alpha = 0, pixel_w = pixel_w + pixel_mod)
+			animate(src, alpha = 0, pixel_x = pixel_x + pixel_mod, time = duration - duration * 0.2, easing = CIRCULAR_EASING|EASE_OUT)
 		if(EAST)
-			pixel_w += variant ? 18 : 31
-			pixel_z -= 13
-			animate(src, animation_time, easing = CIRCULAR_EASING|EASE_OUT, alpha = 0, pixel_w = pixel_w - pixel_mod)
+			animate(src, alpha = 0, pixel_x = pixel_x - pixel_mod, time = duration - duration * 0.2, easing = CIRCULAR_EASING|EASE_OUT)
 
-/obj/effect/temp_visual/behemoth/landslide/impact
+/obj/effect/temp_visual/behemoth/landslide/dust/charge
 	icon = 'icons/effects/96x96.dmi'
-	icon_state = "landslide_impact"
-	layer = MOB_BELOW_PIGGYBACK_LAYER
-	duration = 0.5 SECONDS
-	pixel_w = -32
-	pixel_z = -32
+	duration = 1.8 SECONDS
+	pixel_x = -32
+	pixel_y = -32
 
-/obj/effect/temp_visual/behemoth/landslide/impact/Initialize(mapload, direction)
-	. = ..()
-	transform = matrix(dir2angle(ISDIAGONALDIR(direction) ? closest_cardinal_dir(direction) : direction), MATRIX_ROTATE)
-	animate(src, duration, alpha = 0)
-	switch(direction) // Hand picked offsets.
+/obj/effect/temp_visual/behemoth/landslide/dust/charge/adjust_offsets(direction, which_step)
+	switch(direction)
 		if(NORTH)
-			pixel_w += 1
-			pixel_z += 12
+			pixel_y += 8
 		if(SOUTH)
-			pixel_w += 1
-			pixel_z -= 12
+			pixel_y -= 6
 		if(WEST)
-			pixel_w -= 12
-			pixel_z += 1
+			pixel_x -= 13
 		if(EAST)
-			pixel_w += 12
-			pixel_z += 1
+			pixel_x += 16
 
 /obj/effect/temp_visual/behemoth/landslide/dust/charge/do_animation(direction)
 	animate(src, alpha = 0, time = duration - duration * 0.2, easing = CIRCULAR_EASING|EASE_OUT)
@@ -1023,7 +381,7 @@
 				hit_living(affected_living, damage)
 			if(isobj(affected_atom))
 				if(isearthpillar(affected_atom))
-					var/obj/structure/earth_pillar/affected_pillar = affected_atom
+					var/obj/structure/xeno/earth_pillar/affected_pillar = affected_atom
 					affected_pillar.throw_pillar(get_ranged_target_turf(xeno_owner, xeno_owner.dir, 7), TRUE)
 					continue
 				if(isvehicle(affected_atom))
@@ -1087,7 +445,7 @@
 				hit_living(affected_living, damage)
 			if(isobj(affected_atom))
 				if(isearthpillar(affected_atom))
-					var/obj/structure/earth_pillar/affected_pillar = affected_atom
+					var/obj/structure/xeno/earth_pillar/affected_pillar = affected_atom
 					affected_pillar.throw_pillar(get_ranged_target_turf(xeno_owner, xeno_owner.dir, 7), TRUE)
 					continue
 				if(isvehicle(affected_atom))
@@ -1231,8 +589,8 @@
 	/// The maximum amount of Earth Pillars that can be active at once.
 	var/maximum_pillars = 3
 	/// List that contains all Earth Pillars created by this ability.
-	var/list/obj/structure/earth_pillar/active_pillars = list()
-	var/obj/structure/earth_pillar/pillar_type = /obj/structure/earth_pillar
+	var/list/obj/structure/xeno/earth_pillar/active_pillars = list()
+	var/obj/structure/xeno/earth_pillar/pillar_type = /obj/structure/xeno/earth_pillar
 
 /datum/action/ability/activable/xeno/earth_riser/on_cooldown_finish()
 	owner.balloon_alert(owner, "[lowertext(initial(name))] ready[maximum_pillars > 1 ? " ([length(active_pillars)]/[maximum_pillars])" : ""]")
@@ -1267,7 +625,7 @@
 		xeno_owner.balloon_alert(xeno_owner, "no active pillars!")
 		return
 	add_cooldown(1.5 SECONDS)
-	var/obj/structure/earth_pillar/oldest_pillar = popleft(active_pillars)
+	var/obj/structure/xeno/earth_pillar/oldest_pillar = popleft(active_pillars)
 	qdel(oldest_pillar)
 	update_button_icon()
 
@@ -1316,7 +674,7 @@
 		affected_living.knockback(xeno_owner, EARTH_RISER_KNOCKBACK_DISTANCE, EARTH_RISER_KNOCKBACK_SPEED)
 
 ///Handles the cooldown when a pillar is actually thrown
-/datum/action/ability/activable/xeno/earth_riser/proc/pillar_thrown(obj/structure/earth_pillar/source)
+/datum/action/ability/activable/xeno/earth_riser/proc/pillar_thrown(obj/structure/xeno/earth_pillar/source)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, COMSIG_XENOABILITY_EARTH_PILLAR_THROW)
 	deltimer(cooldown_timer)
@@ -1324,7 +682,7 @@
 	add_cooldown()
 
 ///removes the pillar from active_pillars
-/datum/action/ability/activable/xeno/earth_riser/proc/pillar_destroyed(obj/structure/earth_pillar/source)
+/datum/action/ability/activable/xeno/earth_riser/proc/pillar_destroyed(obj/structure/xeno/earth_pillar/source)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, list(COMSIG_QDELETING, COMSIG_XENOABILITY_EARTH_PILLAR_THROW))
 	active_pillars -= source
@@ -1338,7 +696,7 @@
 	if(!length(active_pillars))
 		return
 	while(length(active_pillars) > maximum_pillars)
-		var/obj/structure/earth_pillar/oldest_pillar = popleft(active_pillars)
+		var/obj/structure/xeno/earth_pillar/oldest_pillar = popleft(active_pillars)
 		new /obj/effect/temp_visual/behemoth/earth_pillar/broken(oldest_pillar.loc)
 		playsound(oldest_pillar.loc, 'sound/effects/alien/behemoth/earth_pillar_destroyed.ogg', 30, TRUE)
 		qdel(oldest_pillar)
@@ -1355,195 +713,153 @@
 
 /obj/effect/temp_visual/behemoth/seismic_fracture
 	icon = 'icons/effects/64x64.dmi'
-	icon_state = "landslide_charge"
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	appearance_flags = TILE_BOUND
-	layer = ABOVE_MOB_LAYER
-	pixel_z = -16
+	icon_state = "seismic_fracture"
+	duration = 1 SECONDS
+	layer = ABOVE_ALL_MOB_LAYER
+	pixel_x = -16
+	pixel_y = 8
 
-/obj/effect/landslide_charge/Initialize(mapload, direction)
+/obj/effect/temp_visual/behemoth/seismic_fracture/Initialize(mapload, fade_out = TRUE)
 	. = ..()
-	transform = matrix(dir2angle(direction), MATRIX_ROTATE)
-	switch(direction) // Hand picked offsets. Will need adjustments if Behemoth's sprite ever changes.
+	if(!fade_out)
+		return
+	animate(src, alpha = 0, time = duration, easing = CIRCULAR_EASING|EASE_OUT)
+
+/obj/effect/temp_visual/behemoth/seismic_fracture/enhanced
+	icon = 'icons/effects/128x128.dmi'
+	icon_state = "seismic_fracture_enhanced"
+	layer = ABOVE_ALL_MOB_LAYER
+	pixel_x = -49
+	pixel_y = -5
+
+/obj/effect/temp_visual/behemoth/crack/seismic_fracture/Initialize(mapload, direction)
+	. = ..()
+	switch(direction)
 		if(NORTH)
-			pixel_w += 12
-			pixel_z += 16
+			pixel_x -= 13
+			pixel_y -= 11
 		if(SOUTH)
-			pixel_w += 12
-			pixel_z -= 8
+			pixel_x += 10
+			pixel_y -= 11
 		if(WEST)
-			pixel_w -= 18
-			pixel_z += 3
+			pixel_x -= 12
+			pixel_y -= 12
 		if(EAST)
-			pixel_w += 52
-			pixel_z += 3
+			pixel_x += 19
+			pixel_y -= 12
 
+/obj/effect/temp_visual/shockwave/enhanced/Initialize(mapload, radius, direction, speed_rate=1, easing_type = LINEAR_EASING, y_offset=0, x_offset=0)
+	. = ..()
+	switch(direction)
+		if(NORTH)
+			pixel_x -= 11
+			pixel_y -= 6
+		if(SOUTH)
+			pixel_x += 11
+			pixel_y -= 7
+		if(WEST)
+			pixel_x -= 10
+			pixel_y -= 8
+		if(EAST)
+			pixel_x += 18
+			pixel_y -= 8
 
-// ***************************************
-// *********** Geocrush
-// ***************************************
-#define GEOCRUSH_RANGE 1 // tiles
-#define GEOCRUSH_STAMINA_DAMAGE_MODIFIER 1.0 // percent
-#define GEOCRUSH_OBJECT_DAMAGE_MODIFIER 4.0 // percent
-#define GEOCRUSH_SLOWDOWN 5 // stacks
-#define GEOCRUSH_STAGGER 5 // stacks
-#define GEOCRUSH_KNOCKDOWN 1 SECONDS
-#define GEOCRUSH_KNOCKBACK 2 // tiles
-
-/datum/action/ability/activable/xeno/geocrush
-	name = "Geocrush"
-	desc = "Attack a target, dealing heavy damage and applying various debuffs."
+/datum/action/ability/xeno_action/seismic_fracture
+	name = "Seismic Fracture"
+	action_icon_state = "seismic_fracture"
 	action_icon = 'icons/Xeno/actions/behemoth.dmi'
-	action_icon_state = "geocrush"
-	ability_cost = 40
-	cooldown_duration = 12 SECONDS
-	use_state_flags = ABILITY_USE_BUCKLED
-	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
-	target_flags = ABILITY_HUMAN_TARGET
+	ability_cost = 50
+	cooldown_duration = 20 SECONDS
 	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_GEOCRUSH,
-		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_LANDSLIDE_SELECT,
+		KEYBINDING_NORMAL = COMSIG_XENOABILITY_SEISMIC_FRACTURE,
 	)
-	/// Whether the Spur mutation is currently enabled.
-	var/spur_mutation = FALSE
 
-/datum/action/ability/activable/xeno/geocrush/on_cooldown_finish()
+/datum/action/ability/xeno_action/seismic_fracture/New(Target)
 	. = ..()
-	if(xeno_owner.stat >= DEAD)
-		return
-	xeno_owner.playsound_local(xeno_owner, 'sound/effects/alien/new_larva.ogg', 20, 0)
-	xeno_owner.balloon_alert(xeno_owner, "[initial(name)] ready")
+	desc = "Blast the earth around you, inflicting heavy damage within [SEISMIC_FRACTURE_ATTACK_RADIUS] tiles. Earth Pillars will repeat this ability around them if hit by it."
 
+/datum/action/ability/xeno_action/seismic_fracture/on_cooldown_finish()
+	owner.balloon_alert(owner, "[initial(name)] ready")
+	return ..()
 
-// This handles target acquisition, as well as related checks, before actually doing the ability.
-/datum/action/ability/activable/xeno/geocrush/use_ability(atom/target)
+/datum/action/ability/xeno_action/seismic_fracture/action_activate()
 	. = ..()
-///////////////////// TARGET ACQUISITION /////////////////////
-	if(!target.Adjacent(xeno_owner))
-		// If our target isn't adjacent, and we have directional attacks enabled, we can attempt to find a valid target.
-		if((xeno_owner.client?.prefs?.toggles_gameplay & DIRECTIONAL_ATTACKS))
-			var/turf/turf_to_check = get_step(xeno_owner, get_dir(xeno_owner, target))
-			var/new_target
-			// We prioritize living atoms when adjusting our target.
-			for(var/mob/living/living_checked in turf_to_check)
-				new_target = living_checked
-				break
-			// If we don't have a new target by now, we'll grab the first thing we find.
-			if(!new_target)
-				for(var/atom/movable/movable_checked AS in turf_to_check)
-					new_target = movable_checked
-					break
-			// If we STILL don't have a new target at this point, we assume there's nothing valid, so we stop.
-			if(!new_target)
-				xeno_owner.balloon_alert(xeno_owner, "Invalid target")
-				return
-			// Otherwise, we replace the target and keep going.
-			target = new_target
-		// If we don't have directional attacks enabled, then we just stop.
-		else
-			xeno_owner.balloon_alert(xeno_owner, "Not in range")
-			return
+	var/datum/action/ability/xeno_action/ready_charge/behemoth_roll/behemoth_roll_action = xeno_owner.actions_by_path[/datum/action/ability/xeno_action/ready_charge/behemoth_roll]
+	if(behemoth_roll_action?.charge_ability_on)
+		behemoth_roll_action.charge_off()
+	var/owner_turf = get_turf(xeno_owner)
+	new /obj/effect/temp_visual/behemoth/stomp/east(owner_turf, owner.dir)
+	new /obj/effect/temp_visual/behemoth/crack(owner_turf, owner.dir)
+	playsound(owner_turf, 'sound/effects/alien/behemoth/stomp.ogg', 30, TRUE)
+	var/datum/action/ability/xeno_action/primal_wrath/primal_wrath_action = xeno_owner.actions_by_path[/datum/action/ability/xeno_action/primal_wrath]
+	do_ability(owner_turf, SEISMIC_FRACTURE_WIND_UP, primal_wrath_action?.ability_active)
 
-///////////////////// TARGET CHECKS /////////////////////
-	if(!isliving(target) && !isstructure(target) && !ismachinery(target) && !isvehicle(target))
-		xeno_owner.balloon_alert(xeno_owner, "Invalid target")
+/**
+ * Handles the warnings, calling the following procs, as well as any alterations caused by Primal Wrath.
+ * This has to be cut off from use_ability() to optimize code, due to an interaction with Earth Pillars.
+ * Earth Pillars caught in the range of Seismic Fracture reflect the attack by calling this proc again.
+ * * target_turf: The targeted turf.
+ * * wind_up: The wind-up duration before the ability happens.
+ * * enhanced: Whether this is enhanced by Primal Wrath or not.
+ * * earth_riser: If this proc was called by an Earth Pillar, its attack radius is reduced.
+*/
+/datum/action/ability/xeno_action/seismic_fracture/proc/do_ability(turf/target_turf, wind_up, enhanced)
+	if(!target_turf)
 		return
-	if(target.resistance_flags & (INDESTRUCTIBLE|CRUSHER_IMMUNE))
-		xeno_owner.balloon_alert(xeno_owner, "Cannot damage")
+	var/list/turf/turfs_to_attack = filled_turfs(target_turf, SEISMIC_FRACTURE_ATTACK_RADIUS, include_edge = FALSE, pass_flags_checked = PASS_GLASS|PASS_PROJECTILE)
+	if(!length(turfs_to_attack))
+		owner.balloon_alert(owner, "unable to use here!")
 		return
-	if(isliving(target))
-		var/mob/living/living_target = target
-		if(xeno_owner.issamexenohive(living_target))
-			xeno_owner.balloon_alert(xeno_owner, "Cannot use on allies")
-			return
-		if(living_target.stat == DEAD)
-			xeno_owner.balloon_alert(xeno_owner, "Target is dead")
-			return
-
-///////////////////// THE ACTUAL ABILITY /////////////////////
-	var/ability_damage = xeno_owner.xeno_caste.melee_damage * xeno_owner.xeno_melee_damage_modifier
-	// If we have a spur mutation, using this ability while we have a pillar will make us deal additional damage.
-	if(spur_mutation && xeno_owner.held_pillar)
-		playsound(target.loc, 'sound/effects/alien/behemoth/earth_pillar_destroyed.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
-		new /obj/effect/temp_visual/behemoth/earth_pillar/creation/destruction(target.loc)
-		xeno_owner.held_pillar.take_damage(xeno_owner.held_pillar.max_integrity * EARTH_MIGHT_PILLAR_DAMAGE, xeno_owner.xeno_caste.melee_damage_type, xeno_owner.xeno_caste.melee_damage_armor, TRUE, xeno_owner.dir, 100, xeno_owner)
-		xeno_owner.held_pillar.when_dropped(xeno_owner, target.loc)
-		ability_damage *= EARTH_MIGHT_ADDITIONAL_DAMAGE
-	var/target_turf = get_turf(target) // We save this in case the target gets deleted after taking damage.
-	// geocrush_act can return FALSE to prevent the rest of the effects from happening.
-	// This usually happens when our target shouldn't be affected by Geocrush.
-	if(!target.geocrush_act(xeno_owner, ability_damage, xeno_owner.xeno_caste.melee_damage_type, xeno_owner.xeno_caste.melee_damage_armor, xeno_owner.xeno_caste.melee_ap))
-		return
-	xeno_owner.do_attack_animation(target_turf)
-	new /obj/effect/temp_visual/behemoth/geocrush(target_turf)
-	new /obj/effect/temp_visual/shockwave(target_turf, 4, get_dir(target_turf, xeno_owner))
-	playsound(target_turf, 'sound/effects/alien/behemoth/geocrush.ogg', 40, TRUE, 40) // You can hear someone getting clapped from a long distance.
 	add_cooldown()
 	succeed_activate()
+	if(wind_up <= 0)
+		behemoth_area_attack(owner, turfs_to_attack, enhanced)
+	else
+		do_warning(owner, turfs_to_attack, wind_up)
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(behemoth_area_attack), owner, turfs_to_attack, enhanced), wind_up)
+	if(!enhanced)
+		return
+	new /obj/effect/temp_visual/shockwave/enhanced(get_turf(owner), SEISMIC_FRACTURE_ATTACK_RADIUS, owner.dir)
+	playsound(owner, 'sound/effects/alien/behemoth/landslide_roar.ogg', 40, TRUE)
+	var/list/turf/extra_turfs_to_warn = filled_turfs(target_turf, SEISMIC_FRACTURE_ATTACK_RADIUS_ENHANCED, pass_flags_checked = PASS_GLASS|PASS_PROJECTILE)
+	for(var/turf/extra_turf_to_warn AS in extra_turfs_to_warn)
+		if(isclosedturf(extra_turf_to_warn))
+			extra_turfs_to_warn -= extra_turf_to_warn
+	if(length(extra_turfs_to_warn) && length(turfs_to_attack))
+		extra_turfs_to_warn -= turfs_to_attack
+	do_warning(owner, extra_turfs_to_warn, wind_up + SEISMIC_FRACTURE_ENHANCED_DELAY)
+	var/list/turf/extra_turfs = filled_turfs(target_turf, SEISMIC_FRACTURE_ATTACK_RADIUS + 1, pass_flags_checked = PASS_GLASS|PASS_PROJECTILE)
+	if(length(extra_turfs) && length(turfs_to_attack))
+		extra_turfs -= turfs_to_attack
+	addtimer(CALLBACK(src, PROC_REF(do_attack_extra), target_turf, extra_turfs, turfs_to_attack, enhanced, SEISMIC_FRACTURE_ATTACK_RADIUS_ENHANCED, SEISMIC_FRACTURE_ATTACK_RADIUS_ENHANCED - SEISMIC_FRACTURE_ATTACK_RADIUS), wind_up + SEISMIC_FRACTURE_ENHANCED_DELAY)
 
-
-/// Handles anything that should happen when this ability hits a given atom.
-/// Outside of specific cases, this calls the Warrior's punch_act proc since it's already doing what we need.
-/atom/proc/geocrush_act(mob/living/carbon/xenomorph/xeno_owner, damage, damage_type, armor_type, armor_penetration)
-	return punch_act(xeno_owner, damage, FALSE)
-
-// Movable targets will be pushed back if possible.
-/atom/movable/geocrush_act(mob/living/carbon/xenomorph/xeno_owner, ...)
-	knockback(xeno_owner, GEOCRUSH_KNOCKBACK, 1)
-	return ..()
-
-// For living targets, we just damage them and apply effects.
-/mob/living/geocrush_act(mob/living/carbon/xenomorph/xeno_owner, damage, damage_type, armor_type, armor_penetration)
-	INVOKE_ASYNC(src, TYPE_PROC_REF(/mob, emote), "scream")
-	apply_damage(damage, damage_type, ran_zone(), armor_type, FALSE, FALSE, TRUE, armor_penetration, xeno_owner)
-	apply_damage(damage * GEOCRUSH_STAMINA_DAMAGE_MODIFIER, STAMINA, xeno_owner.zone_selected, NONE, FALSE, FALSE, TRUE, armor_penetration, xeno_owner)
-	var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-	xeno_stats.melee_damage += damage
-	xeno_stats.geocrush_damage += damage
-	Knockdown(GEOCRUSH_KNOCKDOWN)
-	slowdown(GEOCRUSH_SLOWDOWN)
-	adjust_stagger(GEOCRUSH_STAGGER)
-	knockback(xeno_owner, GEOCRUSH_KNOCKBACK, 1)
-	return TRUE
-
-// Most xeno structures, including resin doors, shouldn't be valid targets.
-/obj/structure/mineral_door/resin/geocrush_act(...)
-	return FALSE
-
-// All xeno structures should also be invalid.
-/obj/structure/xeno/geocrush_act(...)
-	return FALSE
-
-// Except for Earth Pillars. We can knock these around for funsies.
-/obj/structure/xeno/earth_pillar/geocrush_act(mob/living/carbon/xenomorph/xeno_owner, damage, damage_type, armor_type, armor_penetration)
-	throw_at(get_ranged_target_turf(src, get_dir(xeno_owner, src), GEOCRUSH_KNOCKBACK), GEOCRUSH_KNOCKBACK, 1, xeno_owner)
-	return ..()
-
-/obj/effect/temp_visual/behemoth/geocrush
-	name = "Geocrush"
-	icon = 'icons/effects/160x160.dmi'
-	icon_state = "geocrush"
-	layer = ABOVE_ALL_MOB_LAYER
-	duration = 0.5 SECONDS
-	pixel_w = -53
-	pixel_z = -54
-	var/possible_angles = list(0, 90, 180, 270)
-
-/obj/effect/temp_visual/behemoth/geocrush/Initialize(mapload)
-	. = ..()
-	animate(src, duration, easing = CIRCULAR_EASING|EASE_OUT, alpha = 0)
-	var/picked_angle = pick(possible_angles)
-	transform = matrix(picked_angle, MATRIX_ROTATE)
-	switch(picked_angle) // Hand picked offsets.
-		if(90)
-			pixel_w -= 1
-			pixel_z -= 30
-		if(180)
-			pixel_w -= 28
-			pixel_z -= 16
-		if(270)
-			pixel_w -= 21
-			pixel_z += 8
+/**
+ * Handles the additional attacks caused by Primal Wrath. These are done iteratively rather than instantly, with a delay inbetween.
+ * * origin_turf: The starting turf.
+ * * extra_turfs: Any additional turfs that should be handled.
+ * * excepted_turfs: Turfs that should be excepted from this proc.
+ * * enhanced: Whether this is enhanced by Primal Wrath or not.
+ * * range: The range to cover.
+ * * iteration: The current iteration.
+*/
+/datum/action/ability/xeno_action/seismic_fracture/proc/do_attack_extra(turf/origin_turf, list/turf/extra_turfs, list/turf/excepted_turfs, enhanced, range, iteration)
+	if(!origin_turf || !range || !iteration || iteration > range)
+		return
+	var/list/turfs_to_attack = list()
+	for(var/turf/extra_turf AS in extra_turfs)
+		turfs_to_attack += extra_turf
+		var/list/turfs_to_check = get_adjacent_open_turfs(extra_turf)
+		for(var/turf/turf_to_check AS in turfs_to_check)
+			if((turf_to_check in extra_turfs) || (turf_to_check in excepted_turfs) || (turf_to_check in turfs_to_attack))
+				continue
+			if(!line_of_sight(origin_turf, turf_to_check) || LinkBlocked(origin_turf, turf_to_check, PASS_GLASS|PASS_PROJECTILE))
+				continue
+			extra_turfs += turf_to_check
+	behemoth_area_attack(owner, turfs_to_attack, enhanced)
+	extra_turfs -= turfs_to_attack
+	excepted_turfs += turfs_to_attack
+	iteration++
+	addtimer(CALLBACK(src, PROC_REF(do_attack_extra), origin_turf, extra_turfs, excepted_turfs, enhanced, range, iteration), SEISMIC_FRACTURE_ENHANCED_DELAY)
 
 
 // ***************************************
@@ -1558,195 +874,30 @@
 #define PRIMAL_WRATH_GAIN_MULTIPLIER 1
 #define PRIMAL_WRATH_LANDSLIDE_CHARGES 3
 
-/datum/action/ability/xeno_action/primal_wrath
-	name = "Primal Wrath"
-	action_icon = 'icons/Xeno/actions/behemoth.dmi'
-	action_icon_state = "primal_wrath"
-	desc = "Recover all damage recently received, and gain a brief moment of invulnerability, in exchange for a stacking debuff."
-	ability_cost = 100
-	cooldown_duration = 90 SECONDS
-	action_type = ACTION_TOGGLE
-	use_state_flags = ABILITY_USE_BUCKLED|ABILITY_USE_STAGGERED
-	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_PRIMAL_WRATH,
-	)
-	/// Visual effect that is used to indicate various things.
-	var/obj/effect/primal_wrath/visual_effect
-	/// List containing another list that specifies damage taken, and includes a timer that will remove it.
-	var/list/damage_taken
-	/// Counter reflecting the amount of stacks for this action's debuff.
-	var/debuff_counter = 0
-
-/datum/action/ability/xeno_action/primal_wrath/give_action(mob/living/L)
-	. = ..()
-	visual_references[VREF_MUTABLE_PRIMAL_WRATH] = mutable_appearance(null, null, ACTION_LAYER_MAPTEXT, appearance_flags = RESET_COLOR)
-	var/mutable_appearance/counter = visual_references[VREF_MUTABLE_PRIMAL_WRATH]
-	counter.pixel_x = 16
-	counter.pixel_y = -4
-	prepare_action()
-
-/datum/action/ability/xeno_action/primal_wrath/remove_action(mob/living/L)
-	clean_up()
-	return ..()
-
-/datum/action/ability/xeno_action/primal_wrath/clean_action()
-	clean_up()
-	return ..()
-
-/datum/action/ability/xeno_action/primal_wrath/update_button_icon()
-	. = ..()
-	if(!. || !visual_references[VREF_MUTABLE_PRIMAL_WRATH])
-		return
-	var/mutable_appearance/counter = visual_references[VREF_MUTABLE_PRIMAL_WRATH]
-	button.cut_overlay(counter)
-	if(!debuff_counter)
-		return
-	counter.maptext = MAPTEXT("x[debuff_counter]")
-	visual_references[VREF_MUTABLE_PRIMAL_WRATH] = counter
-	button.add_overlay(counter)
-
-/datum/action/ability/xeno_action/primal_wrath/on_cooldown_finish()
-	. = ..()
-	if(xeno_owner.stat >= DEAD)
-		return
-	xeno_owner.playsound_local(xeno_owner, 'sound/effects/alien/new_larva.ogg', 20, 0)
-	xeno_owner.balloon_alert(xeno_owner, "[initial(name)] ready")
-	RegisterSignals(xeno_owner, list(COMSIG_XENOMORPH_BRUTE_DAMAGE, COMSIG_XENOMORPH_BURN_DAMAGE), PROC_REF(on_damage))
-
-/datum/action/ability/xeno_action/primal_wrath/can_use_action(silent, override_flags, selecting)
-	. = ..()
-	if(!.)
-		return
-	if(debuff_counter >= PRIMAL_WRATH_DEBUFF_LIMIT)
-		if(!silent)
-			xeno_owner.balloon_alert(xeno_owner, "[initial(name)]'s limit reached")
-		return FALSE
-
-/datum/action/ability/xeno_action/primal_wrath/action_activate()
-	. = ..()
-	UnregisterSignal(xeno_owner, list(COMSIG_XENOMORPH_BRUTE_DAMAGE, COMSIG_XENOMORPH_BURN_DAMAGE))
-	toggled = TRUE
-	set_toggle(TRUE)
-	xeno_owner.status_flags |= GODMODE
-	xeno_owner.set_canmove(FALSE)
-	xeno_owner.fortify = TRUE
-	playsound(xeno_owner.loc, 'sound/effects/alien/behemoth/primal_wrath_roar.ogg', 65, TRUE, 40)
-	do_roar()
-	addtimer(CALLBACK(src, PROC_REF(end_roar)), PRIMAL_WRATH_ACTIVATION_DURATION)
-	var/heal_amount = 0
-	for(var/i in damage_taken) // Could also have been a backward loop using length but I'm way too lazy to figure it out.
-		var/list/params = params2list(i)
-		if(text2num(params["time"]) + PRIMAL_WRATH_DAMAGE_TIME < world.time)
-			LAZYREMOVE(damage_taken, i)
-			continue
-		heal_amount += text2num(params["damage"])
-	xeno_owner.balloon_alert(xeno_owner, "+[heal_amount]")
-	HEAL_XENO_DAMAGE(xeno_owner, heal_amount, FALSE)
-	xeno_owner.updatehealth()
-	var/datum/personal_statistics/xeno_stats = GLOB.personal_statistics_list[xeno_owner.ckey]
-	xeno_stats.self_heals++
-	xeno_stats.primal_wrath_healing += heal_amount
-	handle_debuff()
-	addtimer(CALLBACK(src, PROC_REF(handle_debuff), FALSE), PRIMAL_WRATH_DEBUFF_DURATION)
-	succeed_activate()
-	add_cooldown()
-
-/datum/action/ability/xeno_action/primal_wrath/process()
-	if(!visual_effect)
-		return
-	animate(visual_effect, 0, alpha = 230)
-	animate(0.8 SECONDS, easing = CUBIC_EASING|EASE_OUT, alpha = 0)
-
-/// Prepares the action for its usage.
-/datum/action/ability/xeno_action/primal_wrath/proc/prepare_action()
-	visual_effect = new(null, xeno_owner)
-	xeno_owner.vis_contents += visual_effect
-	LAZYINITLIST(damage_taken)
-	RegisterSignal(xeno_owner, COMSIG_MOB_DEATH, PROC_REF(on_death))
-	RegisterSignals(xeno_owner, list(COMSIG_XENOMORPH_BRUTE_DAMAGE, COMSIG_XENOMORPH_BURN_DAMAGE), PROC_REF(on_damage))
-
-/// Cleans up signals and vars.
-/datum/action/ability/xeno_action/primal_wrath/proc/clean_up()
-	UnregisterSignal(xeno_owner, list(COMSIG_MOB_DEATH, COMSIG_MOB_REVIVE, COMSIG_XENOMORPH_BRUTE_DAMAGE, COMSIG_XENOMORPH_BURN_DAMAGE))
-	handle_debuff(cleaning = TRUE)
-	LAZYNULL(damage_taken)
-	xeno_owner.vis_contents -= visual_effect
-	QDEL_NULL(visual_effect)
-
-/// Cleans up on death, and starts listening in case of revival, so that we can prepare the action again.
-/datum/action/ability/xeno_action/primal_wrath/proc/on_death(datum/source, gibbing)
-	SIGNAL_HANDLER
-	clean_up()
-	RegisterSignal(xeno_owner, COMSIG_MOB_REVIVE, PROC_REF(on_revive))
-
-/// Prepares the action again after being revived.
-/datum/action/ability/xeno_action/primal_wrath/proc/on_revive(datum/source)
-	SIGNAL_HANDLER
-	UnregisterSignal(xeno_owner, COMSIG_MOB_REVIVE)
-	prepare_action()
-
-/// Registers the amount of damage taken, and the current time. Also cleans up older entries.
-/datum/action/ability/xeno_action/primal_wrath/proc/on_damage(datum/source, amount, list/amount_mod, passive)
-	SIGNAL_HANDLER
-	LAZYADD(damage_taken, list2params(list(time = world.time, damage = amount)))
-
-/// Distorts the screen of nearby enemies. Huge shoutout to Tivi for providing this code a while back.
-/datum/action/ability/xeno_action/primal_wrath/proc/do_roar()
-	if(!toggled)
-		return
-	new /obj/effect/temp_visual/shockwave/primal_wrath(xeno_owner.loc, 4, xeno_owner.dir)
-	for(var/mob/living/carbon/human/target_human AS in cheap_get_humans_near(xeno_owner, PRIMAL_WRATH_ROAR_RANGE))
-		if(!target_human.hud_used)
-			continue
-		var/atom/movable/plane_master_controller/game_plane = target_human.hud_used.plane_master_controllers[PLANE_MASTERS_GAME]
-		var/filter_size = 0.01
-		game_plane.add_filter("primal_wrath", 2, radial_blur_filter(filter_size))
-		for(var/dm_filter/filter AS in game_plane.get_filters("primal_wrath"))
-			animate(filter, size = filter_size * 2, time = 0.5 SECONDS, loop = -1)
-		roar_check(target_human, game_plane)
-	addtimer(CALLBACK(src, PROC_REF(do_roar)), 0.1 SECONDS)
-
-/// Checks if the victim's screen should still be distorted.
-/datum/action/ability/xeno_action/primal_wrath/proc/roar_check(mob/living/carbon/human/target_human, atom/movable/plane_master_controller/game_plane)
-	if(!game_plane.get_filter("primal_wrath"))
-		return
-	if(!toggled || get_dist(target_human, xeno_owner) > PRIMAL_WRATH_ROAR_RANGE)
-		var/resolve_time = 0.2 SECONDS
-		for(var/dm_filter/filter AS in game_plane.get_filters("primal_wrath"))
-			animate(filter, size = 0, time = resolve_time, flags = ANIMATION_PARALLEL)
-		addtimer(CALLBACK(game_plane, TYPE_PROC_REF(/datum, remove_filter), "primal_wrath"), resolve_time)
-		return
-	addtimer(CALLBACK(src, PROC_REF(roar_check), target_human, game_plane), 0.2 SECONDS)
-
-/// Resets changes made to accomodate for roaring.
-/datum/action/ability/xeno_action/primal_wrath/proc/end_roar()
-	toggled = FALSE // This stops the roar loop.
-	set_toggle(FALSE)
-	xeno_owner.status_flags &= ~GODMODE
-	xeno_owner.set_canmove(TRUE)
-	xeno_owner.fortify = FALSE
-
-/// Handles the addition or removal of any changes related to this action's debuff.
-/// Uses a lot of conditionals to cut down on coding lines at the expense of readability. Might be a bad idea?
-/datum/action/ability/xeno_action/primal_wrath/proc/handle_debuff(applying = TRUE, cleaning = FALSE)
-	debuff_counter = cleaning ? initial(debuff_counter) : debuff_counter + (applying ? 1 : -1)
-	xeno_owner.xeno_melee_damage_modifier = cleaning ? initial(xeno_owner.xeno_melee_damage_modifier) : xeno_owner.xeno_melee_damage_modifier + (applying ? -PRIMAL_WRATH_DAMAGE_REDUCTION : PRIMAL_WRATH_DAMAGE_REDUCTION)
-	xeno_owner.xeno_caste.max_health = cleaning ? initial(xeno_owner.xeno_caste.max_health) : xeno_owner.xeno_caste.max_health + (applying ? -PRIMAL_WRATH_HEALTH_REDUCTION : PRIMAL_WRATH_HEALTH_REDUCTION)
-	xeno_owner.maxHealth = xeno_owner.xeno_caste.max_health
-	xeno_owner.health = min(xeno_owner.health, xeno_owner.xeno_caste.max_health)
-	if(xeno_owner.has_movespeed_modifier(MOVESPEED_ID_PRIMAL_WRATH) && (cleaning || !applying && xeno_owner.get_movespeed_modifier(MOVESPEED_ID_PRIMAL_WRATH) <= PRIMAL_WRATH_SLOWDOWN))
-		xeno_owner.remove_movespeed_modifier(MOVESPEED_ID_PRIMAL_WRATH)
-		STOP_PROCESSING(SSslowprocess, src)
-		return
-	xeno_owner.add_movespeed_modifier(MOVESPEED_ID_PRIMAL_WRATH, TRUE, 0, NONE, TRUE, PRIMAL_WRATH_SLOWDOWN * debuff_counter)
-	if(!(datum_flags & DF_ISPROCESSING))
-		START_PROCESSING(SSslowprocess, src)
+/particles/primal_wrath
+	icon = 'icons/effects/particles/generic_particles.dmi'
+	icon_state = list("wrath_1", "wrath_2", "wrath_3", "wrath_4", "wrath_5", "wrath_6", "wrath_7", "wrath_8", "wrath_9")
+	width = 200
+	height = 200
+	count = 1000
+	spawning = 3
+	lifespan = 6
+	fade = 10
+	grow = 0.08
+	velocity = list(0, 1)
+	position = generator(GEN_NUM, 0, 55, UNIFORM_RAND)
+	gravity = list(0, 0.25)
+	scale = generator(GEN_NUM, 0.3, 0.5, UNIFORM_RAND)
+	rotation = 0
+	spin = generator(GEN_NUM, 5, 20)
 
 /obj/effect/temp_visual/shockwave/primal_wrath/Initialize(mapload, radius, direction, speed_rate=1, easing_type = LINEAR_EASING, y_offset=0, x_offset=0)
 	. = ..()
 	switch(direction)
 		if(NORTH)
 			pixel_y += 16
+		if(SOUTH)
+			pixel_y += 0
 		if(WEST)
 			pixel_x -= 34
 			pixel_y += 6
@@ -1800,14 +951,19 @@
 		if(xeno_owner.wrath_stored < xeno_owner.xeno_caste.wrath_max)
 			xeno_owner.wrath_stored = xeno_owner.xeno_caste.wrath_max
 		return
-	owner = target
-	icon = owner.icon
-	icon_state = owner.icon_state
-	layer = owner.layer + 0.4 // Layers over wounds.
-	dir = owner.dir
-	RegisterSignals(owner, list(SIGNAL_ADDTRAIT(TRAIT_FLOORED), SIGNAL_REMOVETRAIT(TRAIT_FLOORED)), PROC_REF(copy_state))
-	RegisterSignal(owner, COMSIG_ATOM_DIR_CHANGE, PROC_REF(copy_dir))
-	add_filter("primal_wrath_overlay", 2, radial_blur_filter(0.04))
+	if(decay_time > 0)
+		decay_time -= 1 SECONDS
+		return
+	if(ability_active)
+		if(xeno_owner.wrath_stored <= 0)
+			toggle_buff(FALSE)
+			return
+		xeno_owner.wrath_stored = clamp(xeno_owner.wrath_stored - round(xeno_owner.xeno_caste.wrath_max / PRIMAL_WRATH_ACTIVE_DECAY_DIVISION), 0, xeno_owner.xeno_caste.wrath_max)
+		return
+	if(xeno_owner.wrath_stored <= 0)
+		return
+	xeno_owner.wrath_stored = clamp(xeno_owner.wrath_stored - decay_amount, 0, xeno_owner.xeno_caste.wrath_max)
+	decay_amount = round(decay_amount * PRIMAL_WRATH_DECAY_MULTIPLIER)
 
 /datum/action/ability/xeno_action/primal_wrath/action_activate()
 	if(xeno_owner.get_xeno_hivenumber() != XENO_HIVE_FALLEN)
@@ -2025,7 +1181,7 @@
 	. = ..()
 	animate(src, alpha = 0, time = duration, easing = CIRCULAR_EASING|EASE_OUT)
 
-/obj/structure/earth_pillar
+/obj/structure/xeno/earth_pillar
 	name = "earth pillar"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "earth_pillar_0"
@@ -2046,7 +1202,7 @@
 	/// The amount of times an Earth Pillar flashes before executing its interaction with Seismic Fracture.
 	var/warning_flashes = 2
 
-/obj/structure/earth_pillar/Initialize(mapload, mob/living/carbon/xenomorph/new_owner, enhanced)
+/obj/structure/xeno/earth_pillar/Initialize(mapload, mob/living/carbon/xenomorph/new_owner, enhanced)
 	. = ..()
 	xeno_owner = new_owner
 	RegisterSignal(xeno_owner, COMSIG_QDELETING, PROC_REF(owner_deleted))
@@ -2066,13 +1222,13 @@
 	do_jitter_animation(jitter_loops = 5)
 	RegisterSignals(src, list(COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_EX_ACT, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_ATTACK_HAND_ALTERNATE, COMSIG_ATOM_ATTACKBY), PROC_REF(call_update_icon_state))
 
-/obj/structure/earth_pillar/Destroy()
+/obj/structure/xeno/earth_pillar/Destroy()
 	playsound(loc, 'sound/effects/alien/behemoth/earth_pillar_destroyed.ogg', 40, TRUE)
 	new /obj/effect/temp_visual/behemoth/earth_pillar/broken(loc)
 	xeno_owner = null
 	return ..()
 
-/obj/structure/earth_pillar/update_icon_state()
+/obj/structure/xeno/earth_pillar/update_icon_state()
 	. = ..()
 	if(obj_integrity <= max_integrity * 0.25)
 		icon_state = "earth_pillar_3"
@@ -2084,7 +1240,7 @@
 		icon_state = "earth_pillar_1"
 		return
 
-/obj/structure/earth_pillar/attacked_by(obj/item/I, mob/living/user, def_zone)
+/obj/structure/xeno/earth_pillar/attacked_by(obj/item/I, mob/living/user, def_zone)
 	. = ..()
 	playsound(src, SFX_BEHEMOTH_EARTH_PILLAR_HIT, 40)
 	new /obj/effect/temp_visual/behemoth/landslide/hit(get_turf(src))
@@ -2092,7 +1248,7 @@
 // Attacking an Earth Pillar as a xeno has a few possible interactions, based on intent:
 // - Harm intent will reduce a counter in this structure. When the counter hits zero, the structure is destroyed, meaning it is much easier to break it as a xeno.
 // - Help intent as a Behemoth will trigger an easter egg. Does nothing, just fluff.
-/obj/structure/earth_pillar/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
+/obj/structure/xeno/earth_pillar/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
 	var/current_turf = get_turf(src)
 	switch(xeno_attacker.a_intent)
 		if(INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
@@ -2128,7 +1284,7 @@
 				return TRUE
 		else return FALSE
 
-/obj/structure/earth_pillar/ex_act(severity)
+/obj/structure/xeno/earth_pillar/ex_act(severity)
 	switch(severity)
 		if(EXPLODE_DEVASTATE)
 			qdel(src)
@@ -2138,21 +1294,22 @@
 			take_damage(max_integrity / 3)
 
 // When clickdragging an Earth Pillar, it fires it as a projectile to whatever we clickdragged it to.
-/obj/structure/earth_pillar/MouseDrop(atom/over_atom)
+/obj/structure/xeno/earth_pillar/MouseDrop(atom/over_atom)
 	throw_pillar(over_atom)
 
 /// Called when the registered xeno_owner is deleted and cleans up the var.
-/obj/structure/earth_pillar/proc/owner_deleted()
+/obj/structure/xeno/earth_pillar/proc/owner_deleted()
 	SIGNAL_HANDLER
-	icon_state = owner.icon_state
+	UnregisterSignal(xeno_owner, COMSIG_QDELETING)
+	xeno_owner = null
 
-/// Copies the target's dir.
-/obj/effect/primal_wrath/proc/copy_dir(datum/source, dir, newdir)
+/// Calls update_appearance, this exists to discard the arguments we get from the signals.
+/obj/structure/xeno/earth_pillar/proc/call_update_icon_state()
 	SIGNAL_HANDLER
 	update_appearance()
 
 /// Deletes the pillar and creates a projectile on the same tile, to be fired at the target atom.
-/obj/structure/earth_pillar/proc/throw_pillar(atom/target_atom, landslide)
+/obj/structure/xeno/earth_pillar/proc/throw_pillar(atom/target_atom, landslide)
 	if(!isxeno(usr) || !in_range(src, usr) || target_atom == src || warning_flashes < initial(warning_flashes))
 		return
 	SEND_SIGNAL(src, COMSIG_XENOABILITY_EARTH_PILLAR_THROW)
@@ -2167,7 +1324,7 @@
 
 /// Seismic Fracture (as in the ability) has a special interaction with any Earth Pillars caught in its attack range.
 /// Those Earth Pillars will reflect the same attack in a similar range around it, destroying itself afterwards.
-/obj/structure/earth_pillar/proc/call_area_attack()
+/obj/structure/xeno/earth_pillar/proc/call_area_attack()
 	if(warning_flashes <= 0)
 		new /obj/effect/temp_visual/behemoth/earth_pillar/destroyed(loc)
 		var/datum/action/ability/activable/xeno/earth_riser/earth_riser_action = xeno_owner?.actions_by_path[/datum/action/ability/activable/xeno/earth_riser]
@@ -2280,7 +1437,7 @@
 				new /obj/effect/temp_visual/behemoth/landslide/hit(affected_atom.loc)
 				playsound(affected_atom.loc, SFX_BEHEMOTH_EARTH_PILLAR_HIT, 40)
 				if(isearthpillar(affected_atom))
-					var/obj/structure/earth_pillar/affected_pillar = affected_atom
+					var/obj/structure/xeno/earth_pillar/affected_pillar = affected_atom
 					if(affected_pillar.warning_flashes < initial(affected_pillar.warning_flashes))
 						continue
 					affected_pillar.call_area_attack()

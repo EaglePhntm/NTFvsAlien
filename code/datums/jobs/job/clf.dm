@@ -17,6 +17,7 @@
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 
+
 /datum/job/clf/after_spawn(mob/living/carbon/C, mob/M, latejoin = FALSE)
 	. = ..()
 	ADD_TRAIT(C, TRAIT_CULTIST, "[type]")

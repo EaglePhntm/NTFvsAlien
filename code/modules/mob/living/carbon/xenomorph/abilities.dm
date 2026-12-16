@@ -102,12 +102,6 @@
 		to_chat(owner, span_warning("There's a pod here already!"))
 		return fail_activate()
 
-	if(existing_weed && !existing_weed.issamexenohive(xeno_owner))
-		owner.visible_message(span_xenonotice("\The [owner] starts to place an invasive node..."), \
-			span_xenonotice("We prepare to place an invasive node!"), null, 5)
-		if(!do_after(owner, 2 SECONDS, IGNORE_HELD_ITEM, A, BUSY_ICON_BUILD))
-			return fail_activate()
-
 	owner.visible_message(span_xenonotice("\The [owner] regurgitates a pulsating node and plants it on the ground!"), \
 		span_xenonotice("We regurgitate a pulsating node and plant it on the ground!"), null, 5)
 	new weed_type(T, xeno_owner.hivenumber)
@@ -1561,7 +1555,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(!ishuman(A) && !isxeno(A))
 		to_chat(owner, span_warning("This one wouldn't be able to bear a young one."))
 		return FALSE
-	if(X.on_fire)
+	if(X.is_on_fire())
 		if(!silent)
 			to_chat(X, span_warning("We're too busy being on fire to do this!"))
 		return FALSE
@@ -1670,7 +1664,9 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		if(!silent)
 			to_chat(owner, span_warning("[victim] is buckled to something."))
 		return FALSE
-			to_chat(xeno_owner, span_warning("We're too busy being on fire to do this!"))
+	if(xeno_owner.is_on_fire())
+		to_chat(xeno_owner, span_warning("We're too busy being on fire to do this!"))
+		return FALSE
 	if(victim.getCloneLoss() >= 20) // So xenomorphs don't spam it on people
 		if(!silent)
 			to_chat(xeno_owner, span_warning("We can't cacoon something thats lifeforce is already weak."))

@@ -38,7 +38,6 @@
 	passed_turf_smoke_type = /datum/effect_system/smoke_spread/xeno/aphrotoxin/light
 	hit_paralyze_time = 2 SECONDS
 	hit_eye_blur = 16
-	hit_drowsyness = 18
 	fixed_spread_range = 2
 	accuracy = 100
 	accurate_range = 30

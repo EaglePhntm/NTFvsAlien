@@ -51,33 +51,6 @@
 	if(anchored && obj_integrity < max_integrity / 2)
 		unanchor_from_nest()
 
-///Allow the cocoon to be opened and dragged
-/obj/structure/cocoon/proc/unanchor_from_nest()
-	var/obj/structure/bed/nest/our_nest = locate() in loc
-	if(!our_nest)
-		our_nest = new
-	anchored = FALSE
-	update_icon()
-	playsound(loc, SFX_ALIEN_RESIN_MOVE, 35)
-
-///Stop producing points and release the victim if needed
-/obj/structure/cocoon/proc/life_draining_over(datum/source, must_release_victim = FALSE)
-	SIGNAL_HANDLER
-	var/multiplier = (victim.stat != DEAD && !HAS_TRAIT(victim, TRAIT_HIVE_TARGET)) ? 0.4 : 1
-	STOP_PROCESSING(SSslowprocess, src)
-	if(anchored)
-		unanchor_from_nest()
-	if(must_release_victim)
-		var/datum/job/xeno_job = SSjob.GetJobType(GLOB.hivenumber_to_job_type[hivenumber])
-		xeno_job.add_job_points(larva_point_reward * multiplier)
-		var/datum/hive_status/hive_status = GLOB.hive_datums[hivenumber]
-		hive_status.update_tier_limits()
-		GLOB.round_statistics.larva_from_cocoon += larva_point_reward * multiplier / xeno_job.job_points_needed
-		SSpoints.add_biomass_points(hivenumber, MUTATION_BIOMASS_PER_COCOON_COMPLETION  * multiplier)
-		GLOB.round_statistics.biomass_from_cocoons += MUTATION_BIOMASS_PER_COCOON_COMPLETION * multiplier
-		release_victim()
-	update_icon()
-
 /obj/structure/cocoon/Destroy()
 	if(victim)
 		release_victim() // Handles timer deletion too.
@@ -88,19 +61,6 @@
 	if(victim && ishuman(user))
 		. += span_notice("There seems to be someone inside it. You think you can open it with a sharp object.")
 
-///Open the cocoon and move the victim out
-/obj/structure/cocoon/proc/release_victim(gib = FALSE)
-	REMOVE_TRAIT(victim, TRAIT_STASIS, TRAIT_STASIS)
-	playsound(loc, SFX_ALIEN_RESIN_MOVE, 35)
-	victim.forceMove(loc)
-	victim.setDir(NORTH)
-	victim.med_hud_set_status()
-	if(gib)
-		victim.gib()
-	victim = null
-	obj_integrity = 1
-	max_integrity = 1
-	STOP_PROCESSING(SSslowprocess, src)
 
 /obj/structure/cocoon/attacked_by(obj/item/attacking_item, mob/living/user, def_zone)
 	if(anchored || !victim)
@@ -184,7 +144,6 @@
 
 /// Stop producing points and release the victim if needed.
 /obj/structure/cocoon/proc/life_draining_over(datum/source, must_release_victim = FALSE)
-	SIGNAL_HANDLER
 	STOP_PROCESSING(SSslowprocess, src)
 	UnregisterSignal(SSdcs, COMSIG_GLOB_DROPSHIP_HIJACKED)
 	if(anchored)
@@ -227,6 +186,8 @@
 		victim.med_hud_set_status()
 		if(gib)
 			victim.gib()
+	obj_integrity = 1
+	max_integrity = 1
 	victim = null
 
 /obj/structure/cocoon/opened_cocoon

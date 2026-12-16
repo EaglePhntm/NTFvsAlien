@@ -45,7 +45,7 @@
 	stealth_duration = 10 SECONDS
 	disable_on_signals = list(
 		COMSIG_LIVING_IGNITED,
-		COMSIG_LIVING_ADD_VENTCRAWL,
+		SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
 	)
 	stealth_flags = DIS_POUNCE_SLASH
 	sneak_attack_armor_pen = ASSASSIN_SNEAK_SLASH_ARMOR_PEN
@@ -90,7 +90,7 @@
 	var/death_mark_multiplier = 1
 	var/death_mark_damage_multiplier = 2
 	var/turn_off_lights = FALSE
-	var/light_off_range = 3
+	var/light_off_range = 5
 
 /datum/action/ability/activable/xeno/hunter_mark/assassin/can_use_ability(atom/A, silent = FALSE, override_flags)
 	var/mob/living/carbon/xenomorph/X = owner
@@ -171,7 +171,7 @@
 		if(whereweat.get_lumcount() > 0.3) //is it a lit turf
 			X.balloon_alert(X, "Light disorients us!")
 			X.adjust_stagger(6 SECONDS)
-			X.add_slowdown(4)
+			X.adjust_slowdown(4)
 		for(var/obj/machinery/light/light in GLOB.nightfall_toggleable_lights)
 			if(!istype(light))
 				continue

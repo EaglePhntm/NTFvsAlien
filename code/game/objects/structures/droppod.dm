@@ -672,6 +672,7 @@ GLOBAL_DATUM(droppod_reservation, /datum/turf_reservation/transit/droppod)
 /datum/action/innate/set_drop_target/proc/stop_choosing()
 	if(!choosing_map)
 		return
+	var/obj/structure/droppod/pod = target
 	var/minimapflag = GLOB.faction_to_minimap_flag[owner.faction] || MINIMAP_FLAG_MARINE
 	var/atom/movable/screen/minimap/map = SSminimaps.fetch_minimap_object(pod.target_z, minimapflag)
 	owner?.client?.screen -= map

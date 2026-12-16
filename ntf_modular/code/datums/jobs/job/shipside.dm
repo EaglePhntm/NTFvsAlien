@@ -30,6 +30,8 @@
 		<b>Duty</b>: Lead your corporation to ensure the operations go flawlessly
 		"}
 	minimap_icon = "CEO"
+ //goes to ntf_modular/icons/mob/hud/job.dmi
+
 
 //ghetto proc usage why not, just to not edit the job shit
 /datum/job/terragov/command/ceo/player_old_enough(client/C)
@@ -66,6 +68,7 @@
 		<b>Gamemode Availability</b>: All<br /><br /><br />
 		<b>Duty</b>: Oversee the work of contracted out medical personel and functioning of medical equipment to ensure operations go flawlessly.
 		"}
+
 	minimap_icon = "nm_ceo"
 
 /datum/job/terragov/command/nm_ceo/player_old_enough(client/C)
@@ -103,7 +106,9 @@
 		<b>Gamemode Availability</b>: Crash, Distress<br /><br /><br />
 		<b>Duty</b>: Ensure base security, enforce the law, make sure corpsec is not acting like a legal gang.
 	"}
+
 	minimap_icon = "corpseccomm"
+
 
 /datum/job/terragov/command/corpseccommander/after_spawn(mob/living/L, mob/M, latejoin)
 	. = ..()
@@ -158,7 +163,9 @@
 		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
+
 	minimap_icon = "vanguard"
+
 
 /datum/job/terragov/command/vanguard/get_spawn_message_information(mob/M)
 	. = ..()
@@ -212,6 +219,7 @@
 		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
+
 	minimap_icon = "cl"
 
 /datum/job/terragov/civilian/liaison_archercorp/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
@@ -283,6 +291,7 @@ Archercorp generally takes a more isolationist approach to diplomacy and are gen
 		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
+
 	minimap_icon = "cl"
 
 /datum/job/terragov/civilian/liaison_novamed/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
@@ -353,6 +362,7 @@ Novamed tends to be cooperative with other corporations, especially mutually wit
 		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
+
 	minimap_icon = "cl"
 
 /datum/job/terragov/civilian/liaison_transco/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
@@ -425,6 +435,7 @@ TRANSCo generally tend to be rather hands off with general matters unless they a
 		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
+
 	minimap_icon = "cl"
 
 /datum/job/vsd_squad/liaison_kurogane/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
@@ -500,6 +511,7 @@ Your ranking allows you to know your corporation has vital backing from the crim
 		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
+
 	minimap_icon = "cl"
 
 /datum/job/som/civilian/liaison_som/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
@@ -573,6 +585,7 @@ You honestly don't know what you are even here to negoitate, AS called terrorist
 		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
+
 	minimap_icon = "cl"
 
 /datum/job/icc/liaison_cm/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
@@ -645,6 +658,7 @@ Almost all of CM members were colonisers hired by the NTC before all of this hap
 		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
+
 	minimap_icon = "cl"
 
 /datum/job/clf/liaison_clf/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)

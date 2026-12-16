@@ -38,6 +38,7 @@ SUBSYSTEM_DEF(vote)
 	var/list/voteweights_by_choice = list()
 	///whether we need to auto run a groundmap vote after shipmap, due to a gamemode change
 	var/force_groundmap_vote = FALSE
+	var/shipmap_timer_id
 
 // Called by master_controller
 /datum/controller/subsystem/vote/fire()
@@ -242,7 +243,7 @@ SUBSYSTEM_DEF(vote)
 			SSmapping.changemap(VM, SHIP_MAP)
 
 			if(force_groundmap_vote)
-				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_GROUNDMAP, null, TRUE, TRUE), VOTE_TIMER_DELAY)
+				shipmap_timer_id = addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_GROUNDMAP, null, TRUE, TRUE), VOTE_TIMER_DELAY)
 				force_groundmap_vote = FALSE
 			return
 	if(restart)

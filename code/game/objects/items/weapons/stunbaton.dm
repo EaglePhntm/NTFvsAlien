@@ -216,18 +216,18 @@
 	var/charges = 12
 	status = 0
 
-/obj/item/weapon/stunprod/suicide_act(mob/user)
+/obj/item/weapon/baton/stunprod/suicide_act(mob/user)
 	user.visible_message(span_danger("[user] is putting the live [src] in [user.p_their()] mouth! It looks like [p_theyre()] trying to commit suicide."))
 	return FIRELOSS
 
-/obj/item/weapon/stunprod/update_icon_state()
+/obj/item/weapon/baton/stunprod/update_icon_state()
 	. = ..()
 	if(status)
 		icon_state = "stunbaton_active"
 	else
 		icon_state = "stunbaton"
 
-/obj/item/weapon/stunprod/attack_self(mob/user)
+/obj/item/weapon/baton/stunprod/attack_self(mob/user)
 	if(charges > 0)
 		status = !status
 		to_chat(user, span_notice("\The [src] is now [status ? "on" : "off"]."))
@@ -237,7 +237,7 @@
 		status = 0
 		to_chat(user, span_warning("\The [src] is out of charge."))
 
-/obj/item/weapon/stunprod/attack(mob/M, mob/user)
+/obj/item/weapon/baton/stunprod/attack(mob/M, mob/user)
 	if(user.a_intent == INTENT_HARM)
 		return
 

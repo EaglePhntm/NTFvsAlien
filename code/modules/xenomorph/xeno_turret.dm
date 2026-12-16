@@ -186,6 +186,7 @@
 ///Populates the target list on process
 /obj/structure/xeno/xeno_turret/proc/scan()
 	potential_hostiles.Cut()
+	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
 	for (var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(src, TURRET_SCAN_RANGE, TRUE))
 		if(nearby_human.stat == DEAD)
 			continue

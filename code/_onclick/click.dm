@@ -320,20 +320,6 @@
 	if(selected_ability.can_use_ability(A))
 		selected_ability.use_ability(A)
 
-#define TARGET_FLAGS_MACRO(flagname, typepath) \
-if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
-	. = locate(typepath) in get_turf(A);\
-	if(.){\
-		return;}}
-
-/mob/living/carbon/proc/ability_target(atom/A)
-	TARGET_FLAGS_MACRO(ABILITY_MOB_TARGET, /mob/living)
-	TARGET_FLAGS_MACRO(ABILITY_XENO_TARGET, /mob/living/carbon/xenomorph)
-	TARGET_FLAGS_MACRO(ABILITY_HUMAN_TARGET, /mob/living/carbon/human)
-	if(selected_ability.target_flags & ABILITY_TURF_TARGET)
-		return get_turf(A)
-	return A
-
 /mob/living/carbon/xenomorph/MiddleClickOn(atom/A)
 	. = ..()
 	if(client && !(client.prefs.toggles_gameplay & MIDDLESHIFTCLICKING) || !selected_ability)

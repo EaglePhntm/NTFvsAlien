@@ -36,6 +36,7 @@
 	"}
 	minimap_icon = "captain" //placeholder
 
+
 /datum/job/som/command/commander/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")

@@ -98,10 +98,6 @@
 		hud_used.healths.icon_state = "health0"
 		return
 
-	if(analgesic)
-		hud_used.healths.icon_state = "health_numb"
-		return
-
 	var/datum/status_effect/stacking/hallucination/hallucinating = is_hallucinating()
 	if(hallucinating)
 		switch(hallucinating.screwyhud)

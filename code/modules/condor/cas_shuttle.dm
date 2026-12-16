@@ -273,10 +273,10 @@
 	if(state != PLANE_STATE_FLYING || is_mainship_level(z))
 		end_cas_mission(source)
 		return
-	if(source.faction == FACTION_TERRAGOV)
+	if(faction == FACTION_TERRAGOV)
 		if(!GLOB.cameranet.checkTurfVis(get_turf_pixel(target)))
 			return
-	else if(source.faction == FACTION_SOM)
+	else if(faction == FACTION_SOM)
 		if(!GLOB.som_cameranet.checkTurfVis(get_turf_pixel(target)))
 			return
 	if(!active_weapon)

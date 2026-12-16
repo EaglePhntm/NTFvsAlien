@@ -146,10 +146,9 @@
 //*********************//
 /datum/mutation_upgrade/veil/oviposition
 	name = "Oviposition"
+	desc = "Egg Lay now creates eggs with your selected type of hugger inside and unlocks new alternative, latching huggers by right clicking the lay egg button. The plasma cost is set to 40% of its their original value and its cooldown is set to 50% of its original value. You lose the ability, Spawn Huggers."
 	/// The ability to be given back if the mutation is disabled.
 	var/datum/action/ability/xeno_action/spawn_hugger/removed_ability
-	/// The multiplier that will be added to the ability cost of Egg Lay.
-	var/multiplier = -0.6
 
 /datum/mutation_upgrade/veil/oviposition/on_mutation_enabled()
 	ADD_TRAIT(xenomorph_owner, TRAIT_LATCHING_HUGGERS_ONLY, "[type]")
@@ -157,7 +156,7 @@
 	if(egg_ability)
 		egg_ability.use_selected_hugger = TRUE
 		egg_ability.cooldown_duration -= initial(egg_ability.cooldown_duration) * 0.5
-		egg_ability.ability_cost += initial(egg_ability.ability_cost) * multiplier
+		egg_ability.ability_cost += initial(egg_ability.ability_cost) * 0.4
 	var/datum/action/ability/xeno_action/spawn_hugger/spawn_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/spawn_hugger]
 	if(spawn_ability)
 		removed_ability = spawn_ability
@@ -166,8 +165,6 @@
 	egg_ability.can_use_adv_huggers = TRUE
 	egg_ability.action_icon_state = "lay_egg_adv_off"
 	egg_ability.update_button_icon()
-	egg_ability.cooldown_duration -= initial(egg_ability.cooldown_duration) * 0.5
-	egg_ability.ability_cost += initial(egg_ability.ability_cost) * get_multiplier(0)
 	return ..()
 
 /datum/mutation_upgrade/veil/oviposition/on_mutation_disabled()
@@ -175,8 +172,8 @@
 	var/datum/action/ability/xeno_action/lay_egg/egg_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/lay_egg]
 	if(egg_ability)
 		egg_ability.use_selected_hugger = initial(egg_ability.use_selected_hugger)
-		egg_ability.cooldown_duration += initial(egg_ability.cooldown_duration) * 0.5
-		egg_ability.ability_cost -= initial(egg_ability.ability_cost) * multiplier
+		egg_ability.cooldown_duration += initial(egg_ability.cooldown_duration)
+		egg_ability.ability_cost = initial(egg_ability.ability_cost)
 	if(removed_ability)
 		removed_ability.give_action(xenomorph_owner)
 		removed_ability = null

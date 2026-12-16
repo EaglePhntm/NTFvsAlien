@@ -273,8 +273,7 @@
 	setCloneLoss(0)
 	setBrainLoss(0)
 	remove_all_status_effect()
-	extinguishMob()
-	fire_stacks = 0
+	extinguish_mob()
 	if(admin_revive)
 		sexcon?.set_arousal(0)
 

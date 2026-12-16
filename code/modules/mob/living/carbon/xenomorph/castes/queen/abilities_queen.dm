@@ -132,7 +132,7 @@
 		if(A.status_flags & GODMODE)
 			to_chat(owner, span_warning("We can't do any more of that while they are in this state."))
 			return FALSE
-	if(X.on_fire)
+	if(X.is_on_fire())
 		if(!silent)
 			to_chat(X, span_warning("We feel as if exposing our genitals while on fire is a bad idea..."))
 		return FALSE
@@ -566,7 +566,7 @@
 		unset_xeno_leader(selected_xeno)
 		return
 
-	if(xeno_owner.hive.max_xeno_leaders <= length(xeno_owner.hive.xeno_leader_list))
+	if(xeno_owner.get_hive()?.max_xeno_leaders <= length(xeno_owner.get_hive()?.xeno_leader_list))
 		xeno_owner.balloon_alert(xeno_owner, "No more leadership slots")
 		return
 

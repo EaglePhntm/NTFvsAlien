@@ -178,7 +178,7 @@
 	. = ..()
 	set_light_range_power_color(2, 0.5, COLOR_RED)
 
-/obj/item/weapon/energy/sword/ntc/switch_state(datum/source, mob/living/user)
+/obj/item/weapon/energy/sword/ntc/toggle_active(datum/source, mob/living/user)
 	. = ..()
 	if(active)
 		set_light_on(TRUE)

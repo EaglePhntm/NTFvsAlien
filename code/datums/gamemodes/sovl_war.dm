@@ -59,7 +59,6 @@
 /datum/game_mode/infestation/sovl_war/setup()
 	. = ..()
 	addtimer(CALLBACK(src, PROC_REF(enable_pods)), deploy_time_lock)
-	*/
 	for(var/obj/machinery/computer/camera_advanced/remote_fob/computer AS in GLOB.remote_fob_computers)
 		computer.metal_remaining += 150
 		computer.plasteel_remaining += 10

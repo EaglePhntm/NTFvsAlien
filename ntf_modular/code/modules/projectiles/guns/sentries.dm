@@ -34,7 +34,7 @@
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 	item_flags = TWOHANDED
 
-	max_shots = 300
+	max_rounds = 300
 	rounds_per_shot = 2
 	scatter = 10
 	throw_range = 4

@@ -155,6 +155,8 @@
 	var/datum/action/ability/xeno_action/stealth/stealth_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/stealth]
 	if(!stealth_ability)
 		return
+	if(stealth_ability.stealth_duration != -1) //for assassin
+		stealth_ability.stealth_duration -= 3 SECONDS
 	stealth_ability.movement_cost_multiplier += 2 // 100% -> 300%
 	stealth_ability.bonus_maximum_stealth_ap += ap_increase
 
@@ -163,6 +165,8 @@
 	var/datum/action/ability/xeno_action/stealth/stealth_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/stealth]
 	if(!stealth_ability)
 		return
+	if(stealth_ability.stealth_duration != -1) //for assassin
+		stealth_ability.stealth_duration += 3 SECONDS
 	stealth_ability.movement_cost_multiplier -= 2 // 300% -> 100%
 	stealth_ability.bonus_maximum_stealth_ap -= ap_increase
 

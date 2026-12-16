@@ -23,6 +23,7 @@
 	var/build_state = BARRICADE_FIRM
 	///The skill level for maintaining this barricade
 	var/skill_level = SKILL_ENGINEER_METAL
+	faction = FACTION_TERRAGOV //probably makes drone built cades work better im lazy to figure that out.
 
 /obj/structure/barricade/Initialize(mapload, mob/user)
 	. = ..()

@@ -285,8 +285,6 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	headset_hud_on = TRUE
 	if(squadhud)
 		squadhud.add_hud_to(wearer)
-	if(camera.status)
-		camera.toggle_cam(null, FALSE)
 	if(!(camera.camera_flags & CAMERA_TURNED_ON))
 		camera.toggle_cam()
 	if(wearer.mind && wearer.assigned_squad && !sl_direction)
@@ -300,8 +298,6 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	headset_hud_on = FALSE
 	if(squadhud)
 		squadhud.remove_hud_from(wearer)
-	if(camera.status)
-		camera.toggle_cam(null, FALSE)
 	if(camera.camera_flags & CAMERA_TURNED_ON)
 		camera.toggle_cam()
 	if(sl_direction)
@@ -336,10 +332,10 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	SIGNAL_HANDLER
 	SSminimaps.remove_marker(wearer)
 	if(locator_disabled_timer || wearer.stat == DEAD)
-		if(camera.status)
+		if(camera.camera_flags & CAMERA_TURNED_ON)
 			camera.toggle_cam(null, FALSE)
 	else
-		if(headset_hud_on && wearer.stat != DEAD && !(camera.status))
+		if(headset_hud_on && wearer.stat != DEAD && !(camera.camera_flags & CAMERA_TURNED_ON))
 			camera.toggle_cam(null, FALSE)
 	if(!wearer.job || !wearer.job.minimap_icon || locator_disabled_timer)
 		return

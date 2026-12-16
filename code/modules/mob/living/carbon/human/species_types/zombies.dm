@@ -163,7 +163,7 @@
 
 /datum/species/zombie/can_revive_to_crit(mob/living/carbon/human/human)
 	var/datum/limb/head/head = human.get_limb("head")
-	if((!SSticker.mode?.zombie_rebirth) || human.on_fire || !human.has_working_organs() || (head.limb_status & LIMB_DESTROYED) || isspaceturf(get_turf(human)))
+	if((!SSticker.mode?.zombie_rebirth) || human.is_on_fire() || !human.has_working_organs() || (head.limb_status & LIMB_DESTROYED) || isspaceturf(get_turf(human)))
 		SSmobs.stop_processing(human)
 		addtimer(CALLBACK(src, PROC_REF(fade_out_and_qdel_in), human), 20 SECONDS)
 		return FALSE

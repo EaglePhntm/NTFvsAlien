@@ -33,7 +33,7 @@
 	new /obj/effect/temp_visual/alien_fruit_eaten(get_turf(X))
 	playsound(X,'sound/effects/magic.ogg', 25, TRUE)
 
-	if(X.on_fire)
+	if(X.is_on_fire())
 		phantom.IgniteMob()
 		return
 
@@ -112,7 +112,7 @@
 	xeno_owner.throw_at(initial_turf, pounce_range, XENO_POUNCE_SPEED, xeno_owner)
 	if(target)
 		target.throw_at(initial_turf, pounce_range, XENO_POUNCE_SPEED, xeno_owner)
-		target.add_slowdown(slowdown_amount)
+		target.adjust_slowdown(slowdown_amount)
 		target.adjust_stagger(stagger_duration)
 	UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
 
@@ -291,7 +291,7 @@
 		stacks = max(0, stacks - 2)
 	var/mob/living/carbon/xenomorph/X = owner
 	target.apply_damage(additional_damage * stacks, BRUTE, X.zone_selected, blocked = FALSE)
-	target.add_slowdown(slowdown_amount * stacks)
+	target.adjust_slowdown(slowdown_amount * stacks)
 	target.adjust_stagger(stagger_duration * stacks)
 	if(stacks == stacks_max)
 		X.heal_overall_damage(heal_amount, heal_amount, updating_health = TRUE)

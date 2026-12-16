@@ -93,10 +93,8 @@
 	buckled_bodybag = B
 	density = TRUE
 	update_icon()
-	if(buckling_y)
-		buckled_bodybag.pixel_y = buckling_y
-	if(buckling_x)
-		buckled_bodybag.pixel_x = buckling_x
+	if(buckling_w)
+		buckled_bodybag.pixel_w = buckling_w
 	if(buckling_z)
 		buckled_bodybag.pixel_z = buckling_z
 	if(B.pulledby)

@@ -380,7 +380,7 @@ GLOBAL_LIST_INIT(stim_type_lookup, init_stims())
 /datum/stim/crit_increase/finish_cast(mob/living/owner)
 	owner.health_threshold_crit -=35
 	owner.health_threshold_dead -=50
-	owner.add_slowdown(10)
+	owner.adjust_slowdown(10)
 	return ..()
 
 /datum/stim/crit_increase/end_effects(mob/living/owner)

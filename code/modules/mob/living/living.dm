@@ -914,7 +914,7 @@
 		if(DEAD)
 			on_death()
 			ADD_TRAIT(src, TRAIT_NON_FLAMMABLE, STAT_TRAIT)
-			ExtinguishMob()
+			extinguish_mob()
 
 
 /mob/living/setGrabState(newstate)

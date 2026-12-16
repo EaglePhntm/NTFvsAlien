@@ -47,10 +47,10 @@
 	/// Maps modifiers by name to a value, applied additively to stamina_regen_multiplier
 	VAR_PROTECTED/list/stamina_regen_modifiers = list()
 
-	VAR_PROTECTED/eye_blind = 0
-	VAR_PROTECTED/eye_blurry = 0
-	VAR_PROTECTED/ear_deaf = 0
-	VAR_PROTECTED/ear_damage = 0
+	var/eye_blind = 0
+	var/eye_blurry = 0
+	var/ear_deaf = 0
+	var/ear_damage = 0
 
 	var/disabilities = NONE
 

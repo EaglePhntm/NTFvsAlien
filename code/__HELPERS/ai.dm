@@ -80,7 +80,7 @@
 	if(!source_turf)
 		return
 	var/list/connected_levels = include_connected_levels ? SSmapping.get_connected_levels(source_turf.z) : null
-	for(var/obj/vehicle/unmanned/nearby_unmanned AS in GLOB.unmanned_vehicles)
+	for(var/obj/vehicle/unmanned/nearby_unarmored AS in GLOB.unmanned_vehicles)
 		if(isnull(nearby_unarmored))
 			continue
 		if(source_turf.z != nearby_unarmored.z && !(nearby_unarmored.z in connected_levels))

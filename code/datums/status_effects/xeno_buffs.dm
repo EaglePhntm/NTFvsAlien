@@ -116,7 +116,7 @@
 				owner.emote("me", EMOTE_TYPE_VISIBLE, pick("shivers.", "grimaces.", "winces."))
 				owner.adjustStaminaLoss(20)
 			if(prob(10))
-				owner.hallucination += 5
+				owner.adjust_hallucination(5)
 		if(6 to 7)
 			if(prob(12))
 				to_chat(owner, span_warning("[pick("You need that amber warmth again.", "Your wounds itch for more alien resin.", "The thought of ambrosia coils in the back of your mind.")]"))
@@ -124,7 +124,7 @@
 				owner.emote("me", EMOTE_TYPE_VISIBLE, pick("trembles.", "groans softly.", "clutches at old wounds."))
 				owner.Stun(1 SECONDS)
 			if(prob(15))
-				owner.hallucination += 10
+				owner.adjust_hallucination(10)
 				owner.dizzy(40)
 			owner.adjustToxLoss(0.1)
 			if(ishuman(owner))
@@ -138,7 +138,7 @@
 				owner.Stun(3 SECONDS)
 				owner.do_jitter_animation(100)
 			if(prob(20))
-				owner.hallucination += 15
+				owner.adjust_hallucination(15)
 				owner.dizzy(60)
 			owner.adjustToxLoss(0.2)
 			if(ishuman(owner))

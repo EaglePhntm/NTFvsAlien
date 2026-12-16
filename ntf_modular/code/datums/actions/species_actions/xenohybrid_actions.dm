@@ -90,7 +90,7 @@
 	playsound(human_target, "alien_tail_swipe", 50, TRUE)
 	playsound(human_target, 'sound/effects/spray3.ogg', 20, TRUE)
 	human_target.adjust_stagger(swing_disorient_amount SECONDS)
-	human_target.add_slowdown(swing_disorient_amount)
+	human_target.adjust_slowdown(swing_disorient_amount)
 	human_target.adjust_blurriness(swing_disorient_amount)
 	shake_camera(human_target, 2, 1)
 

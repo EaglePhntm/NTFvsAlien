@@ -626,6 +626,13 @@
 			if(reagents.get_reagent_amount(/datum/reagent/consumable/larvajelly))
 				msg += "Growth toxin: Makes the little ones grow faster while affected, but the host has no little ones inside..\n"
 
+		if(stat == DEAD)
+			var/implanted_larvas
+			for(var/mob/living/carbon/xenomorph/larva/implanted in contents)
+				implanted_larvas++
+			if(implanted_larvas)
+				msg += "[span_xenowarning("We sense that [t_he] has <b>[implanted_larvas]</b> larva(s) are still alive inside [t_him] that we can dig out.")]\n"
+
 //defiler specific examine info
 		if(istype(user, /mob/living/carbon/xenomorph/defiler))
 			if(reagents.get_reagent_amount(/datum/reagent/medicine/bicaridine))

@@ -17,7 +17,7 @@
 	///if FALSE, broadcasting and listening dont matter and this radio shouldnt do anything
 	VAR_PROTECTED/on = TRUE
 	///the "default" radio frequency this radio is set to, listens and transmits to this frequency by default. wont work if the channel is encrypted
-	VAR_PROTECTED/frequency = FREQ_CIV_GENERAL
+	var/frequency = FREQ_CIV_GENERAL
 
 	/// Whether the radio will transmit dialogue it hears nearby into its radio channel.
 	VAR_PROTECTED/broadcasting = FALSE
@@ -88,9 +88,6 @@
 	SEND_SIGNAL(src, COMSIG_RADIO_NEW_FREQUENCY, args)
 	remove_radio(src, frequency)
 	frequency = add_radio(src, new_frequency)
-
-/obj/item/radio/proc/get_initial_frequency()
-	return initial(src.frequency)
 
 ///simple getter for the on variable. necessary due to VAR_PROTECTED
 /obj/item/radio/proc/is_on()

@@ -201,11 +201,11 @@
 			continue
 
 		target.adjust_stagger(3 SECONDS)
-		target.add_slowdown(15)
+		target.adjust_slowdown(15)
 		var/basedamage = 100
 		basedamage = target.modify_by_armor(basedamage, BIO, 0, BODY_ZONE_HEAD)
 		var/damage = min(basedamage, max(0, 50 - target.getStaminaLoss()))
 		basedamage -= damage
 		damage += basedamage/20 //damage that would put target over 50 staminaloss is reduced by a factor of 20
 		target.apply_damage(damage, STAMINA, BODY_ZONE_HEAD, updating_health = TRUE) //This should prevent sprinting
-		target.ExtinguishMob()
+		target.extinguish_mob()

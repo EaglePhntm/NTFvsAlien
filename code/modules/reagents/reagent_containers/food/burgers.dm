@@ -275,7 +275,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/packaged_burger
 	name = "Packaged Cheeseburger"
-	desc = "A soggy microwavable burger. There's no time given for how long to cook it. Packaged by the Ninetails Corporation."
+	desc = "A soggy microwavable burger. There's no time given for how long to cook it. Packaged by the TransCo."
 	icon = 'icons/obj/items/food/mre.dmi'
 	icon_state = "burger"
 	bitesize = 3

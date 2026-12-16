@@ -5,6 +5,7 @@
 	skills_type = /datum/skills/craftier
 	faction = FACTION_ICC
 	minimap_icon = "icc"
+ //goes to ntf_modular/icons/mob/hud/job.dmi
 
 /datum/job/icc/get_spawn_message_information(mob/M)
 	. = ..()

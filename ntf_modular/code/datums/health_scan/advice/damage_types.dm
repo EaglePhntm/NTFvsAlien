@@ -1,10 +1,10 @@
 /datum/scanner_advice/damage/ear_alky/can_show(mob/living/carbon/human/patient, mob/user)
-	if((patient.get_ear_damage() > 0 || patient.get_ear_deaf() > 0) && !patient.reagents.has_reagent(/datum/reagent/medicine/alkysine))
+	if((patient.ear_damage > 0 || patient.ear_deaf > 0) && !patient.reagents.has_reagent(/datum/reagent/medicine/alkysine))
 		return TRUE
 
 /datum/scanner_advice/damage/ear_alky/get_data(mob/living/carbon/human/patient, mob/user)
-	var/ear_damage = patient.get_ear_damage()
-	var/ear_deaf = patient.get_ear_deaf()
+	var/ear_damage = patient.ear_damage
+	var/ear_deaf = patient.ear_deaf
 	var/ismild = ear_damage < 100
 
 
@@ -16,12 +16,12 @@
 	)
 
 /datum/scanner_advice/damage/earmuffs/can_show(mob/living/carbon/human/patient, mob/user)
-	if((patient.get_ear_damage() > 0 || patient.get_ear_deaf() > 0) && !istype(patient.wear_ear, /obj/item/clothing/ears/earmuffs))
+	if((patient.ear_damage > 0 || patient.ear_deaf > 0) && !istype(patient.wear_ear, /obj/item/clothing/ears/earmuffs))
 		return TRUE
 
 /datum/scanner_advice/damage/earmuffs/get_data(mob/living/carbon/human/patient, mob/user)
-	var/ear_damage = patient.get_ear_damage()
-	var/ear_deaf = patient.get_ear_deaf()
+	var/ear_damage = patient.ear_damage
+	var/ear_deaf = patient.ear_deaf
 	var/ismild = ear_damage < 100
 
 	. = list(

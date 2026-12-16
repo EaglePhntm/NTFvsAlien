@@ -91,19 +91,11 @@
 			new_direction |= cardinal_direction
 			continue
 
-			if (!istype(T))
-				continue
-
-			var/obj/alien/weeds/W = locate() in T
-			if(W)
-				W.update_icon()
-
-///Replaces src with a new weed type. New type is typecast for checks
-/obj/alien/weeds/proc/replace_weed(new_weed_type)
-	if(!ispath(new_weed_type, /obj/alien/weeds))
-		qdel(src)
-	new new_weed_type(loc, hivenumber, parent_node)
-	qdel(src)
+		if (!istype(nearby_turf))
+			continue
+		var/obj/alien/weeds/W = locate() in nearby_turf
+		if(W)
+			W.update_icon()
 
 /obj/alien/weeds/ex_act(severity)
 	if(severity == EXPLODE_WEAK)

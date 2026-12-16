@@ -94,7 +94,6 @@ GLOBAL_VAR(common_report) //Contains common part of roundend report
 	///Vehicle types that cannot be purchased in this gamemode
 	var/list/vehicle_black_list
 
-	var/roundstart_players = 0
 	///dnr time in ticks for this mode.
 	var/custom_dnr_time
 	var/max_larva_preg_at_once

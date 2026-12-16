@@ -36,6 +36,13 @@
 	special_death_message = "You have been shut down.<br><small>But it is not the end of you yet... if you still have your body, wait until somebody can resurrect you...</small>"
 	has_genital_selection = TRUE
 
+	/// Lowest percentage of max health dealt as damage when in crit
+	var/crit_damage_percentage_low = 2 / 100
+	/// Highest percentage of max health dealt as damage when in crit
+	var/crit_damage_percentage_high = 6 / 100
+	/// Threshold where critical overheating starts
+	var/custom_crit_threshold = -30
+
 
 /datum/species/synthetic/handle_unique_behavior(mob/living/carbon/human/H)
 	if(H.health <= 0 && H.health > -90 && !H.has_status_effect(/datum/status_effect/incapacitating/sleeping)) // Doesn't kill, purely for sex/capture reasons

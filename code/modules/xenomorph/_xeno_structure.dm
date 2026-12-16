@@ -32,12 +32,15 @@
 	if((xeno_structure_flags & XENO_STRUCT_WARNING_RADIUS))
 		proximity_monitor = new(src, XENO_STRUCTURE_DETECTION_RANGE)
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	name = "[hive.prefix][name]"
-	if(hive.color)
-		color = gradient(COLOR_BLACK, hive.color, 0.5)
+	if(hive)
+		name = "[hive.prefix][name]"
+		if(hive.color)
+			color = gradient(COLOR_BLACK, hive.color, 0.5)
 
 /obj/structure/xeno/Destroy()
-	if(!locate(src) in GLOB.xeno_structures_by_hive[hivenumber] + GLOB.xeno_critical_structures_by_hive[hivenumber]) //The rest of the proc is pointless to look through if its not in the lists.
+	var/list/normal_structures = GLOB.xeno_structures_by_hive[hivenumber]
+	var/list/critical_structures = GLOB.xeno_critical_structures_by_hive[hivenumber]
+	if(!(src in normal_structures) && !(src in critical_structures)) //The rest of the proc is pointless to look through if its not in the lists.
 		stack_trace("[src] not found in the list of (potentially critical) xeno structures!") // We don't want to CRASH because that'd block deletion completely. Just trace it and continue.
 		return ..()
 	GLOB.xeno_structures_by_hive[hivenumber] -= src
@@ -123,7 +126,7 @@
 		xeno_attacker.visible_message(span_xenonotice("\The [xeno_attacker] tears down \the [src]!"), \
 		span_xenonotice("We tear down \the [src]."))
 		playsound(src, SFX_ALIEN_RESIN_BREAK, 25, FALSE, MEDIUM_SOUND_RANGE)
-		take_damage(max_integrity, silent=TRUE) // Ensure its destroyed
+		take_damage(max_integrity) // Ensure its destroyed
 
 /obj/structure/xeno/plasmacutter_act(mob/user, obj/item/tool)
 	if(!isplasmacutter(tool) || user.do_actions)

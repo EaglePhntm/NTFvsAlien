@@ -1015,7 +1015,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 		basedamage -= damage
 		damage += basedamage/20 //damage that would put target over 50 staminaloss is reduced by a factor of 20
 		target.apply_damage(damage, STAMINA, BODY_ZONE_HEAD, updating_health = TRUE) //This should prevent sprinting
-		target.ExtinguishMob()
+		target.extinguish_mob()
 
 	kill_hugger(0.5 SECONDS)
 

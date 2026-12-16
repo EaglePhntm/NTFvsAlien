@@ -690,15 +690,15 @@
 //---- TGMC Drinks
 
 /datum/reagent/consumable/suoto
-	name = "Souto Classic"
-	description = "A fruit flavored soda canned in Havana"
+	name = "Fizu Classic"
+	description = "A fruit flavored soda canned in New Havana"
 	color = "#802b00"
 	taste_description = "sour soda"
 	taste_multi = 2
 
 /datum/reagent/consumable/suoto/cherry
-	name = "Souto Cherry"
-	description = "Now with more artificial flavors! Canned in Havanna"
+	name = "Fizu Cherry"
+	description = "Now with more artificial flavors! Canned in New Havana"
 	color = "#800000"
 	taste_description = "bittersweet soda"
 
