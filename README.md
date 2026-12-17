@@ -1,5 +1,4 @@
-Funny lewd modification of TGMC, we try to keep it updated to modern tgmc for as long as we can.
-
+Funny lewd modification of TGMC, as long as it's running it is generally up to date to TGMC.
 
 <h1>
 
@@ -49,9 +48,9 @@ Asset Type      | Source                                 | License
 <!----------------------------------{ Badges }--------------------------------->
 
 [Badge Resentment]: https://forthebadge.com/images/badges/built-with-resentment.svg
-[Badge Issues]: https://isitmaintained.com/badge/open/tgstation/TerraGov-Marine-Corps.svg
+[Badge Issues]: https://isitmaintained.com/badge/open/EaglePhntm/NTFvsAlien.svg
 [Badge Byond]: https://user-images.githubusercontent.com/5211576/29499758-4efff304-85e6-11e7-8267-62919c3688a9.gif
-[Badge Time]: https://isitmaintained.com/badge/resolution/tgstation/TerraGov-Marine-Corps.svg
+[Badge Time]: https://isitmaintained.com/badge/resolution/EaglePhntm/NTFvsAlien.svg
 [Badge Dept]: https://forthebadge.com/images/badges/contains-technical-debt.svg
 
 
@@ -91,8 +90,8 @@ Asset Type      | Source                                 | License
 
 <!-----------------------------------{ Other }--------------------------------->
 
-[Issues]: https://isitmaintained.com/project/tgstation/TerraGov-Marine-Corps 'Percentage of issues still open'
-[Time]: https://isitmaintained.com/project/tgstation/TerraGov-Marine-Corps 'Average time to resolve an issue'
+[Issues]: https://isitmaintained.com/project/EaglePhntm/NTFvsAlien 'Percentage of issues still open'
+[Time]: https://isitmaintained.com/project/EaglePhntm/NTFvsAliens 'Average time to resolve an issue'
 
 [Byond]: https://www.reddit.com/r/SS13/comments/5oplxp/what_is_the_main_problem_with_byond_as_an_engine/dclbu1a
 
