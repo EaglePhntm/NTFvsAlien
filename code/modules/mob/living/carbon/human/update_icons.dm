@@ -515,7 +515,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 		if(eyes)
 			stand_icon.Blend(eyes, ICON_OVERLAY)
 			if(ntf_eye_emissive_enabled())
-				var/mutable_appearance/eye_glow = emissive_appearance(eyes, "", src, layer = -BODYPARTS_LAYER)
+				var/mutable_appearance/eye_glow = emissive_appearance(eyes, "", src, layer = -BODYPARTS_LAYER, reset_transform = FALSE)
 				eye_glow.dir = dir
 				overlays_standing[EYE_EMISSIVE_LAYER] = eye_glow
 				apply_overlay(EYE_EMISSIVE_LAYER)
