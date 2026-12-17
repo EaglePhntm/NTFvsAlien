@@ -182,8 +182,11 @@
 	jumper.do_jump(src)
 
 // Landing: NTF's dust and stomp, then a clumsy jump can come down badly on whatever it cleared.
-/obj/vehicle/sealed/mecha/modular/on_jump_land()
+/obj/vehicle/sealed/mecha/modular/on_jump_land_async()
 	. = ..()
+	INVOKE_ASYNC(src, PROC_REF(on_jump_land_finish))
+
+/obj/vehicle/sealed/mecha/modular/proc/on_jump_land_finish()
 	if(!jumping)
 		return
 	jumping = FALSE

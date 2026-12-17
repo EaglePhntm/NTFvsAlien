@@ -260,8 +260,10 @@
 	else if(flipped && equip.equipment_slot != MECHA_WEAPON)
 		// Lying down, only the weapons still bear.
 		problem = "Only weapons can be used while the exosuit is down!"
-	else if(is_hand_hardpoint(equip.mounted_hardpoint) && !get_arm_for_hand(equip.mounted_hardpoint)?.is_functional())
-		problem = "[capitalize(equip.mounted_hardpoint == HARDPOINT_LEFT_HAND ? MECH_SIDE_LEFT : MECH_SIDE_RIGHT)] arm is not responding!"
+	else if(is_hand_hardpoint(equip.mounted_hardpoint))
+		var/obj/item/mech_part/arms/arm = get_arm_for_hand(equip.mounted_hardpoint)
+		if(!arm?.is_functional())
+			problem = "[capitalize(equip.mounted_hardpoint == HARDPOINT_LEFT_HAND ? MECH_SIDE_LEFT : MECH_SIDE_RIGHT)] arm is not responding!"
 	else if(equip.mounted_hardpoint == HARDPOINT_HEAD && !head?.is_functional())
 		problem = "Sensors are not responding!"
 	else if(equip.required_software && !(equip.required_software in get_software()))

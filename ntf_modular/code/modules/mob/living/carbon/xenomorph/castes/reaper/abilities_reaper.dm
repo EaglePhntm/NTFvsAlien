@@ -125,7 +125,8 @@
 	corpse.visible_message(span_danger("[xeno_owner] tears [corpse] apart!"))
 	playsound(origin, 'sound/effects/gib.ogg', 50, TRUE)
 	gibs(origin)
-	get_reaper()?.add_flesh(REAPER_HARVEST_GAIN)
+	var/mob/living/carbon/xenomorph/reaper/reaper = get_reaper()
+	reaper?.add_flesh(REAPER_HARVEST_GAIN)
 
 // ***************************************
 // *********** Rapture
@@ -169,7 +170,7 @@
 	var/zone = ran_zone()
 	victim.apply_damage(REAPER_RAPTURE_BRUTE, BRUTE, zone, MELEE, TRUE, FALSE, FALSE, 0, xeno_owner)
 	victim.apply_damage(REAPER_RAPTURE_CLONE, CLONE, zone, 0, FALSE, FALSE, TRUE, 0, xeno_owner)
-	victim.add_slowdown(REAPER_RAPTURE_SLOWDOWN)
+	victim.adjust_slowdown(REAPER_RAPTURE_SLOWDOWN)
 	var/mob/living/carbon/xenomorph/reaper/reaper = get_reaper()
 	if(reaper?.reaper_can_feed_on(victim))
 		reaper.add_flesh(REAPER_RAPTURE_GAIN)

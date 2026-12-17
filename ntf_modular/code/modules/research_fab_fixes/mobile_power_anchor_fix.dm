@@ -10,7 +10,6 @@
  */
 
 /datum/component/mobile_power/glob_anchor_changed(datum/source, obj/machinery/machine, anchorstate)
-	SIGNAL_HANDLER
 	if(!anchorstate || !istype(machine))
 		return
 	var/obj/machinery/power/port_gen/generator = parent

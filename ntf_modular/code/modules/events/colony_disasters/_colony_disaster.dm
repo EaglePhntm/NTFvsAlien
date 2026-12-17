@@ -136,7 +136,7 @@
 /proc/colony_disaster_hive_message(message, atom/target)
 	var/list/hives = list()
 	for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list)
-		hives |= xeno.hivenumber
+		hives |= xeno.get_xeno_hivenumber()
 	for(var/hivenumber in hives)
 		if(!GLOB.hive_datums[hivenumber])
 			continue

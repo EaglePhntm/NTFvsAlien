@@ -59,7 +59,6 @@
 	return "[abs(offset)]° [offset > 0 ? "R" : "L"]"
 
 /obj/vehicle/sealed/mecha/modular/on_mouseclick(mob/user, atom/target, turf/location, control, list/modifiers)
-	SIGNAL_HANDLER
 	// NTF mechs act on mouse down, with the params still as text.
 	if(!islist(modifiers))
 		modifiers = params2list(modifiers)

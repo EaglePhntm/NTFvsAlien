@@ -87,7 +87,7 @@ GLOBAL_LIST_EMPTY(reaper_revive_cooldown_until)
 	reaper.visible_message(span_danger("[reaper] drives fleshy vessels into [corpse]'s body!"), \
 		span_xenowarning("We bind our fallen sister. We must stay still, and unhurt, for [DisplayTimeText(REAPER_REVIVE_CHARGE)]."))
 	playsound(corpse, 'sound/effects/blobattack.ogg', 50, TRUE)
-	xeno_message("[reaper] has begun to reanimate [corpse] at [AREACOORD_NO_Z(corpse)].", "xenoannounce", 3, reaper.hivenumber)
+	xeno_message("[reaper] has begun to reanimate [corpse] at [AREACOORD_NO_Z(corpse)].", "xenoannounce", 3, hivenumber)
 	var/start_health = reaper.health
 	var/success = do_after(reaper, REAPER_REVIVE_CHARGE, NONE, corpse, BUSY_ICON_MEDICAL, BUSY_ICON_MEDICAL, extra_checks = CALLBACK(src, PROC_REF(ritual_holds), corpse, start_health))
 	QDEL_NULL(vessels)
@@ -130,7 +130,7 @@ GLOBAL_LIST_EMPTY(reaper_revive_cooldown_until)
 		var/mob/dead/observer/ghost = corpse.get_ghost()
 		if(istype(ghost))
 			notify_ghost(ghost, "<font size=3>A Reaper has raised your body! Return to it to fight again.</font>", ghost_sound = 'sound/effects/gladosmarinerevive.ogg', enter_text = "Enter", enter_link = "reentercorpse=1", source = corpse, action = NOTIFY_JUMP)
-	xeno_message("[corpse] has been reanimated by [xeno_owner].", "xenoannounce", 3, xeno_owner.hivenumber)
+	xeno_message("[corpse] has been reanimated by [xeno_owner].", "xenoannounce", 3, xeno_owner.get_xeno_hivenumber())
 	return TRUE
 
 /// Starts the cooldown on every Reaper in the hive.

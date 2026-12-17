@@ -24,7 +24,7 @@
 #define REAPER_RAPTURE_BRUTE 20
 /// CMU's 15 Cellular damage; NTF has clone damage for that.
 #define REAPER_RAPTURE_CLONE 15
-/// add_slowdown() amount; about 3 seconds of slowdown on a human.
+/// adjust_slowdown() amount; about 3 seconds of slowdown on a human.
 #define REAPER_RAPTURE_SLOWDOWN 3
 #define REAPER_RAPTURE_COOLDOWN (15 SECONDS)
 
@@ -37,7 +37,7 @@
 #define REAPER_BLOOM_PENETRATION 10
 /// Per tile, per second: heals this much brute and this much burn.
 #define REAPER_BLOOM_HEAL 8
-/// add_slowdown() amount per pulse; about 1.5 seconds.
+/// adjust_slowdown() amount per pulse; about 1.5 seconds.
 #define REAPER_BLOOM_SLOWDOWN 1.5
 #define REAPER_BLOOM_COOLDOWN (25 SECONDS)
 

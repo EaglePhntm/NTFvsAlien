@@ -21,14 +21,10 @@
 	for(var/datum/internal_organ/I as anything in internal_organs)
 		I.process()
 
-	var/total_limb_dam = 0
-	var/damaged_limb_count = 0
-	for(var/datum/limb/E as anything in limbs)
-		total_limb_dam += E.brute_dam + E.burn_dam
-		if(!(E.limb_status & LIMB_ROBOT) && (E.brute_dam || E.burn_dam || E.surgery_open_stage != 0))
-			damaged_limb_count++
+	var/multi_limb_regen_penalty = 1 / (max(1, length(get_damaged_limbs(TRUE, TRUE))) ** 0.5) //Per-limb regen decreases with multiple damaged limbs, but slower than linear
 
-	last_dam = total_limb_dam + getToxLoss()
+	for(var/i in limbs)
+		var/datum/limb/E = i
 
 		if((E.name in list(BODY_ZONE_L_LEG, BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_R_LEG, BODY_ZONE_PRECISE_R_FOOT)) && !lying_angle) //Need to do this before checking need_process in order to catch missing limbs
 			if(!E.is_usable() || E.is_malfunctioning() || E.is_broken())

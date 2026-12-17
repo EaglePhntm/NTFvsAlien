@@ -681,6 +681,9 @@
 ///Stuff that happens when a mech finishes a jump
 /obj/vehicle/sealed/mecha/proc/on_jump_land()
 	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(on_jump_land_async))
+
+/obj/vehicle/sealed/mecha/proc/on_jump_land_async()
 	no_footstep_particle = FALSE
 	playsound(loc, 'sound/effects/alien/behemoth/stomp.ogg', 30, TRUE, LOUD_SOUND_RANGE)
 	var/obj/effect/abstract/particle_holder/landing_particles

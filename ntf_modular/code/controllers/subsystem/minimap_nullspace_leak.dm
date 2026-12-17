@@ -16,7 +16,6 @@
  * When the atom has no z-level, these overrides remove it and its blip from every z-level's lists.
  */
 /datum/controller/subsystem/minimaps/remove_marker(atom/source)
-	SIGNAL_HANDLER
 	if(removal_cbs[source] && !source.z)
 		for(var/level in minimaps_by_z)
 			var/datum/hud_displays/display = minimaps_by_z[level]

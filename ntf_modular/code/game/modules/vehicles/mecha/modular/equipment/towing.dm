@@ -106,7 +106,7 @@
 	hooked = thing
 	line_length = max(1, get_dist(mech, thing))
 	last_tension = 0
-	towline = mech.beam(thing, "chain", time = INFINITY, maxdistance = MECH_TOW_HOOK_RANGE + 2)
+	towline = mech.beam(thing, "chain", time = INFINITY, max_distance = MECH_TOW_HOOK_RANGE + 2)
 	RegisterSignal(mech, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_mech_pre_move))
 	RegisterSignal(mech, COMSIG_MOVABLE_MOVED, PROC_REF(on_end_moved))
 	RegisterSignal(thing, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_load_pre_move))
@@ -209,7 +209,7 @@
 
 /// How hard `thing` is to drag along the floor. INFINITY for anything that won't move at all.
 /proc/get_tow_load(atom/movable/thing)
-	if(!thing || thing.anchored || thing.move_resist >= INFINITY)
+	if(!thing || thing.anchored || thing.get_move_resist() >= INFINITY)
 		return INFINITY
 	if(istype(thing, /obj/vehicle/sealed/mecha/modular))
 		var/obj/vehicle/sealed/mecha/modular/other = thing
@@ -225,11 +225,11 @@
 	if(isitem(thing))
 		var/obj/item/item = thing
 		// A small thing drags easily, a bulky one less so.
-		return thing.move_resist * item.w_class / WEIGHT_CLASS_NORMAL
+		return thing.get_move_resist() * item.w_class / WEIGHT_CLASS_NORMAL
 	if(isobj(thing) && thing.density)
 		// Crates, lockers, machines: heavy and grinding along the floor.
-		return thing.move_resist * 2
-	return thing.move_resist
+		return thing.get_move_resist() * 2
+	return thing.get_move_resist()
 
 /// The exosuit's mass: its parts (the heavier ones are the tougher ones) and its equipment.
 /obj/vehicle/sealed/mecha/modular/proc/get_tow_mass()
@@ -507,7 +507,9 @@
 	COOLDOWN_RESET(src, reel_cooldown)
 	if(user)
 		chassis?.balloon_alert(user, "[mode] mode")
-	get_mech()?.update_hud()
+	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
+	if(mech)
+		mech.update_hud()
 	return TRUE
 
 /obj/item/mecha_parts/mecha_equipment/towing_winch/get_hud_state_text()

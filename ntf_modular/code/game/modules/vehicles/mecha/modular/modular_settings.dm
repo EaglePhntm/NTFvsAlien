@@ -100,7 +100,8 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 			return best_hand
 		if(MECH_MELEE_ALTERNATE)
 			var/next_hand = last_punch_hand == HARDPOINT_LEFT_HAND ? HARDPOINT_RIGHT_HAND : HARDPOINT_LEFT_HAND
-			if(!get_arm_for_hand(next_hand)?.is_functional())
+			var/obj/item/mech_part/arms/next_arm = get_arm_for_hand(next_hand)
+			if(!next_arm?.is_functional())
 				next_hand = last_punch_hand
 			return next_hand
 	return clicked

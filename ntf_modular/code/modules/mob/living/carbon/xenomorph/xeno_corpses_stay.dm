@@ -34,5 +34,5 @@
 	var/ex_damage = rand(290, 310)
 	adjust_stagger(4 * bomb_armor_ratio - 1)
 	adjust_sunder(30 * bomb_armor_ratio)
-	add_slowdown(5 * bomb_armor_ratio)
+	adjust_slowdown(5 * bomb_armor_ratio)
 	apply_damages(ex_damage * 0.5, ex_damage * 0.5, blocked = BOMB, updating_health = TRUE)

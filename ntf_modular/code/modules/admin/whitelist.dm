@@ -1,5 +1,153 @@
+#define WHITELISTFILE "[global.config.directory]/whitelist.txt"
+
+GLOBAL_LIST_EMPTY(whitelist)
+
+// Loads/refreshes the in-memory cache from the local file on disk
+/proc/reload_whitelist(file_path = WHITELISTFILE)
+	var/list/entries = list()
+
+	if(!fexists(file_path))
+		GLOB.whitelist = entries
+		return GLOB.whitelist
+
+	var/raw_text = file2text(file_path)
+	if(!raw_text)
+		GLOB.whitelist = entries
+		return GLOB.whitelist
+
+	var/list/lines = splittext(raw_text, "\n")
+	for(var/line in lines)
+		// Strip optional '#' comments if your config/whitelist.txt uses them
+		var/comment_pos = findtext(line, "#")
+		if(comment_pos)
+			line = copytext(line, 1, comment_pos)
+
+		var/cleaned = ckey(trim(line))
+		if(cleaned && !(cleaned in entries))
+			entries += cleaned
+
+	GLOB.whitelist = entries
+	return GLOB.whitelist
+
+// Persists the in-memory whitelist cache back to the local file
+/proc/save_whitelist(file_path = WHITELISTFILE)
+	if(fexists(file_path))
+		fdel(file_path)
+
+	var/out = file(file_path)
+	for(var/entry in GLOB.whitelist)
+		out << "[entry]\n"
+
+/proc/check_whitelist(target)
+	if(!target)
+		return FALSE
+
+	var/targetkey
+	if(ismob(target))
+		var/mob/player = target
+		targetkey = player.ckey
+	if(isclient(target))
+		var/client/player_client = target
+		targetkey = player_client.ckey
+	if(isobserver(target))
+		var/mob/dead/observer/player_observer = target
+		targetkey = player_observer.ckey
+	if(!targetkey)
+		return FALSE
+
+	reload_whitelist()
+
+	return (targetkey in GLOB.whitelist)
+
+/client/verb/whitelist_add(target_input as text)
+	set category = "Admin"
+	set name = "Add to Whitelist"
+	set desc = "Adds a ckey to the local whitelist file and refreshes the active whitelist immediately."
+
+	if(!src || !(check_rights(R_ADMIN)))
+		to_chat(src, span_warning("You do not have permission to use this verb."))
+		return
+
+	var/target_ckey = ckey(target_input)
+	if(!target_ckey)
+		to_chat(src, span_warning("Invalid ckey."))
+		return
+
+	if(target_ckey in GLOB.whitelist)
+		to_chat(src, span_notice("'[target_ckey]' is already whitelisted."))
+		return
+
+	GLOB.whitelist += target_ckey
+	save_whitelist()
+	reload_whitelist()
+
+	log_admin("[key_name(src)] added '[target_ckey]' to [WHITELISTFILE].")
+	message_admins("[key_name_admin(src)] added <b>[target_ckey]</b> to the whitelist.")
+	to_chat(src, span_boldnotice("Added '[target_ckey]' and refreshed whitelist"))
+
+/client/verb/whitelist_remove(target_input as text)
+	set category = "Admin"
+	set name = "Remove from Whitelist"
+	set desc = "Removes a ckey from the local whitelist file and refreshes the active whitelist immediately."
+
+	if(!src || !(check_rights(R_ADMIN)))
+		to_chat(src, span_warning("You do not have permission to use this verb."))
+		return
+
+	var/target_ckey = ckey(target_input)
+	if(!target_ckey)
+		to_chat(src, span_warning("Invalid ckey."))
+		return
+
+	reload_whitelist()
+
+	if(!(target_ckey in GLOB.whitelist))
+		to_chat(src, span_warning("'[target_ckey]' is not on the whitelist."))
+		return
+
+	GLOB.whitelist -= target_ckey
+	save_whitelist()
+	reload_whitelist()
+
+	log_admin("[key_name(src)] removed '[target_ckey]' from [WHITELISTFILE].")
+	message_admins("[key_name_admin(src)] removed <b>[target_ckey]</b> from the whitelist.")
+	to_chat(src, span_boldnotice("Removed '[target_ckey]' and refreshed whitelist."))
+
+// Keeps GLOB.whitelisted_clients accurate. It's the server's player count: TGS's player count for the Discord bot,
+// the world "status" and "ping" topics, and gameplay population scaling all use its length.
+// It could only grow:
+// - A client added twice (e.g. "Add Amia Bypass" on someone already whitelisted) was only removed once on logout.
+// - A player who disconnected while /client/New was still running (it waits on database queries) was removed by
+//   Destroy before New had added them, so New then added them after they'd gone, leaving a dead entry.
+// So the count reported more players than there were, and climbed during the round.
+
+/// Removes dead and duplicate entries from GLOB.whitelisted_clients, keeping each live client's reason.
+/proc/prune_whitelisted_clients()
+	var/list/cleaned = list()
+	for(var/client/C in GLOB.whitelisted_clients)
+		if(QDELETED(C) || !(C in GLOB.clients) || (C in cleaned))
+			continue
+		cleaned[C] = GLOB.whitelisted_clients[C]
+	if(length(cleaned) == length(GLOB.whitelisted_clients))
+		return
+	// Change the list in place: other code may be holding a reference to it.
+	GLOB.whitelisted_clients.Cut()
+	for(var/client/C as anything in cleaned)
+		GLOB.whitelisted_clients[C] = cleaned[C]
+
+/client/New(TopicData)
+	. = ..()
+	// Done connecting, or disconnected partway (then src is null): drop anything stale either way.
+	prune_whitelisted_clients()
+
+/client/Destroy()
+	. = ..()
+	GLOB.whitelisted_clients -= src // Again, in case they were in it twice.
+	prune_whitelisted_clients()
+
 // Discord (TGS chat) admin commands and extras for the USEWHITELIST connection whitelist:
 //   whitelist <ckey>          adds them to config/whitelist.txt and the loaded list (works at once, survives a restart)
+
 //   unwhitelist <ckey>        takes them off
 //   checkwhitelist [ckey]     whether they can get past the whitelist and why (no argument: how many are listed)
 //   listwhitelist             lists every ckey on the whitelist
@@ -10,8 +158,6 @@
 // Like the other admin chat commands, they only work from a TGS admin channel. With SECURE_CHAT_COMMANDS on in config.txt
 // (and the database up), the sender's Discord account must also be linked to a game admin with R_ADMIN.
 // Also: an admin getting past the whitelist is announced on every connection, not just their first of the round.
-
-#define WHITELISTFILE "[global.config.directory]/whitelist.txt"
 
 /// WHITELIST_ADMINS in config.txt: admins must be on the whitelist to connect, like everyone else. Off by default.
 /datum/config_entry/flag/whitelist_admins
@@ -328,9 +474,6 @@
 	set waitfor = FALSE
 	load_admins()
 
-#undef ADMINSFILE
-
-
 /// Adds a ckey to whitelist.txt and the loaded list. Returns TRUE if it was added, FALSE if it was already there or the write failed.
 /proc/whitelist_add_ckey(target_ckey)
 	if(whitelist_file_has(target_ckey))
@@ -370,3 +513,4 @@
 	return "\nNote: USEWHITELIST is off in config.txt, so the whitelist isn't being enforced."
 
 #undef WHITELISTFILE
+#undef ADMINSFILE

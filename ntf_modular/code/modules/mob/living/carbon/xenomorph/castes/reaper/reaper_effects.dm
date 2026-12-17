@@ -75,7 +75,7 @@
 
 /obj/effect/xenomorph/reaper_bloom/affect_enemy(mob/living/enemy)
 	enemy.apply_damage(REAPER_BLOOM_DAMAGE, TOX, null, BIO, FALSE, FALSE, TRUE, REAPER_BLOOM_PENETRATION, creator)
-	enemy.add_slowdown(REAPER_BLOOM_SLOWDOWN)
+	enemy.adjust_slowdown(REAPER_BLOOM_SLOWDOWN)
 
 // *** Red Gas *** //
 

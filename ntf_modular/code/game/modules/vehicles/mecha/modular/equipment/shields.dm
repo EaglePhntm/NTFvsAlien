@@ -66,7 +66,8 @@
 	if(raised == new_raised)
 		return FALSE
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
-	if(new_raised && (!istype(mech) || !mech.get_arm_for_hand(mounted_hardpoint)?.is_functional()))
+	var/obj/item/mech_part/arms/holding_arm = istype(mech) ? mech.get_arm_for_hand(mounted_hardpoint) : null
+	if(new_raised && (!holding_arm?.is_functional()))
 		if(user && mech)
 			mech.balloon_alert(user, "no arm to hold it up!")
 		return FALSE
@@ -106,7 +107,8 @@
  */
 /obj/item/mecha_parts/mecha_equipment/ballistic_shield/proc/covers(attack_dir)
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
-	if(!raised || !istype(mech) || !attack_dir || !mech.get_arm_for_hand(mounted_hardpoint)?.is_functional())
+	var/obj/item/mech_part/arms/holding_arm = istype(mech) ? mech.get_arm_for_hand(mounted_hardpoint) : null
+	if(!raised || !istype(mech) || !attack_dir || !holding_arm?.is_functional())
 		return FALSE
 	// Clockwise angle of the attack from straight ahead: 0 front, 90 right, 270 left.
 	var/relative = (dir2angle(attack_dir) - dir2angle(mech.dir) + 360) % 360

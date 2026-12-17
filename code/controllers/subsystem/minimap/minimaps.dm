@@ -121,20 +121,14 @@ SUBSYSTEM_DEF(minimaps)
 		for(var/yval=1 to icon_height step 2) //keep in mind 1 wide giant straight lines will offset wierd but you shouldnt be mapping those anyway right???
 			if(!icon_gen.GetPixel(xval, yval))
 				continue
-		var/area/turfloc = location.loc
-		var/area_color = turfloc.minimap_color
-		if(area_color)
-			var/turf_color = location.minimap_color
-			var/blend_key = "[turf_color]|[area_color]"
-			var/blended = minimap_blend_cache[blend_key]
-			if(!blended)
-				blended = BlendRGB(turf_color, area_color, 0.5)
-				minimap_blend_cache[blend_key] = blended
-			icon_gen.DrawBox(blended, xval, yval)
-			continue
-		icon_gen.DrawBox(location.minimap_color, xval, yval)
-	icon_gen.Scale(480*2,480*2) //scale it up x2 to make it easer to see
-	icon_gen.Crop(1, 1, min(icon_gen.Width(), 480), min(icon_gen.Height(), 480)) //then cut all the empty pixels
+			if(xval > largest_x)
+				largest_x = xval
+			else if(xval < smallest_x)
+				smallest_x = xval
+			if(yval > largest_y)
+				largest_y = yval
+			else if(yval < smallest_y)
+				smallest_y = yval
 
 	minimaps_by_z["[level]"].x_offset = max(FLOOR((SCREEN_PIXEL_SIZE-largest_x-smallest_x)/2, 1), 1 - smallest_x)
 	minimaps_by_z["[level]"].y_offset = max(FLOOR((SCREEN_PIXEL_SIZE-largest_y-smallest_y)/2, 1), 1 - smallest_y)

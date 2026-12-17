@@ -75,6 +75,7 @@
 	return TRUE
 
 /obj/machinery/rnd/scanner/MouseDrop_T(atom/movable/dropping, mob/user, params)
+	. = ..()
 	if(!istype(dropping) || !isliving(user) || user.incapacitated())
 		return
 	if(!user.Adjacent(src) || !dropping.Adjacent(src))
