@@ -12,7 +12,7 @@
 	set desc = "Set a temporary additional flavor text.  Will be lost when you return to the lobby or the server restarts.  Set to !clear to clear."
 	if(!msg)
 		msg = tgui_input_text(usr, callee.desc, callee.name, "", MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
-	msg = copytext_char(trim(sanitize(msg)), 1, MAX_MESSAGE_LEN)
+	msg = copytext_char(trim(sanitize_multiline(msg)), 1, MAX_MESSAGE_LEN)
 	if(!msg)
 		return
 	if(msg == "!clear")
