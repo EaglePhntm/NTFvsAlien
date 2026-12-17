@@ -28,15 +28,16 @@ SUBSYSTEM_DEF(area_contents)
 
 /datum/controller/subsystem/area_contents/fire(resumed)
 	if(!resumed)
-		currentrun = GLOB.areas.Copy()
+		src.currentrun = GLOB.areas.Copy()
 
+	var/list/currentrun = src.currentrun
 	while(length(currentrun))
 		var/area/test = currentrun[length(currentrun)]
-		for (var/area_zlevel in 1 to length(test.turfs_to_uncontain_by_zlevel))
-			if(length(test.turfs_to_uncontain_by_zlevel[area_zlevel]) > ALLOWED_LOOSE_TURFS)
+		currentrun.len--
+		for(var/list/zlist as anything in test.turfs_to_uncontain_by_zlevel)
+			if(length(zlist) > ALLOWED_LOOSE_TURFS)
 				marked_for_clearing |= test
 				break
-		currentrun.len--
 		if(MC_TICK_CHECK)
 			return
 

@@ -88,6 +88,10 @@
 	var/list/icon_file_colors = list()
 	///This is the icon of the layer
 	var/icon/icon
+	///Cached source file/state for lazy palette scanning
+	var/source_icon_file
+	var/source_icon_state
+	var/colors_scanned = FALSE
 
 /datum/greyscale_layer/hyperscale/Generate(list/colors, list/render_steps, datum/greyscale_config/parent)
 	var/list/processed_colors = list()
@@ -107,10 +111,24 @@
 		icon_state = prefix + icon_state
 	if(!icon_exists(icon_file, icon_state))
 		CRASH("Configured icon state \"[icon_state]\" was not found in [icon_file]. Double check your json configuration.")
+	source_icon_file = icon_file
+	source_icon_state = icon_state
 	icon = new(icon_file, icon_state)
 	icon.GrayScale()
+
+/datum/greyscale_layer/hyperscale/proc/ensure_icon_file_colors()
+	if(colors_scanned)
+		return
+	colors_scanned = TRUE
+	var/static/list/color_scan_cache = list()
+	var/cache_key = "[source_icon_file]|[source_icon_state]"
+	var/list/cached = color_scan_cache[cache_key]
+	if(cached)
+		icon_file_colors = cached
+		return
 	var/w = icon.Width()
 	var/h = icon.Height()
+	var/list/found = list()
 	for(var/dir in GLOB.alldirs)
 		for(var/x = 1 to w)
 			for(var/y = 1 to h)
@@ -118,21 +136,25 @@
 				if(isnull(pixel))
 					continue
 				pixel = copytext(pixel, 1, 8) // "#RRGGBB", no alpha
-				if(pixel in icon_file_colors)
+				if(found[pixel])
 					continue
-				icon_file_colors[pixel] = rgb2num(pixel)
-	// sort ascending by red
-	sortTim(icon_file_colors, cmp = /proc/cmp_list_numeric_asc, associative = TRUE, sortkey = 1)
+				found[pixel] = text2num(copytext(pixel, 2, 4), 16) + 1 // +1 so #000000 is truthy for O(1) lookup
+	sortTim(found, cmp = /proc/cmp_numeric_asc, associative = TRUE)
+	color_scan_cache[cache_key] = found
+	icon_file_colors = found
 
 /datum/greyscale_layer/hyperscale/InternalGenerate(list/colors, list/render_steps, datum/greyscale_config/parent)
 	var/icon/new_icon = icon(icon)
 	if(CHECK_BITFIELD(parent.greyscale_flags, HYPERSCALE_ALLOW_GREYSCALE) && length(colors) == 1)
 		new_icon.Blend(colors[1], ICON_MULTIPLY)
 		return new_icon
+	if(!colors_scanned)
+		ensure_icon_file_colors()
 	if(length(icon_file_colors) > length(colors))
 		CRASH("[src] set to Hyperscale, expected [length(icon_file_colors)], got [length(colors)].")
 
+	var/i = 1
 	for(var/icon_file_color in icon_file_colors)
-		var/i = icon_file_colors.Find(icon_file_color)
 		new_icon.SwapColor(icon_file_color, colors[i])
+		i++
 	return new_icon

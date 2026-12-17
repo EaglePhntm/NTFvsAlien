@@ -15,6 +15,8 @@
 	soft_armor = list(MELEE = 0, BULLET = 80, LASER = 80, ENERGY = 80, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 
 	var/draw_warnings = 1 //Set to 0 to stop it from drawing the alert lights.
+	/// Cached bitmask of warning overlays when empty/dead to skip redundant update_icon() calls
+	var/last_idle_warning_mask = -1
 
 	// Plant maintenance vars.
 	var/waterlevel = 100       // Water (max 100)
@@ -146,17 +148,20 @@
 /obj/machinery/hydroponics/process()
 
 	//Do this even if we're not ready for a plant cycle.
-	process_reagents()
+	if(reagents?.total_volume > 0)
+		process_reagents()
 
 	// Update values every cycle rather than every process() tick.
-	if(force_update)
+	var/was_forced = force_update
+	if(was_forced)
 		force_update = 0
 	else if(world.time < (lastcycle + cycledelay))
 		return
 	lastcycle = world.time
 
 	// Mutation level drops each main tick.
-	mutation_level -= rand(2,4)
+	if(mutation_level > 0)
+		mutation_level = max(0, mutation_level - rand(2,4))
 
 	// Weeds like water and nutrients, there's a chance the weed population will increase.
 	// Bonus chance if the tray is unoccupied.
@@ -172,8 +177,19 @@
 	// If there is no seed data (and hence nothing planted),
 	// or the plant is dead, process nothing further.
 	if(!seed || dead)
-		if(draw_warnings) update_icon() //Harvesting would fail to set alert icons properly.
+		if(draw_warnings)
+			var/warning_mask = (waterlevel <= 10 ? 1 : 0) \
+				| (nutrilevel <= 2 ? 2 : 0) \
+				| ((weedlevel >= 5 || pestlevel >= 5 || toxins >= 40) ? 4 : 0) \
+				| (harvest ? 8 : 0) \
+				| (dead ? 16 : 0) \
+				| (seed ? 32 : 0) \
+				| (closed_system ? 64 : 0)
+			if(was_forced || warning_mask != last_idle_warning_mask)
+				last_idle_warning_mask = warning_mask
+				update_icon() //Harvesting would fail to set alert icons properly.
 		return
+	last_idle_warning_mask = -1
 
 	// Advance plant age.
 	if(prob(30)) age += 1 * HYDRO_SPEED_MULTIPLIER_GOOD
@@ -424,7 +440,8 @@
 				set_light(round(seed.potency / 10))
 			return
 
-	set_light(0)
+	if(light_range || light_power)
+		set_light(0)
 
 // If a weed growth is sufficient, this proc is called.
 /obj/machinery/hydroponics/proc/weed_invasion()

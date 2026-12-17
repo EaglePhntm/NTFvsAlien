@@ -1,3 +1,4 @@
 #ckey = Rank
+Archinist = Host
 Zeldazackman = Host
 CrimsonQuiver = Host

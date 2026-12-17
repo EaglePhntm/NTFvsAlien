@@ -204,6 +204,11 @@
 	return digitigrade_legs && digitigrade_legs != "Normal"
 
 /mob/living/carbon/human/proc/visual_bodypart_hidden(bodypart)
+	var/has_taur = has_taur_body()
+	var/has_digi = uses_combined_digitigrade_legs()
+	if(!has_taur && !has_digi)
+		return FALSE
+
 	var/bodypart_name
 	if(istype(bodypart, /datum/limb))
 		var/datum/limb/limb = bodypart
@@ -211,9 +216,10 @@
 	else
 		bodypart_name = "[bodypart]"
 
-	if(has_taur_body() && (bodypart_name in list("l_leg", "r_leg", "l_foot", "r_foot")))
+	var/static/list/taur_hidden_parts = list("l_leg" = TRUE, "r_leg" = TRUE, "l_foot" = TRUE, "r_foot" = TRUE)
+	if(has_taur && taur_hidden_parts[bodypart_name])
 		return TRUE
-	if(uses_combined_digitigrade_legs() && (bodypart_name in list("l_foot", "r_foot")))
+	if(has_digi && (bodypart_name == "l_foot" || bodypart_name == "r_foot"))
 		return TRUE
 	return FALSE
 
@@ -689,15 +695,34 @@
 	if(last_directional_overlay_dir == dir)
 		return
 	last_directional_overlay_dir = dir
-	update_accessories()
-	update_genitals(FALSE)
-	update_inv_w_uniform(FALSE)
-	update_inv_gloves(FALSE)
-	update_inv_belt()
-	update_inv_shoes(FALSE)
-	update_inv_wear_suit(FALSE)
-	update_inv_socks()
-	update_inv_underwear()
-	update_inv_undershirt()
-	update_inv_bra()
-	update_body_marking_emissives()
+	// Only refresh accessories whose draw layer / underlay actually depends on facing dir
+	if((wings && wings != "None") || (tail && tail != "None") || overlays_standing[ACCESSORY_WINGS_LAYER] || underlays_standing[ACCESSORY_WINGS_BEHIND_LAYER] || overlays_standing[LIZARD_TAIL_LAYER] || underlays_standing[LIZARD_TAIL_BEHIND_LAYER])
+		update_tail_and_wings()
+	if((ears && ears != "None") || overlays_standing[ACCESSORY_EARS_LAYER] || underlays_standing[ACCESSORY_EARS_BEHIND_LAYER])
+		update_ears()
+	if((horns && horns != "None") || overlays_standing[ACCESSORY_HORNS_LAYER])
+		update_horns()
+	if((synth_antenna && synth_antenna != "None") || overlays_standing[ACCESSORY_ANTENNA_LAYER])
+		update_synth_antenna()
+	if(overlays_standing[GENITAL_LAYER])
+		update_genitals(FALSE)
+	if(w_uniform || overlays_standing[UNIFORM_LAYER])
+		update_inv_w_uniform(FALSE)
+	if(gloves || overlays_standing[GLOVES_LAYER])
+		update_inv_gloves(FALSE)
+	if(belt || overlays_standing[BELT_LAYER])
+		update_inv_belt()
+	if(shoes || overlays_standing[SHOES_LAYER])
+		update_inv_shoes(FALSE)
+	if(wear_suit || overlays_standing[SUIT_LAYER])
+		update_inv_wear_suit(FALSE)
+	if(w_socks || overlays_standing[SOCKS_LAYER])
+		update_inv_socks()
+	if(w_underwear || overlays_standing[UNDERWEAR_LAYER])
+		update_inv_underwear()
+	if(w_undershirt || overlays_standing[UNDERSHIRT_LAYER])
+		update_inv_undershirt()
+	if(bra || overlays_standing[BRA_LAYER])
+		update_inv_bra()
+	if(length(body_markings) || overlays_standing[BODY_MARKINGS_EMISSIVE_LAYER])
+		update_body_marking_emissives()

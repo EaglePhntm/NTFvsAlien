@@ -215,6 +215,7 @@
 		//we already got limbs
 		return
 	organless_human.limbs = list()
+	organless_human.limbs_by_name = list()
 
 	//This is a basic humanoid limb setup
 	var/datum/limb/chest/new_chest = new(null, organless_human)
@@ -234,6 +235,8 @@
 	organless_human.limbs += new/datum/limb/hand/r_hand(new_r_arm, organless_human)
 	organless_human.limbs += new/datum/limb/foot/l_foot(new_l_leg, organless_human)
 	organless_human.limbs += new/datum/limb/foot/r_foot(new_r_leg, organless_human)
+	for(var/datum/limb/created_limb as anything in organless_human.limbs)
+		organless_human.limbs_by_name[created_limb.name] = created_limb
 
 ///Creates the appropriate organs for the species
 /datum/species/proc/create_organs(mob/living/carbon/human/organless_human, old_species)

@@ -18,7 +18,7 @@
 
 	var/leg_tally = 0
 
-	for(var/datum/internal_organ/I in internal_organs)
+	for(var/datum/internal_organ/I as anything in internal_organs)
 		I.process()
 
 	var/multi_limb_regen_penalty = 1 / (max(1, length(get_damaged_limbs(TRUE, TRUE))) ** 0.5) //Per-limb regen decreases with multiple damaged limbs, but slower than linear

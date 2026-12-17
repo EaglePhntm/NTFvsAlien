@@ -104,6 +104,8 @@
 	var/use_sound = SFX_RUSTLE
 	///Has it been opened before?
 	var/opened = FALSE
+	///Whether HUD layout needs recalculating before next display
+	var/hud_dirty = TRUE
 	///list of mobs currently seeing the storage's contents
 	var/list/content_watchers = list()
 	///How long does it take to put items into or out of this, in ticks
@@ -482,6 +484,9 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///Shows our inventory to user, we become s_active and user is added to our content_watchers
 /datum/storage/proc/show_to(mob/user)
+	if(!opened || hud_dirty)
+		orient2hud()
+		opened = TRUE
 	if(user.s_active != src)
 		for(var/obj/item/item in parent)
 			if(item.on_found(user))
@@ -534,6 +539,9 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///Opens our storage, closes the storage if we are s_active
 /datum/storage/proc/open(mob/user)
+	if(!opened || hud_dirty)
+		orient2hud()
+		opened = TRUE
 	if(use_sound && user.stat != DEAD)
 		playsound(parent.loc, use_sound, 25, 1, 3)
 
@@ -624,10 +632,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 	var/startpoint = 0
 	var/endpoint = 1
+	var/list/new_overlays = list()
 
-	// TODO: this is very inefficient. we should instead be adding 3 overlays offset with pixel_x to
-	// the item and remove the click border code.
-	// the matrix spam is prolly why this is one of our highest overtiming procs...
 	for(var/obj/item/object in parent.contents)
 		startpoint = endpoint + 1
 		endpoint += storage_width * object.w_class / max_storage_space
@@ -645,17 +651,20 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		stored_start.transform = M_start
 		stored_continue.transform = M_continue
 		stored_end.transform = M_end
-		storage_start.overlays += src.stored_start
-		storage_start.overlays += src.stored_continue
-		storage_start.overlays += src.stored_end
+		new_overlays += src.stored_start
+		new_overlays += src.stored_continue
+		new_overlays += src.stored_end
 
 		object.screen_loc = "4:[round((startpoint+endpoint)/2)+2],2:16"
 		SET_PLANE_IMPLICIT(object, ABOVE_HUD_PLANE)
 
+	if(length(new_overlays))
+		storage_start.overlays = new_overlays
 	closer.screen_loc = "4:[storage_width+19],2:16"
 
 ///This proc determines the size of the inventory to be displayed. Please touch it only if you know what you're doing.
 /datum/storage/proc/orient2hud()
+	hud_dirty = FALSE
 	var/adjusted_contents = length(parent.contents)
 
 	if(storage_slots == null)
@@ -777,7 +786,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(user && item.loc == user)
 		if(!user.transferItemToLoc(item, parent))
 			return FALSE
-	else
+	else if(item.loc != parent)
 		item.forceMove(parent)
 	SEND_SIGNAL(parent, COMSIG_ITEM_STORED, item)
 	RegisterSignal(item, COMSIG_MOVABLE_MOVED, PROC_REF(item_removed_from_storage))
@@ -792,6 +801,16 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			user.client?.screen -= item
 		if(!prevent_warning)
 			insertion_message(item, user)
+	if(length(content_watchers))
+		var/list/lookers = can_see_content()
+		if(length(lookers))
+			orient2hud()
+			for(var/mob/M as anything in lookers)
+				show_to(M)
+		else
+			hud_dirty = TRUE
+	else
+		hud_dirty = TRUE
 	refresh_views()
 	if(storage_slots)
 		item.mouse_opacity = 2 //not having to click the item's tiny sprite to take it out of the storage.
@@ -850,6 +869,16 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	else if(move_item)
 		item.moveToNullspace()
 
+	if(length(content_watchers))
+		var/list/lookers = can_see_content()
+		if(length(lookers))
+			orient2hud()
+			for(var/mob/M as anything in lookers)
+				show_to(M)
+		else
+			hud_dirty = TRUE
+	else
+		hud_dirty = TRUE
 	refresh_views()
 
 	for(var/limited_type in storage_type_limits_max)

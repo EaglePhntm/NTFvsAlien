@@ -108,6 +108,13 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 		if(get_dist(eye_turf, turf_source) <= sound_range)
 			listeners += ai_eye
 
+	if(!length(listeners) && !length(GLOB.tank_list))
+		return listeners
+
+	//allocate a channel and sound datum only if we actually have listeners or tanks to evaluate
+	channel = channel || SSsounds.random_available_channel()
+	if(!frequency)
+		frequency = GET_RANDOM_FREQ
 
 	for(var/mob/listener AS in listeners)
 		if(ambient_sound && !(listener.client?.prefs?.toggles_sound & SOUND_AMBIENCE)) //todo: kill this. this seems fucking horrible

@@ -419,16 +419,16 @@
 /obj/machinery/power/apc/proc/process_power(seconds_per_tick)
 	if(machine_stat & (BROKEN|MAINT))
 		return
-	if(!area.requires_power)
+	var/area/local_area = area
+	if(!local_area.requires_power)
 		return
 
-	lastused_light = area.usage(STATIC_LIGHTS)
-	lastused_light += area.usage(LIGHT)
-	lastused_equip = area.usage(EQUIP)
-	lastused_equip += area.usage(STATIC_EQUIP)
-	lastused_environ = area.usage(ENVIRON)
-	lastused_environ += area.usage(STATIC_ENVIRON)
-	area.clear_usage()
+	lastused_light = local_area.used_light + local_area.static_used_light
+	lastused_equip = local_area.used_equip + local_area.static_used_equip
+	lastused_environ = local_area.used_environ + local_area.static_used_environ
+	local_area.used_light = 0
+	local_area.used_equip = 0
+	local_area.used_environ = 0
 
 	lastused_total = lastused_light + lastused_equip + lastused_environ
 
@@ -438,10 +438,11 @@
 	var/last_en = environ
 	var/last_ch = charging
 
-	var/excess = surplus()
+	var/datum/powernet/net = terminal?.powernet
+	var/excess = net ? (net.avail - net.load) : 0
 	last_power_excess = excess
 
-	if(!avail())
+	if(!net || !net.avail)
 		main_status = APC_EXTERNAL_POWER_NONE
 	else if(excess < 0)
 		main_status = APC_EXTERNAL_POWER_LOW
@@ -449,34 +450,40 @@
 		main_status = APC_EXTERNAL_POWER_GOOD
 
 	if(cell && !shorted)
+		var/cell_rate = GLOB.CELLRATE
+		var/ground_z = is_ground_level(z)
 		// draw power from cell as before to power the area
-		var/cellused = min(cell.charge, GLOB.CELLRATE * lastused_total)	// clamp deduction to a max, amount left in cell
-		cell.use(cellused)
-		if(is_ground_level(z))
-			GLOB.round_statistics.apc_output_ground += cellused * 2 / GLOB.CELLRATE // avail is in watts, 1 avail for 1 tick is 2 watt-seconds = 2 joules
+		var/cellused = min(cell.charge, cell_rate * lastused_total)	// clamp deduction to a max, amount left in cell
+		if(cellused > 0)
+			cell.use(cellused)
+			if(ground_z)
+				GLOB.round_statistics.apc_output_ground += cellused * 2 / cell_rate // avail is in watts, 1 avail for 1 tick is 2 watt-seconds = 2 joules
 #ifdef POWERDEBUG
 		total_charge_outputted_chargescale += cellused
-		total_charge_outputted_availscale += cellused / GLOB.CELLRATE
+		total_charge_outputted_availscale += cellused / cell_rate
 #endif
 		if(excess > lastused_total)		// if power excess recharge the cell
 										// by the same amount just used
-			cell.give(cellused)
-			add_load(cellused / GLOB.CELLRATE)		// add the load used to recharge the cell
-			if(is_ground_level(z))
-				GLOB.round_statistics.apc_input_ground += cellused * 2 / GLOB.CELLRATE // avail is in watts, 1 avail for 1 tick is 2 watt-seconds = 2 joules
+			if(cellused > 0)
+				cell.give(cellused)
+				if(net)
+					net.load += cellused / cell_rate		// add the load used to recharge the cell
+				if(ground_z)
+					GLOB.round_statistics.apc_input_ground += cellused * 2 / cell_rate // avail is in watts, 1 avail for 1 tick is 2 watt-seconds = 2 joules
 #ifdef POWERDEBUG
 			total_charge_added_chargescale += cellused
-			total_charge_added_availscale += cellused / GLOB.CELLRATE
+			total_charge_added_availscale += cellused / cell_rate
 #endif
 
 		else		// no excess, and not enough per-apc
-			if((cell.charge / GLOB.CELLRATE + excess) >= lastused_total)		// can we draw enough from cell+grid to cover last usage?
-				cell.charge = min(cell.maxcharge, cell.charge + GLOB.CELLRATE * excess)	//recharge with what we can
-				add_load(excess)		// so draw what we can from the grid
-				if(is_ground_level(z))
+			if((cell.charge / cell_rate + excess) >= lastused_total)		// can we draw enough from cell+grid to cover last usage?
+				cell.charge = min(cell.maxcharge, cell.charge + cell_rate * excess)	//recharge with what we can
+				if(net && excess)
+					net.load += excess		// so draw what we can from the grid
+				if(ground_z && excess)
 					GLOB.round_statistics.apc_input_ground += excess * 2 // avail is in watts, 1 avail for 1 tick is 2 watt-seconds = 2 joules
 #ifdef POWERDEBUG
-				total_charge_added_chargescale += excess * GLOB.CELLRATE
+				total_charge_added_chargescale += excess * cell_rate
 				total_charge_added_availscale += excess
 #endif
 				charging = APC_NOT_CHARGING
@@ -498,28 +505,37 @@
 		else if(longtermpower > -10)
 			longtermpower -= 2
 
-		if(cell.charge <= 0)					// zero charge, turn all off
+		var/cell_charge = cell.charge
+		if(cell_charge <= 0)					// zero charge, turn all off
 			equipment = autoset(equipment, 0)
 			lighting = autoset(lighting, 0)
 			environ = autoset(environ, 0)
-			area.poweralert(0, src)
-		else if(cell.percent() < 15 && longtermpower < 0)	// <15%, turn off lighting & equipment
+			if(local_area.poweralm != 0)
+				local_area.poweralert(0, src)
+		else if(longtermpower < 0 && cell.maxcharge > 0 && (cell_charge * 100 < cell.maxcharge * 15))	// <15%, turn off lighting & equipment
 			equipment = autoset(equipment, 2)
 			lighting = autoset(lighting, 2)
-			environ = autoset(environ, 1)
-			area.poweralert(0, src)
-		else if(cell.percent() < 30 && longtermpower < 0)			// <30%, turn off lighting
-			equipment = autoset(equipment, 1)
+			if(environ == 1)
+				environ = 3
+			if(local_area.poweralm != 0)
+				local_area.poweralert(0, src)
+		else if(longtermpower < 0 && cell.maxcharge > 0 && (cell_charge * 100 < cell.maxcharge * 30))	// <30%, turn off lighting
+			if(equipment == 1)
+				equipment = 3
 			lighting = autoset(lighting, 2)
-			environ = autoset(environ, 1)
-			area.poweralert(0, src)
+			if(environ == 1)
+				environ = 3
+			if(local_area.poweralm != 0)
+				local_area.poweralert(0, src)
 		else									// otherwise all can be on
-			equipment = autoset(equipment, 1)
-			lighting = autoset(lighting, 1)
-			environ = autoset(environ, 1)
-			area.poweralert(1, src)
-			if(cell.percent() > 75)
-				area.poweralert(1, src)
+			if(equipment == 1)
+				equipment = 3
+			if(lighting == 1)
+				lighting = 3
+			if(environ == 1)
+				environ = 3
+			if(local_area.poweralm != 1)
+				local_area.poweralert(1, src)
 
 	else // no cell, switch everything off
 		charging = APC_NOT_CHARGING
@@ -527,7 +543,8 @@
 		equipment = autoset(equipment, 0)
 		lighting = autoset(lighting, 0)
 		environ = autoset(environ, 0)
-		area.poweralert(0, src)
+		if(local_area.poweralm != 0)
+			local_area.poweralert(0, src)
 
 	// update icon & area power if anything changed
 	if(last_lt != lighting || last_eq != equipment || last_en != environ)
@@ -540,24 +557,33 @@
 		return
 	if(!area.requires_power)
 		return
-	if(!cell || shorted)
+	var/obj/item/cell/local_cell = cell
+	if(!local_cell || shorted)
+		return
+
+	var/cell_max = local_cell.maxcharge
+	if(chargemode && charging == APC_FULLY_CHARGED && local_cell.charge >= cell_max)
+		if(local_cell.charge > cell_max)
+			local_cell.charge = cell_max
 		return
 
 	var/last_ch = charging
 	var/excess = last_power_excess
+	var/charge_level = GLOB.CHARGELEVEL
 
 	// now trickle-charge the cell
 	if(chargemode && charging == APC_CHARGING && operating)
 		if(excess > 0)		// check to make sure we have enough to charge
+			var/cell_rate = GLOB.CELLRATE
 			// Max charge is capped to % per second constant
-			var/ch = min(excess*GLOB.CELLRATE, cell.maxcharge*GLOB.CHARGELEVEL)
-			add_load(ch/GLOB.CELLRATE) // Removes the power we're taking from the grid
-			cell.give(ch) // actually recharge the cell
+			var/ch = min(excess * cell_rate, cell_max * charge_level)
+			add_load(ch / cell_rate) // Removes the power we're taking from the grid
+			local_cell.give(ch) // actually recharge the cell
 			if(is_ground_level(z))
-				GLOB.round_statistics.apc_input_ground += ch * 2 / GLOB.CELLRATE // avail is in watts, 1 avail for 1 tick is 2 watt-seconds = 2 joules
+				GLOB.round_statistics.apc_input_ground += ch * 2 / cell_rate // avail is in watts, 1 avail for 1 tick is 2 watt-seconds = 2 joules
 #ifdef POWERDEBUG
 			total_charge_added_chargescale += ch
-			total_charge_added_availscale += ch / GLOB.CELLRATE
+			total_charge_added_availscale += ch / cell_rate
 #endif
 
 		else
@@ -565,19 +591,18 @@
 			chargecount = 0
 
 	// show cell as fully charged if so
-	if(cell.charge >= cell.maxcharge)
-		cell.charge = cell.maxcharge
+	if(local_cell.charge >= cell_max)
+		local_cell.charge = cell_max
 		charging = APC_FULLY_CHARGED
 
 	if(chargemode)
 		if(!charging)
-			if(excess > cell.maxcharge * GLOB.CHARGELEVEL)
+			if(excess > cell_max * charge_level)
 				chargecount++
 			else
 				chargecount = 0
 
 			if(chargecount == 10)
-
 				chargecount = 0
 				charging = APC_CHARGING
 

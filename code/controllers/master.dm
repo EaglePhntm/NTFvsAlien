@@ -808,32 +808,34 @@ GLOBAL_VAR(runtimes_restarting_mc)
 // This is what decides if something should run.
 /datum/controller/master/proc/CheckQueue(list/subsystemstocheck)
 	. = 0 //so the mc knows if we runtimed
+#ifdef MC_DEBUG_BOOT
 	if(iteration < 3)
 		log_world("MC: entering CheckQueue() on MC iteration [iteration], subsystemstocheck = [json_encode(subsystemstocheck)]")
+#endif
 	//we create our variables outside of the loops to save on overhead
-	var/datum/controller/subsystem/SS
 	var/SS_flags
+	var/time = world.time
 
-	for (var/thing in subsystemstocheck)
-		if(iteration < 3)
-			log_world("MC: CheckQueue() considering whether to enqueue [logdetails(thing)] on MC iteration [iteration]")
-		if (!thing)
-			subsystemstocheck -= thing
-		SS = thing
+	for (var/datum/controller/subsystem/SS as anything in subsystemstocheck)
+		if (!SS)
+			subsystemstocheck -= SS
+			continue
+		if (SS.next_fire > time)
+			continue
 		if (SS.state != SS_IDLE)
 			continue
 		if (SS.can_fire <= 0)
-			continue
-		if (SS.next_fire > world.time)
 			continue
 		SS_flags = SS.flags
 		if (SS_flags & SS_NO_FIRE)
 			subsystemstocheck -= SS
 			continue
-		if ((SS_flags & (SS_TICKER|SS_KEEP_TIMING)) == SS_KEEP_TIMING && SS.last_fire + (SS.wait * 0.75) > world.time)
+		if ((SS_flags & (SS_TICKER|SS_KEEP_TIMING)) == SS_KEEP_TIMING && SS.last_fire + (SS.wait * 0.75) > time)
 			continue
+#ifdef MC_DEBUG_BOOT
 		if(iteration < 3)
 			log_world("MC: CheckQueue() about to enqueue [logdetails(SS)] on MC iteration [iteration]")
+#endif
 		SS.enqueue()
 	. = 1
 
@@ -842,8 +844,10 @@ GLOBAL_VAR(runtimes_restarting_mc)
 /// Returns 0 if runtimed, a negitive number for logic errors, and a positive number if the operation completed without errors
 /datum/controller/master/proc/RunQueue()
 	. = 0
+#ifdef MC_DEBUG_BOOT
 	if(iteration < 3)
 		log_world("MC: entering RunQueue() on MC iteration [iteration]")
+#endif
 	var/datum/controller/subsystem/queue_node
 	var/queue_node_flags
 	var/queue_node_priority
@@ -855,18 +859,19 @@ GLOBAL_VAR(runtimes_restarting_mc)
 	var/ran = TRUE //this is right
 	var/bg_calc //have we swtiched current_tick_budget to background mode yet?
 	var/tick_usage
+	var/cur_tick_usage = TICK_USAGE
+	var/time = world.time
+	var/tick_lag = world.tick_lag
 
 	//keep running while we have stuff to run and we haven't gone over a tick
 	//	this is so subsystems paused eariler can use tick time that later subsystems never used
-	while (ran && queue_head && TICK_USAGE < TICK_LIMIT_MC)
+	while (ran && queue_head && cur_tick_usage < TICK_LIMIT_MC)
 		ran = FALSE
 		bg_calc = FALSE
 		current_tick_budget = queue_priority_count
 		queue_node = queue_head
-		if(iteration < 3)
-			log_world("MC: RunQueue() starting queue at [logdetails(queue_node)], MC iteration = [iteration].")
 		while (queue_node)
-			if (ran && TICK_USAGE > TICK_LIMIT_RUNNING)
+			if (ran && cur_tick_usage > TICK_LIMIT_RUNNING)
 				break
 
 			queue_node_flags = queue_node.flags
@@ -888,7 +893,7 @@ GLOBAL_VAR(runtimes_restarting_mc)
 				current_tick_budget = queue_priority_count //this won't even be right, but is the best we have.
 				bg_calc = FALSE
 
-			tick_remaining = TICK_LIMIT_RUNNING - TICK_USAGE
+			tick_remaining = TICK_LIMIT_RUNNING - cur_tick_usage
 
 			if (queue_node_priority >= 0 && current_tick_budget > 0 && current_tick_budget >= queue_node_priority)
 				//Give the subsystem a precentage of the remaining tick based on the remaining priority
@@ -902,7 +907,7 @@ GLOBAL_VAR(runtimes_restarting_mc)
 
 			tick_precentage = max(tick_precentage*0.5, tick_precentage-queue_node.tick_overrun)
 
-			current_ticklimit = round(TICK_USAGE + tick_precentage)
+			current_ticklimit = round(cur_tick_usage + tick_precentage)
 
 			ran = TRUE
 
@@ -914,19 +919,16 @@ GLOBAL_VAR(runtimes_restarting_mc)
 			if(queue_node.profiler_focused)
 				world.Profile(PROFILE_START)
 
-			tick_usage = TICK_USAGE
-			if(iteration < 3)
-				log_world("MC: RunQueue() About to ignite [logdetails(queue_node)], tick_usage = [tick_usage], MC iteration = [iteration].")
-			var/state = queue_node.ignite(queue_node_paused)
-			tick_usage = TICK_USAGE - tick_usage
-			if(iteration < 3)
-				log_world("MC: RunQueue() Just ignited [logdetails(queue_node)], tick_usage = [tick_usage], MC iteration = [iteration].")
+			var/state = queue_node.ignite(queue_node_paused, cur_tick_usage)
+			var/after_tick_usage = TICK_USAGE
+			tick_usage = after_tick_usage - cur_tick_usage
+			cur_tick_usage = after_tick_usage
 
 			if(use_rolling_usage)
 				queue_node.prune_rolling_usage()
 				// Rolling usage is an unrolled list that we know the order off
 				// OPTIMIZATION POSTING
-				queue_node.rolling_usage += list(DS2TICKS(world.time), tick_usage)
+				queue_node.rolling_usage += list(DS2TICKS(time), tick_usage)
 
 			if(queue_node.profiler_focused)
 				world.Profile(PROFILE_STOP)
@@ -939,8 +941,6 @@ GLOBAL_VAR(runtimes_restarting_mc)
 			if (tick_usage < 0)
 				tick_usage = 0
 			queue_node.tick_overrun = max(0, MC_AVG_FAST_UP_SLOW_DOWN(queue_node.tick_overrun, tick_usage-tick_precentage))
-			if(iteration < 3)
-				log_world("MC: RunQueue() Setting new tick overrun of [logdetails(queue_node)] to [queue_node.tick_overrun], MC iteration = [iteration].")
 			queue_node.state = state
 
 			if (state == SS_PAUSED)
@@ -963,17 +963,17 @@ GLOBAL_VAR(runtimes_restarting_mc)
 			else
 				queue_priority_count -= queue_node_priority
 
-			queue_node.last_fire = world.time
+			queue_node.last_fire = time
 			queue_node.times_fired++
 
 			if (queue_node_flags & SS_TICKER)
-				queue_node.next_fire = world.time + (world.tick_lag * queue_node.wait)
+				queue_node.next_fire = time + (tick_lag * queue_node.wait)
 			else if (queue_node_flags & SS_POST_FIRE_TIMING)
-				queue_node.next_fire = world.time + queue_node.wait + (world.tick_lag * (queue_node.tick_overrun/100))
+				queue_node.next_fire = time + queue_node.wait + (tick_lag * (queue_node.tick_overrun/100))
 			else if (queue_node_flags & SS_KEEP_TIMING)
 				queue_node.next_fire += queue_node.wait
 			else
-				queue_node.next_fire = queue_node.queued_time + queue_node.wait + (world.tick_lag * (queue_node.tick_overrun/100))
+				queue_node.next_fire = queue_node.queued_time + queue_node.wait + (tick_lag * (queue_node.tick_overrun/100))
 
 			queue_node.queued_time = 0
 
@@ -981,12 +981,6 @@ GLOBAL_VAR(runtimes_restarting_mc)
 			queue_node.dequeue()
 
 			queue_node = queue_node.queue_next
-			if(iteration < 3)
-				log_world("MC: RunQueue() completed processing a subsystem, queued [logdetails(queue_node)], MC iteration = [iteration].")
-		if(iteration < 3)
-			log_world("MC: RunQueue() exited inner loop, queue_node = [logdetails(queue_node)], MC iteration = [iteration].")
-	if(iteration < 3)
-		log_world("MC: RunQueue() exited outer loop, ran = [ran], queue_head = [logdetails(queue_head)], tick_usage = [TICK_USAGE], MC iteration = [iteration].")
 	if (. == 0)
 		. = 1
 
