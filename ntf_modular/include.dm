@@ -325,7 +325,6 @@
 #include "code\modules\mob\living\carbon\xenomorph\castes\reaper\reaper.dm"
 #include "code\modules\mob\living\carbon\xenomorph\castes\reaper\reaper_effects.dm"
 #include "code\modules\mob\living\carbon\xenomorph\castes\reaper\reaper_revival.dm"
-#include "code\modules\mob\living\carbon\xenomorph\castes\reaper\tests\reaper_tests.dm"
 #include "code\modules\mob\living\carbon\xenomorph\castes\shrike\abilities_shrike.dm"
 #include "code\modules\mob\living\carbon\xenomorph\facehuggers.dm"
 #include "code\modules\mob\living\carbon\xenomorph\hive_datum.dm"
