@@ -8,8 +8,8 @@
 	icon = 'icons/Xeno/Effects.dmi'
 	icon_state = "nest"
 	hit_sound = SFX_ALIEN_RESIN_BREAK
-	buckling_y = 6
-	buckling_x = 0
+	buckling_z = 6
+	buckling_w = 0
 	buildstacktype = null //can't be disassembled and doesn't drop anything when destroyed
 	resistance_flags = UNACIDABLE|XENO_DAMAGEABLE
 	obj_flags = parent_type::obj_flags|PROJ_IGNORE_DENSITY

@@ -12,9 +12,11 @@
 	use_state_flags = ABILITY_KEYBIND_USE_ABILITY
 	cooldown_duration = 15 SECONDS
 	ability_cost = 0
-	target_flags = ABILITY_MOB_TARGET
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
+	target_flags = ABILITY_HUMAN_TARGET
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_DRAIN,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_DRAIN_SELECT,
 	)
 	/// The multiplier to determine how much max health to heal when using Drain on a dead human.
 	var/dead_multiplier = 2.2
@@ -64,9 +66,9 @@
 		if(!do_after(xeno_owner, GORGER_DRAIN_DELAY, IGNORE_HELD_ITEM, target_human))
 			break
 		xeno_owner.do_attack_animation(target_human, ATTACK_EFFECT_REDSTAB);
-		xeno_owner.visible_message(target_human, span_danger("[xeno_owner] stabs its tail into [target_human]!"));
-		playsound(target_human, SFX_ALIEN_CLAW_FLESH, 25, TRUE);
-		target_human.emote("scream");
+		xeno_owner.visible_message(target_human, span_danger("[xeno_owner] stabs its tail into [target_human]!"))
+		playsound(target_human, SFX_ALIEN_CLAW_FLESH, 25, TRUE, MEDIUM_SOUND_RANGE)
+		target_human.emote("scream")
 		target_human.apply_damage(damage = 4, damagetype = BRUTE, def_zone = BODY_ZONE_HEAD, blocked = 0, sharp = TRUE, edge = FALSE, updating_health = TRUE, attacker = owner)
 		var/drain_healing = GORGER_DRAIN_HEAL
 		HEAL_XENO_DAMAGE(xeno_owner, drain_healing, TRUE)
@@ -96,9 +98,11 @@
 	//When used on self, drains blood continuosly, slows you down and reduces damage taken, while restoring health over time.
 	cooldown_duration = 2 SECONDS
 	ability_cost = 20
-	target_flags = ABILITY_MOB_TARGET
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
+	target_flags = ABILITY_XENO_TARGET
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_TRANSFUSION,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_TRANSFUSION_SELECT,
 	)
 	/// The percentage of the target's maximum health to heal by.
 	var/heal_percentage = GORGER_TRANSFUSION_HEAL
@@ -127,14 +131,6 @@
 		if(!silent)
 			to_chat(owner, span_notice("We can only help living sisters."))
 		return FALSE
-	target_health = target_xeno.health
-	var/datum/beam/transfuse_beam = owner.beam(target_xeno, icon_state= "lichbeam", beam_type = /obj/effect/ebeam/essence_link)
-	transfuse_beam.visuals.alpha = 127
-	if(!do_after(owner, 1 SECONDS, IGNORE_TARGET_LOC_CHANGE, target_xeno, BUSY_ICON_FRIENDLY, BUSY_ICON_MEDICAL, extra_checks = CALLBACK(src, PROC_REF(extra_health_check), target_xeno)))
-		QDEL_NULL(transfuse_beam)
-		return FALSE
-	QDEL_NULL(transfuse_beam)
-	return TRUE
 
 ///An extra check for the do_mob in can_use_ability. If the target isn't immobile and has lost health, the ability is cancelled. The ability is also cancelled if the target is knocked into crit DURING the do_mob.
 /datum/action/ability/activable/xeno/transfusion/proc/extra_health_check(mob/living/target)
@@ -145,6 +141,13 @@
 
 /datum/action/ability/activable/xeno/transfusion/use_ability(atom/target)
 	var/mob/living/carbon/xenomorph/target_xeno = target
+	target_health = target_xeno.health
+	var/datum/beam/transfuse_beam = owner.beam(target_xeno, icon_state = "lichbeam", beam_type = /obj/effect/ebeam/essence_link, override_origin_pixel_x = 0, override_target_pixel_x = 0, alpha = 127)
+	if(!do_after(owner, 1 SECONDS, IGNORE_TARGET_LOC_CHANGE, target_xeno, BUSY_ICON_FRIENDLY, BUSY_ICON_MEDICAL, extra_checks = CALLBACK(src, PROC_REF(extra_health_check), target_xeno)))
+		QDEL_NULL(transfuse_beam)
+		return
+	QDEL_NULL(transfuse_beam)
+
 	var/heal_amount = target_xeno.maxHealth * heal_percentage
 	HEAL_XENO_DAMAGE(target_xeno, heal_amount, FALSE)
 	if(owner.client)
@@ -194,7 +197,7 @@
 	add_cooldown()
 	succeed_activate()
 
-	playsound(xeno_owner.loc, 'sound/effects/bang.ogg', 25, 0)
+	playsound(xeno_owner.loc, 'sound/effects/bang.ogg', 25, 0, MEDIUM_SOUND_RANGE)
 	xeno_owner.visible_message(span_xenodanger("[xeno_owner] smashes her fists into the ground!"), \
 	span_xenodanger("We smash our fists into the ground!"))
 
@@ -223,13 +226,13 @@
 			M.take_overall_damage(20, BRUTE, MELEE, updating_health = TRUE, max_limbs = 3)
 			to_chat(M, span_userdanger("[xeno_owner] slams her fists into you, crushing you to the ground!"))
 			M.adjust_stagger(2 SECONDS)
-			M.adjust_slowdown(3)
+			M.slowdown(3)
 			shake_camera(M, 3, 3)
 		else if(distance <= 1) //marines will only be staggerslowed if they're one tile away from you
 			shake_camera(M, 2, 2)
 			to_chat(M, span_userdanger("Blood shatters the ground around you!"))
 			M.adjust_stagger(2 SECONDS)
-			M.adjust_slowdown(3)
+			M.slowdown(3)
 
 ///Stops particle spawning, then gives existing particles time to fade out before deleting them.
 /datum/action/ability/activable/xeno/oppose/proc/stop_particles(obj/effect/abstract/particle_holder/aoe_particles)
@@ -250,9 +253,11 @@
 	cooldown_duration = 50 SECONDS
 	ability_cost = 0
 	use_state_flags = ABILITY_USE_LYING
-	target_flags = ABILITY_MOB_TARGET
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
+	target_flags = ABILITY_XENO_TARGET
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_PSYCHIC_LINK,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_PSYCHIC_LINK_SELECT,
 	)
 	/// The psychic link status effect, if any.
 	var/datum/status_effect/xeno_psychic_link/psychic_link_status_effect

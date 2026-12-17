@@ -91,10 +91,17 @@
 
 //for colony fall etc
 /datum/job/survivor/admin
-	title = "Local Colony Administrator"
+	title = "Colony Administrator"
 	access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_MEDICAL, ACCESS_CIVILIAN_RESEARCH, ACCESS_CIVILIAN_ENGINEERING, ACCESS_CIVILIAN_LOGISTICS, ACCESS_MARINE_BRIG, ACCESS_ICC_SECURITY, ACCESS_ICC_CARGO)
 	minimal_access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_MEDICAL, ACCESS_CIVILIAN_RESEARCH, ACCESS_CIVILIAN_ENGINEERING, ACCESS_CIVILIAN_LOGISTICS, ACCESS_MARINE_BRIG, ACCESS_ICC_SECURITY, ACCESS_ICC_CARGO)
 	paygrade = "CM6"
 	comm_title = "ADMN"
 	total_positions = 1
 	outfit = /datum/outfit/job/survivor/administrator
+
+/datum/job/survivor/admin/get_spawn_message_information(mob/M)
+	. = ..()
+	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
+	. += {"Your job is to manage the colony, colony wages and colony announcements, call in the CM or otherwise if needed., \
+	...Or you can sell off the colony to some faction and bail out filthy rich off world and escape this place,
+	possibilities are endless."}

@@ -9,7 +9,7 @@
 
 /obj/item/reagent_containers/food/drinks/cans/attack_self(mob/user as mob)
 	if(canopened == FALSE)
-		playsound(src,'sound/effects/canopen.ogg', 15, 1)
+		playsound(src,'sound/effects/canopen.ogg', 15, 1, SHORT_SOUND_RANGE)
 		to_chat(user, span_notice("You open the drink with [pick("an audible", "a satisfying")] pop!"))
 		canopened = TRUE
 		ENABLE_BITFIELD(reagents.reagent_flags, OPENCONTAINER_NOUNIT)
@@ -28,28 +28,28 @@
 //DRINKS
 
 /obj/item/reagent_containers/food/drinks/cans/cola
-	name = "\improper NT Cola"
+	name = "\improper TraCola"
 	desc = "A can of artificial flavors, sweeteners, and coloring, at least it's carbonated. Canned by Ninetails."
 	icon_state = "tgm_cola"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/space_cola = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/waterbottle
-	name = "\improper Ninetails bottled spring water"
-	desc = "Overpriced 'Spring' water. Bottled by Ninetails."
+	name = "\improper TransCo bottled spring water"
+	desc = "Overpriced 'Spring' water. Bottled by TransCo. This does not come from a spring and you know it."
 	icon_state = "bottled_water"
 	center_of_mass = list("x"=15, "y"=8)
 	list_reagents = list(/datum/reagent/water = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/beer
-	name = "can of beer"
+	name = "can of synth-beer"
 	desc = "Beer. You've dialed in your target. Time to fire for effect."
 	icon_state = "beercan"
 	center_of_mass = list("x"=16, "y"=12)
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/ale
-	name = "can of ale"
+	name = "can of synth-ale"
 	desc = "Beer's misunderstood cousin."
 	icon_state = "alecan"
 	worn_icon_state = "beer"
@@ -57,8 +57,8 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/ale = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/space_mountain_wind
-	name = "\improper Space Mountain Wind"
-	desc = "Blows right through you like a space wind."
+	name = "\improper Mountain Wind"
+	desc = "Blows right through you like a wind."
 	icon_state = "space_mountain_wind"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/spacemountainwind = 30)
@@ -85,28 +85,28 @@
 	list_reagents = list(/datum/reagent/consumable/space_cola = 15, /datum/reagent/consumable/orangejuice = 15)
 
 /obj/item/reagent_containers/food/drinks/cans/space_up
-	name = "\improper Space-Up"
-	desc = "Tastes like a hull breach in your mouth."
+	name = "\improper Clone-Up"
+	desc = "Tastes like biomass juice in your mouth."
 	icon_state = "space-up"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/space_up = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/lemon_lime
-	name = "lemon-lime"
-	desc = "You wanted ORANGE. It gave you Lemon Lime."
+	name = "\improper Lemon-Lime"
+	desc = "You wanted ORANGE. It gave you synthetic Lemon Lime."
 	icon_state = "lemon-lime"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/lemon_lime = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/iced_tea
-	name = "iced tea can"
+	name = "\improper Iced Synth-Tea Can"
 	desc = "Just like the squad redneck's grandmother used to buy."
 	icon_state = "ice_tea_can"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/ = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/grape_juice
-	name = "grape juice"
+	name = "syn-grape juice"
 	desc = "A can of probably not grape juice."
 	icon_state = "purple_can"
 	center_of_mass = list("x"=16, "y"=10)
@@ -127,29 +127,29 @@
 	list_reagents = list(/datum/reagent/consumable/sodawater = 50)
 
 /obj/item/reagent_containers/food/drinks/cans/souto
-	name = "\improper Souto Classic"
-	desc = "The can boldly proclaims it to be tangerine flavored. You can't help but think that's a lie. Canned in Havana."
+	name = "\improper Fizu Classic"
+	desc = "The can boldly proclaims it to be tangerine flavored. You can't help but think that's a lie. Canned in New Havana."
 	icon_state = "souto_classic"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/suoto = 50)
 
 /obj/item/reagent_containers/food/drinks/cans/souto/diet
-	name = "\improper Diet Souto"
-	desc = "Now with 0% fruit juice! Canned in Havana"
+	name = "\improper Diet Fizu"
+	desc = "Now with 0% fruit juice! Canned in New Havana"
 	icon_state = "souto_diet_classic"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/suoto = 25, /datum/reagent/water = 25)
 
 /obj/item/reagent_containers/food/drinks/cans/souto/cherry
-	name = "\improper Cherry Souto"
-	desc = "Now with more artificial flavors! Canned in Havana"
+	name = "\improper Cherry Fizu"
+	desc = "Now with more artificial flavors! Canned in New Havana"
 	icon_state = "souto_cherry"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/suoto/cherry = 50)
 
 /obj/item/reagent_containers/food/drinks/cans/souto/cherry/diet
-	name = "\improper Diet Cherry Souto"
-	desc = "It's neither diet nor cherry flavored. Canned in Havanna."
+	name = "\improper Diet Cherry Fizu"
+	desc = "It's neither diet nor cherry flavored. Canned in New Havana."
 	icon_state = "souto_diet_cherry"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/suoto/cherry = 25, /datum/reagent/consumable/ethanol = 25)
@@ -162,29 +162,29 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/nt_beer = 50)
 
 /obj/item/reagent_containers/food/drinks/cans/souto/lime
-	name = "\improper Lime Souto"
-	desc = "It's not bad. It's not good either, but it's not bad. Canned in Havana."
+	name = "\improper Lime Fizu"
+	desc = "It's not bad. It's not good either, but it's not bad. Canned in New Havana."
 	icon_state = "souto_lime"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/lemon_lime = 50)
 
 /obj/item/reagent_containers/food/drinks/cans/souto/lime/diet
-	name = "\improper Diet Lime Souto"
-	desc = "Ten kinds of acid, two cups of fake sugar, almost a full tank of carbon dioxide, and about 210 kPs all crammed into an aluminum can. What's not to love? Canned in Havana."
+	name = "\improper Diet Lime Fizu"
+	desc = "Ten kinds of acid, two cups of fake sugar, almost a full tank of carbon dioxide, and about 210 kPs all crammed into an aluminum can. What's not to love? Canned in New Havana."
 	icon_state = "souto_diet_lime"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/lemon_lime = 25, /datum/reagent/water = 25)
 
 /obj/item/reagent_containers/food/drinks/cans/souto/grape
-	name = "\improper Grape Souto"
-	desc = "An old standby for soda flavors. This, however, tastes like grape flavored cough syrup. Canned in Havana."
+	name = "\improper Grape Fizu"
+	desc = "An old standby for soda flavors. This, however, tastes like grape flavored cough syrup. Canned in New Havana."
 	icon_state = "souto_grape"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/grapejuice = 50)
 
 /obj/item/reagent_containers/food/drinks/cans/souto/grape/diet
-	name = "\improper Diet Grape Souto"
-	desc = "You're fairly certain that this is just grape cough syrup and carbonated water. Canned in Havana."
+	name = "\improper Diet Grape Fizu"
+	desc = "You're fairly certain that this is just grape cough syrup and carbonated water. Canned in New Havana."
 	icon_state = "souto_diet_grape"
 	center_of_mass = list("x"=16, "y"=10)
 	list_reagents = list(/datum/reagent/consumable/grapejuice = 25, /datum/reagent/water = 25)

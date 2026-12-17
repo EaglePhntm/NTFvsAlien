@@ -318,7 +318,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 				return
 	if(!can_be_inserted(attacking_item, user))
 		if(user.s_active != src) //this would close the open storage otherwise
-			open(user)
+			INVOKE_ASYNC(src, PROC_REF(open), user)
 		return FALSE
 	INVOKE_ASYNC(src, PROC_REF(handle_item_insertion), attacking_item, FALSE, user)
 	return COMPONENT_NO_AFTERATTACK
@@ -338,7 +338,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			item_to_attack = parent.contents[length(parent.contents)]
 			INVOKE_ASYNC(item_to_attack, TYPE_PROC_REF(/atom/movable, attack_hand), user)
 			return COMPONENT_NO_ATTACK_HAND
-		else if(open(user))
+		else if(can_open(user))
+			INVOKE_ASYNC(src, PROC_REF(open), user)
 			return COMPONENT_NO_ATTACK_HAND
 	for(var/mob/M AS in content_watchers)
 		close(M)
@@ -374,8 +375,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	//todo: Else where in this datum it just checks ishuman, but it should really just check for dextrous
 	if(isliving(user) && !user.dextrous) //bad xeno.
 		return
-	if(parent.Adjacent(user))
-		open(user)
+	if(parent.Adjacent(user) && can_open(user))
+		INVOKE_ASYNC(src, PROC_REF(open), user)
 
 /**
  * Called when you ctrl + left click on parent
@@ -387,8 +388,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		INVOKE_ASYNC(src, PROC_REF(attempt_draw_object), user, TRUE)
 
 /datum/storage/proc/on_attack_ghost(datum/source, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
-	open(user)
+	SIGNAL_HANDLER
+	if(!can_open(user))
+		return
+	INVOKE_ASYNC(src, PROC_REF(open), user)
 
 ///Signal handler for when you click drag parent to something (usually ourselves or an inventory slot)
 /datum/storage/proc/on_mousedrop_onto(datum/source, obj/over_object as obj, mob/user)
@@ -396,8 +399,11 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(!ishuman(user))
 		return COMPONENT_NO_MOUSEDROP
 
-	if(over_object == user && parent.Adjacent(user)) // this must come before the screen objects only block
-		open(user)
+	if(user.lying_angle)
+		return COMPONENT_NO_MOUSEDROP
+
+	if(over_object == user && parent.Adjacent(user) && can_open(user)) // this must come before the screen objects only block
+		INVOKE_ASYNC(src, PROC_REF(open), user)
 		return COMPONENT_NO_MOUSEDROP
 
 	if(!istype(over_object, /atom/movable/screen))
@@ -413,7 +419,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(user.restrained() || user.stat)
 		return COMPONENT_NO_MOUSEDROP
 
-	put_storage_in_hand(source, over_object, user)
+	INVOKE_ASYNC(src, PROC_REF(put_storage_in_hand), source, over_object, user)
 	return COMPONENT_NO_MOUSEDROP
 
 ///Wrapper that puts the storage into our chosen hand
@@ -506,14 +512,13 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///Hides our inventory from user, sets s_active to null and removes user from content_watchers
 /datum/storage/proc/hide_from(mob/user)
-	if(!user.client)
-		return
-	user.client.screen -= src.boxes
-	user.client.screen -= storage_start
-	user.client.screen -= storage_continue
-	user.client.screen -= storage_end
-	user.client.screen -= src.closer
-	user.client.screen -= parent.contents
+	if(user.client)
+		user.client.screen -= src.boxes
+		user.client.screen -= storage_start
+		user.client.screen -= storage_continue
+		user.client.screen -= storage_end
+		user.client.screen -= src.closer
+		user.client.screen -= parent.contents
 	if(user.s_active == src)
 		user.s_active = null
 	content_watchers -= user
@@ -528,6 +533,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		lookers |= content_watcher_mob
 	return lookers
 
+///Any special behavior checks to see if we can open
+/datum/storage/proc/can_open(mob/user)
+	return TRUE
+
 ///Opens our storage, closes the storage if we are s_active
 /datum/storage/proc/open(mob/user)
 	if(!opened || hud_dirty)
@@ -541,8 +550,18 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		return TRUE
 	if(user.s_active) //We can only have 1 active storage at once
 		user.s_active.close(user)
+	orient2hud()
+	opened = TRUE
 	show_to(user)
 	return TRUE
+
+/datum/storage/proc/refresh_views()
+	var/list/lookers = can_see_content()
+	if(!length(lookers))
+		return
+	orient2hud()
+	for(var/mob/looker AS in lookers)
+		show_to(looker)
 
 ///Closes our storage
 /datum/storage/proc/close(mob/user)
@@ -792,6 +811,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			hud_dirty = TRUE
 	else
 		hud_dirty = TRUE
+	refresh_views()
 	if(storage_slots)
 		item.mouse_opacity = 2 //not having to click the item's tiny sprite to take it out of the storage.
 	parent.update_icon()
@@ -823,6 +843,9 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 	if(!bypass_delay && !handle_access_delay(item, user))
 		return FALSE
+
+	if(item == holstered_item)
+		holstered_item = null
 
 	for(var/mob/M AS in can_see_content())
 		if(!M.client)
@@ -856,6 +879,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			hud_dirty = TRUE
 	else
 		hud_dirty = TRUE
+	refresh_views()
 
 	for(var/limited_type in storage_type_limits_max)
 		if(istype(item, limited_type))

@@ -200,10 +200,12 @@
 
 	ability_cost = 100
 	cooldown_duration = 20 SECONDS
-	target_flags = ABILITY_MOB_TARGET
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_OFFGUARD,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_OFFGUARD_SELECT,
 	)
+	target_flags = ABILITY_HUMAN_TARGET
 
 
 /datum/action/ability/activable/xeno/off_guard/can_use_ability(atom/A, silent = FALSE, override_flags)
@@ -272,8 +274,10 @@
 	ability_cost = 225
 	cooldown_duration = 45 SECONDS
 	target_flags = ABILITY_TURF_TARGET
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_SHATTERING_ROAR,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_SHATTERING_ROAR_SELECT,
 	)
 	/// Tracks victims to make sure we only hit them once
 	var/list/victims_hit = list()
@@ -337,7 +341,7 @@
 			carbon_victim.apply_damage(SHATTERING_ROAR_DAMAGE * severity, BRUTE, blocked = MELEE, attacker = owner)
 			carbon_victim.apply_damage(SHATTERING_ROAR_DAMAGE * severity, STAMINA, attacker = owner)
 			carbon_victim.adjust_stagger(6 SECONDS * severity)
-			carbon_victim.add_slowdown(6 * severity)
+			carbon_victim.slowdown(6 * severity)
 			shake_camera(carbon_victim, 3 * severity, 3 * severity)
 			carbon_victim.apply_effect(1 SECONDS, EFFECT_PARALYZE)
 			to_chat(carbon_victim, "You are smashed to the ground!")
@@ -481,7 +485,7 @@
 		else
 			particles_type = /particles/zero_form
 	particles = new(owner, particles_type)
-	beam = owner.loc.beam(targets[length(targets)], "plasmabeam", beam_type = /obj/effect/ebeam/zeroform)
+	beam = owner.loc.beam(targets[length(targets)], icon_state = "plasmabeam", beam_type = /obj/effect/ebeam/zeroform, override_origin_pixel_x = 0)
 	playsound(owner, 'sound/effects/alien/king_beam_charge.ogg', 80)
 	REMOVE_TRAIT(owner, TRAIT_STAGGER_RESISTANT, XENO_TRAIT)
 	ADD_TRAIT(owner, TRAIT_IMMOBILE, ZERO_FORM_BEAM_ABILITY_TRAIT)
@@ -638,7 +642,7 @@ GLOBAL_LIST_EMPTY(active_summons)
 	for(var/mob/living/carbon/xenomorph/sister AS in allxenos)
 		if(minions_only && sister.tier != XENO_TIER_MINION)
 			continue
-		if(sister.z != owner.z)
+		if(!can_summon(sister))
 			continue
 		sister.add_filter("summonoutline", 2, outline_filter(1, COLOR_VIOLET))
 
@@ -658,7 +662,7 @@ GLOBAL_LIST_EMPTY(active_summons)
 		if(minions_only && sister.tier != XENO_TIER_MINION)
 			continue
 		sister.remove_filter("summonoutline")
-		if(sister.z == owner.z)
+		if(can_summon(sister))
 			sister.forceMove(get_turf(xeno_owner))
 			sisters_teleported ++
 			if(flat_damage_multiplier)
@@ -672,6 +676,10 @@ GLOBAL_LIST_EMPTY(active_summons)
 
 	add_cooldown()
 	succeed_activate()
+
+/// Whether a xeno can be summoned by the king
+/datum/action/ability/xeno_action/psychic_summon/proc/can_summon(mob/living/carbon/xenomorph/sister)
+	return isturf(sister.loc) && is_on_connected_level(sister, owner)
 
 ///Sends a message to admins, prompting them if they want to cancel a psychic summon
 /datum/action/ability/xeno_action/psychic_summon/proc/request_admins()

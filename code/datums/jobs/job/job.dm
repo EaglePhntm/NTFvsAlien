@@ -74,7 +74,6 @@ GLOBAL_PROTECT(exp_specialmap)
 	///string; typepath for the icon that this job will show on the minimap
 	var/minimap_icon
 	var/list/shadow_languages = list()
-
 /datum/job/New()
 	if(outfit)
 		if(!ispath(outfit, /datum/outfit))

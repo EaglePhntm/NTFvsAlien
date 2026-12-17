@@ -20,8 +20,8 @@
 //target_flags
 #define ABILITY_TURF_TARGET (1 << 0) // ability targets turfs
 #define ABILITY_MOB_TARGET (1 << 1) // ability targets mobs
-#define ABILITY_XENO_TARGET (1 << 2) // ability targets Xenos
-#define ABILITY_HUMAN_TARGET (1 << 3) // ability targets Humans
+#define ABILITY_XENO_TARGET (1 << 2) // ability targets xenos only
+#define ABILITY_HUMAN_TARGET (1 << 3) // ability targets humans only
 
 #define ABILITY_KEYBIND_USE_ABILITY (1 << 0) // immediately activate even if selectable
 

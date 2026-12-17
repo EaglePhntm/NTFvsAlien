@@ -456,7 +456,7 @@
 		if("CM5")
 			. = size ? "CMT" : "CM Base Technician"
 		if("CM6")
-			. = size ? "ADMN" : "CM Colony Administrator"
+			. = size ? "ADMN" : "Colony Department Head"
 		if("KZ1")
 			. = size ? "JSGT" : "KN Junior Sergeant"
 		if("KZ2")

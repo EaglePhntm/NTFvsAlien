@@ -126,8 +126,8 @@
 		start = startturf
 	if(endturf)
 		end = endturf
-	var/dy = (32 * end.y + end.pixel_y) - (32 * start.y + start.pixel_y)
-	var/dx = (32 * end.x + end.pixel_x) - (32 * start.x + start.pixel_x)
+	var/dy = (ICON_SIZE_Y * end.y + end.pixel_y) - (ICON_SIZE_Y * start.y + start.pixel_y)
+	var/dx = (ICON_SIZE_X * end.x + end.pixel_x) - (ICON_SIZE_X * start.x + start.pixel_x)
 	if(!dy)
 		return (dx >= 0) ? 90 : 270
 	. = arctan(dx / dy)
@@ -136,6 +136,17 @@
 	else if(dx < 0)
 		. += 360
 
+/// Angle between two arbitrary points and horizontal line same as [/proc/Get_Angle].
+/proc/get_angle_raw(start_x, start_y, start_pixel_x, start_pixel_y, end_x, end_y, end_pixel_x, end_pixel_y)
+	var/dy = (ICON_SIZE_Y * end_y + end_pixel_y) - (ICON_SIZE_Y * start_y + start_pixel_y)
+	var/dx = (ICON_SIZE_X * end_x + end_pixel_x) - (ICON_SIZE_X * start_x + start_pixel_x)
+	if(!dy)
+		return (dx >= 0) ? 90 : 270
+	. = arctan(dx/dy)
+	if(dy < 0)
+		. += 180
+	else if(dx < 0)
+		. += 360
 
 /proc/Get_Pixel_Angle(dx, dy)//for getting the angle when animating something's pixel_x and pixel_y
 	var/da = (90 - ATAN2(dx, dy))
@@ -151,7 +162,7 @@
 	else //Exact pixel.
 		end_apx = ABS_COOR_OFFSET(end.x, x_offset)
 		end_apy = ABS_COOR_OFFSET(end.y, y_offset)
-	scatter = ( (rand(0, min(scatter, 45))) * (prob(50) ? 1 : -1) ) //Up to 45 degrees deviation to either side.
+	scatter = ( (rand(0, scatter)) * (prob(50) ? 1 : -1) ) //Up to 45 degrees deviation to either side.
 	. = round((90 - ATAN2(end_apx - ABS_COOR(start.x), end_apy - ABS_COOR(start.y))), 1) + scatter
 	if(. < 0)
 		. += 360
@@ -929,6 +940,15 @@ GLOBAL_LIST_INIT(wallitems, typecacheof(list(
 			continue
 		processing += A.contents
 		. += A
+
+///Flickers an overlay on an atom
+/atom/proc/flick_overlay_static(overlay_image, duration)
+	set waitfor = FALSE
+	if(!overlay_image)
+		return
+	add_overlay(overlay_image)
+	sleep(duration)
+	cut_overlay(overlay_image)
 
 /// Perform a shake on an atom, resets its position afterwards
 /atom/proc/Shake(pixelshiftx = 2, pixelshifty = 2, duration = 2.5 SECONDS, shake_interval = 0.02 SECONDS)

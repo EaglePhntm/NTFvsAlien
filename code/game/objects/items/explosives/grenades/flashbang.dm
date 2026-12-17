@@ -65,14 +65,14 @@
 /obj/item/explosive/grenade/flashbang/proc/base_effect(turf/T , mob/living/carbon/M, ear_safety)
 	if(M.flash_act())
 		M.apply_effects(stun = 4 SECONDS, paralyze = 2 SECONDS)
-	if(M.get_ear_damage() >= 15)
+	if(M.ear_damage >= 15)
 		to_chat(M, span_warning("Your ears start to ring badly!"))
 		if(!banglet)
-			if (prob(M.get_ear_damage() - 10 + 5))
+			if (prob(M.ear_damage - 10 + 5))
 				to_chat(M, span_warning("You can't hear anything!"))
 				M.disabilities |= DEAF
 	else
-		if(M.get_ear_damage() >= 5)
+		if(M.ear_damage >= 5)
 			to_chat(M, span_warning("Your ears start to ring!"))
 
 ///The effects applied to mobs in the inner_range
@@ -109,13 +109,13 @@
 	mp_only = FALSE
 
 /obj/item/explosive/grenade/flashbang/stun/base_effect(turf/T , mob/living/carbon/M, ear_safety)
-	if(M.get_ear_damage() >= 15)
+	if(M.ear_damage >= 15)
 		to_chat(M, span_warning("Your ears start to ring badly!"))
-		if(prob(M.get_ear_damage() - 15)) //You have to eat a lot of stun grenades to risk permanently deafening you
+		if(prob(M.ear_damage - 15)) //You have to eat a lot of stun grenades to risk permanently deafening you
 			to_chat(M, span_warning("You can't hear anything!"))
 			M.disabilities |= DEAF
 	else
-		if(M.get_ear_damage() >= 5)
+		if(M.ear_damage >= 5)
 			to_chat(M, span_warning("Your ears start to ring!"))
 
 /obj/item/explosive/grenade/flashbang/stun/inner_effect(turf/T , mob/living/carbon/M, ear_safety)
@@ -124,10 +124,10 @@
 
 	if(ear_safety > 0)
 		M.adjust_stagger(3 SECONDS)
-		M.add_slowdown(3)
+		M.slowdown(3)
 	else
 		M.adjust_stagger(6 SECONDS)
-		M.add_slowdown(6)
+		M.slowdown(6)
 		if((prob(14) || (M == src.loc && prob(70))))
 			M.adjust_ear_damage(rand(1, 10),15)
 		else
@@ -139,7 +139,7 @@
 
 	if(!ear_safety)
 		M.adjust_stagger(4 SECONDS)
-		M.add_slowdown(4)
+		M.slowdown(4)
 		M.adjust_ear_damage(rand(0, 3),8)
 
 /obj/item/explosive/grenade/flashbang/stun/max_range_effect(turf/T , mob/living/carbon/M, ear_safety)
@@ -148,5 +148,5 @@
 
 	if(!ear_safety)
 		M.adjust_stagger(2 SECONDS)
-		M.add_slowdown(2)
+		M.slowdown(2)
 		M.adjust_ear_damage(rand(0, 1),6)

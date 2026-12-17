@@ -1,10 +1,11 @@
-//Color variant defines
-#define SPEED_COLOR ""
+// Color variant defines.
+#define NORMAL_COLOR ""
 #define RESTING_COLOR "white"
 #define STICKY_COLOR "green"
 
 //Stat defines
-#define RESTING_BUFF 1.2
+#define RESTING_REGENERATION_MULTIPLIER 1.2
+#define RESTING_SUNDER_RECOV_MULTIPLIER 2
 #define SLOWDOWN_NORMAL 0
 #define SLOWDOWN_RESTING 0
 #define SLOWDOWN_STICKY 2
@@ -25,9 +26,11 @@
 
 	var/obj/alien/weeds/node/parent_node
 	///The color variant of the sprite
-	var/color_variant = SPEED_COLOR
-	///The healing buff when resting on this weed
-	var/resting_buff = 1
+	var/color_variant = NORMAL_COLOR
+	///The multiplier for health and plasma regeneration on this weed
+	var/regeneration_multiplier = 1
+	///The multiplier for sunder recovery on this weed
+	var/sunder_recov_multiplier = 1
 	///If these weeds are not destroyed but just swapped
 	var/swapped = FALSE
 	var/cross_slowdown = SLOWDOWN_NORMAL
@@ -47,7 +50,7 @@
 /obj/alien/weeds/Initialize(mapload, _hivenumber, obj/alien/weeds/node/node, swapped = FALSE)
 	. = ..()
 	if(!set_parent_node(node))
-		return
+		return INITIALIZE_HINT_QDEL
 
 	var/static/list/connections = list(
 		COMSIG_FIND_FOOTSTEP_SOUND = TYPE_PROC_REF(/atom/movable, footstep_override),
@@ -92,10 +95,13 @@
 				W.update_icon()
 
 ///Replaces src with a new weed type. New type is typecast for checks
-/obj/alien/weeds/proc/replace_weed(new_weed_type)
+/obj/alien/weeds/proc/replace_weed(new_weed_type, obj/alien/weeds/node/new_parent_node = parent_node)
 	if(!ispath(new_weed_type, /obj/alien/weeds))
 		qdel(src)
-	new new_weed_type(loc, hivenumber, parent_node)
+		return
+	swapped = TRUE
+	var/new_hivenumber = new_parent_node ? new_parent_node.hivenumber : hivenumber
+	new new_weed_type(loc, new_hivenumber, new_parent_node, TRUE)
 	qdel(src)
 
 /obj/alien/weeds/ex_act(severity)
@@ -134,13 +140,12 @@
 ///Set the parent_node to node
 /obj/alien/weeds/proc/set_parent_node(atom/node)
 	if(!istype(node))
-		if(!parent_node)
-			qdel(src)
 		return FALSE
 	if(parent_node)
 		UnregisterSignal(parent_node, COMSIG_QDELETING)
 	parent_node = node
 	color_variant = parent_node.color_variant
+	hivenumber = parent_node.hivenumber
 	RegisterSignal(parent_node, COMSIG_QDELETING, PROC_REF(clean_parent_node))
 	return TRUE
 
@@ -200,7 +205,8 @@
 	name = "resting weeds"
 	desc = "This looks almost comfortable."
 	color_variant = RESTING_COLOR
-	resting_buff = RESTING_BUFF
+	regeneration_multiplier = RESTING_REGENERATION_MULTIPLIER
+	sunder_recov_multiplier = RESTING_SUNDER_RECOV_MULTIPLIER
 	cross_slowdown = SLOWDOWN_RESTING
 
 // =================
@@ -384,6 +390,18 @@
 	weed_type = /obj/alien/weeds/resting
 	color_variant = RESTING_COLOR
 	node_icon = "weednodewhite"
-	resting_buff = RESTING_BUFF
+	regeneration_multiplier = RESTING_REGENERATION_MULTIPLIER
+	sunder_recov_multiplier = RESTING_SUNDER_RECOV_MULTIPLIER
 	ability_cost_mult = 2
 	cross_slowdown = SLOWDOWN_RESTING
+
+#undef NORMAL_COLOR
+#undef RESTING_COLOR
+#undef STICKY_COLOR
+
+#undef RESTING_REGENERATION_MULTIPLIER
+#undef RESTING_SUNDER_RECOV_MULTIPLIER
+
+#undef SLOWDOWN_NORMAL
+#undef SLOWDOWN_RESTING
+#undef SLOWDOWN_STICKY

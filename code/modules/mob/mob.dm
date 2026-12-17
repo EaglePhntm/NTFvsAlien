@@ -13,7 +13,7 @@
 	ghostize()
 	clear_fullscreens()
 	if(mind)
-		if(src == mind.current)
+		if(mind.current == src)
 			mind.current = null
 		mind = null
 	if(hud_used)
@@ -731,12 +731,14 @@
 		else
 			unset_interaction()
 	interactee = AM
+	SEND_SIGNAL(interactee, COMSIG_DATUM_INTERACT_SET, src)
 	interactee.on_set_interaction(src)
 
 
 /mob/proc/unset_interaction()
 	if(interactee)
 		interactee.on_unset_interaction(src)
+		SEND_SIGNAL(interactee, COMSIG_DATUM_INTERACT_UNSET, src)
 		interactee = null
 
 
@@ -781,7 +783,7 @@
 /// Adds this list to the output to the stat browser
 /mob/proc/get_status_tab_items()
 	. = list("") //we want to offset unique stuff from standard stuff
-	if(client && CONFIG_GET(flag/amia_whitelist_enabled) && !WHITELIST_CHECK(client))
+	if(client && CONFIG_GET(flag/usewhitelist) && !check_whitelist(client))
 		return
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MOB_GET_STATUS_TAB_ITEMS, src, .)
 	SEND_SIGNAL(src, COMSIG_MOB_GET_STATUS_TAB_ITEMS, .)

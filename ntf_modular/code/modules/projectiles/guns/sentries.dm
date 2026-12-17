@@ -34,7 +34,7 @@
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 	item_flags = TWOHANDED
 
-	max_shots = 300
+	max_rounds = 300
 	rounds_per_shot = 2
 	scatter = 10
 	throw_range = 4
@@ -333,7 +333,7 @@ GLOBAL_VAR_INIT(ads_intercept_range, 9)
 
 /obj/item/weapon/gun/sentry/ads_system/premade
 	faction = FACTION_TERRAGOV
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOY_ON_INITIALIZE|DEPLOYED_NO_PICKUP
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 
 /obj/item/storage/box/crate/sentry/ads
 	name = "\improper ACADS01 air defense sentry crate"

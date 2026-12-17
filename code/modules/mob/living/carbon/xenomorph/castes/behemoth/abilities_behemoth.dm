@@ -381,7 +381,7 @@
 				hit_living(affected_living, damage)
 			if(isobj(affected_atom))
 				if(isearthpillar(affected_atom))
-					var/obj/structure/earth_pillar/affected_pillar = affected_atom
+					var/obj/structure/xeno/earth_pillar/affected_pillar = affected_atom
 					affected_pillar.throw_pillar(get_ranged_target_turf(xeno_owner, xeno_owner.dir, 7), TRUE)
 					continue
 				if(isvehicle(affected_atom))
@@ -445,7 +445,7 @@
 				hit_living(affected_living, damage)
 			if(isobj(affected_atom))
 				if(isearthpillar(affected_atom))
-					var/obj/structure/earth_pillar/affected_pillar = affected_atom
+					var/obj/structure/xeno/earth_pillar/affected_pillar = affected_atom
 					affected_pillar.throw_pillar(get_ranged_target_turf(xeno_owner, xeno_owner.dir, 7), TRUE)
 					continue
 				if(isvehicle(affected_atom))
@@ -589,8 +589,8 @@
 	/// The maximum amount of Earth Pillars that can be active at once.
 	var/maximum_pillars = 3
 	/// List that contains all Earth Pillars created by this ability.
-	var/list/obj/structure/earth_pillar/active_pillars = list()
-	var/obj/structure/earth_pillar/pillar_type = /obj/structure/earth_pillar
+	var/list/obj/structure/xeno/earth_pillar/active_pillars = list()
+	var/obj/structure/xeno/earth_pillar/pillar_type = /obj/structure/xeno/earth_pillar
 
 /datum/action/ability/activable/xeno/earth_riser/on_cooldown_finish()
 	owner.balloon_alert(owner, "[lowertext(initial(name))] ready[maximum_pillars > 1 ? " ([length(active_pillars)]/[maximum_pillars])" : ""]")
@@ -625,7 +625,7 @@
 		xeno_owner.balloon_alert(xeno_owner, "no active pillars!")
 		return
 	add_cooldown(1.5 SECONDS)
-	var/obj/structure/earth_pillar/oldest_pillar = popleft(active_pillars)
+	var/obj/structure/xeno/earth_pillar/oldest_pillar = popleft(active_pillars)
 	qdel(oldest_pillar)
 	update_button_icon()
 
@@ -674,7 +674,7 @@
 		affected_living.knockback(xeno_owner, EARTH_RISER_KNOCKBACK_DISTANCE, EARTH_RISER_KNOCKBACK_SPEED)
 
 ///Handles the cooldown when a pillar is actually thrown
-/datum/action/ability/activable/xeno/earth_riser/proc/pillar_thrown(obj/structure/earth_pillar/source)
+/datum/action/ability/activable/xeno/earth_riser/proc/pillar_thrown(obj/structure/xeno/earth_pillar/source)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, COMSIG_XENOABILITY_EARTH_PILLAR_THROW)
 	deltimer(cooldown_timer)
@@ -682,7 +682,7 @@
 	add_cooldown()
 
 ///removes the pillar from active_pillars
-/datum/action/ability/activable/xeno/earth_riser/proc/pillar_destroyed(obj/structure/earth_pillar/source)
+/datum/action/ability/activable/xeno/earth_riser/proc/pillar_destroyed(obj/structure/xeno/earth_pillar/source)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, list(COMSIG_QDELETING, COMSIG_XENOABILITY_EARTH_PILLAR_THROW))
 	active_pillars -= source
@@ -696,7 +696,7 @@
 	if(!length(active_pillars))
 		return
 	while(length(active_pillars) > maximum_pillars)
-		var/obj/structure/earth_pillar/oldest_pillar = popleft(active_pillars)
+		var/obj/structure/xeno/earth_pillar/oldest_pillar = popleft(active_pillars)
 		new /obj/effect/temp_visual/behemoth/earth_pillar/broken(oldest_pillar.loc)
 		playsound(oldest_pillar.loc, 'sound/effects/alien/behemoth/earth_pillar_destroyed.ogg', 30, TRUE)
 		qdel(oldest_pillar)
@@ -1181,7 +1181,7 @@
 	. = ..()
 	animate(src, alpha = 0, time = duration, easing = CIRCULAR_EASING|EASE_OUT)
 
-/obj/structure/earth_pillar
+/obj/structure/xeno/earth_pillar
 	name = "earth pillar"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "earth_pillar_0"
@@ -1202,7 +1202,7 @@
 	/// The amount of times an Earth Pillar flashes before executing its interaction with Seismic Fracture.
 	var/warning_flashes = 2
 
-/obj/structure/earth_pillar/Initialize(mapload, mob/living/carbon/xenomorph/new_owner, enhanced)
+/obj/structure/xeno/earth_pillar/Initialize(mapload, mob/living/carbon/xenomorph/new_owner, enhanced)
 	. = ..()
 	xeno_owner = new_owner
 	RegisterSignal(xeno_owner, COMSIG_QDELETING, PROC_REF(owner_deleted))
@@ -1222,13 +1222,13 @@
 	do_jitter_animation(jitter_loops = 5)
 	RegisterSignals(src, list(COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_EX_ACT, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_ATTACK_HAND_ALTERNATE, COMSIG_ATOM_ATTACKBY), PROC_REF(call_update_icon_state))
 
-/obj/structure/earth_pillar/Destroy()
+/obj/structure/xeno/earth_pillar/Destroy()
 	playsound(loc, 'sound/effects/alien/behemoth/earth_pillar_destroyed.ogg', 40, TRUE)
 	new /obj/effect/temp_visual/behemoth/earth_pillar/broken(loc)
 	xeno_owner = null
 	return ..()
 
-/obj/structure/earth_pillar/update_icon_state()
+/obj/structure/xeno/earth_pillar/update_icon_state()
 	. = ..()
 	if(obj_integrity <= max_integrity * 0.25)
 		icon_state = "earth_pillar_3"
@@ -1240,7 +1240,7 @@
 		icon_state = "earth_pillar_1"
 		return
 
-/obj/structure/earth_pillar/attacked_by(obj/item/I, mob/living/user, def_zone)
+/obj/structure/xeno/earth_pillar/attacked_by(obj/item/I, mob/living/user, def_zone)
 	. = ..()
 	playsound(src, SFX_BEHEMOTH_EARTH_PILLAR_HIT, 40)
 	new /obj/effect/temp_visual/behemoth/landslide/hit(get_turf(src))
@@ -1248,7 +1248,7 @@
 // Attacking an Earth Pillar as a xeno has a few possible interactions, based on intent:
 // - Harm intent will reduce a counter in this structure. When the counter hits zero, the structure is destroyed, meaning it is much easier to break it as a xeno.
 // - Help intent as a Behemoth will trigger an easter egg. Does nothing, just fluff.
-/obj/structure/earth_pillar/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
+/obj/structure/xeno/earth_pillar/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
 	var/current_turf = get_turf(src)
 	switch(xeno_attacker.a_intent)
 		if(INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
@@ -1284,7 +1284,7 @@
 				return TRUE
 		else return FALSE
 
-/obj/structure/earth_pillar/ex_act(severity)
+/obj/structure/xeno/earth_pillar/ex_act(severity)
 	switch(severity)
 		if(EXPLODE_DEVASTATE)
 			qdel(src)
@@ -1294,22 +1294,22 @@
 			take_damage(max_integrity / 3)
 
 // When clickdragging an Earth Pillar, it fires it as a projectile to whatever we clickdragged it to.
-/obj/structure/earth_pillar/MouseDrop(atom/over_atom)
+/obj/structure/xeno/earth_pillar/MouseDrop(atom/over_atom)
 	throw_pillar(over_atom)
 
 /// Called when the registered xeno_owner is deleted and cleans up the var.
-/obj/structure/earth_pillar/proc/owner_deleted()
+/obj/structure/xeno/earth_pillar/proc/owner_deleted()
 	SIGNAL_HANDLER
 	UnregisterSignal(xeno_owner, COMSIG_QDELETING)
 	xeno_owner = null
 
 /// Calls update_appearance, this exists to discard the arguments we get from the signals.
-/obj/structure/earth_pillar/proc/call_update_icon_state()
+/obj/structure/xeno/earth_pillar/proc/call_update_icon_state()
 	SIGNAL_HANDLER
 	update_appearance()
 
 /// Deletes the pillar and creates a projectile on the same tile, to be fired at the target atom.
-/obj/structure/earth_pillar/proc/throw_pillar(atom/target_atom, landslide)
+/obj/structure/xeno/earth_pillar/proc/throw_pillar(atom/target_atom, landslide)
 	if(!isxeno(usr) || !in_range(src, usr) || target_atom == src || warning_flashes < initial(warning_flashes))
 		return
 	SEND_SIGNAL(src, COMSIG_XENOABILITY_EARTH_PILLAR_THROW)
@@ -1324,7 +1324,7 @@
 
 /// Seismic Fracture (as in the ability) has a special interaction with any Earth Pillars caught in its attack range.
 /// Those Earth Pillars will reflect the same attack in a similar range around it, destroying itself afterwards.
-/obj/structure/earth_pillar/proc/call_area_attack()
+/obj/structure/xeno/earth_pillar/proc/call_area_attack()
 	if(warning_flashes <= 0)
 		new /obj/effect/temp_visual/behemoth/earth_pillar/destroyed(loc)
 		var/datum/action/ability/activable/xeno/earth_riser/earth_riser_action = xeno_owner?.actions_by_path[/datum/action/ability/activable/xeno/earth_riser]
@@ -1437,7 +1437,7 @@
 				new /obj/effect/temp_visual/behemoth/landslide/hit(affected_atom.loc)
 				playsound(affected_atom.loc, SFX_BEHEMOTH_EARTH_PILLAR_HIT, 40)
 				if(isearthpillar(affected_atom))
-					var/obj/structure/earth_pillar/affected_pillar = affected_atom
+					var/obj/structure/xeno/earth_pillar/affected_pillar = affected_atom
 					if(affected_pillar.warning_flashes < initial(affected_pillar.warning_flashes))
 						continue
 					affected_pillar.call_area_attack()

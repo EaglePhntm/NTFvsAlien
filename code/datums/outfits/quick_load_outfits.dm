@@ -2269,7 +2269,7 @@
 
 /datum/outfit/quick/vsd/standard/grunt_three
 	name = "L26 Support MG KN Grunt"
-	desc = "The standard of laying down suppressive fire. Equipped with the standard L26 support machinegun, C96 pistol, a deployable shield, various support-based grenades, and Crasher multi-threat heavy-set ballistic armor."
+	desc = "The standard of laying down suppressive fire. Equipped with the standard L26 support machinegun, C96 pistol, a deployable shield, various support-based grenades, and Kurogane multi-threat heavy-set ballistic armor."
 	suit_store = /obj/item/weapon/gun/rifle/vsd_lmg
 	mask = /obj/item/clothing/mask/gas/icc
 	head = /obj/item/clothing/head/helmet/marine/vsd
@@ -2321,7 +2321,7 @@
 
 /datum/outfit/quick/vsd/standard/lmg
 	name = "CC/74 LMG KN Grunt"
-	desc = "The standard of employing bruteforce to break through. Equipped with the CC/74 assault LMG. Also equipped with a CC/104 'divider' revolver, offense-based grenades, and the Crasher MT-H/43 powered ballistic armor."
+	desc = "The standard of employing bruteforce to break through. Equipped with the CC/74 assault LMG. Also equipped with a CC/104 'divider' revolver, offense-based grenades, and the Kurogane MT-H/43 powered ballistic armor."
 	w_uniform = /obj/item/clothing/under/vsd/shirt/webbing
 	suit_store = /obj/item/weapon/gun/rifle/vsd_lmg_main
 	l_pocket = /obj/item/storage/pouch/grenade
@@ -2370,7 +2370,7 @@
 
 /datum/outfit/quick/vsd/standard/ksg
 	name = "L12 Shotgun KN Grunt"
-	desc = "The standard of getting up close and personal. Equipped with the 14 round capacity L12 pump-action shotgun. Also equipped with a C96 pistol sidearm and the Crasher MT-H/43 powered ballistic armor."
+	desc = "The standard of getting up close and personal. Equipped with the 14 round capacity L12 pump-action shotgun. Also equipped with a C96 pistol sidearm and the Kurogane MT-H/43 powered ballistic armor."
 	w_uniform = /obj/item/clothing/under/vsd/shirt/webbing
 	suit_store = /obj/item/weapon/gun/shotgun/pump/ksg/standard
 	l_pocket = /obj/item/storage/pouch/shotgun
@@ -2441,7 +2441,7 @@
 
 /datum/outfit/quick/vsd/engineer/l26
 	name = "CC/77 Rifle KN Engineer"
-	desc = "Shore up the outpost. Equipped with CC/77 assault carbine, two Build-A-Sentry attachments, Crasher MT-H/43 powered ballistic armor and a modest amount of materials and tools to work with in the field."
+	desc = "Shore up the outpost. Equipped with CC/77 assault carbine, two Build-A-Sentry attachments, Kurogane MT-H/43 powered ballistic armor and a modest amount of materials and tools to work with in the field."
 	suit_store = /obj/item/weapon/gun/rifle/vsd_carbine
 	glasses = /obj/item/clothing/glasses/meson/enggoggles
 	w_uniform = /obj/item/clothing/under/vsd/webbing
@@ -2586,7 +2586,7 @@
 
 /datum/outfit/quick/vsd/engineer/l29
 	name = "V-34 Carbine KN Engineer"
-	desc = "Make things go boom. Equipped with V-34 assault carbine, GL-81 single-shot grenade launcher, Crasher MT-L/43 ballistic armor and a modest amount of explosives both offensive and defensive."
+	desc = "Make things go boom. Equipped with V-34 assault carbine, GL-81 single-shot grenade launcher, Kurogane MT-L/43 ballistic armor and a modest amount of explosives both offensive and defensive."
 	suit_store = /obj/item/weapon/gun/rifle/som_carbine/black/standard
 	glasses = /obj/item/clothing/glasses/meson/enggoggles
 	w_uniform = /obj/item/clothing/under/vsd/webbing
@@ -2648,7 +2648,7 @@
 
 /datum/outfit/quick/vsd/medic/ksg
 	name = "L12 Shotgun KN Medic"
-	desc = "For protecting the dead and wounded in closed spaces. Equipped with the Crasher MT-H/43 powered ballistic armor, the 14 round capacity L12 pump-action shotgun and C96 pistol."
+	desc = "For protecting the dead and wounded in closed spaces. Equipped with the Kurogane MT-H/43 powered ballistic armor, the 14 round capacity L12 pump-action shotgun and C96 pistol."
 	wear_suit = /obj/item/clothing/suit/storage/marine/vsd/harmor
 	head = /obj/item/clothing/head/helmet/marine/vsd/heavy
 	suit_store = /obj/item/weapon/gun/shotgun/pump/ksg/support
@@ -2691,7 +2691,7 @@
 
 /datum/outfit/quick/vsd/medic/vsd_rifle
 	name = "CC/67 Rifle KN Medic"
-	desc = "For keeping the team alive. Equipped with the Crasher multi-threat light ballistic armor, CC/67 combat rifle, the C96 pistol, and the NM Automedical dispenser."
+	desc = "For keeping the team alive. Equipped with the Kurogane multi-threat light ballistic armor, CC/67 combat rifle, the C96 pistol, and the NM Automedical dispenser."
 	suit_store = /obj/item/weapon/gun/rifle/vsd_rifle
 	ears = /obj/item/radio/headset/mainship/vsd
 	wear_suit = /obj/item/clothing/suit/storage/marine/vsd_two
@@ -2851,7 +2851,7 @@
 
 /datum/outfit/quick/vsd/spec/flamer
 	name = "CC/21 Pyro KN Specialist"
-	desc = "For when you want to burn down a rainforest. Equipped with Crasher MT-H/43 'Apollo' powered fire-protected armor, CC/21 flamethrower, half a dozen WP grenades, and a C96 pistol."
+	desc = "For when you want to burn down a rainforest. Equipped with Kurogane MT-H/43 'Apollo' powered fire-protected armor, CC/21 flamethrower, half a dozen WP grenades, and a C96 pistol."
 	wear_suit = /obj/item/clothing/suit/storage/marine/vsd/flamer
 	head = /obj/item/clothing/head/helmet/marine/vsd/flamer
 	belt = /obj/item/storage/holster/belt/pistol/standard_pistol
@@ -2889,7 +2889,7 @@
 
 /datum/outfit/quick/vsd/spec/demolitionist
 	name = "C153 Demolitionist KN Specialist"
-	desc = "You're part of the wrecking crew. Equipped with Crasher MT-H/43 'Zeus' powered explosive-defensive armor, C153 shoulder launcher with 6 84mm HE 'Anti-Personnel' cases, high capacity grenade belt, and a SH-221 tactical shotgun."
+	desc = "You're part of the wrecking crew. Equipped with Kurogane MT-H/43 'Zeus' powered explosive-defensive armor, C153 shoulder launcher with 6 84mm HE 'Anti-Personnel' cases, high capacity grenade belt, and a SH-221 tactical shotgun."
 	wear_suit = /obj/item/clothing/suit/storage/marine/vsd/eod
 	head = /obj/item/clothing/head/helmet/marine/vsd/eod
 	belt = /obj/item/storage/belt/grenade/b17
@@ -2941,7 +2941,7 @@
 
 /datum/outfit/quick/vsd/spec/gunslinger
 	name = "CC/AT32 Gunslinger KN Specialist"
-	desc = "Bring on the impressive firepower. Equipped with Crasher MT-H/43 'Ares' powered ballistic armor, CC/AT32 Autocannon, and a V-34 assault carbine as a secondary."
+	desc = "Bring on the impressive firepower. Equipped with Kurogane MT-H/43 'Ares' powered ballistic armor, CC/AT32 Autocannon, and a V-34 assault carbine as a secondary."
 	wear_suit = /obj/item/clothing/suit/storage/marine/vsd/juggernaut
 	head = /obj/item/clothing/head/helmet/marine/vsd/juggernaut
 	belt = /obj/item/storage/belt/marine
@@ -3238,7 +3238,7 @@
 
 /datum/outfit/quick/vsd/squadlead/juggernaut
 	name = "CC/B/31 'Ares' KN Squad Leader"
-	desc = "You're in charge and look the part, charge with bruteforce. Equipped with Crasher MT-H/43 'Ares' powered ballistic armor, the V-34 assault carbine and the CC/B/31 breaching shotgun."
+	desc = "You're in charge and look the part, charge with bruteforce. Equipped with Kurogane MT-H/43 'Ares' powered ballistic armor, the V-34 assault carbine and the CC/B/31 breaching shotgun."
 	jobtype = "KN Squad Leader"
 	glasses = /obj/item/clothing/glasses/meson
 	w_uniform = /obj/item/clothing/under/vsd/webbing
@@ -3279,7 +3279,7 @@
 
 /datum/outfit/quick/vsd/squadlead/eod
 	name = "C153 'Zeus' KN Squad Leader"
-	desc = "You're in charge and look the part, blast a way through. Equipped with Crasher MT-H/43 'Zeus' powered explosive-defensive armor, a C153 shoulder launcher, and a Type 71 with an underslung flamethrower."
+	desc = "You're in charge and look the part, blast a way through. Equipped with Kurogane MT-H/43 'Zeus' powered explosive-defensive armor, a C153 shoulder launcher, and a Type 71 with an underslung flamethrower."
 	jobtype = "KN Squad Leader"
 	glasses = /obj/item/clothing/glasses/meson
 	w_uniform = /obj/item/clothing/under/vsd/webbing

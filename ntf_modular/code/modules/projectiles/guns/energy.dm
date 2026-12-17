@@ -16,7 +16,7 @@
 		slot_r_hand_str = 'ntf_modular/icons/mob/inhands/guns/energy_right_64.dmi',
 	)
 	fire_sound = 'sound/weapons/guns/fire/volkite_3.ogg'
-	max_shots = 40
+	max_rounds = 40
 	ammo_datum_type = /datum/ammo/energy/volkite/kz_plasma
 	rounds_per_shot = 36
 	default_ammo_type = /obj/item/cell/lasgun/volkite

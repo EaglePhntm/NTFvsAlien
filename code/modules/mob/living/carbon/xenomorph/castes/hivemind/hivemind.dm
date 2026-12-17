@@ -57,8 +57,8 @@
 	return ..()
 
 /mob/living/carbon/xenomorph/hivemind/updatehealth()
-	if(on_fire && !is_combat_form())
-		ExtinguishMob()
+	if(is_on_fire() && !is_combat_form())
+		extinguish_mob()
 	health = maxHealth - getFireLoss() - getBruteLoss() //Xenos can only take brute and fire damage.
 	if(is_combat_form())
 		if(health <= xeno_caste.crit_health)
@@ -465,7 +465,7 @@
 	///The weakref to the parent hivemind mob that we're attached to
 	var/datum/weakref/parent
 
-/obj/structure/xeno/hivemindcore/Initialize(mapload)
+/obj/structure/xeno/hivemindcore/Initialize(mapload, _hivenumber)
 	. = ..()
 	GLOB.hive_datums[hivenumber].hivemindcores += src
 	new /obj/alien/weeds/node(loc)

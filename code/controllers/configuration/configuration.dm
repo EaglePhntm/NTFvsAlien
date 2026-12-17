@@ -94,7 +94,7 @@
 	LoadChatFilter()
 
 	if(CONFIG_GET(flag/usewhitelist))
-		load_whitelist()
+		reload_whitelist()
 
 	if(Master)
 		Master.OnConfigLoad()

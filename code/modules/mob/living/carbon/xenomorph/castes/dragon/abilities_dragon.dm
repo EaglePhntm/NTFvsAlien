@@ -496,9 +496,7 @@
 		return
 	end_ability()
 
-/// Rotates the owner back to the starting direction.
-/datum/action/ability/activable/xeno/backhand/dragon_breath/proc/on_move(datum/source)
-	SIGNAL_HANDLER
+/datum/action/ability/activable/xeno/backhand/dragon_breath/on_move(atom/source, atom/old_loc, move_dir, forced)
 	xeno_owner.setDir(starting_direction)
 	visual_effect.forceMove(get_turf(xeno_owner))
 	affected_turfs_in_order.Cut()
@@ -786,7 +784,7 @@
 	RegisterSignals(xeno_owner, list(COMSIG_XENOMORPH_BRUTE_DAMAGE, COMSIG_XENOMORPH_BURN_DAMAGE), PROC_REF(taken_damage))
 	xeno_owner.gain_plasma(250)
 	new /obj/effect/temp_visual/dragon/grab(get_turf(grabbed_human))
-	playsound(get_turf(xeno_owner), 'sound/voice/alien/pounce.ogg', 25, TRUE)
+	playsound(get_turf(xeno_owner), 'sound/voice/alien/pounce.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
 
 /// Cleans up everything associated with a failed grab and ends the ability.
 /datum/action/ability/activable/xeno/grab/proc/failed_to_grab()

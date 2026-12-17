@@ -36,6 +36,9 @@
 
 	var/squads_max_num = 4
 
+	var/map_owner = "Ninetails Corporation"
+	var/map_owner_short = "NTC"
+
 
 /proc/load_map_config(filename, default, delete_after, error_if_missing = TRUE)
 	var/datum/map_config/config = new

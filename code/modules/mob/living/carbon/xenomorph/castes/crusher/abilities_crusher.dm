@@ -40,7 +40,7 @@
 	GLOB.round_statistics.crusher_stomps++
 	SSblackbox.record_feedback("tally", "round_statistics", 1, "crusher_stomps")
 
-	playsound(get_turf(xeno_owner), 'sound/effects/bang.ogg', 25, 0)
+	playsound(get_turf(xeno_owner), 'sound/effects/bang.ogg', 25, 0, MEDIUM_SOUND_RANGE)
 	xeno_owner.visible_message(span_xenodanger("[xeno_owner] smashes into the ground!"), \
 		span_xenodanger("We smash into the ground!"))
 	xeno_owner.create_stomp() // Adds the visual effect. Wom wom wom.
@@ -72,7 +72,7 @@
 		return FALSE
 	if(get_dist(target, owner) > 1)
 		return FALSE
-	if(!can_use_ability(target, override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_ability(target))
 		return FALSE
 	if(target.get_xeno_hivenumber() == owner.get_xeno_hivenumber())
 		return FALSE
@@ -89,8 +89,10 @@
 
 	ability_cost = 75
 	cooldown_duration = 12 SECONDS
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_CRESTTOSS,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_CRESTTOSS_SELECT,
 	)
 	target_flags = ABILITY_MOB_TARGET
 	/// The amount to multiply the cooldown duration by if the ability was used on an allied xenomorph.
@@ -180,7 +182,7 @@
 		return FALSE
 	if(get_dist(target, owner) > 1)
 		return FALSE
-	if(!can_use_ability(target, override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_ability(target))
 		return FALSE
 	if(target.get_xeno_hivenumber() == owner.get_xeno_hivenumber())
 		return FALSE
@@ -197,8 +199,10 @@
 
 	ability_cost = 175
 	cooldown_duration = 30 SECONDS
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_ADVANCE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_ADVANCE_SELECT,
 	)
 	///Max charge range
 	var/advance_range = 7
@@ -249,7 +253,7 @@
 /datum/action/ability/activable/xeno/advance/ai_should_use(atom/target)
 	if(!iscarbon(target))
 		return FALSE
-	if(!can_use_ability(target, override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_ability(target))
 		return FALSE
 	if(target.get_xeno_hivenumber() == owner.get_xeno_hivenumber())
 		return FALSE

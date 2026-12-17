@@ -490,11 +490,15 @@
 
 //When the Queen's pheromones are updated, or we add/remove a leader, update leader pheromones
 /mob/living/carbon/xenomorph/proc/handle_xeno_leader_pheromones(mob/living/carbon/xenomorph/ruler)
+	var/list/old_aura_types = leader_current_aura?.aura_types
 	QDEL_NULL(leader_current_aura)
-	if(QDELETED(ruler) || !(xeno_flags & XENO_LEADER) || !ruler.current_aura || ruler.loc.z != loc.z) //We are no longer a leader, or the Queen attached to us has dropped from her ovi, disabled her pheromones or even died
-		to_chat(src, span_xenowarning("Our pheromones wane. The Ruler is no longer granting us her pheromones."))
-	else
-		leader_current_aura = SSaura.add_emitter(src, ruler.current_aura.aura_types.Copy(), ruler.current_aura.range, ruler.current_aura.strength, ruler.current_aura.duration, ruler.current_aura.faction, ruler.current_aura.hive_number)
+	if(stat == DEAD || !(xeno_flags & XENO_LEADER) || QDELETED(ruler) || ruler == src || QDELETED(ruler.current_aura) || !is_on_connected_level(ruler, src))
+		if(old_aura_types)
+			to_chat(src, span_xenowarning("Our pheromones wane. The Ruler is no longer granting us her pheromones."))
+		return
+	var/datum/aura_bearer/ruler_aura = ruler.current_aura
+	leader_current_aura = SSaura.add_emitter(src, ruler_aura.aura_types.Copy(), ruler_aura.range, ruler_aura.strength, ruler_aura.duration, ruler_aura.faction, ruler_aura.hive_number)
+	if(!old_aura_types || length(old_aura_types ^ ruler_aura.aura_types))
 		to_chat(src, span_xenowarning("Our pheromones have changed. The Ruler has new plans for the Hive."))
 
 
@@ -527,7 +531,7 @@
 	return FALSE // not normal density flag
 
 /mob/living/carbon/acid_spray_act(mob/living/carbon/xenomorph/X, skip_cooldown)
-	ExtinguishMob()
+	extinguish_mob()
 	if(isnestedhost(src))
 		return
 
@@ -552,7 +556,7 @@
 	Paralyze(2 SECONDS)
 
 /mob/living/carbon/xenomorph/acid_spray_act(mob/living/carbon/xenomorph/X, skip_cooldown)
-	ExtinguishMob()
+	extinguish_mob()
 
 /obj/fire/flamer/acid_spray_act(mob/living/carbon/xenomorph/X, skip_cooldown)
 	qdel(src)
@@ -561,7 +565,7 @@
 	take_damage(X.xeno_caste.acid_spray_structure_damage, BURN, ACID)
 	return TRUE
 
-// Vent Crawl
+///Vent Crawl
 /mob/living/carbon/xenomorph/proc/vent_crawl()
 	set name = "Crawl through Vent"
 	set desc = "Enter an air vent and crawl through the pipe system."
@@ -570,7 +574,7 @@
 		return
 	var/pipe = start_ventcrawl()
 	if(pipe)
-		handle_ventcrawl(pipe, xeno_caste.vent_enter_speed, xeno_caste.silent_vent_crawl)
+		handle_ventcrawl(pipe)
 
 /mob/living/carbon/xenomorph/verb/toggle_xeno_mobhud()
 	set name = "Toggle Xeno Status HUD"
@@ -615,8 +619,8 @@
 	var/i = 1
 	to_chat(C, span_danger("You feel a tiny prick."))
 	to_chat(src, span_xenowarning("Our stinger injects our victim with [chemical_string]!"))
-	playsound(C, 'sound/effects/spray3.ogg', 15, TRUE)
-	playsound(C, SFX_ALIEN_DROOL, 15, TRUE)
+	playsound(C, 'sound/effects/spray3.ogg', 15, TRUE, SHORT_SOUND_RANGE)
+	playsound(C, SFX_ALIEN_DROOL, 15, TRUE, SHORT_SOUND_RANGE)
 	do
 		face_atom(C)
 		if(IsStaggered())
@@ -660,11 +664,6 @@
 	if(.)
 		return
 	return 1 - (sunder * 0.01)
-
-/mob/living/carbon/xenomorph/adjust_stagger(amount)
-	if(is_charging >= CHARGE_ON) //If we're charging we don't accumulate more stagger stacks.
-		return FALSE
-	return ..()
 
 ///Eject the mob inside our belly, and putting it in a cocoon if needed
 /mob/living/carbon/xenomorph/proc/eject_victim(make_cocoon = FALSE, turf/eject_location = loc)

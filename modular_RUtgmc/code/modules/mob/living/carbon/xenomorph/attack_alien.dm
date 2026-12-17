@@ -13,7 +13,7 @@
 					F.balloon_alert(F, "Climbing interrupted")
 					return FALSE
 				F.try_attach(src)
-			else if(on_fire)
+			else if(is_on_fire())
 				F.visible_message(span_danger("[F] stares at [src]."), \
 				span_notice("We stare at the roasting [src], toasty."), null, 5)
 			else

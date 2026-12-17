@@ -213,12 +213,12 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/fullscreen)
 	icon = 'icons/mob/screen/full/machine.dmi'
 	icon_state = "machine"
 	alpha = 120
-	layer = FULLSCREEN_LAYER
+	layer = CRIT_LAYER
 	blend_mode = BLEND_MULTIPLY
 
 /atom/movable/screen/fullscreen/machine/update_for_view(client_view)
 	. = ..()
-	animate(src, alpha = initial(alpha)-30, time = 50, loop = -1)
+	animate(src, alpha = initial(alpha)-100, time = 50, loop = -1)
 	animate(alpha = initial(alpha), time = 20, loop = -1)
 
 /atom/movable/screen/fullscreen/robot/machine
@@ -227,11 +227,11 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/fullscreen)
 
 /atom/movable/screen/fullscreen/robot/machine/robothalf
 	icon_state = "robothalf"
-	alpha = 60
+	alpha = 200
 
 /atom/movable/screen/fullscreen/robot/machine/robotlow
 	icon_state = "robotlow"
-	alpha = 100
+	alpha = 255
 
 /atom/movable/screen/fullscreen/ivanov_display
 	icon_state = "ivanov"

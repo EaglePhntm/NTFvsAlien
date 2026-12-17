@@ -116,7 +116,7 @@
 				owner.emote("me", EMOTE_TYPE_VISIBLE, pick("shivers.", "grimaces.", "winces."))
 				owner.adjustStaminaLoss(20)
 			if(prob(10))
-				owner.hallucination += 5
+				owner.adjust_hallucination(5)
 		if(6 to 7)
 			if(prob(12))
 				to_chat(owner, span_warning("[pick("You need that amber warmth again.", "Your wounds itch for more alien resin.", "The thought of ambrosia coils in the back of your mind.")]"))
@@ -124,7 +124,7 @@
 				owner.emote("me", EMOTE_TYPE_VISIBLE, pick("trembles.", "groans softly.", "clutches at old wounds."))
 				owner.Stun(1 SECONDS)
 			if(prob(15))
-				owner.hallucination += 10
+				owner.adjust_hallucination(10)
 				owner.dizzy(40)
 			owner.adjustToxLoss(0.1)
 			if(ishuman(owner))
@@ -138,7 +138,7 @@
 				owner.Stun(3 SECONDS)
 				owner.do_jitter_animation(100)
 			if(prob(20))
-				owner.hallucination += 15
+				owner.adjust_hallucination(15)
 				owner.dizzy(60)
 			owner.adjustToxLoss(0.2)
 			if(ishuman(owner))
@@ -346,12 +346,12 @@
 	if(!toggle)
 		QDEL_NULL(current_beam)
 		return
-	current_beam = link_owner.beam(link_target, icon_state= "medbeam", beam_type = /obj/effect/ebeam/essence_link)
+	current_beam = link_owner.beam(link_target, icon_state = "medbeam", beam_type = /obj/effect/ebeam/essence_link, override_origin_pixel_x = 0, override_target_pixel_x = 0)
 	update_beam()
 
 /// Updates the link's appearance.
 /datum/status_effect/stacking/essence_link/proc/update_beam()
-	current_beam?.visuals.alpha = round(255 / (max_stacks+1 - stacks))
+	current_beam?.alpha = round(255 / (max_stacks+1 - stacks))
 
 /// Ends the link prematurely via evolution/devolution.
 /datum/status_effect/stacking/essence_link/proc/end_link(datum/source)
@@ -604,8 +604,7 @@
 		RegisterSignal(target_mob, COMSIG_XENOMORPH_BRUTE_DAMAGE, PROC_REF(handle_brute_damage))
 		owner.add_filter(id, 2, outline_filter(2, PSYCHIC_LINK_COLOR))
 		target_mob.add_filter(id, 2, outline_filter(2, PSYCHIC_LINK_COLOR))
-		psylink_beam = owner.beam(target_mob, icon_state= "medbeam", beam_type = /obj/effect/ebeam/essence_link)
-		psylink_beam.visuals.alpha = 127
+		psylink_beam = owner.beam(target_mob, icon_state = "medbeam", beam_type = /obj/effect/ebeam/essence_link, override_origin_pixel_x = 0, override_target_pixel_x = 0, alpha = 127)
 		return
 	UnregisterSignal(target_mob, COMSIG_XENOMORPH_BURN_DAMAGE)
 	UnregisterSignal(target_mob, COMSIG_XENOMORPH_BRUTE_DAMAGE)

@@ -43,7 +43,7 @@
 	RegisterSignal(SSdcs, COMSIG_GLOB_CAMPAIGN_MISSION_ENDED, PROC_REF(mission_end))
 	origin_point = get_turf(src)
 	if(isturf(loc))
-		item_flags |= DEPLOY_ON_INITIALIZE
+		deployment_flags |= DEPLOY_ON_INITIALIZE
 	AddComponent(/datum/component/deployable_item, /obj/structure/plantable_flag, 1 SECONDS, 3 SECONDS)
 	AddComponent(/datum/component/shield, SHIELD_PURE_BLOCKING, list(MELEE = 35, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0))
 	return INITIALIZE_HINT_LATELOAD
@@ -54,6 +54,7 @@
 
 /obj/item/plantable_flag/Destroy()
 	origin_point = null
+	QDEL_NULL(current_aura)
 	return ..()
 
 /obj/item/plantable_flag/deconstruct(disassembled = TRUE, mob/living/blame_mob)
@@ -101,7 +102,7 @@
 /obj/item/plantable_flag/proc/update_aura()
 	if(!current_aura)
 		return
-	current_aura.range = item_flags & IS_DEPLOYED ? FLAG_AURA_DEPLOYED_RANGE : FLAG_AURA_RANGE
+	current_aura.range = deployment_flags & IS_DEPLOYED ? FLAG_AURA_DEPLOYED_RANGE : FLAG_AURA_RANGE
 	if(isturf(loc))
 		current_aura.strength = LOST_FLAG_AURA_STRENGTH
 	else if(!isliving(loc))

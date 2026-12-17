@@ -48,6 +48,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	// Custom emotes list
 	var/list/custom_emotes = list()
 
+	///list of md5 hashes of favourite decals
+	var/list/favourite_decals = list()
+
 	/// Current tab index of the game preferences ui
 	var/tab_index = CHARACTER_CUSTOMIZATION
 
@@ -231,6 +234,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/xenoprofile_pic = ""
 	var/xenogender = 1
 	var/sex_pref_flags = SEXPREF_ALL
+	var/sex_pref_hud_icon = "None"
 
 	var/list/exp = list()
 	var/list/menuoptions = list()

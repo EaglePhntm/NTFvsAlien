@@ -3,7 +3,6 @@
 
 $include dbconfig.txt
 $include resources.txt
-$include amia.txt
 
 ## Server name: This appears at the top of the screen in-game.
 SERVER_NAME SoL|NTF vs Alien M/ERP +18
@@ -12,7 +11,7 @@ SERVER_NAME SoL|NTF vs Alien M/ERP +18
 HOSTEDBY VideNoir
 
 ## The title of the main window.
-TITLE Nine Tailed Fox vs Alien
+TITLE SoL|NTF vs Alien
 
 ## Put on byond hub: Uncomment this to put your server on the byond hub.
 HUB
@@ -69,7 +68,7 @@ PROTECT_LEGACY_RANKS
 #FORUMURL
 #WIKIURL
 RULESURL FROM_FILE
-DISCORDURL
+DISCORDURL https://discord.gg/yXURCcyx7c
 #DONATIONURL
 GITHUBURL https://github.com/EaglePhntm/NTFvsAlien
 BANAPPEALS
@@ -135,7 +134,7 @@ REQUEST_INTERNET_SOUND
 REQUEST_INTERNET_ALLOWED youtube\.com\/watch?v=,youtu\.be\/,soundcloud\.com\/,bandcamp\.com\/track\/
 
 ## End of round chat message
-# END_OF_ROUND_CHANNEL game-updates
+END_OF_ROUND_CHANNEL rounds
 
 ## CLIENT VERSION CONTROL
 ## This allows you to configure the minimum required client version, as well as a warning version, and message for both.
@@ -173,14 +172,14 @@ PANIC_BUNKER_LIVING 90
 
 ## The message the Panic Bunker gives when someone is rejected by it
 ## %minutes% is replaced with PANIC_BUNKER_LIVING on runtime, remove it if you don't want this
-PANIC_BUNKER_MESSAGE Sorry, but the server is currently not accepting connections from players with less than %minutes% minutes of living time. It is whitelisted. Apply at Discord alternatively https://discord.gg/rZ9Wy9DDtr
+PANIC_BUNKER_MESSAGE Sorry but the server is currently not taking new players, come again later.
 
 ## If panic bunker is on and a player is rejected (see above), attempt to send them to this connected server (see below) instead.
 ##	You probably want this to be the same as CROSS_SERVER_ADDRESS
 #PANIC_SERVER_ADDRESS byond://address:port
 
 ##Name of the place to send people rejected by the bunker
-PANIC_SERVER_NAME Join the discord to whitelist
+PANIC_SERVER_NAME Unavailable
 
 ## Notify admins when a new player connects for the first x days a player's been around on this server. (0 for first connection only, -1 for never)
 ##	Requires database
@@ -335,4 +334,10 @@ USEWHITELIST
 
 ## Uncomment to make admins be on config/whitelist.txt too (needs USEWHITELIST). Whitelist yourself first, or you're locked out.
 ## Admins can switch it for the current round from Discord with "whitelist_admins on|off".
-#WHITELIST_ADMINS
+WHITELIST_ADMINS
+
+## Uncomment to allow admins with +DEBUG to start the byond-tracy profiler during the round.
+#ALLOW_TRACY_START
+
+## Uncomment to allow admins with +DEBUG to queue the next round to run the byond-tracy profiler.
+#ALLOW_TRACY_QUEUE

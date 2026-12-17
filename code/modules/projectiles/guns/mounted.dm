@@ -48,7 +48,7 @@
 	burst_accuracy_bonus = 1
 	burst_scatter_mult = 0
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED
+	deployment_flags = IS_DEPLOYABLE
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_IFF|GUN_SMOKE_PARTICLES
 	gun_firemode_list = list(GUN_FIREMODE_BURSTFIRE, GUN_FIREMODE_AUTOMATIC)
 
@@ -90,7 +90,7 @@
 		/obj/item/ammo_magazine/hsg_102,
 		/obj/item/ammo_magazine/hsg_102/hsg_nest,
 	)
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 	soft_armor = list(MELEE = 0, BULLET = 50, LASER = 50, ENERGY = 50, BOMB = 50, BIO = 100, FIRE = 0, ACID = 0)
 
 /obj/item/weapon/gun/hsg_102/hsg_nest/sandless
@@ -120,7 +120,7 @@
 	windup_delay = 0.4 SECONDS
 	windup_sound = 'sound/weapons/guns/fire/tank_minigun_start.ogg'
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED
+	deployment_flags = IS_DEPLOYABLE
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 	actions_types = list(/datum/action/item_action/aim_mode)
@@ -147,7 +147,7 @@
 	icon = 'icons/obj/machines/deployable/minigun.dmi'
 	icon_state = "minigun_nest"
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 
 	attachable_allowed = list(/obj/item/attachable/scope/unremovable/hsg_102/nest)
 
@@ -182,7 +182,7 @@
 	burst_scatter_mult = 0.65
 	extra_delay = 1.5 SECONDS
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC, GUN_FIREMODE_BURSTFIRE, GUN_FIREMODE_AUTOBURST)
 
@@ -227,7 +227,7 @@
 	deployed_scatter_change = -10
 	fire_delay = 0.7 SECONDS
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES|GUN_AMMO_COUNT_BY_SHOTS_REMAINING
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 
@@ -285,7 +285,7 @@
 
 /obj/item/weapon/gun/energy/lasgun/lasrifle/heavy_laser/deployable
 	icon_state = "heavylaser_deployable"
-	item_flags = IS_DEPLOYABLE|TWOHANDED
+	deployment_flags = IS_DEPLOYABLE
 
 //-------------------------------------------------------
 //FK-88 mounted heavy infantry support gun
@@ -310,7 +310,7 @@
 	deployed_scatter_change = -10
 	fire_delay = 10 SECONDS
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE|DEPLOYED_ANCHORED_FIRING_ONLY
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE|DEPLOYED_ANCHORED_FIRING_ONLY
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	gun_firemode_list = list(GUN_FIREMODE_SEMIAUTO)
 
@@ -365,8 +365,8 @@
 	icon = 'icons/obj/machines/deployable/mg08.dmi'
 	icon_state = "mg08"
 	worn_icon_list = list(
-		slot_l_hand_str = 'icons/mob/inhands/guns/misc_left_1.dmi',
-		slot_r_hand_str = 'icons/mob/inhands/guns/misc_right_1.dmi',
+		slot_l_hand_str = 'icons/mob/inhands/guns/mg08_left_1.dmi',
+		slot_r_hand_str = 'icons/mob/inhands/guns/mg08_right_1.dmi',
 	)
 
 	fire_sound = 'sound/weapons/guns/fire/mg08.ogg'
@@ -383,7 +383,7 @@
 
 	burst_amount = 1
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED
+	deployment_flags = IS_DEPLOYABLE
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 
@@ -397,10 +397,23 @@
 
 	deploy_time = 8 SECONDS
 	undeploy_time = 3 SECONDS
-	deployable_item = /obj/machinery/deployable/mounted/moveable
+	deployable_item = /obj/machinery/deployable/mounted/moveable/heavymachinegun
 
 	max_integrity = 200
 	soft_armor = list(MELEE = 0, BULLET = 50, LASER = 50, ENERGY = 50, BOMB = 50, BIO = 100, FIRE = 0, ACID = 20)
+
+/obj/machinery/deployable/mounted/moveable/heavymachinegun
+	has_anchored_sprite = TRUE
+
+/obj/machinery/deployable/mounted/moveable/heavymachinegun/update_overlays()
+	. = ..()
+	var/obj/item/weapon/gun/internal_gun = get_internal_item()
+	if(!length(internal_gun?.chamber_items))
+		return
+	var/magazine_overlay = internal_gun.get_magazine_overlay(internal_gun.chamber_items[internal_gun.current_chamber_position])
+	if(!magazine_overlay)
+		return
+	. += "[magazine_overlay]_deployed"
 
 
 
@@ -437,7 +450,6 @@
 		/obj/item/attachable/magnetic_harness,
 		/obj/item/attachable/flashlight,
 		/obj/item/attachable/flashlight/under,
-		/obj/item/attachable/verticalgrip,
 		/obj/item/attachable/lasersight,
 		/obj/item/attachable/bayonet/converted,
 		/obj/item/attachable/bayonet,
@@ -450,8 +462,8 @@
 	starting_attachment_types = list(/obj/item/attachable/stock/t27)
 	attachable_offset = list("muzzle_x" = 45, "muzzle_y" = 19,"rail_x" = 18, "rail_y" = 24, "under_x" = 28, "under_y" = 13, "stock_x" = 0, "stock_y" = 0)
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED
-	gun_features_flags = GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
+	deployment_flags = IS_DEPLOYABLE
+	gun_features_flags = GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_WIELDED_STABLE_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	deployable_item = /obj/machinery/deployable/mounted
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 	actions_types = list(/datum/action/item_action/aim_mode)
@@ -471,14 +483,20 @@
 	damage_falloff_mult = 0.25
 	undeploy_time = 0.5 SECONDS
 	max_integrity = 200
+	movement_acc_penalty_mult = 7.5
 	actions_types = list(/datum/action/item_action/aim_mode)
 
-/obj/item/weapon/gun/standard_mmg/toggle_deployment_flag(deployed)
-	if(deployed)
-		aim_time = 1 SECONDS
-	else
-		aim_time = initial(aim_time)
-	. = ..()
+/obj/item/weapon/gun/standard_mmg/toggle_auto_aim_mode(mob/living/carbon/human/user) //somewhat redundant, but just for clarity to the user
+	if(!(deployment_flags & IS_DEPLOYED))
+		user.balloon_alert(user, "Not deployed")
+		return
+	return ..()
+
+/obj/item/weapon/gun/standard_mmg/toggle_aim_mode(mob/living/carbon/human/user)
+	if(!HAS_TRAIT(src, TRAIT_GUN_IS_AIMING) && !(deployment_flags & IS_DEPLOYED))
+		user.balloon_alert(user, "Not deployed")
+		return
+	return ..()
 
 /obj/item/weapon/gun/standard_mmg/machinegunner
 	starting_attachment_types = list(/obj/item/attachable/stock/t27, /obj/item/attachable/scope/unremovable/mmg)
@@ -505,7 +523,6 @@
 	reload_sound = 'sound/weapons/guns/interact/shotgun_shell_insert.ogg'
 	hand_reload_sound = 'sound/weapons/guns/interact/shotgun_shell_insert.ogg'
 	cocked_sound = 'sound/weapons/guns/interact/shotgun_reload.ogg'
-	opened_sound = 'sound/weapons/guns/interact/shotgun_open.ogg'
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_WIELDED_STABLE_FIRING_ONLY
 	reciever_flags = AMMO_RECIEVER_HANDFULS
 	default_ammo_type = /datum/ammo/bullet/sniper/clf_heavyrifle
@@ -520,7 +537,7 @@
 	starting_attachment_types = list(/obj/item/attachable/stock/clf_heavyrifle, /obj/item/attachable/scope)
 	attachable_offset = list("muzzle_x" = 45, "muzzle_y" = 19,"rail_x" = 18, "rail_y" = 24, "under_x" = 28, "under_y" = 13, "stock_x" = 8, "stock_y" = 0)
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED
+	deployment_flags = IS_DEPLOYABLE
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY
 	deployable_item = /obj/machinery/deployable/mounted
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
@@ -568,7 +585,7 @@
 	starting_attachment_types = list(/obj/item/attachable/scope/unremovable/standard_atgun)
 	attachable_allowed = list(/obj/item/attachable/scope/unremovable/standard_atgun)
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE|DEPLOYED_NO_ROTATE_ANCHORED|DEPLOYED_ANCHORED_FIRING_ONLY
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE|DEPLOYED_NO_ROTATE_ANCHORED|DEPLOYED_ANCHORED_FIRING_ONLY
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 
 	gun_firemode_list = list(GUN_FIREMODE_SEMIAUTO)
@@ -660,7 +677,7 @@
 	fire_delay = 1.1 SECONDS
 	burst_amount = 0
 	accuracy_mult = 1.2
-	item_flags = IS_DEPLOYABLE|TWOHANDED
+	deployment_flags = IS_DEPLOYABLE
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 
@@ -723,8 +740,8 @@
 		/obj/item/ammo_magazine/icc_hmg,
 	)
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED
-	gun_features_flags = GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
+	deployment_flags = IS_DEPLOYABLE
+	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 	actions_types = list(/datum/action/item_action/aim_mode)
 	aim_fire_delay = 0.05 SECONDS
@@ -781,7 +798,7 @@
 	burst_accuracy_bonus = 1
 	burst_scatter_mult = 0
 
-	item_flags = IS_DEPLOYABLE|TWOHANDED
+	deployment_flags = IS_DEPLOYABLE
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_IFF|GUN_SMOKE_PARTICLES
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 

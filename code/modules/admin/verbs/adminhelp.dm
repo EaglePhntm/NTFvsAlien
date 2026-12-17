@@ -300,17 +300,13 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		var/list/admemes = get_admin_counts(0)["present"]
 		if(admemes.len <= 0)
 			log_admin_private("No readminned admemes are present...")
-			if(CONFIG_GET(flag/amia_enabled))
-				log_admin_private("Automatic Mia is enabled, sending their whines to discord.")
-				to_chat(C, span_notice("No active admins are online. Your ahelp will try to be relayed to the admin channel now. Thank you for your patience."))
-				amia_ahelprelay(id,initiator_ckey,msg)
-			else if(CONFIG_GET(flag/webhook_enabled_admin))
+			if(CONFIG_GET(flag/webhook_enabled_admin))
 				log_admin_private("Webhook is enabled, sending their whines to discord.")
 				to_chat(C, span_notice("No active admins are online. Your ahelp will try to be relayed to the admin channel now. Thank you for your patience."))
-				amia_ahelprelay(id,initiator_ckey,msg)
+			else
+				to_chat(C, span_notice("No active admins are online and webhook seems disabled, you will have to wait for an admin to come online or reach out in discord."))
 
 	GLOB.ahelp_tickets.active_tickets += src
-
 
 /datum/admin_help/Destroy()
 	RemoveActive()
@@ -1118,3 +1114,17 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	if(length(admins_to_ping))
 		admins_to_ping[ADMINSAY_PING_UNDERLINE_NAME_INDEX] = jointext(msglist, " ") // without tuples, we must make do!
 		return admins_to_ping
+
+#define PINGID_ADMIN_PING "1582067636823527515"
+
+/proc/ahelprelay(ticketid, initckey, msg)
+	SHOULD_NOT_SLEEP(TRUE)
+	var/roundid = replacetext(GLOB.log_directory, "data/logs/", "")
+	var/roundtime
+	if (SSticker.HasRoundStarted())
+		roundtime = time2text((world.time - SSticker.round_start_time), "hh:mm", 0)
+	else
+		roundtime = "Pregame"
+	if(CONFIG_GET(flag/webhook_enabled_admin))
+		ASYNC
+			send_webhook_message_admin("New ahelp from [initckey]\nRound:[roundid]\nRound duration:[roundtime]\nTicket #[ticketid]:\n[msg]", PINGID_ADMIN_PING)

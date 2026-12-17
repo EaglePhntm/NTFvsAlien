@@ -199,7 +199,7 @@
 			if(icon_deny)
 				flick(icon_deny, src)
 			return
-	playsound(src, SFX_VENDING, 25, 0)
+	playsound(src, SFX_VENDING, 25, 0, MEDIUM_SOUND_RANGE)
 
 	if(icon_vend)
 		flick(icon_vend, src)
@@ -485,7 +485,6 @@
 		/obj/effect/vendor_bundle/vali = list(CAT_ARMMOD, "Vali chemical enhancement set", 0,"black"),
 		/obj/item/armor_module/module/eshield = list(CAT_ARMMOD, "Svalinn Energy Shield System", 0 , "black"),
 		/obj/item/armor_module/module/mirage = list(CAT_ARMMOD, "Loki Illusion Module", 0, "black"),
-		/obj/item/armor_module/module/armorlock = list(CAT_ARMMOD, "Thor Armorlock Module", 0, "black"),
 		/obj/item/clothing/mask/gas = list(CAT_MAS, "Transparent gas mask", 0,"black"),
 		/obj/item/clothing/mask/gas/hardlight = list(CAT_MAS, "Hardlight gas mask", 0,"black"),
 		/obj/item/clothing/mask/gas/tactical = list(CAT_MAS, "Tactical gas mask", 0,"black"),
@@ -1810,35 +1809,35 @@
 	)
 
 /obj/effect/vendor_bundle/vsd/light_armor
-	desc = "A set of Crasher multi-threat light ballistic armor, including an armor suit and helmet."
+	desc = "A set of Kurogane multi-threat light ballistic armor, including an armor suit and helmet."
 	gear_to_spawn = list(
 		/obj/item/clothing/suit/storage/marine/vsd_two,
 		/obj/item/clothing/head/helmet/marine/vsd_two,
 	)
 
 /obj/effect/vendor_bundle/vsd/medium_armor
-	desc = "A set of Crasher multi-threat medium-set ballistic armor, including an armor suit and helmet."
+	desc = "A set of Kurogane multi-threat medium-set ballistic armor, including an armor suit and helmet."
 	gear_to_spawn = list(
 		/obj/item/clothing/suit/storage/marine/vsd_two/marmor,
 		/obj/item/clothing/head/helmet/marine/vsd_two,
 	)
 
 /obj/effect/vendor_bundle/vsd/heavy_armor
-	desc = "A set of Crasher multi-threat heavy-set ballistic armor, including an armor suit and helmet."
+	desc = "A set of Kurogane multi-threat heavy-set ballistic armor, including an armor suit and helmet."
 	gear_to_spawn = list(
 		/obj/item/clothing/suit/storage/marine/vsd_two/harmor,
 		/obj/item/clothing/head/helmet/marine/vsd_two,
 	)
 
 /obj/effect/vendor_bundle/vsd/juggernaut_armor
-	desc = "A set of Crasher multi-threat 'Juggernaut' ballistic armor, including an armor suit and helmet. Designed for very high protection against ballistic threats."
+	desc = "A set of Kurogane multi-threat 'Juggernaut' ballistic armor, including an armor suit and helmet. Designed for very high protection against ballistic threats."
 	gear_to_spawn = list(
 		/obj/item/clothing/suit/storage/marine/vsd/juggernaut,
 		/obj/item/clothing/head/helmet/marine/vsd/juggernaut,
 	)
 
 /obj/effect/vendor_bundle/vsd/syndicate_armor
-	desc = "A set of Crasher multi-threat 'Syndicate' EOD ballistic armor, including an experimental armor suit and helmet. Designed for extreme explosive resistance."
+	desc = "A set of Kurogane multi-threat 'Syndicate' EOD ballistic armor, including an experimental armor suit and helmet. Designed for extreme explosive resistance."
 	gear_to_spawn = list(
 		/obj/item/clothing/suit/storage/marine/vsd/eod,
 		/obj/item/clothing/head/helmet/marine/vsd/eod,

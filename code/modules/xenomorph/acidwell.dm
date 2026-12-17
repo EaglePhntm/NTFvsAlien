@@ -11,9 +11,9 @@
 	max_integrity = 5
 	plane = FLOOR_PLANE
 	layer = ABOVE_WEEDS_LAYER
-
 	hit_sound = SFX_ALIEN_RESIN_MOVE
 	destroy_sound = SFX_ALIEN_RESIN_MOVE
+	xeno_structure_flags = DEPART_DESTRUCTION_IMMUNE
 	///How many charges of acid this well contains
 	var/charges = 1
 	///If a xeno is charging this well
@@ -118,7 +118,7 @@
 		if(!do_after(xeno_attacker, XENO_ACID_WELL_FILL_TIME, IGNORE_HELD_ITEM, src, BUSY_ICON_HOSTILE))
 			balloon_alert(xeno_attacker, "Stopped removing")
 			return
-		playsound(src, SFX_ALIEN_RESIN_BREAK, 25)
+		playsound(src, SFX_ALIEN_RESIN_BREAK, 25, FALSE, MEDIUM_SOUND_RANGE)
 		deconstruct(TRUE, xeno_attacker)
 		return
 
@@ -159,21 +159,21 @@
 		return
 	if(A.status_flags & GODMODE || A.status_flags & INCORPOREAL)
 		return
-	if(iscarbon(A))
+	if(iscarbon(A) || isvehicle(A))
 		HasProximity(A)
 
 /obj/structure/xeno/acidwell/HasProximity(atom/movable/AM)
 	if(!charges)
 		return
-	if(!isliving(AM))
-		return
-	var/mob/living/stepper = AM
-	if(stepper.stat == DEAD)
-		return
 
 	var/charges_used = 0
+	var/mob/living/living_stepper
+	if(isliving(AM))
+		living_stepper = AM
+		if(living_stepper.stat == DEAD)
+			return
 
-	for(var/obj/item/explosive/grenade/sticky/sticky_bomb in stepper.contents)
+	for(var/obj/item/explosive/grenade/sticky/sticky_bomb in AM.contents)
 		if(charges_used >= charges)
 			break
 		if(sticky_bomb.active)
@@ -181,18 +181,35 @@
 			sticky_bomb.forceMove(loc)
 			charges_used++
 
-	if(stepper.on_fire && (charges_used < charges))
-		stepper.ExtinguishMob()
+	if(living_stepper && living_stepper.is_on_fire() && (charges_used < charges))
+		living_stepper.extinguish_mob()
 		charges_used++
 
-	if(!issamexenohive(stepper))
-		punish_stepper(stepper)
-		charges_used = charges //humans stepping on it empties it out
+	if(!issamexenohive(AM))
+		if(living_stepper)
+			living_stepper.next_move_slowdown += charges * 2 //Acid spray has slow down so this should too; scales with charges, Min 2 slowdown, Max 10
+			living_stepper.apply_damage(charges * 10, BURN, BODY_ZONE_PRECISE_L_FOOT, ACID, penetration = 33)
+			living_stepper.apply_damage(charges * 10, BURN, BODY_ZONE_PRECISE_R_FOOT, ACID, penetration = 33)
+			charges_used = charges
+
+		else if(isvehicle(AM))
+			var/obj/vehicle/vehicle_stepper = AM
+			vehicle_stepper.take_damage(charges * 20, BURN, ACID, armour_penetration = 33)
+			COOLDOWN_INCREMENT(vehicle_stepper, cooldown_vehicle_move, charges * 2)
+			charges_used = charges
+
+		if(!charges_used)
+			return
+
+		AM.visible_message(span_danger("[AM] is immersed in [src]'s acid!") , \
+		span_danger("We are immersed in [src]'s acid!") , null, 5)
+		playsound(AM, "sound/bullets/acid_impact1.ogg", 10 * charges)
+		new /obj/effect/temp_visual/acid_bath(get_turf(src))
 
 	if(!charges_used)
 		return
 
-	var/datum/effect_system/smoke_spread/acid_smoke = new smoketype(get_turf(stepper)) //spawn acid smoke when charges are actually used
+	var/datum/effect_system/smoke_spread/xeno/acid/opaque/acid_smoke = new(get_turf(src)) //spawn acid smoke when charges are actually used
 	acid_smoke.set_up(0, src) //acid smoke in the immediate vicinity
 	acid_smoke.start()
 

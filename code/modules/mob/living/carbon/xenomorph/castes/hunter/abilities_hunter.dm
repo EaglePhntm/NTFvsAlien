@@ -37,13 +37,7 @@
 	///Stealth timer ID
 	var/stealth_timer
 	///Stealth disabler signals
-	var/disable_on_signals = list(
-		COMSIG_XENOMORPH_GRAB,
-		COMSIG_XENOMORPH_THROW_HIT,
-		COMSIG_LIVING_IGNITED,
-		COMSIG_LIVING_ADD_VENTCRAWL,
-		COMSIG_XENOABILITY_MIRAGE_SWAP
-	)
+	var/disable_on_signals = list()
 	///Flag for stealth behaviors
 	var/stealth_flags = DIS_OBJ_SLASH|DIS_MOB_SLASH|DIS_POUNCE|DIS_POUNCE_SLASH|WALK_ONLY_AP
 	///Sneak attack armor penetration value
@@ -78,7 +72,7 @@
 		return FALSE
 	if(owner.status_flags & INCORPOREAL)
 		return FALSE
-	if(xeno_owner.on_fire)
+	if(xeno_owner.is_on_fire())
 		to_chat(xeno_owner, "<span class='warning'>We're too busy being on fire to enter Stealth!</span>")
 		return FALSE
 	return TRUE
@@ -102,7 +96,7 @@
 	GLOB.round_statistics.hunter_cloaks++
 	SSblackbox.record_feedback("tally", "round_statistics", 1, "hunter_cloaks")
 
-	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(handle_stealth_move))
+	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(on_move))
 	RegisterSignal(owner, COMSIG_XENOMORPH_POUNCE_END, PROC_REF(sneak_attack_pounce))
 	RegisterSignal(owner, COMSIG_XENO_LIVING_THROW_HIT, PROC_REF(mob_hit))
 	RegisterSignal(owner, COMSIG_XENOMORPH_ATTACK_LIVING, PROC_REF(sneak_attack_slash))
@@ -110,12 +104,10 @@
 	RegisterSignal(owner, COMSIG_XENOMORPH_ZONE_SELECT, PROC_REF(sneak_attack_zone))
 	RegisterSignal(owner, COMSIG_XENOMORPH_PLASMA_REGEN, PROC_REF(plasma_regen))
 
-	// TODO: attack_alien() overrides are a mess and need a lot of work to make them require parentcalling
-	RegisterSignals(owner, disable_on_signals, PROC_REF(cancel_stealth))
+	register_disable_signals() //necessary for assassin's stuff
+
 	if(stealth_flags & DIS_OBJ_SLASH)
 		RegisterSignal(owner, COMSIG_XENOMORPH_ATTACK_OBJ, PROC_REF(on_obj_attack))
-
-	RegisterSignals(owner, list(SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT), SIGNAL_ADDTRAIT(TRAIT_FLOORED)), PROC_REF(cancel_stealth))
 
 	RegisterSignal(owner, COMSIG_XENOMORPH_TAKING_DAMAGE, PROC_REF(damage_taken))
 
@@ -125,6 +117,20 @@
 	addtimer(CALLBACK(src, PROC_REF(sneak_attack_cooldown)), HUNTER_POUNCE_SNEAKATTACK_DELAY)
 
 	START_PROCESSING(SSprocessing, src)
+
+/datum/action/ability/xeno_action/stealth/proc/register_disable_signals()
+	disable_on_signals = list(
+		COMSIG_XENOMORPH_GRAB,
+		COMSIG_XENOMORPH_THROW_HIT,
+		COMSIG_LIVING_IGNITED,
+		SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
+		SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT),
+		SIGNAL_ADDTRAIT(TRAIT_FLOORED),
+		COMSIG_XENOABILITY_MIRAGE_SWAP
+	)
+
+	// TODO: attack_alien() overrides are a mess and need a lot of work to make them require parentcalling
+	RegisterSignals(owner, disable_on_signals, PROC_REF(cancel_stealth))
 
 /datum/action/ability/xeno_action/stealth/process()
 	if(!stealth)
@@ -148,8 +154,10 @@
 		COMSIG_XENOMORPH_LEAP_BUMP,
 		COMSIG_XENOMORPH_ATTACK_OBJ,
 		COMSIG_LIVING_IGNITED,
+		SIGNAL_ADDTRAIT(TRAIT_MOVE_VENTCRAWLING),
 		SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT),
 		SIGNAL_ADDTRAIT(TRAIT_FLOORED),
+		COMSIG_XENOABILITY_MIRAGE_SWAP,
 		COMSIG_XENOMORPH_ZONE_SELECT,
 		COMSIG_XENOMORPH_PLASMA_REGEN,
 		COMSIG_XENOMORPH_TAKING_DAMAGE
@@ -176,9 +184,7 @@
 	to_chat(owner, span_xenodanger("We're ready to use Sneak Attack while stealthed."))
 	playsound(owner, 'sound/effects/alien/new_larva.ogg', 25, 0, 1)
 
-///Handles moving while in stealth
-/datum/action/ability/xeno_action/stealth/proc/handle_stealth_move()
-	SIGNAL_HANDLER
+/datum/action/ability/xeno_action/stealth/on_move(atom/source, atom/old_loc, move_dir, forced)
 	var/plasma_to_use
 	if(owner.m_intent == MOVE_INTENT_WALK)
 		plasma_to_use = (HUNTER_STEALTH_WALK_PLASMADRAIN * movement_cost_multiplier)
@@ -229,10 +235,10 @@
 		if(mark?.marked_target == M)
 			to_chat(owner, span_xenodanger("We strike our death mark with a calculated pounce."))
 			M.adjust_stagger(6 SECONDS)
-			M.add_slowdown(3)
+			M.adjust_slowdown(3)
 		else
 			M.adjust_stagger(3 SECONDS)
-			M.add_slowdown(2)
+			M.adjust_slowdown(2)
 		to_chat(owner, span_xenodanger("Pouncing from the shadows, we stagger our victim."))
 	if(stealth_flags & DIS_POUNCE_SLASH)
 		cancel_stealth()
@@ -270,7 +276,7 @@
 		paralyzesecs *= 2
 		armor_mod += sneak_attack_armor_pen //should double it.
 	target.adjust_stagger(staggerslow_stacks)
-	target.add_slowdown(staggerslow_stacks)
+	target.adjust_slowdown(staggerslow_stacks)
 	if(blinding_stacks)
 		target.blind_eyes(blinding_stacks)
 	if(paralyzesecs)
@@ -369,8 +375,10 @@
 	action_icon = 'icons/Xeno/actions/runner.dmi'
 	ability_cost = 20
 	cooldown_duration = 10 SECONDS
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_HUNTER_POUNCE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_HUNTER_POUNCE_SELECT,
 	)
 	use_state_flags = ABILITY_USE_BUCKLED
 	/// The range of this ability.
@@ -450,7 +458,7 @@
 ///Triggers the effect of a successful pounce on the target.
 /datum/action/ability/activable/xeno/pounce/proc/trigger_pounce_effect(mob/living/living_target)
 	if(pounce_sound)
-		playsound(get_turf(living_target), pounce_sound, 25, TRUE)
+		playsound(get_turf(living_target), pounce_sound, 25, TRUE, MEDIUM_SOUND_RANGE)
 	xeno_owner.Immobilize(self_immobilize_duration)
 	xeno_owner.forceMove(get_turf(living_target))
 	living_target.Paralyze(stun_duration)
@@ -482,7 +490,7 @@
 		return FALSE
 	if(!line_of_sight(owner, target, pounce_range))
 		return FALSE
-	if(!can_use_ability(target, override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+	if(!can_use_ability(target))
 		return FALSE
 	if(target.get_xeno_hivenumber() == owner.get_xeno_hivenumber())
 		return FALSE
@@ -752,8 +760,10 @@
 	desc = "Impairs the ability of hostile living creatures we can see in a 5x5 area. Targets will be unable to speak and hear for 10 seconds, or 15 seconds if they're your Hunter Mark target."
 
 	ability_cost = 50
+	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_SILENCE,
+		KEYBINDING_ALTERNATE = COMSIG_XENOABILITY_SILENCE_SELECT,
 	)
 	cooldown_duration = HUNTER_SILENCE_COOLDOWN
 	/// The multiplier of Silence's effects to the victim that the owner has selected with Hunter's Mark.

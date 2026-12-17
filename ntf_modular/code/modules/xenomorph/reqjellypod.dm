@@ -144,7 +144,7 @@
 		hivenumber = _hivenumber
 	. = ..()
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	name = "[hive.prefix][name]"
+	name = "[hive.prefix] [name]"
 	if(hive.color)
 		color = hive.color
 
@@ -472,7 +472,7 @@
 	//Checks if the patient is wearing a camera. Then it turns it on if it's off.
 	if(istype(patient.wear_ear, /obj/item/radio/headset/mainship))
 		var/obj/item/radio/headset/mainship/cam_headset = patient.wear_ear
-		if(!(cam_headset?.camera?.status))
+		if(!(cam_headset?.camera?.camera_flags & CAMERA_OPERATING))
 			cam_headset.camera.toggle_cam(null, FALSE)
 	if(user.client)
 		var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[user.ckey]

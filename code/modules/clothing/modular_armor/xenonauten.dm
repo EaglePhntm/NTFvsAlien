@@ -255,8 +255,8 @@
 	name = "\improper NTC standard flak jacket"
 	desc = "A flak jacket used by dropship pilots to protect themselves while flying in the cockpit. Excels in protecting the wearer against high-velocity solid projectiles."
 	item_flags = NONE
-	soft_armor = list(MELEE = 40, BULLET = 50, LASER = 50, ENERGY = 25, BOMB = 30, BIO = 5, FIRE = 25, ACID = 30)
-	slowdown = 0.25
+	soft_armor = MARINE_ARMOR_FLAK
+	slowdown = SLOWDOWN_ARMOR_FLAK
 
 	greyscale_config = /datum/greyscale_config/xenonaut/pilot
 
@@ -283,10 +283,10 @@
 	)
 
 /obj/item/clothing/suit/storage/marine/ballistic
-	name = "\improper Crasher multi-threat ballistic armor"
+	name = "\improper Kurogane multi-threat ballistic armor"
 	desc = "A reused design of a old body armor system from the 21st century."
-	soft_armor = list(MELEE = 40, BULLET = 65, LASER = 60, ENERGY = 40, BOMB = 45, BIO = 45, FIRE = 45, ACID = 45)
-	slowdown = 0.25
+	soft_armor = MARINE_ARMOR_FLAK
+	slowdown = SLOWDOWN_ARMOR_FLAK
 	armor_protection_flags = CHEST|GROIN|ARMS|LEGS|FEET|HANDS
 	icon = 'icons/mob/clothing/suits/marine_armor.dmi'
 	icon_state = "ballistic_vest"
@@ -326,7 +326,7 @@
 	)
 
 /obj/item/clothing/suit/storage/marine/vsd_two
-	name = "Crasher multi-threat light ballistic armor"
+	name = "Kurogane multi-threat light ballistic armor"
 	desc = "The Kurogane Neuro-Kinetics's main body armor. Protects the user from most bullet calibers."
 	icon = 'icons/mob/clothing/suits/marine_armor.dmi'
 	worn_icon_list = list(
@@ -349,12 +349,12 @@
 	current_variant = "urban"
 
 /obj/item/clothing/suit/storage/marine/vsd_two/plate_carrier
-	name = "Crasher multi-threat light plate carrier"
+	name = "Kurogane multi-threat light plate carrier"
 	icon_state = "vsd_plate_carrier"
 	worn_icon_state = "vsd_plate_carrier"
 
 /obj/item/clothing/suit/storage/marine/vsd_two/marmor
-	name = "Crasher multi-threat medium-set ballistic armor"
+	name = "Kurogane multi-threat medium-set ballistic armor"
 	desc = "Kurogane Neuro-Kinetics's uncommon use body armor, used usually by engineers. Protects the user from most bullet calibers."
 	icon_state = "vsd_marmor"
 	worn_icon_state = "vsd_marmor"
@@ -362,7 +362,7 @@
 	soft_armor = list(MELEE = 45, BULLET = 75, LASER = 55, ENERGY = 45, BOMB = 45, BIO = 50, FIRE = 45, ACID = 55)
 
 /obj/item/clothing/suit/storage/marine/vsd_two/harmor
-	name = "Crasher multi-threat heavy-set ballistic armor"
+	name = "Kurogane multi-threat heavy-set ballistic armor"
 	desc = "The Kurogane Neuro-Kinetics's leader set of armor, rarely given to the grunts. Protects the user from most bullet calibers."
 	icon_state = "vsd_harmor"
 	worn_icon_state = "vsd_harmor"

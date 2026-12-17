@@ -112,6 +112,20 @@
 			flick("olddoorctrl-denied",src)
 		return
 
+	button_pressed()
+
+
+/obj/machinery/door_control/attack_ai(mob/living/silicon/ai/AI)
+	return attack_hand(AI)
+
+
+/obj/machinery/door_control/proc/unpress()
+	pressed = FALSE
+	update_icon()
+
+
+/// Handles anything that should happen when the button is pressed.
+/obj/machinery/door_control/proc/button_pressed()
 	use_power(active_power_usage)
 	pressed = TRUE
 	update_icon()
@@ -125,14 +139,6 @@
 	desiredstate = !desiredstate
 	addtimer(CALLBACK(src, PROC_REF(unpress)), 15, TIMER_OVERRIDE|TIMER_UNIQUE)
 
-
-/obj/machinery/door_control/attack_ai(mob/living/silicon/ai/AI)
-	return attack_hand(AI)
-
-
-/obj/machinery/door_control/proc/unpress()
-	pressed = FALSE
-	update_icon()
 
 /obj/machinery/door_control/update_icon_state()
 	. = ..()

@@ -69,9 +69,12 @@
 	//and display them
 	add_to_all_mob_huds()
 
-	GLOB.huds[DATA_HUD_BASIC].add_hud_to(src)
-	GLOB.huds[DATA_HUD_XENO_HEART].add_to_hud(src)
-	GLOB.huds[DATA_HUD_XENO_HUMAN_SHARED].add_hud_to(src)
+	var/datum/atom_hud/basic_hud = GLOB.huds[DATA_HUD_BASIC]
+	basic_hud.add_hud_to(src)
+	var/datum/atom_hud/heart_hud = GLOB.huds[DATA_HUD_XENO_HEART]
+	heart_hud.add_to_hud(src)
+	var/datum/atom_hud/xeno_human_shared_hud = GLOB.huds[DATA_HUD_XENO_HUMAN_SHARED]
+	xeno_human_shared_hud.add_hud_to(src)
 
 /mob/living/carbon/human/register_init_signals()
 	. = ..()
@@ -172,7 +175,7 @@
 	if(!istype(wear_ear, /obj/item/clothing/ears/earmuffs))
 		adjust_ear_damage(ear_damage_amount * bomb_armor_ratio, ear_damage_amount * 4 * bomb_armor_ratio)
 	adjust_stagger(stagger_amount * bomb_armor_ratio)
-	add_slowdown(slowdown_amount * bomb_armor_ratio)
+	slowdown(slowdown_amount * bomb_armor_ratio)
 
 	#ifdef DEBUG_HUMAN_ARMOR
 	to_chat(world, "DEBUG EX_ACT: bomb_armor_ratio: [bomb_armor_ratio], b_loss: [b_loss], f_loss: [f_loss]")
@@ -187,7 +190,7 @@
 		M.emote("me", EMOTE_TYPE_VISIBLE, "[M.friendly] [src]")
 	else
 		if(M.attack_sound)
-			playsound(loc, M.attack_sound, 25, 1)
+			playsound(loc, M.attack_sound, 25, 1, MEDIUM_SOUND_RANGE)
 		visible_message(span_danger("[M] [M.attacktext] [src]!"))
 		log_combat(M, src, "attacked")
 		var/dam_zone = pick("chest", "l_hand", "r_hand", "l_leg", "r_leg")
@@ -697,7 +700,7 @@
 /mob/living/carbon/human/proc/play_xylophone()
 	visible_message(span_warning("[src] begins playing his ribcage like a xylophone. It's quite spooky."),span_notice("You begin to play a spooky refrain on your ribcage."),span_warning("You hear a spooky xylophone melody."))
 	var/song = pick('sound/effects/xylophone1.ogg','sound/effects/xylophone2.ogg','sound/effects/xylophone3.ogg')
-	playsound(loc, song, 25, 1)
+	playsound(loc, song, 25, 1, MEDIUM_SOUND_RANGE)
 
 
 /mob/living/carbon/human/proc/is_lung_ruptured()
@@ -1087,12 +1090,12 @@
 	return TRUE
 
 
-/mob/living/carbon/human/do_camera_update(oldloc, obj/item/radio/headset/mainship/H)
-	if(QDELETED(H?.camera) || oldloc == get_turf(src))
+/mob/living/carbon/human/do_camera_update(obj/item/radio/headset/mainship/headset)
+	if(QDELETED(headset?.camera))
 		return
 
-	var/datum/cameranet/net = H.camera.parent_cameranet
-	net.updatePortableCamera(H.camera)
+	var/datum/cameranet/net = headset.camera.parent_cameranet
+	net.updatePortableCamera(headset.camera)
 
 
 /mob/living/carbon/human/update_camera_location(oldloc)
@@ -1101,12 +1104,12 @@
 	if(!wear_ear || !istype(wear_ear, /obj/item/radio/headset/mainship) || oldloc == get_turf(src))
 		return
 
-	var/obj/item/radio/headset/mainship/H = wear_ear
+	var/obj/item/radio/headset/mainship/headset = wear_ear
 
-	if(QDELETED(H.camera))
+	if(QDELETED(headset.camera))
 		return
 
-	addtimer(CALLBACK(src, PROC_REF(do_camera_update), oldloc, H), 1 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(do_camera_update), headset), headset.camera.parent_cameranet.move_update_delay, TIMER_UNIQUE)
 
 
 /mob/living/carbon/human/get_language_holder()

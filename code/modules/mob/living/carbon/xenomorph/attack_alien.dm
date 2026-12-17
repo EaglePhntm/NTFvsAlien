@@ -21,7 +21,7 @@
 		return ..()
 	X.visible_message(span_danger("\The [X]'s grab is blocked by [src]'s shield!"),
 		span_danger("Our grab was blocked by [src]'s shield!"), null, 5)
-	playsound(loc, 'sound/weapons/alien_claw_block.ogg', 25, TRUE) //Feedback
+	playsound(loc, 'sound/weapons/alien_claw_block.ogg', 25, TRUE, MEDIUM_SOUND_RANGE) //Feedback
 	return FALSE
 
 
@@ -29,7 +29,7 @@
 
 	SEND_SIGNAL(src, COMSIG_LIVING_MELEE_ALIEN_DISARMED, X)
 	X.do_attack_animation(src, ATTACK_EFFECT_DISARM2)
-	playsound(loc, 'sound/weapons/alien_knockdown.ogg', 25, TRUE)
+	playsound(loc, 'sound/weapons/alien_knockdown.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
 	X.visible_message(span_warning("\The [X] shoves [src]!"),
 	span_warning("We shove [src]!"), null, 5)
 	return TRUE
@@ -98,7 +98,7 @@
 			sound = 'sound/weapons/thudswoosh.ogg'
 			X.visible_message("<span class='danger'>The spiderling clings to [src]!</span>",
 			"<span class='danger'>We grasp [src] and hold them still!</span>", null, 5)
-			add_slowdown(0.2,2)
+			adjust_slowdown(0.2,2)
 			playsound(loc, sound, 25, TRUE, 7)
 
 		if(IsParalyzed())
@@ -123,7 +123,7 @@
 			apply_damage(damage_to_deal, STAMINA, BODY_ZONE_CHEST, armor_block, FALSE, FALSE, TRUE, armor_pen, X)
 			X.visible_message("<span class='danger'>[X] wrestles [src]-!</span>",
 			"<span class='danger'>We wrestle [src]!</span>", null, 5)
-			add_slowdown(0.4,2)
+			adjust_slowdown(0.4,2)
 			if(stamina_loss >= maxHealth * STAMINA_LOSS_LIMIT_MULTIPLIER) //same as regular stamina exhaustion stun.
 				if(!IsParalyzed())
 					visible_message(null, "<span class='danger'>You are too weakened to keep resisting [X], you slump to the ground!</span>")
@@ -147,12 +147,12 @@
 				visible_message(null, "<span class='danger'>The spiderlings are clinging to you and slowing you down!</span>")
 				X.visible_message("<span class='danger'>[X] grasps [src] and holds them still!</span>",
 					"<span class='danger'>We slam [src] to the ground!</span>", null, 5)
-				add_slowdown(0.2,2)
+				adjust_slowdown(0.2,2)
 		else
 			sound = 'sound/weapons/punchmiss.ogg'
 			X.visible_message("<span class='danger'>[X] attempted to disarm [src] but they resist!</span>",
 			"<span class='danger'>We attempt to disarm [src] but it resisted!</span>", null, 5)
-			add_slowdown(0.4,2)
+			adjust_slowdown(0.4,2)
 
 
 	log_combat(X, src, "disarmed")
@@ -237,7 +237,7 @@
 
 	//Somehow we will deal no damage on this attack
 	if(!damage)
-		playsound(X.loc, 'sound/weapons/alien_claw_swipe.ogg', 25, 1)
+		playsound(X.loc, 'sound/weapons/alien_claw_swipe.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 		X.do_attack_animation(src)
 		X.visible_message(span_danger("\The [X] lunges at [src]!"), \
 		span_danger("We lunge at [src]!"), null, 5)
@@ -247,7 +247,7 @@
 	X.do_attack_animation(src, attack_effect)
 
 	//The normal attack proceeds
-	playsound(loc, X.attack_sound, 25, 1)
+	playsound(loc, X.attack_sound, 25, 1, MEDIUM_SOUND_RANGE)
 	X.visible_message("[attack_message1]", \
 	"[attack_message2]")
 
@@ -275,7 +275,7 @@
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
 	spark_system.start(src)
-	playsound(loc, SFX_ALIEN_CLAW_METAL, 25, TRUE)
+	playsound(loc, SFX_ALIEN_CLAW_METAL, 25, TRUE, MEDIUM_SOUND_RANGE)
 
 /mob/living/silicon/attack_alien_harm(mob/living/carbon/xenomorph/X, dam_bonus, set_location = FALSE, random_location = FALSE, no_head = FALSE, no_crit = FALSE, force_intent = null)
 
@@ -289,7 +289,7 @@
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
 	spark_system.start(src)
-	playsound(loc, SFX_ALIEN_CLAW_METAL, 25, TRUE)
+	playsound(loc, SFX_ALIEN_CLAW_METAL, 25, TRUE, MEDIUM_SOUND_RANGE)
 
 
 /mob/living/carbon/xenomorph/attack_alien_harm(mob/living/carbon/xenomorph/X, dam_bonus, set_location = FALSE, random_location = FALSE, no_head = FALSE, no_crit = FALSE, force_intent = null)
@@ -309,18 +309,20 @@
 	if(stat == DEAD)
 		if(istype(wear_ear, /obj/item/radio/headset/mainship))
 			var/obj/item/radio/headset/mainship/cam_headset = wear_ear
-			if(cam_headset?.camera?.status)
-				cam_headset.camera.toggle_cam(null, FALSE)
-				playsound(loc, SFX_ALIEN_CLAW_METAL, 25, 1)
+			if(cam_headset?.camera?.camera_flags & CAMERA_TURNED_ON)
+				cam_headset.camera.toggle_cam()
+				playsound(loc, SFX_ALIEN_CLAW_METAL, 25, 1, MEDIUM_SOUND_RANGE)
 				X.do_attack_animation(src, ATTACK_EFFECT_CLAW)
 				to_chat(X, span_warning("We disable the creatures hivemind sight apparatus."))
 				return FALSE
 
 		if(length(static_light_sources) || length(hybrid_light_sources) || length(affected_movable_lights))
-			playsound(loc, SFX_ALIEN_CLAW_METAL, 25, 1)
+			playsound(loc, SFX_ALIEN_CLAW_METAL, 25, 1, MEDIUM_SOUND_RANGE)
 			X.do_attack_animation(src, ATTACK_EFFECT_CLAW)
 			disable_lights(sparks = TRUE)
 			to_chat(X, span_warning("We disable whatever annoying lights the dead creature possesses."))
+		else if(iszombie(src))
+			rip_out_heart(X, FALSE)
 		else
 			var/implanted_larvas
 			for(var/mob/living/carbon/xenomorph/larva/implanted in contents)
@@ -352,7 +354,7 @@
 	if(xeno_attacker.status_flags & INCORPOREAL)
 		return FALSE
 
-	if (xeno_attacker.fortify || xeno_attacker.behemoth_charging || xeno_attacker.endurance_active)
+	if (xeno_attacker.fortify || xeno_attacker.endurance_active)
 		return FALSE
 
 	if(xeno_attacker.handcuffed)
@@ -360,18 +362,18 @@
 
 	switch(xeno_attacker.a_intent)
 		if(INTENT_HELP)
-			if(on_fire)
-				fire_stacks = max(fire_stacks - 1, 0)
+			if(is_on_fire())
+				adjust_burning(-1)
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, 1, 7)
 				xeno_attacker.visible_message(span_danger("[xeno_attacker] tries to put out the fire on [src]!"), \
 					span_warning("We try to put out the fire on [src]!"), null, 5)
-				if(fire_stacks <= 0)
+				if(!is_on_fire())
 					xeno_attacker.visible_message(span_danger("[xeno_attacker] has successfully extinguished the fire on [src]!"), \
 						span_notice("We extinguished the fire on [src]."), null, 5)
-					ExtinguishMob()
+					extinguish_mob()
 				return TRUE
-			xeno_attacker.visible_message(span_notice("\The [xeno_attacker] caresses \the [src] with [xeno_attacker.p_their()] scythe-like arm."), \
-			span_notice("We caress \the [src] with our scythe-like arm."), null, 5)
+			xeno_attacker.visible_message(span_notice("\The [xeno_attacker] caresses [src] with [xeno_attacker.p_their()] hand."), \
+			span_notice("We caress [src] with our hand."), null, 5)
 			return FALSE
 
 		if(INTENT_GRAB)

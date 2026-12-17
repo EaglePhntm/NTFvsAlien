@@ -723,10 +723,6 @@
 	},
 /turf/open/floor/mainship/sterile/dark,
 /area/shuttle/canterbury/medical)
-"kt" = (
-/obj/item/weapon/gun/sentry/ads_system/premade,
-/turf/open/floor/mainship/mono,
-/area/shuttle/canterbury)
 "nN" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/mainship/red/full,
@@ -735,6 +731,11 @@
 /obj/machinery/door/airlock/mainship/marine/canterbury{
 	dir = 8
 	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury)
+"qi" = (
+/obj/effect/landmark/corrupted_larva,
+/obj/effect/landmark/corrupted_larva,
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
 "qK" = (
@@ -752,7 +753,6 @@
 /obj/machinery/shower{
 	dir = 1
 	},
-/obj/item/weapon/gun/sentry/ads_system/premade,
 /turf/open/floor/mainship/sterile/dark,
 /area/shuttle/canterbury/medical)
 "yh" = (
@@ -767,7 +767,8 @@
 "zN" = (
 /obj/machinery/vending/engivend,
 /obj/machinery/light/small{
-	dir = 8
+	dir = 8;
+	status = 0
 	},
 /turf/open/floor/mainship/orange/full,
 /area/shuttle/canterbury)
@@ -1101,7 +1102,7 @@ an
 bp
 bq
 bq
-kt
+qi
 an
 bu
 cy

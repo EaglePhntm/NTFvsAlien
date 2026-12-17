@@ -28,8 +28,9 @@ params
 			active_admins.Add(C)
 
 	if(!length(active_admins)) // If no admin just return the default option
+		/* nobody cares
 		log_admin("Admin Approval: '[admin_message]' was answered with [default_option] due to lack of online admin.")
-		send2tgs_adminless_only("Approval", "'[admin_message]' was answered with [default_option] due to lack of online admin")
+		*/
 		return
 
 	var/approval_id = num2text(UNIQUEID)

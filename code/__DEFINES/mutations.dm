@@ -19,9 +19,7 @@ GLOBAL_LIST_INIT(veil_mutations, typecacheof(/datum/mutation_upgrade/veil))
 #define MUTATION_BIOMASS_PER_HIVE_TARGET_REWARD 135 // equivalent to 4.5 cocooned monkeys or 9 psydrained ones
 
 // The amount of strategic points needed to purchase a mutation building.
-#define MUTATION_SHELL_CHAMBER_COST 400
-#define MUTATION_SPUR_CHAMBER_COST 400
-#define MUTATION_VEIL_CHAMBER_COST 400
+#define MUTATION_CHAMBER_COST 800
 
 /// The threshold requirement for obtaining an additional mutation.
 #define MUTATION_BIOMASS_THRESHOLD_T1 300
@@ -37,7 +35,3 @@ GLOBAL_LIST_INIT(veil_mutations, typecacheof(/datum/mutation_upgrade/veil))
 #define MUTATION_SHELL "shell"
 #define MUTATION_SPUR "spur"
 #define MUTATION_VEIL "veil"
-
-/// The minimum and maximum of chambers that can exist.
-#define MUTATION_CHAMBER_MINIMUM 0
-#define MUTATION_CHAMBER_MAXIMUM 3

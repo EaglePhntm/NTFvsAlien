@@ -1,5 +1,5 @@
 /obj/item/teleporter_kit/premade
-	item_flags = IS_DEPLOYABLE|DEPLOY_ON_INITIALIZE|DEPLOYED_NO_PICKUP
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 
 /obj/item/teleporter_kit/premade/Initialize(mapload)
 	.=..()
@@ -164,7 +164,7 @@ GLOBAL_LIST_EMPTY(indestructible_teleporters)
 	attempt_teleport(usr)
 
 /obj/item/teleporter_kit/premade/vehicular
-	item_flags = IS_DEPLOYABLE|DEPLOY_ON_INITIALIZE|DEPLOYED_NO_PICKUP
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE
 	name = "\improper ASRS Vehicular Bluespace teleporter"
 	desc = "An advanced bluespace telepad for moving personnel and equipment across vast distances to another prelinked teleporter.  Specially modified to be usuable from within a vehicle.  Ctrl+Click on a tile to deploy, use a crowbar to remove the power cell. Cannot be undeployed."
 

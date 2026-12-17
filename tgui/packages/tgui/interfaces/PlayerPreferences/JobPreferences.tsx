@@ -146,6 +146,7 @@ export const JobPreferences = (props) => {
     'Stripper Colonist',
     'Maid Colonist',
     'Synthetic Colonist',
+    'Colony Administrator',
   ];
   const pmcJobs = [
     'AC Standard',

@@ -379,7 +379,7 @@
 	playsound(loc, 'sound/bullets/acid_impact1.ogg', 50, 1)
 	new /obj/alien/resin/sticky(get_turf(wearer), hivenumber) //no area effect but non thin sticky
 	wearer.adjust_stagger(3 SECONDS)
-	wearer.add_slowdown(15)
+	wearer.adjust_slowdown(15)
 	if(wearer.reagents.get_reagent_amount(injected_chemical_type) < 50)
 		wearer.reagents.add_reagent(injected_chemical_type, amount_injected, no_overdose = TRUE)
 

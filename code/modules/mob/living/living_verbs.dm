@@ -10,7 +10,7 @@
 		return
 
 	if(!resting)
-		if(is_ventcrawling)
+		if(HAS_TRAIT(src, TRAIT_MOVE_VENTCRAWLING))
 			return FALSE
 		set_resting(TRUE, FALSE)
 		return
@@ -49,7 +49,7 @@
 	hud_used?.rest_icon?.update_icon()
 
 
-/mob/living/human/verb/rclone()
+/mob/living/human/verb/reclone()
 	set category = "OOC"
 	set name = "Reclone"
 

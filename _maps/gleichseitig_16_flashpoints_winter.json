@@ -10,9 +10,11 @@
 		"set5": 1,
 		"set6": 1
 	},
+	"map_owner": "Ehrman Steadfast Republics",
+	"map_owner_short": "ESR",
 	"quickbuilds": 2700,
 	"armor": "urban",
-	"announce_text": "The Central Parliament of the Ehrman Steadfast Republics ruled in favor of SOL-FED intervention to quell a contention zone. Be advised that your area of operation may contain hostiles of Imladrisean, Volkronen and XX-121 backgrounds. Every confirmed kill or capture will be rewarded by the Ehrman Republic Military. Gear up and prepare to deploy, the weather forecast reports blizzards!",
+	"announce_text": "The Central Parliament of the Ehrman Steadfast Republics ruled in favor of Corporate Council intervention to quell a contention zone. Be advised that your area of operation may contain hostiles of Imladrisean, Volkronen and XX-121 backgrounds. Every confirmed kill or capture will be rewarded by the Ehrman Republic Military. Gear up and prepare to deploy, the weather forecast reports blizzards!",
 	"traits":[{
 		"weather_snowstorm": true,
 		"No Parallax": true,

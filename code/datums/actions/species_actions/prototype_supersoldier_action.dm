@@ -380,7 +380,7 @@ GLOBAL_LIST_INIT(stim_type_lookup, init_stims())
 /datum/stim/crit_increase/finish_cast(mob/living/owner)
 	owner.health_threshold_crit -=35
 	owner.health_threshold_dead -=50
-	owner.add_slowdown(10)
+	owner.adjust_slowdown(10)
 	return ..()
 
 /datum/stim/crit_increase/end_effects(mob/living/owner)
@@ -453,7 +453,7 @@ GLOBAL_LIST_INIT(stim_type_lookup, init_stims())
 	stim_uid = "powerloaderskillbuff"
 	stim_flags = STIM_ALLOW_DUPE
 	skills = list(SKILL_POWERLOADER = 1)
-	max_skills = list(SKILL_POWERLOADER = SKILL_POWERLOADER_PRO) // ensures RO and such are still better
+	max_skills = list(SKILL_POWERLOADER = SKILL_POWERLOADER_MASTER) // if stacked high enough, can compare to RO and co.
 
 /particles/stims
 	count = 4

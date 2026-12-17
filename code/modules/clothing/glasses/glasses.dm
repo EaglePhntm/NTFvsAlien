@@ -82,7 +82,7 @@
 	active = !active
 
 	if(active && activation_sound)
-		playsound(get_turf(src), activation_sound, activation_volume)
+		playsound(get_turf(src), activation_sound, 15, FALSE, SUPPRESSED_SOUND_RANGE)
 		if(static_severity)
 			user.overlay_fullscreen("glasses_blur", /atom/movable/screen/fullscreen/damage/brute/nvg, 6)
 			var/to_use = /atom/movable/screen/fullscreen/flash/noise/nvg_weak
@@ -95,7 +95,7 @@
 					to_use = /atom/movable/screen/fullscreen/flash/noise/nvg_strong
 			user.overlay_fullscreen("glasses_static", to_use)
 	else if(!active && deactivation_sound)
-		playsound(get_turf(src), deactivation_sound, deactivation_volume)
+		playsound(get_turf(src), deactivation_sound, 15, FALSE, SUPPRESSED_SOUND_RANGE)
 		if(static_severity)
 			user.clear_fullscreen("glasses_static")
 			user.clear_fullscreen("glasses_blur")
@@ -395,7 +395,7 @@
 		qdel(src)
 		user.put_in_hands(P)
 	else if(istype(I, /obj/item/clothing/glasses/night/m56_goggles))
-		var/obj/item/clothing/glasses/night/sunglasses/P = new
+		var/obj/item/clothing/glasses/night/m56_goggles/sunglasses/P = new
 		to_chat(user, span_notice("You fasten the KTLD sight to the inside of the glasses."))
 		qdel(I)
 		qdel(src)

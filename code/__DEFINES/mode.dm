@@ -148,8 +148,8 @@
 #define XENODEATHTIME_CHECK(M) ((M.key in GLOB.key_to_time_of_xeno_death)  && ((world.time - (GLOB.key_to_time_of_xeno_death[M.key] ? GLOB.key_to_time_of_xeno_death[M.key] : -INFINITY) < SSticker.mode?.xenorespawn_time)))
 #define XENODEATHTIME_MESSAGE(M) to_chat(M, span_warning("You have been dead for [(world.time - GLOB.key_to_time_of_xeno_death[M.key]) * 0.1] second\s.</span><br><span class ='warning'>You must wait [SSticker.mode?.xenorespawn_time * 0.1] seconds before rejoining the game as a Xenomorph! You can take a SSD minion without resetting your timer."))
 
-#define WHITELIST_CHECK(C) (C in GLOB.whitelisted_clients)
-#define WHITELIST_MESSAGE(C) (to_chat(C, span_danger("<hr>You were unable to do that because you are not whitelisted.  Please join the discord to get whitelisted ([CONFIG_GET(string/discordurl)]).  If this is not possible for you, you can apply for an exception via ahelp(F1).  If you were whitelisted since you connected, please try reconnecting.  If you connected less than a second ago, please wait a second and try again.  If this does not help, please open a ticket on our discord or ahelp for assistance.\n")))
+#define WHITELIST_CHECK(C) (C in GLOB.whitelist)
+#define WHITELIST_MESSAGE(C) (to_chat(C, span_danger("<hr>You were unable to do that because you are not whitelisted.  Please join the discord to get whitelisted ([CONFIG_GET(string/discordurl)]).  If this is not possible for you, you can apply for an exception via ahelp(F1).  If you were whitelisted since you connected, please try reconnecting.  If you connected less than a second ago, please wait a second and try again.  If this does not help, please open a ticket on our discord or ahelp for assistance. You will need to provide proof you are over 18.\n")))
 
 #define COUNT_IGNORE_HUMAN_SSD (1<<0)
 #define COUNT_IGNORE_XENO_SSD (1<<1)
@@ -182,10 +182,10 @@
 #define PSY_DRAIN_REWARD_MIN 18 //ntf edit
 //How many psy points are gave every 5 second by a cocoon at low pop
 //#define COCOON_PSY_POINTS_REWARD_MAX 3
-#define COCOON_PSY_POINTS_REWARD_MAX 1.8 //ntf edit
+#define COCOON_PSY_POINTS_REWARD_MAX 0.6 //ntf edit
 //How many psy points are gave every 5 second by a cocoon at high pop
 //#define COCOON_PSY_POINTS_REWARD_MIN 1
-#define COCOON_PSY_POINTS_REWARD_MIN 0.6 //ntf edit
+#define COCOON_PSY_POINTS_REWARD_MIN 0.2 //ntf edit
 
 //The player pop consider to be very high pop
 #define HIGH_PLAYER_POP 80
@@ -217,9 +217,15 @@
 #define ZOMBIE_CRASH_POINTS_PER_TUNNEL_MAX 240
 #define ZOMBIE_CRASH_STRATEGIC_PSY_POINTS_PER_TUNNEL 400
 #define ZOMBIE_CRASH_TACTICAL_PSY_POINTS_PER_TUNNEL 50
+#define ZOMBIE_CRASH_STRATEGIC_PSY_POINTS_PER_CYCLE 50
+#define ZOMBIE_CRASH_TACTICAL_PSY_POINTS_PER_CYCLE 10
 #define ZOMBIE_CRASH_POINTS_MAXIMUM 60
 /// The marine pop considered to be high pop, only for Zombie Crash.
 #define HIGH_MARINE_POP_ZOMBIE_CRASH 20
+/// The amount of alive non ssd marines in order for observers to take over sentient zombies.
+#define ZOMBIE_CRASH_MINIMUM_MARINES_FOR_SENTIENT_ZOMBIE 4
+/// The xeno stat multiplier usually set by autobalance, modifies GLOB.xeno_stat_multiplicator_buff
+#define ZOMBIE_CRASH_XENO_STAT_MULTIPLIER 4
 
 #define NUCLEAR_WAR_MECH_MINIMUM_POP_REQUIRED 20 // This amount of clients must be connected at gamemode setup to get the first mech pilot slot.
 #define NUCLEAR_WAR_MECH_INTERVAL_PER_SLOT 20 // After meeting NUCLEAR_WAR_MECH_MINIMUM_POP_REQUIRED, a mech pilot slot is open for each set of X clients.

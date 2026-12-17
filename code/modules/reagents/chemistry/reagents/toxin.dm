@@ -18,9 +18,6 @@
 		L.adjustToxLoss(toxpwr*0.5*effect_str)
 	return ..()
 
-///For medicines that generate toxin reagent when metabolized
-/datum/reagent/toxin/scannable
-
 /datum/reagent/toxin/hptoxin
 	name = "Toxin"
 	description = "A toxic chemical."
@@ -152,22 +149,22 @@
 	taste_description = "sourness"
 
 /datum/reagent/toxin/mindbreaker/on_mob_life(mob/living/L, metabolism)
-	L.hallucination += 10
+	L.adjust_hallucination(10)
 	return ..()
 
 /datum/reagent/toxin/mindbreaker/overdose_process(mob/living/L, metabolism)
 	L.adjustToxLoss(1)
-	L.jitter(5)
+	L.adjust_jitter(5)
 	if(prob(10) && !L.stat)
 		L.Unconscious(10 SECONDS)
 
 /datum/reagent/toxin/mindbreaker/overdose_crit_process(mob/living/L, metabolism)
 	L.adjustToxLoss(1)
 	L.adjustBrainLoss(1, TRUE)
-	L.jitter(5)
+	L.adjust_jitter(5)
 	if(prob(10) && !L.stat)
 		L.Unconscious(10 SECONDS)
-	L.drowsy(30)
+	L.drowzy(30)
 
 //Reagents used for plant fertilizers.
 /datum/reagent/toxin/fertilizer
@@ -236,12 +233,12 @@
 			if(prob(10))
 				L.emote("yawn")
 				L.KnockdownNoChain(10 SECONDS)
-			L.drowsy(20)
+			L.set_drowziness(20)
 		if(9 to 80)
 			L.Sleeping(30 SECONDS) //previously knockdown, no good for a soporific.
-			L.drowsy(30)
+			L.set_drowziness(30)
 		if(81 to INFINITY)
-			L.adjustDrowsyness(2)
+			L.adjust_drowziness(2)
 	L.reagent_pain_modifier += PAIN_REDUCTION_HEAVY
 	return ..()
 
@@ -271,7 +268,7 @@
 		if(1 to 60)
 			L.Sleeping(10 SECONDS)
 		if(61 to INFINITY)
-			L.adjustDrowsyness(2)
+			L.adjust_drowziness(2)
 			L.adjustToxLoss((current_cycle/4 - 25)*effect_str)
 	return ..()
 
@@ -480,11 +477,11 @@
 		if(19 to 40)
 			power = (6*effect_str)
 			L.reagent_pain_modifier -= PAIN_REDUCTION_HEAVY
-			L.jitter(4) //Shows that things are bad
-		if(41 to INFINITY)
+			L.adjust_jitter(4) //Shows that things are bad
+		if(46 to INFINITY)
 			power = (15*effect_str)
 			L.reagent_pain_modifier -= PAIN_REDUCTION_VERY_HEAVY
-			L.jitter(8) //Shows that things are *really* bad
+			L.adjust_jitter(8) //Shows that things are *really* bad
 
 	power *= healthfactor
 	/*
@@ -742,13 +739,13 @@
 			L.reagent_pain_modifier -= PAIN_REDUCTION_LIGHT
 		if(11 to 20)
 			L.reagent_pain_modifier -= PAIN_REDUCTION_HEAVY
-			L.jitter(4)
+			L.adjust_jitter(4)
 		if(21 to 30)
 			L.reagent_pain_modifier -= PAIN_REDUCTION_VERY_HEAVY
-			L.jitter(6)
+			L.adjust_jitter(6)
 		if(31 to INFINITY)
 			L.reagent_pain_modifier -= PAIN_REDUCTION_VERY_HEAVY * 1.5 //bad times ahead
-			L.jitter(8)
+			L.adjust_jitter(8)
 
 	if(current_cycle > 21)
 		L.adjustStaminaLoss(effect_str)

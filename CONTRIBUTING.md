@@ -24,7 +24,7 @@
 
 ## Reporting Issues
 
-See [this page](https://github.com/tgstation/TerraGov-Marine-Corps/issues/new?template=bug_report.md) for a guide and format to issue reports.
+See [this page](https://github.com/EaglePhntm/NTFvsAlien/issues/new?template=bug_report.md) for a guide and format to issue reports.
 
 ## Introduction
 
@@ -721,7 +721,7 @@ Note: While there has historically been a strong impulse to use associated lists
 
 #### Don't create code that hangs references
 
-This is part of the larger issue of hard deletes, read this file for more info: [Guide to Harddels](https://github.com/tgstation/TerraGov-Marine-Corps/blob/master/.github/HARDDEL_GUIDE.md))
+This is part of the larger issue of hard deletes, read this file for more info: [Guide to Harddels](https://github.com/EaglePhntm/NTFvsAlien/blob/master/.github/HARDDEL_GUIDE.md))
 
 #### Other Notes
 

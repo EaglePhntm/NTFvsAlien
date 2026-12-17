@@ -1,7 +1,7 @@
 /datum/game_mode/infestation/crash/zombie
 	name = "Zombie Crash"
 	config_tag = "Zombie Crash"
-	round_type_flags = MODE_ALLOW_MARINE_QUICKBUILD|MODE_XENO_GRAB_DEAD_ALLOWED|MODE_INFESTATION|MODE_PSY_POINTS|MODE_SILO_RESPAWN|MODE_MUTATIONS_OBTAINABLE|MODE_BUFFED_XENO_ABILITIES
+	round_type_flags = MODE_ALLOW_MARINE_QUICKBUILD|MODE_APC_ALL_ACCESS|MODE_XENO_GRAB_DEAD_ALLOWED|MODE_INFESTATION|MODE_PSY_POINTS|MODE_SILO_RESPAWN|MODE_MUTATIONS_OBTAINABLE|MODE_BUFFED_XENO_ABILITIES
 	xeno_abilities_flags = ABILITY_ALL_GAMEMODE //Non pvp
 	round_type_flags2 = MODE_2_CAMPAIGN_LITE_SUPPORT|MODE_2_SINGLE_USE_NUKE_DISK_GENERATOR|MODE_2_CHILL_RULES|MODE_2_ALLOW_LOADOUTS
 	required_players = 1
@@ -47,11 +47,14 @@
 
 /datum/game_mode/infestation/crash/zombie/post_setup()
 	. = ..()
+	balance_scales()
 	var/list/z_levels = SSmapping.levels_by_any_trait(list(ZTRAIT_GROUND))
 	for(var/obj/effect/landmark/corpsespawner/corpse AS in GLOB.corpse_landmarks_list)
 		if(!(corpse.z in z_levels))
 			continue
 		corpse.create_zombie()
+
+	GLOB.xeno_stat_multiplicator_buff = ZOMBIE_CRASH_XENO_STAT_MULTIPLIER
 
 	for(var/i in (GLOB.zombie_spawner_turfs + GLOB.xeno_resin_silo_turfs))
 		new /obj/effect/ai_node/spawner/zombie(i)
@@ -61,6 +64,8 @@
 		new /obj/machinery/marine_selector/zombie_crash(get_turf(i))
 	for(var/i in GLOB.sentry_crate_spawns)
 		new /obj/item/storage/box/crate/sentry/incendiary(get_turf(i))
+	for(var/i in GLOB.corrupted_larva_spawns)
+		new /mob/living/carbon/xenomorph/larva/Corrupted/iff(get_turf(i))
 
 	new /obj/structure/xeno/silo(get_turf(shuttle))
 
@@ -95,6 +100,8 @@
 	. = ..()
 	global_rally_zombies(generating_computer, TRUE)
 	give_all_humans_points(ZOMBIE_CRASH_POINTS_PER_CYCLE_MIN, ZOMBIE_CRASH_POINTS_PER_CYCLE_MIN, ZOMBIE_CRASH_POINTS_PER_CYCLE_MAX)
+	SSpoints.add_tactical_psy_points(XENO_HIVE_CORRUPTED, ZOMBIE_CRASH_TACTICAL_PSY_POINTS_PER_CYCLE)
+	SSpoints.add_strategic_psy_points(XENO_HIVE_CORRUPTED, ZOMBIE_CRASH_STRATEGIC_PSY_POINTS_PER_CYCLE)
 
 /// Evenly distributes an amount of points to all alive humans who are actively playing. Minimum/maximum points scales on population.
 /datum/game_mode/infestation/crash/zombie/proc/give_all_humans_points(flat, minimum, maximum)
@@ -116,10 +123,11 @@
 			continue
 		zcrash_vendor.add_personal_points(human, vendor_points_per_alive_marine)
 
-///Counts humans and zombies not in valhalla
-/datum/game_mode/infestation/crash/zombie/proc/count_humans_and_zombies(list/z_levels = SSmapping.levels_by_any_trait(list(ZTRAIT_MARINE_MAIN_SHIP, ZTRAIT_GROUND, ZTRAIT_RESERVED)), count_flags)
+///Counts humans, corrupted xenos and zombies not in valhalla
+/datum/game_mode/infestation/crash/zombie/proc/count_humans_xenos_and_zombies(list/z_levels = SSmapping.levels_by_any_trait(list(ZTRAIT_MARINE_MAIN_SHIP, ZTRAIT_GROUND, ZTRAIT_RESERVED)), count_flags)
 	var/num_humans = 0
 	var/num_zombies = 0
+	var/num_xenos = 0
 
 	for(var/z in z_levels)
 		for(var/mob/living/carbon/human/H  in GLOB.humans_by_zlevel["[z]"])
@@ -133,14 +141,35 @@
 			if(isspaceturf(H.loc))
 				continue
 			num_humans++
-	return list(num_humans, num_zombies)
+
+		for(var/mob/living/carbon/xenomorph/xeno in GLOB.hive_datums[XENO_HIVE_CORRUPTED].xenos_by_zlevel["[z]"])
+			if(!istype(xeno)) // Small fix?
+				continue
+			if(!xeno.client && xeno.afk_status == MOB_DISCONNECTED)
+				continue
+			if(is_xeno_in_forbidden_zone(xeno))
+				continue
+			if(isspaceturf(xeno.loc))
+				continue
+			if(xeno.xeno_caste.upgrade == XENO_UPGRADE_BASETYPE) //Ais don't count
+				continue
+			// Never count hivemind
+			if(isxenohivemind(xeno))
+				continue
+
+			num_xenos++
+	return list(num_humans, num_zombies, num_xenos)
+
+/datum/game_mode/infestation/crash/zombie/can_ghosts_join_as_zombies()
+	var/list/living_player_list = count_humans_xenos_and_zombies(count_flags = COUNT_IGNORE_HUMAN_SSD)
+	return living_player_list[1] >= ZOMBIE_CRASH_MINIMUM_MARINES_FOR_SENTIENT_ZOMBIE
 
 /datum/game_mode/infestation/crash/zombie/balance_scales()
 	if(GLOB.zombie_spawners == 0)
 		return
 
-	var/list/living_player_list = count_humans_and_zombies(count_flags = COUNT_IGNORE_HUMAN_SSD)
-	var/num_humans = living_player_list[1]
+	var/list/living_player_list = count_humans_xenos_and_zombies(count_flags = COUNT_IGNORE_HUMAN_SSD)
+	var/num_humans = living_player_list[1] + living_player_list[3]
 	var/num_zombies = living_player_list[2]
 
 	GLOB.maximum_allowed_possessed_zombies = floor(num_humans / ZOMBIE_SENTIENT_TO_HUMAN_RATIO)
@@ -204,11 +233,16 @@
 	return FALSE
 
 /datum/game_mode/infestation/crash/zombie/announce()
-	to_chat(world, span_round_header("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
-	priority_announce("Scheduled for landing in T-10 Minutes. Prepare for landing. Phrenetic reports about a zombie outbreak rapidly spreading throughout the site were received before it went silent. Your mission is to contain and destroy the source of the contagion by any means necessary, including use of the on-site antimatter device. Bio-warfare protocols active. Detonation Protocol Active.<br><br> Additionally, Xenomorphic alliance was formed and are shipped with your shuttle pre-iff'd to the security systems. But be prepared to eliminate them aswell if they turn uncooperative.",
-	title = "Mission classification: TOP SECRET",
-	type = ANNOUNCEMENT_PRIORITY,
-	color_override = "red")
+	priority_announce(
+		title = "Mission classification: Biohazard Containment",
+		message = "Scheduled for landing in T-[CRASH_DELAY_TIME / 600] Minutes. \
+		Prepare for landing. Phrenetic reports about an unidentified disease rapidly spreading throughout the site were received before it went silent. \
+		Your mission is to contain and destroy the source of the contagion by any means necessary, including use of the on-site nuclear device. \
+		Try to cooperate with the Xenomorph hive and eliminate the threat.\
+		Bio-warfare protocols active. Detonation Protocol Active, site disposable. Mercenaries disposable.",
+		type = ANNOUNCEMENT_PRIORITY,
+		color_override = "red"
+	)
 	var/sound/sound = sound(get_sfx(SFX_QUEEN), channel = CHANNEL_ANNOUNCEMENTS, volume = 50)
 	for(var/mob/hearer in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
 		SEND_SOUND(hearer, sound)
@@ -216,8 +250,8 @@
 			title = "Queen Mother Report",
 			subtitle = "The Queen Mother reaches into your mind...",
 
-			message = "To my children and their Queen,<br> The situation regarding this location has became dire and we can not contain the diseased tall outbreak. \
-			As you know, you departed with the talls from your remote hive not long ago, in agreement to cleanse this disease from our planet... In approximately ten minutes the bird will land. Cooperate with the metal hive and eliminate the common enemy...",
+			message = "To my children and their Queen,<br> The situation regarding this location has became dire and your hive can not contain the undying talls anymore. \
+			You have departed with the talls from your remote hive not long ago, in agreement to cleanse this disease from our planet in temporary truce... In approximately [CRASH_DELAY_TIME / 600] minutes. the metal bird will land. try to cooperate with the metal hive and eliminate the common enemy...",
 
 			color_override = "purple"
 		))

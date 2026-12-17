@@ -11,17 +11,23 @@ SUBSYSTEM_DEF(silo)
 	return SS_INIT_SUCCESS
 
 /datum/controller/subsystem/silo/fire(resumed = 0)
-	var/list/active_zs = list()
+	var/datum/job/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
+
+	var/list/z_list = list()
 	if(SSmonitor.gamestate == SHIPSIDE)
-		active_zs += SSmapping.levels_by_trait(ZTRAIT_MARINE_MAIN_SHIP)
+		z_list = SSmapping.levels_by_trait(ZTRAIT_MARINE_MAIN_SHIP)
 	else
-		active_zs += SSmapping.levels_by_trait(ZTRAIT_GROUND)
+		z_list = SSmapping.levels_by_trait(ZTRAIT_GROUND)
+
 	var/active_humans = 0
 	var/list/human_list = list()
-	for(var/active_z in active_zs)
-		human_list += GLOB.humans_by_zlevel["[active_z]"]
+	for(var/z in z_list)
+		if(!length(GLOB.humans_by_zlevel["[z]"]))
+			continue
+		human_list += GLOB.humans_by_zlevel["[z]"]
+
 	for(var/obj/vehicle/sealed/armored/tank AS in GLOB.tank_list)
-		if(!(tank.z in active_zs))
+		if(!(tank.z in z_list))
 			continue
 		if(tank.armored_flags & ARMORED_IS_WRECK)
 			continue
@@ -34,8 +40,8 @@ SUBSYSTEM_DEF(silo)
 			continue
 		active_humans ++
 	for(var/hivenumber in GLOB.hive_datums)
-		var/datum/job/xeno_job = SSjob.GetJobType(GLOB.hivenumber_to_job_type[hivenumber])
-		var/active_xenos = xeno_job.total_positions - xeno_job.current_positions //burrowed
+		var/datum/job/hive_xeno_job = SSjob.GetJobType(GLOB.hivenumber_to_job_type[hivenumber])
+		var/active_xenos = hive_xeno_job.total_positions - hive_xeno_job.current_positions //burrowed
 		for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list_hive[hivenumber])
 			if(xeno.xeno_caste.caste_flags & CASTE_IS_A_MINION)
 				continue

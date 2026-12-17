@@ -94,7 +94,7 @@
 /obj/structure/ship_ammo/proc/show_loaded_desc(mob/user)
 	return "It's loaded with \a [src]."
 
-/obj/structure/ship_ammo/proc/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/proc/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	return
 
 //CAS impact prediction.
@@ -262,14 +262,14 @@
 
 	return strafelist
 
-/obj/structure/ship_ammo/cas/heavygun/detonate_on(turf/impact, attackdir = NORTH)
-	playsound(impact, 'sound/effects/casplane_flyby.ogg', 40)
+/obj/structure/ship_ammo/cas/heavygun/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
+	playsound(impact, 'sound/effects/casplane_flyby.ogg', 40, FALSE, VERY_LOUD_SOUND_RANGE)
 	strafe_turfs(get_turfs_to_impact(impact, attackdir))
 
 ///Takes the top 3 turfs and miniguns them, then repeats until none left
 /obj/structure/ship_ammo/cas/heavygun/proc/strafe_turfs(list/strafelist)
 	var/turf/strafed
-	playsound(strafelist[1], get_sfx("explosion"), 40, 1, 20, falloff = 3)
+	playsound(strafelist[1], get_sfx("explosion"), 40, 1, LOUD_SOUND_RANGE, falloff = 3)
 	for(var/i=1 to attack_width)
 		strafed = strafelist[1]
 		strafelist -= strafed
@@ -314,9 +314,9 @@
 	light_explosion_range = 5
 	prediction_type = CAS_AMMO_EXPLOSIVE
 
-/obj/structure/ship_ammo/railgun/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/railgun/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(2)
-	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, adminlog = FALSE, color = COLOR_CYAN, explosion_cause="railgun")//no messaging admin, that'd spam them.
+	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, adminlog = FALSE, color = COLOR_CYAN, explosion_cause = "railgun", blame_mob = firer)//no messaging admin, that'd spam them.
 	if(!ammo_count)
 		QDEL_IN(src, travelling_time) //deleted after last railgun has fired and impacted the ground.
 
@@ -366,7 +366,7 @@
 		end = get_step(end, attackdir)
 	return get_traversal_line(beginning, end)
 
-/obj/structure/ship_ammo/cas/laser_battery/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/laser_battery/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	var/list/turf/lazertargets = get_turfs_to_impact(impact, attackdir)
 	process_lazer(lazertargets)
 	if(!ammo_count)
@@ -374,20 +374,11 @@
 
 ///takes the top lazertarget on the stack and fires the lazer at it
 /obj/structure/ship_ammo/cas/laser_battery/proc/process_lazer(list/lazertargets)
-	laser_burn(lazertargets[1])
+	var/turf/current_target = lazertargets[1]
+	current_target.laser_strafe_act(120)
 	lazertargets -= lazertargets[1]
 	if(length(lazertargets))
 		INVOKE_NEXT_TICK(src, PROC_REF(process_lazer), lazertargets)
-
-///Lazer ammo acts on the turf passed in
-/obj/structure/ship_ammo/cas/laser_battery/proc/laser_burn(turf/T)
-	playsound(T, 'sound/effects/pred_vision.ogg', 30, 1)
-	for(var/mob/living/L in T)
-		L.adjustFireLoss(120)
-		L.adjust_fire_stacks(20)
-		L.IgniteMob()
-	T.ignite(5, 30) //short but intense
-
 
 //Rockets are defined by being one shot and done, and generally having solid payloads and low travel times.
 
@@ -407,7 +398,7 @@
 	point_cost = 0
 	ammo_type = CAS_MISSILE
 
-/obj/structure/ship_ammo/cas/rocket/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/rocket/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(3)
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
@@ -418,7 +409,7 @@
 			S.start()
 			qdel(src)
 			return
-	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause=src)
+	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause = src, blame_mob = firer)
 	qdel(src)
 
 //ATGMs, defined by 3 second travel time and tight explosion sizes.
@@ -465,7 +456,7 @@
 	cas_effect = /obj/effect/overlay/blinking_laser/napalm
 	crosshair = 'icons/UI_Icons/cas_crosshairs/napalm.dmi'
 
-/obj/structure/ship_ammo/cas/rocket/napalm/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/rocket/napalm/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(3)
 	flame_radius(fire_range, impact, 30, 60) //cooking for a long time
 	var/datum/effect_system/smoke_spread/phosphorus/warcrime = new
@@ -480,7 +471,7 @@
 			S.start()
 			qdel(src)
 			return
-	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause=src)
+	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause = src, blame_mob = firer)
 
 // High yield missiles are defined by having... high yields and high travel time, usually around six seconds.
 
@@ -500,7 +491,7 @@
 	cas_effect = /obj/effect/overlay/blinking_laser/banshee
 	crosshair = 'icons/UI_Icons/cas_crosshairs/banshee.dmi'
 
-/obj/structure/ship_ammo/cas/rocket/banshee/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/rocket/banshee/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(3)
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
@@ -511,7 +502,7 @@
 			S.start()
 			qdel(src)
 			return
-	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, flame_range = fire_range, explosion_cause=src) //more spread out, with flames
+	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, flame_range = fire_range, explosion_cause = src, blame_mob = firer) //more spread out, with flames
 	qdel(src)
 
 //The fatty is well.. Fat.
@@ -529,7 +520,7 @@
 	cas_effect = /obj/effect/overlay/blinking_laser/fatty
 	crosshair = 'icons/UI_Icons/cas_crosshairs/fatty.dmi'
 
-/obj/structure/ship_ammo/cas/rocket/fatty/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/rocket/fatty/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(2)
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
@@ -540,8 +531,8 @@
 			S.start()
 			qdel(src)
 			return
-	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause=src) //first explosion is small to trick xenos into thinking its a minirocket.
-	addtimer(CALLBACK(src, PROC_REF(delayed_detonation), impact), 3 SECONDS)
+	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause = src, blame_mob = firer) //first explosion is small to trick xenos into thinking its a minirocket.
+	addtimer(CALLBACK(src, PROC_REF(delayed_detonation), impact, firer), 3 SECONDS)
 
 /**
  * proc/delayed_detonation(turf/impact)
@@ -550,13 +541,13 @@
  * * (turf/impact): targets impacted turf from first explosion
  */
 
-/obj/structure/ship_ammo/cas/rocket/fatty/proc/delayed_detonation(turf/impact)
+/obj/structure/ship_ammo/cas/rocket/fatty/proc/delayed_detonation(turf/impact, mob/firer)
 	var/list/impact_coords = list(list(-3,3),list(0,4),list(3,3),list(-4,0),list(4,0),list(-3,-3),list(0,-4), list(3,-3))
 	for(var/i=1 to 8)
 		var/list/coords = impact_coords[i]
 		var/turf/detonation_target = locate(impact.x+coords[1],impact.y+coords[2],impact.z)
 		detonation_target.ceiling_debris_check(2)
-		explosion(detonation_target, devastating_explosion_range, heavy_explosion_range, light_explosion_range, adminlog = FALSE, explosion_cause=src)
+		explosion(detonation_target, devastating_explosion_range, heavy_explosion_range, light_explosion_range, adminlog = FALSE, explosion_cause = src, blame_mob = firer)
 	qdel(src)
 
 // This is the "Default" heavy rocket.
@@ -612,7 +603,7 @@
 	cas_effect = /obj/effect/overlay/blinking_laser/minirocket
 	crosshair = 'icons/UI_Icons/cas_crosshairs/rocket.dmi'
 
-/obj/structure/ship_ammo/cas/minirocket/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/minirocket/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(2)
 	if(!ammo_count)
 		QDEL_IN(src, travelling_time) //deleted after last minirocket has fired and impacted the ground.
@@ -624,7 +615,7 @@
 			S.set_up(1, impact)
 			S.start()
 			return
-	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause=src)
+	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause = src, blame_mob = firer)
 
 
 /obj/structure/ship_ammo/cas/minirocket/show_loaded_desc(mob/user)
@@ -647,7 +638,7 @@
 	cas_effect = /obj/effect/overlay/blinking_laser/incendiary
 	crosshair = 'icons/UI_Icons/cas_crosshairs/rocket_incend.dmi'
 
-/obj/structure/ship_ammo/cas/minirocket/incendiary/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/minirocket/incendiary/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	. = ..()
 	impact.ceiling_debris_check(2)
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
@@ -673,7 +664,7 @@
 	light_explosion_range = 2
 	crosshair = 'icons/UI_Icons/cas_crosshairs/rocket_smoke.dmi'
 
-/obj/structure/ship_ammo/cas/minirocket/smoke/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/minirocket/smoke/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(2)
 	var/datum/effect_system/smoke_spread/tactical/S
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
@@ -700,7 +691,7 @@
 	cas_effect = /obj/effect/overlay/blinking_laser/tfoot
 	crosshair = 'icons/UI_Icons/cas_crosshairs/rocket_tangle.dmi'
 
-/obj/structure/ship_ammo/cas/minirocket/tangle/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/minirocket/tangle/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(2)
 	var/datum/effect_system/smoke_spread/plasmaloss/S = new
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
@@ -712,7 +703,7 @@
 			return
 	S.set_up(9, impact, 9)// Between grenade and mortar
 	S.start()
-	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, throw_range = 0, explosion_cause=src)
+	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, throw_range = 0, explosion_cause = src, blame_mob = firer)
 
 /obj/structure/ship_ammo/cas/minirocket/illumination
 	name = "illumination rocket flare stack"
@@ -728,7 +719,7 @@
 	prediction_type = CAS_AMMO_HARMLESS
 	crosshair = 'icons/UI_Icons/cas_crosshairs/rocket_flare.dmi'
 
-/obj/structure/ship_ammo/cas/minirocket/illumination/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/minirocket/illumination/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(2)
 	if(!ammo_count)
 		QDEL_IN(src, travelling_time) //deleted after last minirocket has fired and impacted the ground.
@@ -765,7 +756,7 @@
 	crosshair = 'icons/UI_Icons/cas_crosshairs/tiny.dmi'
 
 
-/obj/structure/ship_ammo/cas/bomb/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/bomb/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(2)
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
@@ -775,7 +766,7 @@
 			S.set_up(1, impact)
 			S.start()
 			return
-	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause=src)
+	explosion(impact, devastating_explosion_range, heavy_explosion_range, light_explosion_range, explosion_cause = src, blame_mob = firer)
 
 // Four hundos have no real gimmick beyond being a bigger payload.
 /obj/structure/ship_ammo/cas/bomb/fourhundred
@@ -831,7 +822,7 @@
 	crosshair = 'icons/UI_Icons/cas_crosshairs/dandelion.dmi'
 
 
-/obj/structure/ship_ammo/cas/bomblet/detonate_on(turf/impact, attackdir = NORTH)
+/obj/structure/ship_ammo/cas/bomblet/detonate_on(turf/impact, attackdir = NORTH, mob/firer)
 	impact.ceiling_debris_check(2)
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
@@ -841,7 +832,8 @@
 			S.set_up(1, impact)
 			S.start()
 			return
-	explosion(impact, heavy_explosion_range, light_explosion_range, explosion_cause=src)
+	explosion(impact, heavy_explosion_range, light_explosion_range, explosion_cause = src, blame_mob = firer)
+
 
 /obj/structure/ship_ammo/cas/bomblet/medium
 	name = "\improper AOE-75lb 'Poppies' stack"
@@ -855,3 +847,21 @@
 	light_explosion_range = 3
 	prediction_type = CAS_AMMO_EXPLOSIVE
 	crosshair = 'icons/UI_Icons/cas_crosshairs/poppies.dmi'
+
+///Laser CAS ammo acts on the turf
+/turf/proc/laser_strafe_act(damage = 120)
+	playsound(src, 'sound/effects/pred_vision.ogg', 60, TRUE, LOUD_SOUND_RANGE)
+	for(var/target in src)
+		if(isliving(target))
+			var/mob/living/living_target = target
+			living_target.adjustFireLoss(damage)
+			living_target.adjust_burning(20)
+			living_target.IgniteMob()
+		else if(ismecha(target))
+			var/obj/vehicle/sealed/mecha/mech_target = target
+			mech_target.take_damage(damage * 3, BURN, LASER, TRUE, null, 50)
+			//we do big damage to mechs, but no mult on tanks since they can get hit multiple times anyway
+		else if(isobj(target))
+			var/obj/obj_target = target
+			obj_target.take_damage(damage, BURN, LASER, TRUE, null, 50)
+	ignite(5, 30) //short but intense

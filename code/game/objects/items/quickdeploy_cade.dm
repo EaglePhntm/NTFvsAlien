@@ -20,7 +20,7 @@
 		var/obj/O = new thing_to_deploy(get_turf(user))
 		O.faction = user.faction
 		O.setDir(user.dir)
-		playsound(loc, 'sound/items/ratchet.ogg', 25, TRUE)
+		playsound(loc, 'sound/items/ratchet.ogg', 25, TRUE, MEDIUM_SOUND_RANGE) //Spaghetti or wrong type spawned
 		qdel(src)
 
 /obj/item/quikdeploy/proc/can_place(mob/user)

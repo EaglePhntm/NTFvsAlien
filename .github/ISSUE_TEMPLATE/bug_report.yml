@@ -5,7 +5,7 @@ body:
 - type: markdown
   attributes:
     value: |
-      Please [search for existing issues](https://github.com/tgstation/TerraGov-Marine-Corps/issues) before creating a new one.
+      Please [search for existing issues](https://github.com/EaglePhntm/NTFvsAlien/issues) before creating a new one.
 
 - type: textarea
   attributes:
@@ -19,7 +19,7 @@ body:
     label: Test Merges
     description: What Pull Requests were being tested in the round the bug occured?
     placeholder: |
-      1. Within the server 
+      1. Within the server
       2. Goto the OOC Tab
       3. Click Show server revision
       4. Copy text here
@@ -45,4 +45,4 @@ body:
     placeholder: Click here to attach your screenshots via the editor button in the top right.
   validations:
     required: false
-    
+

@@ -4,6 +4,7 @@
 	selection_color = "#ffeeee"
 	faction = FACTION_NANOTRASEN
 
+
 /datum/job/pmc/squad/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")

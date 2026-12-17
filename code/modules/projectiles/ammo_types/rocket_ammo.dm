@@ -25,7 +25,7 @@
 	barricade_clear_distance = 2
 
 /datum/ammo/rocket/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 4, 6, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 4, 6, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
 	var/target_turf = get_turf(target_mob)
@@ -58,7 +58,7 @@
 	ammo_behavior_flags = AMMO_BETTER_COVER_RNG // We want this one to specifically go over onscreen range.
 
 /datum/ammo/rocket/he/unguided/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 7, 0, 0, 2, throw_range = 4, explosion_cause = proj)
+	explosion(target_turf, 0, 7, 0, 0, 2, throw_range = 4, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/ap
 	name = "kinetic penetrator"
@@ -70,7 +70,7 @@
 	sundering = 0
 
 /datum/ammo/rocket/ap/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, flash_range = 1, explosion_cause = proj)
+	explosion(target_turf, flash_range = 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/plasmaloss
 	name = "medium velocity chemical shell"
@@ -110,19 +110,22 @@
 	barricade_clear_distance = 4
 
 /datum/ammo/rocket/ltb/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 2, 5, 0, 3, explosion_cause = proj)
+	explosion(target_turf, 0, 2, 5, 0, 3, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/ltb/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
-	var/target_turf = get_turf(target_mob)
+	var/turf/target_turf = get_turf(target_mob)
 	if(!isxeno(target_mob))
 		if(!(target_mob.status_flags & GODMODE))
+			if(!is_centcom_level(target_mob.z))
+				log_attack("[key_name(target_mob)] has been gibbed by [src], fired by [key_name(proj.firer)].")
+				msg_admin_ff("[ADMIN_LOOKUPFLW(target_mob)] was gibbed by a tank shell fired by [ADMIN_LOOKUPFLW(proj.firer)] at [ADMIN_VERBOSEJMP(target_turf)]")
 			target_mob.gib()
 	else
 		staggerstun(target_mob, proj, max_range, knockback = 1, hard_size_threshold = 3)
 	drop_nade(target_turf, proj)
 
 /datum/ammo/rocket/ltb/heavy/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 1, 4, 6, 0, 3, explosion_cause = proj)
+	explosion(target_turf, 1, 4, 6, 0, 3, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/heavy_isg
 	name = "8.8cm round"
@@ -138,7 +141,7 @@
 	handful_amount = 1
 
 /datum/ammo/rocket/heavy_isg/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 7, 8, 12, explosion_cause = proj)
+	explosion(target_turf, 0, 7, 8, 12, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/heavy_isg/unguided
 	hud_state = "bigshell_he_unguided"
@@ -249,7 +252,7 @@
 	sundering = 50
 
 /datum/ammo/rocket/recoilless/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 3, 4, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 3, 4, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/recoilless/heat
 	name = "HEAT shell"
@@ -261,7 +264,7 @@
 	sundering = 0
 
 /datum/ammo/rocket/recoilless/heat/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, flash_range = 1, explosion_cause = proj)
+	explosion(target_turf, flash_range = 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/recoilless/heat/mech //for anti mech use in HvH
 	name = "HEAM shell"
@@ -275,7 +278,7 @@
 		proj.damage *= 3 //this is specifically designed to hurt vehicles
 
 /datum/ammo/rocket/recoilless/heat/mech/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 1, 0, 0, 1, explosion_cause = proj)
+	explosion(target_turf, 0, 1, 0, 0, 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/recoilless/light
 	name = "light explosive shell"
@@ -289,7 +292,7 @@
 	sundering = 25
 
 /datum/ammo/rocket/recoilless/light/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 1, 8, 0, 1, explosion_cause = proj)
+	explosion(target_turf, 0, 1, 8, 0, 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/recoilless/chemical
 	name = "low velocity chemical shell"
@@ -311,7 +314,7 @@
 	playsound(target_turf, 'sound/effects/smoke.ogg', 25, 1, 4)
 	smoke.set_up(smokeradius, target_turf, rand(5,9))
 	smoke.start()
-	explosion(target_turf, flash_range = 1, explosion_cause = proj)
+	explosion(target_turf, flash_range = 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/recoilless/chemical/cloak
 	name = "low velocity chemical shell"
@@ -343,7 +346,7 @@
 	sundering = 25
 
 /datum/ammo/rocket/recoilless/low_impact/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 1, 8, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 1, 8, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/oneuse
 	name = "explosive rocket"
@@ -364,7 +367,7 @@
 	sundering = 20
 
 /datum/ammo/rocket/som/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 3, 6, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 3, 6, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/som/light
 	name = "low impact RPG"
@@ -376,7 +379,7 @@
 	penetration = 10
 
 /datum/ammo/rocket/som/light/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 2, 7, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 2, 7, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/som/thermobaric
 	name = "thermobaric RPG"
@@ -385,7 +388,7 @@
 	damage = 30
 
 /datum/ammo/rocket/som/thermobaric/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 4, 5, 0, 4, 4, explosion_cause = proj)
+	explosion(target_turf, 0, 4, 5, 0, 4, 4, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/oneuse/thermobaric // disposable thermobaric
 	name = "thermobaric Rocket"
@@ -416,7 +419,7 @@
 		proj.damage *= 3 //this is specifically designed to hurt vehicles
 
 /datum/ammo/rocket/som/heat/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 1, 0, 0, 1, explosion_cause = proj)
+	explosion(target_turf, 0, 1, 0, 0, 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/som/rad
 	name = "irrad RPG"
@@ -451,7 +454,7 @@
 		strength = victim.modify_by_armor(strength, BIO, 25)
 		victim.apply_radiation(strength, sound_level)
 
-	explosion(target_turf, weak_impact_range = 4, explosion_cause = proj)
+	explosion(target_turf, weak_impact_range = 4, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/atgun_shell
 	name = "high explosive ballistic cap shell"
@@ -467,7 +470,7 @@
 	handful_amount = 1
 
 /datum/ammo/rocket/atgun_shell/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 2, 3, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 2, 3, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/atgun_shell/on_hit_turf(turf/target_turf, atom/movable/projectile/proj) //no explosion every time it hits a turf
 	proj.proj_max_range -= 10
@@ -482,7 +485,7 @@
 	sundering = 25
 
 /datum/ammo/rocket/atgun_shell/apcr/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, flash_range = 1, explosion_cause = proj)
+	explosion(target_turf, flash_range = 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/atgun_shell/apcr/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
 	var/target_turf = get_turf(target_mob)
@@ -506,7 +509,7 @@
 	sundering = 35
 
 /datum/ammo/rocket/atgun_shell/he/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 3, 5, explosion_cause = proj)
+	explosion(target_turf, 0, 3, 5, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/atgun_shell/he/on_hit_turf(turf/target_turf, atom/movable/projectile/proj)
 	drop_nade(target_turf.density ? get_step(target_turf, proj) : target_turf)
@@ -524,7 +527,7 @@
 	var/bonus_projectile_quantity = 10
 
 /datum/ammo/rocket/atgun_shell/beehive/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, flash_range = 1, explosion_cause = proj)
+	explosion(target_turf, flash_range = 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/atgun_shell/beehive/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
 	var/turf/det_turf = get_step_towards(target_mob, proj)
@@ -599,7 +602,7 @@
 	var/turn_rate = 5
 
 /datum/ammo/rocket/homing/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 2, 3, 4, 1, explosion_cause = proj)
+	explosion(target_turf, 0, 2, 3, 4, 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/homing/ammo_process(atom/movable/projectile/proj, damage)
 	if(QDELETED(proj.original_target))
@@ -623,7 +626,7 @@
 	turn_rate = 10
 
 /datum/ammo/rocket/homing/microrocket/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 0, 0, 4, 1, explosion_cause = proj)
+	explosion(target_turf, 0, 0, 0, 4, 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/homing/microrocket/mech
 	name = "homing mech HE microrocket"
@@ -634,7 +637,7 @@
 	turn_rate = 10
 
 /datum/ammo/rocket/homing/microrocket/mech/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 0, 0, 2, 1, explosion_cause = proj)
+	explosion(target_turf, 0, 0, 0, 2, 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/homing/microrocket/mech
 	name = "homing mech HE microrocket"
@@ -651,7 +654,7 @@
 	max_range = 30
 
 /datum/ammo/rocket/homing/tow/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 0, 4, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 0, 4, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/coilgun
 	name = "kinetic penetrator"
@@ -672,7 +675,7 @@
 	barricade_clear_distance = 4
 
 /datum/ammo/rocket/coilgun/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 3, 5, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 3, 5, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/coilgun/holder //only used for tankside effect checks
 	ammo_behavior_flags = AMMO_ENERGY
@@ -684,7 +687,7 @@
 	sundering = 5
 
 /datum/ammo/rocket/coilgun/low/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 2, 3, 4, explosion_cause = proj)
+	explosion(target_turf, 0, 2, 3, 4, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/coilgun/high
 	damage_falloff = 0
@@ -695,7 +698,7 @@
 	ammo_behavior_flags = AMMO_BETTER_COVER_RNG|AMMO_PASS_THROUGH_MOB
 
 /datum/ammo/rocket/coilgun/high/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 1, 4, 5, 6, 2, explosion_cause = proj)
+	explosion(target_turf, 1, 4, 5, 6, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/coilgun/high/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
 	if(ishuman(target_mob) && prob(50)) //it only has AMMO_PASS_THROUGH_MOB so it can keep going if it gibs a mob
@@ -717,7 +720,7 @@
 	sundering = 0
 
 /datum/ammo/rocket/icc_lowvel_heat/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, flash_range = 1, explosion_cause = proj)
+	explosion(target_turf, flash_range = 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/icc_lowvel_high_explosive
 	name = "Low Velocity HE shell"
@@ -728,4 +731,4 @@
 	shell_speed = 1
 
 /datum/ammo/rocket/icc_lowvel_high_explosive/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 2, 3, 0, 2, explosion_cause = proj)
+	explosion(target_turf, 0, 2, 3, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
