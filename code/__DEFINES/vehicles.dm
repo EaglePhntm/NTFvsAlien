@@ -77,9 +77,6 @@
 ///Turns into a wreck instead of being destroyed
 #define ARMORED_WRECKABLE (1<<15)
 
-///Allows decals to be applied to the vehicle
-#define ARMORED_ALLOW_DECALS (1<<16)
-
 #define MODULE_PRIMARY (1<<0)
 #define MODULE_SECONDARY (1<<1)
 ///Can only shoot in the direction of the turret

@@ -129,11 +129,6 @@
 /// The takeoff alarm will be forced on when there's this much time left before automatic departure
 #define AUTOMATIC_DEPARTURE_WARNING_PERIOD (5 SECONDS)
 
-/// Time the marine dropship will wait when it's ready to automatically depart
-#define AUTOMATIC_DEPARTURE_GRACE_PERIOD (20 SECONDS)
-/// The takeoff alarm will be forced on when there's this much time left before automatic departure
-#define AUTOMATIC_DEPARTURE_WARNING_PERIOD (5 SECONDS)
-
 /// Announcement cooldown for marine dropship takeoff alarms
 #define TAKEOFF_ALARM_ANNOUNCEMENT_COOLDOWN (60 SECONDS)
 /// Toggle cooldown for marine dropship takeoff alarms
