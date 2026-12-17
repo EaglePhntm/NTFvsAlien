@@ -115,8 +115,6 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 	channel = channel || SSsounds.random_available_channel()
 	if(!frequency)
 		frequency = GET_RANDOM_FREQ
-	var/sound/S = isdatum(soundin) ? soundin : sound(get_sfx(soundin))
-
 
 	for(var/mob/listener AS in listeners)
 		if(ambient_sound && !(listener.client?.prefs?.toggles_sound & SOUND_AMBIENCE)) //todo: kill this. this seems fucking horrible

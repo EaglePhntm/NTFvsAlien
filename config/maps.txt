@@ -21,7 +21,7 @@ map lv624bases
 endmap
 
 map bigred_v2
-        minplayers 1
+    minplayers 1
 endmap
 
 map ice_colony_v2
@@ -29,20 +29,19 @@ map ice_colony_v2
 endmap
 
 map prison_station_fop
-        minplayers 1
+    minplayers 1
 endmap
 
 map vapor_processing
-        disabled
+    disabled
 endmap
 
 map icy_caves
-	minplayers 0
-	default
+	minplayers 1
 endmap
 
 map research_outpost
-        minplayers 1
+    minplayers 1
 endmap
 
 map whiskey_outpost_v2
@@ -54,15 +53,15 @@ map oscar_outpost
 endmap
 
 map magmoor_digsite_iv
-        minplayers 1
+    minplayers 1
 endmap
 
 map orion_outpost
-        minplayers 1
+    minplayers 1
 endmap
 
 map gelida_iv
-        minplayers 1
+    minplayers 1
 endmap
 
 map deltastation
@@ -120,6 +119,7 @@ endmap
 map colony1
 	minplayers 0
 endmap
+
 map bluesummers
 	minplayers 1
 endmap
@@ -148,5 +148,5 @@ map gleichseitig_16_flashpoints_winter
 	minplayers 1
 endmap
 map sector_alpha
-	minplayers 0
+	minplayers 1
 endmap

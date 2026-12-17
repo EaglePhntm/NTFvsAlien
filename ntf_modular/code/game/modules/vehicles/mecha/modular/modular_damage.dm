@@ -594,7 +594,7 @@
 	return picked
 
 // A bare chassis (nothing fitted, panel open) unbolts back into a chassis item.
-/obj/vehicle/sealed/mecha/modular/proc/wrench_act_secondary(mob/living/user, obj/item/tool)
+/obj/vehicle/sealed/mecha/modular/wrench_act_secondary(mob/living/user, obj/item/tool)
 	. = TRUE
 	if(!parts_accessible() || LAZYLEN(occupants))
 		to_chat(user, span_warning("Open [src]'s maintenance panel and empty the cockpit first."))
@@ -613,7 +613,7 @@
 	user.visible_message(span_notice("[user] unbolts [chassis]."), span_notice("You unbolt [chassis]."))
 	qdel(src)
 
-/obj/vehicle/sealed/mecha/modular/proc/crowbar_act_secondary(mob/living/user, obj/item/tool)
+/obj/vehicle/sealed/mecha/modular/crowbar_act_secondary(mob/living/user, obj/item/tool)
 	. = TRUE
 	if(!parts_accessible())
 		to_chat(user, span_warning("Open [src]'s maintenance panel first."))
