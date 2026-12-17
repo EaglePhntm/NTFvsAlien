@@ -31,6 +31,8 @@
 	if(GLOB.admin_datums[ckey] || GLOB.deadmins[ckey])
 		admin = TRUE
 
+
+	/*
 	var/whitelisted = check_whitelist(ckey)
 
 	//Whitelist
@@ -44,6 +46,7 @@
 			else
 				log_access("Failed Login: [key] - Not on whitelist")
 				return list("reason"="whitelist", "desc" = "\nReason: You are not on the white list for this server")
+	*/
 
 
 	//Guest Checking
