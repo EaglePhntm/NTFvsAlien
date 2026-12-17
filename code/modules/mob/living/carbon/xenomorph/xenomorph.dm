@@ -298,6 +298,9 @@
 		else if(!client)
 			. += "[span_xenowarning("They don't seem responsive.")]\n"
 
+	if(stat != DEAD && !client && !isnull(ssd_since))
+		. += "[span_warning("They have been unresponsive for [DisplayTimeText(world.time - ssd_since)].")]\n"
+
 	if(hivenumber != XENO_HIVE_NORMAL)
 		var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
 		. += "[p_they(TRUE)] appears to belong to the [hive.prefix]hive"

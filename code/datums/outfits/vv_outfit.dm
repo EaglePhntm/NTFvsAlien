@@ -43,7 +43,7 @@
 
 
 /datum/outfit/varedit/get_json_data()
-	. = .. ()
+	. = ..()
 	.["stored_access"] = stored_access
 	var/list/stripped_vv = list()
 	for(var/slot in vv_values)

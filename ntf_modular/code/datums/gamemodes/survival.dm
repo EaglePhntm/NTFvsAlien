@@ -46,6 +46,7 @@
 		/datum/xeno_caste/behemoth = 6,
 		/datum/xeno_caste/warlock = 6,
 		/datum/xeno_caste/chimera = 6,
+		/datum/xeno_caste/reaper = 6,
 	)
 
 	shutters_drop_time = 5 SECONDS

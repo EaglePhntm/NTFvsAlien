@@ -965,6 +965,11 @@
 
 ///Set the afk status of the mob
 /mob/living/proc/set_afk_status(new_status, afk_timer)
+	if(new_status == MOB_CONNECTED)
+		ssd_since = null
+	else if((new_status == MOB_RECENTLY_DISCONNECTED || new_status == MOB_DISCONNECTED) && isnull(ssd_since))
+		ssd_since = world.time
+
 	switch(new_status)
 		if(MOB_CONNECTED, MOB_DISCONNECTED)
 			if(afk_timer_id)

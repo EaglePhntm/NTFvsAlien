@@ -460,6 +460,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 				newmob = M.change_mob_type(/mob/living/carbon/xenomorph/pyrogen, location,null , delmob)
 			if("chimera")
 				newmob = M.change_mob_type(/mob/living/carbon/xenomorph/chimera, location, null, delmob)
+			if("reaper")
+				newmob = M.change_mob_type(/mob/living/carbon/xenomorph/reaper, location, null, delmob)
 			if("behemoth")
 				newmob = M.change_mob_type(/mob/living/carbon/xenomorph/behemoth, location, null, delmob)
 			if("human")

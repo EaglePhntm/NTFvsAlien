@@ -152,6 +152,7 @@ GLOBAL_LIST_INIT(turfs_openspace, typecacheof(list(
 #define isxenopyrogen(A) (istype(A, /mob/living/carbon/xenomorph/pyrogen))
 #define isxenomelter(A) (istype(A, /mob/living/carbon/xenomorph/runner/melter))
 #define isxenopuppeteer(A) (istype(A, /mob/living/carbon/xenomorph/puppeteer))
+#define isxenoreaper(A) (istype(A, /mob/living/carbon/xenomorph/reaper))
 
 //Silicon mobs
 #define issilicon(A) (istype(A, /mob/living/silicon))

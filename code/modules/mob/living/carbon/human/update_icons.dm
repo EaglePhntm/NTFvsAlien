@@ -633,9 +633,10 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	apply_overlay(HAIR_LAYER)
 
 	if(ntf_hair_emissive_enabled())
-		var/mutable_appearance/hair_glow = emissive_appearance(hair_final.icon, hair_final.icon_state, src, layer = hair_final.layer, appearance_flags = hair_final.appearance_flags)
-		hair_glow.dir = dir
+		var/mutable_appearance/hair_glow = emissive_appearance(hair_final.icon, hair_final.icon_state, src, layer = hair_final.layer, appearance_flags = hair_final.appearance_flags, reset_transform = FALSE)
 		hair_glow.overlays = hair_final.overlays.Copy()
+		if(length(hair_final.filters))
+			hair_glow.filters = hair_final.filters.Copy()
 		overlays_standing[HAIR_EMISSIVE_LAYER] = hair_glow
 		apply_overlay(HAIR_EMISSIVE_LAYER)
 
@@ -671,6 +672,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	update_inv_undershirt()
 	update_inv_bra()
 	// NTF EDIT END
+	update_hair()
 
 /* --------------------------------------- */
 //vvvvvv UPDATE_INV PROCS vvvvvv

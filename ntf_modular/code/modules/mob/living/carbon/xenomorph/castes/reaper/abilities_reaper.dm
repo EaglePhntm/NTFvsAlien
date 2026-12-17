@@ -76,7 +76,7 @@
 		return FALSE
 	if(!reaper_is_permadead(corpse))
 		if(!silent)
-			xeno_owner.balloon_alert(xeno_owner, "they can still be revived!")
+			xeno_owner.balloon_alert(xeno_owner, "they are not cold enough!")
 		return FALSE
 	if(HAS_TRAIT(corpse, TRAIT_REAPER_HARVESTED))
 		if(!silent)
@@ -88,6 +88,8 @@
 	switch(corpse.check_defib())
 		if(DEFIB_FAIL_DECAPITATED, DEFIB_FAIL_BRAINDEAD, DEFIB_FAIL_BAD_ORGANS)
 			return TRUE
+	if(!corpse.mind) //let em harvest npcs and shit immediately
+		return TRUE
 	return FALSE
 
 /datum/action/ability/activable/xeno/reaper/flesh_harvest/use_ability(atom/target)
@@ -123,6 +125,7 @@
 		var/direction = length(directions) ? pick_n_take(directions) : pick(GLOB.alldirs)
 		limb_item.throw_at(get_ranged_target_turf(origin, direction, 2), 2, 1, xeno_owner, TRUE)
 	corpse.visible_message(span_danger("[xeno_owner] tears [corpse] apart!"))
+	corpse.set_undefibbable() //for npcs we early-killed
 	playsound(origin, 'sound/effects/gib.ogg', 50, TRUE)
 	gibs(origin)
 	var/mob/living/carbon/xenomorph/reaper/reaper = get_reaper()
@@ -395,3 +398,14 @@
 	playsound(center, 'sound/effects/smoke.ogg', 15, TRUE)
 	if(index < length(path))
 		addtimer(CALLBACK(src, PROC_REF(gas_step), path, index + 1, side_dir), REAPER_GAS_STEP)
+
+/datum/action/ability/activable/xeno/tail_stab/reaper
+	name = "Tail Stab"
+	desc = "Strike a target within two tiles with a sharp tail for armor-piercing damage, stagger and slowdown. Deals more AP, damage, stagger and slowdown to grappled targets, structures and machinery. This steals a little bit of flesh."
+	stab_description = "carving tail-jab!"
+
+/mob/living/tail_stab_act(mob/living/carbon/xenomorph/xeno, damage, target_zone, penetration, structure_damage_multiplier, stab_description = "carving tail-stab!", disorientamount, can_hit_turf)
+	. = ..()
+	if(isxenoreaper(xeno) && ishuman(src) && !issynth(src) && !isrobot(src))
+		var/mob/living/carbon/xenomorph/reaper/reppy = xeno
+		reppy?.add_flesh(15)

@@ -139,6 +139,8 @@
 	var/afk_timer_id
 	///If this mob is afk
 	var/afk_status = MOB_DISCONNECTED
+	///World time when this mob disconnected, if still disconnected.
+	var/ssd_since = null
 
 	/// This is the cooldown on suffering additional effects for when we exhaust all stamina
 	COOLDOWN_DECLARE(last_stamina_exhaustion)

@@ -178,6 +178,7 @@
 			"plasma" = round((xeno.plasma_stored / (caste.plasma_max * plasma_multi)) * 100, 1),
 			"is_leader" = xeno.xeno_flags & XENO_LEADER,
 			"is_ssd" = !xeno.client,
+			"is_hive_leader_caste" = isxenoqueen(xeno) || isxenoking(xeno) || isxenohivemind(xeno) || isxenoshrike(xeno),
 			"index" = GLOB.hive_ui_caste_index[caste.base_strain_type],
 		))
 

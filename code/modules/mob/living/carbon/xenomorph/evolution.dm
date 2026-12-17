@@ -124,6 +124,8 @@
 	if(!caste_evolution_checks(caste_type, regression))
 		return
 
+	var/mob/living/carbon/xenomorph/ssd_leader_to_replace = get_ssd_leader_for_caste(caste_type)
+
 	visible_message(span_xenonotice("\The [src] begins to twist and contort."), \
 	span_xenonotice("We begin to twist and contort."))
 	do_jitter_animation(1000)
@@ -135,6 +137,8 @@
 	if(!generic_evolution_checks() || !caste_evolution_checks(caste_type, regression))
 		return // TODO these should be on extra_checks in the todo
 
+	ssd_leader_to_replace = get_ssd_leader_for_caste(caste_type)
+
 	if(HAS_TRAIT(src, TRAIT_CASTE_SWAP))
 		GLOB.key_to_time_of_caste_swap[key] = world.time
 	else if(HAS_TRAIT(src, TRAIT_STRAIN_SWAP))
@@ -144,7 +148,26 @@
 		zoom_out()
 
 	SStgui.close_user_uis(src) //Force close all UIs upon evolution.
-	return finish_evolve(new_mob_type)
+	var/mob/living/carbon/xenomorph/new_xeno = finish_evolve(new_mob_type)
+	if(new_xeno && ssd_leader_to_replace && !QDELETED(ssd_leader_to_replace))
+		ssd_leader_to_replace.do_evolve(ssd_leader_to_replace.xeno_caste.deevolves_to, TRUE, TRUE)
+	return new_xeno
+
+/// Finds a disconnected Queen, King, or Shrike whose caste can be taken over.
+/mob/living/carbon/xenomorph/proc/get_ssd_leader_for_caste(datum/xeno_caste/caste_type)
+	if(!hive || !(ispath(caste_type, /datum/xeno_caste/queen) || ispath(caste_type, /datum/xeno_caste/king) || ispath(caste_type, /datum/xeno_caste/shrike)))
+		return
+
+	for(var/mob/living/carbon/xenomorph/leader AS in hive.get_all_caste_members(caste_type))
+		if(leader == src || leader.client || leader.afk_status != MOB_DISCONNECTED || isnull(leader.ssd_since))
+			continue
+		if(world.time - leader.ssd_since < 3 MINUTES)
+			continue
+		if(!(isxenoqueen(leader) || isxenoking(leader) || isxenoshrike(leader)))
+			continue
+		if(!leader.xeno_caste.deevolves_to || !isturf(leader.loc) || leader.eaten_mob || HAS_TRAIT(leader, TRAIT_MOVE_VENTCRAWLING))
+			continue
+		return leader
 
 ///Actually changes the xenomorph to another caste
 /mob/living/carbon/xenomorph/proc/finish_evolve(new_mob_type)
@@ -338,8 +361,10 @@
 	var/list/xenos = hive.get_all_caste_members(new_caste.type) - src // ignores outselves
 	var/active_caste = length(xenos)
 	if(maximum_active_caste != INFINITY && maximum_active_caste <= active_caste)
-		to_chat(src, span_warning("There is already a [initial(new_caste.display_name)] in the hive. We must wait for it to die."))
-		return FALSE
+		if(active_caste != maximum_active_caste || !get_ssd_leader_for_caste(new_caste.type))
+			to_chat(src, span_warning("There is already a [initial(new_caste.display_name)] in the hive. We must wait for it to die."))
+			return FALSE
+
 	var/turf/T = get_turf(src)
 	if(CHECK_BITFIELD(new_caste_flags, CASTE_REQUIRES_FREE_TILE) && T.check_alien_construction(src))
 		balloon_alert(src, "empty tile needed!")

@@ -451,7 +451,7 @@
 	)
 
 /obj/item/pizzabox/random/Initialize(mapload)
-	. = .. ()
+	. = ..()
 	var/pizza_type = pick(pizza_choices)
 	pizza = new pizza_type(src)
 	boxtag = "Pizza Time"

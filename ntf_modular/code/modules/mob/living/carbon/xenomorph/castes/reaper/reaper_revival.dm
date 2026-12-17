@@ -11,7 +11,7 @@ GLOBAL_LIST_EMPTY(reaper_revive_cooldown_until)
 /datum/action/ability/activable/xeno/reaper/reanimate
 	name = "Reanimate Xeno"
 	action_icon_state = "reanimate"
-	desc = "Spend 500 flesh to raise a sister f it's broken."
+	desc = "Spend 500 flesh to raise a sister."
 	flesh_cost = REAPER_REVIVE_COST
 	cooldown_duration = REAPER_REVIVE_COOLDOWN
 	target_flags = ABILITY_MOB_TARGET
@@ -122,6 +122,7 @@ GLOBAL_LIST_EMPTY(reaper_revive_cooldown_until)
 	if(QDELETED(corpse) || corpse.stat != DEAD)
 		return FALSE
 	corpse.revive()
+	corpse.apply_damage(corpse.getMaxHealth()*0.9)
 	if(corpse.stat == DEAD)
 		return FALSE
 	corpse.visible_message(span_danger("[corpse] twitches, then heaves itself up as the vessels withdraw!"))

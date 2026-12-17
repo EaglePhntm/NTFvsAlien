@@ -9,3 +9,5 @@
 		voice = random_tts_voice()
 
 	hud_set_job(faction) //sprout icon updates
+	update_body()
+	update_hair()

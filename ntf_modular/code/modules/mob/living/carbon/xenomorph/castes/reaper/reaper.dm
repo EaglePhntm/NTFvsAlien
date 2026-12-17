@@ -112,3 +112,9 @@
 	if(!(GLOB.xeno_types_tier_two[1] in .) || (/datum/xeno_caste/reaper in .))
 		return
 	. = . + /datum/xeno_caste/reaper
+
+/mob/living/carbon/xenomorph/reaper/ai
+
+/mob/living/carbon/xenomorph/reaper/ai/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/ai_controller, /datum/ai_behavior/xeno)

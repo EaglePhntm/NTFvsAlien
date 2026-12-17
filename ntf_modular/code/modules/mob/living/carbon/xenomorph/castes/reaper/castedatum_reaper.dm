@@ -50,10 +50,20 @@
 	/// Passive flesh gain stops here.
 	var/flesh_passive_cap = REAPER_FLESH_PASSIVE_CAP
 
+
 	// *** Abilities *** //
 	actions = list(
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
+		/datum/action/ability/activable/xeno/tail_stab/reaper,
+		/datum/action/ability/activable/xeno/reaper/flesh_harvest,
+		/datum/action/ability/activable/xeno/reaper/rapture,
+		/datum/action/ability/activable/xeno/reaper/flesh_bloom,
+		/datum/action/ability/activable/xeno/reaper/carrion_mantle,
+		/datum/action/ability/activable/xeno/reaper/red_gas,
+		/datum/action/ability/activable/xeno/reaper/reanimate,
+		/datum/action/ability/activable/xeno/corrosive_acid/drone,
+		/datum/action/ability/activable/xeno/recycle,
 		/datum/action/ability/activable/xeno/impregnate,
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/psydrain,
@@ -62,21 +72,13 @@
 		/datum/action/ability/activable/xeno/plant_weeds,
 		/datum/action/ability/activable/xeno/secrete_resin,
 		/datum/action/ability/activable/xeno/transfer_plasma,
-		/datum/action/ability/activable/xeno/corrosive_acid/drone,
 		/datum/action/ability/xeno_action/create_edible_jelly,
 		/datum/action/ability/xeno_action/place_stew_pod,
 		/datum/action/ability/xeno_action/pheromones,
 		/datum/action/ability/xeno_action/pheromones/emit_recovery,
 		/datum/action/ability/xeno_action/pheromones/emit_warding,
 		/datum/action/ability/xeno_action/pheromones/emit_frenzy,
-		/datum/action/ability/activable/xeno/recycle,
 		/datum/action/ability/activable/xeno/place_pattern,
-		/datum/action/ability/activable/xeno/reaper/flesh_harvest,
-		/datum/action/ability/activable/xeno/reaper/rapture,
-		/datum/action/ability/activable/xeno/reaper/flesh_bloom,
-		/datum/action/ability/activable/xeno/reaper/carrion_mantle,
-		/datum/action/ability/activable/xeno/reaper/red_gas,
-		/datum/action/ability/activable/xeno/reaper/reanimate,
 	)
 
 /datum/xeno_caste/reaper/normal

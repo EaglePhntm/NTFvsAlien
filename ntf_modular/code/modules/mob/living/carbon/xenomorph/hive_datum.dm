@@ -34,25 +34,29 @@
 	var/mob/living/carbon/xenomorph/xeno_user = user
 	if(xeno_user.get_hive() != src || xeno_user.get_xeno_hivenumber() != hivenumber || xeno_user.stat == DEAD)
 		return FALSE
-	if(living_xeno_ruler != xeno_user)
+
+	if(living_xeno_ruler == xeno_user && (isxenoqueen(xeno_user) || isxenoking(xeno_user) || isxenoshrike(xeno_user)))
+		return TRUE
+	return xeno_user in xeno_leader_list
+
+/datum/hive_status/proc/can_banish_xeno_target(mob/user, mob/living/carbon/xenomorph/target)
+	if(!can_user_banish_xenos(user) || !istype(target) || target == user || target.get_hive() != src \
+		|| target.get_xeno_hivenumber() != hivenumber || target.stat == DEAD)
 		return FALSE
 
-	return isxenoqueen(xeno_user) || isxenoking(xeno_user)
+	if(user != living_xeno_ruler && (isxenoqueen(target) || isxenoking(target) || isxenohivemind(target) || isxenoshrike(target)))
+		return FALSE
+	return TRUE
 
 /datum/hive_status/proc/banish_xeno_to_forsaken(mob/user, mob/living/carbon/xenomorph/target)
-	if(!can_user_banish_xenos(user))
-		return FALSE
-	if(!istype(target) || target == user || target.get_hive() != src \
-		|| target.get_xeno_hivenumber() != hivenumber || target.stat == DEAD)
+	if(!can_banish_xeno_target(user, target))
 		return FALSE
 
 	var/choice = tgui_alert(user, "Banish [target] from the [name] hive?", "Banish Xenomorph", list("Banish", "Cancel"))
 	if(choice != "Banish")
 		return TRUE
 
-	if(!target || QDELETED(target) || !can_user_banish_xenos(user))
-		return FALSE
-	if(target.get_hive() != src || target.get_xeno_hivenumber() != hivenumber || target.stat == DEAD)
+	if(QDELETED(target) || !can_banish_xeno_target(user, target))
 		return FALSE
 
 	target.transfer_to_hive(XENO_HIVE_FORSAKEN)

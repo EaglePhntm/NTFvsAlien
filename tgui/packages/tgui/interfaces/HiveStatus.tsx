@@ -69,6 +69,7 @@ type XenoData = {
   plasma: number;
   is_leader: number; // boolean but is used in bitwise ops.
   is_ssd: boolean;
+  is_hive_leader_caste: boolean;
   index: number; // Corresponding to static data index.
 };
 
@@ -875,7 +876,10 @@ const XenoList = (_props: any) => {
                     <ActionButtons
                       target_ref={entry.ref}
                       is_ruler={user_ruler}
-                      can_banish={user_can_banish}
+                      can_banish={
+                        user_can_banish &&
+                        (user_ruler || !entry.is_hive_leader_caste)
+                      }
                       watched_xeno={user_watched_xeno}
                       can_transfer_plasma={static_entry.can_transfer_plasma}
                     />
@@ -1020,6 +1024,22 @@ const ActionButtons = (props: ActionButtonProps) => {
     />
   );
 
+  const banish_button = props.can_banish && (
+    <Flex.Item grow>
+      <Button
+        fluid
+        height="16px"
+        fontSize={0.75}
+        tooltip="Banish to Forsaken"
+        align="center"
+        verticalAlignContent="middle"
+        icon="ban"
+        color="bad"
+        onClick={() => act('Banish', { xeno: props.target_ref })}
+      />
+    </Flex.Item>
+  );
+
   if (props.is_ruler) {
     return (
       <Flex direction="row" justify="space-evenly">
@@ -1055,21 +1075,7 @@ const ActionButtons = (props: ActionButtonProps) => {
             onClick={() => act('Plasma', { xeno: props.target_ref })}
           />
         </Flex.Item>
-        {props.can_banish && (
-          <Flex.Item grow>
-            <Button
-              fluid
-              height="16px"
-              fontSize={0.75}
-              tooltip="Banish to Forsaken"
-              align="center"
-              verticalAlignContent="middle"
-              icon="ban"
-              color="bad"
-              onClick={() => act('Banish', { xeno: props.target_ref })}
-            />
-          </Flex.Item>
-        )}
+        {banish_button}
       </Flex>
     );
   }
@@ -1077,6 +1083,7 @@ const ActionButtons = (props: ActionButtonProps) => {
   return (
     <Flex direction="row">
       <Flex.Item grow>{overwatch_button}</Flex.Item>
+      {banish_button}
     </Flex>
   );
 };

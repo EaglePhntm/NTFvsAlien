@@ -241,6 +241,9 @@
 			else
 				msg += "[span_deadsay("[t_He] [t_is] completely unresponsive to anything and [t_has] fallen asleep, as if affected by Space Sleep Disorder. [t_He] may snap out of it soon.")]\n"
 
+	if(stat != DEAD && !client && !isnull(ssd_since))
+		msg += "[span_warning("[t_He] [t_has] been unresponsive for [DisplayTimeText(world.time - ssd_since)].")]\n"
+
 	var/total_brute = getBruteLoss()
 	var/total_burn = getFireLoss()
 	var/total_clone = getCloneLoss()
