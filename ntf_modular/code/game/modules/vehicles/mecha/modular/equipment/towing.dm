@@ -106,7 +106,7 @@
 	hooked = thing
 	line_length = max(1, get_dist(mech, thing))
 	last_tension = 0
-	towline = mech.beam(thing, "chain", time = INFINITY, max_distance = MECH_TOW_HOOK_RANGE + 2)
+	towline = mech.beam(thing, icon_state = "chain", max_distance = MECH_TOW_HOOK_RANGE + 2)
 	RegisterSignal(mech, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_mech_pre_move))
 	RegisterSignal(mech, COMSIG_MOVABLE_MOVED, PROC_REF(on_end_moved))
 	RegisterSignal(thing, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_load_pre_move))

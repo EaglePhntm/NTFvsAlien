@@ -235,7 +235,7 @@
 	climb_time = 1 SECONDS
 	width = 1
 	pilot_positions = list(
-		list("1" = list(8, 0), "2" = list(8, 0), "4" = list(3, 0), "8" = list(13, 0)),
+		list("1" = list(8, 0), "2" = list(8, 0), "4" = list(10, -2), "8" = list(6, -2)),
 	)
 
 
