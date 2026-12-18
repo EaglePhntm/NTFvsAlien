@@ -35,7 +35,11 @@
 	if(ishuman(user) && faction && !(GLOB.faction_to_iff[faction] & user.get_iff_signal()))
 		balloon_alert(user, "It's joints are locked with an IFF lock.")
 		return
-	else if(!faction)
+	else if(isxeno(user) && faction)
+		var/mob/living/carbon/xenomorph/beno = user
+		if(!(faction in beno.get_hive().allied_factions))
+			return
+	else if(ishuman(user) && !faction)
 		faction = user.faction
 		balloon_alert(user, "[src]'s iff lock now programmed to [user.faction].")
 	toggle_open(null, user)
@@ -63,13 +67,6 @@
 			cade.update_appearance(UPDATE_ICON)
 	update_appearance(UPDATE_ICON)
 	return TRUE
-
-/obj/structure/barricade/folding/attack_hand(mob/living/user)
-	. = ..()
-	if(.)
-		return
-
-	toggle_open(null, user)
 
 /obj/structure/barricade/folding/update_overlays()
 	. = ..()
