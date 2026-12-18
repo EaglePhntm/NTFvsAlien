@@ -7,7 +7,7 @@
  * - gives a little armor of its own on top of whatever plating is fitted,
  * - keeps its wearer upright against knockdowns from the front and stops aggressive grabs while
  *   powered (power_frame_effects.dm, power_frame_hooks.dm),
- * - has a shoulder lamp that needs power, alarms, a HUD integrity doll, and trips on bad footing
+ * - has a standard independent shoulder lamp, alarms, a HUD integrity doll, and trips on bad footing
  *   when its legs are damaged.
  *
  * Its handling is set at a baseline and changed by what's fitted: the heavier the plating (the
@@ -16,7 +16,7 @@
  *
  * Body sections (torso, arms, legs) take their plating from the jaeger chest, arm and leg plates, or
  * have it built in on the Jaeger Mk.II. Plating soaks hits up to a damage threshold and wears down
- * as it does; damaged plating protects less and misbehaves. See power_frame_sections.dm.
+ * as it does; damaged plating can malfunction and broken plating protects less. See power_frame_sections.dm.
  *
  * It goes on and off like any armor, with a POWER_ARMOR_SEAL_TIME delay. Double-clicking a frame or
  * dragging yourself onto it puts it on too.
@@ -29,8 +29,6 @@
 	var/obj/item/cell/cell
 	/// Body sections by name.
 	var/list/sections = list()
-	/// Armor the bare frame gives the limbs it covers.
-	var/datum/armor/frame_armor
 	var/panel_open = FALSE
 
 	/// world.time an EMP's effects run out.
@@ -39,48 +37,46 @@
 	var/was_powered = FALSE
 	var/last_wearer_move = 0
 	var/step_count = 0
-	/// Re-entrancy guard for knockdowns re-applied with a longer duration.
-	var/reapplying_knockdown = FALSE
 	/// What last hit the wearer, for working out where knockdowns come from.
-	var/atom/hit_source
+	var/hit_big_xeno = FALSE
 	var/hit_dir = 0
 	var/hit_kind
 	var/hit_time = -1
-	/// Armor type of the projectile hitting right now, for the damage threshold.
-	var/pending_armor_type
+	/// Last movement penalty applied to this wearer.
+	var/applied_slowdown = 0
+	/// Read the projectile at impact, after any piercing falloff.
+	var/atom/movable/projectile/pending_projectile
 	/// Alarm key -> world.time it may sound again.
 	var/list/alarm_cooldowns = list()
-	/// The last alarm message, for tests.
-	var/last_alarm
 	var/atom/movable/screen/power_armor_doll/hud_doll
 	/// Set while the frame throws its own wearer over, so stability control doesn't stop it.
 	var/falling = FALSE
 	/// Whether the wearer is face down in water.
 	var/drowning = FALSE
-	/// What the wearer last tripped on, for tests.
+#ifdef UNIT_TESTS
+	var/last_alarm
 	var/last_trip_cause
+#endif
 
 /datum/power_frame/New(obj/item/clothing/suit/modular/new_suit)
 	. = ..()
 	suit = new_suit
-	frame_armor = getArmor(melee = 5, bullet = 10, laser = 10, energy = 5, bomb = 5, bio = 0, fire = 5, acid = 5)
-	suit.equip_delay_self = POWER_ARMOR_SEAL_TIME
-	suit.unequip_delay_self = POWER_ARMOR_SEAL_TIME
-	if(!suit.light_range)
-		suit.set_light_range(5)
 	suit.wires = new /datum/wires/power_frame(suit)
 	cell = new /obj/item/cell/high(suit)
+	RegisterSignal(suit, COMSIG_ATOM_EXITED, PROC_REF(on_cell_exit))
 	var/datum/armor/built_in = suit.power_integrated ? suit.soft_armor : null
+	set_enabled(TRUE)
 	sections[POWER_ARMOR_TORSO] = new /datum/power_section(src, POWER_ARMOR_TORSO, CHEST|GROIN, ATTACHMENT_SLOT_CHESTPLATE, built_in, 1)
 	sections[POWER_ARMOR_ARMS] = new /datum/power_section(src, POWER_ARMOR_ARMS, ARMS|HANDS, ATTACHMENT_SLOT_SHOULDER, built_in, 0.4)
 	sections[POWER_ARMOR_LEGS] = new /datum/power_section(src, POWER_ARMOR_LEGS, LEGS|FEET, ATTACHMENT_SLOT_KNEE, built_in, 0.4)
+	RegisterSignal(suit, COMSIG_ITEM_SECONDARY_COLOR, PROC_REF(paintable_plates))
 	RegisterSignals(suit, list(COMSIG_ATTACHMENT_ATTACHED_TO_ITEM, COMSIG_ATTACHMENT_DETACHED_FROM_ITEM), PROC_REF(on_attachments_changed))
 	refresh_sections()
 
 /datum/power_frame/Destroy()
 	if(wearer)
 		detach()
-	UnregisterSignal(suit, list(COMSIG_ATTACHMENT_ATTACHED_TO_ITEM, COMSIG_ATTACHMENT_DETACHED_FROM_ITEM))
+	UnregisterSignal(suit, list(COMSIG_ITEM_SECONDARY_COLOR, COMSIG_ATOM_EXITED, COMSIG_ATTACHMENT_ATTACHED_TO_ITEM, COMSIG_ATTACHMENT_DETACHED_FROM_ITEM))
 	QDEL_LIST_ASSOC_VAL(sections)
 	if(cell?.loc == suit)
 		qdel(cell)
@@ -88,9 +84,28 @@
 	if(suit?.wires)
 		QDEL_NULL(suit.wires)
 	deltimer(emp_timer)
-	hit_source = null
 	suit = null
 	return ..()
+
+/// Keep the same cell, wiring and plates. Only the powered frame modifies clothing stats.
+/datum/power_frame/proc/set_enabled(enabled)
+	if(wearer || (suit.power && suit.power_frame == enabled))
+		return
+	suit.power_frame = enabled
+	suit.equip_delay_self = enabled ? POWER_ARMOR_SEAL_TIME : initial(suit.equip_delay_self)
+	suit.unequip_delay_self = enabled ? POWER_ARMOR_SEAL_TIME : initial(suit.unequip_delay_self)
+	var/rating = enabled ? POWER_ARMOR_FRAME_RATING : -POWER_ARMOR_FRAME_RATING
+	suit.soft_armor = suit.soft_armor.modifyRating(rating, rating, rating, rating, rating, fire = rating, acid = rating)
+	if(enabled)
+		suit.heat_protection_flags |= suit.armor_protection_flags
+	else
+		suit.heat_protection_flags = initial(suit.heat_protection_flags)
+		panel_open = FALSE
+		deltimer(emp_timer)
+		emp_timer = null
+		emp_until = 0
+
+// Handling, from a baseline plus what's fitted. The weight is the suit's slowdown, plates included.
 
 /datum/power_frame/proc/get_weight()
 	return max(0, suit.slowdown)
@@ -116,10 +131,6 @@
 /datum/power_frame/proc/step_drain()
 	return 0.3 + 0.5 * get_weight()
 
-/// Charge used per second while the lamp is on.
-/datum/power_frame/proc/light_drain()
-	return 1
-
 /// Extra slowdown with no power: the servos fight you.
 /datum/power_frame/proc/unpowered_slowdown()
 	return 0.5 + 1.5 * get_weight()
@@ -132,14 +143,9 @@
 	if(wearer)
 		detach()
 	wearer = user
-	for(var/datum/limb/limb AS in user.limbs)
-		if(limb.body_part & suit.armor_protection_flags)
-			limb.add_limb_soft_armor(frame_armor)
 	for(var/name in sections)
 		var/datum/power_section/section = sections[name]
-		section.apply_penalty(user)
-	RegisterSignal(user, COMSIG_LIVING_STATUS_KNOCKDOWN, PROC_REF(on_knockdown))
-	RegisterSignal(user, COMSIG_LIVING_STATUS_PARALYZE, PROC_REF(on_paralyze))
+		section.apply_penalty()
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(on_wearer_moved))
 	RegisterSignal(user, MOB_GET_DO_AFTER_COEFFICIENT, PROC_REF(on_do_after_coefficient))
 	RegisterSignal(user, COMSIG_LIVING_SET_LYING_ANGLE, PROC_REF(on_lying_changed))
@@ -148,34 +154,34 @@
 	was_powered = is_powered()
 	alarm_cooldowns = list()
 	show_hud()
+	if(is_emped())
+		user.overlay_fullscreen("power_armor_emp", /atom/movable/screen/fullscreen/flash/noise)
 	update_effects()
 	START_PROCESSING(SSobj, src)
-	playsound(user, was_powered ? 'sound/mecha/nominal.ogg' : 'sound/mecha/lowpower.ogg', 20, FALSE)
+	if(alarm_enabled(WIRE_PA_POWER))
+		playsound(user, was_powered ? 'sound/mecha/nominal.ogg' : 'sound/mecha/lowpower.ogg', 20, FALSE)
 
 /datum/power_frame/proc/detach()
 	if(!wearer)
 		return
 	var/mob/living/carbon/human/user = wearer
 	STOP_PROCESSING(SSobj, src)
-	UnregisterSignal(user, list(COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE, COMSIG_MOVABLE_MOVED, MOB_GET_DO_AFTER_COEFFICIENT, COMSIG_LIVING_SET_LYING_ANGLE, COMSIG_MOB_LOGIN))
-	for(var/datum/limb/limb AS in user.limbs)
-		if(limb.body_part & suit.armor_protection_flags)
-			limb.remove_limb_soft_armor(frame_armor)
+	UnregisterSignal(user, list(COMSIG_MOVABLE_MOVED, MOB_GET_DO_AFTER_COEFFICIENT, COMSIG_LIVING_SET_LYING_ANGLE, COMSIG_MOB_LOGIN))
 	for(var/name in sections)
 		var/datum/power_section/section = sections[name]
 		section.remove_penalty()
 	hide_hud(user)
-	force_light_off()
 	user.remove_movespeed_modifier(MOVESPEED_ID_POWER_ARMOR)
 	user.clear_fullscreen("power_armor_emp", 0)
 	wearer = null
-	hit_source = null
+	hit_time = -1
+	applied_slowdown = 0
 	drowning = FALSE
 
 // Power.
 
 /datum/power_frame/proc/is_powered()
-	return cell && cell.charge > 0
+	return suit.power_frame && cell && cell.charge > 0
 
 /datum/power_frame/proc/is_emped()
 	return world.time < emp_until
@@ -191,28 +197,29 @@
 	var/datum/power_section/torso = sections[POWER_ARMOR_TORSO]
 	// Damaged torso plating leaks power.
 	use_power(idle_drain() * (2 - torso.integrity_fraction()) * seconds_per_tick)
-	if(suit.light_on)
-		use_power(light_drain() * seconds_per_tick)
 	check_power_state()
-	hud_doll?.refresh()
+	hud_doll?.refresh(FALSE)
 	process_section_effects(seconds_per_tick)
 	check_drowning()
 	check_alarms()
 
-/datum/power_frame/proc/check_power_state()
+/datum/power_frame/proc/check_power_state(cell_changed = FALSE)
 	var/powered = is_powered()
 	if(powered == was_powered)
+		// An empty cell and an empty socket have different HUD labels.
+		if(cell_changed)
+			hud_doll?.refresh(FALSE)
 		return
 	was_powered = powered
 	if(wearer)
 		if(powered)
 			to_chat(wearer, span_notice("[suit] hums back to life."))
-			playsound(wearer, 'sound/mecha/powerup.ogg', 30, FALSE)
+			if(alarm_enabled(WIRE_PA_POWER))
+				playsound(wearer, 'sound/mecha/powerup.ogg', 30, FALSE)
 		else
 			to_chat(wearer, span_danger("[suit] loses power! The servos lock up and every step is a struggle."))
-			playsound(wearer, 'sound/mecha/lowpower.ogg', 40, FALSE)
-	if(!powered)
-		force_light_off()
+			if(alarm_enabled(WIRE_PA_POWER))
+				playsound(wearer, 'sound/mecha/lowpower.ogg', 40, FALSE)
 	update_effects()
 
 /datum/power_frame/proc/insert_cell(obj/item/cell/new_cell, mob/user)
@@ -226,33 +233,27 @@
 	cell = new_cell
 	playsound(suit, 'sound/machines/click.ogg', 25, TRUE)
 	to_chat(user, span_notice("You slot [new_cell] into [suit]."))
-	check_power_state()
+	check_power_state(TRUE)
 	return TRUE
 
 /datum/power_frame/proc/eject_cell(mob/user)
 	if(!cell)
 		suit.balloon_alert(user, "no cell")
 		return FALSE
-	user.put_in_hands(cell)
-	to_chat(user, span_notice("You pull [cell] out of [suit]."))
-	cell = null
-	check_power_state()
+	var/obj/item/cell/removed = cell
+	user.put_in_hands(removed)
+	if(removed.loc == suit)
+		return FALSE
+	to_chat(user, span_notice("You pull [removed] out of [suit]."))
 	return TRUE
 
-// Shoulder lamp: the suit's own light, which needs power here.
-
-/datum/power_frame/proc/force_light_off()
-	if(!suit.light_on)
+/// A destroyed or externally moved cell must stop powering the frame too.
+/datum/power_frame/proc/on_cell_exit(datum/source, atom/movable/leaving)
+	SIGNAL_HANDLER
+	if(leaving != cell)
 		return
-	suit.set_light_on(FALSE)
-	suit.armor_features_flags &= ~ARMOR_LAMP_ON
-	suit.update_icon()
-	wearer?.update_inv_wear_suit()
-	update_light_action()
-
-/datum/power_frame/proc/update_light_action()
-	var/datum/action/item_action/toggle/suit_toggle/light/light_action = locate() in suit.actions
-	light_action?.set_toggle(suit.light_on)
+	cell = null
+	check_power_state(TRUE)
 
 // Plating.
 
@@ -260,11 +261,22 @@
 	SIGNAL_HANDLER
 	refresh_sections()
 
-/// Re-reads which plates are fitted.
+/// Offer fitted plates in the normal right-click facepaint menu.
+/datum/power_frame/proc/paintable_plates(datum/source, mob/user, list/secondaries)
+	SIGNAL_HANDLER
+	for(var/key in sections)
+		var/datum/power_section/section = sections[key]
+		if(section.plate?.colorable_allowed && !section.plate.secondary_color)
+			secondaries |= section.plate
+
 /datum/power_frame/proc/refresh_sections()
 	for(var/name in sections)
 		var/datum/power_section/section = sections[name]
 		section.refresh()
+	if(wearer)
+		for(var/key in sections)
+			var/datum/power_section/section = sections[key]
+			section.apply_penalty()
 	update_effects()
 
 /// The section that covers `limb`, if any.
@@ -301,20 +313,26 @@
 		return
 	if(section.is_broken())
 		to_chat(wearer, span_userdanger("Your [section.name] plating is wrecked!"))
-		playsound(wearer, 'sound/mecha/critdestr.ogg', 40, FALSE)
+		if(alarm_enabled(WIRE_PA_DIAGNOSTICS))
+			playsound(wearer, 'sound/mecha/critdestr.ogg', 40, FALSE)
 	else if(section.is_damaged() && !was_damaged)
 		to_chat(wearer, span_danger("Your [section.name] plating is badly damaged."))
-		playsound(wearer, 'sound/mecha/internaldmgalarm.ogg', 30, FALSE)
-	update_effects()
+		if(alarm_enabled(WIRE_PA_DIAGNOSTICS))
+			playsound(wearer, 'sound/mecha/internaldmgalarm.ogg', 30, FALSE)
+	if(section.name == POWER_ARMOR_LEGS)
+		update_effects()
+	else
+		hud_doll?.refresh()
 
 /datum/power_frame/proc/nanopaste_repair(obj/item/stack/nanopaste/paste, mob/user)
 	var/datum/power_section/section = section_for_zone(user.zone_selected)
 	if(!section)
 		suit.balloon_alert(user, "nothing to repair")
 		return FALSE
-	if(!do_after(user, 2 SECONDS, NONE, suit, BUSY_ICON_FRIENDLY))
+	var/obj/item/armor_module/armor/original_plate = section.plate
+	if(!do_after(user, 2 SECONDS, TRUE, suit, BUSY_ICON_FRIENDLY))
 		return FALSE
-	if(wearer || !section.needs_repair() || !paste.use(1))
+	if(wearer || QDELETED(section) || section.plate != original_plate || !section.needs_repair() || QDELETED(paste) || !paste.use(1))
 		return FALSE
 	section.repair(section.max_integrity * 0.3)
 	user.visible_message(span_notice("[user] works nanopaste into [suit]'s [section.name] plating."), span_notice("You work nanopaste into the [section.name] plating. It's at [round(section.integrity_fraction() * 100)]%."))
@@ -342,59 +360,6 @@
 		return TRUE
 	return FALSE
 
-/// Alt-click: take the cell out. When holding the frame, the attachment menu also offers it.
-/datum/power_frame/proc/handle_altclick(mob/user)
-	if(!ishuman(user) || !user.Adjacent(suit))
-		return FALSE
-	if(wearer && wearer != user)
-		return FALSE
-	if(!wearer && suit.loc == user)
-		INVOKE_ASYNC(src, PROC_REF(strip_attachments), user)
-		return TRUE
-	eject_cell(user)
-	return TRUE
-
-/// Every removable attachment: "name" -> list(handler, attachment, data).
-/datum/power_frame/proc/get_removable_attachments()
-	. = list()
-	var/datum/component/attachment_handler/handler = suit.GetComponent(/datum/component/attachment_handler)
-	if(!handler)
-		return
-	for(var/key in handler.slots)
-		var/obj/item/attachment = handler.slots[key]
-		if(!attachment)
-			continue
-		var/list/data = handler.attachment_data_by_slot[key]
-		if(!CHECK_BITFIELD(data[FLAGS_ATTACH_FEATURES], ATTACH_REMOVABLE))
-			continue
-		.["[attachment.name]"] = list(handler, attachment, data)
-
-/// Held frame Alt-click: take off an attachment, or the cell.
-/datum/power_frame/proc/strip_attachments(mob/user)
-	var/list/choices = get_removable_attachments()
-	if(cell)
-		choices["[cell.name] (power cell)"] = cell
-	if(!length(choices))
-		suit.balloon_alert(user, "nothing to remove")
-		return
-	var/choice = length(choices) == 1 ? choices[1] : tgui_input_list(user, "Remove what?", suit.name, choices)
-	if(!choice || wearer || suit.loc != user)
-		return
-	var/picked = choices[choice]
-	if(picked == cell)
-		eject_cell(user)
-		return
-	var/list/entry = picked
-	var/datum/component/attachment_handler/handler = entry[1]
-	var/obj/item/attachment = entry[2]
-	var/list/data = entry[3]
-	if(!do_after(user, data[DETACH_DELAY], NONE, suit, BUSY_ICON_GENERIC))
-		return
-	if(wearer || handler.slots[data[SLOT]] != attachment)
-		return
-	handler.finish_detach(attachment, data, user)
-	user.visible_message(span_notice("[user] takes [attachment] off [suit]."), span_notice("You take [attachment] off [suit]."))
-
 /datum/power_frame/proc/examine_lines(mob/user)
 	. = list()
 	. += cell ? span_notice("Power cell: [round(cell.percent())]%.") : span_warning("It has no power cell.")
@@ -409,4 +374,4 @@
 	if(panel_open)
 		. += span_notice("Its alarm wiring panel is open.")
 	if(!wearer)
-		. += span_notice("Double-click it or drag yourself onto it to put it on. Click it with a cell to fit one; Alt-click to take the cell out. Screwdriver: alarm wiring. Nanopaste: repair plating in place.")
+		. += span_notice("Double-click it or drag yourself onto it to put it on. Fit a cell by clicking with it. Alt-click on the ground or while wearing it to eject the cell. Hold it with one hand free and Alt-click to strip attachments. Use a screwdriver for alarm wiring or nanopaste for repairs.")

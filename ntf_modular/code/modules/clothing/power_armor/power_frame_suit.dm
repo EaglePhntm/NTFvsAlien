@@ -7,7 +7,7 @@
  */
 
 /obj/item/clothing/suit/modular
-	/// Whether this suit is a powered frame. Exoskeletons only.
+	/// Whether powered mechanics are enabled. Only exoskeletons have a frame to toggle.
 	var/power_frame = TRUE
 	/// Whether its plating is built in rather than made of fitted plates (Jaeger Mk.II).
 	var/power_integrated = FALSE
@@ -49,54 +49,66 @@
 
 /obj/item/clothing/suit/modular/equipped(mob/user, slot)
 	. = ..()
-	if(power && slot == SLOT_WEAR_SUIT && ishuman(user))
-		power.attach(user)
+	if(power_frame && slot == SLOT_WEAR_SUIT && ishuman(user))
+		power?.attach(user)
 
 /obj/item/clothing/suit/modular/unequipped(mob/unequipper, slot)
-	if(power && slot == SLOT_WEAR_SUIT && power.wearer == unequipper)
+	if(power?.wearer && slot == SLOT_WEAR_SUIT && power.wearer == unequipper)
 		power.detach()
 	return ..()
 
 /obj/item/clothing/suit/modular/examine(mob/user)
 	. = ..()
-	if(power)
+	if(power_frame)
 		. += power.examine_lines(user)
+		. += span_notice("Use a wrench on the fully repaired, unworn suit to decompress it into ordinary armor.")
+	else if(power)
+		. += span_notice("The frame is decompressed. Use a wrench while unworn to restore power armor.")
+
+/// Only work on an unworn suit, so the normal equip and removal hooks own all wearer effects.
+/obj/item/clothing/suit/modular/wrench_act(mob/user, obj/item/tool)
+	if(!power)
+		return ..()
+	if(power.wearer || (!isturf(loc) && !user.is_holding(src)))
+		balloon_alert(user, "take it off first")
+		return TRUE
+	for(var/key in power.sections)
+		var/datum/power_section/section = power.sections[key]
+		if(section.needs_repair())
+			balloon_alert(user, "repair [key] plating first")
+			return TRUE
+	tool.play_tool_sound(src)
+	power.set_enabled(!power_frame)
+	balloon_alert(user, power_frame ? "power armor restored" : "frame decompressed")
+	return TRUE
 
 /obj/item/clothing/suit/modular/attackby(obj/item/I, mob/user, params)
-	if(power?.handle_attackby(I, user))
+	if(power_frame && power?.handle_attackby(I, user))
 		return TRUE
 	return ..()
 
 /obj/item/clothing/suit/modular/AltClick(mob/user)
-	if(power?.handle_altclick(user))
-		return TRUE
-	return ..()
+	if(!power_frame || (!isturf(loc) && power.wearer != user))
+		return ..()
+	if(ishuman(user) && !user.incapacitated() && user.Adjacent(src))
+		power.eject_cell(user)
+	return TRUE
 
 /obj/item/clothing/suit/modular/attack_hand(mob/living/user)
-	if(power && !power.wearer && power.panel_open && isturf(loc))
+	if(power_frame && !power.wearer && power.panel_open && isturf(loc))
 		wires.interact(user)
 		return TRUE
 	return ..()
 
 /obj/item/clothing/suit/modular/emp_act(severity)
 	. = ..()
-	power?.emp(severity)
-
-/// The lamp needs power.
-/obj/item/clothing/suit/modular/turn_light(mob/user, toggle_on)
-	if(power && toggle_on && (!power.is_powered() || power.is_emped()))
-		if(user)
-			balloon_alert(user, power.is_emped() ? "lamp scrambled" : "no power")
-		return NO_LIGHT_STATE_CHANGE
-	. = ..()
-	if(power && . == CHECKS_PASSED)
-		power.wearer?.update_inv_wear_suit()
-		power.update_light_action()
+	if(power_frame)
+		power?.emp(severity)
 
 /// Double-click a frame to put it on.
 /obj/item/clothing/suit/modular/DblClick(location, control, params)
 	var/list/modifiers = params2list(params)
-	if(power && !power.wearer && ishuman(usr) && usr.Adjacent(src) && !modifiers["shift"] && !modifiers["ctrl"] && !modifiers["alt"] && !modifiers["middle"])
+	if(power_frame && !power.wearer && ishuman(usr) && usr.Adjacent(src) && !modifiers["shift"] && !modifiers["ctrl"] && !modifiers["alt"] && !modifiers["middle"])
 		INVOKE_ASYNC(src, PROC_REF(put_on_frame), usr)
 		return
 	return ..()
@@ -106,7 +118,7 @@
 	. = ..()
 	if(.)
 		return
-	if(power && dropping == user && !power.wearer && ishuman(user) && user.Adjacent(src))
+	if(power_frame && dropping == user && !power.wearer && ishuman(user) && user.Adjacent(src))
 		INVOKE_ASYNC(src, PROC_REF(put_on_frame), user)
 		return TRUE
 

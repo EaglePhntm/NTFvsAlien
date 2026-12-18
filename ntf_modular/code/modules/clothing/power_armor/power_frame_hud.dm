@@ -1,22 +1,25 @@
 /*
  * Integrity doll on the wearer's HUD, under the health and stamina indicators. Torso, arms and legs
  * are coloured by their plating's integrity (grey for a bare frame), with the cell charge printed
- * beneath. The head is the wearer's own helmet, so it's always grey. Click it for a diagnostics
- * readout.
+ * beneath. The head is the wearer's own helmet, so it's always grey.
  *
  * It's part of the wearer's HUD info display (like the health indicator), so it survives the HUD
  * being rebuilt (F12, reviving, relogging) and hides with the rest of the HUD in F12's no-HUD mode.
  */
 /atom/movable/screen/power_armor_doll
 	name = "exoskeleton integrity"
-	icon = 'ntf_modular/icons/obj/power_armor/power_armor_hud.dmi'
-	icon_state = "frame"
+	icon = 'ntf_modular/icons/mecha/modular/mech_hud.dmi'
+	icon_state = "health"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	screen_loc = "EAST-1:28,CENTER-3:11"
 	maptext_width = 64
 	maptext_height = 16
 	maptext_x = -32 // Right-aligned with the doll, so the text doesn't run off the edge of the screen.
 	maptext_y = -12
 	var/datum/power_frame/frame
+	var/last_display
+	var/last_dim
+	var/list/section_colours = list()
 
 /atom/movable/screen/power_armor_doll/Initialize(mapload, datum/hud/hud_owner, datum/power_frame/new_frame)
 	. = ..()
@@ -29,7 +32,7 @@
 /// Colour for a section at `fraction` integrity; null for no plating.
 /atom/movable/screen/power_armor_doll/proc/integrity_color(fraction)
 	if(isnull(fraction))
-		return "#5a5a5a"
+		return "#444444"
 	if(fraction <= 0)
 		return "#660000"
 	if(fraction < 0.25)
@@ -45,21 +48,35 @@
 	if(!frame)
 		return
 	var/dim = !frame.is_powered() || frame.is_emped()
-	var/list/colours = list("head" = integrity_color(null))
-	for(var/name in POWER_ARMOR_SECTIONS)
-		var/datum/power_section/section = frame.sections[name]
-		colours[name] = integrity_color(section.has_plating() ? section.integrity_fraction() : null)
-	for(var/part in colours)
-		var/mutable_appearance/overlay = mutable_appearance(icon, part)
-		overlay.color = colours[part]
+	// Both arms share a shoulder plate, and both legs share a knee plate.
+	var/static/list/states = list("head" = "dam_head", POWER_ARMOR_TORSO = "dam_body", POWER_ARMOR_ARMS = "dam_arms", POWER_ARMOR_LEGS = "dam_legs")
+	for(var/part in states)
+		var/mutable_appearance/overlay = mutable_appearance(icon, states[part])
+		overlay.color = section_colours[part] || integrity_color(null)
 		if(dim)
 			overlay.alpha = 110
 		. += overlay
 
-/atom/movable/screen/power_armor_doll/proc/refresh()
+/atom/movable/screen/power_armor_doll/proc/refresh(check_sections = TRUE)
 	if(!frame)
 		return
-	update_appearance(UPDATE_OVERLAYS)
+	var/dim = !frame.is_powered() || frame.is_emped()
+	var/redraw = isnull(last_dim) || dim != last_dim
+	if(check_sections || isnull(last_dim))
+		for(var/name in frame.sections)
+			var/datum/power_section/section = frame.sections[name]
+			var/colour_now = integrity_color(section.has_plating() ? section.integrity_fraction() : null)
+			if(section_colours[name] != colour_now)
+				section_colours[name] = colour_now
+				redraw = TRUE
+	if(redraw)
+		last_dim = dim
+		update_appearance(UPDATE_OVERLAYS)
+	// Negative sentinels distinguish an absent cell and EMP from a flat cell.
+	var/display = !frame.cell ? -1 : (frame.is_emped() ? -2 : round(frame.cell.percent()))
+	if(!isnull(last_display) && last_display == display)
+		return
+	last_display = display
 	var/text
 	var/colour = "#ffffff"
 	if(!frame.cell)
@@ -69,31 +86,11 @@
 		text = "EMP"
 		colour = "#66ccff"
 	else
-		var/percent = round(frame.cell.percent())
+		var/percent = display
 		text = "PWR [percent]%"
 		if(percent < POWER_ARMOR_LOW_POWER * 100)
 			colour = "#ff4444"
 	maptext = MAPTEXT("<span style='text-align:right;color:[colour]'>[text]</span>")
-
-/atom/movable/screen/power_armor_doll/Click(location, control, params)
-	if(!frame || usr != frame.wearer)
-		return
-	to_chat(usr, boxed_message("<b>[frame.suit] diagnostics</b>\n[jointext(frame.get_diagnostics(), "\n")]"))
-
-/datum/power_frame/proc/get_diagnostics()
-	. = list()
-	. += cell ? "Power: [round(cell.percent())]%[is_powered() ? "" : " (DEAD)"]" : "Power: NO CELL"
-	if(is_emped())
-		. += span_warning("EMP interference: [round((emp_until - world.time) / (1 SECONDS))] seconds")
-	for(var/name in POWER_ARMOR_SECTIONS)
-		var/datum/power_section/section = sections[name]
-		if(!section.has_plating())
-			. += "[capitalize(name)]: bare frame"
-		else if(section.is_broken())
-			. += span_danger("[capitalize(name)]: WRECKED")
-		else
-			var/line = "[capitalize(name)]: [round(section.integrity_fraction() * 100)]%"
-			. += section.is_damaged() ? span_warning(line) : line
 
 /// Puts the doll on the wearer's HUD. Also runs on login, in case the mob got a new HUD.
 /datum/power_frame/proc/show_hud(datum/source)
