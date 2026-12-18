@@ -46,16 +46,15 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 
 	if(deployer)
 		faction = deployer.faction
-		iff_signal = deployer.get_iff_signal()
+		iff_signal = deployer.get_iff_signal() // legacy field; relation checks use faction
 		hivenumber = deployer.get_xeno_hivenumber()
-	else if(gun?.faction && (gun.faction in GLOB.faction_to_iff))
+	else if(gun?.faction)
 		faction = gun.faction
-		iff_signal = GLOB.faction_to_iff[gun.faction]
-		if(iff_signal & CLF_IFF)
+		iff_signal = GLOB.faction_to_iff[faction] || NONE // legacy field
+		if(faction == FACTION_CLF || faction == FACTION_XENO_NORMAL)
 			hivenumber = XENO_HIVE_NORMAL
-		else
-			if(iff_signal & TGMC_LOYALIST_IFF)
-				hivenumber = XENO_HIVE_CORRUPTED
+		else if(factions_are_allied(faction, FACTION_TERRAGOV))
+			hivenumber = XENO_HIVE_CORRUPTED
 
 
 	knockdown_threshold = gun?.knockdown_threshold ? gun.knockdown_threshold : initial(gun.knockdown_threshold)
@@ -74,15 +73,15 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	if(CHECK_BITFIELD(gun?.turret_flags, TURRET_HAS_CAMERA))
 		camera = new (src)
 		camera.network = list("military")
-		if(iff_signal & CLF_IFF)
+		if(faction == FACTION_CLF)
 			camera.network = list("clf")
-		if(iff_signal & SOM_IFF)
+		if(faction == FACTION_SOM)
 			camera.network = list(SOM_CAMERA_NETWORK)
-		if(iff_signal & TGMC_LOYALIST_IFF)
+		if(factions_are_allied(faction, FACTION_TERRAGOV))
 			camera.network = list("marine", "marinesl")
-		if(iff_signal & VSD_IFF)
+		if(faction == FACTION_VSD)
 			camera.network = list("kurogane")
-		if(iff_signal & ICC_IFF)
+		if(faction == FACTION_ICC)
 			camera.network = list("icc")
 		camera.c_tag = "[name] ([rand(0, 1000)])"
 
@@ -96,9 +95,8 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	if(!z)
 		return
 	var/marker_flags = 0
-	for(var/faction in GLOB.faction_to_minimap_flag)
-		if(iff_signal & GLOB.faction_to_iff[faction])
-			marker_flags |= GLOB.faction_to_minimap_flag[faction]
+	if(faction && GLOB.faction_to_minimap_flag[faction])
+		marker_flags |= GLOB.faction_to_minimap_flag[faction]
 	if(!marker_flags)
 		marker_flags = MINIMAP_FLAG_MARINE
 	SSminimaps.add_marker(src, marker_flags, image('icons/UI_icons/map_blips.dmi', null, "sentry[firing ? "_firing" : "_passive"]", MINIMAP_BLIPS_LAYER))
@@ -404,15 +402,15 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	if(!gun)
 		return FALSE
 	for(var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(src, range, TRUE))
-		if(nearby_human.faction != FACTION_ZOMBIE && (nearby_human.stat == DEAD || CHECK_BITFIELD(nearby_human.status_flags, INCORPOREAL)  || (CHECK_BITFIELD(gun.turret_flags, TURRET_SAFETY) || nearby_human.wear_id?.iff_signal & iff_signal)))
+		if(nearby_human.faction != FACTION_ZOMBIE && (nearby_human.stat == DEAD || CHECK_BITFIELD(nearby_human.status_flags, INCORPOREAL)  || (CHECK_BITFIELD(gun.turret_flags, TURRET_SAFETY) || factions_are_allied(faction, nearby_human.faction))))
 			continue
 		potential_targets += nearby_human
 	for(var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(src, range, TRUE))
-		if(nearby_xeno.stat == DEAD || HAS_TRAIT(nearby_xeno, TRAIT_TURRET_HIDDEN) || CHECK_BITFIELD(nearby_xeno.status_flags, INCORPOREAL) || CHECK_BITFIELD(nearby_xeno.xeno_iff_check(), iff_signal)) //So wraiths wont be shot at when in phase shift
+		if(nearby_xeno.stat == DEAD || HAS_TRAIT(nearby_xeno, TRAIT_TURRET_HIDDEN) || CHECK_BITFIELD(nearby_xeno.status_flags, INCORPOREAL) || factions_are_allied(faction, nearby_xeno.faction)) //So wraiths wont be shot at when in phase shift
 			continue
 		potential_targets += nearby_xeno
 	for(var/obj/item/clothing/mask/facehugger/nearby_hugger AS in cheap_get_fhugger_near(src, range))
-		if(nearby_hugger.stat == DEAD || (faction in (GLOB.hive_datums[nearby_hugger.hivenumber].allied_factions)))
+		if(nearby_hugger.stat == DEAD || factions_are_allied(nearby_hugger.get_xeno_hivenumber(), faction))
 			continue
 		potential_targets += nearby_hugger
 	for(var/obj/vehicle/sealed/mecha/nearby_mech AS in cheap_get_mechs_near(src, range, TRUE))
@@ -420,7 +418,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 		if(!length(driver_list))
 			continue
 		var/mob/living/carbon/human/human_occupant = driver_list[1]
-		if(human_occupant.wear_id?.iff_signal & iff_signal)
+		if(factions_are_allied(faction, human_occupant.faction))
 			continue
 		potential_targets += nearby_mech
 	for(var/obj/vehicle/sealed/armored/nearby_tank AS in cheap_get_tanks_near(src, range, TRUE))
@@ -428,7 +426,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 		if(!length(driver_list))
 			continue
 		var/mob/living/carbon/human/human_occupant = driver_list[1]
-		if(human_occupant.wear_id?.iff_signal & iff_signal)
+		if(factions_are_allied(faction, human_occupant.faction))
 			continue
 		potential_targets += nearby_tank
 	for(var/obj/vehicle/ridden/nearby_ridden AS in cheap_get_ridden_vehicles_near(src, range))
@@ -436,19 +434,19 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 		if(!length(driver_list))
 			continue
 		var/mob/living/carbon/human/human_occupant = driver_list[1]
-		if(human_occupant.wear_id?.iff_signal & iff_signal)
+		if(factions_are_allied(faction, human_occupant.faction))
 			continue
 		potential_targets += nearby_ridden
 	for(var/obj/vehicle/unmanned/nearby_unmanned AS in cheap_get_unmanned_vehicles_near(src, range))
-		if(nearby_unmanned.iff_signal & iff_signal)
+		if(factions_are_allied(faction, nearby_unmanned.faction))
 			continue
 		potential_targets += nearby_unmanned
 	for(var/obj/machinery/deployable/mounted/sentry/nearby_sentry AS in cheap_get_sentries_near(src, range))
-		if(nearby_sentry.iff_signal & iff_signal)
+		if(factions_are_allied(faction, nearby_sentry.faction))
 			continue
 		var/sentry_hivenumber = nearby_sentry.get_xeno_hivenumber()
 		var/datum/hive_status/hive = sentry_hivenumber ? GLOB.hive_datums[sentry_hivenumber] : null
-		if(istype(hive) && (faction in hive.allied_factions))
+		if(istype(hive) && factions_are_allied(hive.faction, faction))
 			continue
 		potential_targets += nearby_sentry
 	return length(potential_targets)
@@ -592,13 +590,13 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 		internal_gun.accuracy_mult += 0.15
 		internal_gun.scatter -= 10
 
-///Checks the users faction against turret IFF, used to stop hostile factions from interacting with turrets in ways they shouldn't.
+///Checks the users faction against turret faction relationships.
 /obj/machinery/deployable/mounted/sentry/proc/match_iff(mob/user)
-	if(!user)
+	if(!user || !faction)
 		return TRUE
-	if((GLOB.faction_to_iff[user.faction] != iff_signal) && iff_signal) //You can't steal other faction's turrets
-		return FALSE
-	return TRUE
+	if(factions_are_allied(user.faction, faction))
+		return TRUE
+	return FALSE
 
 /obj/machinery/deployable/mounted/sentry/buildasentry
 	name = "broken build-a-sentry"

@@ -137,7 +137,11 @@
 	if(machine_stat & (BROKEN|DISABLED|NOPOWER))
 		return
 	if(dir == NORTH)
-		return
+		if(icon_state == "computer_small") //ntf bandaid
+			icon = 'ntf_modular/icons/obj/machines/computer.dmi'
+			return
+		else
+			icon = initial(icon)
 	. += emissive_appearance(icon, screen_overlay, offset_spokesman = src, alpha = src.alpha)
 	. += mutable_appearance(icon, screen_overlay, offset_spokesman = src, alpha = src.alpha)
 

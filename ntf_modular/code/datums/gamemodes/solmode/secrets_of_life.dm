@@ -6,7 +6,7 @@
 	round_type_flags2 = MODE_2_CAMPAIGN_LITE_SUPPORT|MODE_2_NO_GHOSTS|MODE_2_NO_ABDUCT|MODE_2_SINGLE_USE_NUKE_DISK_GENERATOR|MODE_2_CHILL_RULES|MODE_2_MINER_RUSH_PROT
 	shutters_drop_time = 15 MINUTES
 	xeno_abilities_flags = ABILITY_NUCLEARWAR|ABILITY_SOLMODE
-	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO, FACTION_CLF, FACTION_ICC, FACTION_VSD)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CLF, FACTION_ICC, FACTION_VSD)
 	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CLF, FACTION_ICC, FACTION_VSD)
 	valid_job_types = list(
 		/datum/job/terragov/command/ceo = 1,
@@ -435,7 +435,7 @@ alt gamemodes
 /datum/game_mode/infestation/secret_of_life/nosub
 	name = "Secret of Life - No Subfactions"
 	config_tag = "Secret of Life - No Subfactions"
-	factions = list(FACTION_TERRAGOV, FACTION_ICC, FACTION_XENO, FACTION_CLF, FACTION_SOM)
+	factions = list(FACTION_TERRAGOV, FACTION_ICC, FACTION_XENO_NORMAL, FACTION_CLF, FACTION_SOM)
 	human_factions = list(FACTION_TERRAGOV, FACTION_ICC, FACTION_CLF, FACTION_SOM)
 	valid_job_types = list(
 		/datum/job/terragov/command/captain = 1,
@@ -512,7 +512,7 @@ alt gamemodes
 /datum/game_mode/infestation/secret_of_life/classic
 	name = "Secret of Life - Classic"
 	config_tag = "Secret of Life - Classic"
-	factions = list(FACTION_TERRAGOV, FACTION_SOM,FACTION_XENO, FACTION_CLF)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM,FACTION_XENO_NORMAL, FACTION_CLF)
 	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CLF)
 	whitelist_ship_maps = list(MAP_EAGLE_CLASSIC)
 	whitelist_ground_maps = list(MAP_LV_624BASES)
@@ -590,7 +590,7 @@ alt gamemodes
 /datum/game_mode/infestation/secret_of_life/alienonly
 	name = "Secret of Life - NTF vs Alien only"
 	config_tag = "Secret of Life - NTF vs Alien only"
-	factions = list(FACTION_TERRAGOV, FACTION_XENO)
+	factions = list(FACTION_TERRAGOV, FACTION_XENO_NORMAL)
 	human_factions = list(FACTION_TERRAGOV)
 	valid_job_types = list(
 		/datum/job/terragov/command/captain = 1,
@@ -633,7 +633,7 @@ alt gamemodes
 /datum/game_mode/infestation/secret_of_life/ntf_vs_clf
 	name = "Secret of Life - NTF vs Cult"
 	config_tag = "Secret of Life - NTF vs Cult"
-	factions = list(FACTION_TERRAGOV, FACTION_ICC, FACTION_XENO, FACTION_CLF)
+	factions = list(FACTION_TERRAGOV, FACTION_ICC, FACTION_XENO_NORMAL, FACTION_CLF)
 	human_factions = list(FACTION_TERRAGOV, FACTION_ICC, FACTION_CLF)
 	valid_job_types = list(
 		/datum/job/terragov/command/ceo = 1,
@@ -711,7 +711,7 @@ alt gamemodes
 /datum/game_mode/infestation/secret_of_life/bloat
 	name = "Secret of Life - Faction Bloat"
 	config_tag = "Secret of Life - Faction Bloat"
-	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO, FACTION_CLF, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CLF, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
 	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CLF, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
 	valid_job_types = list(
 		/datum/job/terragov/command/ceo = 1,

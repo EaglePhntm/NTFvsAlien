@@ -2,11 +2,11 @@
 //These small little things allow you to give xenos an IFF signature. No more crying because your corrupted keep dying to smartgunners!
 /obj/item/xeno_iff_tag
 	name = "NTC xenomorph IFF tag"
-	desc = "A small metallic card that can be clamped onto a xenomorph, allowing IFF systems to recognize the target as friendly."
+	desc = "A small metallic card that can be clamped onto a xenomorph, allowing faction systems to recognize the target as friendly."
 	icon = 'icons/obj/items/card.dmi'
 	icon_state = "guest" //Better I reuse this unused sprite for something that you'll see for ten seconds pre-attach than use my spriting "skills".
-	///The IFF signal this tag will create a component with
-	var/carried_iff = TGMC_LOYALIST_IFF
+	///The faction this tag represents.
+	var/carried_faction = FACTION_TERRAGOV
 
 /obj/item/xeno_iff_tag/attack(mob/living/M, mob/living/user)
 	if(!isxeno(M))
@@ -23,7 +23,7 @@
 		return
 	user.balloon_alert_to_viewers("Attached IFF tag")
 	to_chat(xeno, span_xenonotice("[user] attaches [src] to us!"))
-	xeno.AddComponent(/datum/component/xeno_iff, carried_iff)
+	xeno.AddComponent(/datum/component/xeno_iff, carried_faction)
 	qdel(src)
 
 
@@ -32,18 +32,18 @@
 
 /obj/item/xeno_iff_tag/som
 	name = "Sons of Mars xenomorph IFF tag"
-	carried_iff = SOM_IFF
+	carried_faction = FACTION_SOM
 
 /obj/item/xeno_iff_tag/clf
 	name = "Cult xenomorph IFF tag"
-	carried_iff = CLF_IFF
+	carried_faction = FACTION_CLF
 
 /obj/item/xeno_iff_tag/deathsquad
 	name = "\[redacted\] xenomorph IFF tag"
-	carried_iff = DEATHSQUAD_IFF
+	carried_faction = FACTION_DEATHSQUAD
 
 /obj/item/xeno_iff_tag/sectoid
 	name = "Sectoid xenomorph IFF tag"
-	carried_iff = SECTOIDS_IFF
+	carried_faction = FACTION_SECTOIDS
 
 //Adding more options should be super easy anyways just varedit the carried IFF (or manually add the component if you know how!)

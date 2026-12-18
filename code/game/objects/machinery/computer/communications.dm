@@ -9,6 +9,7 @@
 #define STATE_STATUSDISPLAY 8
 #define STATE_ALERT_LEVEL 9
 #define STATE_CONFIRM_LEVEL 10
+#define STATE_RELATIONS 11
 
 //Note: Commented out procs are things I left alone and did not revise. Usually AI-related interactions.
 
@@ -105,7 +106,7 @@
 					to_chat(usr, span_warning("Please allow at least [COOLDOWN_COMM_MESSAGE*0.1] second\s to pass between announcements."))
 					return FALSE
 
-				var/input = tgui_input_text(usr, "Please write a message to announce to the the public.", "Announcement", "",multiline = TRUE, encode = FALSE, max_length = 100)
+				var/input = tgui_input_text(usr, "Please write a message to announce to the the public.", "[faction] Public Announcement", "",multiline = TRUE, encode = FALSE, max_length = 500)
 				if(!input || !(usr in view(1,src)) || authenticated != 2 || world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
 					return FALSE
 
@@ -343,7 +344,7 @@
 					to_chat(usr, span_warning("Please allow at least [COOLDOWN_COMM_MESSAGE*0.1] second\s to pass between announcements."))
 					return FALSE
 
-				var/input = tgui_input_text(usr, "Please write a message to announce to the console's faction..", "Announcement", "",multiline = TRUE, encode = FALSE, max_length = 100)
+				var/input = tgui_input_text(usr, "Please write a message to announce to the console's faction..", "[faction] Announcement", "",multiline = TRUE, encode = FALSE, max_length = 500)
 				if(!input || !(usr in view(1,src)) || authenticated != 2 || world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
 					return FALSE
 
@@ -365,6 +366,27 @@
 				log_game("[key_name(usr)] has just sent a faction announcement.")
 				TIMER_COOLDOWN_START(usr, COOLDOWN_HUD_ORDER, CIC_ORDER_COOLDOWN)
 				cooldown_message = world.time
+
+		if("relations")
+			state = STATE_RELATIONS
+
+		if("setrelation")
+			if(authenticated != 2)
+				return FALSE
+			var/target_faction = href_list["target"]
+			var/new_relation = href_list["relation"]
+			if(!target_faction || target_faction == faction)
+				return FALSE
+			if(!(new_relation in list(FACTION_RELATION_HOSTILE, FACTION_RELATION_NEUTRAL, FACTION_RELATION_ALLIED)))
+				return FALSE
+			if(!set_faction_relation(faction, target_faction, new_relation))
+				return FALSE
+			log_game("[key_name(usr)] set faction relation: [faction] -> [target_faction] = [new_relation].")
+			message_admins("[ADMIN_TPMONTY(usr)] set faction relation: [faction] -> [target_faction] = [new_relation].")
+			to_chat(usr, span_notice("set faction relation towards [target_faction] to [new_relation]."))
+			if(new_relation != FACTION_RELATION_NEUTRAL) //dont spam neutraling
+				faction_announce("[faction] set IFF for [target_faction] to [new_relation].", "IFF Change.", "Faction relations adjusted.", should_play_sound = FALSE, to_faction = faction)
+			state = STATE_RELATIONS
 
 		else
 			return FALSE
@@ -395,6 +417,7 @@
 				if(authenticated == 2)
 					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=announce'>Make a public announcement</A> \]"
 					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=factionannounce'>Make \a [faction] announcement</A> \]"
+					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=relations'>Set faction relations</A> \]"
 					dat += length(GLOB.admins) > 0 ? "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=messageNTC'>Send a message to [faction] high command</A> \]" : "<BR>\[ [faction] communication offline \]"
 					if(!basic_comms)
 						dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=award'>Award a medal</A> \]"
@@ -477,9 +500,30 @@
 			dat += "Confirm the change to: [SSsecurity_level.number_level_to_text(tmp_alertlevel)]<BR>"
 			dat += "<A href='byond://?src=[text_ref(src)];operation=swipeidseclevel'>Swipe ID</A> to confirm change.<BR>"
 
+		if(STATE_RELATIONS)
+			dat += "<B>Faction Relations</B><BR>"
+			dat += "Current faction: [faction]<BR>"
+			dat += "<i>Neutral is treated as hostile for targeting and IFF.</i><BR><HR>"
+			dat += "<i>(Abuse of this system will get you job banned or worse.)</i><BR><HR>"
+			var/list/known_factions = list()
+			for(var/other_faction in GLOB.faction_to_alignement)
+				known_factions += other_faction
+			for(var/other_faction in GLOB.faction_to_acronym)
+				if(!(other_faction in known_factions))
+					known_factions += other_faction
+			for(var/other_faction in known_factions)
+				if(other_faction == faction)
+					continue
+				var/current_relation = get_faction_relation(faction, other_faction)
+				if(!(other_faction in GLOB.noncanon_factions)) //hide noncanon factions or unknown
+					dat += "<B>[other_faction]</B>: [uppertext(current_relation)] "
+					dat += "\[ <A href='byond://?src=[text_ref(src)];operation=setrelation;target=[url_encode(other_faction)];relation=[FACTION_RELATION_HOSTILE]'>Hostile</A> | "
+					dat += "<A href='byond://?src=[text_ref(src)];operation=setrelation;target=[url_encode(other_faction)];relation=[FACTION_RELATION_NEUTRAL]'>Neutral</A> | "
+					dat += "<A href='byond://?src=[text_ref(src)];operation=setrelation;target=[url_encode(other_faction)];relation=[FACTION_RELATION_ALLIED]'>Allied</A> \]<BR>"
+
 	dat += "<BR>\[ [(state != STATE_DEFAULT) ? "<A href='byond://?src=[text_ref(src)];operation=main'>Main Menu</A>|" : ""]\]"
 
-	var/datum/browser/popup = new(user, "communications", "<div align='center'>Communications Console</div>", 400, 500)
+	var/datum/browser/popup = new(user, "communications", "<div align='center'>Communications Console</div>", 500, 600)
 	popup.set_content(dat)
 	popup.open(FALSE)
 	onclose(user, "communications")
@@ -539,3 +583,4 @@
 #undef STATE_STATUSDISPLAY
 #undef STATE_ALERT_LEVEL
 #undef STATE_CONFIRM_LEVEL
+#undef STATE_RELATIONS

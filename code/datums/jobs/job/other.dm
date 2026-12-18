@@ -188,13 +188,9 @@
 /datum/job/worker/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"\nYou are a standard worker with wide access among the ship,
+	. += {"\nYou are a standard worker with wide access among the ship/base,
 	you can use a worker locker to get equipped and use your access to do your job properly,
-	you should not sabotage the station with this access."}
-
-/datum/job/worker/after_spawn(mob/living/carbon/C, mob/M, latejoin = FALSE)
-	. = ..()
-	C.transfer_to_hive(XENO_HIVE_CORRUPTED)
+	you should not sabotage the base with this access."}
 
 //Morale officer
 /datum/job/moraleofficer
@@ -226,11 +222,6 @@
 	. += {"\nYou are a 'Morale Officer' fancy name for a free-use whore hired by a corporation to keep employees in check,
 	do your job and try not to 'stain' the ship too much. You can alternatively give psychological consulting in other ways
 	aswell, you are somewhat qualified for post apoc standards. While you are not meant to fight, you can deploy for more effective morale support."}
-
-/datum/job/moraleofficer/after_spawn(mob/living/carbon/C, mob/M, latejoin = FALSE)
-	. = ..()
-	C.transfer_to_hive(XENO_HIVE_CORRUPTED)
-
 /datum/job/terragov/offduty
 	title = "Off Duty"
 	paygrade = "C"

@@ -15,7 +15,7 @@
 
 /mob/living/carbon/xenomorph/supply_export(faction_selling, mob/user)
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	if(faction_selling in hive.allied_factions)
+	if(factions_are_allied(faction_selling, hive.faction))
 		return list(new /datum/export_report(0, "[name] (Allied hive!)", faction_selling, 0))
 	. = ..()
 	if(!.)
@@ -32,7 +32,7 @@
 
 /obj/item/stack/req_jelly/supply_export(faction_selling, mob/user)
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	if(faction_selling in hive.allied_factions)
+	if(factions_are_allied(faction_selling, hive.faction))
 		return list(new /datum/export_report(0, "[name] (Allied hive!)", faction_selling, 0))
 	. = ..()
 	var/datum/export_report/export_report = .[1]

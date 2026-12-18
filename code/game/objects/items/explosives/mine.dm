@@ -23,7 +23,7 @@ Stepping directly on the mine will also blow it up
 	atom_flags = CONDUCT
 	///Trigger flags for this mine
 	var/target_mode = MINE_LIVING_ONLY
-	/// IFF signal - used to determine friendly units
+	/// Legacy IFF signal metadata (friendly checks use faction relations)
 	var/iff_signal = NONE
 	/// If the mine has been triggered
 	var/triggered = FALSE
@@ -85,16 +85,19 @@ Stepping directly on the mine will also blow it up
 		return
 	user.visible_message(span_notice("[user] finishes deploying [src]."), \
 	span_notice("You finish deploying [src]."))
-	deploy_mine(user, user.get_iff_signal())
+	deploy_mine(user)
 	user.record_traps_created()
 
 ///this proc is used to deploy a mine
-/obj/item/explosive/mine/proc/deploy_mine(mob/living/user, iff_sig)
+/obj/item/explosive/mine/proc/deploy_mine(mob/living/user, iff_sig = null)
 	if(user)
-		log_combat(user, src, "deployed", "IFF signal [iff_sig]")
+		faction = user.faction
+		iff_signal = user.get_iff_signal() // legacy metadata only
+		log_combat(user, src, "deployed", "faction [faction || "none"]")
 	else
-		log_attack("[logdetails(src)] was deployed with IFF signal [iff_sig]")
-	iff_signal = iff_sig
+		if(iff_sig != null)
+			iff_signal = iff_sig
+		log_attack("[logdetails(src)] was deployed (faction [faction || "none"], legacy iff [iff_signal])")
 	anchored = TRUE
 	armed = TRUE
 	playsound(src.loc, 'sound/weapons/mine_armed.ogg', 25, 1, MEDIUM_SOUND_RANGE)
@@ -110,10 +113,10 @@ Stepping directly on the mine will also blow it up
 	var/image/alt_image = image(icon, src, "[initial(icon_state)]_friendly")
 	alt_image.appearance_flags = RESET_ALPHA|RESET_COLOR
 	var/list/friendly_factions = list()
-	for(var/faction in GLOB.faction_to_iff)
-		if(GLOB.faction_to_iff[faction] != iff_signal)
-			continue
-		friendly_factions += faction
+	if(faction)
+		for(var/other_faction in GLOB.faction_to_alignement)
+			if(factions_are_allied(other_faction, faction))
+				friendly_factions += other_faction
 
 	add_alt_appearance(/datum/atom_hud/alternate_appearance/basic/multi_faction, MINE_ALT_APPEARANCE_KEY, alt_image, friendly_factions)
 
@@ -176,7 +179,7 @@ Stepping directly on the mine will also blow it up
 		return FALSE
 	if(living_victim.stat == DEAD)
 		return FALSE
-	if(living_victim.get_iff_signal() & iff_signal)
+	if(faction ? factions_are_allied(faction, living_victim.faction) : (living_victim.get_iff_signal() & iff_signal))
 		return FALSE
 
 	living_victim.visible_message(span_danger("[icon2html(src, viewers(living_victim))] \The [src] clicks as [victim] moves in front of it."), \

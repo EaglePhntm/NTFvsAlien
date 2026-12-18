@@ -335,7 +335,7 @@
 
 		if(!L.buckled && !L.anchored)
 			var/mob_swap_mode = NO_SWAP
-			var/allied = GLOB.faction_to_iff[faction] & GLOB.faction_to_iff[L.faction]
+			var/allied = factions_are_allied(faction, L.faction)
 			//the puller can always swap with its victim if on grab intent
 			if(L.pulledby == src && a_intent == INTENT_GRAB)
 				mob_swap_mode = SWAPPING
@@ -409,7 +409,7 @@
 	var/mob/mob_to_push = AM
 	if(istype(mob_to_push) && mob_to_push.lying_angle)
 		return
-	if(!client && istype(mob_to_push) && mob_to_push.client && (GLOB.faction_to_iff[faction] & GLOB.faction_to_iff[mob_to_push.faction]))
+	if(!client && istype(mob_to_push) && mob_to_push.client && factions_are_allied(faction, mob_to_push.faction))
 		return
 	now_pushing = TRUE
 	var/dir_to_target = get_dir(src, AM)

@@ -7,6 +7,14 @@
 	COOLDOWN_DECLARE(silo_shock_cooldown)
 	var/queueable = FALSE
 
+/datum/hive_status/post_add(mob/living/carbon/xenomorph/X)
+	. = ..()
+	X.faction = faction
+
+/datum/hive_status/post_removal(mob/living/carbon/xenomorph/X)
+	. = ..()
+	X.faction = FACTION_XENO_FORSAKEN
+
 /datum/hive_status/proc/set_health_multiplier(new_health_multiplier)
 	health_multiplier = new_health_multiplier
 	for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list_hive[hivenumber])
@@ -130,3 +138,12 @@
 
 /mob/living/proc/transfer_to_hive(_hivenumber)
 	hivenumber = _hivenumber
+	faction = GLOB.hives_to_factions[_hivenumber]
+
+/mob/living/carbon/xenomorph/finish_evolve(new_mob_type)
+	. = ..()
+	faction = get_hive().faction
+
+/mob/living/carbon/xenomorph/New()
+	. = ..()
+	faction = get_hive().faction

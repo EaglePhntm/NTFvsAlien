@@ -3,9 +3,9 @@
 	return id?.iff_signal
 
 /mob/living/silicon/ai/get_iff_signal()
-	return GLOB.faction_to_iff[faction]
+	return NONE
 
 /mob/camera/aiEye/get_iff_signal()
 	if(ai)
 		return ai.get_iff_signal()
-	return GLOB.faction_to_iff[faction]
+	return NONE

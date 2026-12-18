@@ -172,7 +172,7 @@
 		return TRUE
 	if(HAS_TRAIT(mob_parent, TRAIT_IS_EQUIPPING_ITEM))
 		return TRUE
-	if(GLOB.faction_to_iff[mob_parent.pulledby?.faction] & GLOB.faction_to_iff[mob_parent.faction])
+	if(mob_parent.pulledby?.faction && factions_are_allied(mob_parent.pulledby.faction, mob_parent.faction))
 		return TRUE //lets players wrangle NPC's
 	if(HAS_TRAIT(mob_parent, TRAIT_STASIS)) //ntf addition
 		return TRUE

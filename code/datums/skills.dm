@@ -357,6 +357,7 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	construction = SKILL_ENGINEER_METAL
 	stamina = SKILL_STAMINA_TRAINED
 	medical = SKILL_MEDICAL_EXPERT
+	sex = SKILL_SEX_EXPERT
 
 /datum/skills/combat_medic/special_forces
 	name = "Special Operations Medic"
@@ -372,6 +373,7 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	surgery = SKILL_SURGERY_EXPERT
 	melee_weapons = SKILL_MELEE_WEAK
 	chemistry = SKILL_CHEM_EXPERT
+	sex = SKILL_SEX_EXPERT
 
 /datum/skills/researcher
 	name = "Researcher"
@@ -381,6 +383,7 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	surgery = SKILL_SURGERY_PROFESSIONAL
 	melee_weapons = SKILL_MELEE_WEAK
 	chemistry = SKILL_CHEM_EXPERT
+	sex = SKILL_SEX_EXPERT
 
 /datum/skills/cmo
 	name = "CMO"
@@ -392,7 +395,7 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	melee_weapons = SKILL_MELEE_WEAK
 	police = SKILL_POLICE_MP
 	chemistry = SKILL_CHEM_EXPERT
-	sex = SKILL_SEX_TRAINED
+	sex = SKILL_SEX_MASTER
 
 /datum/skills/ai
 	name = "AI"
@@ -682,7 +685,7 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	surgery = SKILL_SURGERY_AMATEUR
 	powerloader = SKILL_POWERLOADER_PRO
 	police = SKILL_POLICE_MP
-	sex = SKILL_SEX_EXPERT
+	sex = SKILL_SEX_TRAINED
 
 /datum/skills/specialist
 	name = SQUAD_SPECIALIST

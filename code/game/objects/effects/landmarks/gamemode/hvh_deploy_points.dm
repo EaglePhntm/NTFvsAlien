@@ -169,7 +169,7 @@
 	minimap_icon = "som_patrol_2"
 
 /obj/effect/landmark/patrol_point/xeno
-	faction = FACTION_XENO
+	faction = FACTION_XENO_NORMAL
 
 /obj/effect/landmark/patrol_point/xeno/xeno_11
 	name = "Xeno exit point 1"

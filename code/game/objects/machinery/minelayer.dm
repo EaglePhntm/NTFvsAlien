@@ -26,7 +26,7 @@
 	var/range = 4
 	///time between throws
 	var/cooldown = 0.6 SECONDS
-	///stored iff signal
+	///legacy IFF signal metadata (relations use faction)
 	var/iff_signal
 
 /obj/machinery/deployable/minelayer/attack_hand(mob/living/user)
@@ -35,7 +35,8 @@
 		return
 	var/turf/turf_list = RANGE_TURFS(range, loc)
 	var/obj/item/card/id/id = user.get_idcard()
-	iff_signal = id?.iff_signal
+	iff_signal = id?.iff_signal // legacy metadata
+	faction = user.faction
 	playsound(loc, 'sound/machines/click.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 	addtimer(CALLBACK(src, PROC_REF(throw_mine), turf_list), 2 SECONDS)
 
@@ -61,10 +62,11 @@
 	if(located_mine?.armed)
 		return
 	if(usr)
-		log_combat(usr, throwed_mine, "deployed", src, "(IFF signal [iff_signal])")
+		log_combat(usr, throwed_mine, "deployed", src, "(faction [faction || "none"])")
 	else
-		log_attack("[logdetails(throwed_mine)] was deployed with [logdetails(src)] (IFF signal [iff_signal])")
-	throwed_mine.deploy_mine(null, iff_signal)
+		log_attack("[logdetails(throwed_mine)] was deployed with [logdetails(src)] (faction [faction || "none"])")
+	throwed_mine.faction = faction
+	throwed_mine.deploy_mine()
 
 /obj/machinery/deployable/minelayer/attackby(obj/item/I, mob/user, params)
 	. = ..()

@@ -80,9 +80,9 @@
 			continue
 		if(nearby_human.lying_angle)
 			continue
-		if(!(nearby_human.get_iff_signal() & operator.get_iff_signal()))
+		if(!factions_are_allied(operator.faction, nearby_human.faction))
 			ping_count++
-		prepare_blip(nearby_human, nearby_human.wear_id?.iff_signal & operator.get_iff_signal() ? MOTION_DETECTOR_FRIENDLY : MOTION_DETECTOR_HOSTILE)
+		prepare_blip(nearby_human, factions_are_allied(operator.faction, nearby_human.faction) ? MOTION_DETECTOR_FRIENDLY : MOTION_DETECTOR_HOSTILE)
 	for (var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(operator, range))
 		if(HAS_TRAIT(nearby_xeno, TRAIT_TURRET_HIDDEN))
 			continue
@@ -94,9 +94,9 @@
 			continue
 		if(nearby_xeno.lying_angle)
 			continue
-		if(!(nearby_xeno.get_iff_signal() & operator.get_iff_signal()))
+		if(!factions_are_allied(operator.faction, nearby_xeno.faction))
 			ping_count++
-		prepare_blip(nearby_xeno, nearby_xeno.get_iff_signal() & operator.get_iff_signal() ?  MOTION_DETECTOR_FRIENDLY : MOTION_DETECTOR_HOSTILE)
+		prepare_blip(nearby_xeno, factions_are_allied(operator.faction, nearby_xeno.faction) ? MOTION_DETECTOR_FRIENDLY : MOTION_DETECTOR_HOSTILE)
 	if(!quiet)
 		if(ping_count)
 			//playsound(loc, 'sound/items/tick.ogg', 100, 0, 7, 2)

@@ -752,7 +752,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	attached = TRUE
 	go_idle(FALSE, TRUE)
 	if(!sterile)
-		if(!user.client || flags & SEXPREF_FACEHUGGER_LEWD)
+		if((!user.client || flags & SEXPREF_FACEHUGGER_LEWD) && !istype(src, /obj/item/clothing/mask/facehugger/latching))
 			playsound(src, 'sound/effects/alien_plapping.ogg', 5)
 		addtimer(CALLBACK(src, PROC_REF(try_impregnate), user), IMPREGNATION_TIME)
 

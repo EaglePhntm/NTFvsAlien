@@ -755,11 +755,6 @@
 	set name = "View Crew Manifest"
 	set category = "IC"
 
-	var/viewfaction = job?.faction || faction
-	if(viewfaction == FACTION_XENO)
-		var/datum/hive_status/hive = GLOB.hive_datums[get_xeno_hivenumber()]
-		if(istype(hive))
-			viewfaction = hive.allied_factions[1]
 	var/dat = GLOB.datacore.get_manifest(ooc = FALSE, viewfaction = job?.faction)
 
 	var/datum/browser/popup = new(src, "manifest", "<div align='center'>Crew Manifest</div>", 370, 420)

@@ -1,18 +1,18 @@
 /**
- * A special component that reacts to certain things that check for IFF and returns the IFF attached.
- * Applied by xeno IFF tags and meant for xenos only.
+ * A component that marks a xenomorph as belonging to/being recognized by a faction.
+ * Friendly/hostile behavior now follows faction relationships (neutral counts as hostile).
  */
 
 
 /datum/component/xeno_iff
-	///The IFF this component carries. SOM xenos? I got you.
-	var/iff_type
+	///The faction this tag represents.
+	var/iff_faction
 
-/datum/component/xeno_iff/Initialize(_iff_type = TGMC_LOYALIST_IFF)
+/datum/component/xeno_iff/Initialize(_iff_faction = FACTION_TERRAGOV)
 	. = ..()
 	if(!isxeno(parent))
 		return COMPONENT_INCOMPATIBLE //Only xenos should have a xeno IFF. Obviously.
-	iff_type = _iff_type
+	iff_faction = _iff_faction
 
 /datum/component/xeno_iff/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_XENO_IFF_CHECK, PROC_REF(iff_check))
@@ -23,12 +23,11 @@
 	UnregisterSignal(parent, list(COMSIG_XENO_IFF_CHECK, COMSIG_ATOM_EXAMINE, COMSIG_XENOMORPH_EVOLVED))
 
 /**
- * Reacts to an IFF check requesting signal by attaching its own IFF to the bitflag contained in the list sent.
- * Done this way because of in-place list magic, so for example a xeno could have multiple reactions from different sources and it would properly combine them.
+ * Legacy signal hook. Relationship checks are faction-based now.
  */
 /datum/component/xeno_iff/proc/iff_check(datum/source, list/iff_list)
 	SIGNAL_HANDLER
-	iff_list[1] |= iff_type
+	return
 
 /**
  * Handles being examined by showing a tag is attached, aswell as if it is friendly relative to the own (if a human examines).
@@ -38,10 +37,10 @@
 	examine_list += "[parent.p_they(TRUE)] seems to have a small smart-IFF tag clamped onto [parent.p_them()]!"
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		if(!CHECK_BITFIELD(iff_type, H.get_iff_signal()))
-			examine_list += "Your IFF recognizes [parent.p_their()] tag as hostile."
-		else
+		if(factions_are_allied(H.faction, iff_faction))
 			examine_list += "[parent.p_their(TRUE)] tag's IFF recognizes you as friendly."
+		else
+			examine_list += "Your IFF recognizes [parent.p_their()] tag as hostile."
 
 /**
  * Handles when a xenomorph evolves by attaching a new component to the evolved xeno.
@@ -49,5 +48,5 @@
  */
 /datum/component/xeno_iff/proc/evolve_carry_over(datum/source, mob/living/carbon/xenomorph/new_xeno)
 	SIGNAL_HANDLER
-	new_xeno.AddComponent(/datum/component/xeno_iff, iff_type)
+	new_xeno.AddComponent(/datum/component/xeno_iff, iff_faction)
 

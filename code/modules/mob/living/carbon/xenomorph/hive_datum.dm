@@ -45,13 +45,12 @@
 	var/list/client/candidates
 	/// Amount of special resin points used to build special resin walls by each hive.
 	var/special_build_points = 50
-	/// These factions will not be attacked by turrets of this hive but cannot sell their resin jelly or corpses.
-	var/list/allied_factions = list(FACTION_CLF, FACTION_XENO)
 
 	///Reference to upgrades available and purchased by this hive.
 	var/datum/hive_purchases/purchases = new
 	/// The nuke HUD timer datum, shown on each xeno's screen
 	var/atom/movable/screen/text/screen_timer/nuke_hud_timer
+	var/faction = FACTION_XENO_NORMAL
 
 // ***************************************
 // *********** Init
@@ -999,7 +998,7 @@ to_chat will check for valid clients itself already so no need to double check f
 
 /datum/hive_status/normal/add_xeno(mob/living/carbon/xenomorph/X)
 	. = ..()
-	X.AddComponent(/datum/component/xeno_iff, CLF_IFF)
+	X.AddComponent(/datum/component/xeno_iff, FACTION_CLF)
 	orphan_hud_timer?.apply_to(X)
 	siloless_hud_timer?.apply_to(X)
 
@@ -1356,16 +1355,16 @@ to_chat will check for valid clients itself already so no need to double check f
 /datum/hive_status/corrupted
 	name = "Corrupted"
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 	prefix = "Corrupted"
 	color = "#00ff80"
-	allied_factions = list(FACTION_TERRAGOV, FACTION_NANOTRASEN, FACTION_ICC)
 
 // Make sure they can understand english
 /datum/hive_status/corrupted/post_add(mob/living/carbon/xenomorph/X)
 	. = ..()
 	X.inherent_accesses += ALL_MARINE_ACCESS
 	X.grant_language(/datum/language/common)
-	X.AddComponent(/datum/component/xeno_iff, TGMC_LOYALIST_IFF)
+	X.AddComponent(/datum/component/xeno_iff, FACTION_TERRAGOV)
 
 /datum/hive_status/corrupted/post_removal(mob/living/carbon/xenomorph/X)
 	. = ..()
@@ -1380,78 +1379,101 @@ to_chat will check for valid clients itself already so no need to double check f
 
 /mob/living/carbon/xenomorph/queen/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/boiler/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/bull/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/carrier/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/crusher/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/gorger/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/defender/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/defiler/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/drone/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/hivelord/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/hivemind/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/hunter/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/larva/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/larva/Corrupted/iff/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/xeno_iff, TGMC_LOYALIST_IFF)
+	AddComponent(/datum/component/xeno_iff, FACTION_TERRAGOV)
 	offer_mob()
 	LAZYOR(GLOB.ssd_living_mobs, src)
 
 /mob/living/carbon/xenomorph/praetorian/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/ravager/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/runner/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/sentinel/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/shrike/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/spitter/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/warrior/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/wraith/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/king/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 /mob/living/carbon/xenomorph/behemoth/Corrupted
 	hivenumber = XENO_HIVE_CORRUPTED
+	faction = FACTION_XENO_CORRUPTED
 
 // ***************************************
 // *********** Misc Xenos
@@ -1459,340 +1481,438 @@ to_chat will check for valid clients itself already so no need to double check f
 /datum/hive_status/alpha
 	name = "Alpha"
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 	prefix = "Alpha"
 	color = "#ff0000"
-	allied_factions = list()
 
 /mob/living/carbon/xenomorph/queen/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/boiler/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/bull/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/carrier/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/crusher/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/gorger/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/defender/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/defiler/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/drone/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/hivelord/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/hivemind/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/hunter/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/larva/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/praetorian/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/ravager/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/runner/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/sentinel/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/shrike/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/spitter/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/warrior/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/wraith/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/king/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /mob/living/carbon/xenomorph/behemoth/Alpha
 	hivenumber = XENO_HIVE_ALPHA
+	faction = FACTION_XENO_ALPHA
 
 /datum/hive_status/beta
 	name = "Beta"
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 	prefix = "Beta"
 	color = "#bfbfff"
-	allied_factions = list()
 
 /mob/living/carbon/xenomorph/queen/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/boiler/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/bull/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/carrier/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/crusher/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/gorger/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/defender/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/defiler/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/drone/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/hivelord/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/hivemind/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/hunter/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/larva/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/praetorian/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/ravager/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/runner/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/sentinel/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/shrike/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/spitter/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/warrior/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/wraith/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/king/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /mob/living/carbon/xenomorph/behemoth/Beta
 	hivenumber = XENO_HIVE_BETA
+	faction = FACTION_XENO_BETA
 
 /datum/hive_status/zeta
 	name = "Zeta"
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 	prefix = "Zeta"
 	color = "#FF00EB"
-	allied_factions = list()
 
 /mob/living/carbon/xenomorph/queen/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/boiler/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/bull/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/carrier/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/crusher/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/gorger/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/defender/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/defiler/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/drone/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/hivelord/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/hivemind/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/hunter/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/larva/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/praetorian/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/ravager/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/runner/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/sentinel/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/shrike/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/spitter/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/warrior/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/wraith/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/king/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /mob/living/carbon/xenomorph/behemoth/Zeta
 	hivenumber = XENO_HIVE_ZETA
+	faction = FACTION_XENO_ZETA
 
 /datum/hive_status/admeme
 	name = "Admeme"
 	hivenumber = XENO_HIVE_ADMEME
+	faction = FACTION_XENO_ADMEME
 	prefix = "Admeme "
-	allied_factions = list()
 
 /mob/living/carbon/xenomorph/larva/admeme
 	hivenumber = XENO_HIVE_ADMEME
+	faction = FACTION_XENO_ADMEME
 
 /mob/living/carbon/xenomorph/queen/admeme
 	hivenumber = XENO_HIVE_ADMEME
+	faction = FACTION_XENO_ADMEME
 
 /mob/living/carbon/xenomorph/king/admeme
 	hivenumber = XENO_HIVE_ADMEME
+	faction = FACTION_XENO_ADMEME
 
 /datum/hive_status/corrupted/fallen
 	name = "Fallen"
 	hivenumber = XENO_HIVE_FALLEN
+	faction = FACTION_XENO_FALLEN
 	prefix = "Fallen"
 	color = "#8046ba"
-	allied_factions = list()
 
 /datum/hive_status/corrupted/fallen/can_xeno_message()
 	return FALSE
 
 /mob/living/carbon/xenomorph/larva/Corrupted/fallen
 	hivenumber = XENO_HIVE_FALLEN
+	faction = FACTION_XENO_FALLEN
 
 /mob/living/carbon/xenomorph/queen/Corrupted/fallen
 	hivenumber = XENO_HIVE_FALLEN
+	faction = FACTION_XENO_FALLEN
 
 /mob/living/carbon/xenomorph/king/Corrupted/fallen
 	hivenumber = XENO_HIVE_FALLEN
+	faction = FACTION_XENO_FALLEN
 
 /datum/hive_status/forsaken
 	name = "Forsaken"
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 	prefix = "Forsaken "
 	color = "#FF9000"
-	allied_factions = list()
 
 /mob/living/carbon/xenomorph/queen/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/boiler/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/bull/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/carrier/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/crusher/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/gorger/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/defender/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/defiler/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/drone/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/hivelord/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/hivemind/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/hunter/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/larva/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/praetorian/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/ravager/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/runner/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/sentinel/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/shrike/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/spitter/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/warrior/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/wraith/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/king/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 /mob/living/carbon/xenomorph/behemoth/Forsaken
 	hivenumber = XENO_HIVE_FORSAKEN
+	faction = FACTION_XENO_FORSAKEN
 
 // ***************************************
 // *********** Xeno hive compare helpers
@@ -1802,6 +1922,14 @@ to_chat will check for valid clients itself already so no need to double check f
 
 // atom level because of /atom/movable/projectile/var/atom/firer
 /atom/proc/issamexenohive(atom/A)
+	if(ishuman(A)) //prioritise faction relations atp
+		var/mob/living/carbon/human/humie = A
+		if(factions_are_allied(GLOB.hives_to_factions[get_xeno_hivenumber()], humie.faction))
+			return TRUE
+	if(isxeno(A))
+		var/mob/living/carbon/xenomorph/xumie = A
+		if(factions_are_allied(GLOB.hives_to_factions[get_xeno_hivenumber()], xumie.faction))
+			return TRUE
 	if(!get_xeno_hivenumber() || !A?.get_xeno_hivenumber())
 		return FALSE
 	return get_xeno_hivenumber() == A.get_xeno_hivenumber()
@@ -1868,6 +1996,4 @@ to_chat will check for valid clients itself already so no need to double check f
 /mob/living/carbon/human/get_xeno_hivenumber()
 	if(faction == FACTION_ZOMBIE)
 		return FACTION_ZOMBIE
-	if(faction == FACTION_TERRAGOV)
-		return XENO_HIVE_CORRUPTED//Conditioned to think they are the same hive
 	return FALSE

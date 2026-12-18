@@ -110,7 +110,7 @@
 				overlay_fullscreen("death", /atom/movable/screen/fullscreen/dead/som)
 			if(FACTION_VSD)
 				overlay_fullscreen("death", /atom/movable/screen/fullscreen/dead/vsd)
-			if(FACTION_XENO)
+			if(FACTION_XENO_NORMAL)
 				overlay_fullscreen("death", /atom/movable/screen/fullscreen/dead/xeno)
 			else
 				overlay_fullscreen("death", /atom/movable/screen/fullscreen/dead)

@@ -36,7 +36,7 @@
 //hunter - execution
 /datum/mutation_upgrade/spur/ambush/assassin
 	name = "Execution"
-	desc = "Phase Out's duration is decreased by 3 seconds. Your next sneak attack has an additional 15/22.5/30 AP."
+	desc = "Phase Out's duration is decreased by 3 seconds. Your next sneak attack has an additional 22.5 AP."
 
 /datum/mutation_upgrade/spur/ambush/assassin/get_desc_for_alert(new_amount)
 	if(!new_amount)
@@ -46,7 +46,7 @@
 //hunter - leaper
 /datum/mutation_upgrade/spur/maul/assassin
 	name = "Leaper"
-	desc = "Lunge's cooldown is set to 60/50/40% of its original value."
+	desc = "Lunge's cooldown is set to 50 of its original value."
 
 //*********************//
 //         Veil        //
@@ -54,7 +54,7 @@
 //hunter death trail
 /datum/mutation_upgrade/veil/death_trail
 	name = "Death Trail"
-	desc = "The duration of your Death Mark increases by 1.75x/ and bonus sneak attack damage of it is increased by 1.75x"
+	desc = "The duration of your Death Mark increases by 1.75x and bonus sneak attack damage of it is increased by 1.75x"
 
 /datum/mutation_upgrade/veil/death_trail/get_desc_for_alert(new_amount)
 	if(!new_amount)

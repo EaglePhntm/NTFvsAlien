@@ -117,30 +117,30 @@
 	var/list/list/area/locations = list()
 
 	for(var/trait in GLOB.bioscan_locations)
-		counts[trait] = list(FACTION_TERRAGOV = 0, FACTION_XENO = 0)
-		locations[trait] = list(FACTION_TERRAGOV = 0, FACTION_XENO = 0)
+		counts[trait] = list(FACTION_TERRAGOV = 0, FACTION_XENO_NORMAL = 0)
+		locations[trait] = list(FACTION_TERRAGOV = 0, FACTION_XENO_NORMAL = 0)
 		for(var/i in SSmapping.levels_by_trait(trait))
 			var/list/parsed_xenos = GLOB.hive_datums[XENO_HIVE_NORMAL].xenos_by_zlevel["[i]"]?.Copy()
 			for(var/mob/living/carbon/xenomorph/xeno in parsed_xenos)
 				if(xeno.xeno_caste.caste_flags & CASTE_NOT_IN_BIOSCAN)
 					parsed_xenos -= xeno
-			counts[trait][FACTION_XENO] += length(parsed_xenos)
+			counts[trait][FACTION_XENO_NORMAL] += length(parsed_xenos)
 			counts[trait][FACTION_TERRAGOV] += length(GLOB.humans_by_zlevel["[i]"])
 			if(length(GLOB.hive_datums[XENO_HIVE_NORMAL].xenos_by_zlevel["[i]"]))
-				locations[trait][FACTION_XENO] = get_area(pick(GLOB.hive_datums[XENO_HIVE_NORMAL].xenos_by_zlevel["[i]"]))
+				locations[trait][FACTION_XENO_NORMAL] = get_area(pick(GLOB.hive_datums[XENO_HIVE_NORMAL].xenos_by_zlevel["[i]"]))
 			if(length(GLOB.humans_by_zlevel["[i]"]))
 				locations[trait][FACTION_TERRAGOV] = get_area(pick(GLOB.humans_by_zlevel["[i]"]))
 
 	var/numHostsPlanet = counts[ZTRAIT_GROUND][FACTION_TERRAGOV]
 	var/numHostsShip = counts[ZTRAIT_MARINE_MAIN_SHIP][FACTION_TERRAGOV]
 	var/numHostsTransit = counts[ZTRAIT_RESERVED][FACTION_TERRAGOV]
-	var/numXenosPlanet = counts[ZTRAIT_GROUND][FACTION_XENO]
-	var/numXenosShip = counts[ZTRAIT_MARINE_MAIN_SHIP][FACTION_XENO]
-	var/numXenosTransit = counts[ZTRAIT_RESERVED][FACTION_XENO]
+	var/numXenosPlanet = counts[ZTRAIT_GROUND][FACTION_XENO_NORMAL]
+	var/numXenosShip = counts[ZTRAIT_MARINE_MAIN_SHIP][FACTION_XENO_NORMAL]
+	var/numXenosTransit = counts[ZTRAIT_RESERVED][FACTION_XENO_NORMAL]
 	var/host_location_planetside = locations[ZTRAIT_GROUND][FACTION_TERRAGOV]
 	var/host_location_shipside = locations[ZTRAIT_MARINE_MAIN_SHIP][FACTION_TERRAGOV]
-	var/xeno_location_planetside = locations[ZTRAIT_GROUND][FACTION_XENO]
-	var/xeno_location_shipside = locations[ZTRAIT_MARINE_MAIN_SHIP][FACTION_XENO]
+	var/xeno_location_planetside = locations[ZTRAIT_GROUND][FACTION_XENO_NORMAL]
+	var/xeno_location_shipside = locations[ZTRAIT_MARINE_MAIN_SHIP][FACTION_XENO_NORMAL]
 
 	//Adjust the randomness there so everyone gets the same thing
 	var/hosts_shipside = BIOSCAN_DELTA(numHostsShip, delta)

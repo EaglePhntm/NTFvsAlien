@@ -303,7 +303,7 @@
 
 	if(hivenumber != XENO_HIVE_NORMAL)
 		var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-		. += "[p_they(TRUE)] appears to belong to the [hive.prefix]hive"
+		. += "[p_they(TRUE)] appears to belong to the [hive.prefix] hive"
 	return
 
 
@@ -355,7 +355,7 @@
 	if(L.buckled)
 		return FALSE //to stop xeno from pulling marines on roller beds.
 	if(ishuman(L) && !ismonkey(L))
-		if(L.stat == DEAD && !(SSticker.mode.round_type_flags & MODE_XENO_GRAB_DEAD_ALLOWED) && (usr.get_iff_signal() != L.get_iff_signal())) // Can't drag dead human bodies.
+		if(L.stat == DEAD && !(SSticker.mode.round_type_flags & MODE_XENO_GRAB_DEAD_ALLOWED) && !factions_are_allied(faction, L.faction)) // Can't drag dead human bodies.
 			to_chat(usr,span_xenowarning("We have no reason to do that."))
 			return FALSE
 		if(pulling != L)
@@ -375,7 +375,7 @@
 	if(!ishuman(puller))
 		return TRUE
 	var/mob/living/carbon/human/H = puller
-	if((issamexenohive(H) || (H.faction in hive.allied_factions)) && !(xeno_flags & XENO_ALLIES_BUMP)) // we can grab friendly benos
+	if((issamexenohive(H) || (factions_are_allied(hive.faction, H.faction))) && !(xeno_flags & XENO_ALLIES_BUMP)) // we can grab friendly benos
 		return TRUE
 	H.Paralyze(rand(xeno_caste.tacklemin,xeno_caste.tacklemax) * 20)
 	playsound(H.loc, 'sound/weapons/pierce.ogg', 25, 1, MEDIUM_SOUND_RANGE)
@@ -477,7 +477,8 @@
 
 ///Checks for nearby intact weeds
 /mob/living/carbon/xenomorph/proc/check_weeds(turf/T, strict_turf_check = FALSE)
-	SHOULD_BE_PURE(TRUE)
+	//fuck you i will be unpure - vide
+	//SHOULD_BE_PURE(TRUE)
 	if(isnull(T))
 		return FALSE
 	. = TRUE

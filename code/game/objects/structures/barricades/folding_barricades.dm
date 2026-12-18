@@ -28,18 +28,24 @@
 /obj/structure/barricade/folding/add_debris_element()
 	AddElement(/datum/element/debris, DEBRIS_SPARKS, -40, 8, 1)
 
+/obj/structure/barricade/folding/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount, damage_type, armor_type, effects, armor_penetration, isrightclick)
+	if(faction && factions_are_allied(faction, xeno_attacker.faction))
+		toggle_open(null, xeno_attacker)
+		return FALSE
+	. = ..()
+
 /obj/structure/barricade/folding/attack_hand(mob/living/user)
 	. = ..()
 	if(.)
 		return
-	if(ishuman(user) && faction && !(GLOB.faction_to_iff[faction] & user.get_iff_signal()))
+	if(faction && factions_are_hostile(faction, user.faction))
 		balloon_alert(user, "It's joints are locked with an IFF lock.")
 		return
-	else if(!faction)
-		faction = user.faction
-		balloon_alert(user, "[src]'s iff lock now programmed to [user.faction].")
+	else
+		if(ishuman(user) && !faction)
+			faction = user.faction
+			balloon_alert(user, "[src]'s iff lock now programmed to [user.faction].")
 	toggle_open(null, user)
-
 
 /obj/structure/barricade/folding/handle_barrier_chance(mob/living/M)
 	if(barricade_flags & BARRICADE_OPEN)
@@ -63,13 +69,6 @@
 			cade.update_appearance(UPDATE_ICON)
 	update_appearance(UPDATE_ICON)
 	return TRUE
-
-/obj/structure/barricade/folding/attack_hand(mob/living/user)
-	. = ..()
-	if(.)
-		return
-
-	toggle_open(null, user)
 
 /obj/structure/barricade/folding/update_overlays()
 	. = ..()

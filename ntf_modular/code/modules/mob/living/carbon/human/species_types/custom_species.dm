@@ -140,7 +140,7 @@
 	for(var/mob/living/affected_mob in cheap_get_living_near(carbon_owner, rage_power_radius)) //Roar that applies cool SFX
 		if(affected_mob == carbon_owner)
 			continue
-		if(carbon_owner.get_iff_signal() == affected_mob.get_iff_signal())
+		if(factions_are_allied(carbon_owner.faction, affected_mob.faction))
 			continue
 		if(affected_mob.stat || affected_mob == carbon_owner) //We don't care about the dead/unconsious
 			continue

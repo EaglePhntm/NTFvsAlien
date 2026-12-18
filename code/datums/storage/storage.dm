@@ -310,7 +310,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///This proc is called when you want to place an attacking_item into the storage
 /datum/storage/proc/on_attackby(datum/source, obj/item/attacking_item, mob/user, params)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(length(refill_types))
 		for(var/typepath in refill_types)
 			if(istype(attacking_item, typepath))
@@ -325,7 +325,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///Called when you click on parent with an empty hand
 /datum/storage/proc/on_attack_hand(datum/source, mob/living/user)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(parent.loc == user || parent.loc.loc == user)
 		var/obj/item/item_to_attack = source
 		if(item_to_attack.item_flags & IN_STORAGE)
@@ -371,7 +371,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
  */
 
 /datum/storage/proc/on_alt_right_click(datum/source, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	//todo: Else where in this datum it just checks ishuman, but it should really just check for dextrous
 	if(isliving(user) && !user.dextrous) //bad xeno.
 		return
@@ -395,7 +395,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///Signal handler for when you click drag parent to something (usually ourselves or an inventory slot)
 /datum/storage/proc/on_mousedrop_onto(datum/source, obj/over_object as obj, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(!ishuman(user))
 		return COMPONENT_NO_MOUSEDROP
 
@@ -632,8 +632,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 	var/startpoint = 0
 	var/endpoint = 1
-	var/list/new_overlays = list()
 
+	// TODO: this is very inefficient. we should instead be adding 3 overlays offset with pixel_x to
+	// the item and remove the click border code.
+	// the matrix spam is prolly why this is one of our highest overtiming procs...
 	for(var/obj/item/object in parent.contents)
 		startpoint = endpoint + 1
 		endpoint += storage_width * object.w_class / max_storage_space
@@ -651,20 +653,17 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		stored_start.transform = M_start
 		stored_continue.transform = M_continue
 		stored_end.transform = M_end
-		new_overlays += src.stored_start
-		new_overlays += src.stored_continue
-		new_overlays += src.stored_end
+		storage_start.overlays += src.stored_start
+		storage_start.overlays += src.stored_continue
+		storage_start.overlays += src.stored_end
 
 		object.screen_loc = "4:[round((startpoint+endpoint)/2)+2],2:16"
 		SET_PLANE_IMPLICIT(object, ABOVE_HUD_PLANE)
 
-	if(length(new_overlays))
-		storage_start.overlays = new_overlays
 	closer.screen_loc = "4:[storage_width+19],2:16"
 
 ///This proc determines the size of the inventory to be displayed. Please touch it only if you know what you're doing.
 /datum/storage/proc/orient2hud()
-	hud_dirty = FALSE
 	var/adjusted_contents = length(parent.contents)
 
 	if(storage_slots == null)
@@ -750,10 +749,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		return FALSE
 
 	if(!alert_user)
-		return do_mob(user, accessed, access_delay, ignore_flags = IGNORE_USER_LOC_CHANGE)
+		return do_after(user, access_delay, IGNORE_USER_LOC_CHANGE, parent)
 
 	to_chat(user, "<span class='notice'>You begin to [taking_out ? "take" : "put"] [accessed] [taking_out ? "out of" : "into"] \the [parent.name]")
-	if(!do_mob(user, accessed, access_delay, ignore_flags = IGNORE_USER_LOC_CHANGE))
+	if(!do_after(user, access_delay, IGNORE_USER_LOC_CHANGE, parent))
 		to_chat(user, span_warning("You fumble [accessed]!"))
 		return FALSE
 	return TRUE
@@ -786,7 +785,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(user && item.loc == user)
 		if(!user.transferItemToLoc(item, parent))
 			return FALSE
-	else if(item.loc != parent)
+	else
 		item.forceMove(parent)
 	SEND_SIGNAL(parent, COMSIG_ITEM_STORED, item)
 	RegisterSignal(item, COMSIG_MOVABLE_MOVED, PROC_REF(item_removed_from_storage))

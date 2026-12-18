@@ -20,7 +20,7 @@
 	GLOB.hive_datums[hivenumber].pherotowers += src
 
 	// Pheromone towers start off with recovery.
-	current_aura = SSaura.add_emitter(src, AURA_XENO_RECOVERY, aura_radius, aura_strength, -1, FACTION_XENO, hivenumber)
+	current_aura = SSaura.add_emitter(src, AURA_XENO_RECOVERY, aura_radius, aura_strength, -1, FACTION_XENO_NORMAL, hivenumber)
 	playsound(src, SFX_ALIEN_DROOL, 25, FALSE, MEDIUM_SOUND_RANGE)
 	update_icon()
 
@@ -67,7 +67,7 @@
 		return
 
 	QDEL_NULL(current_aura)
-	current_aura = SSaura.add_emitter(src, phero_choice, aura_radius, aura_strength, -1, FACTION_XENO, hivenumber)
+	current_aura = SSaura.add_emitter(src, phero_choice, aura_radius, aura_strength, -1, FACTION_XENO_NORMAL, hivenumber)
 	balloon_alert(xeno_attacker, "[phero_choice]")
 	playsound(src, SFX_ALIEN_DROOL, 25, FALSE, MEDIUM_SOUND_RANGE)
 	update_icon()

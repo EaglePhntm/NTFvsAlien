@@ -4,7 +4,7 @@
 	silo_scaling = 1
 	round_type_flags = MODE_INFESTATION|MODE_PSY_POINTS|MODE_PSY_POINTS_ADVANCED|MODE_HIJACK_POSSIBLE|MODE_SILO_RESPAWN|MODE_ALLOW_XENO_QUICKBUILD|MODE_XENO_GRAB_DEAD_ALLOWED|MODE_MUTATIONS_OBTAINABLE
 	shutters_drop_time = 3 MINUTES
-	factions = list(FACTION_TERRAGOV, FACTION_XENO)
+	factions = list(FACTION_TERRAGOV, FACTION_XENO_NORMAL)
 	human_factions = list(FACTION_TERRAGOV)
 	valid_job_types = list(
 		/datum/job/terragov/command/captain = 1,

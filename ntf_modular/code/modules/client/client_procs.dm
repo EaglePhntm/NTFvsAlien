@@ -130,7 +130,7 @@
 				var/mob/living/carbon/cmob = hmob
 				if(ishuman(cmob) && cmob.faction)
 					for(var/mob/living/carbon/human/human AS in GLOB.alive_human_list)
-						if((human.faction == cmob.faction) || (GLOB.faction_to_iff[human.faction] & GLOB.faction_to_iff[cmob.faction]))
+						if(factions_are_allied(human.faction, cmob.faction))
 							to_chat(human, span_green("(N-UI) Medical Alert: '[cmob]' have been recloned."))
 				cmob.revive()
 				cmob.set_nutrition(0)
