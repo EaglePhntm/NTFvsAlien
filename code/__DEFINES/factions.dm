@@ -59,6 +59,7 @@ GLOBAL_LIST_INIT(noncanon_factions, list(
 	FACTION_IMP,
 	FACTION_XENO_ADMEME,
 	FACTION_XENO_FALLEN,
+	FACTION_HOSTILE,
 ))
 
 //Alignement are currently only used by req.

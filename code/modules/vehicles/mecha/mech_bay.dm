@@ -5,28 +5,30 @@
 	dir = EAST
 	icon = 'icons/mecha/mech_bay.dmi'
 	icon_state = "recharge_port"
-	///Weakref to currently recharging mech on our recharging_turf
-	var/datum/weakref/recharging_mech_ref
-	///Ref to charge console for seeing charge for this port, cyclical reference
-	var/obj/machinery/computer/mech_bay_power_console/recharge_console // NTF Edit: removes need for console
-	///Power unit per second to charge by
+	/// Optional status console. The port can charge without one.
+	var/obj/machinery/computer/mech_bay_power_console/recharge_console
+	/// Power units supplied per second.
 	var/recharge_power = 100
-	///turf that will be checked when a mech wants to charge. directly one turf in the direction it is facing
-	var/turf/recharging_turf
 
 /obj/machinery/mech_bay_recharge_port/Initialize(mapload)
 	. = ..()
-	start_processing() // NTF Edit: removes need for console + adds processing
-	recharging_turf = get_step(loc, dir)
+	start_processing()
 
 /obj/machinery/mech_bay_recharge_port/Destroy()
-	if (recharge_console?.recharge_port == src)
+	if(recharge_console?.recharge_port == src)
 		recharge_console.recharge_port = null
+		recharge_console.update_appearance(UPDATE_OVERLAYS)
+	recharge_console = null
 	return ..()
 
-/obj/machinery/mech_bay_recharge_port/setDir(new_dir)
-	. = ..()
-	recharging_turf = get_step(loc, dir)
+/// Resolve the tile at the time of use. The mech, port or floor may have moved or changed.
+/obj/machinery/mech_bay_recharge_port/proc/docked_mech()
+	var/turf/pad = get_step(src, dir)
+	if(!pad)
+		return
+	var/obj/vehicle/sealed/mecha/mech = locate() in pad
+	if(!QDELETED(mech))
+		return mech
 
 /obj/machinery/mech_bay_recharge_port/RefreshParts()
 	. = ..()
@@ -41,29 +43,17 @@
 		. += span_notice("The status display reads: Recharge power <b>[siunit(recharge_power, "W", 1)]</b>.")
 
 /obj/machinery/mech_bay_recharge_port/process(delta_time)
-	if(machine_stat & NOPOWER)// || !recharge_console) // NTF Edit: removes need for console
-		return
-	var/obj/vehicle/sealed/mecha/recharging_mech = recharging_mech_ref?.resolve()
-	if(!recharging_mech)
-		recharging_mech = locate(/obj/vehicle/sealed/mecha) in recharging_turf
-		if(recharging_mech)
-			recharging_mech_ref = WEAKREF(recharging_mech)
-//			recharge_console.update_icon() // NTF Edit: removes need for console
-	if(!recharging_mech?.cell)
-		return
-	if(recharging_mech.cell.charge < recharging_mech.cell.maxcharge)
-		var/delta = min(recharge_power * delta_time, recharging_mech.cell.maxcharge - recharging_mech.cell.charge)
-		recharging_mech.give_power(delta)
-		use_power(delta + active_power_usage)
-//	else
-//		recharge_console.update_icon() // NTF Edit: removes need for console
-	if(recharging_mech.loc != recharging_turf)
-		recharging_mech_ref = null
-//		recharge_console.update_icon() // NTF Edit: removes need for console
+	var/obj/vehicle/sealed/mecha/mech = docked_mech()
+	var/obj/item/cell/cell = mech?.cell
+	if(is_operational() && !QDELETED(cell) && cell.charge < cell.maxcharge)
+		var/delta = min(recharge_power * delta_time, cell.maxcharge - cell.charge)
+		if(delta > 0 && mech.give_power(delta))
+			use_power(delta + active_power_usage)
+	if(recharge_console && (recharge_console.screen_overlay == "recharge_comp_on") != (!QDELETED(cell) && cell.is_fully_charged()))
+		recharge_console.update_appearance(UPDATE_OVERLAYS)
 
 /obj/machinery/mech_bay_recharge_port/attackby(obj/item/I, mob/user, params)
 	if(default_change_direction_wrench(user, I))
-		recharging_turf = get_step(loc, dir)
 		return
 
 	if(default_deconstruction_crowbar(I))
@@ -78,7 +68,7 @@
 	screen_overlay = "recharge_comp"
 	broken_icon = "computer_yellow_broken"
 	light_color = LIGHT_COLOR_PINK
-	///Ref to charge port fwe are viewing data for, cyclical reference
+	/// The port monitored by this console.
 	var/obj/machinery/mech_bay_recharge_port/recharge_port
 
 /obj/machinery/computer/mech_bay_power_console/Initialize(mapload)
@@ -90,48 +80,30 @@
 		recharge_port.recharge_console = null
 	return ..()
 
-/obj/machinery/computer/mech_bay_power_console/ui_interact(mob/user, datum/tgui/ui)
-	. = ..()
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "MechBayPowerConsole", name)
-		ui.open()
-
-/obj/machinery/computer/mech_bay_power_console/ui_act(action, params)
-	. = ..()
-	if(.)
-		return
-	switch(action)
-		if("reconnect")
-			reconnect()
-			. = TRUE
-			update_icon()
-
-/obj/machinery/computer/mech_bay_power_console/ui_data(mob/user)
-	var/list/data = list()
-	if(QDELETED(recharge_port))
-		return data
-
-	data["recharge_port"] = list("mech" = null)
-	var/obj/vehicle/sealed/mecha/recharging_mech = recharge_port.recharging_mech_ref?.resolve()
-
-	if(!recharging_mech)
-		return data
-	data["recharge_port"]["mech"] = list("health" = recharging_mech.obj_integrity, "maxhealth" = recharging_mech.max_integrity, "cell" = null, "name" = recharging_mech.name)
-
-	if(QDELETED(recharging_mech.cell))
-		return data
-	data["recharge_port"]["mech"]["cell"] = list(
-	"charge" = recharging_mech.cell.charge,
-	"maxcharge" = recharging_mech.cell.maxcharge
-	)
-	return data
+/// A single readout works for both an adjacent technician and a pilot reaching out.
+/obj/machinery/computer/mech_bay_power_console/interact(mob/user)
+	if(!recharge_port)
+		reconnect()
+	if(!recharge_port)
+		to_chat(user, span_warning("No power port linked. A recharge floor alone cannot charge a mech."))
+		return TRUE
+	if(!recharge_port.is_operational())
+		to_chat(user, span_warning("The linked power port is offline."))
+		return TRUE
+	var/obj/vehicle/sealed/mecha/mech = recharge_port.docked_mech()
+	if(!mech)
+		to_chat(user, span_notice("No mech in front of the linked power port."))
+		return TRUE
+	var/obj/item/cell/cell = mech.cell
+	var/charge = QDELETED(cell) ? "no cell" : "[cell.charge] / [cell.maxcharge]"
+	to_chat(user, span_notice("[mech], integrity [mech.obj_integrity] / [mech.max_integrity], power [charge]."))
+	return TRUE
 
 ///Checks for nearby recharge ports to link to
 /obj/machinery/computer/mech_bay_power_console/proc/reconnect()
 	if(recharge_port)
 		return
-	recharge_port = locate(/obj/machinery/mech_bay_recharge_port) in range(1)
+	recharge_port = locate(/obj/machinery/mech_bay_recharge_port) in range(1, src)
 	if(!recharge_port)
 		for(var/direction in GLOB.cardinals)
 			var/turf/target = get_step(src, direction)
@@ -149,8 +121,8 @@
 /obj/machinery/computer/mech_bay_power_console/update_overlays()
 	screen_overlay = initial(screen_overlay)
 
-	var/obj/vehicle/sealed/mecha/recharging_mech = recharge_port?.recharging_mech_ref?.resolve()
-	if(recharging_mech?.cell && recharging_mech.cell.charge >= recharging_mech.cell.maxcharge)
+	var/obj/vehicle/sealed/mecha/recharging_mech = recharge_port?.docked_mech()
+	if(recharging_mech?.cell?.is_fully_charged())
 		screen_overlay = "[screen_overlay]_on"
 
 	return ..()

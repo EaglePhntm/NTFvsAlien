@@ -26,8 +26,10 @@
 		FACTION_NANOTRASEN,
 		FACTION_ERP,
 		FACTION_DEATHSQUAD,
+		FACTION_XENO_CORRUPTED,
 		FACTION_MOTHELLIAN
 	)
+	//put corrupted to neutral after research update.
 	var/static/list/ntc_neutrals = list(
 		FACTION_VSD,
 		FACTION_FREELANCERS,
