@@ -4,23 +4,23 @@
  * A section's plating is the jaeger plate in its slot (chest, shoulder or knee), or built in on the
  * Jaeger Mk.II. Plating:
  * - soaks hits up to a damage threshold, after armor, and loses integrity for it,
- * - protects less as it wears: a penalty comes off the armor of the limbs it covers,
+ * - keeps its normal rating until broken, then loses half the plating on that section,
  * - misbehaves when badly damaged (power_frame_effects.dm, power_frame_terrain.dm).
  * A bare section (no plate fitted) has nothing to soak or wear out.
  *
  * A plate keeps its damage when taken off. Weld a loose plate to repair it, or nanopaste the frame.
  */
 
-/// Share of a plate's armor rating that becomes its damage threshold, at full integrity.
-#define POWER_SECTION_THRESHOLD_FACTOR 0.15
-
 /obj/item/armor_module/armor
 	/// Plating integrity on a powered frame. Null means undamaged.
 	var/pa_integrity
 
-/// Integrity of this plate as power armor plating.
+/// Shared by detachable plates and the Mk.II's built-in sections.
+/datum/armor/proc/power_plate_integrity(scale = 1)
+	return min(POWER_ARMOR_MAX_INTEGRITY, 40 + round(getRating(BULLET) * scale, 1) * 3)
+
 /obj/item/armor_module/armor/proc/pa_max_integrity()
-	return round(40 + soft_armor.getRating(BULLET) * 3)
+	return soft_armor.power_plate_integrity()
 
 /obj/item/armor_module/armor/proc/pa_current_integrity()
 	return isnull(pa_integrity) ? pa_max_integrity() : pa_integrity
@@ -43,7 +43,7 @@
 	user.visible_message(span_notice("[user] starts welding [src]."), span_notice("You start welding [src]."))
 	while(pa_integrity < pa_max_integrity())
 		playsound(src, 'sound/items/welder2.ogg', 25, TRUE)
-		if(!do_after(user, 3 SECONDS, NONE, src, BUSY_ICON_BUILD) || !welder.remove_fuel(2, user))
+		if(!do_after(user, 3 SECONDS, TRUE, src, BUSY_ICON_BUILD) || parent || isnull(pa_integrity) || QDELETED(welder) || !welder.remove_fuel(2, user))
 			break
 		pa_integrity = min(pa_max_integrity(), pa_integrity + pa_max_integrity() * 0.35)
 	if(pa_integrity >= pa_max_integrity())
@@ -61,14 +61,12 @@
 	var/plate_slot
 	/// The plate fitted, if any.
 	var/obj/item/armor_module/armor/plate
-	/// Built-in plating's armor (Jaeger Mk.II), already scaled for this section. Null for plate frames.
+	/// Built-in plating's armor (Jaeger Mk.II). Null for plate frames.
 	var/datum/armor/built_in_armor
 	var/integrity = 0
 	var/max_integrity = 0
 	/// The armor penalty for wear currently on the wearer's limbs.
 	var/datum/armor/applied_penalty
-	var/mob/living/carbon/human/penalized_mob
-	var/applied_step = -1
 
 /datum/power_section/New(datum/power_frame/new_frame, new_name, new_parts, new_slot, datum/armor/built_in, built_in_scale)
 	. = ..()
@@ -77,8 +75,8 @@
 	covered_parts = new_parts
 	plate_slot = new_slot
 	if(built_in)
-		built_in_armor = built_in.scaleAllRatings(built_in_scale, 1)
-		max_integrity = round(40 + built_in_armor.getRating(BULLET) * 3)
+		built_in_armor = built_in
+		max_integrity = built_in.power_plate_integrity(built_in_scale)
 		integrity = max_integrity
 
 /datum/power_section/Destroy()
@@ -90,12 +88,6 @@
 
 /datum/power_section/proc/has_plating()
 	return plate || built_in_armor
-
-/// The armor the plating is rated for, for the threshold and the wear penalty.
-/datum/power_section/proc/get_basis()
-	if(plate)
-		return plate.soft_armor
-	return built_in_armor
 
 /datum/power_section/proc/integrity_fraction()
 	if(!has_plating() || !max_integrity)
@@ -127,8 +119,6 @@
 	else if(!built_in_armor)
 		max_integrity = 0
 		integrity = 0
-	if(frame.wearer)
-		apply_penalty(frame.wearer)
 
 /// Writes the current integrity back to the plate, so it keeps its damage when taken off.
 /datum/power_section/proc/store_to_plate()
@@ -136,22 +126,24 @@
 		return
 	plate.pa_integrity = integrity >= max_integrity ? null : integrity
 
-/// Damage soaked per hit: the threshold, scaled down as the plating wears.
+/// Flat protection is independent of hit size and remaining integrity until the plate breaks.
 /datum/power_section/proc/get_threshold(armor_type)
 	if(!has_plating() || is_broken())
 		return 0
-	var/datum/armor/basis = get_basis()
-	return basis.getRating(armor_type) * POWER_SECTION_THRESHOLD_FACTOR * integrity_fraction()
+	if(!(armor_type in list(BULLET, LASER, MELEE, BOMB, ENERGY)))
+		return 0
+	var/datum/armor/plating = plate ? plate.soft_armor : built_in_armor
+	return clamp(plating.getRating(armor_type) * POWER_ARMOR_FLAT_FACTOR, 0, POWER_ARMOR_MAX_REDUCTION)
 
-/// Soaks `damage` (already through armor). Returns what's left to hurt the wearer.
+/// Armor and penetration have already been resolved. Never apply the percentage twice.
 /datum/power_section/proc/absorb(damage, armor_type)
 	if(damage <= 0)
 		return 0
-	if(!has_plating())
+	if(!has_plating() || is_broken())
 		return damage
-	var/soaked = min(damage, get_threshold(armor_type))
-	take_damage(damage)
-	return damage - soaked
+	var/leaked = max(0, damage - get_threshold(armor_type))
+	take_damage(damage * POWER_ARMOR_WEAR_RATE)
+	return leaked
 
 /datum/power_section/proc/take_damage(amount)
 	if(amount <= 0 || !has_plating() || is_broken())
@@ -159,7 +151,8 @@
 	var/was_damaged = is_damaged()
 	integrity = max(0, integrity - amount)
 	store_to_plate()
-	refresh_penalty()
+	if(is_broken() && frame.wearer)
+		apply_penalty()
 	frame.on_section_damaged(src, was_damaged)
 
 /datum/power_section/proc/repair(amount)
@@ -167,49 +160,36 @@
 		return
 	integrity = min(max_integrity, integrity + amount)
 	store_to_plate()
-	refresh_penalty()
+	if(frame.wearer)
+		apply_penalty()
 	frame.update_effects()
 
-// Wear: worn plating protects less. The lost share comes off the limbs this section covers.
-
-/// Integrity rounded down to tenths, so the penalty isn't rebuilt on every hit.
-/datum/power_section/proc/integrity_step()
-	if(!has_plating())
-		return 1
-	if(is_broken())
-		return 0
-	return max(0.1, FLOOR(integrity_fraction() * 10, 1) * 0.1)
-
-/// Share of the plating's armor still working: down to 40% when nearly wrecked, 15% wrecked.
-/datum/power_section/proc/armor_multiplier(step)
-	if(step <= 0)
-		return 0.15
-	return 0.4 + 0.6 * step
-
-/datum/power_section/proc/apply_penalty(mob/living/carbon/human/target)
+/// Limit stacked bullet and laser protection. A broken section
+/// also loses half the combined Jaeger plating. Other clothing is unaffected.
+/datum/power_section/proc/apply_penalty()
 	remove_penalty()
-	penalized_mob = target
-	applied_step = integrity_step()
-	var/datum/armor/basis = get_basis()
-	if(!basis || applied_step >= 1)
+	var/datum/armor/ratings = frame.suit.soft_armor
+	var/bullet = min(0, POWER_ARMOR_BALLISTIC_CAP - ratings.getRating(BULLET))
+	var/laser = min(0, POWER_ARMOR_BALLISTIC_CAP - ratings.getRating(LASER))
+	if(!bullet && !laser && !is_broken())
 		return
-	applied_penalty = basis.scaleAllRatings(-(1 - armor_multiplier(applied_step)), 1)
-	for(var/datum/limb/limb AS in target.limbs)
+	applied_penalty = getArmor(bullet = bullet, laser = laser)
+	if(is_broken())
+		var/datum/armor/basis = built_in_armor
+		if(!basis)
+			basis = getArmor()
+			for(var/key in frame.sections)
+				var/datum/power_section/other = frame.sections[key]
+				if(other.plate)
+					basis = basis.attachArmor(other.plate.soft_armor)
+		applied_penalty = applied_penalty.attachArmor(basis.scaleAllRatings(POWER_ARMOR_BROKEN_FRACTION - 1))
+	for(var/datum/limb/limb AS in frame.wearer.limbs)
 		if(limb.body_part & covered_parts)
 			limb.add_limb_soft_armor(applied_penalty)
 
 /datum/power_section/proc/remove_penalty()
-	if(penalized_mob && applied_penalty)
-		for(var/datum/limb/limb AS in penalized_mob.limbs)
+	if(frame.wearer && applied_penalty)
+		for(var/datum/limb/limb AS in frame.wearer.limbs)
 			if(limb.body_part & covered_parts)
 				limb.remove_limb_soft_armor(applied_penalty)
 	applied_penalty = null
-	penalized_mob = null
-	applied_step = -1
-
-/datum/power_section/proc/refresh_penalty()
-	if(!frame.wearer || applied_step == integrity_step())
-		return
-	apply_penalty(frame.wearer)
-
-#undef POWER_SECTION_THRESHOLD_FACTOR

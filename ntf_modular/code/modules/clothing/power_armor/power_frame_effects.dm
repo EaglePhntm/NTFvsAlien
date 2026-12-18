@@ -26,10 +26,12 @@
 		total += unpowered_slowdown()
 	if(is_emped())
 		total += 2
-	if(total)
-		wearer.add_movespeed_modifier(MOVESPEED_ID_POWER_ARMOR, TRUE, 0, NONE, TRUE, total)
-	else
-		wearer.remove_movespeed_modifier(MOVESPEED_ID_POWER_ARMOR)
+	if(total != applied_slowdown)
+		applied_slowdown = total
+		if(total)
+			wearer.add_movespeed_modifier(MOVESPEED_ID_POWER_ARMOR, TRUE, 0, NONE, TRUE, total)
+		else
+			wearer.remove_movespeed_modifier(MOVESPEED_ID_POWER_ARMOR)
 	hud_doll?.refresh()
 
 /// do_after multiplier: EMPs, no power and damaged arms all make the wearer clumsy.
@@ -68,8 +70,14 @@
 		return
 	last_wearer_move = world.time
 	use_power(step_drain())
-	step_noise()
-	check_footing(old_loc)
+	if(was_powered != is_powered())
+		check_power_state()
+	var/datum/power_section/legs = sections[POWER_ARMOR_LEGS]
+	// Bare legs have zero max integrity. Healthy legs need neither a terrain scan nor a noise roll.
+	if(!was_powered || legs.integrity < legs.max_integrity * POWER_ARMOR_MODULE_DAMAGED)
+		step_noise(legs)
+	if(legs.integrity < legs.max_integrity * POWER_ARMOR_TRIP_START)
+		check_footing(old_loc)
 
 /datum/power_frame/proc/on_lying_changed(datum/source, new_angle)
 	SIGNAL_HANDLER
@@ -78,12 +86,9 @@
 		INVOKE_ASYNC(src, PROC_REF(check_alarms))
 
 /// Servo noise: only damaged legs or a dead frame are loud enough to hear.
-/datum/power_frame/proc/step_noise()
+/datum/power_frame/proc/step_noise(datum/power_section/legs)
 	step_count++
-	var/datum/power_section/legs = sections[POWER_ARMOR_LEGS]
 	var/damaged = legs.is_damaged()
-	if(!damaged && is_powered())
-		return
 	if(!damaged && step_count % 2)
 		return
 	var/volume = 10 + (1 - legs.integrity_fraction()) * 45 + (is_powered() ? 0 : 15)
@@ -93,9 +98,12 @@
 
 /// Notes what hit the wearer this tick, so a knockdown that follows knows where it came from.
 /datum/power_frame/proc/record_hit(atom/source, kind, direction)
-	hit_source = source
+	// Snapshot the hit, never retain the attacker beyond its lifetime.
+	hit_big_xeno = is_large_melee_source(source, kind)
 	hit_kind = kind
 	hit_dir = direction
+	if(!direction && source && wearer)
+		hit_dir = get_dir(wearer, source)
 	hit_time = world.time
 
 /// Front, side or back, for an attack coming from `direction` (from the wearer towards the attacker).
@@ -111,16 +119,15 @@
 		return POWER_ARMOR_FROM_BACK
 	return POWER_ARMOR_FROM_SIDE
 
-/// TRUE if a knockdown from `source` should land. Big xenos always knock a frame over.
-/datum/power_frame/proc/knockdown_lands(atom/source, kind, direction)
-	if(!is_powered() || is_emped())
+/datum/power_frame/proc/is_large_melee_source(atom/source, kind)
+	if(kind == "projectile" || !isxeno(source))
+		return FALSE
+	var/mob/living/carbon/xenomorph/xeno = source
+	return xeno.mob_size >= MOB_SIZE_BIG
+
+/datum/power_frame/proc/knockdown_lands(big_xeno, kind, direction)
+	if(!is_powered() || is_emped() || big_xeno)
 		return TRUE
-	if(kind != "projectile" && isxeno(source))
-		var/mob/living/carbon/xenomorph/xeno = source
-		if(xeno.mob_size >= MOB_SIZE_BIG)
-			return TRUE
-	if(!direction && isatom(source) && get_turf(source) != get_turf(wearer))
-		direction = get_dir(wearer, source)
 	if(kind == "explosion" && !direction)
 		return prob(side_knockdown_chance())
 	switch(facing_side(direction))
@@ -132,40 +139,19 @@
 			return prob(back_knockdown_chance())
 	return TRUE
 
-/datum/power_frame/proc/on_knockdown(datum/source, amount, ignore_canstun)
-	SIGNAL_HANDLER
-	return handle_knockdown(amount, ignore_canstun, FALSE)
-
-/datum/power_frame/proc/on_paralyze(datum/source, amount, ignore_canstun)
-	SIGNAL_HANDLER
-	return handle_knockdown(amount, ignore_canstun, TRUE)
-
-/datum/power_frame/proc/handle_knockdown(amount, ignore_canstun, paralyze)
-	if(reapplying_knockdown || amount <= 0 || ignore_canstun || !wearer)
-		return NONE
-	var/atom/attacker
-	var/kind
-	var/direction = 0
-	if(hit_time == world.time)
-		attacker = hit_source
-		kind = hit_kind
-		direction = hit_dir
-	else if(ismob(usr) && usr != wearer && get_dist(usr, wearer) <= 8)
-		attacker = usr
-	// The frame tripping over its own feet isn't something stability control can catch.
-	if(!falling && (attacker || kind || direction))
-		if(!knockdown_lands(attacker, kind, direction))
+/// Scale once, before the original status proc applies its own max, set or add semantics.
+/datum/power_frame/proc/status_duration(amount)
+	if(!falling)
+		var/resisted = FALSE
+		if(hit_time == world.time)
+			resisted = !knockdown_lands(hit_big_xeno, hit_kind, hit_dir)
+		else if(ismob(usr) && usr != wearer && get_dist(usr, wearer) <= 8)
+			resisted = !knockdown_lands(is_large_melee_source(usr, "melee"), "melee", get_dir(wearer, usr))
+		if(resisted)
 			to_chat(wearer, span_notice("[suit]'s gyros catch you and keep you upright."))
 			playsound(wearer, 'sound/mecha/hydraulic.ogg', 20, TRUE)
-			return COMPONENT_NO_STUN
-	// It lands (or it came from inside, like pain or drugs): getting up in a frame is slow.
-	reapplying_knockdown = TRUE
-	if(paralyze)
-		wearer.Paralyze(amount * getup_multiplier())
-	else
-		wearer.Knockdown(amount * getup_multiplier())
-	reapplying_knockdown = FALSE
-	return COMPONENT_NO_STUN
+			return 0
+	return amount * getup_multiplier()
 
 // EMPs.
 
@@ -175,15 +161,16 @@
 	use_power(cell ? cell.maxcharge * 0.15 / severity : 0)
 	if(!wearer)
 		return
+	check_power_state()
 	var/duration = (5 - severity) * 5 SECONDS
 	emp_until = max(emp_until, world.time + duration)
 	deltimer(emp_timer)
 	emp_timer = addtimer(CALLBACK(src, PROC_REF(end_emp)), emp_until - world.time, TIMER_STOPPABLE)
 	wearer.overlay_fullscreen("power_armor_emp", /atom/movable/screen/fullscreen/flash/noise)
 	wearer.drop_all_held_items()
-	force_light_off()
 	wearer.visible_message(span_danger("[wearer]'s [suit.name] sparks and seizes up!"), span_userdanger("The EMP scrambles [suit]! Your view fills with static and the servos lock up."))
-	playsound(wearer, 'sound/machines/warning-buzzer.ogg', 40, FALSE)
+	if(alarm_enabled(WIRE_PA_DIAGNOSTICS))
+		playsound(wearer, 'sound/machines/warning-buzzer.ogg', 40, FALSE)
 	update_effects()
 
 /datum/power_frame/proc/end_emp()

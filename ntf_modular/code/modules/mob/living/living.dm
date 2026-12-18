@@ -19,7 +19,7 @@
 			balloon_alert(user,"Your QK sex pref is OFF!")
 			return
 		//they are just warnings to show your action isnt working on this fucking snowflake
-		if(user.a_intent == INTENT_DISARM && !((client?.prefs.sex_pref_flags & SEXPREF_QUICK_SEX_HEAL)))
+		if(user.a_intent == INTENT_GRAB && !((client?.prefs.sex_pref_flags & SEXPREF_QUICK_SEX_HEAL)))
 			balloon_alert(user,"QK Heal sex is off!")
 			return
 		if(user.a_intent == INTENT_DISARM && !((client?.prefs.sex_pref_flags & SEXPREF_STAMINA_DRAIN) && (client?.prefs.sex_pref_flags & SEXPREF_CHOKING)))
