@@ -38,12 +38,6 @@
 	switch(SSmapping.configs[GROUND_MAP].map_owner_short)
 		if("NTC")
 			ntc_allies += FACTION_ICC
-		if("SOM")
-			//defaults hostile
-		if("XENO")
-			//defaults hostile
-		if("CLF")
-			//defaults hostile
 		else
 			ntc_neutrals += FACTION_ICC
 
