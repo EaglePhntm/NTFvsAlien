@@ -52,7 +52,7 @@ GLOBAL_VAR(common_report) //Contains common part of roundend report
 	 */
 	var/time_between_round_group_name = "GROUP_Combat"
 	///What factions are used in this gamemode, typically TGMC and xenos
-	var/list/factions = list(FACTION_TERRAGOV, FACTION_XENO)
+	var/list/factions = list(FACTION_TERRAGOV, FACTION_XENO_NORMAL)
 	///Factions that are used in this gamemode and which should have human members
 	var/list/human_factions = list(FACTION_TERRAGOV)
 	///Reduces the number of T3 slots xenos get by the value.
@@ -480,8 +480,8 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 	var/list/parts = list({"[span_round_body("The end of round statistics are:")]<br>
 		<br>There were [GLOB.round_statistics.total_projectiles_fired[FACTION_TERRAGOV]] total projectiles fired.
 		<br>[GLOB.round_statistics.total_projectile_hits[FACTION_TERRAGOV] ? GLOB.round_statistics.total_projectile_hits[FACTION_TERRAGOV] : "No"] projectiles managed to hit marines. For a [(GLOB.round_statistics.total_projectile_hits[FACTION_TERRAGOV] / max(GLOB.round_statistics.total_projectiles_fired[FACTION_TERRAGOV], 1)) * 100]% friendly fire rate!"})
-	if(GLOB.round_statistics.total_projectile_hits[FACTION_XENO])
-		parts += "[GLOB.round_statistics.total_projectile_hits[FACTION_XENO]] projectiles managed to hit xenomorphs. For a [(GLOB.round_statistics.total_projectile_hits[FACTION_XENO] / max(GLOB.round_statistics.total_projectiles_fired[FACTION_TERRAGOV], 1)) * 100]% accuracy total!"
+	if(GLOB.round_statistics.total_projectile_hits[FACTION_XENO_NORMAL])
+		parts += "[GLOB.round_statistics.total_projectile_hits[FACTION_XENO_NORMAL]] projectiles managed to hit xenomorphs. For a [(GLOB.round_statistics.total_projectile_hits[FACTION_XENO_NORMAL] / max(GLOB.round_statistics.total_projectiles_fired[FACTION_TERRAGOV], 1)) * 100]% accuracy total!"
 
 	if(GLOB.round_statistics.intel_max_chain)
 		parts += "The longest intel chain cashed in had length [GLOB.round_statistics.intel_max_chain]."
@@ -748,7 +748,7 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 				if((H.faction != FACTION_TERRAGOV) && (H.faction != FACTION_NANOTRASEN))
 					continue
 			else
-				if(H.faction == FACTION_XENO)
+				if(H.faction == FACTION_XENO_NORMAL)
 					continue
 				if(H.faction == FACTION_ZOMBIE)
 					continue

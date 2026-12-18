@@ -45,7 +45,7 @@
 
 	if(isxeno(user))
 		var/mob/living/carbon/cuser = source
-		if(!(SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES) && (cuser.get_iff_signal() != user.get_iff_signal()))
+		if(!(SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES) && !factions_are_allied(cuser.faction, user.faction))
 			return
 
 	if(over != user)

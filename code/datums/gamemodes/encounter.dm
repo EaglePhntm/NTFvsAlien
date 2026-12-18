@@ -4,7 +4,7 @@
 	round_type_flags = MODE_LATE_OPENING_SHUTTER_TIMER|MODE_TWO_HUMAN_FACTIONS|MODE_INFESTATION|MODE_PSY_POINTS|MODE_SILO_RESPAWN|MODE_ENCOUNTER|MODE_HUMAN_ONLY
 	round_type_flags2 = MODE_2_CAMPAIGN_LITE_SUPPORT|MODE_2_ALLOW_LOADOUTS
 	xeno_abilities_flags = ABILITY_ENCOUNTER
-	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL)
 	human_factions = list(FACTION_TERRAGOV, FACTION_SOM)
 	valid_job_types = list(
 		/datum/job/terragov/squad/engineer = 8,
@@ -68,7 +68,7 @@
 		else if(tower.owning_faction == FACTION_SOM)
 			som_cap_points+= 1
 			SSpoints.supply_points[FACTION_SOM] += tower_req_value
-		else if(tower.owning_faction == FACTION_XENO)
+		else if(tower.owning_faction == FACTION_XENO_NORMAL)
 			xeno_cap_points += 1
 			SSpoints.add_tactical_psy_points(XENO_HIVE_NORMAL, tower_xeno_tactical_point_value)
 			SSpoints.add_strategic_psy_points(XENO_HIVE_NORMAL, tower_xeno_strategic_point_value)

@@ -52,10 +52,6 @@
 		return
 
 	var/hostile_detected = FALSE
-	var/our_iff_signal = NONE
-	var/obj/item/card/id/detecting_id = detecting_mob.get_idcard(FALSE)
-	if(detecting_id)
-		our_iff_signal = detecting_id.iff_signal
 	for (var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(detecting_mob, range))
 		if(nearby_human == detecting_mob)
 			continue
@@ -63,8 +59,7 @@
 			continue
 		if((nearby_human.m_intent == MOVE_INTENT_WALK) && (get_dist(detecting_mob, nearby_human) > 9))
 			continue
-		var/obj/item/card/id/nearby_id = nearby_human.get_idcard(FALSE)
-		if(our_iff_signal && nearby_id && CHECK_BITFIELD(nearby_id.iff_signal, our_iff_signal))
+		if(factions_are_allied(detecting_mob.faction, nearby_human.faction))
 			create_blip(nearby_human, MOTION_DETECTOR_FRIENDLY)
 			continue
 		create_blip(nearby_human, MOTION_DETECTOR_HOSTILE)
@@ -74,7 +69,7 @@
 			continue
 		if((nearby_xeno.m_intent == MOVE_INTENT_WALK) && (get_dist(detecting_mob, nearby_xeno) > 6))
 			continue
-		if(our_iff_signal && CHECK_BITFIELD(nearby_xeno.xeno_iff_check(), our_iff_signal))
+		if(factions_are_allied(detecting_mob.faction, nearby_xeno.faction))
 			create_blip(nearby_xeno, MOTION_DETECTOR_FRIENDLY)
 			continue
 		create_blip(nearby_xeno, MOTION_DETECTOR_HOSTILE)

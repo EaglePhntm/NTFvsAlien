@@ -198,6 +198,7 @@
 #include "code\game\objects\machinery\artillery\shells.dm"
 #include "code\game\objects\machinery\camera\camera.dm"
 #include "code\game\objects\machinery\cic_maptable.dm"
+#include "code\game\objects\machinery\computer\skills.dm"
 #include "code\game\objects\machinery\computer\voucher.dm"
 #include "code\game\objects\machinery\deployable.dm"
 #include "code\game\objects\machinery\OpTable.dm"

@@ -15,10 +15,6 @@ You are all colonists hired by Ninetails, Novamed, TRANSCo and Archercorp, depen
 For that CM is closer to NTC and the corps than the rest, they gave your families or just you hope and funds to live comfortably back in earth and you a possibiity of a new begginning until it is all taken away. \
 CM believes the other factions to be vultures on top of a stillborn colonization. Corporate Council decided to appoint Colonial Milita as the governing force over the colonies, although while still serving under them."}
 
-/datum/job/icc_squad/after_spawn(mob/living/carbon/C, mob/M, latejoin = FALSE)
-	. = ..()
-	C.transfer_to_hive(XENO_HIVE_CORRUPTED)
-
 //ICC Standard
 /datum/job/icc_squad/standard
 	title = "CM Standard"

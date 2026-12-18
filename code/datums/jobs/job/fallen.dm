@@ -123,4 +123,4 @@
 
 /datum/job/fallen/xenomorph
 	title = ROLE_FALLEN(ROLE_XENOMORPH)
-	faction = FACTION_XENO
+	faction = FACTION_XENO_FALLEN

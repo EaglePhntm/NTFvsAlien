@@ -192,7 +192,7 @@
 			continue
 		if(issamexenohive(nearby_human))
 			continue
-		if(nearby_human.faction in hive?.allied_factions)
+		if(factions_are_allied(nearby_human.faction, hive?.faction))
 			continue
 		potential_hostiles += nearby_human
 	for (var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(src, TURRET_SCAN_RANGE, TRUE))
@@ -214,12 +214,12 @@
 			if(!length(driver_list))
 				continue
 			var/mob/living/carbon/human/human_occupant = driver_list[1]
-			if(human_occupant.faction in hive?.allied_factions)
+			if(factions_are_allied(human_occupant.faction, hive?.faction))
 				continue
 			potential_hostiles += ridden
 	for(var/obj/machinery/deployable/mounted/sentry/nearby_sentry AS in GLOB.sentry_list)
 		if(nearby_sentry.z == z && get_dist(nearby_sentry, src) <= TURRET_SCAN_RANGE)
-			if(nearby_sentry.faction in hive?.allied_factions)
+			if(factions_are_allied(nearby_sentry.faction, hive?.faction))
 				continue
 			if(issamexenohive(nearby_sentry))
 				continue

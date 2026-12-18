@@ -664,7 +664,7 @@
 			var/mob/living/carbon/human/H = m
 			if(isnestedhost(H))
 				continue
-			if(H.faction == FACTION_XENO)
+			if(H.faction == FACTION_XENO_NORMAL)
 				continue
 			if(isnestedhost(H))
 				continue

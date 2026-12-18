@@ -26,7 +26,7 @@ GLOBAL_DATUM_INIT(balance, /datum/balance, new())
 		return FALSE
 	var/mob/living/living = source
 	switch(living.faction)
-		if(FACTION_XENO)
+		if(FACTION_XENO_NORMAL)
 			balance_values["xeno"]++
 		if(FACTION_CLF)
 			balance_values["xeno"]++
@@ -47,7 +47,7 @@ GLOBAL_DATUM_INIT(balance, /datum/balance, new())
 		return FALSE
 	var/mob/living/living = source
 	switch(living.faction)
-		if(FACTION_XENO)
+		if(FACTION_XENO_NORMAL)
 			balance_values["xeno"]--
 		if(FACTION_CLF)
 			balance_values["xeno"]--

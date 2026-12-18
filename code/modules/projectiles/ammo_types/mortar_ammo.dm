@@ -147,17 +147,17 @@
 	explosion(target_turf, 0, 3, 0, 0, 3, throw_range = 0, explosion_cause=src)
 
 /datum/ammo/mortar/rocket/minelayer/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	var/iff_signal = TGMC_LOYALIST_IFF
 	var/obj/item/explosive/mine/mine = new /obj/item/explosive/mine(target_turf)
 	if(proj && ismob(proj.firer))
-		iff_signal = proj.firer.get_iff_signal()
-		log_combat(proj.firer, mine, "deployed", src, "(IFF signal [iff_signal])")
+		var/mob/firer_mob = proj.firer
+		mine.faction = firer_mob.faction
+		log_combat(firer_mob, mine, "deployed", src, "(faction [mine.faction || "none"])")
+	else if(usr)
+		mine.faction = usr.faction
+		log_combat(usr, mine, "deployed", src, "(faction [mine.faction || "none"])")
 	else
-		if(usr)
-			log_combat(usr, mine, "deployed", src, "(IFF signal [iff_signal])")
-		else
-			log_attack("[logdetails(mine)] was deployed with [logdetails(src)] (IFF signal [iff_signal])")
-	mine.deploy_mine(null, iff_signal)
+		log_attack("[logdetails(mine)] was deployed with [logdetails(src)] (no deployer faction)")
+	mine.deploy_mine()
 
 /datum/ammo/mortar/rocket/minelayer/mlrs
 	shell_speed = 2.5

@@ -4,7 +4,7 @@
 	round_type_flags = MODE_INFESTATION|MODE_DISALLOW_RAILGUN|MODE_PSY_POINTS|MODE_XENO_GRAB_DEAD_ALLOWED|MODE_MUTATIONS_OBTAINABLE
 	round_type_flags2 = MODE_2_SURVIVAL
 	xeno_abilities_flags = ABILITY_ALL_GAMEMODE
-	factions = list(FACTION_ICC, FACTION_XENO, FACTION_CLF)
+	factions = list(FACTION_ICC, FACTION_XENO_NORMAL, FACTION_CLF)
 	human_factions = list(FACTION_ICC, FACTION_CLF)
 	valid_job_types = list(
 		/datum/job/survivor/admin = 1,
@@ -138,7 +138,7 @@
 /datum/game_mode/infestation/colony_fall/prison_fall
 	name = "Prison Fall"
 	config_tag = "Prison Fall"
-	factions = list(FACTION_ICC, FACTION_XENO)
+	factions = list(FACTION_ICC, FACTION_XENO_NORMAL)
 	human_factions = list(FACTION_ICC)
 	valid_job_types = list(
 		/datum/job/survivor/admin = 1,

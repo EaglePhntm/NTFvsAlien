@@ -1,5 +1,5 @@
 /obj/item/proc/check_space_to_deploy(mob/user, turf/location, direction, obj/deploy_type)
-	if((deployment_flags & DEPLOY_ON_INITIALIZE) && (deployment_flags & DEPLOYED_NO_PICKUP))
+	if((deployment_flags & DEPLOY_ON_INITIALIZE))
 		return TRUE
 	if(location.density)
 		return FALSE

@@ -266,7 +266,7 @@
 		else if(ishuman(mob_caught))
 			var/mob/living/carbon/human/human_caught = mob_caught
 			if(user)
-				if(!user.mind?.bypass_ff && !human_caught.mind?.bypass_ff && user.faction == human_caught.faction)
+				if(!user.mind?.bypass_ff && !human_caught.mind?.bypass_ff && factions_are_allied(user.faction, human_caught.faction))
 					log_combat(user, human_caught, "flamed", src)
 					user.ff_check(30, human_caught) // avg between 20/40 dmg
 					log_ffattack("[key_name(user)] flamed [key_name(human_caught)] with \a [name] in [AREACOORD(turf_to_ignite)].")

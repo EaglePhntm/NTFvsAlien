@@ -28,9 +28,9 @@
 	update_minimap_icon()
 
 	if(SSticker.mode?.round_type_flags & MODE_SILO_RESPAWN)
-		SSaura.add_emitter(src, AURA_XENO_RECOVERY, 30, 4, -1, FACTION_XENO, hivenumber)
-		SSaura.add_emitter(src, AURA_XENO_WARDING, 30, 4, -1, FACTION_XENO, hivenumber)
-		SSaura.add_emitter(src, AURA_XENO_FRENZY, 30, 4, -1, FACTION_XENO, hivenumber)
+		SSaura.add_emitter(src, AURA_XENO_RECOVERY, 30, 4, -1, GLOB.hives_to_factions[hivenumber], hivenumber)
+		SSaura.add_emitter(src, AURA_XENO_WARDING, 30, 4, -1, GLOB.hives_to_factions[hivenumber], hivenumber)
+		SSaura.add_emitter(src, AURA_XENO_FRENZY, 30, 4, -1, GLOB.hives_to_factions[hivenumber], hivenumber)
 
 	return INITIALIZE_HINT_LATELOAD
 

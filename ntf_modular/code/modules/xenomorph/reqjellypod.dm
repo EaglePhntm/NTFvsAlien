@@ -367,7 +367,7 @@
 		if(ishuman(patient))
 			var/mob/living/carbon/human/homan = patient
 			var/threshold = 0.8 * GLOB.time_before_dnr
-			if(homan.dead_ticks <= threshold && (homan.get_iff_signal() != user.get_iff_signal()))
+			if(homan.dead_ticks <= threshold && !factions_are_allied(user.faction, homan.faction))
 				to_chat(user, span_xenowarning("This one hasn't gone cold enough yet. Try again in [(threshold - homan.dead_ticks)*2] seconds."))//2 seconds per tick
 				return
 

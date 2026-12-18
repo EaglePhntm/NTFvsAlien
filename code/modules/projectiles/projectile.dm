@@ -760,7 +760,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	bullet_act(proj)
 
 /obj/machinery/deployable/mounted/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(operator?.get_iff_signal() & proj.iff_signal)
+	if(proj.firer?.faction && operator?.faction && factions_are_allied(proj.firer.faction, operator.faction))
 		return FALSE
 	if(src == proj.original_target)
 		return TRUE
@@ -772,7 +772,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	return prob(hit_chance)
 
 /obj/machinery/deployable/mounted/sentry/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(proj.iff_signal & iff_signal)
+	if(proj.firer?.faction && factions_are_allied(proj.firer.faction, faction))
 		return FALSE
 	return ..()
 
@@ -789,7 +789,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	return src == proj.original_target
 
 /obj/vehicle/unmanned/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(iff_signal & proj.iff_signal)
+	if(proj.firer?.faction && factions_are_allied(proj.firer.faction, faction))
 		proj.damage -= proj.damage*proj.damage_marine_falloff
 		return FALSE
 	return ..()
@@ -807,7 +807,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		return FALSE
 	if(lying_angle && src != proj.original_target)
 		if(proj.firer?.faction)
-			if((GLOB.faction_to_iff[proj.firer.faction] & get_iff_signal()) || incapacitated())
+			if(factions_are_allied(proj.firer.faction, faction) || incapacitated())
 				return FALSE
 		else //normal behavior if no faction on proj
 			return FALSE
@@ -901,7 +901,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	return ..()
 
 /mob/living/carbon/human/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if((wear_id?.iff_signal & proj.iff_signal))
+	if(proj.firer?.faction && factions_are_allied(proj.firer.faction, faction))
 		proj.damage -= proj.damage*proj.damage_marine_falloff
 		return FALSE
 	if((proj.ammo.ammo_behavior_flags & AMMO_SKIPS_ZOMBIE) && iszombie(src))
@@ -910,7 +910,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 
 
 /mob/living/carbon/xenomorph/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(CHECK_BITFIELD(xeno_iff_check(), proj.iff_signal))
+	if(proj.firer?.faction && factions_are_allied(proj.firer.faction, faction))
 		return FALSE
 	if(SEND_SIGNAL(src, COMSIG_XENO_PROJECTILE_HIT, proj, cardinal_move, uncrossing) & COMPONENT_PROJECTILE_DODGE)
 		return FALSE
@@ -918,7 +918,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		return FALSE
 	if(proj.ammo.ammo_behavior_flags & AMMO_SKIPS_ALIENS)
 		return FALSE
-	if((proj.ammo.ammo_behavior_flags & AMMO_SNIPER_TURRET) && proj.iff_signal)
+	if((proj.ammo.ammo_behavior_flags & AMMO_SNIPER_TURRET) && proj.firer?.faction)
 		var/datum/status_effect/incapacitating/recently_sniped/sniped = is_recently_sniped()
 		var/obj/item/weapon/gun/shooter = proj.shot_from
 

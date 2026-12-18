@@ -201,7 +201,7 @@
 
 /obj/item/weapon/gun/sentry/big_sentry/premade
 	faction = FACTION_TERRAGOV
-	deployment_flags = IS_DEPLOYABLE|DEPLOY_ON_INITIALIZE
+	deployment_flags = IS_DEPLOYABLE|DEPLOY_ON_INITIALIZE|DEPLOYED_NO_PICKUP
 
 /obj/item/weapon/gun/sentry/big_sentry/premade/radial
 	turret_range = 9

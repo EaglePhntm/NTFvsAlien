@@ -33,5 +33,5 @@
 		/datum/job/xenomorph/green = FREE_XENO_AT_START,
 		/datum/job/xenomorph/queen = 1
 	)
-	factions = list(FACTION_TERRAGOV, FACTION_XENO, FACTION_CLF)
+	factions = list(FACTION_TERRAGOV, FACTION_XENO_NORMAL, FACTION_CLF)
 	human_factions = list(FACTION_TERRAGOV, FACTION_CLF)

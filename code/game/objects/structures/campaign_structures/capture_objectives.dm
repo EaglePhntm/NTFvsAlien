@@ -36,7 +36,7 @@
 				new_icon_state = "campaign_objective_capturing_tgmc"
 			if(null)
 				new_icon_state = "campaign_objective"
-			if(FACTION_XENO)
+			if(FACTION_XENO_NORMAL)
 				new_icon_state = "campaign_objective_capturing_Xeno"
 			else
 				new_icon_state = "campaign_objective_capturing_som"
@@ -44,7 +44,7 @@
 		switch(owning_faction)
 			if(FACTION_TERRAGOV)
 				new_icon_state = capturing_faction ? "campaign_objective_decap_tgmc" : "campaign_objective_tgmc"
-			if(FACTION_XENO)
+			if(FACTION_XENO_NORMAL)
 				new_icon_state = capturing_faction ? "campaign_objective_decap_Xeno" : "campaign_objective_Xeno"
 			else
 				new_icon_state = capturing_faction ? "campaign_objective_decap_som" : "campaign_objective_som"

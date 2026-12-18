@@ -136,7 +136,7 @@
 	return
 
 /mob/living/carbon/xenomorph/get_iff_signal()
-	return xeno_iff_check()
+	return NONE
 
 
 /mob/living/carbon/xenomorph/adjustToxLoss(amount)

@@ -142,7 +142,7 @@ GLOBAL_LIST_EMPTY(goal_nodes)
 /obj/effect/ai_node/goal
 	name = "AI goal"
 	invisibility = INVISIBILITY_OBSERVER
-	faction = FACTION_XENO
+	faction = FACTION_XENO_NORMAL
 	///Who made that ai_node
 	var/mob/creator
 	///The image added to the creator screen

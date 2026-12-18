@@ -156,14 +156,14 @@
 		effective_sensitivity = clamp(effective_sensitivity, minimum_sensitivity, base_sensitivity)
 		if(nearby_human.last_move_time + effective_sensitivity < world.time)
 			continue
-		prepare_blip(nearby_human, nearby_human.wear_id?.iff_signal & operator.get_iff_signal() ? MOTION_DETECTOR_FRIENDLY : MOTION_DETECTOR_HOSTILE)
+		prepare_blip(nearby_human, factions_are_allied(operator.faction, nearby_human.faction) ? MOTION_DETECTOR_FRIENDLY : MOTION_DETECTOR_HOSTILE)
 	for (var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(operator, range))
 		var/target_distance = get_dist(operator, nearby_xeno)
 		var/effective_sensitivity = base_sensitivity - (target_distance * distance_multiplier)
 		effective_sensitivity = clamp(effective_sensitivity, minimum_sensitivity, base_sensitivity)
 		if(nearby_xeno.last_move_time + effective_sensitivity < world.time )
 			continue
-		prepare_blip(nearby_xeno, nearby_xeno.get_iff_signal() & operator.get_iff_signal() ?  MOTION_DETECTOR_FRIENDLY : MOTION_DETECTOR_HOSTILE)
+		prepare_blip(nearby_xeno, factions_are_allied(operator.faction, nearby_xeno.faction) ? MOTION_DETECTOR_FRIENDLY : MOTION_DETECTOR_HOSTILE)
 	if(!quiet)
 		if(hostile_detected)
 			//playsound(loc, 'sound/items/tick.ogg', 100, 0, 7, 2)
