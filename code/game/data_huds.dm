@@ -686,7 +686,9 @@
 			holder.overlays += image('icons/mob/hud/job.dmi', src, "[job.comm_title]")
 
 	var/minutes = client?.get_exp_living(pure_numeric = TRUE)
-	if(client && minutes < SPROUT_MAX_MINUTES) // 10 hours in minutes
+	if(client && minutes < SPROUT_MAX_MINUTES) // 10 hours in minutes.
+		if(minutes == "No data" || minutes == 0)  //ntf addition: maybe stops no-DB sprouts.
+			return
 		holder.overlays += image('icons/mob/hud/job.dmi', src, "sprout")
 
 	hud_list[hud_type] = holder
