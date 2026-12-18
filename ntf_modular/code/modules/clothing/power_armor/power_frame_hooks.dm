@@ -15,27 +15,33 @@
  */
 /mob/living/carbon/human/apply_damage(damage = 0, damagetype = BRUTE, def_zone, blocked = 0, sharp = FALSE, edge = FALSE, updating_health = FALSE, penetration, mob/living/attacker)
 	var/datum/power_frame/frame = get_power_frame()
-	if(!frame || damage <= 0 || (status_flags & GODMODE) || (damagetype != BRUTE && damagetype != BURN))
+	if(!frame || isnull(blocked) || damage <= 0 || (status_flags & GODMODE) || (damagetype != BRUTE && damagetype != BURN))
+		return ..()
+	// bullet_act already resolved both layers before choosing impact feedback.
+	if(frame.pending_projectile && isnum(blocked) && def_zone == frame.pending_projectile.def_zone && damagetype == frame.pending_projectile.ammo.damage_type)
 		return ..()
 	if(attacker && frame.hit_time != world.time)
 		frame.record_hit(attacker, "melee", 0)
+	// Use the same random target as species.apply_damage, including for the unplated head.
+	if(!def_zone)
+		def_zone = ran_zone(null)
 	var/datum/limb/organ
 	if(isorgan(def_zone))
 		organ = def_zone
-	else if(def_zone)
+	else
 		organ = get_limb(check_zone(def_zone))
 	if(!organ)
 		return ..()
 	var/datum/power_section/section = frame.section_for_limb(organ)
 	if(!section?.has_plating())
-		return ..()
+		return ..(damage, damagetype, organ, blocked, sharp, edge, updating_health, penetration, attacker)
 
 	var/armor_type = blocked
 	var/armored
 	if(isnum(blocked))
 		armored = damage - clamp(damage * (blocked - penetration) * 0.01, 0, damage)
-		// Already through armor (projectiles, some melee): guess the type if we weren't told it.
-		armor_type = frame.pending_armor_type || (damagetype == BURN ? FIRE : MELEE)
+		// Item strikes and throws already went through normal armor.
+		armor_type = damagetype == BURN ? FIRE : MELEE
 	else
 		armored = modify_by_armor(damage, blocked, penetration, organ)
 	var/leaked = section.absorb(armored, armor_type)
@@ -43,7 +49,7 @@
 		return 0
 	return ..(leaked, damagetype, organ, 0, sharp, edge, updating_health, 0, attacker)
 
-/// Projectiles: remember where the shot came from (for knockdowns) and its armor type.
+/// Projectiles: remember where the shot came from for knockdowns.
 /mob/living/carbon/human/do_projectile_hit(atom/movable/projectile/proj)
 	var/datum/power_frame/frame = get_power_frame()
 	if(!frame)
@@ -51,10 +57,35 @@
 	var/turf/origin = proj.starting_turf || get_turf(proj.firer)
 	var/direction = (origin && origin != get_turf(src)) ? get_dir(src, origin) : REVERSE_DIR(proj.dir)
 	frame.record_hit(proj.firer, "projectile", direction)
-	frame.pending_armor_type = proj.armor_type
+	return ..()
+
+/// Also cover rounds delivered directly to bullet_act. Keep secondary ammo effects separate.
+/mob/living/carbon/human/bullet_act(atom/movable/projectile/proj)
+	var/datum/power_frame/frame = get_power_frame()
+	if(!frame)
+		return ..()
+	var/atom/movable/projectile/previous = frame.pending_projectile
+	frame.pending_projectile = proj
 	. = ..()
 	if(!QDELETED(frame))
-		frame.pending_armor_type = null
+		frame.pending_projectile = previous
+
+/// Only the active round's limb armor pass consumes integrity. This lets upstream
+/// choose its normal soak sound, shrapnel, combat messages and damage tally from the result.
+/mob/living/carbon/human/modify_by_armor(damage_amount, armor_type, penetration, def_zone, attack_dir)
+	. = ..()
+	if(. <= 0 || !def_zone || (status_flags & GODMODE))
+		return
+	var/datum/power_frame/frame = get_power_frame()
+	var/atom/movable/projectile/shot = frame?.pending_projectile
+	if(!shot || shot.def_zone != def_zone || shot.armor_type != armor_type || shot.penetration != penetration)
+		return
+	if(shot.ammo.damage_type != BRUTE && shot.ammo.damage_type != BURN)
+		return
+	var/datum/limb/target = isorgan(def_zone) ? def_zone : get_limb(def_zone)
+	var/datum/power_section/section = target && frame.section_for_limb(target)
+	if(section?.has_plating())
+		return section.absorb(., armor_type)
 
 /mob/living/carbon/human/ex_act(severity)
 	var/datum/power_frame/frame = get_power_frame()
@@ -65,6 +96,55 @@
 	var/datum/power_frame/frame = get_power_frame()
 	frame?.record_hit(xeno_attacker, "melee", 0)
 	return ..()
+
+/mob/living/carbon/human/proc/frame_status_duration(amount)
+	var/datum/power_frame/frame = get_power_frame()
+	return frame ? frame.status_duration(amount) : amount
+
+// The six status operations share two signals. Intercept at their entry points so
+// adjustments still stack, setters can shorten a status, and other listeners run once.
+// A resisted setter must return early: passing zero would clear an existing status.
+/mob/living/carbon/human/Knockdown(amount, ignore_canstun = FALSE)
+	if(amount <= 0 || ignore_canstun)
+		return ..()
+	amount = frame_status_duration(amount)
+	if(amount)
+		return ..(amount, ignore_canstun)
+
+/mob/living/carbon/human/SetKnockdown(amount, ignore_canstun = FALSE)
+	if(amount <= 0 || ignore_canstun)
+		return ..()
+	amount = frame_status_duration(amount)
+	if(amount)
+		return ..(amount, ignore_canstun)
+
+/mob/living/carbon/human/AdjustKnockdown(amount, ignore_canstun = FALSE)
+	if(amount <= 0 || ignore_canstun)
+		return ..()
+	amount = frame_status_duration(amount)
+	if(amount)
+		return ..(amount, ignore_canstun)
+
+/mob/living/carbon/human/Paralyze(amount, ignore_canstun = FALSE)
+	if(amount <= 0 || ignore_canstun)
+		return ..()
+	amount = frame_status_duration(amount)
+	if(amount)
+		return ..(amount, ignore_canstun)
+
+/mob/living/carbon/human/SetParalyzed(amount, ignore_canstun = FALSE)
+	if(amount <= 0 || ignore_canstun)
+		return ..()
+	amount = frame_status_duration(amount)
+	if(amount)
+		return ..(amount, ignore_canstun)
+
+/mob/living/carbon/human/AdjustParalyzed(amount, ignore_canstun = FALSE)
+	if(amount <= 0 || ignore_canstun)
+		return ..()
+	amount = frame_status_duration(amount)
+	if(amount)
+		return ..(amount, ignore_canstun)
 
 /*
  * Grabs: you can pull someone in a powered frame around (and they break a pull instantly, as anyone
@@ -87,3 +167,20 @@
 	if(newstate > GRAB_PASSIVE && isliving(pulling) && power_frame_resists_grab(pulling))
 		newstate = GRAB_PASSIVE
 	return ..(newstate)
+
+/// Lunge disarms and paralyzes even if setGrabState refuses the neck grab.
+/// Finish the lunge before those effects. Ordinary pulling is still available.
+/datum/action/ability/activable/xeno/warrior/lunge/lunge_grab(atom/A)
+	if(!ishuman(A) || !xeno_owner.power_frame_resists_grab(A))
+		return ..()
+	clean_lunge_target()
+	xeno_owner.balloon_alert(xeno_owner, "can't grip the exoskeleton")
+
+/// Toxic clouds normally apply intoxication even when contact damage was fully blocked.
+/// Require both complete skin coverage and breathing protection. Acid mist is separate.
+/mob/living/carbon/human/smoke_contact(obj/effect/particle_effect/smoke/cloud)
+	if(istype(cloud, /obj/effect/particle_effect/smoke/xeno/toxic) && get_power_frame() && (internal || has_smoke_protection()) && get_permeability_protection() * cloud.bio_protection >= 1)
+		if(cloud.smoke_traits & SMOKE_EXTINGUISH)
+			extinguish_mob()
+		return 0
+	return ..()

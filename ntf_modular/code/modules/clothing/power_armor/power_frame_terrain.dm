@@ -10,8 +10,6 @@
  * the wearer suffocates until they get up or someone pulls them out.
  */
 
-/// Leg integrity below which the frame starts tripping.
-#define POWER_ARMOR_TRIP_START 0.75
 /// Trip chance per step at wrecked legs, before the trip multiplier, in percent.
 #define POWER_ARMOR_TRIP_STAIRS 25
 #define POWER_ARMOR_TRIP_CLUTTER 12
@@ -82,7 +80,9 @@
 	if(!wearer || wearer.lying_angle)
 		return
 	var/mob/living/carbon/human/victim = wearer
+#ifdef UNIT_TESTS
 	last_trip_cause = cause
+#endif
 	falling = TRUE
 	victim.Knockdown(3 SECONDS)
 	falling = FALSE
@@ -121,7 +121,6 @@
 		playsound(wearer, 'sound/effects/bubbles.ogg', 40, TRUE)
 	sound_alarm(WIRE_PA_POSTURE, "ALERT: Wearer face down in water. Airway blocked.")
 
-#undef POWER_ARMOR_TRIP_START
 #undef POWER_ARMOR_TRIP_STAIRS
 #undef POWER_ARMOR_TRIP_CLUTTER
 #undef POWER_ARMOR_TRIP_WATER
