@@ -1,12 +1,3 @@
-/*
- * Bay-style exosuit tools: clamp, drill with replaceable heads, flash, mender.
- * Modular exosuits only.
- */
-
-/**
- * Exosuit clamp. Picks up one loose object and puts it down again. Unlike the Ripley's clamp it
- * has no cargo hold: what it holds, it carries in its hand.
- */
 /obj/item/mecha_parts/mecha_equipment/modular_clamp
 	name = "exosuit clamp"
 	desc = "A pair of heavy hydraulic jaws. Picks up crates, machinery and anything else not bolted down."
@@ -15,7 +6,7 @@
 	mech_overlay_state = "mech_clamp"
 	range = MECHA_MELEE
 	equip_cooldown = 1 SECONDS
-	energy_drain = 10
+	energy_drain = POWER_USAGE_LOW
 	required_software = MECH_SOFTWARE_UTILITY
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
 	/// What the clamp is holding.
@@ -140,7 +131,7 @@
 	mech_overlay_state = "mech_flash"
 	range = MECHA_MELEE | MECHA_RANGED
 	equip_cooldown = 10 SECONDS
-	energy_drain = 300
+	energy_drain = POWER_USAGE_MED
 	harmful = TRUE
 	required_software = MECH_SOFTWARE_WEAPONS
 	modular_hardpoints = list(HARDPOINT_LEFT_SHOULDER, HARDPOINT_RIGHT_SHOULDER)
@@ -207,7 +198,7 @@
 	icon_state = "mech_mender"
 	mech_overlay_state = "mech_mender"
 	range = MECHA_MELEE
-	energy_drain = 50
+	energy_drain = POWER_USAGE_MED
 	required_software = MECH_SOFTWARE_MEDICAL
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
 	/// Brute and burn healed per second in treat mode.

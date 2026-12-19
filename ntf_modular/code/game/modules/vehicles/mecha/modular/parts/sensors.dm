@@ -6,7 +6,7 @@
 	gender = NEUTER
 	w_class = WEIGHT_CLASS_NORMAL
 	has_hardpoints = list(HARDPOINT_HEAD)
-	power_use = 15
+	power_use = 0.75
 	/// sight flags given to pilots while the sensor mode is active.
 	var/vision_flags = NONE
 	/// see_invisible given to pilots while the sensor mode is active.
@@ -77,7 +77,7 @@
 	max_damage = 50
 	vision_flags = SEE_TURFS
 	see_invisible = SEE_INVISIBLE_LIVING
-	power_use = 50
+	power_use = POWER_USAGE_MED
 	prebuilt_software = list(/obj/item/mech_software_board/medical, /obj/item/mech_software_board/utility)
 
 /obj/item/mech_part/sensors/heavy
@@ -99,7 +99,7 @@
 	max_damage = 100
 	vision_flags = SEE_MOBS
 	see_invisible = SEE_INVISIBLE_LIVING
-	power_use = 200
+	power_use = POWER_USAGE_HIGH
 	prebuilt_software = list(/obj/item/mech_software_board/weapons)
 
 // Sensors stop working at 80% damage, which isn't a damage state boundary, so tell the

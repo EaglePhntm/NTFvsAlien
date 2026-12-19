@@ -694,8 +694,8 @@
 	wreck.name = "[name] wreckage"
 	wreck.desc = "The broken-apart remains of [src], lying on its side. Its parts could be pried out."
 	wreck.build_wreck_appearance(src)
-	if(body)
-		body.frame_integrity = 0
+//	if(body)
+//		body.frame_integrity = 0 // let's add proper wreck repair later
 	// Equipment first: taking the parts off would drop it on the floor.
 	for(var/obj/item/mecha_parts/mecha_equipment/equipment as anything in LAZYCOPY(flat_equipment))
 		if(equipment.detachable)

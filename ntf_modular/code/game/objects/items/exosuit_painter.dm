@@ -38,10 +38,6 @@
 		if("Remove Color")
 			paint_mode = COLOR_REMOVAL
 
-/obj/item/toy/crayon/exosuit_painter/Initialize(mapload)
-	. = ..()
-	refill()
-
 /obj/item/toy/crayon/exosuit_painter/AltClick(mob/user)
 	select_mode(user)
 

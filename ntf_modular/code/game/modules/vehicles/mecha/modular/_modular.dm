@@ -1,25 +1,12 @@
-/**
- * # Modular exosuit
- *
- * A mech built around its chassis. Bolt a chassis down with a wrench and it becomes a bare
- * exosuit; everything else is optional. Arms and legs go on a left and a right side, one at a
- * time, except quadlegs and tracks, which are a stiff two-in-one unit filling both sides.
- * Without legs it can't walk; with one it hops. The chassis needs a power cell to run; no other
- * stock parts are used. The parts stay inside the mech, set its stats, and take damage
- * of their own: every hit damages only the part it lands on. The exosuit has no health of its own:
- * its integrity is the chassis's frame (see chassis/mech_health), and breaking that wrecks it.
- *
- * Built on NTF's mech, so occupants, equipment and the mech bay work as usual. Unlike other
- * mechs there's no tgui panel and no action buttons: everything is done from the pilot HUD and
- * with tools. No internal-damage malfunctions either; damage goes to the parts.
- * Design reference: Baystation12 exosuits.
- */
 /obj/vehicle/sealed/mecha/modular
 	name = "exosuit"
 	desc = "A powerful machine piloted from a cockpit, but worn like a suit of armour."
 	icon = 'ntf_modular/icons/mecha/modular/mech_parts.dmi'
 	icon_state = "backbone"
 	base_icon_state = "backbone"
+	// The pilot and painted parts each form their own render group.
+	appearance_flags = TILE_BOUND|PIXEL_SCALE|LONG_GLIDE
+	layer = ABOVE_ALL_MOB_LAYER
 	pixel_x = -8
 	max_integrity = 300
 	force = 0
@@ -114,8 +101,9 @@
 	capacitor = null
 
 /obj/vehicle/sealed/mecha/modular/update_part_values()
-	// Working sensors keep the gait efficient; walking blind costs a little more.
-	normal_step_energy_drain = head?.is_functional() ? 15 : 20
+	normal_step_energy_drain = 0
+	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
+		normal_step_energy_drain += leg.power_use
 	step_energy_drain = normal_step_energy_drain
 
 /// Premades: fits a prebuilt arm or leg of `part_type` on each side (one part for quadlegs and tracks).
@@ -435,8 +423,6 @@
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	M.clear_fullscreen("modular_mech_blind", 0)
-	LAZYREMOVE(flat_pilot_cache, REF(M))
-	LAZYREMOVE(visor_pilot_cache, REF(M))
 	return ..()
 
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
@@ -645,16 +631,17 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	if(loc == old_loc && dir != old_dir)
 		COOLDOWN_START(src, cooldown_vehicle_move, turn_delay)
 
-/// Pivot turning: steps off in a new direction on the same step it turns. The pilot's setting, or
-/// by default what the legs do (light legs and quadlegs).
+/// Pivot turning steps in the new direction as the mech turns.
 /obj/vehicle/sealed/mecha/modular/proc/uses_pivot_turn()
-	if(!isnull(pivot_turn_choice))
-		return pivot_turn_choice
+	return (isnull(pivot_turn_choice) || pivot_turn_choice) && can_pivot_turn()
+
+/// Only compatible leg assemblies can combine a turn and a step.
+/obj/vehicle/sealed/mecha/modular/proc/can_pivot_turn()
 	var/list/leg_parts = get_leg_parts()
 	if(!length(leg_parts))
 		return FALSE
 	for(var/obj/item/mech_part/legs/leg as anything in leg_parts)
-		if(!leg.pivot_turn)
+		if(!leg.pivot_turn || !leg.is_functional())
 			return FALSE
 	return TRUE
 

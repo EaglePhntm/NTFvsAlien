@@ -1,17 +1,3 @@
-/*
- * Mounted sleeper, for modular exosuits. Goes on the back.
- *
- * Select the back hardpoint and click a person next to the exosuit (in front of it) to load them.
- * While they're inside, the sleeper keeps them stable:
- *
- * - Its own chemical synthesiser: inject from the control menu (right-click the sleeper's hardpoint
- *   button) or the patient status window. Each dose costs power. Doses are capped the way a
- *   sleeper machine caps them.
- * - Life support: keeps the patient breathing (stops suffocation damage building up).
- * - Temperature regulation: brings the patient's body temperature back towards normal.
- * - Cryostasis: holds the patient in stasis (nothing gets better or worse). Off by default.
- */
-
 /// Units injected per dose.
 #define MECH_SLEEPER_DOSE 10
 /// Most of a chemical the sleeper will put in a patient's blood.
@@ -32,7 +18,7 @@
 	modular_hardpoints = list(HARDPOINT_BACK)
 	required_software = MECH_SOFTWARE_MEDICAL
 	equipment_slot = MECHA_UTILITY
-	energy_drain = 20
+	energy_drain = POWER_USAGE_LOW
 	range = MECHA_MELEE
 	equip_cooldown = 2 SECONDS
 	mech_flags = NONE
