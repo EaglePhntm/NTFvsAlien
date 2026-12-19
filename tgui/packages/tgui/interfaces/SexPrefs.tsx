@@ -20,8 +20,10 @@ type SexPreference = {
 
 type SexPrefsData = {
   preferences: SexPreference[];
-  hudIcon: string;
-  hudIconOptions: string[];
+  RolehudIcon: string;
+  RolehudIconOptions: string[];
+  FreeusehudIcon: string;
+  FreeusehudIconOptions: string[];
 };
 
 export const SexPrefs = () => {
@@ -67,14 +69,29 @@ export const SexPrefsContent = () => {
       <Section title="Quick Sex">
         <LabeledList>{quickSex.map(renderPreference)}</LabeledList>
       </Section>
-      <Section title="Shared HUD Icon">
+      <Section title="Sex Role HUD Icon">
         <Stack>
-          {data.hudIconOptions.map((icon) => (
+          {data.RolehudIconOptions.map((icon) => (
             <Stack.Item key={icon} grow>
               <Button
                 fluid
-                selected={data.hudIcon === icon}
-                onClick={() => act('setHudIcon', { icon })}
+                selected={data.RolehudIcon === icon}
+                onClick={() => act('setRoleHudIcon', { icon })}
+              >
+                {icon}
+              </Button>
+            </Stack.Item>
+          ))}
+        </Stack>
+      </Section>
+      <Section title="Freeuse HUD Icon">
+        <Stack>
+          {data.FreeusehudIconOptions.map((icon) => (
+            <Stack.Item key={icon} grow>
+              <Button
+                fluid
+                selected={data.FreeusehudIcon === icon}
+                onClick={() => act('setFreeuseHudIcon', { icon })}
               >
                 {icon}
               </Button>

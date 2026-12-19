@@ -8,8 +8,8 @@
 	use_power = IDLE_POWER_USE
 	use_static_power = TRUE
 	layer = BELOW_OBJ_LAYER
-	idle_power_usage = 300
-	active_power_usage = 300
+	idle_power_usage = 100
+	active_power_usage = 100
 	var/processing = 0
 	///How many times the computer can be smashed by a Xeno before it is disabled.
 	var/durability = 2

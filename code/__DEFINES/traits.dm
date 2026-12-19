@@ -325,6 +325,9 @@
 ///is equipping some item, probably clothing
 #define TRAIT_IS_EQUIPPING_ITEM "is_equipping_item"
 
+///Wearer has an active helmet IFF interlock that blocks firing on factions they recognize as allied.
+#define TRAIT_HELMET_IFF "helmet_iff"
+
 //All the traits for guns
 #define TRAIT_GUN_SAFETY "safety"
 #define TRAIT_GUN_FLASHLIGHT_ON "light_on"

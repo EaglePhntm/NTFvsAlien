@@ -234,7 +234,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/xenoprofile_pic = ""
 	var/xenogender = 1
 	var/sex_pref_flags = SEXPREF_ALL
-	var/sex_pref_hud_icon = "None"
+	var/sex_pref_role_hud_icon = "None"
+	var/sex_pref_freeuse_hud_icon = "None"
 
 	var/list/exp = list()
 	var/list/menuoptions = list()

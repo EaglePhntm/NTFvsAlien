@@ -9,7 +9,10 @@
 	if(interactee)
 		unset_interaction()
 	remove_typing_indicator()
-	clear_sex_pref_hud_icon()
+	/*
+	clear_sex_pref_role_hud_icon()
+	clear_sex_pref_freeuse_hud_icon()
+	*/
 	GLOB.player_list -= src
 	log_message("[key_name(src)] has left mob [src]([type]).", LOG_OOC)
 	if(s_active)

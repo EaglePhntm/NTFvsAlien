@@ -207,6 +207,14 @@
 	.["user_show_xeno_list"] = !!(user.client.prefs.status_toggle_flags & HIVE_STATUS_SHOW_XENO_LIST)
 	.["user_show_structures"] = !!(user.client.prefs.status_toggle_flags & HIVE_STATUS_SHOW_STRUCTURES)
 
+	.["faction_relations"] = list()
+	for(var/other_faction in get_faction_relation_targets(faction))
+		.["faction_relations"] += list(list(
+			"faction" = other_faction,
+			"name" = GLOB.faction_to_acronym[other_faction] || other_faction,
+			"relation" = get_faction_relation(faction, other_faction),
+		))
+
 /// Returns a data entry for the "xeno structures" list based on the structure passed
 /datum/hive_status/proc/get_structure_packet(obj/structure/xeno/struct)
 	return list(
@@ -216,6 +224,33 @@
 		"max_integrity" = struct.max_integrity,
 		"location" = get_xeno_location(struct),
 	)
+
+///Only members of this hive can change its own IFF relations.
+/datum/hive_status/proc/can_set_faction_relations(mob/user)
+	if(!isxeno(user) || user.stat == DEAD || user.incapacitated())
+		return FALSE
+	var/mob/living/carbon/xenomorph/xeno_user = user
+	return xeno_user.get_hive() == src
+
+/datum/hive_status/proc/set_xeno_faction_relation(mob/user, target_faction, new_relation)
+	if(!can_set_faction_relations(user))
+		return FALSE
+	if(!faction || target_faction == faction)
+		return FALSE
+	if(!(target_faction in get_faction_relation_targets(faction)))
+		return FALSE
+	if(!(new_relation in list(FACTION_RELATION_HOSTILE, FACTION_RELATION_NEUTRAL, FACTION_RELATION_ALLIED)))
+		return FALSE
+	if(!set_faction_relation(faction, target_faction, new_relation))
+		return FALSE
+
+	var/mob/living/carbon/xenomorph/xeno_user = user
+	log_game("[key_name(xeno_user)] set [faction] IFF recognition: [faction] -> [target_faction] = [new_relation] (one-way).")
+	message_admins("[ADMIN_TPMONTY(xeno_user)] set [faction] IFF recognition: [faction] -> [target_faction] = [new_relation] (one-way).")
+	to_chat(xeno_user, span_xenonotice("Our hive IFF now recognizes [target_faction] as [uppertext(new_relation)]. This does not change how [target_faction] sees us."))
+	if(new_relation != FACTION_RELATION_NEUTRAL) //don't spam neutraling
+		xeno_message("[faction] IFF now recognizes [target_faction] as [uppertext(new_relation)] (set by [xeno_user.name]). This is one-way.", force = TRUE)
+	return TRUE
 
 /datum/hive_status/ui_static_data(mob/user)
 	. = ..()
@@ -237,7 +272,7 @@
 			.["user_ruler"] = user
 	.["user_can_banish"] = can_user_banish_xenos(user)
 
-
+	.["user_can_set_relations"] = can_set_faction_relations(user)
 
 
 	.["user_index"] = 0
@@ -253,6 +288,9 @@
 
 /datum/hive_status/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
+	if(action == "SetRelation")
+		return set_xeno_faction_relation(usr, params["target"], params["relation"])
+
 	/// Actions that don't require you to be a xeno
 	switch(action)
 		if("ToggleGeneral")

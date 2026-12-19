@@ -54,6 +54,8 @@
 //Jaeger helmet slot defines
 #define ATTACHMENT_SLOT_HEAD_MODULE "head_module"
 #define ATTACHMENT_SLOT_VISOR "visor"
+///Internal slot label for hardwired, slotless helmet modules. Never added to attachments_by_slot.
+#define ATTACHMENT_SLOT_IFF "iff"
 
 
 #define ATTACHMENT_SLOT_UNIFORM "uniform"

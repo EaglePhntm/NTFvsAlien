@@ -244,3 +244,70 @@ warning: overcharging too much will result in an explosion, accumulated energy d
 	if(invisible_toggle)
 		worn_icon_state = ""
 	. = ..()
+
+
+/**
+ * Hardwired helmet IFF. It takes no helmet module slot and cannot be removed.
+ * While active, the wearer's guns will not fire if an ally recognized by their IFF is
+ * at the target or anywhere along the firing line.
+ */
+/obj/item/armor_module/module/helmet_iff
+	name = "\improper IFF safety helmet module"
+	desc = "A hardwired helmet safety interlock. While active, your guns refuse to fire into anything your IFF recognizes as an ally. However it is not all-knowing of course and can not tell if you are aiming past an ally, shooting relatively close will be enough to make it stop you."
+	icon = 'ntf_modular/icons/mob/modular/modular_armor_modules.dmi'
+	icon_state = "iff_module"
+	slot = ATTACHMENT_SLOT_IFF
+	attach_features_flags = ATTACH_REMOVABLE|ATTACH_ACTIVATION|ATTACH_BYPASS_ALLOWED_LIST
+	active = TRUE
+	prefered_slot = SLOT_HEAD
+	toggle_signal = COMSIG_KB_HELMETMODULE
+
+/obj/item/armor_module/module/helmet_iff/can_attach(obj/item/attaching_to, mob/user)
+	return istype(attaching_to, /obj/item/clothing/head/modular)
+
+/obj/item/armor_module/module/helmet_iff/Initialize(mapload)
+	. = ..()
+	var/datum/action/item_action/toggle/toggle_action = locate(/datum/action/item_action/toggle) in actions
+	toggle_action?.set_toggle(active)
+
+/obj/item/armor_module/module/helmet_iff/on_attach(obj/item/attaching_to, mob/user)
+	. = ..()
+	if(isliving(parent?.loc))
+		update_iff_trait(parent.loc)
+
+/obj/item/armor_module/module/helmet_iff/on_detach(obj/item/detaching_from, mob/user)
+	remove_iff_trait()
+	return ..()
+
+/obj/item/armor_module/module/helmet_iff/Destroy()
+	remove_iff_trait()
+	return ..()
+
+/obj/item/armor_module/module/helmet_iff/handle_actions(datum/source, mob/user, slot)
+	if(user)
+		update_iff_trait(user)
+	return ..()
+
+/obj/item/armor_module/module/helmet_iff/activate(mob/living/user)
+	active = !active
+	var/wearer = parent?.loc
+	if(isliving(wearer))
+		update_iff_trait(wearer)
+	SEND_SIGNAL(parent, COMSIG_ITEM_TOGGLE_ACTION, user)
+	to_chat(user, span_notice("You [active ? "enable" : "disable"] the helmet IFF weapon connection."))
+	playsound(src, active ? 'sound/items/googles_on.ogg' : 'sound/items/googles_off.ogg', 50, FALSE, SUPPRESSED_SOUND_RANGE)
+	return active
+
+/obj/item/armor_module/module/helmet_iff/proc/update_iff_trait(mob/living/wearer)
+	if(!wearer)
+		return
+	if(active && ishuman(wearer))
+		var/mob/living/carbon/human/human_wearer = wearer
+		if(human_wearer.get_item_by_slot(SLOT_HEAD) == parent)
+			ADD_TRAIT(wearer, TRAIT_HELMET_IFF, REF(src))
+			return
+	REMOVE_TRAIT(wearer, TRAIT_HELMET_IFF, REF(src))
+
+/obj/item/armor_module/module/helmet_iff/proc/remove_iff_trait()
+	if(isliving(parent?.loc))
+		REMOVE_TRAIT(parent.loc, TRAIT_HELMET_IFF, REF(src))

@@ -244,7 +244,8 @@
 	READ_FILE(S["fast_mc_refresh"], fast_mc_refresh)
 	READ_FILE(S["split_admin_tabs"], split_admin_tabs)
 	READ_FILE(S["sex_pref_flags"], sex_pref_flags)
-	READ_FILE(S["sex_pref_hud_icon"], sex_pref_hud_icon)
+	READ_FILE(S["sex_pref_role_hud_icon"], sex_pref_role_hud_icon)
+	READ_FILE(S["sex_pref_freeuse_hud_icon"], sex_pref_freeuse_hud_icon)
 	READ_FILE(S["hear_ooc_anywhere_as_staff"], hear_ooc_anywhere_as_staff)
 
 	READ_FILE(S["key_bindings"], key_bindings)
@@ -326,7 +327,8 @@
 	favourite_decals = sanitize_islist(favourite_decals, list())
 	slot_draw_order_pref = sanitize_islist(slot_draw_order_pref, SLOT_DRAW_ORDER, length(SLOT_DRAW_ORDER), TRUE, SLOT_DRAW_ORDER)
 	status_toggle_flags = sanitize_integer(status_toggle_flags, NONE, MAX_BITFLAG, initial(status_toggle_flags))
-	sex_pref_hud_icon = sanitize_inlist(sex_pref_hud_icon, list("None", "freeuse bottom", "freeuse top", "freeuse switch"), initial(sex_pref_hud_icon))
+	sex_pref_role_hud_icon = sanitize_inlist(sex_pref_role_hud_icon, list("None", "bottom", "top", "switch"), initial(sex_pref_role_hud_icon))
+	sex_pref_freeuse_hud_icon = sanitize_inlist(sex_pref_freeuse_hud_icon, list("None", "freeuse"), initial(sex_pref_freeuse_hud_icon))
 
 	toggle_bump_attacking = sanitize_integer(toggle_bump_attacking, FALSE, TRUE, initial(toggle_bump_attacking))
 	mute_self_combat_messages = sanitize_integer(mute_self_combat_messages, FALSE, TRUE, initial(mute_self_combat_messages))
@@ -415,7 +417,9 @@
 	favourite_decals = sanitize_islist(favourite_decals, list())
 	slot_draw_order_pref = sanitize_islist(slot_draw_order_pref, SLOT_DRAW_ORDER, length(SLOT_DRAW_ORDER), TRUE, SLOT_DRAW_ORDER)
 	status_toggle_flags = sanitize_integer(status_toggle_flags, NONE, MAX_BITFLAG, initial(status_toggle_flags))
-	sex_pref_hud_icon = sanitize_inlist(sex_pref_hud_icon, list("None", "freeuse bottom", "freeuse top", "freeuse switch"), initial(sex_pref_hud_icon))
+	sex_pref_role_hud_icon = sanitize_inlist(sex_pref_role_hud_icon, list("None", "bottom", "top", "switch"), initial(sex_pref_role_hud_icon))
+	sex_pref_freeuse_hud_icon = sanitize_inlist(sex_pref_freeuse_hud_icon, list("None", "freeuse"), initial(sex_pref_freeuse_hud_icon))
+
 
 	stim_sequences = sanitize_islist(stim_sequences, list())
 	for(var/spell_sequence in stim_sequences)
@@ -480,7 +484,8 @@
 	WRITE_FILE(S["slot_draw_order"], slot_draw_order_pref)
 	WRITE_FILE(S["status_toggle_flags"], status_toggle_flags)
 	WRITE_FILE(S["sex_pref_flags"], sex_pref_flags)
-	WRITE_FILE(S["sex_pref_hud_icon"], sex_pref_hud_icon)
+	WRITE_FILE(S["sex_pref_role_hud_icon"], sex_pref_role_hud_icon)
+	WRITE_FILE(S["sex_pref_freeuse_hud_icon"], sex_pref_freeuse_hud_icon)
 
 	WRITE_FILE(S["toggle_bump_attacking"], toggle_bump_attacking)
 	WRITE_FILE(S["mute_self_combat_messages"], mute_self_combat_messages)

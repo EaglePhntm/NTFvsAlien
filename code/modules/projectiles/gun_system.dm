@@ -64,6 +64,8 @@
 	var/fire_rattle = null
 	///World.time of last gun firing.
 	var/last_fired = 0
+	///Rate limiter for helmet IFF block warnings.
+	var/last_iff_block_warning = 0
 
 
 /*
@@ -838,9 +840,40 @@
 		//						   			   \\
 //----------------------------------------------------------
 
+///Returns TRUE unless an active helmet IFF interlock detects an ally at or along the shot.
+/obj/item/weapon/gun/proc/iff_allows_fire(mob/living/firer)
+	if(!firer || !HAS_TRAIT(firer, TRAIT_HELMET_IFF))
+		return TRUE
+
+	var/turf/start_turf = get_turf(src)
+	var/turf/end_turf = get_turf(target)
+	if(!start_turf || !end_turf || start_turf.z != end_turf.z)
+		return TRUE
+
+	var/list/turf_line = get_traversal_line(start_turf, end_turf)
+	turf_line.Cut(1, 2) //Don't count the gun's own turf.
+	for(var/turf/line_turf AS in turf_line)
+		for(var/mob/living/carbon/line_mob in line_turf)
+			if(iff_mob_is_allied(line_mob, firer))
+				return FALSE
+	return TRUE
+
+///True when the mob is a human or xeno the firer's IFF recognizes as an ally.
+/obj/item/weapon/gun/proc/iff_mob_is_allied(mob/living/carbon/possible_ally, mob/living/firer)
+	if(!possible_ally || possible_ally == firer || !(ishuman(possible_ally) || isxeno(possible_ally)))
+		return FALSE
+	return factions_are_allied(firer.faction, possible_ally.faction)
+
 ///Wrapper proc to complete the whole firing process.
 /obj/item/weapon/gun/proc/Fire()
 	if(!target || !(gun_user || istype(loc, /obj/machinery/deployable/mounted/sentry)) || !(CHECK_BITFIELD(deployment_flags, IS_DEPLOYED) || able_to_fire(gun_user)) || windup_checked == WEAPON_WINDUP_CHECKING)
+		return NONE
+	if(!iff_allows_fire(gun_user))
+		if(gun_user && world.time > last_iff_block_warning + 1 SECONDS)
+			last_iff_block_warning = world.time
+			to_chat(gun_user, span_warning("Your helmet IFF interlock blocks the shot: friendly in the line of fire."))
+			gun_user.balloon_alert_to_viewers("IFF lock!","IFF lock!", SUPER_SHORT_SOUND_RANGE)
+			playsound(gun_user, 'sound/weapons/guns/misc/error.ogg', 40, TRUE, SUPER_SHORT_SOUND_RANGE)
 		return NONE
 	if(windup_delay && windup_checked == WEAPON_WINDUP_NOT_CHECKED)
 		windup_checked = WEAPON_WINDUP_CHECKING

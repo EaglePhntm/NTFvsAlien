@@ -147,6 +147,8 @@
 /mob/living/carbon/xenomorph/proc/xenoimpregify(mob/living/carbon/father)
 	if(isxeno(father) && !(SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES))
 		return FALSE
+	if(father.stat == DEAD) //dih no rise
+		return FALSE
 	if(ishuman(father) && !(SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES))
 		if(father.getCloneLoss() >= 45 || HAS_TRAIT(father, TRAIT_PSY_DRAINED))
 			if(!preggo)

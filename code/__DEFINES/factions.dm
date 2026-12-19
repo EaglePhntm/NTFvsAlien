@@ -154,7 +154,7 @@ GLOBAL_LIST_INIT(faction_default_frequency, list(
 #define FACTION_RELATION_NEUTRAL "neutral"
 #define FACTION_RELATION_ALLIED "allied"
 
-///Explicit inter-faction relationship overrides. Key format: "FactionA|FactionB" (sorted).
+///Explicit inter-faction relationship overrides. Key format: "ViewerFaction|TargetFaction".
 GLOBAL_LIST_EMPTY(faction_relations)
 
 ///Iff for each faction that is able to use iff

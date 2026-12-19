@@ -439,7 +439,7 @@
 	var/client/current_client = CLIENT_FROM_VAR(usr)
 	var/mob/user = current_client.mob
 
-	if(action == "togglePreference" || action == "setHudIcon")
+	if(action == "togglePreference" || action == "setRoleHudIcon" || action == "setFreeuseHudIcon")
 		if(!handle_sex_preferences_ui_action(user, action, params))
 			return FALSE
 		SStgui.update_uis(src)

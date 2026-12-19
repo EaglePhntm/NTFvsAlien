@@ -1,31 +1,58 @@
 /mob
-	var/image/sex_pref_hud_overlay
+	var/image/sex_pref_role_hud_overlay
+	var/image/sex_pref_freeuse_hud_overlay
 
-/mob/proc/update_sex_pref_hud_icon()
+/mob/proc/update_sex_pref_role_hud_icon()
 	var/image/shared_hud
 	if(hud_list)
 		shared_hud = hud_list[XENO_HUMAN_SHARED_HUD]
-	if(sex_pref_hud_overlay)
+	if(sex_pref_role_hud_overlay)
 		if(shared_hud)
-			shared_hud.overlays -= sex_pref_hud_overlay
-		sex_pref_hud_overlay = null
+			shared_hud.overlays -= sex_pref_role_hud_overlay
+		sex_pref_role_hud_overlay = null
 	if(!shared_hud)
 		return
-	var/icon_state = client?.prefs?.sex_pref_hud_icon
-	if(!(icon_state in list("freeuse bottom", "freeuse top", "freeuse switch")))
+	var/icon_state = client?.prefs?.sex_pref_role_hud_icon
+	if(!(icon_state in list("bottom", "top", "switch")))
 		return
 	var/icon_file = isxeno(src) ? 'ntf_modular/icons/mob/hud/xeno.dmi' : 'ntf_modular/icons/mob/hud/human.dmi'
-	sex_pref_hud_overlay = image(icon_file, src, icon_state)
-	shared_hud.overlays += sex_pref_hud_overlay
+	sex_pref_role_hud_overlay = image(icon_file, src, icon_state)
+	shared_hud.overlays += sex_pref_role_hud_overlay
 
-/mob/proc/clear_sex_pref_hud_icon()
-	if(!sex_pref_hud_overlay)
+/mob/proc/update_sex_pref_freeuse_hud_icon()
+	var/image/shared_hud
+	if(hud_list)
+		shared_hud = hud_list[XENO_HUMAN_SHARED_HUD]
+	if(sex_pref_freeuse_hud_overlay)
+		if(shared_hud)
+			shared_hud.overlays -= sex_pref_freeuse_hud_overlay
+		sex_pref_freeuse_hud_overlay = null
+	if(!shared_hud)
+		return
+	var/icon_state = client?.prefs?.sex_pref_freeuse_hud_icon
+	if(!(icon_state in list("freeuse")))
+		return
+	var/icon_file = isxeno(src) ? 'ntf_modular/icons/mob/hud/xeno.dmi' : 'ntf_modular/icons/mob/hud/human.dmi'
+	sex_pref_freeuse_hud_overlay = image(icon_file, src, icon_state)
+	shared_hud.overlays += sex_pref_freeuse_hud_overlay
+
+/mob/proc/clear_sex_pref_role_hud_icon()
+	if(!sex_pref_role_hud_overlay)
 		return
 	if(hud_list)
 		var/image/shared_hud = hud_list[XENO_HUMAN_SHARED_HUD]
 		if(shared_hud)
-			shared_hud.overlays -= sex_pref_hud_overlay
-	sex_pref_hud_overlay = null
+			shared_hud.overlays -= sex_pref_role_hud_overlay
+	sex_pref_role_hud_overlay = null
+
+/mob/proc/clear_sex_pref_freeuse_hud_icon()
+	if(!sex_pref_freeuse_hud_overlay)
+		return
+	if(hud_list)
+		var/image/shared_hud = hud_list[XENO_HUMAN_SHARED_HUD]
+		if(shared_hud)
+			shared_hud.overlays -= sex_pref_freeuse_hud_overlay
+	sex_pref_freeuse_hud_overlay = null
 
 /mob/living/verb/sex_prefs()
 	set name = "Sex Prefs"

@@ -59,6 +59,14 @@ type InputPack = {
   user_show_population: boolean;
   user_show_xeno_list: boolean;
   user_show_structures: boolean;
+  user_can_set_relations: boolean;
+  faction_relations: FactionRelation[];
+};
+
+type FactionRelation = {
+  faction: string;
+  name: string;
+  relation: string;
 };
 
 type XenoData = {
@@ -112,7 +120,10 @@ export const HiveStatus = (_props: any) => {
     user_show_population,
     user_show_xeno_list,
     user_show_structures,
+    user_can_set_relations,
   } = data;
+
+  const [showRelations, setShowRelations] = useState(false);
 
   return (
     <Window
@@ -153,6 +164,18 @@ export const HiveStatus = (_props: any) => {
         >
           <StructureList />
         </CachedCollapsible>
+        {!!user_can_set_relations && (
+          <>
+            <Divider />
+            <CachedCollapsible
+              title="Faction Relations"
+              open={showRelations}
+              onClickXeno={() => setShowRelations((open) => !open)}
+            >
+              <FactionRelations />
+            </CachedCollapsible>
+          </>
+        )}
         <Divider />
       </Window.Content>
     </Window>
@@ -225,6 +248,61 @@ const MutationsButton = (_props: any) => {
         Mutations
       </Button>
     </Box>
+  );
+};
+
+const FactionRelations = (_props: any) => {
+  const { act, data } = useBackend<InputPack>();
+  const { faction_relations, user_can_set_relations, user_ref } = data;
+
+  if (!user_can_set_relations) {
+    return <Box />;
+  }
+
+  const relationButton = (
+    entry: FactionRelation,
+    relation: string,
+    label: string,
+    color: 'bad' | 'average' | 'good',
+  ) => (
+    <Button
+      selected={entry.relation === relation}
+      color={color}
+      onClick={() =>
+        act('SetRelation', {
+          xeno: user_ref,
+          target: entry.faction,
+          relation,
+        })
+      }
+    >
+      {label}
+    </Button>
+  );
+
+  return (
+    <Section>
+      <Box mb={1} italic>
+        Neutral is treated as hostile for targeting and IFF. Changes are
+        one-way: they only change how your hive recognizes others.
+      </Box>
+      <Flex direction="column">
+        {(faction_relations || []).map((entry) => (
+          <Flex key={entry.faction} align="center" mb={1}>
+            <Flex.Item grow>{entry.name}</Flex.Item>
+            <Flex.Item mr={1}>
+              {relationButton(entry, 'hostile', 'Hostile', 'bad')}
+            </Flex.Item>
+            <Flex.Item mr={1}>
+              {relationButton(entry, 'neutral', 'Neutral', 'average')}
+            </Flex.Item>
+            <Flex.Item>
+              {relationButton(entry, 'allied', 'Allied', 'good')}
+            </Flex.Item>
+          </Flex>
+        ))}
+      </Flex>
+    </Section>
   );
 };
 

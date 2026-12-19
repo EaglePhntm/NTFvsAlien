@@ -107,3 +107,17 @@
 	. = ..()
 	if(slot == SLOT_HEAD && ishuman(user))
 		color = rgb(user.r_hair, user.g_hair, user.b_hair)
+
+/obj/item/clothing/head/modular/Initialize(mapload)
+	. = ..()
+	// Hardwire the IFF interlock into every modular helmet without using a module slot.
+	var/datum/component/attachment_handler/handler = GetComponent(/datum/component/attachment_handler)
+	if(handler)
+		handler.attach_without_user(null, new /obj/item/armor_module/module/helmet_iff(src))
+
+/obj/item/clothing/head/helmet/Initialize(mapload)
+	. = ..()
+	// Hardwire the IFF interlock into every modular helmet without using a module slot.
+	var/datum/component/attachment_handler/handler = GetComponent(/datum/component/attachment_handler)
+	if(handler)
+		handler.attach_without_user(null, new /obj/item/armor_module/module/helmet_iff(src))
