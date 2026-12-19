@@ -164,3 +164,46 @@
 		HARDPOINT_RIGHT_HAND = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/pdw,
 		HARDPOINT_LEFT_SHOULDER = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/rifle,
 	)
+
+/obj/vehicle/sealed/mecha/modular/premade/random
+	name = "mismatched exosuit"
+	desc = "It seems to have been roughly thrown together and then spraypainted a single colour."
+	var/list/paint_palette = list(
+		MECH_COLOR_GUNMETAL, COLOR_GRAY, COLOR_SILVER, COLOR_BEIGE,
+		COLOR_NAVY, COLOR_TEAL, COLOR_OLIVE, COLOR_BRIGHT_BLUE,
+		COLOR_RED, COLOR_ORANGE, COLOR_YELLOW, COLOR_VIOLET,
+	)
+	var/paint_parts_separately = FALSE
+
+/obj/vehicle/sealed/mecha/modular/premade/random/Initialize(mapload)
+	if(!body_type)
+		body_type = pick(subtypesof(/obj/item/mech_part/chassis))
+	if(!legs_type)
+		legs_type = pick(subtypesof(/obj/item/mech_part/legs))
+
+	// The crawler chassis installs its own claws and has no sensor mount.
+	if(!ispath(body_type, /obj/item/mech_part/chassis/crawler))
+		if(!arms_type)
+			arms_type = pick(subtypesof(/obj/item/mech_part/arms) - typesof(/obj/item/mech_part/arms/integrated))
+		if(!head_type)
+			head_type = pick(subtypesof(/obj/item/mech_part/sensors))
+
+	if(!paint && !paint_parts_separately)
+		paint = pick(paint_palette)
+
+	. = ..()
+	if(paint_parts_separately && !paint)
+		for(var/obj/item/mech_part/part as anything in get_parts())
+			part.color = pick(paint_palette)
+		update_appearance()
+
+/obj/vehicle/sealed/mecha/modular/premade/random/normal
+
+/obj/vehicle/sealed/mecha/modular/premade/random/boring
+	paint_palette = list(
+		MECH_COLOR_GUNMETAL, COLOR_GRAY, COLOR_SILVER,
+		COLOR_BEIGE, COLOR_DARK_BROWN, COLOR_OLIVE,
+	)
+
+/obj/vehicle/sealed/mecha/modular/premade/random/extra
+	paint_parts_separately = TRUE

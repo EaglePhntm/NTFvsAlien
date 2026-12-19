@@ -299,6 +299,16 @@
 	cost = 15
 
 // Complete exosuits, delivered on the pad.
+/datum/supply_packs/modular_exosuit/premade/mismatched/boring
+	name = "boring mismatched exosuit (complete)"
+	contains = list(/obj/vehicle/sealed/mecha/modular/premade/random/boring)
+	cost = 200
+
+/datum/supply_packs/modular_exosuit/premade/mismatched/extra
+	name = "extra mismatched exosuit (complete)"
+	contains = list(/obj/vehicle/sealed/mecha/modular/premade/random/extra)
+	cost = 200
+
 /datum/supply_packs/modular_exosuit/premade/powerloader
 	name = "Power Loader Exosuit (complete)"
 	contains = list(/obj/vehicle/sealed/mecha/modular/premade/powerloader)
