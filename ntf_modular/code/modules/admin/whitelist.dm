@@ -80,6 +80,7 @@ GLOBAL_LIST_EMPTY(whitelist)
 	GLOB.whitelist += target_ckey
 	save_whitelist()
 	reload_whitelist()
+	rebuild_whitelisted_clients()
 
 	log_admin("[key_name(src)] added '[target_ckey]' to [WHITELISTFILE].")
 	message_admins("[key_name_admin(src)] added <b>[target_ckey]</b> to the whitelist.")
@@ -122,28 +123,22 @@ GLOBAL_LIST_EMPTY(whitelist)
 // So the count reported more players than there were, and climbed during the round.
 
 /// Removes dead and duplicate entries from GLOB.whitelisted_clients, keeping each live client's reason.
-/proc/prune_whitelisted_clients()
-	var/list/cleaned = list()
-	for(var/client/C in GLOB.whitelisted_clients)
-		if(QDELETED(C) || !(C in GLOB.clients) || (C in cleaned))
-			continue
-		cleaned[C] = GLOB.whitelisted_clients[C]
-	if(length(cleaned) == length(GLOB.whitelisted_clients))
-		return
-	// Change the list in place: other code may be holding a reference to it.
-	GLOB.whitelisted_clients.Cut()
-	for(var/client/C as anything in cleaned)
-		GLOB.whitelisted_clients[C] = cleaned[C]
+/proc/rebuild_whitelisted_clients()
+	GLOB.whitelisted_clients = list()
+	for(var/client/fuck in GLOB.clients)
+		if(check_whitelist(fuck))
+			GLOB.whitelisted_clients += fuck
+
 
 /client/New(TopicData)
 	. = ..()
-	// Done connecting, or disconnected partway (then src is null): drop anything stale either way.
-	prune_whitelisted_clients()
+	if(check_whitelist(src))
+		GLOB.whitelisted_clients += src
 
 /client/Destroy()
 	. = ..()
-	GLOB.whitelisted_clients -= src // Again, in case they were in it twice.
-	prune_whitelisted_clients()
+	if(check_whitelist(src))
+		GLOB.whitelisted_clients -= src
 
 // Discord (TGS chat) admin commands and extras for the USEWHITELIST connection whitelist:
 //   whitelist <ckey>          adds them to config/whitelist.txt and the loaded list (works at once, survives a restart)
@@ -485,6 +480,7 @@ GLOBAL_LIST_EMPTY(whitelist)
 	if(!GLOB.whitelist)
 		GLOB.whitelist = list()
 	GLOB.whitelist |= target_ckey
+	rebuild_whitelisted_clients()
 	return TRUE
 
 /// Replaces a text file's contents with these lines. Writes a temporary file first, so a failed write can't lose the file.

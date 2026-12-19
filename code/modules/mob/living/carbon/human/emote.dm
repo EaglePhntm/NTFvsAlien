@@ -546,7 +546,7 @@
 /datum/emote/living/carbon/human/burstscream/get_sound(mob/living/carbon/human/user)
 	if(!user.species)
 		return
-	if(user.client?.prefs?.sex_pref_flags & SEXPREF_BURSTSCREAMS)
+	if(!(user.client?.prefs?.sex_pref_flags & SEXPREF_BURSTSCREAMS))
 		return
 	if(user.species.burstscreams[user.gender])
 		return user.species.burstscreams[user.gender]
