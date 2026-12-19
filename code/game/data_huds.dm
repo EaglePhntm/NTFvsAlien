@@ -593,6 +593,8 @@
 	holder.icon = 'icons/mob/hud/xeno.dmi'
 	holder.icon_state = ""
 	var/minutes = client?.get_exp_living(pure_numeric = TRUE)
+	if(!SSdbcore.IsConnected())
+		return
 	if(client && minutes < SPROUT_MAX_MINUTES)
 		holder.icon_state = "sprout"
 	else if(stat != DEAD && playtime_as_number() > 0 && client.prefs.show_xeno_rank)
@@ -686,6 +688,8 @@
 			holder.overlays += image('icons/mob/hud/job.dmi', src, "[job.comm_title]")
 
 	var/minutes = client?.get_exp_living(pure_numeric = TRUE)
+	if(!SSdbcore.IsConnected())
+		return
 	if(client && minutes < SPROUT_MAX_MINUTES) // 10 hours in minutes.
 		if(minutes == "No data" || minutes == 0)  //ntf addition: maybe stops no-DB sprouts.
 			return
