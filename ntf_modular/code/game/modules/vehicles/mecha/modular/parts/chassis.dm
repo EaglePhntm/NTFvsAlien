@@ -11,7 +11,7 @@
 	has_hardpoints = list(HARDPOINT_BACK, HARDPOINT_LEFT_SHOULDER, HARDPOINT_RIGHT_SHOULDER)
 	/// Frame health. Separate from the part's own damage (max_damage): wrecking the chassis part
 	/// stops it working, breaking the frame wrecks the whole exosuit.
-	var/mech_health = 300
+	var/mech_health = 400
 	/// Frame health left when off an exosuit, or null for undamaged. 0 means broken apart: a
 	/// chassis salvaged from a wreck can't be set up again.
 	var/frame_integrity
@@ -266,7 +266,7 @@
 	icon_state = "heavy_body"
 	hatch_descriptor = "hatch"
 	max_damage = 300
-	mech_health = 500
+	mech_health = 600
 	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
 	has_hardpoints = list(HARDPOINT_BACK)
@@ -285,7 +285,7 @@
 	icon_state = "combat_body"
 	hatch_descriptor = "canopy"
 	max_damage = 200
-	mech_health = 400
+	mech_health = 500
 	power_use = POWER_USAGE_MED
 	climb_time = 1.5 SECONDS
 	width = 2
@@ -357,7 +357,7 @@
 	exosuit_desc_string = "a boxy, sealed chassis"
 	hatch_descriptor = "hatch"
 	max_damage = 250
-	mech_health = 600
+	mech_health = 750 // gotta aim for the limbs
 	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
 	width = 2
