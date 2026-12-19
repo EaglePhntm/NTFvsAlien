@@ -197,6 +197,25 @@
 			part.color = pick(paint_palette)
 		update_appearance()
 
+// Keep the paired assemblies on the normal install path. Single limbs get a fresh right-side roll.
+/obj/vehicle/sealed/mecha/modular/premade/random/install_limb_pair(part_type)
+	if(initial(part_type:paired))
+		return ..()
+
+	var/limb_family = ispath(part_type, /obj/item/mech_part/arms) ? /obj/item/mech_part/arms : /obj/item/mech_part/legs
+	var/list/right_choices = list()
+	for(var/limb_type as anything in subtypesof(limb_family))
+		if(!initial(limb_type:paired))
+			right_choices += limb_type
+
+	var/obj/item/mech_part/left_part = new part_type(src)
+	if(!install_part(left_part, prebuild = TRUE, side = MECH_SIDE_LEFT))
+		qdel(left_part)
+		return
+
+	var/right_type = pick(right_choices)
+	install_part(new right_type(src), prebuild = TRUE, side = MECH_SIDE_RIGHT)
+
 /obj/vehicle/sealed/mecha/modular/premade/random/normal
 
 /obj/vehicle/sealed/mecha/modular/premade/random/boring
