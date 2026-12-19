@@ -607,6 +607,7 @@
 			/obj/item/armor_module/module/binoculars = -1,
 			/obj/item/armor_module/module/artemis = -1,
 			/obj/item/armor_module/module/antenna = -1,
+			/obj/item/armor_module/module/helmet_iff = -1,
 			/obj/item/armor_module/module/welding/som = 2,
 			/obj/item/armor_module/module/fire_proof/som = 2,
 			/obj/item/armor_module/module/fire_proof_helmet = 2,
