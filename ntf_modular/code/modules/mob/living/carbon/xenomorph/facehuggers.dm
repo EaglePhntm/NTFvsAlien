@@ -82,9 +82,12 @@
 			wearer.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum, 1)
 
 /obj/item/clothing/mask/facehugger/latching/proc/thrust_effect()
-	var/flags = wearer?.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		wearer.sexcon.adjust_arousal(5)
+	if(wearer?.client)
+		var/flags = wearer.client.prefs.sex_pref_flags
+		if(flags & SEXPREF_FACEHUGGER_LEWD)
+			wearer.sexcon.adjust_arousal(5)
+		else
+			wearer.adjustOxyLoss(1)
 	else
 		wearer.adjustOxyLoss(1)
 
