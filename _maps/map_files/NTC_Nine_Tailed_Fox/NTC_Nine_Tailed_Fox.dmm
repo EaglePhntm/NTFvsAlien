@@ -82,7 +82,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "aeM" = (
-/obj/structure/bed/chair/stasis/sec,
 /turf/open/floor/prison/darkyellow{
 	dir = 8
 	},
@@ -553,9 +552,6 @@
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hull/upper_hull)
 "aBF" = (
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/living/cryo_cells)
 "aBL" = (
@@ -3017,7 +3013,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/workerprep)
 "cBc" = (
-/obj/structure/bed/chair/stasis/dark,
 /obj/machinery/light/blue{
 	dir = 8
 	},
@@ -3480,9 +3475,6 @@
 "cRK" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
-	},
-/obj/structure/bed/chair/stasis/pilot{
-	anchored = 1
 	},
 /turf/open/floor/mainship/white{
 	dir = 6
@@ -10366,9 +10358,6 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "ixQ" = (
-/obj/structure/bed/chair/stasis/captain{
-	anchored = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/centcom/valhalla/crew_quarters/cryo{
 	static_lighting = 1;
@@ -11158,9 +11147,6 @@
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
-/obj/structure/bed/chair/stasis/pilot{
-	anchored = 1
-	},
 /turf/open/floor/mainship/white{
 	dir = 6
 	},
@@ -11588,9 +11574,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
 "jvk" = (
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/side{
 	dir = 10
 	},
@@ -12459,9 +12442,6 @@
 /area/mainship/engineering/port_atmos)
 "kfS" = (
 /obj/machinery/camera/autoname,
-/obj/structure/bed/chair/stasis/captain{
-	anchored = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/centcom/valhalla/crew_quarters/cryo{
 	static_lighting = 1;
@@ -15642,9 +15622,6 @@
 /area/mainship/groundhq/ntf/hallways/gardens)
 "muR" = (
 /obj/structure/cable,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/groundhq/ntf/engineering/upper_engine_monitoring)
 "mva" = (
@@ -15666,7 +15643,6 @@
 "mwg" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/tool/hand_labeler,
-/obj/item/clothing/mask/facehugger/latching/chemical/medical,
 /turf/open/floor/mainship/sterile/side,
 /area/mainship/medical/upper_medical{
 	name = "Shipside Medbay"
@@ -18507,9 +18483,6 @@
 "oPQ" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/groundhq/ntf/engineering/upper_engine_monitoring)
 "oPR" = (
@@ -19660,7 +19633,6 @@
 	base_lighting_alpha = 0
 	})
 "pSS" = (
-/obj/item/clothing/under/dress/maid/sexy,
 /obj/item/clothing/under/sexymime,
 /obj/structure/rack,
 /turf/open/floor/prison/darkred/full,
@@ -21450,9 +21422,6 @@
 "rmu" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/lower_medical)
 "rnp" = (
@@ -21584,7 +21553,6 @@
 /turf/open/floor/wood,
 /area/mainship/hallways/dorm2)
 "ruN" = (
-/obj/structure/bed/chair/stasis/sec,
 /obj/machinery/camera/autoname/mainship{
 	dir = 4
 	},
@@ -23367,9 +23335,6 @@
 	},
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "sPt" = (
-/obj/structure/bed/chair/stasis/sec{
-	anchored = 1
-	},
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
@@ -25555,9 +25520,6 @@
 /area/mainship/hull/upper_hull)
 "uzU" = (
 /obj/structure/cable,
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/lower_medical)
 "uzZ" = (
@@ -27158,7 +27120,6 @@
 "vVP" = (
 /obj/structure/table/mainship/nometal,
 /obj/effect/spawner/random/food_or_drink/bread,
-/obj/item/clothing/mask/facehugger/latching/friendly,
 /turf/open/floor/mainship,
 /area/mainship/living/cafeteria_starboard)
 "vWu" = (
@@ -27375,7 +27336,6 @@
 /turf/open/floor/mainship_hull,
 /area/mainship/hull/upper_hull)
 "wgF" = (
-/obj/structure/bed/chair/stasis/med,
 /turf/open/floor/mainship/sterile/purple/corner{
 	dir = 4
 	},
@@ -28633,7 +28593,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/living/port_emb)
 "xdp" = (
-/obj/structure/bed/chair/stasis/indust,
 /turf/open/floor/mainship/green{
 	dir = 4
 	},
@@ -29028,7 +28987,6 @@
 	},
 /area/mainship/squads/general)
 "xrC" = (
-/obj/structure/bed/chair/stasis/dark,
 /turf/open/floor/prison/darkred/full,
 /area/mainship/groundhq/ntf/crimsonveil)
 "xrS" = (

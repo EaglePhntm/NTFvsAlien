@@ -129,6 +129,13 @@ sources change (or the prebuilt bundle in the module is already up to date).
   runtime before map atoms initialize so vendor inventories see them.
 - The latching lay-egg action branch, including the advanced-hugger toggle and
   the latching hugger choice, is restored in the module.
+- The original adult map content is restored when maps load. Module-only adult
+  map objects (stasis chairs, latching facehuggers, adult clothing, kink/BDSM
+  furniture, decals, and items) and the original adult map vars (reagent lists,
+  descriptions, and map-instance vending inventories) are added before map atoms
+  initialize. The compiled-in Admin_Level map is restored after world atom
+  initialization through the module's atom-subsystem hook. The base maps contain
+  no module-only map references.
 - Aphrotoxin chemistry, smoke, ammo types, grenades, artillery shells, storage
   items, and adult xeno gas glob definitions.
 - Adult emotes, species sound lists, adult speech/love spans, and the ERP chat
@@ -157,17 +164,14 @@ advertise adult content.
 ## Content boundary and known gaps
 
 This pass moves the adult mechanics and content into the module, but it does
-not attempt to split every shared sprite sheet or re-author every map and UI
-integration. The remaining differences are:
+not attempt to split every shared sprite sheet or re-author every character
+setup/UI integration. The remaining differences are:
 
 - Some dedicated adult icon and audio files were moved into this directory. Some
   adult sprite states still live in shared DMI files (for example, shared
   underwear, body, xeno, and HUD sheets) because those files are also used by
   ordinary base content. There are no base code references to the removed adult
   types, but unused states may still exist in shared sheets.
-- Map spawns of the removed adult items/decals were cleaned out of the base maps.
-  The module does not currently re-add those map spawns, so adult map decoration
-  is absent in both modes unless a map is edited again.
 - Ordinary and fashion underwear that is not explicitly fetish content stays in
   the base wardrobe. The explicitly fetish/BDSM items were moved. Upstream TGMC
   joke items (for example the `sexy-clown`/`sexy-mime` outfits and the "Pussy
@@ -194,11 +198,18 @@ than hidden adult definitions in the base.
 
 - Keep `NTF_NSFW` commented out in the default branch.
 - The base-side changes are removals of adult-only definitions and explicit
-  flavour, neutral `Pranksters` radio/faction naming, neutral job-spawn
-  placeholders, the generic TGUI output/cache environment support, and a
-  generic paygrade-label extension list (`GLOB.paygrade_overrides`) consumed
-  by `get_paygrades()`. The module fills that list; the base does not call into
-  a module proc.
+  flavour, cleaned base maps with no module-only objects or adult map vars,
+  neutral `Pranksters` radio/faction naming, neutral job-spawn placeholders,
+  the generic TGUI output/cache environment support, and a generic
+  paygrade-label extension list (`GLOB.paygrade_overrides`) consumed by
+  `get_paygrades()`. The module fills that list; the base does not call into a
+  module proc.
+- Adult map content is restored by a module `/datum/parsed_map/load` override
+  backed by `nsfw_map_content_data.dm`; the compiled-in Admin_Level is restored
+  by the module's atom-subsystem Initialize override. The data table is keyed by
+  map path and contains only adult map objects and original adult map variable
+  values. If an upstream map is changed in a way that touches those entries,
+  regenerate that table; don't put the adult entries back into the base maps.
 - The module folder can be excluded from an upstream TGMC branch. If it is
   excluded, also remove the `modular_ntf_nsfw/config.dm` include and the guarded
   module include at the end of `tgmc.dme`, and drop the module build script and

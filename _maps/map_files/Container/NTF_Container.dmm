@@ -3814,9 +3814,6 @@
 /turf/open/floor/mainship/floor,
 /area/mainship/engineering/lower_engine_monitoring)
 "dGi" = (
-/obj/structure/bed/chair/stasis/sec{
-	anchored = 1
-	},
 /turf/open/floor/mainship/red{
 	dir = 8
 	},
@@ -4693,9 +4690,6 @@
 /area/mainship/living/commandbunks)
 "ewH" = (
 /obj/effect/turf_decal/warning_stripes/thin,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/mainship/floor,
 /area/mainship/engineering/lower_engineering)
 "ewI" = (
@@ -4895,9 +4889,6 @@
 /turf/open/floor/mainship/floor,
 /area/mainship/engineering/port_atmos)
 "eCO" = (
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
@@ -5057,7 +5048,6 @@
 "eHR" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/tool/hand_labeler,
-/obj/item/clothing/mask/facehugger/latching/chemical/medical,
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/chemistry)
 "eHX" = (
@@ -9718,9 +9708,6 @@
 /turf/open/floor/mainship/floor,
 /area/mainship/living/bridgebunks)
 "jmo" = (
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/side,
 /area/mainship/medical/surgery_hallway)
 "jmp" = (
@@ -11019,7 +11006,6 @@
 /turf/open/floor/mainship/silver,
 /area/mainship/living/cafeteria)
 "ktS" = (
-/obj/structure/bed/chair/stasis/indust,
 /turf/open/floor/mainship/floor,
 /area/mainship/squads/req)
 "ktV" = (
@@ -11347,9 +11333,6 @@
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 1;
 	pixel_y = 1
-	},
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/engineering/lower_engineering)
@@ -12172,7 +12155,6 @@
 /area/mainship/command/cic)
 "ltN" = (
 /obj/structure/table/black,
-/obj/item/clothing/mask/facehugger/latching/friendly,
 /turf/open/floor/mainship/floor,
 /area/mainship/living/cafeteria)
 "ltQ" = (
@@ -12258,9 +12240,6 @@
 /turf/open/floor/mainship/floor,
 /area/mainship/shipboard/port_point_defense)
 "lyD" = (
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/mainship/cargo,
 /area/mainship/living/cryo_cells)
 "lyK" = (
@@ -12800,9 +12779,6 @@
 	dir = 4
 	},
 /obj/machinery/light/mainship,
-/obj/structure/bed/chair/stasis/captain{
-	anchored = 1
-	},
 /turf/open/floor/mainship/floor,
 /area/mainship/command/cic)
 "lSQ" = (
@@ -13489,9 +13465,6 @@
 /obj/machinery/light/mainship{
 	dir = 4
 	},
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/mainship/cargo,
 /area/mainship/living/cryo_cells)
 "mBw" = (
@@ -14176,9 +14149,6 @@
 /turf/open/floor/mainship,
 /area/mainship/command/airoom)
 "njU" = (
-/obj/structure/bed/chair/stasis/pilot{
-	anchored = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/mainship/living/pilotbunks)
 "nka" = (
@@ -14738,7 +14708,6 @@
 	dir = 8
 	},
 /obj/machinery/power/apc/mainship,
-/obj/structure/bed/chair/stasis/indust,
 /turf/open/floor/mainship/floor,
 /area/mainship/squads/req)
 "nKw" = (
@@ -16033,9 +16002,6 @@
 /area/mainship/living/pilotbunks)
 "oWa" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/side,
 /area/mainship/medical/surgery_hallway)
 "oWr" = (
@@ -18666,9 +18632,6 @@
 /turf/open/floor/urban/wood,
 /area/mainship/living/bridgebunks)
 "rJc" = (
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
@@ -23181,9 +23144,6 @@
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
 	},
-/obj/structure/bed/chair/stasis/captain{
-	anchored = 1
-	},
 /turf/open/floor/mainship/floor,
 /area/mainship/command/cic)
 "vOi" = (
@@ -24755,9 +24715,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/hull/starboard_hull)
 "xlx" = (
-/obj/structure/bed/chair/stasis/captain{
-	anchored = 1
-	},
 /turf/open/floor/mainship/cargo,
 /area/mainship/living/bridgebunks)
 "xlT" = (

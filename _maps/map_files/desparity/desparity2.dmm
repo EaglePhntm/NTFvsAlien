@@ -7465,7 +7465,6 @@
 	},
 /area/shuttle/drop2/lz2)
 "IX" = (
-/obj/item/clothing/under/dress/maid/sexy,
 /obj/item/clothing/under/sexymime,
 /obj/structure/rack/wood,
 /turf/open/floor/tile/dark,

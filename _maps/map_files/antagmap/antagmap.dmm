@@ -81,7 +81,6 @@
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/som/telecomms)
 "aez" = (
-/obj/structure/bed/chair/stasis/captain,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -235,7 +234,6 @@
 	},
 /area/antag_ship/icc/hangar/east)
 "aoO" = (
-/obj/structure/bed/chair/stasis/engi,
 /turf/open/floor/prison/darkpurple,
 /area/antag_ship/vsd/hall)
 "apc" = (
@@ -1156,9 +1154,6 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
 "bvn" = (
-/obj/structure/bed/chair/stasis/explo{
-	anchored = 1
-	},
 /turf/open/floor/purpthree{
 	dir = 11
 	},
@@ -1407,9 +1402,6 @@
 /area/antag_ship/som/requisition)
 "bGZ" = (
 /obj/effect/urban/decal/warning/redandwhite_W,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/grayscale/darkblue,
 /area/antag_ship/vsd/med)
 "bHb" = (
@@ -5025,9 +5017,6 @@
 "gJo" = (
 /obj/effect/urban/decal/warning/redandwhite_W,
 /obj/effect/urban/decal/warning/redandwhite_S,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/grayscale/darkblue,
 /area/antag_ship/vsd/med)
 "gJz" = (
@@ -6210,9 +6199,6 @@
 "ioY" = (
 /obj/machinery/light/mainship{
 	dir = 4
-	},
-/obj/structure/bed/chair/stasis{
-	anchored = 1
 	},
 /turf/open/floor/prison/whitegreen{
 	dir = 6
@@ -7509,9 +7495,6 @@
 	},
 /area/antag_ship/icc/hangar/east)
 "kdk" = (
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /obj/machinery/light,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
@@ -8304,9 +8287,6 @@
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/som/medbay)
 "lgb" = (
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/plating/kutjevo,
 /area/antag_ship/icc/hangar/center)
 "lgJ" = (
@@ -9018,9 +8998,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
 "lXQ" = (
-/obj/structure/bed/chair/stasis/indust{
-	anchored = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/cryobay)
 "lYc" = (
@@ -10408,9 +10385,6 @@
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "nSb" = (
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "nSI" = (
@@ -12437,7 +12411,6 @@
 /area/antag_ship/clf_base/facade/parklot)
 "qyf" = (
 /obj/machinery/light/red,
-/obj/structure/bed/chair/stasis/engi,
 /obj/machinery/light/built,
 /turf/open/floor/prison/darkpurple,
 /area/antag_ship/vsd/hall)
@@ -13836,9 +13809,6 @@
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "sma" = (
-/obj/structure/bed/chair/stasis/explo{
-	anchored = 1
-	},
 /turf/open/floor/purpthree{
 	dir = 8
 	},
@@ -16293,7 +16263,6 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/mess/officers)
 "vGk" = (
-/obj/structure/bed/chair/stasis/captain,
 /obj/machinery/light,
 /obj/structure/disposalpipe/segment{
 	dir = 4

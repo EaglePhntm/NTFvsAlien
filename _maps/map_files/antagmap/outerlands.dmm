@@ -738,9 +738,6 @@
 /obj/machinery/light/mainship{
 	dir = 4
 	},
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/prison/whitegreen{
 	dir = 6
 	},
@@ -924,9 +921,6 @@
 /turf/open/floor/wood/darker,
 /area/antag_ship/pmc_ntf/port/quarters)
 "fJ" = (
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/plating/kutjevo,
 /area/antag_ship/icc/hangar/center)
 "fK" = (
@@ -2900,9 +2894,6 @@
 /area/antag_ship/icc/warehouse)
 "qN" = (
 /obj/structure/cable,
-/obj/structure/bed/chair/stasis/explo{
-	anchored = 1
-	},
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
@@ -4343,9 +4334,6 @@
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
 "zq" = (
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/prison/whitegreen{
 	dir = 4
 	},
@@ -6428,9 +6416,6 @@
 /obj/structure/cable,
 /obj/effect/turf_decal/trimline/dark_blue,
 /obj/machinery/power/apc,
-/obj/structure/bed/chair/stasis/explo{
-	anchored = 1
-	},
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},

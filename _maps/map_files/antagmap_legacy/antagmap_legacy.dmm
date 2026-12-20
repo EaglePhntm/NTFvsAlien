@@ -1360,9 +1360,6 @@
 /obj/machinery/light/mainship{
 	dir = 4
 	},
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/prison/whitegreen{
 	dir = 6
 	},
@@ -1703,9 +1700,6 @@
 /turf/open/floor/wood/darker,
 /area/antag_ship/pmc_ntf/port/quarters)
 "fJ" = (
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
 /turf/open/floor/plating/kutjevo,
 /area/antag_ship/icc/hangar/center)
 "fK" = (
@@ -3762,9 +3756,6 @@
 /turf/open/floor/urban/carpet,
 /area/antag_ship/vsd/hall)
 "mt" = (
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /obj/machinery/light,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
@@ -4375,7 +4366,6 @@
 /turf/open/floor/prison/plate,
 /area/antag_ship/vsd/engi)
 "on" = (
-/obj/structure/bed/chair/stasis/engi,
 /turf/open/floor/prison/darkpurple,
 /area/antag_ship/vsd/hall)
 "oo" = (
@@ -5084,9 +5074,6 @@
 /area/antag_ship/som/bridge/hall)
 "qy" = (
 /obj/effect/urban/decal/warning/redandwhite_W,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/grayscale/darkblue,
 /area/antag_ship/vsd/med)
 "qz" = (
@@ -5160,9 +5147,6 @@
 /area/shuttle/transport)
 "qN" = (
 /obj/structure/cable,
-/obj/structure/bed/chair/stasis/explo{
-	anchored = 1
-	},
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
@@ -8470,9 +8454,6 @@
 /turf/open/floor/grayscale/edge,
 /area/antag_ship/clf_base/bathroom)
 "Bz" = (
-/obj/structure/bed/chair/stasis/indust{
-	anchored = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/cryobay)
 "BA" = (
@@ -9479,9 +9460,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/bridge/hall)
 "ED" = (
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "EE" = (
@@ -11732,9 +11710,6 @@
 /obj/structure/cable,
 /obj/effect/turf_decal/trimline/dark_blue,
 /obj/machinery/power/apc,
-/obj/structure/bed/chair/stasis/explo{
-	anchored = 1
-	},
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
@@ -11873,7 +11848,6 @@
 /area/antag_ship/icc/hangar/west)
 "Mc" = (
 /obj/machinery/light/red,
-/obj/structure/bed/chair/stasis/engi,
 /obj/machinery/light/built,
 /turf/open/floor/prison/darkpurple,
 /area/antag_ship/vsd/hall)
@@ -12710,7 +12684,6 @@
 	},
 /area/antag_ship/pmc_ntf/center/armory)
 "OX" = (
-/obj/structure/bed/chair/stasis/captain,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -15046,9 +15019,6 @@
 "Wg" = (
 /obj/effect/urban/decal/warning/redandwhite_W,
 /obj/effect/urban/decal/warning/redandwhite_S,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
 /turf/open/floor/grayscale/darkblue,
 /area/antag_ship/vsd/med)
 "Wh" = (
@@ -15903,7 +15873,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/requisition)
 "YV" = (
-/obj/structure/bed/chair/stasis/captain,
 /obj/machinery/light,
 /obj/structure/disposalpipe/segment{
 	dir = 4
