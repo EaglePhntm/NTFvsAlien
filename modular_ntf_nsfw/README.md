@@ -1,8 +1,9 @@
 # NTF adult content module
 
 This directory is the opt-in home for the adult/NSFW content that used to be
-mixed into the NTF codebase. The default build and the base TGUI do not compile
-or load anything from this directory.
+mixed into the NTF codebase. The default build reads only its master switch in
+`config.dm` and does not compile any module code; the base TGUI does not load
+anything from this directory.
 
 The module exists so that the normal, non-adult game can be built, merged with
 upstream TGMC, and reviewed without the adult systems in the tree's compile
@@ -29,9 +30,14 @@ The master switch is in [`config.dm`](config.dm):
    normal use does not require a node build.
 3. Recompile `tgmc.dme`.
 
-When the define is off, `tgmc.dme` does not include `modular_ntf_nsfw/include.dm`
-at all. The game runtime therefore does not define or call any module type, and
-the base build must continue to compile with no module present.
+The config and guarded module includes are manual entries after
+`// END_INCLUDE` at the end of `tgmc.dme`, outside the generated include block.
+Do not move them inside `// BEGIN_INCLUDE`/`// END_INCLUDE`: include tooling
+rewrites and sorts that block, which can strip the guard and place the module
+before the base definitions. When the define is off, the module is not compiled,
+and the `#ifdef NTF_NSFW` guard inside `include.dm` also makes an accidental
+direct include harmless. The game runtime therefore does not define or call any
+module type, and the base build continues with no module code present.
 
 ## Building
 
@@ -76,7 +82,8 @@ into the module bundle.
 
 If files are added or removed, update that include file in the same order. The
 module type extensions depend on the first four define files being processed
-before the rest of the module.
+before the rest of the module. Preserve the `#ifdef NTF_NSFW` and
+`#ifndef NTF_NSFW_INCLUDED` wrappers if this list is regenerated.
 
 DM compile check:
 
@@ -222,17 +229,18 @@ asset or base-cache details, not hidden adult definitions in the base.
   values. If an upstream map is changed in a way that touches those entries,
   regenerate that table; don't put the adult entries back into the base maps.
 - The module folder can be excluded from an upstream TGMC branch. If it is
-  excluded, also remove the `modular_ntf_nsfw/config.dm` include and the guarded
-  module include at the end of `tgmc.dme`, and drop the module build script and
-  module README section. The remaining base diff is then the non-adult cleanup.
+  excluded, also remove the two manual `modular_ntf_nsfw` includes after
+  `// END_INCLUDE` at the end of `tgmc.dme` (the `config.dm` include and the
+  guarded module include), and drop the module build script and module README
+  section. The remaining base diff is then the non-adult cleanup.
 - The base TGUI PlayerPreferences UI no longer contains adult genital rows or
   adult-only tabs. The module bundle overlays the affected PlayerPreferences
   files and includes the adult standalone interfaces, the adult
   character-creator data and preview modes, the Sex Preferences tab, the NSFW
   profile picture field, and the chat filter overlay.
 - The base and module compile with `NTF_NSFW` off and on respectively. The
-  module's `include.dm`, DM sources, and TGUI bundle are the only things needed
-  for the adult variant.
+  module's `config.dm`, `include.dm`, DM sources, and TGUI bundle are the only
+  things needed for the adult variant.
 
 ## Quick verification checklist
 
@@ -256,4 +264,7 @@ node modular_ntf_nsfw/tgui/build.cjs
 
 Expected result: both DM builds finish with zero errors, and both TGUI builds
 produce their bundles without leaving the copied adult TSX files in the base
-source tree.
+source tree. The base build currently reports the three compile-option warnings;
+the module build adds its existing unused-variable warning in
+`aphro_data_nsfw.dm`. Any `override_before_def` or `var_before_def` warnings mean
+the module has been placed before the base definitions during compilation.

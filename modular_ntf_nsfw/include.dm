@@ -1,4 +1,10 @@
 // Opt-in adult content module. This file is compiled only when NTF_NSFW is defined.
+// Keep the guards below if this list is regenerated; they make a stray direct
+// include harmless when the module is disabled.
+
+#ifdef NTF_NSFW
+#ifndef NTF_NSFW_INCLUDED
+#define NTF_NSFW_INCLUDED
 
 #include "code\_DEFINES\sexcon_defines_core.dm"
 #include "code\_DEFINES\nsfw_defines.dm"
@@ -164,3 +170,6 @@
 #include "code\modules\rnd\rnd_experiment_compat_nsfw.dm"
 #include "code\modules\tgui\states\genital_menu.dm"
 #include "code\modules\xenomorph\trap_nsfw.dm"
+
+#endif
+#endif

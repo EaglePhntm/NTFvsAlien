@@ -16,7 +16,6 @@
 // END_PREFERENCES
 // BEGIN_INCLUDE
 #include "__odlint.dm"
-#include "modular_ntf_nsfw\config.dm"
 #include "_maps\_basemap.dm"
 #include "_ntf_modular\include.dm"
 #include "code\__byond_version_compat.dm"
@@ -2623,7 +2622,13 @@
 #include "modular_RUtgmc\include.dm"
 #include "modular_skyrat\include.dm"
 #include "ntf_modular\include.dm"
+// END_INCLUDE
+
+// NTF adult content module (opt-in). Keep these manual includes outside the
+// managed include block above. That block is rewritten by include tooling;
+// moving the module inside it can drop this guard and place the module before
+// the base definitions. The module include must stay at the very end.
+#include "modular_ntf_nsfw\config.dm"
 #ifdef NTF_NSFW
 #include "modular_ntf_nsfw\include.dm"
 #endif
-// END_INCLUDE
