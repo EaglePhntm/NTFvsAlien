@@ -150,9 +150,6 @@
 /datum/preferences/ui_data(mob/user)
 	var/list/data = list()
 	data["tabIndex"] = tab_index
-	var/list/sex_preferences_data = sex_preferences_ui_data()
-	for(var/key in sex_preferences_data)
-		data[key] = sex_preferences_data[key]
 	if(!path)
 		. = data
 		CRASH("no path")
@@ -188,15 +185,6 @@
 			data["eye_emissive"] = eye_emissive
 			data["real_name"] = real_name
 			data["body_color"] = body_color
-			data["genitalia_ass_color"] = genitalia_ass_color
-			data["genitalia_boobs_color"] = genitalia_boobs_color
-			data["genitalia_boobs_color_secondary"] = genitalia_boobs_color_secondary
-			data["genitalia_cock_color"] = genitalia_cock_color
-			data["genitalia_cock_color_secondary"] = genitalia_cock_color_secondary
-			data["genitalia_vagina_color"] = genitalia_vagina_color
-			data["genitalia_belly_color"] = genitalia_belly_color
-			data["genitalia_testicles_color"] = genitalia_testicles_color
-			data["genitalia_testicles_color_secondary"] = genitalia_testicles_color_secondary
 			write_character_creator_accessory_data(data)
 			data["xeno_name"] = xeno_name
 			data["synthetic_name"] = synthetic_name
@@ -210,7 +198,6 @@
 			data["supersoldier_head_base"] = supersoldier_head_base
 			data["moth_wings"] = moth_wings
 			data["allow_mismatched_parts"] = allow_mismatched_parts
-			data["use_genital_size_controls"] = use_genital_size_controls
 			data["allow_emissives"] = allow_emissives
 			data["random_name"] = random_name
 			data["preference_preview_dir"] = preference_preview_dir
@@ -240,7 +227,6 @@
 			data["flavor_text"] = html_decode(flavor_text)
 			data["xeno_desc"] = html_decode(xeno_desc)
 			data["profile_pic"] = html_decode(profile_pic)
-			data["nsfwprofile_pic"] = html_decode(nsfwprofile_pic)
 			data["xenoprofile_pic"] = html_decode(xenoprofile_pic)
 			data["med_record"] = html_decode(med_record)
 			data["gen_record"] = html_decode(gen_record)
@@ -438,13 +424,6 @@
 		return
 	var/client/current_client = CLIENT_FROM_VAR(usr)
 	var/mob/user = current_client.mob
-
-	if(action == "togglePreference" || action == "setRoleHudIcon" || action == "setFreeuseHudIcon")
-		if(!handle_sex_preferences_ui_action(user, action, params))
-			return FALSE
-		SStgui.update_uis(src)
-		SEND_SIGNAL(current_client, COMSIG_CLIENT_PREFERENCES_UIACTED)
-		return TRUE
 
 	if(handle_character_creator_accessory_action(action, user, params))
 		save_preferences()
@@ -707,15 +686,6 @@
 			var/list/leg_options = digitigrade_leg_options()
 			if(!(digitigrade_legs in leg_options))
 				digitigrade_legs = "Normal"
-			update_preview_icon()
-			save_preferences()
-			save_character()
-			save_keybinds()
-			SStgui.update_uis(src)
-			SEND_SIGNAL(current_client, COMSIG_CLIENT_PREFERENCES_UIACTED)
-			return TRUE
-		if("toggle_genital_size_controls")
-			use_genital_size_controls = !use_genital_size_controls
 			update_preview_icon()
 			save_preferences()
 			save_character()
@@ -1106,14 +1076,6 @@
 				new_record = ""
 			profile_pic = new_record
 
-		if("nsfwprofile_pic")
-			var/new_record = trim(html_encode(params["nsfwprofilePic"]), MAX_MESSAGE_LEN)
-			if(!new_record)
-				return
-			if(new_record == "!clear")
-				new_record = ""
-			nsfwprofile_pic = new_record
-
 		if("xenoprofile_pic")
 			var/new_record = trim(html_encode(params["xenoprofilePic"]), MAX_MESSAGE_LEN)
 			if(!new_record)
@@ -1146,12 +1108,6 @@
 			metadata_ooc_style = !metadata_ooc_style
 			sync_ooc_notes_to_current_mob()
 
-		if("xenogender")
-			var/new_xgender = text2num(params["newValue"])
-			if(!isnum(new_xgender))
-				return
-			new_xgender = round(new_xgender)
-			xenogender = new_xgender
 		if("xeno_edible_jelly_name")
 			var/newValue = params["newValue"]
 			newValue = reject_bad_name(newValue, TRUE)

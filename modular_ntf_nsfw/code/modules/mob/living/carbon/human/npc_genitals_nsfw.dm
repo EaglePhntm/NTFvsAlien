@@ -1,0 +1,22 @@
+// Restore the adult genital randomisation removed from the base NPC appearance setup.
+/mob/living/carbon/human/npc_characterise()
+	. = ..()
+	if(gender == MALE)
+		cock = "human"
+		cock_size = rand(1,7)
+		cock_color = body_color
+		testicles = "pair"
+		testicles_color = body_color
+		testicles_size = cock_size //proportional ig
+	else
+		boobs = "pair"
+		boobs_size = rand(1,8) //goes up to 19 but lets not go nuts
+		boobs_color = body_color
+		vagina = pick("human","gaping","hairy","extrahairy")
+		vagina_color = COLOR_PINK
+		if(vagina == "hairy" || vagina == "extrahairy")
+			vagina_color = get_render_hair_color()
+		ass = "pair"
+		ass_color = body_color
+		ass_size = boobs_size //proportions
+	update_icon()

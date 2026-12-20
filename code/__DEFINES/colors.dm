@@ -211,7 +211,6 @@
 #define COLOR_TOXIN_XENO_OZELOMELYN "#f1ddcf"
 #define COLOR_TOXIN_ZOMBIUM "#24bb63"
 #define COLOR_TOXIN_SATRAPINE "#cfb000"
-#define COLOR_TOXIN_APHROTOXIN "#fa06e6"
 
 /*
 Some defines to generalise colours used in lighting.

@@ -704,8 +704,6 @@
 		update_horns()
 	if((synth_antenna && synth_antenna != "None") || overlays_standing[ACCESSORY_ANTENNA_LAYER])
 		update_synth_antenna()
-	if(overlays_standing[GENITAL_LAYER])
-		update_genitals(FALSE)
 	if(w_uniform || overlays_standing[UNIFORM_LAYER])
 		update_inv_w_uniform(FALSE)
 	if(gloves || overlays_standing[GLOVES_LAYER])

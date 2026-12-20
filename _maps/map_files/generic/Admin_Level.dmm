@@ -9155,7 +9155,6 @@
 	},
 /area/centcom/valhalla)
 "mGl" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
 "mGE" = (
@@ -10709,7 +10708,6 @@
 /obj/machinery/light/mainship{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
 "oUK" = (
@@ -13386,7 +13384,6 @@
 	},
 /area/centcom/valhalla)
 "sMc" = (
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
 "sMi" = (
@@ -15125,7 +15122,6 @@
 	},
 /area/centcom/valhalla)
 "vtg" = (
-/obj/effect/decal/cleanable/blood/splatter/robotcum,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
 "vtm" = (

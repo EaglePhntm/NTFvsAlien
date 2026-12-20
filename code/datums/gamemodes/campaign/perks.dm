@@ -177,7 +177,7 @@ Needed both for a purchase list and effected list (if one perk impacts multiple 
 	req_desc = "Requires Melee specialisation."
 	ui_icon = "axe"
 	traits = list(TRAIT_AXE_EXPERT)
-	jobs_supported = list(SOM_SQUAD_MARINE, SOM_SQUAD_SLUT, SOM_SQUAD_VETERAN, SOM_SQUAD_LEADER, SOM_FIELD_COMMANDER)
+	jobs_supported = list(SOM_SQUAD_MARINE, SOM_SQUAD_VETERAN, SOM_SQUAD_LEADER, SOM_FIELD_COMMANDER)
 	unlock_cost = 450
 	prereq_perks = list(/datum/perk/skill_mod/melee/two)
 
@@ -192,7 +192,7 @@ Needed both for a purchase list and effected list (if one perk impacts multiple 
 	req_desc = "Requires Melee specialisation."
 	ui_icon = "sword"
 	traits = list(TRAIT_SWORD_EXPERT)
-	jobs_supported = list(SQUAD_MARINE, SQUAD_SLUT, VANGUARD, SQUAD_SPECIALIST, SQUAD_LEADER, FIELD_COMMANDER, SOM_SQUAD_MARINE, SOM_SQUAD_ENGINEER, SOM_SQUAD_VETERAN, SOM_SQUAD_LEADER, SOM_FIELD_COMMANDER)
+	jobs_supported = list(SQUAD_MARINE, VANGUARD, SQUAD_SPECIALIST, SQUAD_LEADER, FIELD_COMMANDER, SOM_SQUAD_MARINE, SOM_SQUAD_ENGINEER, SOM_SQUAD_VETERAN, SOM_SQUAD_LEADER, SOM_FIELD_COMMANDER)
 	unlock_cost = 450
 	prereq_perks = list(/datum/perk/skill_mod/melee/two)
 
@@ -225,18 +225,17 @@ Needed both for a purchase list and effected list (if one perk impacts multiple 
 	var/large_vehicle
 	var/mech
 	var/stamina
-	var/sex
 
 /datum/perk/skill_mod/New()
 	. = ..()
 
 /datum/perk/skill_mod/apply_perk(mob/living/carbon/owner)
 	owner.set_skills(owner.skills.modifyRating(unarmed, melee_weapons, combat, pistols, shotguns, rifles, smgs, heavy_weapons, smartgun, \
-	engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, sex))
+	engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina))
 
 /datum/perk/skill_mod/remove_perk(mob/living/carbon/owner)
 	owner.set_skills(owner.skills.modifyRating(-unarmed, -melee_weapons, -combat, -pistols, -shotguns, -rifles, -smgs, -heavy_weapons, -smartgun, \
-	-engineer, -construction, -leadership, -medical, -surgery, -pilot, -police, -powerloader, -large_vehicle, -mech, -stamina, -sex))
+	-engineer, -construction, -leadership, -medical, -surgery, -pilot, -police, -powerloader, -large_vehicle, -mech, -stamina))
 
 /datum/perk/skill_mod/unarmed
 	name = "Hand to hand expertise"
@@ -506,10 +505,3 @@ Needed both for a purchase list and effected list (if one perk impacts multiple 
 	pixel_x = 8
 	pixel_y = 32
 
-/datum/perk/skill_mod/sex
-	name = "Morale Upkeep Training"
-	desc = "Additional sex education, additional anatomy knowledge and advanced \"tactics\" implanted directly into the memory, along with additional sensory modifications allow for enchansed experience during sexual intercourse, both for you and your partner."
-	ui_icon = "stamina_1"
-	sex = 1
-	all_jobs = TRUE
-	unlock_cost = 300

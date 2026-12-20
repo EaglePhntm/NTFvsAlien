@@ -1,19 +1,19 @@
 #define SKILLSID "skills-[unarmed]-[melee_weapons]\
 -[combat]-[pistols]-[shotguns]-[rifles]-[smgs]-[heavy_weapons]-[smartgun]\
--[engineer]-[construction]-[leadership]-[medical]-[surgery]-[pilot]-[police]-[powerloader]-[large_vehicle]-[mech]-[stamina]-[sex]-[chemistry]"
+-[engineer]-[construction]-[leadership]-[medical]-[surgery]-[pilot]-[police]-[powerloader]-[large_vehicle]-[mech]-[stamina]-[chemistry]"
 
 #define SKILLSIDSRC(S) "skills-[S.unarmed]-[S.melee_weapons]\
 -[S.combat]-[S.pistols]-[S.shotguns]-[S.rifles]-[S.smgs]-[S.heavy_weapons]-[S.smartgun]\
--[S.engineer]-[S.construction]-[S.leadership]-[S.medical]-[S.surgery]-[S.pilot]-[S.police]-[S.powerloader]-[S.large_vehicle]-[S.mech]-[S.stamina]-[S.sex]-[S.chemistry]"
+-[S.engineer]-[S.construction]-[S.leadership]-[S.medical]-[S.surgery]-[S.pilot]-[S.police]-[S.powerloader]-[S.large_vehicle]-[S.mech]-[S.stamina]-[S.chemistry]"
 
 /proc/getSkills(unarmed = 0, melee_weapons = 0,\
 combat = 0, pistols = 0, shotguns = 0, rifles = 0, smgs = 0, heavy_weapons = 0, smartgun = 0,\
-engineer = 0, construction = 0, leadership = 0, medical = 0, surgery = 0, pilot = 0, police = 0, powerloader = 0, large_vehicle = 0, mech = 0, stamina = 0, sex = 0, chemistry = 0)
+engineer = 0, construction = 0, leadership = 0, medical = 0, surgery = 0, pilot = 0, police = 0, powerloader = 0, large_vehicle = 0, mech = 0, stamina = 0, chemistry = 0)
 	. = locate(SKILLSID)
 	if(!.)
 		. = new /datum/skills(unarmed, melee_weapons,\
 			combat, pistols, shotguns, rifles, smgs, heavy_weapons, smartgun,\
-			engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, sex, chemistry)
+			engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, chemistry)
 
 /proc/getSkillsType(skills_type = /datum/skills)
 	var/datum/skills/new_skill = skills_type
@@ -37,7 +37,6 @@ engineer = 0, construction = 0, leadership = 0, medical = 0, surgery = 0, pilot 
 	var/large_vehicle = initial(new_skill.large_vehicle)
 	var/stamina = initial(new_skill.stamina)
 	var/mech = initial(new_skill.mech)
-	var/sex = initial(new_skill.sex)
 	var/chemistry = initial(new_skill.chemistry)
 	. = locate(SKILLSID)
 	if(!.)
@@ -70,12 +69,11 @@ engineer = 0, construction = 0, leadership = 0, medical = 0, surgery = 0, pilot 
 	var/mech = SKILL_MECH_DEFAULT
 	///Effects stamina regen rate and regen delay
 	var/stamina = SKILL_STAMINA_DEFAULT
-	var/sex = SKILL_SEX_DEFAULT
 	var/chemistry = SKILL_CHEM_DEFAULT
 
 /datum/skills/New(unarmed, melee_weapons,\
 combat, pistols, shotguns, rifles, smgs, heavy_weapons, smartgun,\
-engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, sex, chemistry)
+engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, chemistry)
 	if(!isnull(unarmed))
 		src.unarmed = unarmed
 	if(!isnull(melee_weapons))
@@ -116,8 +114,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 		src.mech = mech
 	if(!isnull(stamina))
 		src.stamina = stamina
-	if(!isnull(sex))
-		src.sex = sex
 	if(!isnull(chemistry))
 		src.chemistry = chemistry
 	tag = SKILLSIDSRC(src)
@@ -125,7 +121,7 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 /// returns/gets a new skills datum with values changed according to the args passed
 /datum/skills/proc/modifyRating(unarmed, melee_weapons,\
 combat, pistols, shotguns, rifles, smgs, heavy_weapons, smartgun,\
-engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, sex, chemistry)
+engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, chemistry)
 	return getSkills(src.unarmed+unarmed,\
 	src.melee_weapons+melee_weapons,\
 	src.combat+combat,\
@@ -146,7 +142,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	src.large_vehicle+large_vehicle,\
 	src.mech+mech,\
 	src.stamina+stamina,\
-	src.sex+sex,\
 	src.chemistry+chemistry)
 
 /// acts as [/proc/modifyRating] but instead modifies all values rather than several specific ones
@@ -171,13 +166,12 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	src.large_vehicle+difference,\
 	src.mech+difference,\
 	src.stamina+difference,\
-	src.sex+difference,\
 	src.chemistry+difference)
 
 /// acts as [/proc/modifyRating] but sets the rating directly rather than modify it
 /datum/skills/proc/setRating(unarmed, melee_weapons,\
 combat, pistols, shotguns, rifles, smgs, heavy_weapons, smartgun,\
-engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, sex, chemistry)
+engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, chemistry)
 	return getSkills((isnull(unarmed) ? src.unarmed : unarmed),\
 		(isnull(melee_weapons) ? src.melee_weapons : melee_weapons),\
 		(isnull(combat) ? src.combat : combat),\
@@ -198,7 +192,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 		(isnull(large_vehicle) ? src.large_vehicle : large_vehicle),\
 		(isnull(mech) ? src.mech : mech),\
 		(isnull(stamina) ? src.stamina : stamina),\
-		(isnull(sex) ? src.sex : sex),\
 		(isnull(chemistry) ? src.chemistry : chemistry))
 
 /datum/skills/vv_edit_var(var_name, var_value)
@@ -240,7 +233,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 		SKILL_LARGE_VEHICLE = large_vehicle,
 		SKILL_MECH = mech,
 		SKILL_STAMINA = stamina,
-		SKILL_SEX = sex,
 		SKILL_CHEM = chemistry,
 	)
 
@@ -341,7 +333,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	leadership = SKILL_LEAD_BEGINNER
 	medical = SKILL_MEDICAL_COMPETENT
 	surgery = SKILL_SURGERY_PROFESSIONAL
-	sex = SKILL_SEX_TRAINED //Healslut
 	chemistry = SKILL_CHEM_TRAINED
 
 /datum/skills/combat_medic/crafty
@@ -357,8 +348,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	construction = SKILL_ENGINEER_METAL
 	stamina = SKILL_STAMINA_TRAINED
 	medical = SKILL_MEDICAL_EXPERT
-	sex = SKILL_SEX_EXPERT
-
 /datum/skills/combat_medic/special_forces
 	name = "Special Operations Medic"
 	construction = SKILL_CONSTRUCTION_METAL
@@ -373,8 +362,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	surgery = SKILL_SURGERY_EXPERT
 	melee_weapons = SKILL_MELEE_WEAK
 	chemistry = SKILL_CHEM_EXPERT
-	sex = SKILL_SEX_EXPERT
-
 /datum/skills/researcher
 	name = "Researcher"
 	unarmed = SKILL_UNARMED_WEAK
@@ -383,8 +370,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	surgery = SKILL_SURGERY_PROFESSIONAL
 	melee_weapons = SKILL_MELEE_WEAK
 	chemistry = SKILL_CHEM_EXPERT
-	sex = SKILL_SEX_EXPERT
-
 /datum/skills/cmo
 	name = "CMO"
 	unarmed = SKILL_UNARMED_WEAK
@@ -395,8 +380,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	melee_weapons = SKILL_MELEE_WEAK
 	police = SKILL_POLICE_MP
 	chemistry = SKILL_CHEM_EXPERT
-	sex = SKILL_SEX_MASTER
-
 /datum/skills/ai
 	name = "AI"
 	engineer = SKILL_ENGINEER_EXPERT
@@ -423,7 +406,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	police = SKILL_POLICE_MP
 	powerloader = SKILL_POWERLOADER_MASTER
 	chemistry = SKILL_CHEM_EXPERT
-	sex = SKILL_SEX_MASTER
 	large_vehicle = SKILL_LARGE_VEHICLE_EXPERIENCED
 
 /datum/skills/early_synthetic
@@ -440,7 +422,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	police = SKILL_POLICE_MP
 	powerloader = SKILL_POWERLOADER_MASTER
 	chemistry = SKILL_CHEM_EXPERT
-	sex = SKILL_SEX_MASTER
 	large_vehicle = SKILL_LARGE_VEHICLE_EXPERIENCED
 
 /datum/skills/combat_robot
@@ -519,8 +500,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	powerloader = SKILL_POWERLOADER_PRO
 	police = SKILL_POLICE_MP
 	smartgun = SKILL_SMART_TRAINED
-	sex = SKILL_SEX_TRAINED
-
 /datum/skills/pilot
 	name = PILOT_OFFICER
 	pilot = SKILL_PILOT_TRAINED
@@ -685,8 +664,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	surgery = SKILL_SURGERY_AMATEUR
 	powerloader = SKILL_POWERLOADER_PRO
 	police = SKILL_POLICE_MP
-	sex = SKILL_SEX_TRAINED
-
 /datum/skills/specialist
 	name = SQUAD_SPECIALIST
 	unarmed = SKILL_UNARMED_MASTER //Snake, remember some of the basics of CQC. They are trained to be like that specifically.
@@ -704,8 +681,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	surgery = SKILL_SURGERY_TRAINED
 	police = SKILL_POLICE_MP
 	smartgun = SKILL_SMART_TRAINED
-	sex = SKILL_SEX_TRAINED
-
 /datum/skills/champion //they are religious figures capable of leadership and healing.
 	name = "Cultist Champion"
 	unarmed = SKILL_UNARMED_TRAINED
@@ -725,10 +700,9 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	medical = SKILL_MEDICAL_NOVICE
 
 /datum/skills/specialist_vsdescort
-	name = "VSD Combat Escort" // Fucked up mix of slut and AC specialist skills.
+	name = "VSD Combat Escort" // VSD combat escort skill set.
 	melee_weapons = SKILL_MELEE_TRAINED //Katana LARP.
 	medical = SKILL_MEDICAL_PRACTICED // mildly trained at everything, but not enough to be a proper specialist.
-	sex = SKILL_SEX_TRAINED // Healslut/Corporate fuckdoll.
 
 /datum/skills/specialist/pmc
 	name = "AC Specialist"
@@ -846,7 +820,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	large_vehicle = SKILL_LARGE_VEHICLE_VETERAN
 	mech = SKILL_MECH_TRAINED
 	chemistry = SKILL_CHEM_EXPERT
-	sex = SKILL_SEX_MASTER // I mean, they have max in everything, might as well, right?
 
 /* Deathsquad */
 /datum/skills/deathsquad
@@ -982,7 +955,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	rifles = SKILL_RIFLES_TRAINED
 	shotguns = SKILL_SHOTGUNS_TRAINED
 	heavy_weapons = SKILL_HEAVY_WEAPONS_TRAINED
-	sex = SKILL_SEX_MASTER // Grey Alien with a 'probing' gimmick? Uh, yeah, they'll probe you in more than one way.
 
 /datum/skills/skeleton
 	name = "Skeleton"
@@ -1040,39 +1012,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	medical = SKILL_MEDICAL_PRACTICED
 	surgery = SKILL_SURGERY_TRAINED
 
-//ERP Pranksters
-/datum/skills/prankster
-	name = "ERP Prankster"
-	unarmed = SKILL_UNARMED_TRAINED
-	melee_weapons = SKILL_MELEE_TRAINED
-	combat = SKILL_COMBAT_TRAINED
-	pistols = SKILL_PISTOLS_TRAINED
-	shotguns = SKILL_SHOTGUNS_TRAINED
-	rifles = SKILL_RIFLES_TRAINED
-	smgs = SKILL_SMGS_TRAINED
-	heavy_weapons = SKILL_HEAVY_WEAPONS_DEFAULT
-	smartgun = SKILL_SMART_DEFAULT
-	sex = SKILL_SEX_TRAINED // You know, 'cause it's got ERP in the name?
-
-/datum/skills/prankster/boobookisser
-	name = "ERP Boo-boo Kisser"
-	medical = SKILL_MEDICAL_PRACTICED
-	surgery = SKILL_SURGERY_TRAINED
-	chemistry = SKILL_CHEM_EXPERT //prank require chemistry
-	sex = SKILL_SEX_TRAINED // See datum/skills/prankster
-
-/datum/skills/prankster/piethrower
-	name = "ERP Pie thrower"
-	heavy_weapons = SKILL_HEAVY_WEAPONS_TRAINED
-	sex = SKILL_SEX_TRAINED // See datum/skills/prankster
-
-/datum/skills/prankster/masterprankster
-	name = "ERP Master Prankster"
-	construction = SKILL_CONSTRUCTION_PLASTEEL
-	engineer = SKILL_ENGINEER_PLASTEEL
-	leadership = SKILL_LEAD_EXPERT
-	sex = SKILL_SEX_TRAINED // See datum/skills/prankster
-
 /datum/skills/doctor/ripperdoc
 	unarmed = SKILL_UNARMED_WEAK
 	combat = SKILL_COMBAT_UNTRAINED
@@ -1082,4 +1021,3 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	chemistry = SKILL_CHEM_EXPERT
 	construction = SKILL_CONSTRUCTION_METAL
 	engineer = SKILL_ENGINEER_ENGI
-	sex = SKILL_SEX_TRAINED // If they're good at messing with the guts inside and outside of you, they shouldn't have any issues with messing with them in other ways.

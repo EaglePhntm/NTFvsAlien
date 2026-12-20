@@ -16,6 +16,7 @@
 // END_PREFERENCES
 // BEGIN_INCLUDE
 #include "__odlint.dm"
+#include "modular_ntf_nsfw\config.dm"
 #include "_maps\_basemap.dm"
 #include "_ntf_modular\include.dm"
 #include "code\__byond_version_compat.dm"
@@ -575,7 +576,6 @@
 #include "code\datums\emergency_calls\colonists.dm"
 #include "code\datums\emergency_calls\deathsquad.dm"
 #include "code\datums\emergency_calls\emergency_call.dm"
-#include "code\datums\emergency_calls\erp.dm"
 #include "code\datums\emergency_calls\freelancers.dm"
 #include "code\datums\emergency_calls\icc.dm"
 #include "code\datums\emergency_calls\imperium.dm"
@@ -716,7 +716,6 @@
 #include "code\datums\jobs\squads.dm"
 #include "code\datums\jobs\job\clf.dm"
 #include "code\datums\jobs\job\deathsquad.dm"
-#include "code\datums\jobs\job\erp.dm"
 #include "code\datums\jobs\job\fallen.dm"
 #include "code\datums\jobs\job\freelancers.dm"
 #include "code\datums\jobs\job\icc.dm"
@@ -784,7 +783,6 @@
 #include "code\datums\outfits\campaign_asset.dm"
 #include "code\datums\outfits\clf.dm"
 #include "code\datums\outfits\deathsquad.dm"
-#include "code\datums\outfits\erp.dm"
 #include "code\datums\outfits\freelancers.dm"
 #include "code\datums\outfits\icc.dm"
 #include "code\datums\outfits\imperium.dm"
@@ -1729,7 +1727,6 @@
 #include "code\modules\clothing\suits\wiz_robe.dm"
 #include "code\modules\clothing\under\color.dm"
 #include "code\modules\clothing\under\gimmick.dm"
-#include "code\modules\clothing\under\lewdclothes.dm"
 #include "code\modules\clothing\under\marine_uniform.dm"
 #include "code\modules\clothing\under\miscellaneous.dm"
 #include "code\modules\clothing\under\shorts.dm"
@@ -2626,4 +2623,7 @@
 #include "modular_RUtgmc\include.dm"
 #include "modular_skyrat\include.dm"
 #include "ntf_modular\include.dm"
+#ifdef NTF_NSFW
+#include "modular_ntf_nsfw\include.dm"
+#endif
 // END_INCLUDE

@@ -54,7 +54,7 @@
 	required = 3
 	unique_types = FALSE
 	point_reward = 600
-	target_types = list(/obj/item/research_resource/xeno, /obj/item/research_resource/xenocum)
+	target_types = list(/obj/item/research_resource/xeno)
 
 /datum/rnd_experiment/typed/mech_parts
 	id = "scan_mech_parts"

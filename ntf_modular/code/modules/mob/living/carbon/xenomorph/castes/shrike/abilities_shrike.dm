@@ -7,7 +7,6 @@
 GLOBAL_LIST_INIT(acid_well_type_images_list, list(
 	/obj/structure/xeno/acidwell = image('icons/Xeno/acid_well.dmi', icon_state = "5"),
 	/obj/structure/xeno/acidwell/neuro = image('ntf_modular/icons/Xeno/neuro_well.dmi', icon_state = "5"),
-	/obj/structure/xeno/acidwell/aphro = image('ntf_modular/icons/Xeno/aphro_well.dmi', icon_state = "5"),
 ))
 
 /datum/action/ability/xeno_action/place_acidwell/alternate_action_activate()

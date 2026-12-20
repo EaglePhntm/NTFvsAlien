@@ -129,40 +129,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/quad_eyes_offset = 0
 	var/quad_eyes_offset_width = 1
 
-	/// Genitalia overlay system
-	var/genitalia_ass = null
-	var/genitalia_ass_size = 2
-	var/genitalia_ass_color = "#FFFFFF"
-	var/list/genitalia_ass_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_boobs = null
-	var/genitalia_boobs_size = 3
-	var/genitalia_boobs_color = "#FFFFFF"
-	var/genitalia_boobs_color_secondary = "#d98fa3"
-	var/list/genitalia_boobs_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_cock = null
-	var/genitalia_cock_size = 3
-	var/genitalia_cock_storage = null
-	var/genitalia_cock_state = COCK_STATE_FLACCID
-	var/genitalia_cock_color = "#FFFFFF"
-	var/genitalia_cock_color_secondary = "#d98fa3"
-	var/list/genitalia_cock_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_vagina = null
-	var/genitalia_vagina_color = "#FFFFFF"
-	var/list/genitalia_vagina_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_belly = null
-	var/genitalia_belly_size = 0
-	var/genitalia_belly_color = "#FFFFFF"
-	var/list/genitalia_belly_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_testicles = null
-	var/genitalia_testicles_size = 2
-	var/genitalia_testicles_color = "#FFFFFF"
-	var/genitalia_testicles_color_secondary = "#d98fa3"
-	var/list/genitalia_testicles_emissive = list(FALSE, FALSE, FALSE)
-
 	//Species specific
 	var/moth_wings = "Plain"
 	var/allow_mismatched_parts = FALSE
-	var/use_genital_size_controls = FALSE
 	var/allow_emissives = FALSE
 
 	// Universal body part system
@@ -230,12 +199,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/gen_record = ""
 	var/exploit_record = ""
 	var/profile_pic = ""
-	var/nsfwprofile_pic = ""
 	var/xenoprofile_pic = ""
-	var/xenogender = 1
-	var/sex_pref_flags = SEXPREF_ALL
-	var/sex_pref_role_hud_icon = "None"
-	var/sex_pref_freeuse_hud_icon = "None"
 
 	var/list/exp = list()
 	var/list/menuoptions = list()

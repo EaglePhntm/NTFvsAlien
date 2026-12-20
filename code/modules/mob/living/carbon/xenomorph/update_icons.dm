@@ -41,7 +41,6 @@
 				icon_state = "[xeno_caste.caste_name][is_a_rouny ? " rouny" : ""] Walking"
 		update_fire() //the fire overlay depends on the xeno's stance, so we must update it.
 	update_wounds()
-	INVOKE_ASYNC(src, PROC_REF(update_xeno_gender))
 	update_snowflake_overlays()
 
 	hud_set_sunder()
@@ -192,18 +191,6 @@
 	icon = 'icons/Xeno/saddles/runnersaddle.dmi' //this should probally be something more generic if saddles r ever added to anything other than rounies
 	///The xeno this overlay belongs to
 	var/mob/living/carbon/xenomorph/owner
-
-/atom/movable/vis_obj/xeno_wounds/genital_overlay
-	layer = ABOVE_MOB_LAYER
-	icon = null
-	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_ID|VIS_INHERIT_PLANE|VIS_INHERIT_LAYER
-	var/mob/living/carbon/xenomorph/owner
-
-/atom/movable/vis_obj/xeno_wounds/genital_overlay/Initialize(mapload, new_owner)
-	owner = new_owner
-	if(!owner)
-		return INITIALIZE_HINT_QDEL
-	return ..()
 
 /atom/movable/vis_obj/xeno_wounds
 	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_ID|VIS_INHERIT_PLANE

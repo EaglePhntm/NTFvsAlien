@@ -219,9 +219,7 @@
 /datum/job/moraleofficer/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"\nYou are a 'Morale Officer' fancy name for a free-use whore hired by a corporation to keep employees in check,
-	do your job and try not to 'stain' the ship too much. You can alternatively give psychological consulting in other ways
-	aswell, you are somewhat qualified for post apoc standards. While you are not meant to fight, you can deploy for more effective morale support."}
+	. += {"\nYou are a 'Morale Officer', tasked with keeping the crew in good spirits and providing psychological support. While you are not meant to fight, you can deploy for more effective morale support."}
 /datum/job/terragov/offduty
 	title = "Off Duty"
 	paygrade = "C"

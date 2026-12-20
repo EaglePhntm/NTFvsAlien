@@ -2,7 +2,6 @@ import { Button, Flex, Section, Tabs } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
-import { SexPrefsContent } from '../SexPrefs';
 import { BackgroundInformation } from './BackgroundInformation';
 import { CharacterCustomization } from './CharacterCustomization';
 import { DrawOrder } from './DrawOrder';
@@ -49,9 +48,6 @@ export const PlayerPreferences = (props) => {
       break;
     case 8:
       CurrentTab = DrawOrder;
-      break;
-    case 9:
-      CurrentTab = SexPrefsContent;
       break;
     default:
   }
@@ -148,12 +144,6 @@ const NavigationSelector = (props) => {
         onClick={() => act('tab_change', { tabIndex: 8 })}
       >
         Draw Order
-      </Tabs.Tab>
-      <Tabs.Tab
-        selected={tabIndex === 9}
-        onClick={() => act('tab_change', { tabIndex: 9 })}
-      >
-        Sex Preferences
       </Tabs.Tab>
     </Tabs>
   );

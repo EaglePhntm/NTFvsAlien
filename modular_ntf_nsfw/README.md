@@ -1,0 +1,228 @@
+# NTF adult content module
+
+This directory is the opt-in home for the adult/NSFW content that used to be
+mixed into the NTF codebase. The default build and the base TGUI do not compile
+or load anything from this directory.
+
+The module exists so that the normal, non-adult game can be built, merged with
+upstream TGMC, and reviewed without the adult systems in the tree's compile
+path.
+
+The scope boundary is deliberate: only fully pornographic or fetishistic NTF
+additions belong here. Ordinary profanity, generic xenomorph reproductive
+language, and merely suggestive upstream TGMC item flavour stay in the base.
+The upstream rabbit-ears description for example was intentionally restored to
+the base.
+
+## Enabling and disabling
+
+The master switch is in [`config.dm`](config.dm):
+
+```dm
+// #define NTF_NSFW
+```
+
+1. Uncomment `#define NTF_NSFW` to enable the module, or comment it out to
+   disable it. The committed default is **disabled**.
+2. If the module's TGUI sources changed, rebuild the module TGUI bundle (see
+   below). A prebuilt bundle is kept under `modular_ntf_nsfw/tgui/public/` so
+   normal use does not require a node build.
+3. Recompile `tgmc.dme`.
+
+When the define is off, `tgmc.dme` does not include `modular_ntf_nsfw/include.dm`
+at all. The game runtime therefore does not define or call any module type, and
+the base build must continue to compile with no module present.
+
+## Building
+
+The base TGUI and the module TGUI are separate builds.
+
+Base TGUI (ordinary non-adult interfaces):
+
+```powershell
+cd tgui
+node .yarn/releases/yarn-4.9.1.cjs tgui:build
+```
+
+Module TGUI (adds the adult interfaces, the adult chat filter, and the adult
+job-name overlay):
+
+```powershell
+node modular_ntf_nsfw/tgui/build.cjs
+```
+
+The module build copies `modular_ntf_nsfw/tgui/interfaces/*.tsx`,
+`modular_ntf_nsfw/tgui/overrides/PlayerPreferences/JobPreferences.tsx`, and
+`modular_ntf_nsfw/tgui/panel/chat/constants.ts` into the normal TGUI source
+folders for the duration of the build, builds into
+`modular_ntf_nsfw/tgui/public/`, and then restores the base files. The resulting
+bundles are served through module-side `/datum/asset/simple/tgui` and
+`/datum/asset/simple/tgui_panel` overrides, so the base asset cache can never
+serve the adult bundle.
+
+The module build relies on the generic `TGUI_OUTPUT_DIR` and `TGUI_CACHE_DIR`
+environment support in `tgui/rspack.config.cjs`. It uses a separate Rspack cache
+directory and removes it before each build so an old base bundle cannot leak
+into the module bundle.
+
+`modular_ntf_nsfw/include.dm` is kept in a stable order:
+
+1. `code/_DEFINES/sexcon_defines_core.dm`
+2. `code/_DEFINES/nsfw_defines.dm`
+3. `code/_DEFINES/nsfw_types.dm`
+4. `code/_DEFINES/sexcon_defines.dm`
+5. every other module `.dm` file
+
+If files are added or removed, update that include file in the same order. The
+module type extensions depend on the first four define files being processed
+before the rest of the module.
+
+DM compile check:
+
+```powershell
+& 'C:\Program Files\BYOND\bin\dm.exe' tgmc.dme
+```
+
+The normal `BUILD.cmd` path also works; it uses the base TGUI build and the base
+DM include. The module TGUI build must still be run separately when module TGUI
+sources change (or the prebuilt bundle in the module is already up to date).
+
+## What lives in the module
+
+- The adult-only jobs (`Squad Slut`, `SOM Squad Slut`, `Cult Offering`/CLF
+  breeder, and `Stripper Colonist`), their outfits, spawn landmarks, per-mode
+  availability, faction job-title lists, and the adult job-name JobPreferences
+  overlay.
+- The sex skill data and job-spawn skill restoration, including the Show Skills
+  list, the sex skill on copied skills, and the adult campaign perk
+  (`Morale Upkeep Training`).
+- Adult flavour text restored from the original base definitions: liaison and
+  synthetic job descriptions, CLF/messiah/liaison spawn messages, colony
+  survival announcements, the Morale Officer line, the hive-target stim text,
+  and the Resurgentis/combat-robot species lore.
+- Adult character data, genitals, the NPC genital randomiser, human adult body
+  overlays, the NSFW profile-picture data/display, and the xeno genital overlay
+  and gender selection.
+- The adult reagent examine text and xeno-reagent HUD icons, aphrotoxin smoke
+  inhalation/contact effects, and the aphrotoxin entry in the chemical booster.
+- The adult mountable medical-dispenser behavior (sex-boost healing, thrust
+  animation, arousal feedback, and the original adult description and sounds).
+- Adult xeno aphrotoxin integration, including the boiler glob lists and
+  abilities, defiler reagents/particles/smoke, spitter gas selection, baneling
+  smoke selection, trap gas handling, panther/xenohybrid reagent selection,
+  acid wells and their shrike image list, and the adult ammo/spit type lists.
+- Latching and advanced facehugger behaviour, adult facehugger attachment and
+  impregnation logic, the adult aphrotoxin facehugger caste/xeno/AI, the latching
+  xeno facehugger defaults, carrier/maw/AI spawner selection entries, and the
+  related xeno actions and global type lists.
+- The former ERP "Pranksters" emergency-response event, its jobs, outfits, gear,
+  radio key, skills, and supplies.
+- Adult clothing, fetish/BDSM clothing, underwear items, hypnogoggles, the
+  Aphrodite armor, adult furniture, decals, posters, and adult research samples.
+- Aphrotoxin chemistry, smoke, ammo types, grenades, artillery shells, storage
+  items, and adult xeno gas glob definitions.
+- Adult emotes, species sound lists, adult speech/love spans, and the ERP chat
+  filter.
+- The adult TGUI interfaces (`MobInteraction`, `GenitalMenu`, `SexPrefs`), the
+  JobPreferences overlay, and the module panel constant overlay for the adult
+  chat filter.
+- Dedicated adult icon and audio assets moved out of the base asset folders.
+
+The base keeps the ordinary mechanics that those systems use: the shared radio
+and faction framework, the shared clothing/underwear slot system, the generic
+facehugger and xeno gameplay code, and the upstream TGMC content. The module
+restores adult behaviour with same-type var blocks, same-type proc overrides,
+`..()` calls, and module-side runtime list initialization; it does not require
+calls from base code into the module.
+
+Neutral radio/faction names (`Pranksters`) and the shared "erp" job-icon key
+remain in the base so the optional ERP event can use the ordinary radio and
+minimap systems. They are not adult-only mechanics. The two adult job spawn
+markers (`squadslut` and `clf/breeder`) remain in base maps as neutral,
+job-less map placeholders so the base maps stay valid; the module attaches the
+adult jobs to them. The base server name in `config/config.txt` is operator
+configuration, not game code; change it as well if the server itself should not
+advertise adult content.
+
+## Content boundary and known gaps
+
+This pass moves the adult mechanics and content into the module, but it does
+not attempt to split every shared sprite sheet or re-author every map and UI
+integration. The remaining differences are:
+
+- Some dedicated adult icon and audio files were moved into this directory. Some
+  adult sprite states still live in shared DMI files (for example, shared
+  underwear, body, xeno, and HUD sheets) because those files are also used by
+  ordinary base content. There are no base code references to the removed adult
+  types, but unused states may still exist in shared sheets.
+- Map spawns of the removed adult items/decals were cleaned out of the base maps.
+  The module does not currently re-add those map spawns, so adult map decoration
+  is absent in both modes unless a map is edited again.
+- Ordinary and fashion underwear that is not explicitly fetish content stays in
+  the base wardrobe. The explicitly fetish/BDSM items were moved. Upstream TGMC
+  joke items (for example the `sexy-clown`/`sexy-mime` outfits and the "Pussy
+  Wagon" janicart), the rabbit-ears description, and ordinary swearing were left
+  alone because they are upstream content or general profanity, not NTF
+  adult-only mechanics.
+- The original character-creator genital rows, naked/aroused preview modes, and
+  the Sex Preferences tab are not present in the base PlayerPreferences UI. The
+  module provides the standalone in-game Genital Menu and Sex Preferences
+  interfaces, plus the saved adult character data and overlays, but those
+  character-setup widgets were not re-created as a module TGUI overlay.
+- The NSFW profile-picture input field is not re-created in the module UI. Its
+  saved data variable and its examine display are restored.
+- Adult item acquisition paths are not fully re-added. The original base
+  vending, belt, loadout, and campaign compatibility lists that mentioned the
+  moved adult items were cleaned out with the items; the module types and adult
+  job outfits exist, but those vendor/loadout compatibility entries have not
+  been moved into module hooks yet.
+- Generic skill-edit helpers in the base no longer take the adult sex argument.
+  The module restores job sex skill values, skill copying, the Show Skills
+  listing, and the adult campaign sex perk, but generic base skill-modifier
+  helpers do not treat sex as an editable skill.
+
+The core adult gameplay content is present in the module, and the base compiles
+and runs with the module disabled. The gaps above are integration work rather
+than hidden adult definitions in the base.
+
+## Upstream notes
+
+- Keep `NTF_NSFW` commented out in the default branch.
+- The base-side changes are removals of adult-only definitions and explicit
+  flavour, neutral `Pranksters` radio/faction naming, neutral job-spawn
+  placeholders, and the generic TGUI output/cache environment support. The base
+  does not call into a module proc.
+- The module folder can be excluded from an upstream TGMC branch. If it is
+  excluded, also remove the `modular_ntf_nsfw/config.dm` include and the guarded
+  module include at the end of `tgmc.dme`, and drop the module build script and
+  module README section. The remaining base diff is then the non-adult cleanup.
+- The base TGUI PlayerPreferences UI no longer contains adult genital rows or
+  adult-only tabs. The module bundle includes the adult standalone interfaces,
+  the adult job-name JobPreferences overlay, and the chat filter overlay.
+- The base and module compile with `NTF_NSFW` off and on respectively. The
+  module's `include.dm`, DM sources, and TGUI bundle are the only things needed
+  for the adult variant.
+
+## Quick verification checklist
+
+From the repository root:
+
+```powershell
+# Base: default, NTF_NSFW commented out
+& 'C:\Program Files\BYOND\bin\dm.exe' tgmc.dme
+
+# Module: uncomment #define NTF_NSFW in config.dm, then
+& 'C:\Program Files\BYOND\bin\dm.exe' tgmc.dme
+
+# Base TGUI
+cd tgui
+node .yarn/releases/yarn-4.9.1.cjs tgui:build
+
+# Module TGUI
+cd ..
+node modular_ntf_nsfw/tgui/build.cjs
+```
+
+Expected result: both DM builds finish with zero errors, and both TGUI builds
+produce their bundles without leaving the copied adult TSX files in the base
+source tree.

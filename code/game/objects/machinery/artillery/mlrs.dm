@@ -23,7 +23,6 @@
 		/obj/item/mortal_shell/rocket/mlrs/gas,
 		/obj/item/mortal_shell/rocket/mlrs/incendiary,
 		/obj/item/mortal_shell/rocket/mlrs/cloak,
-		/obj/item/mortal_shell/rocket/mlrs/aphro,
 		/obj/item/mortal_shell/rocket/mlrs/neuro,
 		/obj/item/mortal_shell/rocket/mlrs/sleep,
 		/obj/item/mortal_shell/rocket/mlrs/minelayer,

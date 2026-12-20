@@ -134,14 +134,6 @@ EXPLOSIVES
 	)
 	cost = 400
 
-/datum/supply_packs/explosives/explosives_aphrotoxin
-	name = "NT-2 Aphrotoxin gas grenade box"
-	notes = "Contains 25 grenades"
-	contains = list(
-		/obj/item/storage/box/visual/grenade/aphrotoxin,
-	)
-	cost = 250
-
 /datum/supply_packs/explosives/explosives_metalfoam
 	name = "Metal-Foam Grenade box"
 	notes = "Contains 25 grenades"

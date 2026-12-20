@@ -48,18 +48,6 @@
 		/obj/item/restraints/handcuffs = 1
 	)
 
-/datum/outfit/job/survivor/stripper
-	name = "Stripper Colonist"
-	jobtype = /datum/job/survivor/stripper
-
-	w_uniform = /obj/item/clothing/under/lewd/stripper
-	shoes = /obj/item/clothing/shoes/high_heels/red
-	back =  /obj/item/storage/backpack/satchel
-	head = /obj/item/clothing/head/bunny_ears
-	backpack_contents = list(
-		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
-	)
-
 /datum/outfit/job/survivor/maid
 	name = "Maid Colonist"
 	jobtype = /datum/job/survivor/maid

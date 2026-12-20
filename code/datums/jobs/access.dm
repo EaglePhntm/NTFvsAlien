@@ -368,7 +368,6 @@
 		if("FRE4")
 			. = size ? "FRE" : "Freelancer Leader"
 		if("CLTO")
-			. = size ? "CLTO" : "Cult Offering"
 		if("CLT")
 			. = size ? "CLT" : "Cultist"
 		if("CLTM")

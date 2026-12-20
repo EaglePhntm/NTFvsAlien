@@ -1,7 +1,7 @@
 /mob/living/carbon/xenomorph/facehugger
 	caste_base_type = /datum/xeno_caste/facehugger
 	name = "Facehugger"
-	desc = "This one looks much more active than its fellows. It has some sort of weird alien genital and a strong boney tail."
+	desc = "This one looks much more active than its fellows. It has a strong boney tail."
 	icon = 'modular_RUtgmc/icons/Xeno/castes/facehugger.dmi'
 	icon_state = "Facehugger Walking"
 	speak_emote = list("chitters")
@@ -27,7 +27,7 @@
 
 	bubble_icon = "alien"
 	speaking_noise = SFX_LARVA_TALK
-	var/obj/item/clothing/mask/facehugger/latching/hugger_type = /obj/item/clothing/mask/facehugger/latching
+	var/obj/item/clothing/mask/facehugger/hugger_type = /obj/item/clothing/mask/facehugger
 	var/hug_range = 4
 	var/filtercolor
 	var/obj/item/clothing/mask/facehugger/mask
@@ -43,8 +43,6 @@
 		LAZYOR(GLOB.ssd_living_mobs, src)
 	if(hive.color)
 		color = hive.color
-	if(hugger_type.filter_color)
-		set_filtercolor(hugger_type.filter_color)
 
 /mob/living/carbon/xenomorph/facehugger/proc/set_filtercolor(color)
 	filtercolor = color
@@ -103,13 +101,13 @@
 //strains
 /mob/living/carbon/xenomorph/facehugger/larval
 	name = "Larval Facehugger"
-	hugger_type = /obj/item/clothing/mask/facehugger/latching
+	hugger_type = /obj/item/clothing/mask/facehugger
 	hug_range = 4
 
 /mob/living/carbon/xenomorph/facehugger/combat/slash
 	caste_base_type = /datum/xeno_caste/facehugger/slash
 	name = "Clawed Facehugger"
-	hugger_type = /obj/item/clothing/mask/facehugger/latching/clawer
+	hugger_type = /obj/item/clothing/mask/facehugger/combat/slash
 	hug_range = 5
 
 /mob/living/carbon/xenomorph/facehugger/combat/slash/special_pounce(mob/living/carbon/human/host)
@@ -136,7 +134,7 @@
 /mob/living/carbon/xenomorph/facehugger/chemical/neurotoxin
 	caste_base_type = /datum/xeno_caste/facehugger/neuro
 	name = "Neurotoxin Facehugger"
-	hugger_type = /obj/item/clothing/mask/facehugger/latching/chemical/neuro
+	hugger_type = /obj/item/clothing/mask/facehugger/combat/chem_injector/neuro
 	hug_range = 4
 	injected_chemical_type = /datum/reagent/toxin/xeno_neurotoxin
 	amount_injected = 12
@@ -149,24 +147,17 @@
 	damage += basedamage/20 //damage that would put target over 50 staminaloss is reduced by a factor of 20
 	host.apply_damage(damage, STAMINA, BODY_ZONE_HEAD, updating_health = TRUE) //This should prevent sprinting
 
-/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin
-	caste_base_type = /datum/xeno_caste/facehugger/aphro
-	name = "Aphrotoxin Facehugger"
-	hugger_type = /obj/item/clothing/mask/facehugger/latching/chemical/aphrotox
-	hug_range = 4
-	injected_chemical_type = /datum/reagent/toxin/xeno_aphrotoxin
-
 /mob/living/carbon/xenomorph/facehugger/chemical/ozelomelyn
 	caste_base_type = /datum/xeno_caste/facehugger/ozelomelyn
 	name = "Ozelomelyn Facehugger"
-	hugger_type = /obj/item/clothing/mask/facehugger/latching/chemical/ozelomelyn
+	hugger_type = /obj/item/clothing/mask/facehugger/combat/chem_injector/ozelomelyn
 	hug_range = 4
 	injected_chemical_type = /datum/reagent/toxin/xeno_ozelomelyn
 
 /mob/living/carbon/xenomorph/facehugger/combat/acid
 	caste_base_type = /datum/xeno_caste/facehugger/acid
 	name = "Acid Facehugger"
-	hugger_type = /obj/item/clothing/mask/facehugger/latching/chemical/acid
+	hugger_type = /obj/item/clothing/mask/facehugger/combat/acid
 	hug_range = 3
 
 /mob/living/carbon/xenomorph/facehugger/combat/acid/special_pounce(mob/living/carbon/human/host)
@@ -184,7 +175,7 @@
 /mob/living/carbon/xenomorph/facehugger/combat/resin
 	caste_base_type = /datum/xeno_caste/facehugger/resin
 	name = "Resin Facehugger"
-	hugger_type = /obj/item/clothing/mask/facehugger/latching/chemical/resin
+	hugger_type = /obj/item/clothing/mask/facehugger/combat/resin
 	hug_range = 3
 
 /mob/living/carbon/xenomorph/facehugger/combat/resin/special_pounce(mob/living/carbon/human/host)

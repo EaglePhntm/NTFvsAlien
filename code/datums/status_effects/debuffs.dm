@@ -31,9 +31,9 @@
 			beno.unbuckle_all_mobs(TRUE)
 			beno.ParalyzeNoChain(3 SECONDS)
 		if(beno.eaten_mob)
-			var/datum/action/ability/activable/xeno/devour/devussy = locate() in beno.actions
-			if(devussy)
-				devussy.release_haul(FALSE)
+			var/datum/action/ability/activable/xeno/devour/devour_action = locate() in beno.actions
+			if(devour_action)
+				devour_action.release_haul(FALSE)
 				beno.ParalyzeNoChain(3 SECONDS)
 
 
@@ -174,9 +174,7 @@
 		healing += (4 * BASE_HEAL_RATE)
 	if((locate(/obj/alien/weeds/resting) in owner.loc)) // So comfortable!!
 		healing += (8 * BASE_HEAL_RATE)
-	if((locate(/obj/structure/bed/nest/advanced) in owner.loc)) // Can be comfortable?
 		healing += (2 * BASE_HEAL_RATE)
-	if((locate(/obj/structure/bed/nest/advanced/special) in owner.loc)) // Much much nicer
 		healing += (4 * BASE_HEAL_RATE)
 	if((locate(/obj/structure/bed/nest) in owner.loc)) // Nest that doesn't fuck you while you sleep
 		healing += (6 * BASE_HEAL_RATE)

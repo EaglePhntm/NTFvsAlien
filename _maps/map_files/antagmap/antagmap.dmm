@@ -525,35 +525,35 @@
 "aGH" = (
 /obj/structure/table/urban/shiny_brown,
 /obj/item/clothing/mask/cigarette/bica{
-	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	list_reagents = list(/datum/reagent/water = 10);
 	desc = "Red tipped. Has a pink heart stamped into the filter.";
 	name = "raspberry flavored cigarette";
 	pixel_x = 7;
 	pixel_y = 8
 	},
 /obj/item/clothing/mask/cigarette/bica{
-	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	list_reagents = list(/datum/reagent/water = 10);
 	desc = "Red tipped. Has a pink heart stamped into the filter.";
 	name = "raspberry flavored cigarette";
 	pixel_x = -4;
 	pixel_y = 7
 	},
 /obj/item/clothing/mask/cigarette/bica{
-	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	list_reagents = list(/datum/reagent/water = 10);
 	desc = "Red tipped. Has a pink heart stamped into the filter.";
 	name = "raspberry flavored cigarette";
 	pixel_x = -6;
 	pixel_y = 11
 	},
 /obj/item/clothing/mask/cigarette/bica{
-	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	list_reagents = list(/datum/reagent/water = 10);
 	desc = "Red tipped. Has a pink heart stamped into the filter.";
 	name = "raspberry flavored cigarette";
 	pixel_x = 5;
 	pixel_y = 12
 	},
 /obj/item/clothing/mask/cigarette/bica{
-	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	list_reagents = list(/datum/reagent/water = 10);
 	desc = "Red tipped. Has a pink heart stamped into the filter.";
 	name = "raspberry flavored cigarette";
 	pixel_x = -4;
@@ -1997,7 +1997,7 @@
 /obj/item/trash/snack_bowl{
 	pixel_y = 8;
 	name = "flower bowl";
-	desc = "A basin usually filled with Aphrotoxin to soak and taint flowers in. Looks like it needs refilling, but that's not your job."
+	desc = "A basin usually filled with water to soak flowers in. Looks like it needs refilling, but that's not your job."
 	},
 /obj/machinery/light{
 	dir = 8
@@ -2007,8 +2007,8 @@
 	pixel_y = 9;
 	pixel_x = -1;
 	name = "sinful poppy";
-	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
-	desc = "Long-used as a symbol of rest, peace, and death. This one has been soaking in a bowl of Aphrotoxin";
+	list_reagents = list(/datum/reagent/water = 10);
+	desc = "Long-used as a symbol of rest, peace, and death. This one has been soaking in a bowl of water";
 	layer = 4
 	},
 /turf/open/floor/wood,
@@ -2141,7 +2141,6 @@
 /obj/item/bedsheet/brown,
 /obj/effect/landmark/start/job/survivor,
 /obj/effect/landmark/start/latejoinsurvivor,
-/obj/item/clothing/under/lewd/panties,
 /obj/structure/bed/bedroll,
 /turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
@@ -2354,7 +2353,6 @@
 	dir = 10
 	},
 /obj/structure/closet/cabinet,
-/obj/item/storage/pill_bottle/aphrotoxin,
 /turf/open/floor/wood/fancy,
 /area/antag_ship/clf_base/real/reedroom)
 "cSM" = (
@@ -4004,9 +4002,6 @@
 /area/antag_ship/icc/commcenter)
 "flX" = (
 /obj/structure/table/urban/shiny_black,
-/obj/item/storage/box/visual/grenade/aphrotoxin{
-	pixel_y = 10
-	},
 /turf/open/floor/redthree{
 	dir = 1
 	},
@@ -4149,8 +4144,8 @@
 	},
 /obj/item/reagent_containers/cup/glass/bottle/wine{
 	name = "Evolutionist's special vintage";
-	desc = "A vintage bottle of wine containing trace amounts of Aphrotoxin due to the grapes being grown in a Hivelord-tended vineyard. Sip carefully, lest you succumb to the yearning of a bigger sip.";
-	list_reagents = list(/datum/reagent/consumable/ethanol/wine = 90, /datum/reagent/toxin/xeno_aphrotoxin = 10);
+	desc = "A vintage bottle of wine from a Hivelord-tended vineyard.";
+	list_reagents = list(/datum/reagent/consumable/ethanol/wine = 90, /datum/reagent/water = 10);
 	pixel_x = 1;
 	pixel_y = 23
 	},
@@ -6696,7 +6691,6 @@
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom/lower)
 "iZl" = (
-/obj/structure/bed/nest/advanced,
 /turf/open/floor/cult,
 /area/antag_ship/clf_base/real/reedroom)
 "iZV" = (
@@ -11442,7 +11436,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/requisition)
 "psJ" = (
-/obj/structure/stripper_pole,
 /turf/open/floor/kutjevo/colors/purple,
 /area/antag_ship/clf_base/real/reedroom)
 "psN" = (

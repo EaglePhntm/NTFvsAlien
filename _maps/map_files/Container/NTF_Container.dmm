@@ -3938,7 +3938,6 @@
 	pixel_x = 1;
 	pixel_y = 9
 	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /obj/item/paper/crumpled{
 	pixel_x = -7;
 	pixel_y = -8
@@ -9677,7 +9676,6 @@
 /area/mainship/squads/general)
 "jkh" = (
 /obj/structure/largecrate/random,
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/mainship/floor,
 /area/mainship/shipboard/starboard_point_defense)
 "jkm" = (
@@ -24300,7 +24298,6 @@
 /area/mainship/hull/port_hull)
 "wNM" = (
 /obj/effect/spawner/random/misc/soap/regularweighted,
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/mainship/floor,
 /area/mainship/shipboard/brig_cells)
 "wNW" = (

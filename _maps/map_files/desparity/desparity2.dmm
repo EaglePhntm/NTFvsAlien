@@ -795,7 +795,6 @@
 /turf/open/floor,
 /area/lv624/ground/jungle5)
 "dW" = (
-/obj/structure/stripper_pole,
 /turf/open/floor/engine/cult,
 /area/lv624/ground/caves/west1)
 "dX" = (
@@ -1394,7 +1393,6 @@
 /turf/open/floor/plating/ground/dirt,
 /area/lv624/ground/jungle5)
 "gG" = (
-/obj/structure/stripper_pole,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/excavation_site_spawner,
 /turf/open/floor/tile/darkish,
@@ -1883,7 +1881,6 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/engineering)
 "iH" = (
-/obj/structure/bed/bdsm_bed,
 /obj/item/toy/plush/rouny,
 /turf/open/engineership/engineer_floor7,
 /area/lv624/lazarus/crashed_ship/desparity)
@@ -2088,8 +2085,6 @@
 /area/lv624/lazarus/captain)
 "jy" = (
 /obj/structure/rack/wood,
-/obj/item/clothing/underwear/undies/male_kinky,
-/obj/item/clothing/underwear/bra/bra_kinky,
 /obj/item/clothing/gloves/latex,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
@@ -2177,7 +2172,6 @@
 "jP" = (
 /obj/structure/rack/wood,
 /obj/item/clothing/under/dress/maid,
-/obj/item/clothing/underwear/undies/female_kinky,
 /obj/item/clothing/gloves/latex,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
@@ -3649,7 +3643,6 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/medbay)
 "qS" = (
-/obj/structure/stripper_pole,
 /turf/open/floor/tile/darkish,
 /area/lv624/lazarus/research/caves)
 "qT" = (
@@ -5518,7 +5511,6 @@
 /turf/closed/mineral/smooth/engineerwall,
 /area/lv624/lazarus/crashed_ship/desparity)
 "zP" = (
-/obj/structure/stripper_pole,
 /obj/effect/landmark/excavation_site_spawner,
 /turf/open/floor/urban/carpet/carpetdarkerblue,
 /area/lv624/lazarus/research/caves)
@@ -5863,7 +5855,6 @@
 	},
 /area/lv624/ground/jungle5)
 "BB" = (
-/obj/structure/bed/chair/x_stand,
 /turf/open/floor/urban/carpet/carpetfadedred,
 /area/lv624/lazarus/research/caves)
 "BD" = (
@@ -10550,7 +10541,6 @@
 /turf/open/floor/plating/dmg1,
 /area/lv624/ground/jungle9)
 "Ws" = (
-/obj/structure/bed/bdsm_bed,
 /turf/open/floor/urban/carpet/carpetgreen,
 /area/lv624/lazarus/research/caves)
 "Wu" = (

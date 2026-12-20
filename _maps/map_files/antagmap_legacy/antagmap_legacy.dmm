@@ -319,7 +319,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/preparation)
 "bl" = (
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/clf_base/techroom)
 "bm" = (
@@ -1982,7 +1981,6 @@
 	},
 /area/antag_ship/clf_base/sleeproom)
 "gA" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/medbay)
 "gB" = (
@@ -1996,7 +1994,6 @@
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/icc/prisoner_holding)
 "gD" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
 "gE" = (
@@ -2189,7 +2186,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
 "hk" = (
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /obj/machinery/light/red,
 /turf/open/floor/redone,
 /area/antag_ship/clf_base/reedroom)
@@ -2494,7 +2490,6 @@
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/generator_room)
 "if" = (
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
 "ig" = (
@@ -3220,7 +3215,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
 "kE" = (
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /obj/structure/cable,
 /turf/open/floor/redone,
 /area/antag_ship/clf_base/reedroom)
@@ -3355,7 +3349,6 @@
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/sleeproom)
 "lc" = (
@@ -3532,7 +3525,6 @@
 /area/antag_ship/clf_base/sleeproom)
 "lF" = (
 /obj/structure/table/wood,
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /obj/item/reagent_containers/hypospray/advanced/peridaxonplus,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
@@ -3680,7 +3672,6 @@
 /turf/open/floor/prison/blackfloor,
 /area/antag_ship/vsd/hall)
 "md" = (
-/obj/item/construction_kit/bdsm/x_stand,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/prison)
 "me" = (
@@ -3744,7 +3735,6 @@
 /area/antag_ship/som/hangar)
 "mp" = (
 /obj/alien/egg/hugger,
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /obj/structure/cable,
 /obj/effect/ai_node,
 /turf/open/floor/redone,
@@ -4123,7 +4113,6 @@
 /area/antag_ship/clf_base/reedroom)
 "nv" = (
 /obj/structure/bed/chair/wood/wings,
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /obj/machinery/light/red{
 	dir = 8
 	},
@@ -4172,8 +4161,6 @@
 /area/shuttle/transport)
 "nC" = (
 /obj/effect/landmark/start/latejoinclf,
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
-/obj/item/explosive/grenade/smokebomb/aphrotoxin,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
 "nD" = (
@@ -4851,7 +4838,6 @@
 	pixel_y = 7;
 	pixel_x = 15
 	},
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /obj/item/reagent_containers/hypospray/autoinjector/peridaxon_plus,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
@@ -5357,7 +5343,6 @@
 /area/antag_ship/icc/medical_room)
 "rr" = (
 /obj/effect/ai_node,
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/prison)
 "rs" = (
@@ -5441,7 +5426,6 @@
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/sleeproom)
 "rG" = (
@@ -6324,7 +6308,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/cryobay)
 "uD" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/prison)
 "uE" = (
@@ -6809,10 +6792,8 @@
 /turf/open/floor/mainship/black/full,
 /area/antag_ship)
 "wj" = (
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /obj/effect/decal/cleanable/blood/splatter/animated,
 /obj/effect/landmark/corpsespawner/colonist/burst,
-/obj/structure/bed/nest/advanced,
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base/reedroom)
 "wk" = (
@@ -6831,7 +6812,6 @@
 /area/antag_ship/som/medbay/morgue)
 "wm" = (
 /obj/effect/landmark/start/latejoinclf,
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
 "wn" = (
@@ -6931,7 +6911,6 @@
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/medbay)
 "wE" = (
-/obj/item/bdsm_bed_kit,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 1
 	},
@@ -6989,7 +6968,6 @@
 /area/antag_ship/som/security/chief)
 "wM" = (
 /obj/alien/egg/hugger,
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /obj/effect/landmark/weed_node,
 /obj/machinery/light/red{
 	dir = 8
@@ -7060,7 +7038,6 @@
 "wX" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/start/latejoinclf,
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
 "wY" = (
@@ -7733,7 +7710,6 @@
 	pixel_x = 12;
 	pixel_y = 7
 	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /obj/item/reagent_containers/hypospray/autoinjector/medicalnanites,
 /obj/item/reagent_containers/hypospray/autoinjector/combat,
 /turf/open/floor/purptwo,
@@ -8305,7 +8281,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/staff)
 "AY" = (
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/redone,
 /area/antag_ship/clf_base/reedroom)
@@ -9007,7 +8982,6 @@
 /obj/machinery/light/small,
 /obj/effect/turf_decal/trimline/dark_blue,
 /obj/effect/ai_node,
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
 /turf/open/floor/plating/asteroidwarning,
 /area/antag_ship/clf_base/sleeproom)
 "CZ" = (
@@ -9874,7 +9848,6 @@
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_ccw{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/sleeproom)
 "FL" = (
@@ -11607,8 +11580,6 @@
 /obj/item/clothing/glasses/sunglasses/blindfold,
 /obj/item/clothing/head/head_sack/light,
 /obj/item/clothing/head/head_sack,
-/obj/item/construction_kit/bdsm/x_stand,
-/obj/item/construction_kit/bdsm/bed,
 /turf/open/floor/cult/clock,
 /area/antag_ship/clf_base/reedroom)
 "Le" = (
@@ -11962,7 +11933,6 @@
 /area/antag_ship/pmc_ntf/center/armory)
 "Mn" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/prison)
 "Mo" = (
@@ -12186,7 +12156,6 @@
 /area/antag_ship/pmc_ntf/port/spaceport)
 "Nd" = (
 /obj/structure/bed/chair/wood/wings,
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/cult,
 /area/antag_ship/clf_base/reedroom)
 "Ne" = (
@@ -13079,7 +13048,6 @@
 /area/antag_ship/icc/living_area)
 "Qa" = (
 /obj/structure/bed/chair/wood/wings,
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /turf/open/floor/cult,
 /area/antag_ship/clf_base/reedroom)
 "Qb" = (
@@ -13543,7 +13511,6 @@
 /area/antag_ship/som/engi)
 "RC" = (
 /obj/effect/landmark/start/job/clf/breeder,
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /obj/structure/bed/alien,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
@@ -14338,7 +14305,6 @@
 	},
 /area/antag_ship/clf_base/reedroom)
 "TV" = (
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
 "TW" = (
@@ -14620,7 +14586,6 @@
 /turf/open/floor/prison,
 /area/antag_ship/vsd/hall)
 "UR" = (
-/obj/effect/decal/cleanable/blood/splatter/xenocum,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/clf_base/techroom)
 "US" = (
@@ -14683,7 +14648,6 @@
 /area/antag_ship/vsd/hall)
 "Va" = (
 /obj/structure/bed/chair/sofa/left,
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/redone,
 /area/antag_ship/clf_base/reedroom)
 "Vb" = (
@@ -14994,7 +14958,6 @@
 /obj/item/bedsheet/brown,
 /obj/effect/landmark/start/job/survivor,
 /obj/effect/landmark/start/latejoinsurvivor,
-/obj/item/clothing/under/lewd/panties,
 /obj/structure/bed/bedroll,
 /turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
@@ -15660,7 +15623,6 @@
 /turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
 "Yb" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /obj/structure/mineral_door/wood,
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base/reedroom)

@@ -122,7 +122,6 @@
 		return
 	var/static/list/tail_options_images_list = list(
 		"Neurotoxin" = image('icons/Xeno/actions/sentinel.dmi', icon_state = "neuro_sting"),
-		"Aphrotoxin" = image('ntf_modular/icons/Xeno/actions.dmi', icon_state = "Aphrotoxin"),
 		"Swing" = image('ntf_modular/icons/Xeno/actions.dmi', icon_state = "tail_attack"),
 		"Bite" = image('icons/Xeno/actions/general.dmi', icon_state = "headbite"),
 	)
@@ -132,8 +131,6 @@
 	switch(choice)
 		if("Neurotoxin")
 			set_selected_reagent(/datum/reagent/toxin/xeno_neurotoxin)
-		if("Aphrotoxin")
-			set_selected_reagent(/datum/reagent/toxin/xeno_aphrotoxin)
 		if("Swing")
 			set_selected_method("Swing")
 		if("Bite")
@@ -158,8 +155,6 @@
 
 /datum/action/ability/activable/xenohybrid_tail_sting/proc/get_selected_reagent_name()
 	switch(selected_reagent)
-		if(/datum/reagent/toxin/xeno_aphrotoxin)
-			return "Aphrotoxin"
 		if(/datum/reagent/toxin/xeno_neurotoxin)
 			return "Neurotoxin"
 	return "toxin"

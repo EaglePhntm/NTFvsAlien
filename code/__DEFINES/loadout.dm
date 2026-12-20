@@ -114,7 +114,6 @@ GLOBAL_LIST_INIT(engineer_gear_listed_products, list(
 		/obj/item/mortal_shell/plasmaloss = list(CAT_ENGSUP, "Tanglefoot Mortar shell", 2, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/satrapine = list(CAT_ENGSUP, "Nerve Gas Mortar shell", 2, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/sleep = list(CAT_ENGSUP, "Sleep Mortar shell", 2, "engi-artillery"),
-		/obj/item/mortal_shell/smoke/aphrotox = list(CAT_ENGSUP, "Aphrotoxin Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/neuro = list(CAT_ENGSUP, "Neurotoxin Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/razorburn = list(CAT_ENGSUP, "Razorburn Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/metalfoam = list(CAT_ENGSUP, "Metal Foam Mortar shell", 1, "engi-artillery"),
@@ -379,7 +378,6 @@ GLOBAL_LIST_INIT(pmc_engineer_gear_listed_products, list(
 		/obj/item/mortal_shell/plasmaloss = list(CAT_ENGSUP, "Tanglefoot Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/satrapine = list(CAT_ENGSUP, "Nerve Gas Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/sleep = list(CAT_ENGSUP, "Sleep Mortar shell", 1, "engi-artillery"),
-		/obj/item/mortal_shell/smoke/aphrotox = list(CAT_ENGSUP, "Aphrotoxin Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/neuro = list(CAT_ENGSUP, "Neurotoxin Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/razorburn = list(CAT_ENGSUP, "Razorburn Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/metalfoam = list(CAT_ENGSUP, "Metal Foam Mortar shell", 1, "engi-artillery"),
@@ -459,7 +457,6 @@ GLOBAL_LIST_INIT(som_engineer_gear_listed_products, list(
 		/obj/item/mortal_shell/plasmaloss = list(CAT_ENGSUP, "Tanglefoot Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/satrapine = list(CAT_ENGSUP, "Nerve Gas Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/sleep = list(CAT_ENGSUP, "Sleep Mortar shell", 1, "engi-artillery"),
-		/obj/item/mortal_shell/smoke/aphrotox = list(CAT_ENGSUP, "Aphrotoxin Mortar Shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/neuro = list(CAT_ENGSUP, "Neurotoxin Mortar Shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/razorburn = list(CAT_ENGSUP, "Razorburn Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/metalfoam = list(CAT_ENGSUP, "Metal Foam Mortar shell", 1, "engi-artillery"),
@@ -629,7 +626,6 @@ GLOBAL_LIST_INIT(vsd_engineer_gear_listed_products, list(
 		/obj/item/mortal_shell/plasmaloss = list(CAT_ENGSUP, "Tanglefoot Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/satrapine = list(CAT_ENGSUP, "Nerve Gas Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/sleep = list(CAT_ENGSUP, "Sleep Mortar shell", 1, "engi-artillery"),
-		/obj/item/mortal_shell/smoke/aphrotox = list(CAT_ENGSUP, "Aphrotoxin Mortar Shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/smoke/neuro = list(CAT_ENGSUP, "Neurotoxin Mortar Shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/razorburn = list(CAT_ENGSUP, "Razorburn Mortar shell", 1, "engi-artillery"),
 		/obj/item/mortal_shell/metalfoam = list(CAT_ENGSUP, "Metal Foam Mortar shell", 1, "engi-artillery"),
@@ -704,7 +700,6 @@ GLOBAL_LIST_INIT(icc_leader_gear_listed_products, list(
 
 ///Assoc list linking the job title with their specific points vendor
 GLOBAL_LIST_INIT(job_specific_points_vendor, list(
-	SQUAD_SLUT = GLOB.marine_gear_listed_products,
 	SQUAD_MARINE = GLOB.marine_gear_listed_products,
 	SQUAD_ENGINEER = GLOB.engineer_gear_listed_products,
 	SQUAD_CORPSMAN = GLOB.medic_gear_listed_products,
@@ -1246,7 +1241,6 @@ GLOBAL_LIST_INIT(leader_clothes_listed_products, list(
 GLOBAL_LIST_INIT(synthetic_clothes_listed_products, list(
 		/obj/effect/vendor_bundle/synth = list(CAT_ESS, "Essential synthetic set", 0, "white"),
 		/obj/item/clothing/glasses/meson = list(CAT_GLA, "Optical Meson Scanner", 0, "white"),
-		/obj/item/clothing/under/lewd/gear_harness = list(CAT_STD, "Gear harness", 0, "black"),
 		/obj/item/clothing/under/marine = list(CAT_STD, "NTC marine uniform", 0, "black"),
 		/obj/item/clothing/under/rank/medical/blue = list(CAT_STD, "Medical scrubs (blue)", 0, "black"),
 		/obj/item/clothing/under/rank/medical/green = list(CAT_STD, "Medical scrubs (green)", 0, "black"),
@@ -1922,7 +1916,6 @@ GLOBAL_LIST_INIT(icc_medic_clothes_listed_products, list(
 
 ///Assoc list linking the job title with their specific clothes vendor
 GLOBAL_LIST_INIT(job_specific_clothes_vendor, list(
-	SQUAD_SLUT = GLOB.marine_clothes_listed_products,
 	SQUAD_MARINE = GLOB.marine_clothes_listed_products,
 	SQUAD_ENGINEER = GLOB.engineer_clothes_listed_products,
 	SQUAD_CORPSMAN = GLOB.medic_clothes_listed_products,

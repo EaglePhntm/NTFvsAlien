@@ -1244,7 +1244,6 @@
 	name = "Ship Floor 2 Hallways"
 	})
 "baC" = (
-/obj/structure/stripper_pole,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 10
 	},
@@ -4527,7 +4526,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
 "dOG" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /obj/machinery/light/mainship{
 	dir = 1
 	},
@@ -5181,7 +5179,6 @@
 /area/mainship/squads/req)
 "esK" = (
 /obj/item/clothing/under/dress/maid,
-/obj/item/clothing/underwear/undies/female_kinky,
 /obj/item/clothing/gloves/latex,
 /obj/structure/rack,
 /turf/open/floor/prison/darkred/full,
@@ -11916,7 +11913,6 @@
 	outside = 1
 	})
 "jJT" = (
-/obj/structure/stripper_pole,
 /turf/open/floor/tile/darkish,
 /area/mainship/groundhq/ntf/crimsonveil)
 "jJZ" = (
@@ -12954,7 +12950,6 @@
 	pixel_x = -1;
 	pixel_y = -3
 	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/urban/wood,
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
@@ -22600,8 +22595,6 @@
 	},
 /area/mainship/medical/medical_science)
 "smE" = (
-/obj/item/clothing/underwear/undies/male_kinky,
-/obj/item/clothing/underwear/bra/bra_kinky,
 /obj/item/clothing/gloves/latex,
 /obj/structure/rack,
 /turf/open/floor/prison/darkred/full,
@@ -23132,7 +23125,6 @@
 	name = "Ship Floor 2 Hallways"
 	})
 "sEE" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /obj/effect/landmark/start/job/prisoner,
 /turf/open/floor/prison,
 /area/mainship/groundhq/ntf/shipboard/brig_cells)
@@ -25871,7 +25863,6 @@
 /turf/open/floor/plating,
 /area/mainship/hallways/hangar)
 "uNI" = (
-/obj/structure/bed/bdsm_bed,
 /turf/open/floor/mainship/research/containment/floor2{
 	dir = 4
 	},
@@ -30098,7 +30089,6 @@
 /area/mainship/hull/lower_hull)
 "yiz" = (
 /obj/structure/table/urban/shiny_black,
-/obj/structure/stripper_pole,
 /obj/item/spacecash/c1{
 	pixel_x = 5;
 	pixel_y = 8

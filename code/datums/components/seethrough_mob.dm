@@ -80,10 +80,6 @@
 
 	animate(trickery_image, alpha = target_alpha, time = animation_time)
 
-	if(istype(fool, /mob/living/carbon/xenomorph))
-		var/mob/living/carbon/xenomorph/xeno = fool
-		xeno.sync_genital_overlay_alpha(animation_time, target_alpha)
-
 	RegisterSignal(fool, COMSIG_MOB_LOGOUT, PROC_REF(on_client_disconnect))
 
 ///Remove the screen object and make us appear solid to ourselves again
@@ -94,9 +90,6 @@
 
 	//after playing the fade-in animation, remove the image and the trick atom
 	addtimer(CALLBACK(src, PROC_REF(clear_image), trickery_image, fool.client), animation_time)
-	if(istype(fool, /mob/living/carbon/xenomorph))
-		var/mob/living/carbon/xenomorph/xeno = fool
-		xeno.sync_genital_overlay_alpha(animation_time, fool.alpha)
 
 ///Remove the image and the trick atom
 /datum/component/seethrough_mob/proc/clear_image(image/removee, client/remove_from)

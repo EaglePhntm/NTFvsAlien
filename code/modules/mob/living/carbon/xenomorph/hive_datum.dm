@@ -398,12 +398,10 @@
 /datum/hive_status/proc/post_add(mob/living/carbon/xenomorph/X)
 	X.color = color
 	X.sync_forsaken_hive_join_verb(hivenumber)
-	X.sync_genital_overlay_color()
 
 /datum/hive_status/proc/post_removal(mob/living/carbon/xenomorph/X)
 	X.color = null
 	X.sync_forsaken_hive_join_verb(XENO_HIVE_NONE)
-	X.sync_genital_overlay_color()
 
 // for clean transfers between hives
 /mob/living/carbon/xenomorph/transfer_to_hive(hivenumber)
@@ -1976,9 +1974,6 @@ to_chat will check for valid clients itself already so no need to double check f
 	return FALSE
 
 /obj/alien/get_xeno_hivenumber()
-	return hivenumber
-
-/obj/structure/bed/nest/advanced/get_xeno_hivenumber()
 	return hivenumber
 
 /obj/structure/cocoon/get_xeno_hivenumber()

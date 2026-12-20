@@ -15079,7 +15079,6 @@
 	dir = 4
 	},
 /obj/item/reagent_containers/glass/bucket,
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/mainship,
 /area/lv624/lazarus/armory)
 "tYD" = (
@@ -17955,7 +17954,6 @@
 	dir = 8;
 	pixel_y = 4
 	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
 /turf/open/floor/plating/ground/snow/layer0,
 /area/lv624/lazarus/armory)
 "xGO" = (
