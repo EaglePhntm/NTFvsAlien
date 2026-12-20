@@ -101,7 +101,7 @@
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
 			continue
-		if(ads.try_intercept(impact, src))
+		if(ads.try_intercept(impact, null, 0.5, 5))
 			return
 	explosion(impact, 1, 3, 6, 8, 7, adminlog = FALSE)
 	var/datum/ammo/shrapnel_ammo = GLOB.ammo_list[/datum/ammo/bullet/colony_artillery_shrapnel]

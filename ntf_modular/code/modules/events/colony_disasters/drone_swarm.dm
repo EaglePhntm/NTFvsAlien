@@ -305,11 +305,10 @@ GLOBAL_LIST_EMPTY(swarm_drone_claims)
 	waypoint = null
 	playsound(src, 'sound/machines/beepalert.ogg', 50, FALSE, 3)
 	visible_message(span_danger("[src] beeps and dives toward [target]!"))
-	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,blast_turf))
+	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,loc))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
 			continue
-		if(ads.try_intercept(blast_turf, src))
-			obj_destruction()
+		if(ads.try_intercept(loc, src, 0.5, 5))
 			return
 
 /obj/structure/swarm_drone/proc/lose_target(datum/source)
@@ -350,8 +349,7 @@ GLOBAL_LIST_EMPTY(swarm_drone_claims)
 	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,blast_turf))
 		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
 			continue
-		if(ads.try_intercept(blast_turf, src))
-			obj_destruction()
+		if(ads.try_intercept(blast_turf, src, 0.5, 5))
 			return
 	detonated = TRUE
 	explosion(blast_turf || get_turf(src), 0, 1, 2, 3, 3, adminlog = FALSE)

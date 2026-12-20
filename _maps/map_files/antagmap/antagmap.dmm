@@ -8277,12 +8277,12 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/hangar)
 "leb" = (
-/obj/machinery/power/terminal{
-	dir = 8
-	},
 /obj/structure/cable,
 /obj/structure/prop/mainship/gelida/powercconnectortwoside{
 	dir = 1
+	},
+/obj/machinery/power/terminal{
+	dir = 4
 	},
 /turf/open/floor/prison/plate,
 /area/antag_ship/vsd/engi)
@@ -14932,11 +14932,11 @@
 /turf/open/floor/kutjevo/colors/orange,
 /area/antag_ship/clf_base/real/requisition)
 "tOf" = (
-/obj/machinery/power/terminal{
-	dir = 8
-	},
 /obj/structure/cable,
 /obj/structure/prop/mainship/gelida/powercconnectortwoside,
+/obj/machinery/power/terminal{
+	dir = 4
+	},
 /turf/open/floor/prison/plate,
 /area/antag_ship/vsd/engi)
 "tOy" = (
