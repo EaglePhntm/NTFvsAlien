@@ -1,9 +1,10 @@
 // Adult tentacle breeding nest.
 
 /obj/structure/bed/nest/advanced
-	name = "tentacle breeding nest"
+	name = "Tentacle breeding nest"
 	icon = 'icons/Xeno/Effects.dmi'
-	desc = "A trap nest, It's a gruesome pile of thick, sticky resin-covered tentacles shaped like a nest. It will quickly capture who stay on it and cum acid and larva inside if given opportunity. It is rather easy to escape from."
+	desc = "A trap nest. It's a gruesome pile of thick, sticky, resin-covered tentacles shaped like a nest. It will quickly capture anyone who stays on it and cum acid and larvae inside if given the opportunity. It is rather easy to escape from."
+	var/base_name = "tentacle breeding nest"
 	var/hivenumber = XENO_HIVE_NORMAL
 	var/target_hole = HOLE_MOUTH
 	var/settings_locked = FALSE
@@ -21,7 +22,8 @@
 	if(_hivenumber) ///because admins can spawn them
 		hivenumber = _hivenumber
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
-	name = "[hive.prefix] [name]"
+	if(hive.prefix)
+		name = "[trim(hive.prefix)] [base_name]"
 	if(hive.color)
 		color = hive.color //they are dark asf already so we wont gradient it.
 	START_PROCESSING(SSslowprocess, src)
@@ -34,7 +36,10 @@
 /obj/structure/bed/nest/advanced/proc/mature()
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
 	Shake(duration = 2 SECONDS)
-	name = "mature [hive.prefix][name]"
+	if(hive.prefix)
+		name = "Mature [trim(hive.prefix)] [base_name]"
+	else
+		name = "Mature [base_name]"
 	visible_message(span_notice("[src] shudders as its tentacles thicken and harden, becoming more effective at capturing prey!"))
 	resist_time *= 2
 	capture_time *= 0.5
@@ -355,8 +360,9 @@
 	qdel(src)
 
 /obj/structure/bed/nest/advanced/special
-	name = "sentient tentacle breeding nest"
-	desc = "An utility nest, It's a gruesome pile of thick, sticky resin-covered tentacles shaped like a nest. It will cum acid into talls who stay stuck too long. Best watch out. This one is less prominent in catching people but it will be harder to escape and will tend to them. Uupon escape it will cling to them until burned off.."
+	name = "Sentient tentacle breeding nest"
+	desc = "A utility nest. It's a gruesome pile of thick, sticky, resin-covered tentacles shaped like a nest. It will cum acid into those who stay stuck too long. Best watch out. This one is less prominent in catching people but it is harder to escape from and will tend to them. Upon escape it will cling to them until burned off."
+	base_name = "sentient tentacle breeding nest"
 	color = COLOR_VIOLET
 	resist_time = 15 SECONDS
 	capture_time = 10 SECONDS

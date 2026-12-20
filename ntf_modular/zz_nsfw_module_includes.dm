@@ -106,6 +106,7 @@
 #include "..\modular_ntf_nsfw\code\game\objects\structures\lewd_construction.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\structures\lewd_structures.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\structures\neural_station.dm"
+#include "..\modular_ntf_nsfw\code\game\objects\structures\nsfw_test_crate.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\structures\stool_bed_chair_nest\bedroll_sec.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\structures\stool_bed_chair_nest\xeno_nest_advanced.dm"
 #include "..\modular_ntf_nsfw\code\modules\adult_flavor.dm"

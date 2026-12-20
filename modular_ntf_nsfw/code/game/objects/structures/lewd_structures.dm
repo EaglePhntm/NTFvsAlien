@@ -16,7 +16,7 @@
 	w_class = WEIGHT_CLASS_HUGE
 
 /obj/item/bdsm_bed_kit/CtrlClick(mob/user)
-	add_fingerprint(user)
+	add_fingerprint(user, "assemble bdsm bed")
 	if((item_flags & IN_INVENTORY) || (item_flags & IN_STORAGE))
 		return
 
@@ -43,7 +43,7 @@
 
 /obj/structure/bed/bdsm_bed/MouseDrop(mob/user)
 	. = ..()
-	add_fingerprint(user)
+	add_fingerprint(user, "disassemble bdsm bed")
 	to_chat(user, span_notice("You begin unfastening the frame of [src] and deflating the latex pillows..."))
 	if(!do_after(user, 8 SECONDS, src))
 		to_chat(user, span_warning("You fail to disassemble [src]."))
@@ -59,6 +59,7 @@
 
 /obj/structure/bed/bdsm_bed/examine(mob/user)
 	. = ..()
+	. += span_purple("Drag a mob onto it to buckle them in.")
 	. += span_purple("[src] can be disassembled by dragging it to yourself")
 
 /*
@@ -158,7 +159,7 @@
 	if(stand_state == X_STAND_CLOSED_STATE)
 		toggle_mode(user)
 
-	add_fingerprint(user)
+	add_fingerprint(user, "buckle")
 
 	if(affected_mob == user)
 		if(!do_after(user, 10 SECONDS, affected_mob)) // Timer to buckle the mob itself
@@ -235,7 +236,6 @@
 	if(current_mob.handcuffed)
 		current_mob.handcuffed.dropped(current_mob)
 
-	current_mob.handcuffed.dropped(current_mob)
 	current_mob.update_abstract_handcuffed()
 	current_mob = null
 
@@ -244,7 +244,7 @@
 */
 
 /obj/structure/bed/chair/x_stand/MouseDrop(mob/user)
-	add_fingerprint(user)
+	add_fingerprint(user, "disassemble x stand")
 	to_chat(user, span_notice("You begin unfastening the frame of [src]..."))
 	if(!do_after(user, 8 SECONDS, src))
 		return

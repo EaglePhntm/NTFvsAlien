@@ -1,4 +1,11 @@
 //facehuggers which dont die after job's done but persist and are harder to remove.
+
+// Restore the original facehugger slots and worn sprites when this module is compiled.
+/obj/item/clothing/mask/facehugger
+	equip_slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_UNDERWEAR|ITEM_SLOT_SHIRT
+	worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face", slot_underwear_str = "facehugger_crotch", slot_shirt_str = "facehugger_back")
+	worn_icon_list = list(slot_wear_mask_str = 'ntf_modular/icons/Xeno/Effects.dmi', slot_underwear_str = 'ntf_modular/icons/Xeno/Effects.dmi', slot_shirt_str = 'ntf_modular/icons/Xeno/Effects.dmi')
+
 /obj/item/clothing/mask/facehugger/latching
 	name = "evolved larval facehugger"
 	desc = "It has some sort of weird pulsating gigantic (for it's size) alien cock with bountiful massive balls and a strong boney tail."
@@ -870,6 +877,17 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 
 // Restore the original NTF lewd attachment behavior for facehuggers only when
 // the module is compiled. The non-adult base only targets the mask slot.
+/obj/item/clothing/mask/facehugger/facehugger_register_source(mob/living/carbon/xenomorph/S)
+	. = ..()
+	if(!isxenofacehugger(source))
+		return
+	worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_slow", slot_underwear_str = "facehugger_crotch_slow", slot_shirt_str = "facehugger_back_slow")
+	var/flags = SEXPREF_ALL
+	if(S?.client)
+		flags = S.client.prefs.sex_pref_flags
+	if(!(flags & SEXPREF_FACEHUGGER_LEWD))
+		worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_stop", slot_underwear_str = "facehugger_crotch_stop", slot_shirt_str = "facehugger_back_stop")
+
 /obj/item/clothing/mask/facehugger/equipped(mob/living/user, slot)
 	. = ..()
 	if(!user)
@@ -887,6 +905,8 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 	var/flags = SEXPREF_ALL
 	if(user.client)
 		flags = user.client.prefs.sex_pref_flags
+	if(!(flags & SEXPREF_FACEHUGGER_LEWD))
+		worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_stop", slot_underwear_str = "facehugger_crotch_stop", slot_shirt_str = "facehugger_back_stop")
 	if(slot == SLOT_WEAR_MASK)
 		target_hole = HOLE_MOUTH
 	else

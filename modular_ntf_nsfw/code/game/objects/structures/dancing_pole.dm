@@ -159,7 +159,7 @@
 		dancer = null
 
 /obj/structure/stripper_pole/MouseDrop(mob/user)
-	add_fingerprint(user)
+	add_fingerprint(user, "disassemble stripper pole")
 	balloon_alert(user, "disassembling...")
 	if(!do_after(user, 8 SECONDS, src))
 		balloon_alert(user, "disassembly interrupted!")
