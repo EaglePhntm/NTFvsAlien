@@ -174,8 +174,6 @@
 #define MECH_JUMP_SLAM_DAMAGE 20
 /// Time between jumps.
 #define MECH_JUMP_COOLDOWN (2 SECONDS)
-/// Time in the air per tile of a jump.
-#define MECH_JUMP_STEP_TIME (0.25 SECONDS)
 /// Time spider legs take to crawl over an obstacle.
 #define MECH_CRAWL_TIME (1.5 SECONDS)
 /// Time other legs take to clamber over an obstacle.

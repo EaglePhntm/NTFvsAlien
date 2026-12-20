@@ -232,12 +232,18 @@
 		return FALSE
 	return ..()
 
+/// Only a mech actually lying on its cockpit side can have a pinned entrance.
+/obj/vehicle/sealed/mecha/modular/proc/cockpit_is_pinned()
+	return flipped && body?.cockpit_side == flipped
+
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
-	var/pinned = body?.cockpit_side == flipped
-	if(pinned)
+	if(cockpit_is_pinned())
 		to_chat(entering_mob, span_warning("You can't climb into [src] while it's lying on its [flipped]."))
 		return FALSE
 	return ..()
+
+/obj/vehicle/sealed/mecha/modular/enter_checks(mob/entering_mob, loc_override = FALSE)
+	return !cockpit_is_pinned() && ..()
 
 /obj/vehicle/sealed/mecha/modular/resisted_against(mob/living/user)
 	if(!flipped)
@@ -247,7 +253,7 @@
 		return FALSE
 	if(is_currently_ejecting)
 		return FALSE
-	var/pinned = body?.cockpit_side == flipped
+	var/pinned = cockpit_is_pinned()
 	if(pinned)
 		to_chat(user, span_warning("The [body.hatch_descriptor] is pinned against the ground! You start forcing it open and squeezing through the gap..."))
 	else

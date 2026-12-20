@@ -36,11 +36,6 @@
 	COOLDOWN_RESET(mech, cooldown_vehicle_move)
 	return mech.vehicle_move(mech.occupants[1], direction)
 
-/// Ends `mech`'s jump now, as its air time running out would.
-/proc/modular_mech_test_land(obj/vehicle/sealed/mecha/modular/mech)
-	var/datum/component/jump/jumper = mech.GetComponent(/datum/component/jump)
-	jumper.end_jump(mech, jumper.jumper_allow_pass_flags)
-
 /// Damage across all of `mech`'s parts, and its frame.
 /proc/modular_mech_test_total_damage(obj/vehicle/sealed/mecha/modular/mech)
 	. = mech.max_integrity - mech.obj_integrity
@@ -53,6 +48,7 @@
 	var/turf/corner = run_loc_floor_bottom_left
 	var/turf/one_ahead = locate(corner.x + 1, corner.y, corner.z)
 	var/turf/two_ahead = locate(corner.x + 2, corner.y, corner.z)
+	var/turf/three_ahead = locate(corner.x + 3, corner.y, corner.z)
 	var/obj/structure/table/table = allocate(/obj/structure/table, one_ahead)
 
 	// Light exosuit, running: a long jump clears the table and lands beyond it, safely.
@@ -73,9 +69,12 @@
 	modular_mech_test_step(light, EAST)
 	modular_mech_test_step(light, EAST)
 	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The light exosuit didn't jump the table")
+	TEST_ASSERT(light.jumping, "The jump ended before the second airborne step finished")
+	light.vehicle_move(light_pilot, EAST)
+	TEST_ASSERT(light.jumping && light.loc == two_ahead, "Moving on cooldown caused an early landing")
 	modular_mech_test_step(light, EAST)
-	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The light exosuit took a third step in the air")
-	modular_mech_test_land(light)
+	TEST_ASSERT_EQUAL(light.loc, three_ahead, "The first ground step stalled behind the landing timer")
+	TEST_ASSERT_EQUAL(light.momentum, MECH_JUMP_MAX_MOMENTUM, "A clean landing lost the run-up")
 	TEST_ASSERT(!light.flipped, "A safe jump knocked the exosuit over")
 	TEST_ASSERT(!light.jumping && !(light.pass_flags & PASS_LOW_STRUCTURE), "The exosuit is still in the air after landing")
 	TEST_ASSERT(TIMER_COOLDOWN_RUNNING(light, COOLDOWN_MECHA_JUMP), "Jumping has no cooldown")
@@ -90,9 +89,12 @@
 	combat.try_jump(combat.occupants[1])
 	modular_mech_test_step(combat, EAST)
 	TEST_ASSERT_EQUAL(combat.loc, one_ahead, "The combat exosuit didn't hop onto the table")
+	var/obj/structure/table/second_table = allocate(/obj/structure/table, two_ahead)
+	combat.bumpsmash = FALSE
 	modular_mech_test_step(combat, EAST)
-	TEST_ASSERT_EQUAL(combat.loc, one_ahead, "A short hop carried the combat exosuit two steps")
-	modular_mech_test_land(combat)
+	TEST_ASSERT_EQUAL(combat.loc, one_ahead, "A short jump let the next ground step pass through a table")
+	TEST_ASSERT(!combat.jumping && !(combat.pass_flags & PASS_LOW_STRUCTURE), "The short jump didn't land before the next step")
+	qdel(second_table)
 	modular_mech_test_scrap(combat)
 
 	// Power loader: no real jump. It hops on the spot, and clambers over the table instead.
@@ -100,7 +102,9 @@
 	TEST_ASSERT(loader.get_jump_potential() < MECH_JUMP_MIN_POTENTIAL, "The power loader can jump")
 	loader.setDir(NORTH)
 	loader.try_jump(loader.occupants[1])
+	modular_mech_test_step(loader, NORTH)
 	TEST_ASSERT_EQUAL(loader.loc, corner, "The power loader's hop moved it")
+	loader.touch_down()
 	TIMER_COOLDOWN_END(loader, COOLDOWN_MECHA_JUMP)
 	loader.setDir(EAST)
 	loader.try_jump(loader.occupants[1])
@@ -138,8 +142,17 @@
 	modular_mech_test_step(light, EAST)
 	TEST_ASSERT(QDELETED(window), "The jump didn't break the reinforced window")
 	modular_mech_test_step(light, EAST)
-	modular_mech_test_land(light)
+	light.touch_down()
 	TEST_ASSERT_EQUAL(light.loc, two_ahead, "The exosuit didn't jump through the window")
+
+	// The shared animation timer still runs after early touchdown. It must come and go
+	// before a new jump can start, even if the test resets the cooldown manually.
+	var/datum/component/jump/modular_mech/jumper = light.get_jump_component()
+	TEST_ASSERT(jumper.awaiting_landing_timer, "Early touchdown didn't account for the shared timer")
+	TIMER_COOLDOWN_END(light, COOLDOWN_MECHA_JUMP)
+	TEST_ASSERT(!light.try_jump(light.occupants[1]), "The exosuit jumped before its previous timer cleared")
+	sleep(jumper.jump_duration + 0.5 SECONDS)
+	TEST_ASSERT(!jumper.awaiting_landing_timer && !light.jumping, "The shared timer didn't clear after early touchdown")
 	for(var/obj/structure/window_frame/frame in one_ahead)
 		qdel(frame)
 	for(var/obj/item/shard/shard in one_ahead)
