@@ -1958,17 +1958,20 @@ to_chat will check for valid clients itself already so no need to double check f
 
 // atom level because of /atom/movable/projectile/var/atom/firer
 /atom/proc/issamexenohive(atom/A)
-	if(ishuman(A)) //prioritise faction relations atp
+	var/src_hive = get_xeno_hivenumber()
+	// Only actual hive numbers have a hives_to_factions entry. Shared AI callers
+	// such as the monkey behavior can report FALSE here.
+	if(ishuman(A) && (src_hive in GLOB.hives)) //prioritise faction relations atp
 		var/mob/living/carbon/human/humie = A
-		if(factions_are_allied(GLOB.hives_to_factions[get_xeno_hivenumber()], humie.faction))
+		if(factions_are_allied(GLOB.hives_to_factions[src_hive], humie.faction))
 			return TRUE
-	if(isxeno(A))
+	if(isxeno(A) && (src_hive in GLOB.hives))
 		var/mob/living/carbon/xenomorph/xumie = A
-		if(factions_are_allied(GLOB.hives_to_factions[get_xeno_hivenumber()], xumie.faction))
+		if(factions_are_allied(GLOB.hives_to_factions[src_hive], xumie.faction))
 			return TRUE
-	if(!get_xeno_hivenumber() || !A?.get_xeno_hivenumber())
+	if(!src_hive || !A?.get_xeno_hivenumber())
 		return FALSE
-	return get_xeno_hivenumber() == A.get_xeno_hivenumber()
+	return src_hive == A.get_xeno_hivenumber()
 
 /atom/proc/get_xeno_hivenumber()
 	return FALSE
