@@ -275,6 +275,6 @@ produce their bundles without leaving the copied adult TSX files in the base
 source tree. `tgmc.dme` should contain no `modular_ntf_nsfw` include entries; the
 module is pulled in through `ntf_modular/zz_nsfw_bridge.dm`. The base build
 currently reports the three compile-option warnings; the module build adds its
-existing unused-variable warning in `aphro_data_nsfw.dm`. Any
+existing unused-variable warning in `aphro_data.dm`. Any
 `override_before_def` or `var_before_def` warnings mean the module has been
 placed before the base definitions during compilation.

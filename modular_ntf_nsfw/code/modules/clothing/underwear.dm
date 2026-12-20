@@ -50,5 +50,5 @@
 
 /datum/greyscale_config/bra_nsfw
 	icon_file = 'ntf_modular/modules/underwear/underwear/underwear.dmi'
-	json_config = 'modular_ntf_nsfw/modules/underwear/bras_nsfw.json'
+	json_config = 'modular_ntf_nsfw/modules/underwear/bras.json'
 	greyscale_flags = HYPERSCALE_ALLOW_GREYSCALE
