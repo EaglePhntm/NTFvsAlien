@@ -107,6 +107,7 @@
 #include "code\modules\asset_cache\tgui_nsfw.dm"
 #include "code\modules\atmospherics\machinery\components\unary_devices\cryo.dm"
 #include "code\modules\campaign_perks_nsfw.dm"
+#include "code\modules\client\preferences_character_creator_nsfw.dm"
 #include "code\modules\client\preferences_nsfw.dm"
 #include "code\modules\client\sex_preferences.dm"
 #include "code\modules\clothing\glasses\hypnogoggles.dm"

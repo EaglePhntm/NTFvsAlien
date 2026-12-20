@@ -52,7 +52,8 @@ node modular_ntf_nsfw/tgui/build.cjs
 ```
 
 The module build copies `modular_ntf_nsfw/tgui/interfaces/*.tsx`,
-`modular_ntf_nsfw/tgui/overrides/PlayerPreferences/JobPreferences.tsx`, and
+the adult `PlayerPreferences` overlays under
+`modular_ntf_nsfw/tgui/overrides/PlayerPreferences/`, and
 `modular_ntf_nsfw/tgui/panel/chat/constants.ts` into the normal TGUI source
 folders for the duration of the build, builds into
 `modular_ntf_nsfw/tgui/public/`, and then restores the base files. The resulting
@@ -106,8 +107,9 @@ sources change (or the prebuilt bundle in the module is already up to date).
   survival announcements, the Morale Officer line, the hive-target stim text,
   and the Resurgentis/combat-robot species lore.
 - Adult character data, genitals, the NPC genital randomiser, human adult body
-  overlays, the NSFW profile-picture data/display, and the xeno genital overlay
-  and gender selection.
+  overlays, the NSFW profile-picture data and input field, the adult
+  character-creator rows and naked/aroused preview modes, the Sex Preferences
+  tab, and the xeno genital overlay and gender selection.
 - The adult reagent examine text and xeno-reagent HUD icons, aphrotoxin smoke
   inhalation/contact effects, and the aphrotoxin entry in the chemical booster.
 - The adult mountable medical-dispenser behavior (sex-boost healing, thrust
@@ -152,8 +154,9 @@ sources change (or the prebuilt bundle in the module is already up to date).
 - Adult emotes, species sound lists, adult speech/love spans, and the ERP chat
   filter.
 - The adult TGUI interfaces (`MobInteraction`, `GenitalMenu`, `SexPrefs`), the
-  JobPreferences overlay, and the module panel constant overlay for the adult
-  chat filter.
+  PlayerPreferences overlays (adult job names, character-creator rows, preview
+  modes, the Sex Preferences tab, and the NSFW profile picture field), and the
+  module panel constant overlay for the adult chat filter.
 - Dedicated adult icon and audio assets moved out of the base asset folders.
 
 The base keeps the ordinary mechanics that those systems use: the shared radio
@@ -175,9 +178,9 @@ advertise adult content.
 
 ## Content boundary and known gaps
 
-This pass moves the adult mechanics and content into the module, but it does
-not attempt to split every shared sprite sheet or re-author every character
-setup/UI integration. The remaining differences are:
+This pass moves the adult mechanics and content into the module and restores
+the adult character-setup UI. It does not attempt to split every shared sprite
+sheet. The remaining differences are:
 
 - Some dedicated adult icon and audio files were moved into this directory. Some
   adult sprite states still live in shared DMI files (for example, shared
@@ -192,13 +195,6 @@ setup/UI integration. The remaining differences are:
   adult-only mechanics. Merely suggestive item descriptions such as the garrison
   cap, loadout holopad, mankini, and facehugger, plus the profane VSD
   combat-escort skill comment, were restored to the base after the initial pass.
-- The original character-creator genital rows, naked/aroused preview modes, and
-  the Sex Preferences tab are not present in the base PlayerPreferences UI. The
-  module provides the standalone in-game Genital Menu and Sex Preferences
-  interfaces, plus the saved adult character data and overlays, but those
-  character-setup widgets were not re-created as a module TGUI overlay.
-- The NSFW profile-picture input field is not re-created in the module UI. Its
-  saved data variable and its examine display are restored.
 - The global `getSkills()`/`getSkillsType()` caches in the base still key only on
   the base skill values. The module preserves and can edit the sex skill through
   job assignment, skill copying, the type-level rating helpers, the skillbook,
@@ -206,8 +202,8 @@ setup/UI integration. The remaining differences are:
   constructors (and cached skill tags) do not include the adult sex skill.
 
 The core adult gameplay content is present in the module, and the base compiles
-and runs with the module disabled. The gaps above are integration work rather
-than hidden adult definitions in the base.
+and runs with the module disabled. The remaining differences above are shared
+asset or base-cache details, not hidden adult definitions in the base.
 
 ## Upstream notes
 
@@ -230,8 +226,10 @@ than hidden adult definitions in the base.
   module include at the end of `tgmc.dme`, and drop the module build script and
   module README section. The remaining base diff is then the non-adult cleanup.
 - The base TGUI PlayerPreferences UI no longer contains adult genital rows or
-  adult-only tabs. The module bundle includes the adult standalone interfaces,
-  the adult job-name JobPreferences overlay, and the chat filter overlay.
+  adult-only tabs. The module bundle overlays the affected PlayerPreferences
+  files and includes the adult standalone interfaces, the adult
+  character-creator data and preview modes, the Sex Preferences tab, the NSFW
+  profile picture field, and the chat filter overlay.
 - The base and module compile with `NTF_NSFW` off and on respectively. The
   module's `include.dm`, DM sources, and TGUI bundle are the only things needed
   for the adult variant.

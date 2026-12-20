@@ -19,19 +19,27 @@ const targetDir = path.join(tguiDir, 'packages', 'tgui', 'interfaces');
 const outputDir = path.join(moduleDir, 'tgui', 'public');
 const yarn = path.join(tguiDir, '.yarn', 'releases', 'yarn-4.9.1.cjs');
 const interfaces = ['MobInteraction.tsx', 'GenitalMenu.tsx', 'SexPrefs.tsx'];
+const playerPreferencesOverlays = [
+  'BackgroundInformation.tsx',
+  'CharacterCustomization.tsx',
+  'JobPreferences.tsx',
+  'Types.ts',
+  'index.tsx',
+];
 const overlays = [
   {
     source: path.join(moduleDir, 'tgui', 'panel', 'chat', 'constants.ts'),
     target: path.join(tguiDir, 'packages', 'tgui-panel', 'chat', 'constants.ts'),
   },
-  {
-    // Restore the adult-only job names in the job-preference panel.
+  ...playerPreferencesOverlays.map((file) => ({
+    // Restore the adult character-creator data, genital rows, preview modes,
+    // NSFW profile picture field, and other adult PlayerPreferences widgets.
     source: path.join(
       moduleDir,
       'tgui',
       'overrides',
       'PlayerPreferences',
-      'JobPreferences.tsx',
+      file,
     ),
     target: path.join(
       tguiDir,
@@ -39,9 +47,9 @@ const overlays = [
       'tgui',
       'interfaces',
       'PlayerPreferences',
-      'JobPreferences.tsx',
+      file,
     ),
-  },
+  })),
 ];
 
 for (const interfaceFile of interfaces) {
