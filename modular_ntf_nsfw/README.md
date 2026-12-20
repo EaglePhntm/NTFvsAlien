@@ -32,15 +32,16 @@ The master switch is in [`config.dm`](config.dm):
 
 The module is wired through `ntf_modular/zz_nsfw_bridge.dm`, kept as the last
 include in `ntf_modular/include.dm`. The bridge sets a marker and includes
-`config.dm` and `include.dm`; `include.dm` compiles only through that bridge and
-only when `NTF_NSFW` is defined. Keeping the includes unconditional lets
-tick/include tooling see the whole module include graph instead of treating its
-files as untracked top-level roots. This keeps `tgmc.dme` free of module-specific
-includes and guarantees the module is compiled after every base definition. Do
-not add `modular_ntf_nsfw` files as top-level includes in `tgmc.dme`: the
-generated include block is managed by tooling, which can re-add them ahead of
-the base definitions. When the define is off, the game runtime does not define
-or call any module type.
+`modular_ntf_nsfw/config.dm` plus the real include list,
+`ntf_modular/zz_nsfw_module_includes.dm`. That list compiles the module only
+through the bridge and only when `NTF_NSFW` is defined. It lives outside the
+module root and is wired from `ntf_modular/include.dm`, so include tooling cannot
+slip it ahead of the base definitions; the old `modular_ntf_nsfw/include.dm` path
+is now a harmless compatibility shim. This keeps `tgmc.dme` free of
+module-specific includes and guarantees the module is compiled after every base
+definition. Do not add `modular_ntf_nsfw` files or the bridge wiring as
+top-level includes in `tgmc.dme`. When the define is off, the game runtime does
+not define or call any module type.
 
 ## Building
 
@@ -75,7 +76,7 @@ environment support in `tgui/rspack.config.cjs`. It uses a separate Rspack cache
 directory and removes it before each build so an old base bundle cannot leak
 into the module bundle.
 
-`modular_ntf_nsfw/include.dm` is kept in a stable order:
+`ntf_modular/zz_nsfw_module_includes.dm` is kept in a stable order:
 
 1. `code/_DEFINES/sexcon_defines_core.dm`
 2. `code/_DEFINES/nsfw_defines.dm`
@@ -83,11 +84,12 @@ into the module bundle.
 4. `code/_DEFINES/sexcon_defines.dm`
 5. every other module `.dm` file
 
-If files are added or removed, update that include file in the same order. The
+If files are added or removed, update that include list in the same order. The
 module type extensions depend on the first four define files being processed
 before the rest of the module. Preserve the `#ifdef NTF_NSFW`,
 `#ifdef NTF_NSFW_BRIDGE_INCLUDED`, and `#ifndef NTF_NSFW_INCLUDED` wrappers if
-this list is regenerated.
+this list is regenerated. `modular_ntf_nsfw/include.dm` is only a compatibility
+shim; do not put module includes back in it.
 
 DM compile check:
 
@@ -234,18 +236,19 @@ asset or base-cache details, not hidden adult definitions in the base.
   values. If an upstream map is changed in a way that touches those entries,
   regenerate that table; don't put the adult entries back into the base maps.
 - The module folder can be excluded from an upstream TGMC branch. If it is
-  excluded, also remove `ntf_modular/zz_nsfw_bridge.dm` and its include entry at
-  the end of `ntf_modular/include.dm`, then drop the module build script and
-  module README section. `tgmc.dme` has no module-specific includes. The
-  remaining base diff is then the non-adult cleanup.
+  excluded, also remove `ntf_modular/zz_nsfw_bridge.dm`,
+  `ntf_modular/zz_nsfw_module_includes.dm`, and the bridge's include entry at the
+  end of `ntf_modular/include.dm`, then drop the module build script and module
+  README section. `tgmc.dme` has no module-specific includes. The remaining base
+  diff is then the non-adult cleanup.
 - The base TGUI PlayerPreferences UI no longer contains adult genital rows or
   adult-only tabs. The module bundle overlays the affected PlayerPreferences
   files and includes the adult standalone interfaces, the adult
   character-creator data and preview modes, the Sex Preferences tab, the NSFW
   profile picture field, and the chat filter overlay.
 - The base and module compile with `NTF_NSFW` off and on respectively. The
-  module's `config.dm`, `include.dm`, DM sources, TGUI bundle, and the NTF bridge
-  are the only things needed for the adult variant.
+  module's `config.dm`, DM sources, TGUI bundle, and the NTF bridge plus its
+  include list are the only things needed for the adult variant.
 
 ## Quick verification checklist
 

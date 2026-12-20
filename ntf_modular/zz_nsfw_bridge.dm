@@ -8,10 +8,10 @@
 #ifndef NTF_NSFW_BRIDGE_INCLUDED
 #define NTF_NSFW_BRIDGE_INCLUDED
 
-// include.dm enforces NTF_NSFW and requires this bridge marker; keeping the
-// includes unconditional keeps the whole module include graph visible to include
-// tooling.
+// The module include list enforces NTF_NSFW and requires this bridge marker.
+// Keeping the bridge and list unconditional keeps the module include graph
+// visible to include tooling.
 #include "..\modular_ntf_nsfw\config.dm"
-#include "..\modular_ntf_nsfw\include.dm"
+#include "zz_nsfw_module_includes.dm"
 
 #endif
