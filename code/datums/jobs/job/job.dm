@@ -278,7 +278,7 @@ GLOBAL_PROTECT(exp_specialmap)
 		LAZYADD(SSjob.occupations_reroll, src)
 
 // Spawning mobs.
-/mob/living/proc/apply_assigned_role_to_spawn(datum/job/assigned_role, /datum/language/dt, client/player, datum/squad/assigned_squad, admin_action = FALSE)
+/mob/living/proc/apply_assigned_role_to_spawn(datum/job/assigned_role, client/player, datum/squad/assigned_squad, admin_action = FALSE)
 	job = assigned_role
 	set_skills(getSkillsType(job.return_skills_type(player?.prefs)))
 	if(ishuman(src))

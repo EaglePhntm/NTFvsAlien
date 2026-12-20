@@ -133,8 +133,13 @@
 		thrust_effect()
 
 /obj/item/clothing/mask/facehugger/latching/dropped(mob/user)
-	UnregisterSignal(wearer, COMSIG_LIVING_IGNITED)
+	if(QDELETED(src))
+		return
+	if(wearer)
+		UnregisterSignal(wearer, COMSIG_LIVING_IGNITED)
 	reset_attach_status()
+	if(QDELETED(src))
+		return
 	activetimer = addtimer(CALLBACK(src, PROC_REF(go_active)), activate_time*2, TIMER_STOPPABLE|TIMER_UNIQUE|TIMER_DELETE_ME)
 	update_icon()
 

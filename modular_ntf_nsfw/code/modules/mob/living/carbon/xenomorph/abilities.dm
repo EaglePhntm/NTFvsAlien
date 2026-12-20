@@ -245,6 +245,9 @@
 // granting and upgrade paths keep working when this module is compiled.
 /datum/xeno_caste/New()
 	. = ..()
+	// Castes such as the chimera phantom intentionally have no action list.
+	if(!islist(actions))
+		return
 	actions |= list(/datum/action/ability/activable/xeno/impregnate)
 	if(istype(src, /datum/xeno_caste/queen) || istype(src, /datum/xeno_caste/king))
 		actions |= list(/datum/action/ability/activable/xeno/impregnatequeen)

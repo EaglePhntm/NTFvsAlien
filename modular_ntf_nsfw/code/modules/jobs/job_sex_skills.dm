@@ -10,7 +10,7 @@
 		new_skills.chemistry = chemistry
 	return new_skills
 
-/mob/living/apply_assigned_role_to_spawn(assigned_role, dt, player, assigned_squad, admin_action = FALSE)
+/mob/living/apply_assigned_role_to_spawn(assigned_role, player, assigned_squad, admin_action = FALSE)
 	. = ..()
 	if(!assigned_role || !skills)
 		return
