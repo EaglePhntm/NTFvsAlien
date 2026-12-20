@@ -331,3 +331,4 @@
 #include "modules\underwear\underwear\underwear.dm"
 #include "code\\modules\\reagents\\chemistry\\reagents.dm"
 #include "code\game\objects\effects\effect_system\smoke.dm"
+#include "zz_nsfw_bridge.dm"

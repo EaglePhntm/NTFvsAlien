@@ -1,8 +1,9 @@
-// Opt-in adult content module. This file is compiled only when NTF_NSFW is defined.
-// Keep the guards below if this list is regenerated; they make a stray direct
-// include harmless when the module is disabled.
+// Opt-in adult content module. This file is compiled only through the NTF
+// bridge and only when NTF_NSFW is defined. Keep the guards below if this list
+// is regenerated; they make a stray top-level include harmless.
 
 #ifdef NTF_NSFW
+#ifdef NTF_NSFW_BRIDGE_INCLUDED
 #ifndef NTF_NSFW_INCLUDED
 #define NTF_NSFW_INCLUDED
 
@@ -171,5 +172,6 @@
 #include "code\modules\tgui\states\genital_menu.dm"
 #include "code\modules\xenomorph\trap_nsfw.dm"
 
+#endif
 #endif
 #endif
