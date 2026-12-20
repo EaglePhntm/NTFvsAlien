@@ -2293,7 +2293,7 @@
 		/obj/item/explosive/grenade/flashbang/stun = 4,
 		/obj/item/explosive/grenade/smokebomb/sleep = 4,
 		/obj/item/explosive/grenade/chem_grenade/teargas = 8,
-		/obj/item/roller/bedroll/sec = -1,
+		/obj/item/roller/bedroll/sec/quik_clap = -1,
 		/obj/item/explosive/grenade/bednade = 20,
 		/obj/item/clothing/under/rank/warden/corp = 1,
 		/obj/item/clothing/under/rank/security/corp = 2,

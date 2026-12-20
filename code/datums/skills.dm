@@ -700,7 +700,7 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	medical = SKILL_MEDICAL_NOVICE
 
 /datum/skills/specialist_vsdescort
-	name = "VSD Combat Escort" // VSD combat escort skill set.
+	name = "VSD Combat Escort" // Fucked up mix of slut and AC specialist skills.
 	melee_weapons = SKILL_MELEE_TRAINED //Katana LARP.
 	medical = SKILL_MEDICAL_PRACTICED // mildly trained at everything, but not enough to be a proper specialist.
 

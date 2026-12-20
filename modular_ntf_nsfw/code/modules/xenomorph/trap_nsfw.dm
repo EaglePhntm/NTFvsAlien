@@ -2,47 +2,19 @@
 
 /obj/structure/xeno/trap/update_icon_state()
 	. = ..()
-	switch(trap_type)
-		if(TRAP_HUGGER)
-			icon_state = "traphugger"
-		if(TRAP_SMOKE_NEURO)
-			icon_state = "trapneurogas"
-		if(TRAP_SMOKE_APHRO)
-			icon_state = "trapaphrogas"
-		if(TRAP_SMOKE_ACID)
-			icon_state = "trapacidgas"
-		if(TRAP_ACID_WEAK)
-			icon_state = "trapacidweak"
-		if(TRAP_ACID_NORMAL)
-			icon_state = "trapacid"
-		if(TRAP_ACID_STRONG)
-			icon_state = "trapacidstrong"
-		else
-			icon_state = "trap"
+	if(trap_type == TRAP_SMOKE_APHRO)
+		icon_state = "trapaphrogas"
 
 /obj/structure/xeno/trap/examine(mob/user)
 	. = ..()
-	if(!isxeno(user))
+	if(!isxeno(user) || trap_type != TRAP_SMOKE_APHRO)
 		return
-	. += "A hole for a little one to hide in ambush for or for spewing acid."
-	switch(trap_type)
-		if(TRAP_HUGGER)
-			var/hugger_amount = length(huggers)
-			. += hugger_amount == 1 ? "There's a little one inside." : "There's [hugger_amount] little ones inside."
-		if(TRAP_SMOKE_NEURO)
-			. += "There's pressurized neurotoxin inside."
-		if(TRAP_SMOKE_APHRO)
-			. += "There's pressurized aphrotoxin inside."
-		if(TRAP_SMOKE_ACID)
-			. += "There's pressurized acid gas inside."
-		if(TRAP_ACID_WEAK)
-			. += "There's pressurized weak acid inside."
-		if(TRAP_ACID_NORMAL)
-			. += "There's pressurized normal acid inside."
-		if(TRAP_ACID_STRONG)
-			. += "There's strong pressurized acid inside."
-		else
-			. += "It's empty."
+	var/list/examine_lines = .
+	// The base examine switch treats the adult trap type as unknown and appends
+	// "It's empty." Replace that fallback with the actual adult gas description.
+	if(length(examine_lines) && examine_lines[length(examine_lines)] == "It's empty.")
+		examine_lines.len--
+	. += "There's pressurized aphrotoxin inside."
 
 /obj/structure/xeno/trap/trigger_trap(datum/source, atom/movable/AM, oldloc, oldlocs)
 	SIGNAL_HANDLER

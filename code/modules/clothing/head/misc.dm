@@ -291,7 +291,7 @@
 
 /obj/item/clothing/head/garrisoncap
 	name = "Garrison Cap"
-	desc = "The garrison cap for your service uniform."
+	desc = "The garrison cap for your service uniform. It reminds you of a shur for the external female genitalia."
 	icon_state = "garrisoncap" //with thanks to Fitz 'Pancake' Sholl
 	worn_icon_state = "garrisoncap" //with thanks to Fitz 'Pancake' Sholl
 	armor_protection_flags = HEAD

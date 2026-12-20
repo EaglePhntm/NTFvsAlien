@@ -5,6 +5,9 @@
 	var/datum/skills/new_skills = ..()
 	if(new_skills)
 		new_skills.sex = sex
+		// The base Copy() predates chemistry and does not clone it; keep it here
+		// so module-side copies (job spawn, skill editing) do not reset base skills.
+		new_skills.chemistry = chemistry
 	return new_skills
 
 /mob/living/apply_assigned_role_to_spawn(assigned_role, dt, player, assigned_squad, admin_action = FALSE)

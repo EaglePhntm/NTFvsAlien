@@ -34,7 +34,8 @@
 #define SKILL_SEX_EXPERT 2
 #define SKILL_SEX_MASTER 3
 
-GLOBAL_VAR_INIT(max_larva_count_per_mob, 3)
+#define MAX_LARVA_PREGNANCIES_DEFAULT 3
+GLOBAL_VAR_INIT(max_larva_count_per_mob, MAX_LARVA_PREGNANCIES_DEFAULT)
 #define span_love(str) ("<span class='love'>" + str + "</span>")
 #define span_lovebold(str) ("<span class='lovebold'>" + str + "</span>")
 #define span_loveextreme(str) ("<span class='love_extreme'>" + str + "</span>")

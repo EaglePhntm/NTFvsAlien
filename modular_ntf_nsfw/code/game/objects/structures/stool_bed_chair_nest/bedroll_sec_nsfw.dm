@@ -5,5 +5,5 @@
 
 /obj/item/roller/bedroll/sec/quik_clap
 	name = "folded quik-clap bedroll"
-	desc = "Corpsec standard issue bedroll, for comfort while deployed."
+	desc = "Corpsec Standard issue bedroll to deliver express hole-gaping punishments with comfort of a bed for the slut/stud-curity."
 	rollertype = /obj/structure/bed/bedroll/sec/quik_clap

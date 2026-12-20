@@ -55,7 +55,7 @@
 
 /obj/item/clothing/underwear/briefs/mankini
 	name = "mankini"
-	desc = "A brief, revealing swimsuit."
+	desc = "Kinky."
 	icon_state = "mankini"
 
 /obj/item/clothing/underwear/briefs/panties

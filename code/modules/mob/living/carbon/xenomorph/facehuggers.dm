@@ -15,7 +15,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
  */
 /obj/item/clothing/mask/facehugger
 	name = "facehugger"
-	desc = "It has some sort of a tube at the end of its tail."
+	desc = "It has some sort of weird alien dick and a strong boney tail."
 	icon = 'icons/Xeno/Effects.dmi'
 	icon_state = "facehugger"
 	worn_icon_state = "facehugger"

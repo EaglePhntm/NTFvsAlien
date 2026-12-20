@@ -96,6 +96,11 @@ sources change (or the prebuilt bundle in the module is already up to date).
 - The sex skill data and job-spawn skill restoration, including the Show Skills
   list, the sex skill on copied skills, and the adult campaign perk
   (`Morale Upkeep Training`).
+- Adult skill integration beyond job spawning: sex-skill preservation in the base
+  `modifyRating`, `modifyAllRatings`, and `setRating` helpers (with an optional
+  trailing `sex` argument for module callers), the generic skillbook sex entry,
+  and the neural station's extraction/imprint/console skill lists and milker
+  restraints.
 - Adult flavour text restored from the original base definitions: liaison and
   synthetic job descriptions, CLF/messiah/liaison spawn messages, colony
   survival announcements, the Morale Officer line, the hive-target stim text,
@@ -118,7 +123,9 @@ sources change (or the prebuilt bundle in the module is already up to date).
 - The former ERP "Pranksters" emergency-response event, its jobs, outfits, gear,
   radio key, skills, and supplies.
 - Adult clothing, fetish/BDSM clothing, underwear items, hypnogoggles, the
-  Aphrodite armor, adult furniture, decals, posters, and adult research samples.
+  Aphrodite armor, adult furniture (including the quik-clap security bedroll),
+  decals, posters, adult research samples, and the adult variants of the NTF/KN
+  stealth suits.
 - Restored adult item acquisition and compatibility hooks: the original
   product lists on the affected vending machines, adult engineer/synthetic
   loadout registry entries, the adult metal construction recipes, the security
@@ -128,7 +135,9 @@ sources change (or the prebuilt bundle in the module is already up to date).
   destructive-analyzer research values. The global registries are populated at
   runtime before map atoms initialize so vendor inventories see them.
 - The latching lay-egg action branch, including the advanced-hugger toggle and
-  the latching hugger choice, is restored in the module.
+  the latching hugger choice, is restored in the module. The latching-hugger
+  mutation's adult trait handling and description are restored as well, along
+  with the defiler reagent-selector's adult reagent description.
 - The original adult map content is restored when maps load. Module-only adult
   map objects (stasis chairs, latching facehuggers, adult clothing, kink/BDSM
   furniture, decals, and items) and the original adult map vars (reagent lists,
@@ -136,6 +145,8 @@ sources change (or the prebuilt bundle in the module is already up to date).
   initialize. The compiled-in Admin_Level map is restored after world atom
   initialization through the module's atom-subsystem hook. The base maps contain
   no module-only map references.
+- Adult round-end statistics and the mode-specific xeno larva-pregnancy limit are
+  restored through module game-mode overrides.
 - Aphrotoxin chemistry, smoke, ammo types, grenades, artillery shells, storage
   items, and adult xeno gas glob definitions.
 - Adult emotes, species sound lists, adult speech/love spans, and the ERP chat
@@ -149,8 +160,9 @@ The base keeps the ordinary mechanics that those systems use: the shared radio
 and faction framework, the shared clothing/underwear slot system, the generic
 facehugger and xeno gameplay code, and the upstream TGMC content. The module
 restores adult behaviour with same-type var blocks, same-type proc overrides,
-`..()` calls, and module-side runtime list initialization; it does not require
-calls from base code into the module.
+`..()` calls, direct parent-type proc calls where a full replacement is needed,
+and module-side runtime list initialization; it does not require calls from base
+code into the module.
 
 Neutral radio/faction names (`Pranksters`) and the shared "erp" job-icon key
 remain in the base so the optional ERP event can use the ordinary radio and
@@ -177,7 +189,9 @@ setup/UI integration. The remaining differences are:
   joke items (for example the `sexy-clown`/`sexy-mime` outfits and the "Pussy
   Wagon" janicart), the rabbit-ears description, and ordinary swearing were left
   alone because they are upstream content or general profanity, not NTF
-  adult-only mechanics.
+  adult-only mechanics. Merely suggestive item descriptions such as the garrison
+  cap, loadout holopad, mankini, and facehugger, plus the profane VSD
+  combat-escort skill comment, were restored to the base after the initial pass.
 - The original character-creator genital rows, naked/aroused preview modes, and
   the Sex Preferences tab are not present in the base PlayerPreferences UI. The
   module provides the standalone in-game Genital Menu and Sex Preferences
@@ -185,10 +199,11 @@ setup/UI integration. The remaining differences are:
   character-setup widgets were not re-created as a module TGUI overlay.
 - The NSFW profile-picture input field is not re-created in the module UI. Its
   saved data variable and its examine display are restored.
-- Generic skill-edit helpers in the base no longer take the adult sex argument.
-  The module restores job sex skill values, skill copying, the Show Skills
-  listing, and the adult campaign sex perk, but generic base skill-modifier
-  helpers do not treat sex as an editable skill.
+- The global `getSkills()`/`getSkillsType()` caches in the base still key only on
+  the base skill values. The module preserves and can edit the sex skill through
+  job assignment, skill copying, the type-level rating helpers, the skillbook,
+  the Show Skills list, and the neural station, but direct calls to those global
+  constructors (and cached skill tags) do not include the adult sex skill.
 
 The core adult gameplay content is present in the module, and the base compiles
 and runs with the module disabled. The gaps above are integration work rather

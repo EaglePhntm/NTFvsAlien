@@ -94,7 +94,7 @@
 
 /obj/item/radio/loadout_tool/large
 	name = "Personal Holopad"
-	desc = "A holopad used for radio communication and other personal things. Also used to download miniskillsofts into your neural implant RAM, temporary and less effective than actual skillsofts that are chip based."
+	desc = "A holopad used for radio communication and other personal things such as watching porn in a larger screen, duh. Also used to download miniskillsofts into your neural implant RAM, temporary and less effective than actual skillsofts that are chip based."
 	icon_state = "pda_large_white"
 	screen_overlay = "pda_large_on"
 
