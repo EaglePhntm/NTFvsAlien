@@ -119,6 +119,16 @@ sources change (or the prebuilt bundle in the module is already up to date).
   radio key, skills, and supplies.
 - Adult clothing, fetish/BDSM clothing, underwear items, hypnogoggles, the
   Aphrodite armor, adult furniture, decals, posters, and adult research samples.
+- Restored adult item acquisition and compatibility hooks: the original
+  product lists on the affected vending machines, adult engineer/synthetic
+  loadout registry entries, the adult metal construction recipes, the security
+  belt whitelist, security/military-police locker contents, artillery shell
+  ammo lists and supply crates, modular-armor and grenade-launcher
+  compatibility lists, the xeno research experiment target list, and
+  destructive-analyzer research values. The global registries are populated at
+  runtime before map atoms initialize so vendor inventories see them.
+- The latching lay-egg action branch, including the advanced-hugger toggle and
+  the latching hugger choice, is restored in the module.
 - Aphrotoxin chemistry, smoke, ammo types, grenades, artillery shells, storage
   items, and adult xeno gas glob definitions.
 - Adult emotes, species sound lists, adult speech/love spans, and the ERP chat
@@ -171,11 +181,6 @@ integration. The remaining differences are:
   character-setup widgets were not re-created as a module TGUI overlay.
 - The NSFW profile-picture input field is not re-created in the module UI. Its
   saved data variable and its examine display are restored.
-- Adult item acquisition paths are not fully re-added. The original base
-  vending, belt, loadout, and campaign compatibility lists that mentioned the
-  moved adult items were cleaned out with the items; the module types and adult
-  job outfits exist, but those vendor/loadout compatibility entries have not
-  been moved into module hooks yet.
 - Generic skill-edit helpers in the base no longer take the adult sex argument.
   The module restores job sex skill values, skill copying, the Show Skills
   listing, and the adult campaign sex perk, but generic base skill-modifier
@@ -190,8 +195,10 @@ than hidden adult definitions in the base.
 - Keep `NTF_NSFW` commented out in the default branch.
 - The base-side changes are removals of adult-only definitions and explicit
   flavour, neutral `Pranksters` radio/faction naming, neutral job-spawn
-  placeholders, and the generic TGUI output/cache environment support. The base
-  does not call into a module proc.
+  placeholders, the generic TGUI output/cache environment support, and a
+  generic paygrade-label extension list (`GLOB.paygrade_overrides`) consumed
+  by `get_paygrades()`. The module fills that list; the base does not call into
+  a module proc.
 - The module folder can be excluded from an upstream TGMC branch. If it is
   excluded, also remove the `modular_ntf_nsfw/config.dm` include and the guarded
   module include at the end of `tgmc.dme`, and drop the module build script and

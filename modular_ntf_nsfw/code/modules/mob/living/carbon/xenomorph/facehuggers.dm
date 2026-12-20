@@ -915,3 +915,36 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 		UnregisterSignal(wearer, COMSIG_LIVING_IGNITED)
 	wearer = null
 	STOP_PROCESSING(SSobj, src)
+
+// Restore the adult latching-hugger branch in the lay-egg action.
+
+/datum/action/ability/xeno_action/lay_egg/action_activate(mob/living/carbon/xenomorph/user)
+	var/mob/living/carbon/xenomorph/xeno = owner
+	var/turf/current_turf = get_turf(owner)
+
+	if(!current_turf.check_alien_construction(owner, planned_building = /obj/alien/egg/hugger))
+		return fail_activate()
+
+	if(!xeno.loc_weeds_type)
+		to_chat(user, span_xenowarning("Our eggs wouldn't grow well enough here. Lay them on resin."))
+		return fail_activate()
+
+	owner.visible_message(span_xenonotice("[owner] starts planting an egg."), \
+		span_xenonotice("We start planting an egg."), null, 5)
+
+	if(!do_after(owner, 2.5 SECONDS, NONE, current_turf, BUSY_ICON_BUILD, extra_checks = CALLBACK(current_turf, TYPE_PROC_REF(/turf, check_alien_construction), owner)))
+		return fail_activate()
+
+	if(!xeno.loc_weeds_type)
+		return fail_activate()
+
+	if(!use_advanced_huggers)
+		new /obj/alien/egg/hugger(current_turf, xeno.get_xeno_hivenumber(), use_selected_hugger ? xeno_owner.selected_hugger_type : null, hand_attach_time_multiplier)
+	else
+		advanced_plant_egg(current_turf, xeno, user)
+
+	playsound(current_turf, 'sound/effects/splat.ogg', 15, 1, SHORT_SOUND_RANGE)
+
+	succeed_activate()
+	add_cooldown()
+	owner.record_traps_created()
