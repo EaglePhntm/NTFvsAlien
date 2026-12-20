@@ -107,13 +107,13 @@
 		spirited_away.anchored = FALSE
 	if(isliving(spirited_away))
 		ADD_TRAIT(spirited_away, TRAIT_IMMOBILE, type)
+	crate_fuckening()
 	spirited_away.moveToNullspace()
 	baloon.icon_state = initial(baloon.icon_state)
 	holder_obj.vis_contents += baloon
 
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), get_turf(holder_obj), 'sound/items/fultext_deploy.ogg', 50, TRUE), 0.4 SECONDS)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), get_turf(holder_obj), 'sound/items/fultext_launch.ogg', 50, TRUE), 7.4 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(crate_fuckening), spirited_away), 7.5 SECONDS)
 
 	addtimer(CALLBACK(src, PROC_REF(cleanup_extraction)), 8 SECONDS)
 	if(ishuman(spirited_away))
@@ -147,10 +147,11 @@
 	active = FALSE
 
 /obj/item/fulton_extraction_pack/proc/crate_fuckening(var/atom/movable/spirited_away)
-	if(istype(spirited_away, /obj/structure/closet/crate))
-		var/obj/structure/closet/crate/scrate = spirited_away
-		if(!scrate.welded)
+	if(istype(spirited_away, /obj/structure/closet))
+		var/obj/structure/closet/scrate = spirited_away
+		if(!scrate.welded && !scrate.locked)
 			scrate.bust_open()
+			balloon_alert_to_viewers("[scrate]'s contents spill as it tilts open!")
 
 /obj/item/fulton_extraction_pack/tank
 	name = "heavy tank fulton"

@@ -16,6 +16,7 @@
 	alert_observers = TRUE
 	/// TRUE only while the colony disaster timer is starting this event, so the normal event pool never picks it.
 	var/disaster_roll = FALSE
+	gamemode_whitelist = list(/datum/game_mode/infestation/secret_of_life)
 
 /datum/round_event_control/colony_disaster/can_spawn_event(players_amt, gamemode, force = FALSE)
 	if(!length(SSmapping.levels_by_trait(ZTRAIT_GROUND)))

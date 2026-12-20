@@ -98,6 +98,11 @@
 
 /// One artillery shell going off: a big blast plus a ring of shrapnel.
 /proc/colony_artillery_detonate(turf/impact, shrapnel_count = 24)
+	for(var/obj/machinery/deployable/mounted/sentry/ads_system/ads in range(GLOB.ads_intercept_range,impact))
+		if(!COOLDOWN_FINISHED(ads, intercept_cooldown))
+			continue
+		if(ads.try_intercept(impact, src))
+			return
 	explosion(impact, 1, 3, 6, 8, 7, adminlog = FALSE)
 	var/datum/ammo/shrapnel_ammo = GLOB.ammo_list[/datum/ammo/bullet/colony_artillery_shrapnel]
 	var/offset = rand(0, 359)
