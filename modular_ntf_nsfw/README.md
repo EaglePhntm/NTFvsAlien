@@ -78,7 +78,7 @@ into the module bundle.
 
 `ntf_modular/zz_nsfw_module_includes.dm` is kept in a stable order:
 
-1. `code/_DEFINES/sexcon_defines_core.dm`
+1. `code/_DEFINES/sexcon.dm`
 2. `code/_DEFINES/nsfw_defines.dm`
 3. `code/_DEFINES/nsfw_types.dm`
 4. `code/_DEFINES/sexcon_defines.dm`

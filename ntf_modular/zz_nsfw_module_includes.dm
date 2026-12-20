@@ -7,7 +7,7 @@
 #ifndef NTF_NSFW_INCLUDED
 #define NTF_NSFW_INCLUDED
 
-#include "..\modular_ntf_nsfw\code\_DEFINES\sexcon_defines_core.dm"
+#include "..\modular_ntf_nsfw\code\_DEFINES\sexcon.dm"
 #include "..\modular_ntf_nsfw\code\_DEFINES\nsfw_defines.dm"
 #include "..\modular_ntf_nsfw\code\_DEFINES\nsfw_types.dm"
 #include "..\modular_ntf_nsfw\code\_DEFINES\sexcon_defines.dm"
