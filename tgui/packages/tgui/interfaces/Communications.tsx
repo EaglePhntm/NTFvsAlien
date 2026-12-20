@@ -176,12 +176,12 @@ const MainMenu = ({ act, data }: { act: ActionFn; data: CommData }) => {
             >
               Message list
             </MenuButton>
-            {data.canAward && (
+            {!!data.canAward && (
               <MenuButton act={act} action="award" icon="award">
                 Award a medal
               </MenuButton>
             )}
-            {data.distressAllowed && (
+            {!!data.distressAllowed && (
               <MenuButton
                 act={act}
                 action="distress"
@@ -191,7 +191,7 @@ const MainMenu = ({ act, data }: { act: ActionFn; data: CommData }) => {
                 Send distress beacon
               </MenuButton>
             )}
-            {data.evacuationStandingBy && (
+            {!!data.evacuationStandingBy && (
               <MenuButton
                 act={act}
                 action="evacuation_start"
@@ -201,7 +201,7 @@ const MainMenu = ({ act, data }: { act: ActionFn; data: CommData }) => {
                 Initiate emergency evacuation
               </MenuButton>
             )}
-            {data.evacuationInProgress && (
+            {!!data.evacuationInProgress && (
               <MenuButton act={act} action="delta_cancel" icon="ban">
                 Cancel Delta Alert
               </MenuButton>
@@ -346,14 +346,14 @@ const AlertLevels = ({ act, data }: { act: ActionFn; data: CommData }) => (
     <Box mb={1}>Current alert level: {data.alertLevel}</Box>
     {!!(data.stateOfEmergency || data.evacStatus) && (
       <NoticeBox danger>
-        {data.selfDestructActive && (
+        {!!data.selfDestructActive && (
           <>
             The self-destruct mechanism is active.{' '}
             {!data.evacuationInProgress &&
               'You have to manually deactivate it.'}
           </>
         )}
-        {data.evacuationInProgress &&
+        {!!data.evacuationInProgress &&
           'Evacuation initiated. Evacuate or rescind evacuation orders.'}
       </NoticeBox>
     )}
@@ -511,7 +511,7 @@ export const Communications = (props) => {
                 act={act}
               />
             )}
-            {screen === SCREEN.DISTRESS && data.distressAllowed && (
+            {screen === SCREEN.DISTRESS && !!data.distressAllowed && (
               <Confirmation
                 title="Confirm Distress Beacon"
                 text="Are you sure you want to trigger a distress signal? The signal can be picked up by anyone listening, friendly or not."

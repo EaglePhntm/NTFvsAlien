@@ -80,7 +80,7 @@
 
 	var/list/targets = list()
 	for(var/other_faction in known_factions)
-		if(other_faction == exclude_faction) //  || (other_faction in GLOB.noncanon_factions)
+		if(other_faction == exclude_faction || (other_faction in GLOB.noncanon_factions))
 			continue
 		targets += other_faction
 	return targets

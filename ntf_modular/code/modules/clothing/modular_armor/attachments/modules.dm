@@ -269,6 +269,7 @@ warning: overcharging too much will result in an explosion, accumulated energy d
 	. = ..()
 	var/datum/action/item_action/toggle/toggle_action = locate(/datum/action/item_action/toggle) in actions
 	toggle_action?.set_toggle(active)
+	update_iff_action_icon()
 
 /obj/item/armor_module/module/helmet_iff/on_attach(obj/item/attaching_to, mob/user)
 	. = ..()
@@ -286,7 +287,22 @@ warning: overcharging too much will result in an explosion, accumulated energy d
 /obj/item/armor_module/module/helmet_iff/handle_actions(datum/source, mob/user, slot)
 	if(user)
 		update_iff_trait(user)
+	update_iff_action_icon()
 	return ..()
+
+/obj/item/armor_module/module/helmet_iff/ui_action_click(mob/user, datum/action/item_action/toggle/action)
+	. = ..()
+	update_iff_action_icon()
+
+///Swaps the action button's icon between the on/off states in the helmet module DMI.
+/obj/item/armor_module/module/helmet_iff/proc/update_iff_action_icon()
+	var/datum/action/item_action/toggle/toggle_action = locate(/datum/action/item_action/toggle) in actions
+	if(!toggle_action)
+		return
+	toggle_action.use_obj_appeareance = FALSE
+	toggle_action.action_icon = 'ntf_modular/icons/mob/modular/modular_armor_modules.dmi'
+	toggle_action.action_icon_state = active ? "iff_module_on" : "iff_module_off"
+	toggle_action.update_button_icon()
 
 /obj/item/armor_module/module/helmet_iff/activate(mob/living/user)
 	active = !active

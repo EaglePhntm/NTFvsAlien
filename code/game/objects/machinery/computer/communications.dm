@@ -114,7 +114,7 @@
 	return data
 
 ///All actions return TRUE when handled so tgui refreshes immediately after every button press.
-/obj/machinery/computer/communications/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+/obj/machinery/computer/communications/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/ui_state)
 	. = ..()
 	if(.)
 		return TRUE
@@ -156,7 +156,7 @@
 			if(istype(I) && ((ACCESS_MARINE_CAPTAIN in I.access) || (ACCESS_MARINE_BRIDGE in I.access)))
 				switch_alert_level(tmp_alertlevel)
 			else
-				to_chat(user, span_warning("You are not authorized to do this."))
+				to_chat(user, span_warning("ID required, hold the authorized ID in your hand."))
 			tmp_alertlevel = SEC_LEVEL_GREEN //Reset to green.
 			state = STATE_DEFAULT
 			return TRUE
@@ -456,9 +456,8 @@
 				return TRUE
 			log_game("[key_name(user)] set [faction] IFF recognition: [faction] -> [target_faction] = [new_relation] (one-way).")
 			message_admins("[ADMIN_TPMONTY(user)] set [faction] IFF recognition: [faction] -> [target_faction] = [new_relation] (one-way).")
-			to_chat(user, span_notice("Set [faction] IFF recognition towards [target_faction] to [new_relation]. This does not change how [target_faction] sees [faction]."))
 			if(new_relation != FACTION_RELATION_NEUTRAL) //dont spam neutraling
-				faction_announce("[faction] IFF now recognizes [target_faction] as [new_relation]. This is one-way and does not change [target_faction]'s IFF.", "IFF Change.", "Faction relations adjusted.", should_play_sound = FALSE, to_faction = faction)
+				faction_announce("[faction] IFF now recognizes [target_faction] as [new_relation].", "IFF Change.", "Faction relations adjusted.", should_play_sound = FALSE, to_faction = faction)
 			state = STATE_RELATIONS
 			return TRUE
 

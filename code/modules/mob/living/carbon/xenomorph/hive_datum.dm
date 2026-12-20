@@ -225,12 +225,14 @@
 		"location" = get_xeno_location(struct),
 	)
 
-///Only members of this hive can change its own IFF relations.
+///Only this hive's ruler and assigned leaders can change its IFF relations.
 /datum/hive_status/proc/can_set_faction_relations(mob/user)
 	if(!isxeno(user) || user.stat == DEAD || user.incapacitated())
 		return FALSE
 	var/mob/living/carbon/xenomorph/xeno_user = user
-	return xeno_user.get_hive() == src
+	if(xeno_user.get_hive() != src || xeno_user.get_xeno_hivenumber() != hivenumber)
+		return FALSE
+	return xeno_user == living_xeno_ruler || !!(xeno_user.xeno_flags & XENO_LEADER) || (xeno_user in xeno_leader_list)
 
 /datum/hive_status/proc/set_xeno_faction_relation(mob/user, target_faction, new_relation)
 	if(!can_set_faction_relations(user))
