@@ -5,10 +5,11 @@
 
 /mob/living/carbon/xenomorph/facehugger/Initialize(mapload, do_not_set_as_ruler, _hivenumber)
 	. = ..()
-	if(istype(hugger_type, /obj/item/clothing/mask/facehugger/latching))
+	if(ispath(hugger_type, /obj/item/clothing/mask/facehugger/latching))
 		var/obj/item/clothing/mask/facehugger/latching/latching_hugger = hugger_type
-		if(latching_hugger.filter_color)
-			set_filtercolor(latching_hugger.filter_color)
+		var/filter_color = initial(latching_hugger.filter_color)
+		if(filter_color)
+			set_filtercolor(filter_color)
 
 /mob/living/carbon/xenomorph/facehugger/larval
 	hugger_type = /obj/item/clothing/mask/facehugger/latching
