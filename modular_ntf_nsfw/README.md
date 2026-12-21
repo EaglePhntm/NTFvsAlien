@@ -106,6 +106,10 @@ sources change (or the prebuilt bundle in the module is already up to date).
 
 ## Map content spawners
 
+StrongDMM and other SpacemanDMM-based mapping tools skip the module because the
+bridge removes it when `SPACEMAN_DMM` is defined. Raw NSFW-only types therefore
+do not appear in the mapping list; use the base spawner entry for the pair.
+
 Base maps use mapper-facing spawners for content whose adult version lives in
 this module:
 

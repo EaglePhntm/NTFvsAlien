@@ -13,7 +13,9 @@ repository code, build, and mapping rules are in the root
   and behavior. Safe fallback types live in the base build and use safe names
   and descriptions.
 - Map files reference `/obj/effect/map_spawner/<pair>` types, never adult target
-  types.
+  types. StrongDMM and other SpacemanDMM-based mapping tools skip the NSFW
+  module when `SPACEMAN_DMM` is defined, so raw NSFW types do not appear in the
+  mapping list.
 - A new `.dm` file in the module must be added to the module include list in
   [zz_nsfw_module_includes.dm](../ntf_modular/zz_nsfw_module_includes.dm). DM
   does not discover files automatically.
@@ -62,7 +64,8 @@ For a map-placed item, make these edits:
    [map_spawner.dm](../code/game/objects/effects/map_spawner.dm).
 3. Add the matching adult target in
    [map_spawner_targets.dm](code/game/objects/effects/map_spawner_targets.dm).
-4. Place the **spawner** in the map, usually in StrongDMM.
+4. Place the **spawner** in the map, usually in StrongDMM. The raw NSFW target
+   will not be selectable there; only the base spawner is.
 
 The pair looks like this (the `pink_thing` names are examples):
 
