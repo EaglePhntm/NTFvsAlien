@@ -232,7 +232,6 @@
 		sound_override = sound_to_play,
 		style = OOC_ALERT_GAME,
 	)
-	SSvote.initiate_vote()
 
 //have to have this late
 /datum/game_mode/post_setup()

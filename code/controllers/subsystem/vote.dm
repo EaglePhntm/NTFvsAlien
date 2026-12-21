@@ -28,6 +28,8 @@ SUBSYSTEM_DEF(vote)
 	var/list/voting = list()
 	/// If a vote is currently taking place
 	var/vote_happening = FALSE
+	/// The timer id of the shipmap vote
+	var/shipmap_timer_id
 	/// Pop up this vote screen on everyone's screen?
 	var/forced_popup = FALSE
 	/// Shuffle vote choices separately for each client? (topvoting NPC mitigation)
@@ -38,7 +40,6 @@ SUBSYSTEM_DEF(vote)
 	var/list/voteweights_by_choice = list()
 	///whether we need to auto run a groundmap vote after shipmap, due to a gamemode change
 	var/force_groundmap_vote = FALSE
-	var/shipmap_timer_id
 
 // Called by master_controller
 /datum/controller/subsystem/vote/fire()
@@ -78,24 +79,7 @@ SUBSYSTEM_DEF(vote)
 		total_votes += votes
 		if(votes > greatest_votes)
 			greatest_votes = votes
-	//default-vote for everyone who didn't vote
-	if(!CONFIG_GET(flag/default_no_vote) && length(choices))
-		var/list/non_voters = GLOB.directory.Copy()
-		non_voters -= voted
-		for (var/non_voter_ckey in non_voters)
-			var/client/C = non_voters[non_voter_ckey]
-			if(!C || C.is_afk())
-				non_voters -= non_voter_ckey
-		if(length(non_voters) > 0)
-			if(mode == SSVOTE_RESTART || mode == SSVOTE_ENDROUND)
-				choices["Continue Playing"] += length(non_voters)
-				if(choices["Continue Playing"] >= greatest_votes)
-					greatest_votes = choices["Continue Playing"]
-			else if(mode == SSVOTE_GAMEMODE)
-				if(GLOB.master_mode in choices)
-					choices[GLOB.master_mode] += length(non_voters)
-					if(choices[GLOB.master_mode] >= greatest_votes)
-						greatest_votes = choices[GLOB.master_mode]
+	//default-vote for everyone who didn't vote -- REMOVED
 	. = list()
 	if(greatest_votes)
 		for(var/option in choices)
@@ -103,12 +87,8 @@ SUBSYSTEM_DEF(vote)
 				. += option
 
 /// Announce the votes tally to everyone
-/datum/controller/subsystem/vote/proc/announce_result(forced_result)
-	var/list/winners
-	if(forced_result)
-		winners = list(forced_result)
-	else
-		winners = get_result()
+/datum/controller/subsystem/vote/proc/announce_result()
+	var/list/winners = get_result()
 	var/text
 	var/discord_text = ""
 
@@ -138,6 +118,7 @@ SUBSYSTEM_DEF(vote)
 		if(!votes)
 			votes = 0
 		text += "\n<b>[choices[i]]:</b> [votes]"
+		discord_text += "**[choices[i]]:** [votes]\n"
 	if(mode != SSVOTE_CUSTOM)
 		if(length(winners) > 1)
 			text += "<hr><b>Vote Tied Between:</b>"
@@ -165,7 +146,9 @@ SUBSYSTEM_DEF(vote)
 
 /// Apply the result of the vote if it's possible
 /datum/controller/subsystem/vote/proc/result(default_result)
-	. = announce_result(default_result)
+	. = default_result
+	if(!.)
+		. = announce_result()
 	if(!.)
 		return
 	var/restart = FALSE
@@ -237,6 +220,34 @@ SUBSYSTEM_DEF(vote)
 			if(timeleft(shipmap_timer_id))
 				//the votes are already queued, skip this
 				return
+			var/ship_change_required
+			var/ground_change_required
+			GLOB.master_mode = . //changes the current gamemode
+			//we check the gamemode's whitelists and blacklists to see if a map change and restart is required
+			if(new_gamemode.whitelist_ship_maps ? !(SSmapping.configs[SHIP_MAP].map_name in new_gamemode.whitelist_ship_maps) : (new_gamemode.blacklist_ship_maps && (SSmapping.configs[SHIP_MAP].map_name in new_gamemode.blacklist_ship_maps)))
+				ship_change_required = TRUE
+			if(new_gamemode.whitelist_ground_maps ? !(SSmapping.configs[GROUND_MAP].map_name in new_gamemode.whitelist_ground_maps) : (new_gamemode.blacklist_ground_maps && (SSmapping.configs[GROUND_MAP].map_name in new_gamemode.blacklist_ground_maps)))
+				ground_change_required = TRUE
+			//we queue up the required votes and restarts
+			if(ship_change_required && ground_change_required)
+				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_SHIPMAP, null, TRUE), 5 SECONDS)
+				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_GROUNDMAP, null, TRUE), CONFIG_GET(number/vote_period) + 5 SECONDS)
+				SSticker.Reboot("Restarting server when valid ship and ground map selected", (CONFIG_GET(number/vote_period) * 2) + 15 SECONDS)
+				return
+			else if(ship_change_required)
+				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_SHIPMAP, null, TRUE), 5 SECONDS)
+				SSticker.Reboot("Restarting server when valid ship map selected", CONFIG_GET(number/vote_period) + 15 SECONDS)
+			else if(ground_change_required)
+				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_GROUNDMAP, null, TRUE), 5 SECONDS)
+				SSticker.Reboot("Restarting server when valid ground map selected", CONFIG_GET(number/vote_period) + 15 SECONDS)
+			else if(antag_change_required)
+				SSticker.Reboot("Restarting server to switch antag map", 15 SECONDS)
+			else
+				if(SSticker.current_state < GAME_STATE_PLAYING)
+					//if the game is in preround, we can play the newly voted mode immediately
+					GLOB.master_mode = .
+			return
+		if(SSVOTE_GROUNDMAP)
 			VM = config.maplist[GROUND_MAP][.]
 			SSmapping.changemap(VM, GROUND_MAP)
 			SEND_SIGNAL(src, COMSIG_GROUNDMAP_VOTE_RESULT, .)
@@ -260,8 +271,8 @@ SUBSYSTEM_DEF(vote)
 			SSticker.mode.round_finished = "Democracy"
 			SSticker.Reboot("Restart vote successful.", 1)
 		else
-			to_chat(world, "<span style='boltnotice'>Notice:Restart vote will not restart the server automatically because there are active admins on.</span>")
-			message_admins("A restart vote has passed, but there are active admins on with +SERVER, so it has been canceled. If you wish, you may restart the server.")
+			to_chat(world, "<span style='boldnotice'>Notice:Restart vote will not restart the server automatically because there are active admins on.</span>")
+			message_admins("A restart vote has passed, but there are active admins on with +SERVER, so it has been canceled. If you wish, you may restart the server.", sound('sound/effects/adminhelp.ogg', channel = CHANNEL_ADMIN), TRUE)
 	if(endround)
 		var/active_admins = FALSE
 		for(var/client/C in GLOB.admins)
@@ -272,10 +283,11 @@ SUBSYSTEM_DEF(vote)
 			SSticker.force_ending = TRUE
 			SSticker.mode.round_finished = "Democracy"
 		else
-			to_chat(world, "<span style='boltnotice'>Notice:End round vote will not end the round automatically because there are active admins on.</span>")
-			message_admins("An end round vote has passed, but there are active admins on with +SERVER, so it has been canceled. If you wish, you may end the round.")
+			to_chat(world, "<span style='boldnotice'>Notice:End round vote will not restart the server automatically because there are active admins on.</span>")
+			message_admins("An end round vote has passed, but there are active admins on with +SERVER, so it has been canceled. If you wish, you may restart the server.", sound('sound/effects/adminhelp.ogg', channel = CHANNEL_ADMIN), TRUE)
 			if(!("Democracy" in SSticker.mode.round_end_states))
 				SSticker.mode.round_end_states.Insert(1, "Democracy")
+
 
 /// Register the vote of one player
 /datum/controller/subsystem/vote/proc/submit_vote(vote)
@@ -570,38 +582,38 @@ SUBSYSTEM_DEF(vote)
 		if("toggle_shipmap")
 			if(upper_admin)
 				CONFIG_SET(flag/allow_vote_shipmap, !CONFIG_GET(flag/allow_vote_shipmap))
-		if("restart")
-			if(CONFIG_GET(flag/allow_vote_restart) || usr.client.holder)
-				if(!upper_admin && (world.time < 1 HOURS))
-					to_chat(usr, span_userdanger("You can not start this vote before 1 hour in to a round, unless you are an admin."))
+		if(SSVOTE_RESTART)
+			if(CONFIG_GET(flag/allow_vote_restart) || upper_admin)
+				if(!upper_admin && (world.time < 2 HOURS))
+					to_chat(usr, span_userdanger("You can not start this vote before 2 hours in to a round, unless you are an admin."))
 					return
 				initiate_vote(SSVOTE_RESTART,usr.key)
-		if("endround")
-			if(CONFIG_GET(flag/allow_vote_endround) || usr.client.holder)
-				if(!upper_admin && (world.time < 1 HOURS))
-					to_chat(usr, span_userdanger("You can not start this vote before 1 hour in to a round, unless you are an admin."))
+		if(SSVOTE_ENDROUND)
+			if(CONFIG_GET(flag/allow_vote_endround) || upper_admin)
+				if(!upper_admin && (world.time < 2 HOURS))
+					to_chat(usr, span_userdanger("You can not start this vote before 2 hours in to a round, unless you are an admin."))
 					return
 				initiate_vote(SSVOTE_ENDROUND,usr.key)
-		if("gamemode")
-			if(CONFIG_GET(flag/allow_vote_mode) || usr.client.holder)
-				if(!upper_admin && (world.time < 1 HOURS))
-					to_chat(usr, span_userdanger("You can not start this vote before 1 hours in to a round, unless you are an admin."))
+		if(SSVOTE_GAMEMODE)
+			if(CONFIG_GET(flag/allow_vote_mode) || upper_admin)
+				if(!upper_admin && (world.time < 2 HOURS))
+					to_chat(usr, span_userdanger("You can not start this vote before 2 hours in to a round, unless you are an admin."))
 					return
 				initiate_vote(SSVOTE_GAMEMODE,usr.key)
-		if("groundmap")
-			if(CONFIG_GET(flag/allow_vote_groundmap) || usr.client.holder)
-				if(!upper_admin && (world.time < 1 HOURS))
-					to_chat(usr, span_userdanger("You can not start this vote before 1 hours in to a round, unless you are an admin."))
+		if(SSVOTE_GROUNDMAP)
+			if(CONFIG_GET(flag/allow_vote_groundmap) || upper_admin)
+				if(!upper_admin && (world.time < 2 HOURS))
+					to_chat(usr, span_userdanger("You can not start this vote before 2 hours in to a round, unless you are an admin."))
 					return
 				initiate_vote(SSVOTE_GROUNDMAP,usr.key)
-		if("shipmap")
-			if(CONFIG_GET(flag/allow_vote_shipmap) || usr.client.holder)
-				if(!upper_admin && (world.time < 1 HOURS))
-					to_chat(usr, span_userdanger("You can not start this vote before 1 hours in to a round, unless you are an admin."))
+		if(SSVOTE_SHIPMAP)
+			if(CONFIG_GET(flag/allow_vote_shipmap) || upper_admin)
+				if(!upper_admin && (world.time < 2 HOURS))
+					to_chat(usr, span_userdanger("You can not start this vote before 2 hours in to a round, unless you are an admin."))
 					return
 				initiate_vote(SSVOTE_SHIPMAP,usr.key)
-		if("custom")
-			if(usr.client.holder)
+		if(SSVOTE_CUSTOM)
+			if(upper_admin)
 				initiate_vote(SSVOTE_CUSTOM,usr.key)
 		if("vote")
 			submit_vote(round(text2num(params["index"])))
