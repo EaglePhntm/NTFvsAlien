@@ -4,4 +4,4 @@
 // compile and run without it. To build the adult variant, uncomment the define
 // below, rebuild the optional TGUI bundle if it has changed, and recompile.
 //
-// #define NTF_NSFW
+#define NTF_NSFW
