@@ -14639,6 +14639,14 @@
 /obj/item/tool/pen,
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/living/officer_study)
+"tiY" = (
+/obj/machinery/power/apc{
+	dir = 4
+	},
+/obj/item/reagent_containers/glass/bucket,
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/mainship,
+/area/lv624/lazarus/armory)
 "tiZ" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/mainship,
@@ -15074,13 +15082,6 @@
 /area/mainship/groundhq/ntf/hallways/starboard_hallway{
 	name = "HQ Central Hallways"
 	})
-"tYu" = (
-/obj/machinery/power/apc{
-	dir = 4
-	},
-/obj/item/reagent_containers/glass/bucket,
-/turf/open/floor/mainship,
-/area/lv624/lazarus/armory)
 "tYD" = (
 /obj/structure/table/wood,
 /obj/item/clipboard,
@@ -17027,6 +17028,14 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/cic)
+"wtZ" = (
+/obj/structure/bed/chair{
+	dir = 8;
+	pixel_y = 4
+	},
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/plating/ground/snow/layer0,
+/area/lv624/lazarus/armory)
 "wuH" = (
 /obj/structure/bed/stool,
 /turf/open/floor/wood,
@@ -17949,13 +17958,6 @@
 /obj/structure/cable,
 /turf/open/floor/wood,
 /area/mainship/hallways/ntf/dorm1)
-"xFv" = (
-/obj/structure/bed/chair{
-	dir = 8;
-	pixel_y = 4
-	},
-/turf/open/floor/plating/ground/snow/layer0,
-/area/lv624/lazarus/armory)
 "xGO" = (
 /obj/structure/mineral_door/wood,
 /obj/structure/cable,
@@ -34535,7 +34537,7 @@ hKj
 hKj
 tZf
 xfa
-tYu
+tiY
 esh
 wdG
 fmZ
@@ -35498,7 +35500,7 @@ pwK
 dhO
 ttX
 rsE
-xFv
+wtZ
 rqx
 doP
 jQj

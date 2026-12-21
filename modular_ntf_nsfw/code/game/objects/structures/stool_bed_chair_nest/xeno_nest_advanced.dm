@@ -1,10 +1,10 @@
 // Adult tentacle breeding nest.
 
 /obj/structure/bed/nest/advanced
-	name = "Tentacle breeding nest"
+	name = "tentacle nest"
 	icon = 'icons/Xeno/Effects.dmi'
 	desc = "A trap nest. It's a gruesome pile of thick, sticky, resin-covered tentacles shaped like a nest. It will quickly capture anyone who stays on it and cum acid and larvae inside if given the opportunity. It is rather easy to escape from."
-	var/base_name = "tentacle breeding nest"
+	var/base_name = "tentacle nest"
 	var/hivenumber = XENO_HIVE_NORMAL
 	var/target_hole = HOLE_MOUTH
 	var/settings_locked = FALSE
@@ -360,9 +360,9 @@
 	qdel(src)
 
 /obj/structure/bed/nest/advanced/special
-	name = "Sentient tentacle breeding nest"
+	name = "sentient tentacle nest"
 	desc = "A utility nest. It's a gruesome pile of thick, sticky, resin-covered tentacles shaped like a nest. It will cum acid into those who stay stuck too long. Best watch out. This one is less prominent in catching people but it is harder to escape from and will tend to them. Upon escape it will cling to them until burned off."
-	base_name = "sentient tentacle breeding nest"
+	base_name = "sentient tentacle nest"
 	color = COLOR_VIOLET
 	resist_time = 15 SECONDS
 	capture_time = 10 SECONDS

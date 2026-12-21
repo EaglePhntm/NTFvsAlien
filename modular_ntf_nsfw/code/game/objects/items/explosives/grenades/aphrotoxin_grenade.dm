@@ -1,7 +1,7 @@
 // Adult aphrotoxin grenade.
 
 /obj/item/explosive/grenade/smokebomb/aphrotoxin
-	name = "\improper NT-2 Aphrotoxin gas grenade"
+	name = "gas grenade"
 	desc = "A gas grenade containing a strong aphrodisiac synthesized from xenomorphs, causes intense lust, weakness on legs and stumbling around."
 	icon = 'ntf_modular/icons/obj/items/grenade.dmi'
 	icon_state = "grenade_aphro"

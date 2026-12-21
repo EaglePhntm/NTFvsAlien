@@ -101,6 +101,33 @@ The normal `BUILD.cmd` path also works; it uses the base TGUI build and the base
 DM include. The module TGUI build must still be run separately when module TGUI
 sources change (or the prebuilt bundle in the module is already up to date).
 
+## Map content spawners
+
+Base maps use mapper-facing spawners for content whose adult version lives in
+this module:
+
+- Place an `/obj/effect/map_spawner/<pair>` subtype (for example
+  `standing pole > stripper pole`). Never place the adult target type itself.
+- A base spawner stores the safe fallback type path; the module's
+  `map_spawner_targets.dm` stores the adult target path. On initialization the
+  spawner resolves the adult path first with `text2path()`, falls back to the
+  safe path when the module is not compiled, spawns the selected target, and
+  deletes itself.
+- The paired safe and adult targets use the same safe in-game name; the adult
+  target differs by description or behaviour. Safe fallback types live in
+  `code/game/objects/effects/map_spawner_safe_content.dm` and
+  `map_spawner_safe_patches.dm`, with non-adult icon states copied to base
+  asset files.
+- The maps already use spawners for the former adult-only map objects, the
+  items whose reagent/description values were patched, the vending-stock
+  variants, and the leftover adult-named decals. The old
+  `nsfw_map_content_data.dm` and `nsfw_map_injection.dm` files were removed.
+
+To add a new pair, add the safe base type, define a spawner subtype with a
+readable mapper name and `safe_type_path`, define the adult target and its
+`nsfw_type_path` override in the module, then place the spawner in the map.
+Keep the safe and adult display names equal.
+
 ## What lives in the module
 
 - The adult-only jobs (`Squad Slut`, `SOM Squad Slut`, `Cult Offering`/CLF
@@ -153,13 +180,12 @@ sources change (or the prebuilt bundle in the module is already up to date).
   the latching hugger choice, is restored in the module. The latching-hugger
   mutation's adult trait handling and description are restored as well, along
   with the defiler reagent-selector's adult reagent description.
-- The original adult map content is restored when maps load. Module-only adult
-  map objects (stasis chairs, latching facehuggers, adult clothing, kink/BDSM
-  furniture, decals, and items) and the original adult map vars (reagent lists,
-  descriptions, and map-instance vending inventories) are added before map atoms
-  initialize. The compiled-in Admin_Level map is restored after world atom
-  initialization through the module's atom-subsystem hook. The base maps contain
-  no module-only map references.
+- The adult targets for the base map-content spawners: adult-only map object
+  types (stasis chairs, latching facehuggers, adult clothing, kink/BDSM
+  furniture, decals, and items), the adult reagent/description variants of
+  patched map objects, and the adult vending-stock variant of the Ehrman
+  weapons rack. Map files reference only base-safe spawner types; the module
+  supplies the adult target path strings and target definitions.
 - Adult round-end statistics and the mode-specific xeno larva-pregnancy limit are
   restored through module game-mode overrides.
 - Aphrotoxin chemistry, smoke, ammo types, grenades, artillery shells, storage
@@ -224,17 +250,25 @@ asset or base-cache details, not hidden adult definitions in the base.
 - Keep `NTF_NSFW` commented out in the default branch.
 - The base-side changes are removals of adult-only definitions and explicit
   flavour, cleaned base maps with no module-only objects or adult map vars,
+  the mapper-facing spawner/safe-fallback map content layer described above,
   neutral `Pranksters` radio/faction naming, neutral job-spawn placeholders,
   the generic TGUI output/cache environment support, and a generic
   paygrade-label extension list (`GLOB.paygrade_overrides`) consumed by
   `get_paygrades()`. The module fills that list; the base does not call into a
   module proc.
-- Adult map content is restored by a module `/datum/parsed_map/load` override
-  backed by `nsfw_map_content_data.dm`; the compiled-in Admin_Level is restored
-  by the module's atom-subsystem Initialize override. The data table is keyed by
-  map path and contains only adult map objects and original adult map variable
-  values. If an upstream map is changed in a way that touches those entries,
-  regenerate that table; don't put the adult entries back into the base maps.
+- Maps use mapper-facing `/obj/effect/map_spawner/<pair>` subtypes, never adult
+  target type paths. Each base spawner stores its safe fallback path; the
+  module's `map_spawner_targets.dm` adds the adult target path. `Initialize()`
+  resolves the selected path with `text2path()`, spawns the target, and deletes
+  itself, preferring the adult target when the module is compiled. To add a new
+  pair, define a safe base type, a spawner subtype with its safe path, an adult
+  target and path override in the module, and then place the spawner instead of
+  the target. Don't reintroduce module-only types or adult map variables into
+  base maps.
+- The old map-content restoration table and `/datum/parsed_map/load` override
+  have been removed; the safe half of the spawner pairs (`map_spawner*.dm` and
+  the extracted safe icon states) is part of the base. If the module folder is
+  excluded, maps still resolve to those safe fallbacks.
 - The module folder can be excluded from an upstream TGMC branch. If it is
   excluded, also remove `ntf_modular/zz_nsfw_bridge.dm`,
   `ntf_modular/zz_nsfw_module_includes.dm`, and the bridge's include entry at the

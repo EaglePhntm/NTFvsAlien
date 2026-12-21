@@ -3,6 +3,4 @@
 /datum/controller/subsystem/atoms/Initialize()
 	initialize_nsfw_data()
 	. = ..()
-	// Admin_Level is compiled into the world instead of being loaded from a map file.
-	nsfw_inject_compiled_admin_level()
 	return .

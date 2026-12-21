@@ -2,14 +2,14 @@
 #define X_STAND_CLOSED_STATE "close"
 
 /obj/structure/bed/bdsm_bed
-	name = "bdsm bed"
+	name = "padded bed"
 	desc = "A latex bed with D-rings on the sides. Looks comfortable."
 	icon = 'modular_ntf_nsfw/icons/obj/structures/bdsm_furniture.dmi'
 	icon_state = "bdsm_bed"
 	max_integrity = 50
 
 /obj/item/bdsm_bed_kit
-	name = "bdsm bed construction kit"
+	name = "padded bed construction kit"
 	icon = 'modular_ntf_nsfw/icons/obj/structures/bdsm_furniture.dmi'
 	throwforce = 0
 	icon_state = "bdsm_bed_kit"
@@ -67,7 +67,7 @@
 */
 
 /obj/structure/bed/chair/x_stand
-	name = "x stand"
+	name = "x frame"
 	desc = "A stand for buckling people in an X shape."
 	icon = 'modular_ntf_nsfw/icons/obj/structures/bdsm_furniture.dmi'
 	icon_state = "xstand_open"

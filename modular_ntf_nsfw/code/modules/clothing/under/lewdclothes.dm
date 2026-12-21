@@ -6,9 +6,9 @@
 	)
 
 /obj/item/clothing/under/lewd/panties
-	name = "White Panties"
+	name = "white panties"
 	desc = "Some plain white panties. Soft and comfy."
-	icon_state = "pantsu"
+	icon_state = "polypantsu"
 	worn_icon_state = "pantsu"
 	inventory_flags = GROIN
 	shows_top_genital = TRUE

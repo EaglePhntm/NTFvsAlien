@@ -36,6 +36,14 @@
 /obj/machinery/telecomms/broadcaster/preset_left/clf,
 /turf/open/floor/bcircuit/anim,
 /area/mainship/groundhq/som/powered)
+"fV" = (
+/obj/item/bedsheet/brown,
+/obj/effect/landmark/start/latejoinsurvivor,
+/obj/effect/landmark/start/job/survivor,
+/obj/effect/map_spawner/human_fluid,
+/obj/effect/map_spawner/panties,
+/turf/open/floor/plating/ground/dirt,
+/area/mainship/groundhq/som/powered)
 "hl" = (
 /obj/item/stack/sheet/plasteel/medium_stack,
 /turf/open/floor/plating/ground/dirt,
@@ -131,12 +139,6 @@
 "Bd" = (
 /obj/machinery/light,
 /turf/open/floor/bcircuit/anim,
-/area/mainship/groundhq/som/powered)
-"Cx" = (
-/obj/item/bedsheet/brown,
-/obj/effect/landmark/start/latejoinsurvivor,
-/obj/effect/landmark/start/job/survivor,
-/turf/open/floor/plating/ground/dirt,
 /area/mainship/groundhq/som/powered)
 "CL" = (
 /obj/effect/spawner/random/engineering/structure/powergenerator,
@@ -320,7 +322,7 @@ MJ
 VF
 ls
 zx
-Cx
+fV
 hl
 zx
 zx

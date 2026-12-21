@@ -606,6 +606,10 @@
 /obj/structure/table,
 /turf/open/floor/tile/bar,
 /area/lv624/lazarus/fitness)
+"dg" = (
+/obj/effect/map_spawner/standing_pole,
+/turf/open/floor/engine/cult,
+/area/lv624/ground/caves/west1)
 "dh" = (
 /turf/closed/wall/r_wall,
 /area/lv624/ground/jungle5)
@@ -1392,11 +1396,6 @@
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/dirt,
 /area/lv624/ground/jungle5)
-"gG" = (
-/obj/machinery/atmospherics/pipe/simple/green/hidden,
-/obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/tile/darkish,
-/area/lv624/lazarus/research/caves)
 "gH" = (
 /obj/structure/flora/ausbushes/grassybush{
 	pixel_y = 8
@@ -1880,10 +1879,6 @@
 /obj/machinery/power/port_gen/pacman/super,
 /turf/open/floor/plating,
 /area/lv624/lazarus/engineering)
-"iH" = (
-/obj/item/toy/plush/rouny,
-/turf/open/engineership/engineer_floor7,
-/area/lv624/lazarus/crashed_ship/desparity)
 "iI" = (
 /obj/structure/table/wood/fancy,
 /obj/item/reagent_containers/food/drinks/bottle/vermouth{
@@ -2083,14 +2078,6 @@
 "jx" = (
 /turf/closed/wall/r_wall,
 /area/lv624/lazarus/captain)
-"jy" = (
-/obj/structure/rack/wood,
-/obj/item/clothing/gloves/latex,
-/obj/machinery/atmospherics/pipe/simple/green/hidden{
-	dir = 4
-	},
-/turf/open/floor/tile/dark,
-/area/lv624/lazarus/research/caves)
 "jA" = (
 /obj/structure/rack,
 /obj/item/ammo_magazine/smg/mp7{
@@ -2169,15 +2156,6 @@
 "jO" = (
 /turf/open/floor,
 /area/lv624/lazarus/security)
-"jP" = (
-/obj/structure/rack/wood,
-/obj/item/clothing/under/dress/maid,
-/obj/item/clothing/gloves/latex,
-/obj/machinery/atmospherics/pipe/simple/green/hidden{
-	dir = 4
-	},
-/turf/open/floor/tile/dark,
-/area/lv624/lazarus/research/caves)
 "jU" = (
 /obj/structure/table/wood/gambling,
 /obj/item/toy/dice/d20,
@@ -2232,6 +2210,16 @@
 	},
 /turf/open/floor/plating/ground/dirt,
 /area/lv624/ground/jungle5)
+"kl" = (
+/obj/structure/rack/wood,
+/obj/item/clothing/under/dress/maid,
+/obj/item/clothing/gloves/latex,
+/obj/machinery/atmospherics/pipe/simple/green/hidden{
+	dir = 4
+	},
+/obj/effect/map_spawner/lingerie,
+/turf/open/floor/tile/dark,
+/area/lv624/lazarus/research/caves)
 "km" = (
 /turf/closed/wall,
 /area/lv624/lazarus/medbay)
@@ -2719,6 +2707,10 @@
 	},
 /turf/open/floor,
 /area/lv624/ground/jungle5)
+"mH" = (
+/obj/effect/map_spawner/standing_pole,
+/turf/open/floor/tile/darkish,
+/area/lv624/lazarus/research/caves)
 "mJ" = (
 /obj/structure/inflatable/door,
 /turf/open/floor/plating/ground/dirt,
@@ -3642,9 +3634,6 @@
 	},
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/medbay)
-"qS" = (
-/turf/open/floor/tile/darkish,
-/area/lv624/lazarus/research/caves)
 "qT" = (
 /obj/structure/flora/ausbushes/genericbush{
 	pixel_x = 4;
@@ -3765,6 +3754,11 @@
 /obj/effect/spawner/random/misc/seeds,
 /turf/open/floor/tile/green/whitegreenfull,
 /area/lv624/lazarus/hydroponics)
+"rp" = (
+/obj/item/toy/plush/rouny,
+/obj/effect/map_spawner/padded_bed,
+/turf/open/engineership/engineer_floor7,
+/area/lv624/lazarus/crashed_ship/desparity)
 "rq" = (
 /turf/closed/wall/r_wall,
 /area/lv624/lazarus/research/caves)
@@ -5510,10 +5504,6 @@
 "zO" = (
 /turf/closed/mineral/smooth/engineerwall,
 /area/lv624/lazarus/crashed_ship/desparity)
-"zP" = (
-/obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/urban/carpet/carpetdarkerblue,
-/area/lv624/lazarus/research/caves)
 "zQ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
 	welded = 1
@@ -5701,6 +5691,16 @@
 	dir = 8
 	},
 /area/lv624/lazarus/research/caves)
+"AN" = (
+/obj/structure/rack/wood,
+/obj/item/clothing/gloves/latex,
+/obj/machinery/atmospherics/pipe/simple/green/hidden{
+	dir = 4
+	},
+/obj/effect/map_spawner/jockstrap,
+/obj/effect/map_spawner/bra,
+/turf/open/floor/tile/dark,
+/area/lv624/lazarus/research/caves)
 "AO" = (
 /turf/open/ground/grass/beach/corner{
 	dir = 8
@@ -5854,9 +5854,6 @@
 	dir = 8
 	},
 /area/lv624/ground/jungle5)
-"BB" = (
-/turf/open/floor/urban/carpet/carpetfadedred,
-/area/lv624/lazarus/research/caves)
 "BD" = (
 /obj/machinery/door/airlock/mainship/security/free_access{
 	dir = 1
@@ -7464,11 +7461,6 @@
 	dir = 1
 	},
 /area/shuttle/drop2/lz2)
-"IX" = (
-/obj/item/clothing/under/sexymime,
-/obj/structure/rack/wood,
-/turf/open/floor/tile/dark,
-/area/lv624/lazarus/research/caves)
 "IY" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
 	color = "#798963";
@@ -9129,6 +9121,10 @@
 /obj/machinery/door/airlock/mainship/medical/glass/free_access,
 /turf/open/floor/tile/hydro,
 /area/lv624/lazarus/hydroponics/aux)
+"Qk" = (
+/obj/effect/map_spawner/x_frame,
+/turf/open/floor/urban/carpet/carpetfadedred,
+/area/lv624/lazarus/research/caves)
 "Qm" = (
 /obj/structure/flora/ausbushes/reedbush,
 /turf/open/floor/plating/ground/dirt,
@@ -9578,9 +9574,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
-"Sh" = (
-/turf/open/floor/engine/cult,
-/area/lv624/ground/caves/west1)
 "Si" = (
 /obj/structure/bed/stool,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -9745,6 +9738,12 @@
 /obj/machinery/vending/engivend,
 /turf/open/floor/plating,
 /area/lv624/lazarus/engineering)
+"SX" = (
+/obj/machinery/atmospherics/pipe/simple/green/hidden,
+/obj/effect/landmark/excavation_site_spawner,
+/obj/effect/map_spawner/standing_pole,
+/turf/open/floor/tile/darkish,
+/area/lv624/lazarus/research/caves)
 "SZ" = (
 /obj/structure/table,
 /obj/item/reagent_containers/glass/bottle/lemoline{
@@ -9959,6 +9958,11 @@
 /obj/effect/landmark/weed_node,
 /turf/open/floor,
 /area/lv624/lazarus/security)
+"TY" = (
+/obj/effect/landmark/excavation_site_spawner,
+/obj/effect/map_spawner/standing_pole,
+/turf/open/floor/urban/carpet/carpetdarkerblue,
+/area/lv624/lazarus/research/caves)
 "TZ" = (
 /obj/machinery/light,
 /turf/open/floor/tile/dark,
@@ -10086,6 +10090,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/grimy,
 /area/lv624/lazarus/captain)
+"UG" = (
+/obj/effect/map_spawner/padded_bed,
+/turf/open/floor/urban/carpet/carpetgreen,
+/area/lv624/lazarus/research/caves)
 "UH" = (
 /obj/effect/ai_node,
 /turf/open/ground/grass/weedable,
@@ -11081,9 +11089,6 @@
 	color = "#c380ed"
 	},
 /area/lv624/lazarus/research/caves)
-"YO" = (
-/turf/open/floor/urban/carpet/carpetgreen,
-/area/lv624/lazarus/research/caves)
 "YP" = (
 /turf/open/floor/plating/icefloor/warnplate,
 /area/shuttle/drop2/lz2)
@@ -11227,6 +11232,12 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/medbay)
+"ZB" = (
+/obj/item/clothing/under/sexymime,
+/obj/structure/rack/wood,
+/obj/effect/map_spawner/maid,
+/turf/open/floor/tile/dark,
+/area/lv624/lazarus/research/caves)
 "ZE" = (
 /turf/open/floor/tile/blue,
 /area/lv624/lazarus/medbay)
@@ -13203,8 +13214,8 @@ vt
 vX
 sR
 sR
-Sh
-Sh
+dW
+dW
 sR
 sR
 vt
@@ -13312,9 +13323,9 @@ vt
 vt
 sR
 XM
-Sh
-Sh
-Sh
+dW
+dW
+dW
 sR
 lD
 vt
@@ -13419,12 +13430,12 @@ Lt
 vt
 lD
 vt
-Sh
-Sh
-Sh
+dW
+dW
+dW
 tM
 ei
-Sh
+dW
 vt
 vt
 dw
@@ -13528,12 +13539,12 @@ Lt
 vX
 vt
 vt
-Sh
-Sh
 dW
+dW
+dg
 Jc
 eF
-Sh
+dW
 vt
 vt
 FC
@@ -13637,12 +13648,12 @@ FC
 vt
 vt
 vt
-Sh
-Sh
-Sh
-Sh
+dW
+dW
+dW
+dW
 eV
-Sh
+dW
 vt
 vt
 FC
@@ -13748,9 +13759,9 @@ vt
 vt
 sR
 XM
-Sh
-Sh
-Sh
+dW
+dW
+dW
 sR
 lD
 vt
@@ -13857,8 +13868,8 @@ lD
 vt
 sR
 sR
-Sh
-Sh
+dW
+dW
 sR
 sR
 vt
@@ -14596,7 +14607,7 @@ Oh
 dN
 Oh
 eQ
-iH
+rp
 Oh
 Oh
 Oh
@@ -18858,12 +18869,12 @@ Uq
 ex
 Uq
 RB
-BB
+Qk
 GP
 MC
 RB
+UG
 Ws
-YO
 MC
 RB
 ax
@@ -19510,10 +19521,10 @@ Uq
 Yz
 tG
 WM
-zP
+TY
 WM
 ix
-jy
+AN
 XO
 zI
 AT
@@ -19622,7 +19633,7 @@ WM
 fM
 WM
 GX
-jP
+kl
 XO
 mi
 Nc
@@ -19736,7 +19747,7 @@ XO
 zI
 AT
 pv
-qS
+mH
 to
 kn
 Gs
@@ -19954,7 +19965,7 @@ wp
 NH
 kI
 NY
-gG
+SX
 th
 vs
 Bf
@@ -20172,7 +20183,7 @@ gs
 zI
 Fz
 XC
-qS
+mH
 to
 eO
 uV
@@ -20276,7 +20287,7 @@ rq
 Nc
 Fz
 Fp
-IX
+ZB
 gs
 ST
 Fz

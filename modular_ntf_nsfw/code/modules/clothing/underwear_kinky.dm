@@ -5,7 +5,7 @@
 	icon_state = "panties_kinky"
 
 /obj/item/clothing/underwear/bra/bra_kinky
-	name = "bra - kinky"
+	name = "bra"
 	icon_state = "bra_kinky"
 
 /obj/item/clothing/underwear/undies/male_kinky
@@ -15,7 +15,7 @@
 	colorable_allowed = COLOR_WHEEL_ALLOWED
 
 /obj/item/clothing/underwear/undies/female_kinky
-	name = "panties - lingerie"
+	name = "lingerie"
 	icon_state = "panties_kinky"
 
 /datum/greyscale_config/undies_nsfw
