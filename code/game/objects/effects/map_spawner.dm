@@ -276,3 +276,15 @@
 /obj/effect/map_spawner/drip_human_fluid
 	name = "drips of human fluid > drips of cum"
 	safe_type_path = "/obj/effect/decal/cleanable/blood/drip/human_fluid"
+
+// ----------
+// Xeno structures and test props
+// ----------
+
+/obj/effect/map_spawner/acidwell
+	name = "acid well > aphro well"
+	safe_type_path = "/obj/structure/xeno/acidwell"
+
+/obj/effect/map_spawner/nsfw_test_crate
+	name = "crate > NSFW test crate"
+	safe_type_path = "/obj/structure/closet/crate"

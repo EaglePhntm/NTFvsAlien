@@ -138,3 +138,9 @@
 
 /obj/effect/map_spawner/drip_human_fluid
 	nsfw_type_path = "/obj/effect/decal/cleanable/blood/drip/human_fluid/nsfw"
+
+/obj/effect/map_spawner/acidwell
+	nsfw_type_path = "/obj/structure/xeno/acidwell/aphro"
+
+/obj/effect/map_spawner/nsfw_test_crate
+	nsfw_type_path = "/obj/structure/closet/crate/nsfw_test"
