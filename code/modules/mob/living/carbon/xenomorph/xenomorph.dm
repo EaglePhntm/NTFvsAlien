@@ -42,9 +42,6 @@
 	wound_overlay = new(null, src)
 	vis_contents += wound_overlay
 
-	genital_overlay = new(src, src)
-	vis_contents += genital_overlay
-
 	fire_overlay = new(src, src)
 	vis_contents += fire_overlay
 
@@ -328,7 +325,6 @@
 	vis_contents -= wound_overlay
 	vis_contents -= fire_overlay
 	vis_contents -= backpack_overlay
-	QDEL_NULL(genital_overlay)
 	QDEL_NULL(wound_overlay)
 	QDEL_NULL(fire_overlay)
 	QDEL_NULL(backpack_overlay)
@@ -621,7 +617,7 @@
 
 /// Updates the xenomorph's light based on their stored corrosive and neurotoxin ammo. The range, power, and color scales accordingly. More corrosive ammo = more green color; more neurotoxin ammo = more yellow color.
 /mob/living/carbon/xenomorph/proc/update_ammo_glow()
-	var/current_ammo = corrosive_ammo + neurotoxin_ammo + aphro_ammo
+	var/current_ammo = corrosive_ammo + neurotoxin_ammo
 	var/ammo_glow = BOILER_LUMINOSITY_AMMO * current_ammo
 	var/glow = CEILING(BOILER_LUMINOSITY_BASE + ammo_glow, 1)
 	var/color = BOILER_LUMINOSITY_BASE_COLOR

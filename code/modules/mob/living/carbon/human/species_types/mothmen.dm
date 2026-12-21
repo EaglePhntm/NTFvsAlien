@@ -10,7 +10,6 @@
 	screams = list("neuter" = 'sound/voice/moth_scream.ogg')
 	paincries = list("neuter" = 'sound/voice/human/male/pain_3.ogg')
 	goredcries = list("neuter" = 'sound/voice/moth_scream.ogg')
-	burstscreams = list("neuter" = 'sound/voice/moth_scream.ogg')
 	warcries = list("neuter" = 'sound/voice/moth_scream.ogg')
 	joinable_roundstart = TRUE
 	flesh_color = "#E5CD99"

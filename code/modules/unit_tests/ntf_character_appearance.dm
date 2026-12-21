@@ -115,29 +115,7 @@
 			if(emissive_var)
 				preferences.vars[emissive_var] = list("yes", 99, null, FALSE)
 
-	poison_genitals(preferences)
 
-/datum/unit_test/ntf_character_appearance_stress/proc/poison_genitals(datum/preferences/preferences)
-	preferences.genitalia_ass = "pair_999"
-	preferences.genitalia_ass_color = "bad-color"
-	preferences.genitalia_ass_emissive = list("yes", 2, null)
-	preferences.genitalia_boobs = "pair_999"
-	preferences.genitalia_boobs_color = "bad-color"
-	preferences.genitalia_boobs_color_secondary = "bad-color"
-	preferences.genitalia_boobs_emissive = list("yes", 2, null)
-	preferences.genitalia_cock = "knotted_999"
-	preferences.genitalia_cock_color = "bad-color"
-	preferences.genitalia_cock_emissive = list("yes", 2, null)
-	preferences.genitalia_testicles = "pair_999"
-	preferences.genitalia_testicles_color = "bad-color"
-	preferences.genitalia_testicles_color_secondary = "bad-color"
-	preferences.genitalia_testicles_emissive = list("yes", 2, null)
-	preferences.genitalia_vagina = "Missing Vagina"
-	preferences.genitalia_vagina_color = "bad-color"
-	preferences.genitalia_vagina_emissive = list("yes", 2, null)
-	preferences.genitalia_belly = "999"
-	preferences.genitalia_belly_color = "bad-color"
-	preferences.genitalia_belly_emissive = list("yes", 2, null)
 
 /datum/unit_test/ntf_character_appearance_stress/proc/poison_savefile(path = "data/ntf_character_appearance_legacy.sav")
 	fdel(path)
@@ -159,19 +137,6 @@
 	S["digitigrade_legs"] << "Broken Legs"
 	S["body_markings"] << list("broken" = list("not", "a", "marking"))
 	S["tail_emissive"] << list("bad", 99, null)
-	S["genitalia_ass"] << "pair_999"
-	S["genitalia_boobs"] << "pair_999"
-	S["genitalia_cock"] << "knotted_999"
-	S["genitalia_testicles"] << "pair_999"
-	S["genitalia_vagina"] << "Missing Vagina"
-	S["genitalia_belly"] << "999"
-	S["genitalia_ass_color"] << "bad-color"
-	S["genitalia_boobs_color"] << "bad-color"
-	S["genitalia_cock_color"] << "bad-color"
-	S["genitalia_vagina_color"] << "bad-color"
-	S["genitalia_belly_color"] << "bad-color"
-	S["genitalia_testicles_color"] << "bad-color"
-	S["genitalia_cock_emissive"] << list("yes", 2, null)
 
 /datum/unit_test/ntf_character_appearance_stress/proc/sample_option_values(list/options, fallback)
 	var/list/option_values = list()
@@ -241,7 +206,6 @@
 			var/list/flat_data = list()
 			preferences.write_character_creator_accessory_data(flat_data)
 			TEST_ASSERT(islist(flat_data["character_creator_part_row_ids"]), "Part rows were not generated for [species_name].")
-			TEST_ASSERT(islist(flat_data["character_creator_genital_row_ids"]), "Genital rows were not generated for [species_name].")
 			TEST_ASSERT(islist(flat_data["character_creator_marking_zone_ids"]), "Marking rows were not generated for [species_name].")
 
 			preferences.tab_index = CHARACTER_CUSTOMIZATION

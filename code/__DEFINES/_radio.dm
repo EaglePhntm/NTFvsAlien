@@ -67,7 +67,7 @@
 #define RADIO_CHANNEL_ICC "CM"
 #define RADIO_CHANNEL_ECHO "Echo"
 #define RADIO_CHANNEL_VSD "KN"
-#define RADIO_CHANNEL_ERP "ERP"
+#define RADIO_CHANNEL_PRANKSTERS "Pranksters"
 #define RADIO_CHANNEL_DS1 "Alamo"
 #define RADIO_CHANNEL_DS2 "Normandy"
 #define RADIO_CHANNEL_CIV_GENERAL "Civilian"
@@ -99,7 +99,7 @@
 #define FREQ_ICC 1345
 #define FREQ_SECTOID 1347
 #define FREQ_ECHO 1349
-#define FREQ_ERP 1351
+#define FREQ_PRANKSTERS 1351
 #define MAX_ERT_FREQ 1351
 
 #define FREQ_COLONIST 1352

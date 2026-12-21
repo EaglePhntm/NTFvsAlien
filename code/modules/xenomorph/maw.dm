@@ -126,7 +126,6 @@
 	///huggers to choose to spawn
 	var/list/hugger_options = list(
 		/obj/item/clothing/mask/facehugger/combat/resin,
-		/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin,
 	)
 	//Adds support for rare hugger types.
 	var/list/hugger_options_rare = list(

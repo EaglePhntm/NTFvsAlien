@@ -34,7 +34,6 @@
 	robotnoises = list(MALE = SFX_ROBOT_NOISES, FEMALE = SFX_ROBOT_NOISES, PLURAL = SFX_ROBOT_NOISES, NEUTER = SFX_ROBOT_NOISES)
 	robotthreaten = list(MALE = SFX_ROBOT_THREATEN, FEMALE = SFX_ROBOT_THREATEN, PLURAL = SFX_ROBOT_THREATEN, NEUTER = SFX_ROBOT_THREATEN)
 	special_death_message = "You have been shut down.<br><small>But it is not the end of you yet... if you still have your body, wait until somebody can resurrect you...</small>"
-	has_genital_selection = TRUE
 
 	/// Lowest percentage of max health dealt as damage when in crit
 	var/crit_damage_percentage_low = 2 / 100
@@ -45,7 +44,7 @@
 
 
 /datum/species/synthetic/handle_unique_behavior(mob/living/carbon/human/H)
-	if(H.health <= 0 && H.health > -90 && !H.has_status_effect(/datum/status_effect/incapacitating/sleeping)) // Doesn't kill, purely for sex/capture reasons
+	if(H.health <= 0 && H.health > -90 && !H.has_status_effect(/datum/status_effect/incapacitating/sleeping)) // Doesn't kill, purely for capture and repair reasons
 		H.take_overall_damage(rand(1, 2), BURN, updating_health = TRUE, max_limbs = 1) // Melting!!!
 	if(H.health <= 0 && H.health > -50)
 		H.clear_fullscreen("robotlow")
@@ -152,10 +151,9 @@
 	robotnoises = list(MALE = SFX_ROBOT_NOISES, FEMALE = SFX_ROBOT_NOISES, PLURAL = SFX_ROBOT_NOISES, NEUTER = SFX_ROBOT_NOISES)
 	robotthreaten = list(MALE = SFX_ROBOT_THREATEN, FEMALE = SFX_ROBOT_THREATEN, PLURAL = SFX_ROBOT_THREATEN, NEUTER = SFX_ROBOT_THREATEN)
 	special_death_message = "You have been shut down.<br><small>But it is not the end of you yet... if you still have your body, wait until somebody can resurrect you...</small>"
-	has_genital_selection = TRUE
 
 /datum/species/early_synthetic/handle_unique_behavior(mob/living/carbon/human/H)
-	if(H.health <= 0 && H.health > -90 && !H.has_status_effect(/datum/status_effect/incapacitating/sleeping)) // Doesn't kill, purely for sex/capture reasons
+	if(H.health <= 0 && H.health > -90 && !H.has_status_effect(/datum/status_effect/incapacitating/sleeping)) // Doesn't kill, purely for capture and repair reasons
 		H.take_overall_damage(rand(1, 2), BURN, updating_health = TRUE, max_limbs = 1) // Melting!!!
 	if(H.health <= 0 && H.health > -50)
 		H.clear_fullscreen("robotlow")

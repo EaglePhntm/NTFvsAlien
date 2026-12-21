@@ -385,7 +385,6 @@ GLOBAL_LIST_INIT(quick_loadouts, init_quick_loadouts())
 	categories = list(
 		"Cultist",
 		"Cultist Mender",
-		"Cult Offering",
 		"Cultist Sect Leader",
 		"Cult Synthetic",
 	)

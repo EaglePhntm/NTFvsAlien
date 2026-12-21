@@ -15,11 +15,6 @@
 	desc = "Maid in China."
 	icon_state = "maid"
 
-/obj/item/clothing/under/dress/maid/sexy
-	name = "sexy maid costume"
-	desc = "You must be a bit risque teasing all of them in a maid uniform!"
-	icon_state = "sexymaid"
-
 /obj/item/clothing/under/schoolgirl
 	name = "schoolgirl costume"
 	desc = "Looks like some kind of schoolgirl cosplay outfit."
@@ -174,7 +169,6 @@
 	)
 	desc = "Surplus blue camouflage pants."
 	icon_state = "pantsblue"
-	shows_top_genital = TRUE
 
 /obj/item/clothing/under/marine/pantsred
 	name = "Red Camo Pants"
@@ -184,7 +178,6 @@
 	)
 	desc = "Surplus red camouflage pants."
 	icon_state = "pantsred"
-	shows_top_genital = TRUE
 
 /obj/item/clothing/under/marine/pantsblack
 	name = "Black Camo Pants"
@@ -194,7 +187,6 @@
 	)
 	desc = "Surplus black camouflage pants."
 	icon_state = "pantsblack"
-	shows_top_genital = TRUE
 
 /obj/item/clothing/under/marine/shortsblack
 	name = "Black Tactical Booty Shorts"
@@ -204,7 +196,6 @@
 	)
 	desc = "Surplus black tactical booty shorts."
 	icon_state = "shortsblack"
-	shows_top_genital = TRUE
 
 /obj/item/clothing/under/marine/shortsred
 	name = "Red Tactical Booty Shorts"
@@ -214,7 +205,6 @@
 	)
 	desc = "Surplus red tactical booty shorts."
 	icon_state = "shortsred"
-	shows_top_genital = TRUE
 
 /obj/item/clothing/under/marine/shortsblue
 	name = "Blue Tactical Booty Shorts"
@@ -224,7 +214,6 @@
 	)
 	desc = "Surplus blue tactical booty shorts."
 	icon_state = "shortsblue"
-	shows_top_genital = TRUE
 
 /obj/item/clothing/under/dress/apron
 	name = "apron dress"

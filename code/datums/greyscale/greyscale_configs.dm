@@ -144,9 +144,6 @@
 
 /datum/greyscale_config/vsd_hardsuit/exoskeleton/nt
 
-/datum/greyscale_config/vsd_hardsuit/bikini
-	prefix = "superheavy_bikini_"
-	json_config = 'ntf_modular/code/datums/greyscale/json_configs/vsd_hardsuit_bikini.json'
 
 //Mark 2
 

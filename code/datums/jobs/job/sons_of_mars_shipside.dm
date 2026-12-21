@@ -697,7 +697,7 @@ You are also an expert when it comes to botany and hydroponics. If you do not kn
 		<b>You answer to the</b> acting Command Staff and the human crew<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Crash, Nuclear War<br /><br /><br />
-		<b>Duty</b>: Be a synthussy.
+		<b>Duty</b>: Maintain the ship and support the crew.
 	"}
 	minimap_icon = "synth"
 

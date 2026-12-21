@@ -161,7 +161,6 @@
 		/mob/living/carbon/xenomorph/facehugger/ai,
 		/mob/living/carbon/xenomorph/facehugger/combat/slash/ai,
 		/mob/living/carbon/xenomorph/facehugger/chemical/neurotoxin/ai,
-		/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin/ai,
 		/mob/living/carbon/xenomorph/facehugger/chemical/ozelomelyn/ai,
 		/mob/living/carbon/xenomorph/facehugger/combat/acid/ai,
 		/mob/living/carbon/xenomorph/facehugger/combat/resin/ai,
@@ -171,7 +170,6 @@
 	spawntypes = list(
 		/mob/living/carbon/xenomorph/facehugger/ai,
 		/mob/living/carbon/xenomorph/facehugger/chemical/neurotoxin/ai,
-		/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin/ai,
 		/mob/living/carbon/xenomorph/facehugger/combat/resin/ai,
 		)
 
@@ -179,7 +177,6 @@
 	spawntypes = list(
 		/mob/living/carbon/xenomorph/facehugger/ai = 3,
 		/mob/living/carbon/xenomorph/facehugger/chemical/neurotoxin/ai = 1,
-		/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin/ai = 1,
 		/mob/living/carbon/xenomorph/facehugger/combat/resin/ai = 1,
 		)
 
@@ -187,6 +184,5 @@
 	spawntypes = list(
 		/mob/living/carbon/xenomorph/facehugger/ai = 6,
 		/mob/living/carbon/xenomorph/facehugger/chemical/neurotoxin/ai = 1,
-		/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin/ai = 4,
 		/mob/living/carbon/xenomorph/facehugger/combat/resin/ai = 1,
 		)

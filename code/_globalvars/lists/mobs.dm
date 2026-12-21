@@ -154,7 +154,6 @@ GLOBAL_LIST_INIT(all_xeno_types, list(
 	/mob/living/carbon/xenomorph/facehugger,
 	/mob/living/carbon/xenomorph/facehugger/combat/slash,
 	/mob/living/carbon/xenomorph/facehugger/chemical/neurotoxin,
-	/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin,
 	/mob/living/carbon/xenomorph/facehugger/chemical/ozelomelyn,
 	/mob/living/carbon/xenomorph/facehugger/combat/acid,
 	/mob/living/carbon/xenomorph/facehugger/combat/resin,

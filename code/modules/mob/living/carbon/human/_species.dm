@@ -153,15 +153,8 @@
 	var/list/gasps = list()
 	///List of sounds for certain emotes [/datum/emote/living/carbon/human/cough/get_sound]
 	var/list/coughs = list()
-	///List of sounds for certain emotes [/datum/emote/living/carbon/human/burstscream/get_sound]
-	var/list/burstscreams = list()
 	///List of sounds for certain emotes [/datum/emote/living/carbon/human/warcry/get_sound]
 	var/list/warcries = list()
-	//stupid erp panel shit
-	var/list/groans = list()
-	var/list/chokes = list()
-	var/list/sexymoanhvys = list()
-	var/list/sexymoanlights = list()
 	var/list/robotnoises = list(MALE = SFX_ROBOT_NOISES, FEMALE = SFX_ROBOT_NOISES, PLURAL = SFX_ROBOT_NOISES, NEUTER = SFX_ROBOT_NOISES)
 	var/list/robotthreaten = list(MALE = SFX_ROBOT_THREATEN, FEMALE = SFX_ROBOT_THREATEN, PLURAL = SFX_ROBOT_THREATEN, NEUTER = SFX_ROBOT_THREATEN)
 
@@ -188,8 +181,6 @@
 	var/joinable_roundstart = FALSE
 	///If this species counts as a human
 	var/count_human = FALSE
-	/// Whether this species can select genital overlays
-	var/has_genital_selection = FALSE
 	/// NTF ADDITION START
 	var/has_underwear_slots = FALSE
 	var/species_description = null

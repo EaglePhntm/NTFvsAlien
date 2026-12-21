@@ -121,61 +121,15 @@ export const CharacterCustomization = (props) => {
       valuesByLabel,
     );
   };
-  const penisSizeLabels = Array.from(
-    { length: 7 },
-    (_, index) => `${index * 10}-${(index + 1) * 10}`,
-  );
-  const penisSizeValues = Object.fromEntries(
-    penisSizeLabels.map((label, index) => [label, index + 1]),
-  );
-  const breastSizeLabels = [
-    'Flat',
-    'A',
-    'B',
-    'C',
-    'D',
-    'E',
-    'F',
-    'G',
-    'H',
-    'I',
-    'J',
-    'K',
-    'L',
-    'M',
-    'N',
-    'O',
-    'P',
-    'R',
-    'S',
-    'T',
-  ];
   const stringList = (value) =>
     Array.isArray(value) ? value : Object.values(value || {});
   const previewModes = data.preference_preview_modes || {
     Job: 'job',
-    Naked: 'naked',
-    'Naked - Aroused': 'naked_aroused',
   };
   const previewModeLabels = Array.isArray(previewModes)
     ? previewModes
     : Object.keys(previewModes);
-  const genitalColorActions = {
-    genitalia_boobs: [
-      'genitalia_boobs_color',
-      'genitalia_boobs_color_secondary',
-    ],
-    genitalia_ass: ['genitalia_ass_color'],
-    genitalia_cock: ['genitalia_cock_color', 'genitalia_cock_color_secondary'],
-    genitalia_testicles: [
-      'genitalia_testicles_color',
-      'genitalia_testicles_color_secondary',
-    ],
-    genitalia_vagina: ['genitalia_vagina_color'],
-    genitalia_belly: ['genitalia_belly_color'],
-  };
   const rowFromData = (id): CharacterCreatorOptionRow => {
-    const knownGenitalColors = genitalColorActions[id]?.length;
     return {
       id,
       label: data[`character_creator_${id}_label`],
@@ -189,20 +143,15 @@ export const CharacterCustomization = (props) => {
       size_kind: data[`character_creator_${id}_size_kind`],
       size_min: data[`character_creator_${id}_size_min`],
       size_max: data[`character_creator_${id}_size_max`],
-      color_count:
-        knownGenitalColors ?? data[`character_creator_${id}_color_count`] ?? 0,
+      color_count: data[`character_creator_${id}_color_count`] ?? 0,
     };
   };
-  const genitalRowIds = stringList(data.character_creator_genital_row_ids);
-  const genitalRows: CharacterCreatorOptionRow[] =
-    genitalRowIds.map(rowFromData);
   const partRowIds = stringList(data.character_creator_part_row_ids);
   const partRows: CharacterCreatorOptionRow[] = partRowIds.map(rowFromData);
   const creatorFeatureGroups = [
     { id: 'body_frame', label: 'Body Frame' },
     { id: 'head_parts', label: 'Head Parts' },
     { id: 'back_tail', label: 'Back, Tail & Wings' },
-    { id: 'soft_anatomy', label: 'Soft Anatomy' },
   ];
   const toggleFeatureGroup = (groupId: string) => {
     setCollapsedFeatureGroups({
@@ -231,26 +180,6 @@ export const CharacterCustomization = (props) => {
     if (!row.size_id) {
       return null;
     }
-    if (row.size_kind === 'breast') {
-      return compactDropdown(
-        row.size_value ?? 'C',
-        breastSizeLabels,
-        row.size_id,
-        undefined,
-        '64px',
-      );
-    }
-    if (row.size_kind === 'penis_range') {
-      const selectedLabel =
-        penisSizeLabels[((row.size_value as number) ?? 1) - 1] || '0-10';
-      return compactDropdown(
-        selectedLabel,
-        penisSizeLabels,
-        row.size_id,
-        penisSizeValues,
-        '86px',
-      );
-    }
     return numberedSizeDropdown(
       row.size_value,
       row.size_id,
@@ -277,9 +206,9 @@ export const CharacterCustomization = (props) => {
         />
         {Array.from({ length: colorCount }, (_, index) => {
           const colorIndex = index + 1;
-          const colorAction =
-            data[`character_creator_${row.id}_color_action_${colorIndex}`] ??
-            genitalColorActions[row.id]?.[index];
+          const colorAction = data[
+            `character_creator_${row.id}_color_action_${colorIndex}`
+          ];
           const label =
             colorIndex === 1
               ? 'Primary'
@@ -326,15 +255,7 @@ export const CharacterCustomization = (props) => {
     );
   };
   const creatorColorLabel = (row: CharacterCreatorOptionRow) => {
-    const genitalLabels = {
-      genitalia_boobs: 'Breast Color',
-      genitalia_ass: 'Butt Color',
-      genitalia_cock: 'Penis Color',
-      genitalia_testicles: 'Testicles Color',
-      genitalia_vagina: 'Vagina Color',
-      genitalia_belly: 'Belly Color',
-    };
-    return genitalLabels[row.id] ?? `${row.label} Color`;
+    return `${row.label} Color`;
   };
   const creatorRow = (
     row: CharacterCreatorOptionRow,
@@ -393,14 +314,6 @@ export const CharacterCustomization = (props) => {
       </LabeledList.Item>,
     ];
   };
-  const creatorGenitalRow = (row: CharacterCreatorOptionRow) =>
-    creatorRow(
-      row,
-      'set_character_creator_value',
-      '',
-      creatorSizeControl(row),
-      creatorPartColorControls(row),
-    );
   const creatorPartRow = (row: CharacterCreatorOptionRow) =>
     creatorRow(
       row,
@@ -451,12 +364,7 @@ export const CharacterCustomization = (props) => {
   ];
   const groupedFeatureSections = () =>
     creatorFeatureGroups.map((group) => {
-      const rows =
-        group.id === 'soft_anatomy'
-          ? genitalRows
-          : partRows.filter((row) => row.group === group.id);
-      const renderer =
-        group.id === 'soft_anatomy' ? creatorGenitalRow : creatorPartRow;
+      const rows = partRows.filter((row) => row.group === group.id);
       if (!rows.length && group.id !== 'head_parts') {
         return null;
       }
@@ -475,7 +383,7 @@ export const CharacterCustomization = (props) => {
             <Box mt={0.5}>
               <LabeledList>
                 {group.id === 'head_parts' ? quadEyeRows() : null}
-                {rows.map(renderer)}
+                {rows.map(creatorPartRow)}
               </LabeledList>
             </Box>
           ) : null}

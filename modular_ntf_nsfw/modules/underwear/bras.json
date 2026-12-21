@@ -1,0 +1,26 @@
+{
+	"pasties":[
+		{
+		"type": "hyperscale",
+		"icon_state": "pasties"
+		}
+	],
+	"pasties_alt":[
+		{
+		"type": "hyperscale",
+		"icon_state": "pasties_alt"
+		}
+	],
+	"shibari":[
+		{
+		"type": "hyperscale",
+		"icon_state": "shibari"
+		}
+	],
+	"shibari_sleeves":[
+		{
+		"type": "hyperscale",
+		"icon_state": "shibari_sleeves"
+		}
+	]
+}

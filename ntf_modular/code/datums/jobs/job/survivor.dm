@@ -10,12 +10,6 @@
 	skills_type = /datum/skills/civilian/survivor
 	outfit = /datum/outfit/job/survivor/prisoner
 
-//Stripper Survivor
-/datum/job/survivor/stripper
-	title = "Stripper Colonist"
-	skills_type = /datum/skills/civilian/survivor
-	outfit = /datum/outfit/job/survivor/stripper
-
 //Maid Survivor
 /datum/job/survivor/maid
 	title = "Maid Colonist"

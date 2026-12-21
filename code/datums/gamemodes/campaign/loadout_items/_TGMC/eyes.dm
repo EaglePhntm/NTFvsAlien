@@ -13,7 +13,7 @@
 	name = "Ballistic goggles"
 	desc = "Standard issue NTF goggles. Mostly used to decorate one's helmet."
 	item_typepath = /obj/item/clothing/glasses/mgoggles
-	jobs_supported = list(SQUAD_MARINE, SQUAD_SLUT, VANGUARD, SQUAD_SPECIALIST, SQUAD_SMARTGUNNER, SQUAD_LEADER, FIELD_COMMANDER)
+	jobs_supported = list(SQUAD_MARINE, VANGUARD, SQUAD_SPECIALIST, SQUAD_SMARTGUNNER, SQUAD_LEADER, FIELD_COMMANDER)
 
 /datum/loadout_item/eyes/health_hud
 	name = "HealthMate HUD"
@@ -34,7 +34,7 @@
 	name = "Welding goggles"
 	desc = "Protects the eyes from welders, approved by the mad scientist association."
 	item_typepath = /obj/item/clothing/glasses/welding
-	jobs_supported = list(SQUAD_MARINE, SQUAD_SLUT, VANGUARD, SQUAD_SPECIALIST, SQUAD_ENGINEER, SOM_SQUAD_MARINE, SOM_SQUAD_VETERAN)
+	jobs_supported = list(SQUAD_MARINE, VANGUARD, SQUAD_SPECIALIST, SQUAD_ENGINEER, SOM_SQUAD_MARINE, SOM_SQUAD_VETERAN)
 
 /datum/loadout_item/eyes/smartgun_imagers
 	name = "KTLD sight"

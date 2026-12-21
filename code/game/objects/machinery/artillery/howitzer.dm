@@ -29,7 +29,6 @@
 		/obj/item/mortal_shell/flare,
 		/obj/item/mortal_shell/smoke,
 		/obj/item/mortal_shell/smoke/satrapine,
-		/obj/item/mortal_shell/smoke/aphrotox,
 		/obj/item/mortal_shell/smoke/neuro,
 		/obj/item/mortal_shell/smoke/sleep,
 		/obj/item/mortal_shell/razorburn,

@@ -51,7 +51,6 @@ type CharacterCustomizationData = {
   ethnicities: string[] | Record<string, string>;
   human_skin_tones: Record<string, string>;
   allow_mismatched_parts: boolean;
-  use_genital_size_controls: boolean;
   allow_emissives: boolean;
   species: string;
   human_body_style: string;
@@ -62,8 +61,6 @@ type CharacterCustomizationData = {
   custom_supersoldier_parts: boolean;
   supersoldier_body_base: string;
   supersoldier_head_base: string;
-  character_creator_genital_row_ids: string[] | Record<string, string>;
-  character_creator_genital_row_count: number;
   character_creator_part_row_ids: string[] | Record<string, string>;
   character_creator_part_row_count: number;
   [key: string]: any;
@@ -78,7 +75,7 @@ type CharacterCreatorOptionRow = {
   option_values: string[];
   size_id?: string;
   size_value?: string | number;
-  size_kind?: 'breast' | 'number' | 'penis_range';
+  size_kind?: 'number';
   size_min?: number;
   size_max?: number;
   color_count?: number;
@@ -98,7 +95,6 @@ type BackgroundInformationData = {
   exploit_record: string;
   xeno_desc: string;
   profile_pic: string;
-  nsfwprofile_pic: string;
   xenoprofile_pic: string;
   metadata: string;
   metadata_favs: string;

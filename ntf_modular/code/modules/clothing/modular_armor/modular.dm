@@ -8,7 +8,6 @@
 	name = "\improper NTC-B bikini armor"
 	desc = "A NTC-B vest, a set... of light bikini armor? with modular attachments made to work in many enviroments. This one seems to be a bikini variant. Alt-Click to remove attached items. Use it to toggle the built-in flashlight."
 	greyscale_config = /datum/greyscale_config/xenonaut/bikini
-	shows_butt = TRUE
 
 /datum/greyscale_config/xenonaut/bulletproof
 	icon_file = 'ntf_modular/icons/mob/modular/xenonauten.dmi'

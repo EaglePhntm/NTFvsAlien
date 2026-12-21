@@ -5,20 +5,13 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	splurt_limb_prefix = "human"
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	flesh_color = "#780064"
@@ -40,16 +33,16 @@
 	<b>Physiology</b>:<br /><br /> \
 	Due to their allegedly designed physiology, they have a greater tolerance to pain and damage, mostly due to their denser muscles, slightly larger size and unique blood.<br /><br /> \
 	However they are also more vulnerable to burning damage due to their poor body insulation and temperature regulation due to larger size and also due to their blood. <br /><br /> \
-	They are also known for their purple skin and unique glowing neon colored 'essence' (or the mentioned blood) of many colors, which determine the color of their glowing hair, glowing iris-invisible eyes, (and glowing nipples, inner vagina) colors, their blood is oddly compatible with humans given the types match as usual (although resurgentis have more blood types than humans).<br /><br /><br /><br /> \
+	They are also known for their purple skin and unique glowing neon colored 'essence' (or the mentioned blood) of many colors, which determine the color of their glowing hair, glowing iris-invisible eyes, colors, their blood is oddly compatible with humans given the types match as usual (although resurgentis have more blood types than humans).<br /><br /><br /><br /> \
 	The luminosity of their blood is lost shortly after upon exiting their circulatory system, as if indicating life force, similiarly older resurgentis tend to have a dimmer glow. <br /><br />\
 	Resurgentis males' muscles are naturally built to be stronger while female are more wired for agility and dexterity while still being slightly stronger than the average human. <br /><br /> \
 	Mismatched color of glowing parts are a rare sight but not unheard of, though some people may call them murk blood or mutants, there is no evidence to support these claims. <br /><br /> \
 	Crossbreeds with resurgentis are usually sterile and with potential for disabilities such as muteness or else, due to the strange genes of resurgentis, and the said dominant genes make the crossbreeds \
 	result in largely resurgentis-appearing offspring with features from the other race. <br /><br />\
-	The resurgentis have extremely low birth rate due to the short lifespan of eggs of females and scarcer ovulation cycles, therefore putting their species at risk of extinction due to the high violence of Phantom City and overall the world, but their high libido is a compensation for such problem, barely.<br /><br /><br /><br /> \
+	The resurgentis have extremely low birth rate due to the short lifespan of eggs of females and scarcer ovulation cycles, therefore putting their species at risk of extinction due to the high violence of Phantom City and overall the world, <br /><br /><br /><br /> \
 	They can't have black essence color, and white is considered extremely rare, being more resillient to psionics and mind control for unknown reasons and is seen as a gift from the death god, made to protect themselves from the corruption in the world.<br /><br /><br /><br /> \
 	<b>Psychology</b>:<br /><br /> \
-	They are largely human-like behaving although slightly more unhinged in terms of lewdity and more inclined to act on their impulses if not conditioned against it mentally.<br /><br /> \
+	They are largely human-like behaving although somewhat more impulsive and prone to acting on their instincts.<br /><br /> \
 	Cryostatis is more disorienting to resurgentis than to other species, mentally and physically.<br /><br /> \
 	Resurgentis are the prime prey of Corrupted (the shadowy monsters that started emerging after the great war.), they are able to be corrupted into one of them through 'mind flayers' fog, except the white essence resurgentis, phantom city had to fight sieges of those things in the past.<br /><br />\
 	They are known for their aggressive behavior and tendency to go into a berserk rage when injured or provoked, especially if they are of weak will.<br /><br /><br /><br /> \
@@ -61,7 +54,7 @@
 	-Temperature unregulation-<br /><br />\
 	Resurgentis have poor body insulation and temperature regulation, making them more vulnerable to burning damage due to their larger size and phsiology.<br /><br /> \
 	-Glowing Essence-<br /><br />\
-	Resurgentis have a unique glowing neon colored 'essence' (or the mentioned blood) of many colors, which determine the color of their glowing hair, glowing iris-invisible eyes, (and glowing nipples, inner vagina) colors. <b>This makes them impossible to hide in the dark without covering those up."
+	Resurgentis have a unique glowing neon colored 'essence' (or the mentioned blood) of many colors, which determine the color of their glowing hair, glowing iris-invisible eyes, colors. <b>This makes them impossible to hide in the dark without covering those up."
 
 	inherent_actions = list(/datum/action/ability/last_stand)
 

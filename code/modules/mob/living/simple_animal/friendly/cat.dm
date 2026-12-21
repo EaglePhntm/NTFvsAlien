@@ -50,7 +50,6 @@
 
 /mob/living/simple_animal/cat/kitten/Initialize(mapload)
 	. = ..()
-	QDEL_NULL(sexcon)
 
 /mob/living/simple_animal/cat/Runtime
 	name = "Runtime"
