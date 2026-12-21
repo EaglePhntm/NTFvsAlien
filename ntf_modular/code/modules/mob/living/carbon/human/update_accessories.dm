@@ -137,7 +137,7 @@
 /proc/ntf_emissive_appearance_copy(image/to_use, atom/offset_spokesman = null)
 	if(!to_use)
 		return null
-	var/mutable_appearance/emissive = emissive_appearance(to_use.icon, to_use.icon_state, offset_spokesman, layer = to_use.layer, alpha = to_use.alpha, appearance_flags = to_use.appearance_flags)
+	var/mutable_appearance/emissive = emissive_appearance(to_use.icon, to_use.icon_state, offset_spokesman, layer = to_use.layer, alpha = to_use.alpha, appearance_flags = to_use.appearance_flags, reset_transform = FALSE)
 	emissive.dir = to_use.dir
 	emissive.pixel_x = to_use.pixel_x
 	emissive.pixel_y = to_use.pixel_y
@@ -544,6 +544,10 @@
 			accessory_layers += emissive_accessory
 
 /mob/living/carbon/human/proc/update_tail()
+	// Drawn for a facing the directional refresh hasn't seen, so it can't skip the next one
+	if(last_directional_overlay_dir != dir)
+		last_directional_overlay_dir = NONE
+
 	remove_overlay(LIZARD_TAIL_LAYER)
 	remove_underlay(LIZARD_TAIL_BEHIND_LAYER)
 
@@ -563,8 +567,8 @@
 	var/tail_icon_prefix = tail_data.icon_prefix
 	if(tail_wagging && tail_name == tail)
 		tail_icon_prefix = tail_wagging_prefix(tail_data)
-		if(!tail_icon_prefix)
-			return
+		if(!tail_icon_prefix) // No wagging sprite, keep showing the still one
+			tail_icon_prefix = tail_data.icon_prefix
 
 	var/tail_render_color = tail_color
 
@@ -679,7 +683,8 @@
 /mob/living/carbon/human/setDir(newdir)
 	var/old_dir = dir
 	. = ..()
-	if(old_dir == dir)
+	// Compare against what was last drawn rather than old_dir, as dir can be changed without calling this
+	if(last_directional_overlay_dir == dir)
 		return
 	if(ISDIAGONALDIR(old_dir) || ISDIAGONALDIR(dir))
 		queue_directional_overlay_update()
@@ -690,8 +695,6 @@
 	addtimer(CALLBACK(src, PROC_REF(update_directional_overlays)), 1, TIMER_UNIQUE | TIMER_OVERRIDE)
 
 /mob/living/carbon/human/proc/update_directional_overlays()
-	if(ISDIAGONALDIR(dir))
-		return
 	if(last_directional_overlay_dir == dir)
 		return
 	last_directional_overlay_dir = dir

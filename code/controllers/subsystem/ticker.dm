@@ -135,12 +135,9 @@ SUBSYSTEM_DEF(ticker)
 				GLOB.round_statistics.groundside_time_total = (world.time - GLOB.round_statistics.groundside_time_start)
 				declare_completion(force_ending)
 				world.TgsTriggerEvent("tg-Roundend", wait_for_completion = TRUE)
-				addtimer(CALLBACK(SSvote, TYPE_PROC_REF(/datum/controller/subsystem/vote, initiate_vote), SSVOTE_GAMEMODE, null, TRUE, TRUE), (2 + CONFIG_GET(number/mission_end_countdown)) SECONDS)
-				addtimer(CALLBACK(src, PROC_REF(Reboot), "Round ended.", 30 SECONDS), (CONFIG_GET(number/vote_period) * 3 + (9 + CONFIG_GET(number/mission_end_countdown)) SECONDS))
 				Master.SetRunLevel(RUNLEVEL_POSTGAME)
 				for(var/client/C AS in GLOB.clients)
 					C.mob?.update_sight() // To reveal ghosts
-				to_chat(world, span_boldnotice("Automatic gamemode vote starting in [CONFIG_GET(number/mission_end_countdown)] seconds"))
 
 		if(GAME_STATE_FINISHED)
 			if(ready_for_reboot)

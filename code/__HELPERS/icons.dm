@@ -1290,6 +1290,8 @@ GLOBAL_LIST_EMPTY(transformation_animation_objects)
 /proc/strip_appearance_underlays(mutable_appearance/appearance)
 	var/base_plane = PLANE_TO_TRUE(appearance.plane)
 	for(var/mutable_appearance/underlay as anything in appearance.underlays)
+		if(underlay.plane == FLOAT_PLANE) //draws on our own plane, e.g. tails
+			continue
 		if(PLANE_TO_TRUE(underlay.plane) != base_plane)
 			appearance.underlays -= underlay
 	return appearance
