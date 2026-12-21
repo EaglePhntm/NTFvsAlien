@@ -61,11 +61,7 @@ GLOBAL_LIST_EMPTY(whitelist)
 
 	return (targetkey in GLOB.whitelist)
 
-/client/verb/whitelist_add(target_input as text)
-	set category = "Admin"
-	set name = "Add to Whitelist"
-	set desc = "Adds a ckey to the local whitelist file and refreshes the active whitelist immediately."
-
+ADMIN_VERB(whitelist_add, R_ADMIN, "Add to Whitelist", "Adds a ckey to the local whitelist file and refreshes the active whitelist immediately.", ADMIN_CATEGORY_MAIN, TRUE, target_input as text)
 	if(!src || !(check_rights(R_ADMIN)))
 		to_chat(src, span_warning("You do not have permission to use this verb."))
 		return
@@ -87,11 +83,7 @@ GLOBAL_LIST_EMPTY(whitelist)
 	message_admins("[key_name_admin(src)] added <b>[target_ckey]</b> to the whitelist.")
 	to_chat(src, span_boldnotice("Added '[target_ckey]' and refreshed whitelist"))
 
-/client/verb/whitelist_remove(target_input as text)
-	set category = "Admin"
-	set name = "Remove from Whitelist"
-	set desc = "Removes a ckey from the local whitelist file and refreshes the active whitelist immediately."
-
+ADMIN_VERB(whitelist_add, R_ADMIN, "Remove from Whitelist", "Removes a ckey from the local whitelist file and refreshes the active whitelist immediately.", ADMIN_CATEGORY_MAIN, TRUE, target_input as text)
 	if(!src || !(check_rights(R_ADMIN)))
 		to_chat(src, span_warning("You do not have permission to use this verb."))
 		return

@@ -64,5 +64,14 @@
 
 /mob/living/carbon/xenomorph/larva/Life(seconds_per_tick, times_fired)
 	. = ..()
-	if(afk_status == MOB_DISCONNECTED && loc_weeds_type)
-		burrow()
+	if(afk_status != MOB_AGHOSTED && afk_status != MOB_CONNECTED)
+		if(loc_weeds_type)
+			burrow()
+		else
+			var/obj/structure/xeno/silo/picked_silo
+			for(var/obj/structure/xeno/silo/silo in GLOB.xeno_resin_silos_by_hive[hivenumber])
+				if(silo.z != z)
+					continue
+				picked_silo = silo
+				break
+			walk_to(src, picked_silo, 0, xeno_caste.speed)
