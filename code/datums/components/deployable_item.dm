@@ -31,7 +31,7 @@
 
 /datum/component/deployable_item/UnregisterFromParent()
 	. = ..()
-	UnregisterSignal(parent, COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_DEPLOY)
+	UnregisterSignal(parent, list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_DEPLOY))
 
 ///Register click signals to be ready for deploying
 /datum/component/deployable_item/proc/register_for_deploy_signal(obj/item/item_equipped, mob/user, slot)
