@@ -378,7 +378,7 @@ Sensors indicate [num_som_delta || "no"] unknown lifeform signature[num_som_delt
 	if(!respawn_checks(ready_candidate, job_datum))
 		return FALSE
 
-	LateSpawn(ready_candidate)
+	LateSpawn(ready_candidate, job_datum)
 	return TRUE
 
 ///Checks if the player is able to respawn

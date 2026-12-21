@@ -220,6 +220,9 @@
 	else if(part.name == BODY_ZONE_L_ARM ? implant_owner.put_in_l_hand(jaws) : implant_owner.put_in_r_hand(jaws))
 		RegisterSignal(jaws, COMSIG_ITEM_DROPPED, PROC_REF(retract))
 		playsound(implant_owner, 'sound/machines/hydraulics_1.ogg', 25, TRUE)
+	else if(implant_owner.l_hand == jaws || implant_owner.r_hand == jaws)
+		retract()
+		playsound(implant_owner, 'sound/machines/hydraulics_1.ogg', 25, TRUE)
 	else
 		balloon_alert(implant_owner, "hand is full")
 
@@ -241,10 +244,6 @@
 	desc = "A hydraulic prying wedge, mounted to one's arm."
 	pry_capable = IS_PRY_CAPABLE_FORCE // Airlocks leave forced prying to us.
 	force = 12
-
-/obj/item/tool/crowbar/hydraulic_jaws/Initialize(mapload)
-	. = ..()
-	ADD_TRAIT(src, TRAIT_NODROP, ABSTRACT_ITEM_TRAIT)
 
 /obj/item/tool/crowbar/hydraulic_jaws/melee_attack_chain(mob/user, atom/target, params, rightclick)
 	if(istype(target, /obj/machinery/door/airlock) && target.density)
