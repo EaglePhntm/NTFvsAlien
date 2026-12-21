@@ -69,7 +69,30 @@ export const Menu = (props: MenuProps) => {
 
   return (
     <Section height="100%" p="5px">
-      Points: <AnimatedNumber value={currentpoints} />
+      Budget: $<AnimatedNumber value={currentpoints} />
+      <Button
+        ml={1}
+        icon="arrow-down"
+        onClick={() =>
+          act('deposit_funds', {
+            amount:
+              window.prompt('Deposit amount to requisitions:', '100') || 0,
+          })
+        }
+      >
+        Deposit
+      </Button>
+      <Button
+        icon="arrow-up"
+        onClick={() =>
+          act('withdraw_funds', {
+            amount:
+              window.prompt('Withdraw amount from requisitions:', '100') || 0,
+          })
+        }
+      >
+        Withdraw
+      </Button>
       <Stack fill vertical>
         {!readOnly && (
           <>

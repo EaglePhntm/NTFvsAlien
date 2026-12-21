@@ -64,10 +64,10 @@
 	for(var/obj/structure/campaign_objective/capture_objective/sensor_tower/tower in GLOB.campaign_objectives)
 		if(tower.owning_faction == FACTION_TERRAGOV)
 			tgmc_cap_points += 1
-			SSpoints.supply_points[FACTION_TERRAGOV] += tower_req_value
+			add_requisitions_budget(FACTION_TERRAGOV, tower_req_value, "Sensor tower captured", "MISSION")
 		else if(tower.owning_faction == FACTION_SOM)
 			som_cap_points+= 1
-			SSpoints.supply_points[FACTION_SOM] += tower_req_value
+			add_requisitions_budget(FACTION_SOM, tower_req_value, "Sensor tower captured", "MISSION")
 		else if(tower.owning_faction == FACTION_XENO_NORMAL)
 			xeno_cap_points += 1
 			SSpoints.add_tactical_psy_points(XENO_HIVE_NORMAL, tower_xeno_tactical_point_value)

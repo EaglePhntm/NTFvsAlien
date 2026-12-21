@@ -122,7 +122,7 @@
 			doppleganger.death(FALSE, "shudders for a moment and goes limp, something beeps at the back of their neck momentarily.")
 			reclone_start_time = null
 			reclone_time = null
-			SSpoints.supply_points[hmob.faction] -= the_cost //cost
+			charge_supply_budget(hmob.faction, the_cost, "Reclone", "N-UI") //cost
 			if(ishuman(doppleganger))
 				var/mob/living/carbon/human/hdop = doppleganger
 				hdop.set_undefibbable()

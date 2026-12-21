@@ -111,6 +111,8 @@ SUBSYSTEM_DEF(points)
 	xeno_biomass_points_by_hive[hivenumber] = min(xeno_biomass_points_by_hive[hivenumber] + amount, MUTATION_BIOMASS_MAXIMUM)
 
 /datum/controller/subsystem/points/proc/approve_request(datum/supply_order/O, mob/living/user)
+	if(points_approve_request(src, O, user))
+		return
 	var/cost = 0
 	for(var/i in O.pack)
 		var/datum/supply_packs/SP = i
@@ -198,6 +200,8 @@ SUBSYSTEM_DEF(points)
 		qdel(O)
 
 /datum/controller/subsystem/points/proc/buy_cart(mob/living/user)
+	if(points_buy_cart(src, user))
+		return
 	var/cost = 0
 	for(var/i in shopping_cart)
 		var/datum/supply_packs/SP = supply_packs[i]
@@ -228,6 +232,8 @@ SUBSYSTEM_DEF(points)
 	ckey_shopping_cart.Cut()
 
 /datum/controller/subsystem/points/proc/add_supply_points(faction, amount, new_faction = FALSE)
+	if(points_add_supply_points(src, faction, amount, new_faction))
+		return
 	if(!new_faction && !(faction in supply_points))
 		stack_trace("adding [faction] to supply_points via add_supply_points without new_faction set")
 		message_admins("added new faction \"[faction]\" to supply points list.  This is okay if you meant to do that but might be a bug.  This faction will now be eligible to recive points from supply point increase events.")

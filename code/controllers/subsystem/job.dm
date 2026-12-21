@@ -284,6 +284,7 @@ SUBSYSTEM_DEF(job)
 	to_chat(player, fieldset_block("[span_role_header("You are the [job.title].")]", span_role_body(jointext(job.get_spawn_message_information(player), "")), "boxed_message blue_box"))
 
 	job.after_spawn(new_character, player, joined_late) // note: this happens before new_character has a key!
+	ntf_grant_faction_bank_access(new_character, player, job)
 
 	if(!isxenosjob(job))
 		// try to give them their medals

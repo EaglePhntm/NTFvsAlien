@@ -49,8 +49,8 @@ const PackName = (props: PackNameProps) => {
   return (
     <Box inline pl={pl}>
       <Box textAlign="right" inline width="140px">
-        {amount ? amount + 'x' : ''}
-        {cost} points {amount ? '(' + amount * cost + ')' : ''}
+        {amount ? amount + 'x' : ''}${cost}{' '}
+        {amount ? '(' + amount * cost + ')' : ''}
       </Box>
       <Box width="15px" inline />
       <Box inline>{name}</Box>

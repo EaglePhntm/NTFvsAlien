@@ -383,6 +383,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 /datum/supply_ui/ui_data(mob/living/user)
 	. = list()
 	.["currentpoints"] = round(SSpoints.supply_points[user.faction])
+	supply_ui_augment_data(src, user, .)
 	.["requests"] = list()
 	for(var/key in SSpoints.requestlist)
 		var/datum/supply_order/SO = SSpoints.requestlist[key]
@@ -502,6 +503,8 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	. = ..()
 	if(.)
 		return
+	if(supply_ui_handle_act(src, action, params, ui, state))
+		return TRUE
 	switch(action)
 		if("cart")
 			var/datum/supply_packs/P = SSpoints.supply_packs[text2path(params["id"])]

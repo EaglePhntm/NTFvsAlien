@@ -111,7 +111,7 @@ log transactions
 
 	var/dat
 	dat += "For all your monetary needs!<br>"
-	dat += "<i>This terminal is</i> [machine_id]. <i>Report this code when contacting Ninetails IT Support</i><br/>"
+	dat += "<i>This terminal is</i> [machine_id]. <i>Report this code when contacting Phabank IT Support</i><br/>"
 
 	dat += "Card: <a href='byond://?src=[text_ref(src)];choice=insert_card'>[held_card ? held_card.name : "------"]</a><br><br>"
 
@@ -172,6 +172,10 @@ log transactions
 					dat += "Transaction purpose: <input type='text' name='purpose' value='Funds transfer' style='width:200px; background-color:white;'><br>"
 					dat += "<input type='submit' value='Transfer funds'><br>"
 					dat += "</form>"
+				if(4) // FUND_TRANSFER, defined in modular economy defines
+					dat += atm_fund_transfer_screen(src, user)
+				if(5) // FUND_WITHDRAW, defined in modular economy defines
+					dat += atm_fund_withdraw_screen(src, user)
 				else
 					dat += "Welcome, <b>[authenticated_account.owner_name].</b><br/>"
 					dat += "<b>Account balance:</b> $[authenticated_account.money]"
@@ -182,6 +186,7 @@ log transactions
 					dat += "</form>"
 					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=1'>Change account security level</a><br>"
 					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=2'>Make transfer</a><br>"
+					dat += atm_extra_links(src)
 					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=3'>View transaction log</a><br>"
 					dat += "<A href='byond://?src=[text_ref(src)];choice=balance_statement'>Print balance statement</a><br>"
 					dat += "<A href='byond://?src=[text_ref(src)];choice=logout'>Logout</a><br>"
@@ -203,6 +208,8 @@ log transactions
 	. = ..()
 	if(.)
 		return
+	if(atm_handle_topic(src, usr, href_list))
+		return TRUE
 	if(href_list["choice"])
 		switch(href_list["choice"])
 			if("transfer")

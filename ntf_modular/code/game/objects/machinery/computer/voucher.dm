@@ -85,7 +85,7 @@
 /obj/machinery/computer/voucher/ui_data(mob/user)
 	. = list()
 	.["faction"] = faction
-	.["supply_points_available"] = SSpoints.supply_points[faction]
+	.["supply_points_available"] = get_supply_budget(faction)
 	.["supply_points_to_issue"] = supply_points
 	.["supply_points_max"] = HUMAN_FACTION_MAX_POINTS
 	.["dropship_points_to_issue"] = dropship_points
@@ -98,11 +98,11 @@
 		return
 	switch(action)
 		if("issue")
-			if(supply_points > SSpoints.supply_points[faction])
+			if(!can_afford_requisitions(faction, supply_points))
 				to_chat(ui.user, span_warning("[src] says \"Not enough supply points to issue voucher!\""))
 				return FALSE
 			else
-				SSpoints.supply_points[faction] -= supply_points
+				charge_supply_budget(faction, supply_points, "Voucher issued", name)
 			if(dropship_points > SSpoints.dropship_points[faction])
 				to_chat(ui.user, span_warning("[src] says \"Not enough dropship points to issue voucher!\""))
 				return FALSE
@@ -151,4 +151,4 @@
 /obj/item/card/credstick/executive
 	name = "executive credstick"
 	desc = "A credstick which can be redeemed at a voucher console for credits used in skillsoft purchases or everyday needs. This one is an executive version, holding 5000 credits."
-	worth = 5000
+	worth = 500

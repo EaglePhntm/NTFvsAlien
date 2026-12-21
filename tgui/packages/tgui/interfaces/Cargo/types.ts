@@ -33,6 +33,8 @@ export type ExportEntry = {
   points: number;
   amount: number;
   total: number; // todo do this clientside
+  dropshippoints?: number;
+  dropshiptotal?: number;
 };
 
 export type CargoData = {

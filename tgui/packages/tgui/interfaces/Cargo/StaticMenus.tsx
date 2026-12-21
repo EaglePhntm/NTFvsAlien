@@ -31,10 +31,11 @@ export const Exports = (props) => {
           <Table.Row key={exp.id}>
             <Table.Cell>{exp.name}</Table.Cell>
             <Table.Cell>
-              {exp.amount} x {exp.points} supply points ({exp.total})
+              {exp.amount} x ${exp.points} ({exp.total})
             </Table.Cell>
             <Table.Cell>
-              {exp.amount} x {exp.dropshippoints} dropship points ({exp.dropshiptotal})
+              {exp.amount} x {exp.dropshippoints} dropship points (
+              {exp.dropshiptotal})
             </Table.Cell>
           </Table.Row>
         ))}
@@ -96,9 +97,7 @@ export const OrderList = (props: OrderListProps) => {
                 {rank + ' ' + orderer}
               </LabeledList.Item>
               <LabeledList.Item label="Reason">{reason}</LabeledList.Item>
-              <LabeledList.Item label="Total Cost">
-                {cost} points
-              </LabeledList.Item>
+              <LabeledList.Item label="Total Cost">${cost}</LabeledList.Item>
               <LabeledList.Item label="Contents">
                 {Object.keys(packs).map((pack) => (
                   <Pack key={pack} pack={pack} amount={packs[pack].amount} />
