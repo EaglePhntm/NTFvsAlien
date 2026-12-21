@@ -15,6 +15,9 @@ language, and merely suggestive upstream TGMC item flavour stay in the base.
 The upstream rabbit-ears description for example was intentionally restored to
 the base.
 
+For the contributor workflow covering new items, map spawners, vending stock,
+and loot integration, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Enabling and disabling
 
 The master switch is in [`config.dm`](config.dm):
