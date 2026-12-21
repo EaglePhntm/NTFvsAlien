@@ -1,6 +1,5 @@
 // Adult targets for map content that was previously applied as a map-variable
-// patch. Their base counterparts live in map_spawner_safe_patches.dm and keep
-// the safe in-game names.
+// patch. Their safe counterparts live in map_spawner_safe_patches.dm.
 
 /obj/item/clothing/mask/cigarette/bica/flavored/aphrotoxin
 	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10)
@@ -43,4 +42,5 @@
 	return ..()
 
 /obj/effect/decal/cleanable/blood/drip/human_fluid/nsfw
+	name = "drips of cum"
 	desc = "Some small drips of cum."

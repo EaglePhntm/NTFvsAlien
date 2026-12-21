@@ -113,8 +113,9 @@ this module:
   spawner resolves the adult path first with `text2path()`, falls back to the
   safe path when the module is not compiled, spawns the selected target, and
   deletes itself.
-- The paired safe and adult targets use the same safe in-game name; the adult
-  target differs by description or behaviour. Safe fallback types live in
+- The safe fallback shows the safe name and description. The adult target keeps
+  its original adult in-game name, description and behaviour; only the spawner
+  entry is shared between the two variants. Safe fallback types live in
   `code/game/objects/effects/map_spawner_safe_content.dm` and
   `map_spawner_safe_patches.dm`, with non-adult icon states copied to base
   asset files.
@@ -126,7 +127,8 @@ this module:
 To add a new pair, add the safe base type, define a spawner subtype with a
 readable mapper name and `safe_type_path`, define the adult target and its
 `nsfw_type_path` override in the module, then place the spawner in the map.
-Keep the safe and adult display names equal.
+Keep the safe fallback name and description neutral; leave the adult target's
+original name, description and behaviour intact.
 
 ## What lives in the module
 

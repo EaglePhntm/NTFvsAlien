@@ -6,7 +6,7 @@
 	)
 
 /obj/item/clothing/under/lewd/panties
-	name = "white panties"
+	name = "White Panties"
 	desc = "Some plain white panties. Soft and comfy."
 	icon_state = "polypantsu"
 	worn_icon_state = "pantsu"

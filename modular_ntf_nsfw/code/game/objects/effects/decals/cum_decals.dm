@@ -1,7 +1,7 @@
 // Adult fluid decals.
 
 /obj/effect/decal/cleanable/blood/splatter/cum
-	name = "human fluid"
+	name = "cum"
 	basecolor = "#ffffff"
 	desc = "Some semen or something, yuck."
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")
@@ -16,7 +16,7 @@
 	layer = ABOVE_WEEDS_LAYER
 
 /obj/effect/decal/cleanable/blood/splatter/robotcum
-	name = "synthetic fluid"
+	name = "synthetic cum"
 	basecolor = "#272727"
 	desc = "It's literally oil-y cum."
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")
@@ -30,7 +30,7 @@
 	layer = ABOVE_WEEDS_LAYER
 
 /obj/effect/decal/cleanable/blood/splatter/xenocum
-	name = "xeno fluid"
+	name = "xeno cum"
 	basecolor = "#62ff8a"
 	desc = "Some acidic xeno semen or something, yuck."
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")
@@ -45,7 +45,7 @@
 
 
 /obj/effect/decal/cleanable/blood/splatter/girlcum
-	name = "human fluid"
+	name = "pussyjuice"
 	basecolor = "#999999"
 	desc = "Some pussy juice or something, yuck."
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")

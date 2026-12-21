@@ -1,5 +1,5 @@
 /obj/structure/stripper_pole
-	name = "standing pole"
+	name = "stripper pole"
 	desc = "A pole fastened to the ceiling and floor, used to show of one's goods to company."
 	icon = 'modular_ntf_nsfw/icons/obj/structures/dancing_pole.dmi'
 	icon_state = "pole_purple_off"
