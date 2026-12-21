@@ -855,7 +855,7 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 	return TRUE
 
 
-/datum/game_mode/proc/LateSpawn(mob/new_player/player, datum/job/job)
+/datum/game_mode/proc/LateSpawn(mob/new_player/player)
 	player.close_spawn_windows()
 	player.spawning = TRUE
 	player.create_character()

@@ -181,7 +181,7 @@
 							return
 			if(!SSticker.mode.CanLateSpawn(src, job_datum)) // Try to assigns job to new player
 				return
-			SSticker.mode.LateSpawn(src, job_datum)
+			SSticker.mode.LateSpawn(src)
 
 		if("continue_join")
 			DIRECT_OUTPUT(usr, browse(null, "window=xenosunbalanced"))
@@ -189,7 +189,7 @@
 				return
 			if(!SSticker.mode.CanLateSpawn(src, saved_job)) // Try to assigns job to new player
 				return
-			SSticker.mode.LateSpawn(src, saved_job)
+			SSticker.mode.LateSpawn(src)
 
 		if("reconsider")
 			DIRECT_OUTPUT(usr, browse(null, "window=xenosunbalanced"))

@@ -61,3 +61,8 @@
 			UnarmedAttack(under_me)
 			break
 	. = ..()
+
+/mob/living/carbon/xenomorph/larva/Life(seconds_per_tick, times_fired)
+	. = ..()
+	if(afk_status == MOB_DISCONNECTED && loc_weeds_type)
+		burrow()
