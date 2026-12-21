@@ -123,6 +123,10 @@ this module:
   items whose reagent/description values were patched, the vending-stock
   variants, and the leftover adult-named decals. The old
   `nsfw_map_content_data.dm` and `nsfw_map_injection.dm` files were removed.
+- All NSFW-only facehugger variants have `hugger_*` spawner pairs. The base
+  facehugger and combat hugger types remain safe in both builds; only the
+  explicit latching hugger hierarchy carries the adult attachment and
+  impregnation behavior.
 
 To add a new pair, add the safe base type, define a spawner subtype with a
 readable mapper name and `safe_type_path`, define the adult target and its
@@ -161,9 +165,10 @@ original name, description and behaviour intact.
   smoke selection, trap gas handling, panther/xenohybrid reagent selection,
   acid wells and their shrike image list, and the adult ammo/spit type lists.
 - Latching and advanced facehugger behaviour, adult facehugger attachment and
-  impregnation logic, the adult aphrotoxin facehugger caste/xeno/AI, the latching
-  xeno facehugger defaults, carrier/maw/AI spawner selection entries, and the
-  related xeno actions and global type lists.
+  impregnation logic on the explicit latching hugger hierarchy, the adult
+  aphrotoxin facehugger caste/xeno/AI, the latching xeno facehugger defaults,
+  carrier/maw/AI spawner selection entries, and the related xeno actions and
+  global type lists.
 - The former ERP "Pranksters" emergency-response event, its jobs, outfits, gear,
   radio key, skills, and supplies.
 - Adult clothing, fetish/BDSM clothing, underwear items, hypnogoggles, the

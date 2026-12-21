@@ -87,9 +87,6 @@
 	var/blocks_bottom_genital = FALSE
 	var/blocks_top_genital = FALSE
 
-/obj/item/clothing/mask/facehugger
-	var/target_hole = HOLE_MOUTH
-
 /obj/item/alien_embryo
 	var/target_hole = HOLE_MOUTH
 

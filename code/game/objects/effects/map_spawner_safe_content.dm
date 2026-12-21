@@ -81,6 +81,13 @@
 	filtercolor = COLOR_RED_LIGHT
 	hivenumber = XENO_HIVE_CORRUPTED
 
+/obj/item/clothing/mask/facehugger/combat/chem_injector/safe
+	name = "chemical hugger"
+	desc = "A bioengineered facehugger variant carrying a standard healing chemical payload."
+	injected_chemical_type = /datum/reagent/medicine/tricordrazine
+	amount_injected = 10
+	filtercolor = COLOR_REAGENT_TRICORDRAZINE
+
 // ----------
 // Clothing
 // ----------

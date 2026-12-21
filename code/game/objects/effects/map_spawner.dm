@@ -133,6 +133,46 @@
 	name = "Jamal > latching friendly hugger"
 	safe_type_path = "/obj/item/clothing/mask/facehugger/friendly_safe"
 
+/obj/effect/map_spawner/hugger_latching
+	name = "facehugger > evolved larval facehugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger"
+
+/obj/effect/map_spawner/hugger_clawer
+	name = "clawed hugger > evolved clawed facehugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/slash"
+
+/obj/effect/map_spawner/hugger_chemical
+	name = "chemical hugger > evolved chemical facehugger base"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/chem_injector/safe"
+
+/obj/effect/map_spawner/hugger_evolved_aphrotoxin
+	name = "chemical hugger > evolved aphrotoxin facehugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/chem_injector/safe"
+
+/obj/effect/map_spawner/hugger_aphrotoxin
+	name = "chemical hugger > aphrotoxin hugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/chem_injector/safe"
+
+/obj/effect/map_spawner/hugger_ozelomelyn
+	name = "ozelomelyn hugger > evolved ozelomelyn facehugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/chem_injector/ozelomelyn"
+
+/obj/effect/map_spawner/hugger_neurotoxin
+	name = "neurotoxin hugger > evolved neurotoxin facehugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/chem_injector/neuro"
+
+/obj/effect/map_spawner/hugger_acid
+	name = "acid hugger > evolved acid facehugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/acid"
+
+/obj/effect/map_spawner/hugger_resin
+	name = "resin hugger > evolved resin facehugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/resin"
+
+/obj/effect/map_spawner/hugger_tricordrazine
+	name = "tricordrazine hugger > evolved tricordrazine facehugger"
+	safe_type_path = "/obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine"
+
 // ----------
 // Clothing
 // ----------

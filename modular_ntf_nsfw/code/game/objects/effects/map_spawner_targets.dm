@@ -46,6 +46,36 @@
 /obj/effect/map_spawner/hugger_friendly
 	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/friendly"
 
+/obj/effect/map_spawner/hugger_latching
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching"
+
+/obj/effect/map_spawner/hugger_clawer
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/clawer"
+
+/obj/effect/map_spawner/hugger_chemical
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/chemical"
+
+/obj/effect/map_spawner/hugger_evolved_aphrotoxin
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/chemical/aphrotox"
+
+/obj/effect/map_spawner/hugger_aphrotoxin
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin"
+
+/obj/effect/map_spawner/hugger_ozelomelyn
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/chemical/ozelomelyn"
+
+/obj/effect/map_spawner/hugger_neurotoxin
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/chemical/neuro"
+
+/obj/effect/map_spawner/hugger_acid
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/chemical/acid"
+
+/obj/effect/map_spawner/hugger_resin
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/chemical/resin"
+
+/obj/effect/map_spawner/hugger_tricordrazine
+	nsfw_type_path = "/obj/item/clothing/mask/facehugger/latching/chemical/tricordrazine"
+
 /obj/effect/map_spawner/maid
 	nsfw_type_path = "/obj/item/clothing/under/dress/maid/sexy"
 
