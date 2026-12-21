@@ -103,7 +103,6 @@
 	new /obj/item/weapon/baton(src)
 	new /obj/item/hailer(src)
 	new /obj/item/clothing/under/rank/security/corp(src)
-	new /obj/item/clothing/under/lewd/stripper/slutcurity(src)
 	new /obj/item/clothing/tie/holobadge(src)
 	new /obj/item/clothing/tie/holobadge/cord(src)
 	new /obj/item/book/manual/marine_law(src)

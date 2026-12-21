@@ -4,11 +4,6 @@
 	name = "Responsible medbay habits, No #3"
 	desc = "A safety poster with a female surgeon. \"Let the surgeons do their work. NEVER replace or remove a surgery tool from where the surgeon put it!\""
 
-/datum/poster/bay_30
-	icon_state="bsposter30"
-	name = "No ERP"
-	desc = "This poster reminds the crew that Eroticism, Rape, and Pornography (but not pin up posters!) are encouraged on Ninetails stations."
-
 /datum/poster/bay_31
 	icon_state="bsposter31"
 	name = "Donut Corp"

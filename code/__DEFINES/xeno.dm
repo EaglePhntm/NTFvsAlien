@@ -32,8 +32,6 @@
 #define RESIN_MEMBRANE "resin membrane"
 //#define WALL_RESIN_NEST "wall resin nest"
 #define LIGHT_TOWER "light tower"
-#define ADVANCED_RESIN_NEST "tentacle breeding nest"
-#define SPECIAL_RESIN_NEST "sentient tentacle breeding nest"
 
 //Special resin defines
 #define BULLETPROOF_WALL "bulletproof resin wall"
@@ -59,14 +57,12 @@
 #define DEFILER_HEMODILE "Hemodile"
 #define DEFILER_TRANSVITOX "Transvitox"
 #define DEFILER_OZELOMELYN "Ozelomelyn"
-#define DEFILER_APHROTOXIN "Aphrotoxin"
 
 //Baneling specific reagent define
 #define BANELING_ACID "Sulphuric acid"
 
 #define TRAP_HUGGER "hugger"
 #define TRAP_SMOKE_NEURO "neurotoxin gas"
-#define TRAP_SMOKE_APHRO "aphrotoxin gas"
 #define TRAP_SMOKE_ACID "acid gas"
 #define TRAP_ACID_WEAK "weak acid"
 #define TRAP_ACID_NORMAL "acid"
@@ -125,7 +121,6 @@ GLOBAL_LIST_INIT(defiler_toxin_type_list, list(
 	/datum/reagent/toxin/xeno_neurotoxin,
 	/datum/reagent/toxin/xeno_hemodile,
 	/datum/reagent/toxin/xeno_transvitox,
-	/datum/reagent/toxin/xeno_aphrotoxin,
 	/datum/reagent/toxin/xeno_ozelomelyn,
 ))
 
@@ -136,7 +131,6 @@ GLOBAL_LIST_INIT(defiler_toxins_typecache_list, typecacheof(list(
 	/datum/reagent/toxin/xeno_transvitox,
 	/datum/reagent/toxin/xeno_neurotoxin,
 	/datum/reagent/toxin/xeno_sanguinal,
-	/datum/reagent/toxin/xeno_aphrotoxin,
 	/datum/status_effect/stacking/intoxicated,
 )))
 
@@ -146,7 +140,6 @@ GLOBAL_LIST_INIT(baneling_chem_type_list, list(
 	/datum/reagent/toxin/xeno_hemodile,
 	/datum/reagent/toxin/xeno_transvitox,
 	/datum/reagent/toxin/xeno_neurotoxin,
-	/datum/reagent/toxin/xeno_aphrotoxin,
 	/datum/reagent/toxin/acid,
 ))
 
@@ -177,8 +170,6 @@ GLOBAL_LIST_INIT(resin_images_list, list(
 		RESIN_DOOR = image('icons/Xeno/actions/construction.dmi', icon_state = RESIN_DOOR),
 		RESIN_NEST = image('ntf_modular/icons/Xeno/construction.dmi', icon_state = RESIN_NEST),
 		LIGHT_TOWER = image('ntf_modular/icons/Xeno/construction.dmi', icon_state = LIGHT_TOWER),
-		ADVANCED_RESIN_NEST = image('ntf_modular/icons/Xeno/construction.dmi', icon_state = RESIN_NEST),
-		SPECIAL_RESIN_NEST = image('ntf_modular/icons/Xeno/construction.dmi', icon_state = RESIN_NEST),//sentient nest
 		BULLETPROOF_WALL = image('icons/Xeno/actions/construction.dmi', icon_state = BULLETPROOF_WALL),
 		FIREPROOF_WALL = image('icons/Xeno/actions/construction.dmi', icon_state = FIREPROOF_WALL),
 		HARDY_WALL = image('icons/Xeno/actions/construction.dmi', icon_state = HARDY_WALL),
@@ -223,7 +214,6 @@ GLOBAL_LIST_INIT(xeno_ai_spawnable, list(
 	/mob/living/carbon/xenomorph/baneling/ai = 6,
 	/mob/living/carbon/xenomorph/facehugger/ai = 6,
 	/mob/living/carbon/xenomorph/facehugger/chemical/neurotoxin/ai = 1,
-	/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin/ai = 4,
 	/mob/living/carbon/xenomorph/facehugger/combat/resin/ai = 1,
 ))
 

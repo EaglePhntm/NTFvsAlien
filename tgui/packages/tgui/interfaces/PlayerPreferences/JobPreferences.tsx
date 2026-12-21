@@ -49,7 +49,6 @@ export const JobPreferences = (props) => {
     'CorpSec Officer',
   ];
   const marineJobs = [
-    'Squad Slut',
     'Squad Operative',
     'Squad Engineer',
     'Squad Corpsman',
@@ -91,7 +90,6 @@ export const JobPreferences = (props) => {
     'Cult Prisoner',
   ];
   const clfJobs = [
-    'Cult Offering',
     'Cultist',
     'Cultist Mender',
     'Cultist Champion',
@@ -143,7 +141,6 @@ export const JobPreferences = (props) => {
     'Roboticist Colonist',
     'Non-Deployed Operative Colonist',
     'Fugitive Colonist',
-    'Stripper Colonist',
     'Maid Colonist',
     'Synthetic Colonist',
     'Colony Administrator',

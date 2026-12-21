@@ -248,34 +248,6 @@
 		tail = initial(tail)
 		digitigrade_legs = initial(digitigrade_legs)
 	sanitize_body_markings()
-
-	genitalia_ass = sanitize_inlist_assoc(genitalia_ass, GLOB.possible_ass_sprites, initial(genitalia_ass))
-	genitalia_ass_size = sanitize_integer(genitalia_ass_size, 1, 8, initial(genitalia_ass_size))
-	genitalia_ass_color = sanitize_hexcolor(genitalia_ass_color, 6, TRUE, initial(genitalia_ass_color))
-	genitalia_ass_emissive = sanitize_character_creator_emissive_list(genitalia_ass_emissive)
-	genitalia_boobs = sanitize_inlist_assoc(genitalia_boobs, GLOB.possible_boob_sprites, initial(genitalia_boobs))
-	genitalia_boobs_size = sanitize_integer(genitalia_boobs_size, 0, 19, initial(genitalia_boobs_size))
-	genitalia_boobs_color = sanitize_hexcolor(genitalia_boobs_color, 6, TRUE, initial(genitalia_boobs_color))
-	genitalia_boobs_color_secondary = sanitize_hexcolor(genitalia_boobs_color_secondary, 6, TRUE, initial(genitalia_boobs_color_secondary))
-	genitalia_boobs_emissive = sanitize_character_creator_emissive_list(genitalia_boobs_emissive)
-	genitalia_cock = sanitize_inlist_assoc(genitalia_cock, GLOB.possible_cock_sprites, initial(genitalia_cock))
-	genitalia_cock_size = sanitize_integer(genitalia_cock_size, 1, 7, initial(genitalia_cock_size))
-	normalize_cock_storage_state()
-	genitalia_cock_color = sanitize_hexcolor(genitalia_cock_color, 6, TRUE, initial(genitalia_cock_color))
-	genitalia_cock_color_secondary = sanitize_hexcolor(genitalia_cock_color_secondary, 6, TRUE, initial(genitalia_cock_color_secondary))
-	genitalia_cock_emissive = sanitize_character_creator_emissive_list(genitalia_cock_emissive)
-	genitalia_vagina = sanitize_inlist_assoc(genitalia_vagina, GLOB.possible_vagina_sprites, initial(genitalia_vagina))
-	genitalia_vagina_color = sanitize_hexcolor(genitalia_vagina_color, 6, TRUE, initial(genitalia_vagina_color))
-	genitalia_vagina_emissive = sanitize_character_creator_emissive_list(genitalia_vagina_emissive)
-	genitalia_belly = sanitize_inlist_assoc(genitalia_belly, GLOB.possible_belly_sprites, initial(genitalia_belly))
-	genitalia_belly_size = sanitize_integer(genitalia_belly_size, 0, 10, initial(genitalia_belly_size))
-	genitalia_belly_color = sanitize_hexcolor(genitalia_belly_color, 6, TRUE, initial(genitalia_belly_color))
-	genitalia_belly_emissive = sanitize_character_creator_emissive_list(genitalia_belly_emissive)
-	genitalia_testicles = sanitize_inlist_assoc(genitalia_testicles, GLOB.possible_testicle_sprites, initial(genitalia_testicles))
-	genitalia_testicles_size = sanitize_integer(genitalia_testicles_size, 0, 8, initial(genitalia_testicles_size))
-	genitalia_testicles_color = sanitize_hexcolor(genitalia_testicles_color, 6, TRUE, initial(genitalia_testicles_color))
-	genitalia_testicles_color_secondary = sanitize_hexcolor(genitalia_testicles_color_secondary, 6, TRUE, initial(genitalia_testicles_color_secondary))
-	genitalia_testicles_emissive = sanitize_character_creator_emissive_list(genitalia_testicles_emissive)
 	return TRUE
 
 /datum/preferences/proc/character_appearance_rebuild_is_safe()
@@ -353,7 +325,6 @@
 
 	character.flavor_text = flavor_text
 	character.profile_pic = profile_pic
-	character.nsfwprofile_pic = nsfwprofile_pic
 
 	character.med_record = med_record
 	character.sec_record = sec_record
@@ -479,36 +450,6 @@
 	character.underwear = underwear
 	character.undershirt = undershirt
 	*/
-
-	if(character.species.has_genital_selection)
-		character.ass = genitalia_ass
-		character.ass_size = genitalia_ass_size
-		character.ass_color = genitalia_ass_color
-		character.ass_emissive = genitalia_ass_emissive ? genitalia_ass_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.boobs = genitalia_boobs
-		character.boobs_size = genitalia_boobs_size
-		character.boobs_color = genitalia_boobs_color
-		character.boobs_color_secondary = genitalia_boobs_color_secondary
-		character.boobs_emissive = genitalia_boobs_emissive ? genitalia_boobs_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.cock = genitalia_cock
-		character.cock_size = genitalia_cock_size
-		character.cock_storage = genitalia_cock_storage
-		character.cock_state = COCK_STATE_FLACCID
-		character.cock_color = genitalia_cock_color
-		character.cock_color_secondary = genitalia_cock_color_secondary
-		character.cock_emissive = genitalia_cock_emissive ? genitalia_cock_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.vagina = genitalia_vagina
-		character.vagina_color = genitalia_vagina_color
-		character.vagina_emissive = genitalia_vagina_emissive ? genitalia_vagina_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.belly = genitalia_belly
-		character.belly_size = genitalia_belly_size
-		character.belly_color = genitalia_belly_color
-		character.belly_emissive = genitalia_belly_emissive ? genitalia_belly_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.testicles = genitalia_testicles
-		character.testicles_size = genitalia_testicles_size
-		character.testicles_color = genitalia_testicles_color
-		character.testicles_color_secondary = genitalia_testicles_color_secondary
-		character.testicles_emissive = genitalia_testicles_emissive ? genitalia_testicles_emissive.Copy() : list(FALSE, FALSE, FALSE)
 
 	character.ooc_notes = metadata
 	character.ooc_notes_likes = metadata_likes

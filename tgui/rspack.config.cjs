@@ -35,7 +35,9 @@ module.exports = (env = {}, argv) => {
         type: 'persistent',
         storage: {
           type: 'filesystem',
-          directory: path.resolve(__dirname, '.yarn/rspack'),
+          directory: process.env.TGUI_CACHE_DIR
+            ? path.resolve(process.env.TGUI_CACHE_DIR)
+            : path.resolve(__dirname, '.yarn/rspack'),
         },
       },
       css: true,
@@ -49,9 +51,11 @@ module.exports = (env = {}, argv) => {
       'tgui-say': ['./packages/tgui-say'],
     },
     output: {
-      path: argv.useTmpFolder
-        ? path.resolve(__dirname, './public/.tmp')
-        : path.resolve(__dirname, './public'),
+      path: process.env.TGUI_OUTPUT_DIR
+        ? path.resolve(process.env.TGUI_OUTPUT_DIR)
+        : argv.useTmpFolder
+          ? path.resolve(__dirname, './public/.tmp')
+          : path.resolve(__dirname, './public'),
       filename: '[name].bundle.js',
       chunkFilename: '[name].bundle.js',
       chunkLoadTimeout: 15000,

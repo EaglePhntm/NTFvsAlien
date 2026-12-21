@@ -91,8 +91,3 @@
 		explosion(loc, light_impact_range = 1, flash_range = 2, explosion_cause="thrown by someone")
 		qdel(src)
 
-/obj/item/explosive/grenade/creampie
-	name = "\improper ERP4 HE Banana Cream Pie grenade"
-	desc = "A high explosive munition, hidden in the form of a tasty cream pie!"
-	icon = 'icons/obj/items/food/piecake.dmi'
-	icon_state = "pie"

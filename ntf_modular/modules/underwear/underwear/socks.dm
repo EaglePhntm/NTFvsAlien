@@ -190,10 +190,6 @@
 	greyscale_config = /datum/greyscale_config/socks
 	colorable_allowed = COLOR_WHEEL_ALLOWED
 
-/obj/item/clothing/underwear/socks/socks_latex
-	name = "latex socks"
-	icon_state = "socks_latex"
-
 /obj/item/clothing/underwear/socks/fishnet
 	name = "thigh-high - fishnet"
 	icon_state = "fishnet"

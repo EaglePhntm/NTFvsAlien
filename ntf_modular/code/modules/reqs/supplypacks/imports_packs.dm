@@ -8,11 +8,6 @@
 	contains = list(/obj/item/mortal_shell/smoke/satrapine, /obj/item/mortal_shell/smoke/satrapine)
 	cost = 15
 
-/datum/supply_packs/explosives/mortar_ammo_aphro
-	name = "T-50S mortar aphrotoxin smoke shell (x2)"
-	contains = list(/obj/item/mortal_shell/smoke/aphrotox, /obj/item/mortal_shell/smoke/aphrotox)
-	cost = 5
-
 /datum/supply_packs/explosives/mortar_ammo_neuro
 	name = "T-50S mortar neurotoxin smoke shell (x2)"
 	contains = list(/obj/item/mortal_shell/smoke/neuro, /obj/item/mortal_shell/smoke/neuro)
@@ -31,11 +26,6 @@
 /datum/supply_packs/explosives/mlrs_rockets_neuro
 	name = "TA-40L Neurotoxin MLRS Rocket Pack (x16)"
 	contains = list(/obj/item/storage/box/mlrs_rockets/neuro)
-	cost = 100
-
-/datum/supply_packs/explosives/mlrs_rockets_aphro
-	name = "TA-40L Aphrotoxin MLRS Rocket Pack (x16)"
-	contains = list(/obj/item/storage/box/mlrs_rockets/aphro)
 	cost = 100
 
 /datum/supply_packs/explosives/mlrs_rockets_sleep
@@ -114,56 +104,6 @@
 	name = "Automedical Dispenser"
 	contains = list(/obj/item/storage/backpack/dispenser/medic)
 	cost = 400
-
-/datum/supply_packs/engineering/stasispod
-	name = "Standard Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/dark
-	name = "Dark Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/dark)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/pilot
-	name = "Pilot Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/pilot)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/captain
-	name = "Command Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/captain)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/sec
-	name = "Security Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/sec)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/med
-	name = "Medical Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/med)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/explo
-	name = "Explorer Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/explo)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/engi
-	name = "Engineering Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/engi)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/indus
-	name = "Industrial Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/indust)
-	cost = 25
-
-/datum/supply_packs/engineering/stasispod/red
-	name = "Red Stasis Pod"
-	contains = list(/obj/structure/bed/chair/stasis/red)
-	cost = 25
 
 /datum/supply_packs/imports/antienergyshield
 	name = "NTC Anti Energy Shield"

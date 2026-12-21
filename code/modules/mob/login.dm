@@ -43,8 +43,6 @@
 	reset_perspective(loc)
 
 	reload_huds()
-	update_sex_pref_role_hud_icon()
-	update_sex_pref_freeuse_hud_icon()
 	reload_fullscreens()
 
 	add_click_catcher()

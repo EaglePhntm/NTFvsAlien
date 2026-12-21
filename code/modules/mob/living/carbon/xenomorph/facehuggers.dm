@@ -21,7 +21,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	worn_icon_state = "facehugger"
 	w_class = WEIGHT_CLASS_TINY //Note: can be picked up by aliens unlike most other items of w_class below 4
 	resistance_flags = NONE
-	equip_slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_UNDERWEAR|ITEM_SLOT_SHIRT
+	equip_slot_flags = ITEM_SLOT_MASK
 	inventory_flags = COVEREYES|COVERMOUTH
 	armor_protection_flags = FACE|EYES
 	atom_flags = CRITICAL_ATOM
@@ -30,8 +30,6 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	worn_layer = FACEHUGGER_LAYER
 	layer = FACEHUGGER_LAYER
 	strip_delay = 2 SECONDS
-	worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face", slot_underwear_str = "facehugger_crotch", slot_shirt_str = "facehugger_back")
-	worn_icon_list = list(slot_wear_mask_str = 'ntf_modular/icons/Xeno/Effects.dmi', slot_underwear_str = 'ntf_modular/icons/Xeno/Effects.dmi', slot_shirt_str = 'ntf_modular/icons/Xeno/Effects.dmi')
 
 	///Whether the hugger is dead, active or inactive
 	var/stat = CONSCIOUS
@@ -73,8 +71,6 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	var/leap_range = 4
 	/// How long in decisecond should it take to manually attach a facehugger to someone?
 	var/hand_attach_time = 1 SECONDS
-	///NTF addition - chosen hole to use by hugger, just flavor for now
-	var/target_hole = HOLE_MOUTH
 	var/face_tint = TINT_BLIND
 	var/can_self_remove = TRUE
 	var/filtercolor
@@ -125,16 +121,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 		UnregisterSignal(source, COMSIG_QDELETING)
 
 	source = S //set and register new source
-	if(isxenofacehugger(source))
-		//we use slow animation for player hugger
-		worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_slow", slot_underwear_str = "facehugger_crotch_slow", slot_shirt_str = "facehugger_back_slow")
-		//
-		var/flags = SEXPREF_ALL
-		if(S?.client)
-			flags = S.client.prefs.sex_pref_flags
-		if(!(flags & SEXPREF_FACEHUGGER_LEWD)) //non thrusting versions, for hugger itself with prefs disabled
-			worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_stop", slot_underwear_str = "facehugger_crotch_stop", slot_shirt_str = "facehugger_back_stop")
-		RegisterSignal(S, COMSIG_QDELETING, PROC_REF(clear_hugger_source))
+	RegisterSignal(S, COMSIG_QDELETING, PROC_REF(clear_hugger_source))
 
 /// Sets the fire immunity and adds/removes an outline filter if it gained or lost fire immunity.
 /obj/item/clothing/mask/facehugger/proc/set_fire_immunity(new_fire_immunity)
@@ -537,31 +524,17 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(species?.species_flags & SPECIES_NO_HUG)
 		return FALSE
 
-	if(!can_implant_embryo(src))
-		return FALSE // False if we are at the max embryos.
-
 	if(is_on_fire())
 		return FALSE
 
-	if(check_mask)
-		if(wear_mask)
-			var/obj/item/W = wear_mask
-			if(HAS_TRAIT(W, TRAIT_NODROP))
+	if(check_mask && wear_mask)
+		var/obj/item/W = wear_mask
+		if(HAS_TRAIT(W, TRAIT_NODROP))
+			return FALSE
+		if(istype(W, /obj/item/clothing/mask/facehugger))
+			var/obj/item/clothing/mask/facehugger/hugger = W
+			if(hugger.stat != DEAD)
 				return FALSE
-			if(istype(W, /obj/item/clothing/mask/facehugger)) //unholy if pyramid
-				var/obj/item/clothing/mask/facehugger/hugger = W
-				if(hugger.stat != DEAD)
-					if(w_underwear)
-						var/obj/item/U = w_underwear
-						if(istype(U, /obj/item/clothing/mask/facehugger))
-							var/obj/item/clothing/mask/facehugger/suithugger = U
-							if(suithugger.stat != DEAD)
-								if(w_undershirt)
-									var/obj/item/Us = w_undershirt
-									if(istype(Us, /obj/item/clothing/mask/facehugger))
-										var/obj/item/clothing/mask/facehugger/shirthugger = U
-										if(shirthugger.stat != DEAD)
-											return FALSE
 
 	return TRUE
 
@@ -583,9 +556,6 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 
 	if((hugged.status_flags & GODMODE) || isxeno(hugged))
 		return FALSE
-
-	if(!can_implant_embryo(hugged))
-		return FALSE // False if we are at the max embryos.
 
 	if(isxeno(loc)) //Being carried? Drop it
 		var/mob/living/carbon/xenomorph/X = loc
@@ -619,8 +589,6 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	var/blocked = null //To determine if the hugger just rips off the protection or can infect.
 	if(ishuman(hugged))
 		var/mob/living/carbon/human/H = hugged
-		if(attempt_lewd_attach(H))
-			return TRUE
 
 		if(!H.has_limb(HEAD))
 			visible_message(span_warning("[src] looks for a face to hug on [H], but finds none!"))
@@ -668,77 +636,18 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	hugged.equip_to_slot(src, SLOT_WEAR_MASK)
 	return TRUE
 
-/obj/item/clothing/mask/facehugger/proc/attempt_lewd_attach(mob/living/carbon/human/target)
-	target_hole = pick(HOLE_MOUTH, HOLE_VAGINA, HOLE_ASS)
-	if(target.wear_mask)
-		var/obj/item/clothing/mask/W = target.wear_mask
-		if(istype(W))
-			if(istype(W, /obj/item/clothing/mask/facehugger))
-				var/obj/item/clothing/mask/facehugger/hugger = W
-				if(hugger.stat != DEAD)
-					target_hole = pick(HOLE_VAGINA, HOLE_ASS) //we try the others
-
-		if(target_hole == HOLE_VAGINA || target_hole == HOLE_ASS) //check other holes if face full
-			if(target.wear_suit)
-				var/obj/item/clothing/suit/S = target.wear_suit
-				if(istype(S))
-					if(istype(S, /obj/item/clothing/mask/facehugger))
-						var/obj/item/clothing/mask/facehugger/hugger = S
-						if(hugger.stat != DEAD)
-							return FALSE //face full, bottom full
-
-					if(S.anti_hug > 0 || HAS_TRAIT(S, TRAIT_NODROP))
-						return FALSE //couldnt grab bottoms either
-
-	//there is atleast bottoms to hug.
-	if(target_hole != HOLE_MOUTH)
-		//try attach to undies first
-		var/obj/item/clothing/undie = target.w_underwear
-		var/obj/item/clothing/mask/facehugger/uhugger = target.w_underwear
-		if(!undie || (!istype(uhugger) || (uhugger.stat == DEAD)) && !HAS_TRAIT(undie, TRAIT_NODROP))
-			target.dropItemToGround(target.w_underwear)
-			target.w_underwear = null
-			if(target.w_underwear)
-				visible_message("<span class='warning'>[src] rips into [target]'s [undie.name] and latches onto their pelvis!</span>")
-			else
-				visible_message("<span class='warning'>[src] latches onto [target]'s pelvis!</span>")
-			target.equip_to_slot(src, SLOT_UNDERWEAR)
-			return TRUE
-		//try undershirt last
-		var/obj/item/clothing/undershirt = target.w_undershirt
-		var/obj/item/clothing/mask/facehugger/ushugger = target.w_undershirt
-		if(!undershirt || (!istype(ushugger) || (ushugger.stat == DEAD)) && !HAS_TRAIT(undershirt, TRAIT_NODROP))
-			target.dropItemToGround(target.w_undershirt)
-			target.w_undershirt = null
-			if(target.w_undershirt)
-				visible_message("<span class='warning'>[src] rips into [target]'s [undershirt.name] and latches onto their back!</span>")
-			else
-				visible_message("<span class='warning'>[src] latches onto [target]'s back!</span>")
-			target.equip_to_slot(src, SLOT_SHIRT)
-			return TRUE
-	target_hole = HOLE_MOUTH //default to mouth
-	return FALSE //will mean its a non lewd hug if there is nothing blocking face and it picked mouth.
-
 /obj/item/clothing/mask/facehugger/unequipped(mob/living/user, slot)
 	. = ..()
 	reset_attach_status(FALSE)
 
 /obj/item/clothing/mask/facehugger/equipped(mob/living/user, slot)
 	. = ..()
-	if(slot != SLOT_WEAR_MASK && slot != SLOT_UNDERWEAR && slot != SLOT_SHIRT || stat == DEAD)
+	if(slot != SLOT_WEAR_MASK || stat == DEAD)
 		reset_attach_status(FALSE)
 		return
-	if(slot == SLOT_WEAR_MASK && target_hole != HOLE_MOUTH) //ensure in case of something fucking up or manual wearing
-		target_hole = HOLE_MOUTH
-	if(target_hole == HOLE_MOUTH)
-		if(ishuman(user))
-			var/hugsound = user.gender == FEMALE ? SFX_FEMALE_HUGGED : SFX_MALE_HUGGED
-			playsound(loc, hugsound, 25, 0, MEDIUM_SOUND_RANGE)
-	var/flags = SEXPREF_ALL
-	if(user.client)
-		flags = user.client.prefs.sex_pref_flags
-	if(!(flags & SEXPREF_FACEHUGGER_LEWD)) //non thrusting versions
-		worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_stop", slot_underwear_str = "facehugger_crotch_stop", slot_shirt_str = "facehugger_back_stop")
+	if(ishuman(user))
+		var/hugsound = user.gender == FEMALE ? SFX_FEMALE_HUGGED : SFX_MALE_HUGGED
+		playsound(loc, hugsound, 25, 0, MEDIUM_SOUND_RANGE)
 	if(!issamexenohive(user))
 		if(!user.has_status_effect(/datum/status_effect/facehugger_resistance))
 			user.ParalyzeNoChain(10 SECONDS)
@@ -746,29 +655,27 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 			user.apply_status_effect(/datum/status_effect/facehugger_resistance)
 		else
 			user.apply_damage(25, STAMINA)
-		if(!issamexenohive(user) && target_hole == HOLE_MOUTH)
-			user.AdjustMute(10 SECONDS)
+		user.AdjustMute(10 SECONDS)
 
 	attached = TRUE
 	go_idle(FALSE, TRUE)
 	if(!sterile)
-		if((!user.client || flags & SEXPREF_FACEHUGGER_LEWD) && !istype(src, /obj/item/clothing/mask/facehugger/latching))
-			playsound(src, 'sound/effects/alien_plapping.ogg', 5)
 		addtimer(CALLBACK(src, PROC_REF(try_impregnate), user), IMPREGNATION_TIME)
 
 /// Try to put an embryo into the target mob
 /obj/item/clothing/mask/facehugger/proc/try_impregnate(mob/living/carbon/human/target)
-	//ADD_TRAIT(src, TRAIT_NODROP, HUGGER_TRAIT)
-	var/as_planned = target?.wear_mask == src  || target?.w_underwear == src || target?.w_undershirt == src
-	var/flags = SEXPREF_ALL
-	if(target?.client)
-		flags = target.client.prefs.sex_pref_flags
-	if((target.can_be_facehugged(src, FALSE, FALSE, TRUE)) && !sterile && as_planned && can_implant_embryo(target)) //is hugger still on face and can they still be impregnated
-		if(source && (hivenumber == source.get_xeno_hivenumber()))
-			implant_embryo(target, target_hole, source = source)
-		else
-			implant_embryo(target, target_hole, force_xenohive = hivenumber)
-		sterile = TRUE
+	var/as_planned = target?.wear_mask == src
+	if(target.can_be_facehugged(src, FALSE, FALSE, TRUE) && !sterile && as_planned)
+		if(!(locate(/obj/item/alien_embryo) in target))
+			var/obj/item/alien_embryo/embryo = new(target)
+			embryo.hivenumber = hivenumber
+			GLOB.round_statistics.now_pregnant++
+			SSblackbox.record_feedback("tally", "round_statistics", 1, "now_pregnant")
+			if(source?.client)
+				var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[source.ckey]
+				personal_statistics.impregnations++
+				source.claim_hive_target_reward(target)
+			sterile = TRUE
 		kill_hugger()
 	else
 		reset_attach_status(as_planned)
@@ -778,28 +685,16 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(as_planned)
 		var/damage = 15
 		if(sterile || target.status_flags & XENO_HOST)
-			if(!target.client || (flags & SEXPREF_FACEHUGGER_LEWD))
-				switch(target_hole)
-					if(HOLE_MOUTH)
-						target.visible_message("<span class='danger'>[src] falls limp after fucking [target]'s face with it's proboscis!</span>")
-					if(HOLE_ASS)
-						target.visible_message("<span class='danger'>[src] falls limp after fucking [target]'s ass!</span>")
-					if(HOLE_VAGINA)
-						target.visible_message("<span class='danger'>[src] falls limp after fucking [target.gender==MALE ? "itself on [target]'s cock" : "[target]'s vagina"]!</span>")
+			target.visible_message(span_danger("[src] falls limp after violating [target]'s face!"))
 			if(ismonkey(target))
 				damage = target.check_shields(COMBAT_MELEE_ATTACK, damage, MELEE, shield_flags = SHIELD_FLAG_XENOMORPH)
 				if(damage)
-					target.apply_damage(damage, BRUTE, BODY_ZONE_PRECISE_GROIN, MELEE, updating_health = TRUE)
+					target.apply_damage(damage, BRUTE, BODY_ZONE_HEAD, MELEE, updating_health = TRUE)
 		else //Huggered but not impregnated, deal damage.
-			if((flags & SEXPREF_FACEHUGGER_LEWD))
-				target.visible_message(span_danger("[src] frantically claws and fucks [target] before falling down!"),span_danger("[src] frantically claws and fucks you before falling down! Auugh!"))
-			else
-				target.visible_message(span_danger("[src] frantically claws [target] before falling down!"),span_danger("[src] frantically claws you before falling down! Auugh!"))
+			target.visible_message(span_danger("[src] frantically claws [target] before falling down!"),span_danger("[src] frantically claws you before falling down! Auugh!"))
 			damage = target.check_shields(COMBAT_MELEE_ATTACK, damage, MELEE, shield_flags = SHIELD_FLAG_XENOMORPH)
 			if(damage)
-				target.apply_damage(damage, BRUTE, BODY_ZONE_PRECISE_GROIN, MELEE, updating_health = TRUE)
-
-/// Kills the hugger, should be self explanatory
+				target.apply_damage(damage, BRUTE, BODY_ZONE_HEAD, MELEE, updating_health = TRUE)
 /obj/item/clothing/mask/facehugger/proc/kill_hugger(melt_timer = 1 MINUTES)
 	reset_attach_status()
 
@@ -951,11 +846,10 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	injected_chemical_type = /datum/reagent/toxin/xeno_ozelomelyn
 	filtercolor = COLOR_MAGENTA
 
-/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin
-	name = "aphrotoxin hugger"
-	injected_chemical_type = /datum/reagent/toxin/xeno_aphrotoxin
-	filtercolor = COLOR_PINK
-
+/obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine
+	name = "tricordrazine hugger"
+	injected_chemical_type = /datum/reagent/medicine/tricordrazine
+	filtercolor = COLOR_REAGENT_TRICORDRAZINE
 /obj/item/clothing/mask/facehugger/combat/acid
 	name = "acid hugger"
 	desc = "This repulsive looking thing is bloated with throbbing, putrescent green sacks of flesh."
@@ -965,6 +859,10 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	jump_cooldown = 1.5 SECONDS
 	proximity_time = 0.5 SECONDS
 
+/obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine
+	name = "tricordrazine hugger"
+	injected_chemical_type = /datum/reagent/medicine/tricordrazine
+	filtercolor = COLOR_REAGENT_TRICORDRAZINE
 /obj/item/clothing/mask/facehugger/combat/acid/try_attach(mob/hugged, mob/user, no_evade)
 	if(!combat_hugger_check_target(hugged))
 		return FALSE

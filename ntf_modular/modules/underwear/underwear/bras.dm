@@ -119,10 +119,6 @@
 	name = "LIZARED top"
 	icon_state = "lizared_top"
 
-/obj/item/clothing/underwear/bra/bra_kinky
-	name = "bra - kinky"
-	icon_state = "bra_kinky"
-
 /obj/item/clothing/underwear/bra/bra_commie
 	name = "bra - soviet"
 	icon_state = "bra_commie"
@@ -164,38 +160,6 @@
 /obj/item/clothing/underwear/bra/fishnet_base_alt
 	name = "fishnet sleeveless (greyscale)"
 	icon_state = "fishnet_body_alt"
-	greyscale_config = /datum/greyscale_config/bra
-	colorable_allowed = COLOR_WHEEL_ALLOWED
-
-/obj/item/clothing/underwear/bra/latex
-	name = "bra - latex"
-	icon_state = "bra_latex"
-
-/obj/item/clothing/underwear/bra/chastbra
-	name = "bra - chastity"
-	icon_state = "chastbra"
-
-/obj/item/clothing/underwear/bra/pasties
-	name = "pasties"
-	icon_state = "pasties"
-	greyscale_config = /datum/greyscale_config/bra
-	colorable_allowed = COLOR_WHEEL_ALLOWED
-
-/obj/item/clothing/underwear/bra/pasties_alt
-	name = "cross pasties"
-	icon_state = "pasties_alt"
-	greyscale_config = /datum/greyscale_config/bra
-	colorable_allowed = COLOR_WHEEL_ALLOWED
-
-/obj/item/clothing/underwear/bra/shibari
-	name = "shibari"
-	icon_state = "shibari"
-	greyscale_config = /datum/greyscale_config/bra
-	colorable_allowed = COLOR_WHEEL_ALLOWED
-
-/obj/item/clothing/underwear/bra/shibari_sleeves
-	name = "shibari - sleeves"
-	icon_state = "shibari_sleeves"
 	greyscale_config = /datum/greyscale_config/bra
 	colorable_allowed = COLOR_WHEEL_ALLOWED
 

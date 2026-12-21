@@ -29,9 +29,6 @@ GLOBAL_LIST_INIT(metal_recipes, list ( \
 	/obj/structure/bed/chair = new /datum/stack_recipe("chair", /obj/structure/bed/chair, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
 	/obj/structure/bed/chair/comfy/beige = new /datum/stack_recipe("comfy chair", /obj/structure/bed/chair/comfy/beige, 2, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
 	/obj/structure/bed/chair/office/dark = new /datum/stack_recipe("office chair", /obj/structure/bed/chair/office/dark, 2, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
-	/obj/item/construction_kit/bdsm/bed = new /datum/stack_recipe("kinky bed",/obj/item/construction_kit/bdsm/bed, 2, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
-	/obj/item/construction_kit/bdsm/x_stand = new /datum/stack_recipe("x stand",/obj/item/construction_kit/bdsm/x_stand, 2, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
-	/obj/item/construction_kit/pole = new /datum/stack_recipe("stripper pole",/obj/item/construction_kit/pole, 2, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
 	/obj/item/frame/light_fixture = new /datum/stack_recipe("light fixture frame", /obj/item/frame/light_fixture, req_amount = 2, crafting_flags = NONE), \
 	/obj/item/frame/light_fixture/small = new /datum/stack_recipe("small light fixture frame", /obj/item/frame/light_fixture/small, crafting_flags = NONE), \
 	/obj/item/frame/table = new /datum/stack_recipe("table parts", /obj/item/frame/table, crafting_flags = NONE), \

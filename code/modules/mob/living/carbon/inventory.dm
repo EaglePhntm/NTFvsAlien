@@ -33,7 +33,7 @@
 		stop_pulling()
 		handcuffed = restraints
 		restraints.equipped(src, SLOT_HANDCUFFED)
-		handcuffed.RegisterSignal(src, COMSIG_LIVING_DO_RESIST, TYPE_PROC_REF(/atom/movable, resisted_against))
+		handcuffed.RegisterSignal(src, COMSIG_LIVING_DO_RESIST, TYPE_PROC_REF(/atom/movable, resisted_against), override = TRUE)
 	else if(handcuffed)
 		handcuffed.UnregisterSignal(src, COMSIG_LIVING_DO_RESIST)
 		handcuffed.unequipped(src, SLOT_HANDCUFFED)

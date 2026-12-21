@@ -4,7 +4,6 @@
 #define ACID_HUGGER "acid hugger"
 #define RESIN_HUGGER "resin hugger"
 #define OZELOMELYN_HUGGER "ozelomelyn hugger"
-#define APHROTOXIN_HUGGER "aphrotoxin hugger"
 #define TRICORDRAZINE_HUGGER "tricordrazine hugger"
 
 //List of huggie types
@@ -13,7 +12,6 @@ GLOBAL_LIST_INIT(hugger_type_list, list(
 		/obj/item/clothing/mask/facehugger/combat/slash,
 		/obj/item/clothing/mask/facehugger/combat/chem_injector/neuro,
 		/obj/item/clothing/mask/facehugger/combat/chem_injector/ozelomelyn,
-		/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin,
 		/obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine,
 		/obj/item/clothing/mask/facehugger/combat/acid,
 		/obj/item/clothing/mask/facehugger/combat/resin,
@@ -24,7 +22,6 @@ GLOBAL_LIST_INIT(hugger_to_ammo, list(
 	/obj/item/clothing/mask/facehugger/combat/slash = /datum/ammo/xeno/hugger/slash,
 	/obj/item/clothing/mask/facehugger/combat/chem_injector/neuro = /datum/ammo/xeno/hugger/neuro,
 	/obj/item/clothing/mask/facehugger/combat/chem_injector/ozelomelyn = /datum/ammo/xeno/hugger/ozelomelyn,
-	/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin = /datum/ammo/xeno/hugger/aphrotoxin,
 	/obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine = /datum/ammo/xeno/hugger/tricordrazine,
 	/obj/item/clothing/mask/facehugger/combat/acid = /datum/ammo/xeno/hugger/acid,
 	/obj/item/clothing/mask/facehugger/combat/resin = /datum/ammo/xeno/hugger/resin,
@@ -36,7 +33,6 @@ GLOBAL_LIST_INIT(hugger_images_list,  list(
 	CLAWED_HUGGER = image('icons/Xeno/actions/carrier.dmi', icon_state = CLAWED_HUGGER),
 	NEURO_HUGGER = image('icons/Xeno/actions/carrier.dmi', icon_state = NEURO_HUGGER),
 	OZELOMELYN_HUGGER = image('icons/Xeno/actions/carrier.dmi', icon_state = OZELOMELYN_HUGGER),
-	APHROTOXIN_HUGGER = image('ntf_modular/icons/Xeno/actions.dmi', icon_state = APHROTOXIN_HUGGER),
 	TRICORDRAZINE_HUGGER = image('ntf_modular/icons/Xeno/actions.dmi', icon_state = TRICORDRAZINE_HUGGER),
 	ACID_HUGGER = image('icons/Xeno/actions/carrier.dmi', icon_state = ACID_HUGGER),
 	RESIN_HUGGER = image('icons/Xeno/actions/carrier.dmi', icon_state = RESIN_HUGGER),
@@ -95,8 +91,6 @@ GLOBAL_LIST_INIT(hugger_images_list,  list(
 			to_chat(xeno_owner, span_warning("We don't have any facehuggers to use!"))
 			return fail_activate()
 		var/huggerpath = xeno_owner.selected_hugger_type
-		if(HAS_TRAIT(owner, TRAIT_LATCHING_HUGGERS_ONLY))
-			huggerpath = GLOB.hugger_to_latching[huggerpath] || huggerpath
 		F = new huggerpath(get_turf(xeno_owner), xeno_owner.hivenumber, xeno_owner)
 		xeno_owner.huggers--
 
@@ -142,9 +136,6 @@ GLOBAL_LIST_INIT(hugger_images_list,  list(
 	if(istype(F, /obj/item/clothing/mask/facehugger/combat/harmless))
 		to_chat(src, span_notice("This fakehugger is useless to absorb."))
 		return FALSE
-	if(HAS_TRAIT(src, TRAIT_LATCHING_HUGGERS_ONLY) && !(istype(F, /obj/item/clothing/mask/facehugger/latching)))
-		to_chat(src, span_notice("We are currently not capable of absorbing non-latching facehuggers."))
-		return FALSE
 	if(huggers < xeno_caste.huggers_max)
 		if(F.stat == DEAD && !forced)
 			to_chat(src, span_notice("This facehugger has already expired, we cannot salvage it."))
@@ -164,7 +155,6 @@ GLOBAL_LIST_INIT(ai_hugger_selection, list(
 		/obj/item/clothing/mask/facehugger/combat/slash = 2,
 		/obj/item/clothing/mask/facehugger/combat/chem_injector/neuro = 5,
 		/obj/item/clothing/mask/facehugger/combat/chem_injector/ozelomelyn = 2,
-		/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin = 5,
 		/obj/item/clothing/mask/facehugger/combat/acid = 1,
 		/obj/item/clothing/mask/facehugger/combat/resin = 30,
 		))

@@ -5,12 +5,12 @@
 	if(title == null)
 		title = "[to_faction] Announcement"
 
-	var/sound/sussy
+	var/sound/announcement_sound
 	if(!sound)
-		sussy = sound('sound/misc/notice2.ogg')
+		announcement_sound = sound('sound/misc/notice2.ogg')
 	else
-		sussy = sound(sound)
-	sussy.channel = CHANNEL_ANNOUNCEMENTS
+		announcement_sound = sound(sound)
+	announcement_sound.channel = CHANNEL_ANNOUNCEMENTS
 	for(var/mob/M AS in receivers)
 		if(!isnewplayer(M) && !isdeaf(M) && M.faction == to_faction)
 			to_chat(M, assemble_alert(
@@ -20,4 +20,4 @@
 				minor = TRUE
 			))
 			if(should_play_sound)
-				SEND_SOUND(M, sussy)
+				SEND_SOUND(M, announcement_sound)

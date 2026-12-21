@@ -1,5 +1,12 @@
 Funny lewd modification of TGMC, as long as it's running it is generally up to date to TGMC.
 
+## Optional adult content module
+
+Adult/NSFW content is isolated in `modular_ntf_nsfw/` and is disabled in the
+default build. See [modular_ntf_nsfw/README.md](modular_ntf_nsfw/README.md) for
+enabling the module, rebuilding its TGUI bundle, the current content boundary,
+and upstream merge notes.
+
 <h1>
 
 NTF vs Alien

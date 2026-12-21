@@ -5776,6 +5776,10 @@
 	},
 /turf/open/floor/tile/dark/gray,
 /area/centcom/valhalla)
+"hHy" = (
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/mainship,
+/area/mainship/squads/req)
 "hIc" = (
 /obj/machinery/firealarm{
 	dir = 4
@@ -9154,10 +9158,6 @@
 	dir = 5
 	},
 /area/centcom/valhalla)
-"mGl" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
-/turf/open/floor/mainship,
-/area/mainship/squads/req)
 "mGE" = (
 /obj/effect/turf_decal/tile/black{
 	dir = 8
@@ -10705,13 +10705,6 @@
 	dir = 5
 	},
 /area/centcom/valhalla)
-"oUy" = (
-/obj/machinery/light/mainship{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
-/turf/open/floor/mainship,
-/area/mainship/squads/req)
 "oUK" = (
 /obj/machinery/firealarm,
 /obj/structure/extinguisher_cabinet,
@@ -11293,6 +11286,10 @@
 /obj/machinery/door/airlock/mainship/engineering/free_access,
 /turf/open/floor/plating,
 /area/centcom/valhalla)
+"pRq" = (
+/obj/effect/map_spawner/human_fluid_alt,
+/turf/open/floor/mainship,
+/area/mainship/squads/req)
 "pSb" = (
 /obj/structure/table,
 /obj/item/flashlight/lamp,
@@ -12373,6 +12370,13 @@
 	dir = 8
 	},
 /area/centcom/valhalla)
+"rpG" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/mainship,
+/area/mainship/squads/req)
 "rqo" = (
 /obj/structure/flora/ausbushes/brflowers,
 /obj/structure/window{
@@ -13385,10 +13389,6 @@
 	dir = 1
 	},
 /area/centcom/valhalla)
-"sMc" = (
-/obj/effect/decal/cleanable/blood/splatter/girlcum,
-/turf/open/floor/mainship,
-/area/mainship/squads/req)
 "sMi" = (
 /obj/structure/window/framed/colony/reinforced,
 /obj/machinery/door/poddoor/shutters/mainship/open{
@@ -14364,6 +14364,10 @@
 /obj/item/stack/cable_coil,
 /turf/open/floor/tile/dark/gray,
 /area/centcom/valhalla)
+"uhy" = (
+/obj/effect/map_spawner/synthetic_fluid,
+/turf/open/floor/mainship,
+/area/mainship/squads/req)
 "ujr" = (
 /obj/structure/mirror{
 	dir = 4;
@@ -15124,10 +15128,6 @@
 	dir = 8
 	},
 /area/centcom/valhalla)
-"vtg" = (
-/obj/effect/decal/cleanable/blood/splatter/robotcum,
-/turf/open/floor/mainship,
-/area/mainship/squads/req)
 "vtm" = (
 /turf/open/floor/tile/dark2,
 /area/centcom/valhalla)
@@ -20003,7 +20003,7 @@ dSy
 oBf
 jmY
 jmY
-vtg
+uhy
 hau
 hnP
 iVF
@@ -20260,7 +20260,7 @@ iVF
 oBf
 aIE
 jmY
-sMc
+pRq
 hau
 uTr
 iVF
@@ -21034,7 +21034,7 @@ kzS
 iVF
 tHl
 jmY
-mGl
+hHy
 eRU
 pCb
 xrI
@@ -21291,7 +21291,7 @@ aIE
 iVF
 jmY
 hau
-sMc
+pRq
 eRU
 pCb
 xrI
@@ -21796,12 +21796,12 @@ eRU
 eRU
 eRU
 iVF
-vtg
-mGl
+uhy
+hHy
 iVF
 oBf
-sMc
-mGl
+pRq
+hHy
 iVF
 iVF
 iVF
@@ -23080,7 +23080,7 @@ eRU
 xrI
 pCb
 eRU
-oUy
+rpG
 hau
 jmY
 iVF
@@ -23337,7 +23337,7 @@ eRU
 xrI
 pCb
 eRU
-sMc
+pRq
 jmY
 hau
 iVF
@@ -24623,8 +24623,8 @@ xrI
 pCb
 eRU
 iVF
-sMc
-mGl
+pRq
+hHy
 iVF
 uOO
 iVF
