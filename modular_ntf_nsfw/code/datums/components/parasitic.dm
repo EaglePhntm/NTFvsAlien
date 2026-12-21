@@ -9,7 +9,6 @@
 	COOLDOWN_DECLARE(implant_cooldown)
 
 /datum/component/parasitic_clothing/Destroy(force, silent)
-	QDEL_NULL(implant_cooldown)
 	wearer = null
 	return ..()
 
