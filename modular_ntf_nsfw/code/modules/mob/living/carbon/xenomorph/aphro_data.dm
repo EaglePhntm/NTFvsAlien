@@ -58,6 +58,9 @@
 	playsound(stepper, "sound/bullets/acid_impact1.ogg", 10 * charges)
 	new /obj/effect/temp_visual/acid_bath/aphro(get_turf(stepper))
 
+/obj/structure/xeno/acidwell/aphro/punish_vehicle(obj/vehicle/vehicle_stepper)
+	return FALSE
+
 /proc/initialize_nsfw_data()
 	if(GLOB.boiler_glob_list)
 		GLOB.boiler_glob_list[BOILER_GLOB_APHRO] = /datum/ammo/xeno/boiler_gas/aphro

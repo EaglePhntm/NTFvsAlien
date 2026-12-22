@@ -20,3 +20,6 @@
 	span_danger("We are immersed in [src]'s neurotoxin!") , null, 5)
 	playsound(stepper, "sound/bullets/acid_impact1.ogg", 10 * charges)
 	new /obj/effect/temp_visual/acid_bath/neuro(get_turf(stepper))
+
+/obj/structure/xeno/acidwell/neuro/punish_vehicle(obj/vehicle/vehicle_stepper)
+	return FALSE
