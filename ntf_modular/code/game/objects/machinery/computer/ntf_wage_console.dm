@@ -8,6 +8,19 @@
 		return user.faction
 	return owner?.faction
 
+/proc/wage_console_jobs(faction)
+	var/list/jobs = list()
+	for(var/datum/job/J as anything in active_gamemode_jobs())
+		if(job_faction(J) == faction)
+			jobs += J
+	jobs = sortList(jobs, /proc/cmp_job_title)
+	return jobs
+
+/proc/announce_wage_change(faction, message)
+	if(!faction || !message)
+		return
+	faction_announce(message, title = "[remap_wage_faction_text(faction)] Payroll Notice", should_play_sound = TRUE, to_faction = faction)
+
 /datum/wage_console_ui
 	var/obj/machinery/owner
 
@@ -28,14 +41,9 @@
 	dat += "<a href='byond://?src=[text_ref(owner)];wage_action=toggle'>[enabled ? "Disable" : "Enable"] [label] wages</a><br>"
 	dat += "<a href='byond://?src=[text_ref(owner)];wage_action=revoke_all'>Revoke [label] wages</a> | "
 	dat += "<a href='byond://?src=[text_ref(owner)];wage_action=restore_defaults'>Restore [label] defaults</a><br>"
-	dat += "Only your faction's roles are shown. Faction funds remain separate.<br><hr>"
+	dat += "Only your faction's roles in the current gamemode are shown. Faction funds remain separate.<br><hr>"
 
-	var/list/jobs = list()
-	for(var/datum/job/J in SSjob.occupations)
-		if(job_faction(J) != faction)
-			continue
-		jobs += J
-	jobs = sortList(jobs, /proc/cmp_job_title)
+	var/list/jobs = wage_console_jobs(faction)
 
 	dat += "Set a role's wage to <b>0</b> to revoke it entirely. Values are dollars per [WAGE_PAY_INTERVAL / (1 MINUTES)] minutes.<br>"
 	dat += "<form name='wages' action='?src=[text_ref(owner)]' method='get'>"
@@ -74,30 +82,34 @@
 		return TRUE
 
 	var/label = remap_wage_faction_text(faction)
+	var/actor = user?.real_name || "Command"
+	var/list/jobs = wage_console_jobs(faction)
 
 	switch(action)
 		if("toggle")
 			var/enabled = !wages_enabled_for_faction(faction)
 			set_wages_enabled_for_faction(faction, enabled)
 			to_chat(user, span_info("[label] automatic wages are now [enabled ? "enabled" : "disabled"]."))
+			announce_wage_change(faction, "[label] automatic wages were [enabled ? "enabled" : "disabled"] by [actor].")
 		if("revoke_all")
-			for(var/datum/job/J in SSjob.occupations)
-				if(job_faction(J) != faction)
-					continue
+			for(var/datum/job/J in jobs)
 				GLOB.job_wages[J.type] = 0
 			to_chat(user, span_warning("[label] role wages have been revoked."))
+			announce_wage_change(faction, "[label] active role wages were revoked by [actor].")
 		if("restore_defaults")
-			register_default_job_wages(faction)
+			register_default_job_wages(faction, jobs)
 			to_chat(user, span_info("[label] default wages have been restored."))
+			announce_wage_change(faction, "[label] default wages for active roles were restored by [actor].")
 		if("save")
 			for(var/key in href_list)
 				if(findtext(key, "wage_") != 1)
 					continue
 				var/datum/job/J = locate(copytext(key, 6))
-				if(!istype(J) || job_faction(J) != faction)
+				if(!istype(J) || !(J in jobs))
 					continue
 				GLOB.job_wages[J.type] = max(0, round(text2num(href_list[key]), 0.01))
 			to_chat(user, span_info("[label] wage settings saved."))
+			announce_wage_change(faction, "[label] wage settings for active roles were updated by [actor].")
 
 	owner.interact(user)
 	return TRUE

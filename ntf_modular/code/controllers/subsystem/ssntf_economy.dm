@@ -14,6 +14,8 @@ SUBSYSTEM_DEF(economy)
 	for(var/mob/living/carbon/human/H AS in GLOB.alive_human_list)
 		if(H.stat == DEAD)
 			continue
+		if(!job_in_active_gamemode(H.job))
+			continue
 		if(!wages_enabled_for_faction(human_wage_faction(H)))
 			continue
 		pay_wage(H)

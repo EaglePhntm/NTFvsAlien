@@ -12,25 +12,27 @@
 			command_fund = create_account("[faction] [COMMAND_FUND_KEY]", COMMAND_STARTING_FUNDS)
 			command_fund.security_level = 1
 			GLOB.command_funds[faction] = command_fund
-		ntf_register_account_ownership(command_fund, faction, COMMAND_FUND_KEY)
+		register_faction_account(command_fund, faction, COMMAND_FUND_KEY)
 
-		var/list/departments = GLOB.department_funds[faction]
+		var/list/datum/money_account/departments = GLOB.department_funds[faction]
 		if(!departments)
 			departments = list()
 			GLOB.department_funds[faction] = departments
 
 		for(var/department in GLOB.department_names)
-			if(!departments[department])
-				departments[department] = create_account("[faction] [department] Fund", DEPARTMENT_STARTING_FUNDS)
-				departments[department].security_level = 1
-			ntf_register_account_ownership(departments[department], faction, department)
+			var/datum/money_account/fund = departments[department]
+			if(!fund)
+				fund = create_account("[faction] [department] Fund", DEPARTMENT_STARTING_FUNDS)
+				fund.security_level = 1
+				departments[department] = fund
+			register_faction_account(fund, faction, department)
 
 
 /proc/get_command_fund(faction)
 	return GLOB.command_funds[faction]
 
 /proc/get_department_fund(faction, department)
-	var/list/departments = GLOB.department_funds[faction]
+	var/list/datum/money_account/departments = GLOB.department_funds[faction]
 	if(!departments)
 		return null
 	return departments[department]
@@ -54,7 +56,7 @@
 	if(!source || !target || source == target || !isnum(amount))
 		return FALSE
 	amount = round(amount, 0.01)
-	if(amount <= 0 || source.money < amount)
+	if(amount <= 0 || source.money < amount || source.suspended || target.suspended)
 		return FALSE
 
 	source.money -= amount
@@ -67,7 +69,7 @@
 	if(!target || !isnum(amount))
 		return FALSE
 	amount = round(amount, 0.01)
-	if(amount <= 0)
+	if(amount <= 0 || target.suspended)
 		return FALSE
 	target.money += amount
 	log_transaction(target, source_name, purpose, amount, source_terminal)
@@ -77,7 +79,7 @@
 	if(!source || !isnum(amount))
 		return FALSE
 	amount = round(amount, 0.01)
-	if(amount <= 0 || source.money < amount)
+	if(amount <= 0 || source.money < amount || source.suspended)
 		return FALSE
 	source.money -= amount
 	log_transaction(source, target_name, purpose, -amount, source_terminal)
@@ -87,6 +89,119 @@
 	if(!account)
 		return 0
 	return round(account.money, 0.01)
+
+/proc/account_key(value)
+	if(isnum(value))
+		return "[value]"
+	var/datum/money_account/account = value
+	if(istype(account))
+		return "[account.account_number]"
+	return "[value]"
+
+/proc/register_faction_account(datum/money_account/account, faction, label)
+	if(!account || !faction)
+		return FALSE
+	var/key = account_key(account)
+	GLOB.faction_account_ownership[key] = faction
+	GLOB.faction_account_labels[key] = label
+	return TRUE
+
+/proc/faction_of_account(value)
+	return GLOB.faction_account_ownership[account_key(value)]
+
+/proc/log_account_action(datum/money_account/account, actor, purpose)
+	if(!account)
+		return FALSE
+	log_transaction(account, actor || "Faction Bank", purpose, 0, "BANK CONTROL")
+	return TRUE
+
+/proc/rotate_account_pin(datum/money_account/account, actor)
+	if(!account)
+		return 0
+	var/new_pin = rand(1111, 999999)
+	if(new_pin == account.remote_access_pin)
+		new_pin = rand(1111, 999999)
+	account.remote_access_pin = new_pin
+	log_account_action(account, actor, "Credentials rotated")
+	return new_pin
+
+/proc/set_account_suspended(datum/money_account/account, suspended, actor)
+	if(!account || account.suspended == suspended)
+		return FALSE
+	account.suspended = suspended
+	log_account_action(account, actor, suspended ? "Account secured (suspended)" : "Account reactivated")
+	return TRUE
+
+/proc/fine_faction_account(datum/money_account/account, amount, reason, actor)
+	if(!account)
+		return FALSE
+	var/faction = faction_of_account(account)
+	var/datum/money_account/treasury = get_command_fund(faction)
+	if(!treasury || treasury == account)
+		return FALSE
+	amount = round(amount, 0.01)
+	if(amount <= 0 || account.money < amount)
+		return FALSE
+	var/purpose = "Fine - [reason || "Infraction"][actor ? " (ordered by [actor])" : ""]"
+	amount = round(amount, 0.01)
+	account.money -= amount
+	treasury.money += amount
+	log_transaction(account, treasury.owner_name, purpose, -amount, "BANK CONTROL")
+	log_transaction(treasury, account.owner_name, purpose, amount, "BANK CONTROL")
+	return TRUE
+
+/proc/is_bank_command_job(datum/job/J)
+	if(!J || !(J.job_flags & JOB_FLAG_ISCOMMAND))
+		return FALSE
+	// Synthetics inherit command flags on some maps but are not bank command staff.
+	if(findtext("[J.type]", "/silicon/"))
+		return FALSE
+	return TRUE
+
+/proc/is_faction_command_user(mob/user)
+	var/mob/living/carbon/human/H = user
+	return istype(H) && is_bank_command_job(H.job)
+
+/proc/active_gamemode_jobs()
+	if(SSjob?.active_occupations?.len)
+		return SSjob.active_occupations.Copy()
+	if(SSjob?.joinable_occupations?.len)
+		return SSjob.joinable_occupations.Copy()
+	return SSjob?.occupations?.Copy() || list()
+
+/proc/job_in_active_gamemode(datum/job/J)
+	if(!J)
+		return FALSE
+	for(var/datum/job/active in active_gamemode_jobs())
+		if(active.type == J.type)
+			return TRUE
+	return FALSE
+
+/proc/department_head_department(datum/job/J)
+	if(!J)
+		return null
+	var/static/list/roles
+	if(!roles)
+		roles = list()
+		set_department_head_role(roles, "/datum/job/terragov/medical/professor", "Medical")
+		set_department_head_role(roles, "/datum/job/som/medical/professor", "Medical")
+		set_department_head_role(roles, "/datum/job/terragov/medical/researcher", "Research")
+		set_department_head_role(roles, "/datum/job/terragov/requisitions/officer", "Requisitions")
+		set_department_head_role(roles, "/datum/job/som/requisitions/officer", "Requisitions")
+		set_department_head_role(roles, "/datum/job/terragov/command/staffofficer", "Service")
+		set_department_head_role(roles, "/datum/job/som/command/staffofficer", "Service")
+		set_department_head_role(roles, "/datum/job/icc/department_head", "Service")
+		set_department_head_role(roles, "/datum/job/clf/messiah", "Service")
+		set_department_head_role(roles, "/datum/job/clf/mo", "Medical")
+		set_department_head_role(roles, "/datum/job/som/command/chiefmp", "Security")
+		set_department_head_role(roles, "/datum/job/terragov/engineering/chief", "Requisitions")
+		set_department_head_role(roles, "/datum/job/som/engineering/chief", "Requisitions")
+	return roles[J.type]
+
+/proc/set_department_head_role(list/roles, path_text, department)
+	var/job_type = text2path(path_text)
+	if(ispath(job_type, /datum/job))
+		roles[job_type] = department
 
 /proc/id_has_department_access(obj/item/card/id/id_card, department)
 	if(!istype(id_card))
@@ -112,14 +227,14 @@
 	if(H.wear_id && H.wear_id.associated_account_number)
 		var/datum/money_account/existing = get_account(H.wear_id.associated_account_number)
 		if(existing)
-			ntf_register_account_ownership(existing, human_wage_faction(H), "Personal - [H.real_name]")
+			register_faction_account(existing, human_wage_faction(H), "Personal - [H.real_name]")
 			return existing
 	if(H.mind?.initial_account)
-		ntf_register_account_ownership(H.mind.initial_account, human_wage_faction(H), "Personal - [H.real_name]")
+		register_faction_account(H.mind.initial_account, human_wage_faction(H), "Personal - [H.real_name]")
 		return H.mind.initial_account
 
 	var/datum/money_account/created = create_account(H.real_name, 0)
-	ntf_register_account_ownership(created, human_wage_faction(H), "Personal - [H.real_name]")
+	register_faction_account(created, human_wage_faction(H), "Personal - [H.real_name]")
 	if(H.wear_id)
 		H.wear_id.associated_account_number = created.account_number
 	if(H.mind)

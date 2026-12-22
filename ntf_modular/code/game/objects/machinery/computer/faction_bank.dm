@@ -5,6 +5,12 @@
 		return user.faction
 	return owner?.faction
 
+/proc/bank_console_inserted_id(obj/machinery/owner)
+	var/obj/machinery/computer/faction_bank/console = owner
+	if(!istype(console))
+		return null
+	return console.inserted_card
+
 /datum/faction_bank_ui
 	var/obj/machinery/owner
 
@@ -18,7 +24,7 @@
 		return
 
 	initialize_funds()
-	var/list/accounts = ntf_collect_faction_accounts(faction)
+	var/list/accounts = collect_faction_accounts(faction)
 
 	var/dat = "<b>Faction Bank Control - [faction]</b><br>"
 	dat += "Only [faction] accounts are shown. Suspended accounts cannot be used at ATMs or EFTPOS.<br>"
@@ -64,7 +70,25 @@
 		dat += "<input type='submit' value='Issue fine'>"
 		dat += "</form><hr>"
 
-	var/datum/browser/popup = new(user, "faction_bank", "<div align='center'>Faction Bank Control</div>", 820, 760)
+	var/obj/item/card/id/inserted = bank_console_inserted_id(owner)
+	dat += "<b>Inserted ID</b><br>"
+	if(inserted)
+		var/datum/money_account/inserted_account = inserted.associated_account_number ? get_account(inserted.associated_account_number) : null
+		dat += "Card: [inserted.registered_name || inserted.name] (#[inserted.associated_account_number || "none"]) "
+		dat += "<a href='byond://?src=[text_ref(owner)];bank_action=eject'>Eject</a><br>"
+		if(inserted_account && faction_of_account(inserted_account) == faction)
+			dat += "This card already has a [faction] bank account (account #[inserted_account.account_number], PIN [inserted_account.remote_access_pin]).<br>"
+		else
+			dat += "<form name='bank_create' action='?src=[text_ref(owner)]' method='get'>"
+			dat += "<input type='hidden' name='src' value='\ref[owner]'>"
+			dat += "<input type='hidden' name='bank_action' value='create'>"
+			dat += "Starting balance: $<input type='text' name='starting_amount' value='0' style='width:100px; background-color:white;'>"
+			dat += "<input type='submit' value='Create and link bank account'>"
+			dat += "</form>"
+	else
+		dat += "Insert an ID card to create and link a new bank account.<br>"
+
+	var/datum/browser/popup = new(user, "faction_bank", "<div align='center'>Faction Bank Control</div>", 820, 800)
 	popup.set_content(dat)
 	popup.open()
 
@@ -72,7 +96,7 @@
 	var/action = href_list["bank_action"]
 	if(!action)
 		return FALSE
-	if(!owner.allowed(user) && !ntf_user_is_faction_command(user))
+	if(!owner.allowed(user) && !is_faction_command_user(user))
 		to_chat(user, span_warning("Access denied."))
 		return TRUE
 
@@ -81,26 +105,59 @@
 		to_chat(user, span_warning("You do not belong to a faction with managed bank accounts."))
 		return TRUE
 
-	var/target_key = ntf_account_key(url_decode(href_list["target"]))
+	if(action == "create")
+		var/obj/item/card/id/inserted = bank_console_inserted_id(owner)
+		if(!inserted)
+			to_chat(user, span_warning("Insert an ID card first."))
+			owner.interact(user)
+			return TRUE
+		if(inserted.faction && inserted.faction != faction)
+			to_chat(user, span_warning("That ID belongs to another faction."))
+			owner.interact(user)
+			return TRUE
+		var/datum/money_account/existing = inserted.associated_account_number ? get_account(inserted.associated_account_number) : null
+		if(existing && faction_of_account(existing) == faction)
+			to_chat(user, span_info("That ID is already linked to a [faction] bank account."))
+			owner.interact(user)
+			return TRUE
+
+		var/owner_name = inserted.registered_name || user?.real_name || "Unknown"
+		var/datum/money_account/account = create_account(owner_name, max(0, round(text2num(href_list["starting_amount"]), 0.01)))
+		account.security_level = 1
+		register_faction_account(account, faction, "Personal - [owner_name]")
+		inserted.associated_account_number = account.account_number
+		to_chat(user, span_info("Created account #[account.account_number] for [owner_name]. PIN: [account.remote_access_pin]."))
+		log_account_action(account, user?.real_name, "Account created and linked to ID")
+		owner.interact(user)
+		return TRUE
+
+	if(action == "eject")
+		var/obj/machinery/computer/faction_bank/console = owner
+		if(console)
+			console.eject_id(user)
+		owner.interact(user)
+		return TRUE
+
+	var/target_key = account_key(url_decode(href_list["target"]))
 	var/datum/money_account/account = get_account(text2num(target_key))
-	if(!account || ntf_account_faction(account) != faction)
+	if(!account || faction_of_account(account) != faction)
 		to_chat(user, span_warning("That account is not one of your faction's accounts."))
 		return TRUE
 
-	var/label = GLOB.ntf_account_labels[target_key] || "Account"
-	var/actor = user ? user.real_name : "NTF Bank Control"
+	var/label = GLOB.faction_account_labels[target_key] || "Account"
+	var/actor = user ? user.real_name : "Faction Bank"
 
 	switch(action)
 		if("rotate")
-			var/pin = ntf_rotate_account_pin(account, actor)
-			to_chat(user, span_info("[label] PIN changed to [pin]. Existing cards show the old recorded PIN."))
+			var/pin = rotate_account_pin(account, actor)
+			to_chat(user, span_info("[label] PIN changed to [pin]. Existing cards still show the old recorded PIN."))
 		if("suspend")
-			if(ntf_set_account_suspended(account, TRUE, actor))
+			if(set_account_suspended(account, TRUE, actor))
 				to_chat(user, span_warning("[label] has been secured and suspended."))
 			else
 				to_chat(user, span_info("[label] was already suspended."))
 		if("activate")
-			if(ntf_set_account_suspended(account, FALSE, actor))
+			if(set_account_suspended(account, FALSE, actor))
 				to_chat(user, span_info("[label] has been reactivated."))
 			else
 				to_chat(user, span_info("[label] was already active."))
@@ -111,7 +168,7 @@
 			else if(label != COMMAND_FUND_KEY && !(label in GLOB.department_names))
 				to_chat(user, span_warning("A new card can only be issued for faction fund accounts."))
 			else
-				ntf_reissue_fund_card(H, faction, label, account)
+				reissue_fund_card(H, faction, label, account)
 		if("fine")
 			var/amount = round(text2num(href_list["amount"]), 0.01)
 			var/reason = html_encode(url_decode(href_list["reason"] || "Infraction"))
@@ -119,7 +176,7 @@
 				to_chat(user, span_warning("That is not a valid fine amount."))
 			else if(account.money < amount)
 				to_chat(user, span_warning("That account does not have enough money to pay the fine."))
-			else if(ntf_fine_account(account, amount, reason, actor))
+			else if(fine_faction_account(account, amount, reason, actor))
 				to_chat(user, span_info("A $[amount] fine was transferred from [label] to [COMMAND_FUND_KEY]."))
 			else
 				to_chat(user, span_warning("The fine could not be processed."))
@@ -135,6 +192,7 @@
 	req_one_access = list(ACCESS_MARINE_BRIDGE, ACCESS_MARINE_CAPTAIN, ACCESS_MARINE_COMMANDER, ACCESS_SOM_COMMAND, ACCESS_SOM_ADMIRAL, ACCESS_NT_CORPORATE, ACCESS_ICC_LEADPREP, ACCESS_VSD_LEADPREP)
 	circuit = /obj/item/circuitboard/computer/faction_bank
 	var/datum/faction_bank_ui/bank_ui
+	var/obj/item/card/id/inserted_card
 
 /obj/item/circuitboard/computer/faction_bank
 	name = "Circuit board (Faction Bank Terminal)"
@@ -147,12 +205,48 @@
 /obj/machinery/computer/faction_bank/Destroy()
 	qdel(bank_ui)
 	bank_ui = null
+	if(inserted_card)
+		inserted_card.forceMove(drop_location())
+		inserted_card = null
 	return ..()
+
+/obj/machinery/computer/faction_bank/attackby(obj/item/I, mob/user, params)
+	if(isidcard(I))
+		var/obj/item/card/id/id = I
+		if(inserted_card)
+			to_chat(user, span_warning("There is already a card in the slot."))
+			return
+		if(!user.transferItemToLoc(id, src))
+			return
+		inserted_card = id
+		to_chat(user, span_info("You insert [id] into [src]."))
+		interact(user)
+		return
+	return ..()
+
+/obj/machinery/computer/faction_bank/proc/eject_id(mob/user)
+	if(!inserted_card)
+		return FALSE
+	inserted_card.forceMove(drop_location())
+	if(user && !issilicon(user) && Adjacent(user))
+		user.put_in_hands(inserted_card)
+	to_chat(user, span_info("You remove [inserted_card] from [src]."))
+	inserted_card = null
+	return TRUE
+
+/obj/machinery/computer/faction_bank/verb/eject_card()
+	set category = "IC.Object"
+	set name = "Eject ID Card"
+	set src in oview(1)
+
+	if(usr.incapacitated() || !isliving(usr))
+		return
+	eject_id(usr)
 
 /obj/machinery/computer/faction_bank/interact(mob/user)
 	if(machine_stat & (BROKEN|DISABLED|NOPOWER))
 		return
-	if(!allowed(user) && !ntf_user_is_faction_command(user))
+	if(!allowed(user) && !is_faction_command_user(user))
 		to_chat(user, span_warning("Access denied."))
 		return
 	var/faction = bank_console_faction(user, src)

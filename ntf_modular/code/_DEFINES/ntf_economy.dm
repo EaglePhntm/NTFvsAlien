@@ -19,24 +19,8 @@ GLOBAL_LIST_EMPTY(job_wages)			// job type -> wage override (0 revokes)
 GLOBAL_VAR_INIT(wages_enabled, TRUE)
 GLOBAL_LIST_EMPTY(faction_wages_enabled)	// faction -> optional payroll override
 GLOBAL_LIST_EMPTY(wage_faction_text_overrides)	// display-only text token -> replacement; empty by default
-GLOBAL_LIST_EMPTY(ntf_account_ownership)	// account number (text) -> faction
-GLOBAL_LIST_EMPTY(ntf_account_labels)		// account number (text) -> display label
-
-// Jobs that receive a department fund bank card. Extend this list for new heads.
-GLOBAL_LIST_INIT(ntf_department_head_roles, list(
-	/datum/job/terragov/medical/professor = "Medical",
-	/datum/job/som/medical/professor = "Medical",
-	/datum/job/terragov/medical/researcher = "Research",
-	/datum/job/terragov/requisitions/officer = "Requisitions",
-	/datum/job/som/requisitions/officer = "Requisitions",
-	/datum/job/terragov/command/staffofficer = "Service",
-	/datum/job/som/command/staffofficer = "Service",
-	/datum/job/icc/department_head = "Service",
-	/datum/job/clf/messiah = "Service",
-	/datum/job/som/command/chiefmp = "Security",
-	/datum/job/terragov/engineering/chief = "Requisitions",
-	/datum/job/som/engineering/chief = "Requisitions",
-))
+GLOBAL_LIST_EMPTY(faction_account_ownership)	// account number (text) -> faction
+GLOBAL_LIST_EMPTY(faction_account_labels)		// account number (text) -> display label
 
 // Canonical departments per faction. No shared funds between factions.
 GLOBAL_LIST_INIT(department_names, list(
