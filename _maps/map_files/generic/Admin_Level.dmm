@@ -1,12 +1,11 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"aaa" = (
-/obj/structure/bed,
-/obj/item/bedsheet/blue,
-/obj/item/toy/plush/farwa,
-/turf/open/floor/carpet{
-	dir = 5;
-	icon_state = "carpetside"
+"aad" = (
+/obj/machinery/floodlight/landing/hq,
+/obj/machinery/landinglight/alamo{
+	dir = 8;
+	id = "normandy"
 	},
+/turf/open/floor/plating,
 /area/space)
 "aaB" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -32,12 +31,6 @@
 "ahz" = (
 /turf/open/floor/mainship/cargo,
 /area/centcom/supplypod/loading/three)
-"aik" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/open/floor/officetiles,
-/area/space)
 "ajx" = (
 /turf/open/floor/mainship/cargo,
 /area/centcom/supplypod/loading/four)
@@ -54,81 +47,68 @@
 "anV" = (
 /turf/open/floor/mainship/stripesquare,
 /area/centcom/supplypod/loading/two)
+"aof" = (
+/obj/machinery/landinglight/alamo{
+	dir = 8;
+	id = "normandy"
+	},
+/obj/machinery/landinglight/alamo{
+	id = "normandy"
+	},
+/obj/machinery/floodlight/landing,
+/turf/open/floor/plating,
+/area/space)
 "aoD" = (
 /turf/open/floor/mainship/stripesquare,
 /area/centcom/supplypod/loading/three)
-"apf" = (
-/obj/machinery/landinglight/alamo{
-	id = "normandy";
-	dir = 4
-	},
-/turf/open/floor/plating,
-/area/space)
-"apm" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/effect/ai_node,
-/obj/structure/closet/cabinet,
-/obj/item/clothing/under/liaison_suit/formal,
-/obj/item/clothing/under/liaison_suit,
-/obj/item/clothing/under/liaison_suit/outing,
-/obj/item/clothing/under/liaison_suit/suspenders,
-/obj/item/clipboard,
-/obj/item/clothing/suit/armor/bulletproof,
-/obj/item/clothing/under/suit_jacket/female,
-/obj/item/portable_vendor/corporate{
-	req_role = /datum/job/terragov/civilian/liaison_novamed;
-	name = "\improper Novamed Automated Storage Briefcase"
-	},
-/turf/open/floor/carpet{
-	dir = 1;
-	icon_state = "carpetside"
-	},
-/area/space)
 "apt" = (
 /turf/open/floor/mainship/stripesquare,
 /area/centcom/supplypod/loading/four)
-"aqQ" = (
-/obj/structure/safe,
-/obj/item/stack/sheet/mineral/diamond,
-/obj/item/stack/sheet/mineral/gold,
-/obj/item/weapon/gun/pistol/vp70,
-/obj/item/ammo_magazine/pistol/vp70,
-/obj/item/ammo_magazine/pistol/vp70,
-/obj/item/ammo_magazine/pistol/vp70,
-/obj/item/ammo_magazine/pistol/vp70,
-/obj/item/attachable/suppressor,
-/turf/open/floor/carpet{
-	dir = 10;
-	icon_state = "carpetside"
-	},
-/area/space)
-"arc" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/open/floor/officesquares,
-/area/space)
 "arj" = (
 /turf/open/floor/mainship/plate/outline,
 /area/centcom/supplypod/flyMeToTheMoon)
-"avM" = (
-/obj/structure/prop/urban/misc/machinery/screens/entertainment,
-/turf/closed/wall/mainship/white/outer,
-/area/space)
-"aAJ" = (
+"asl" = (
 /obj/machinery/landinglight/alamo{
 	dir = 8;
 	id = "normandy"
 	},
 /turf/open/floor/plating,
 /area/space)
+"ati" = (
+/obj/machinery/shower{
+	pixel_y = 16
+	},
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
+"aud" = (
+/obj/machinery/door/airlock/glass{
+	dir = 1
+	},
+/turf/open/floor/officetiles,
+/area/space)
+"ayd" = (
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
+"aAJ" = (
+/obj/machinery/door/airlock/glass,
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/turf/open/floor/iron/white/smooth_large,
+/area/space)
 "aDr" = (
 /obj/effect/landmark/thunderdome/observe,
 /obj/structure/bed/chair/sofa,
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
+"aHF" = (
+/obj/machinery/door/airlock/glass{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
 "aIE" = (
 /obj/structure/largecrate/random/case,
 /turf/open/floor/mainship/cargo,
@@ -137,13 +117,31 @@
 /obj/machinery/vending/cigarette,
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
-"aLR" = (
-/turf/open/floor/officetiles,
-/area/space)
-"aRf" = (
-/obj/machinery/door/airlock/glass,
+"aLd" = (
 /obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/turf/open/floor/iron/white/smooth_large,
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
+"aLi" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/turf/open/floor/officesquares,
+/area/space)
+"aNv" = (
+/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/window/framed/mainship/white/toughened,
+/turf/open/floor/plating,
+/area/space)
+"aSD" = (
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
+"baD" = (
+/obj/structure/flora/tree/jungle,
+/turf/open/ground/grass,
 /area/space)
 "bep" = (
 /obj/machinery/light/red,
@@ -156,17 +154,6 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher,
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
-"biW" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/effect/ai_node,
-/obj/effect/landmark/start/job/corporateliaison,
-/turf/open/floor/carpet{
-	dir = 1;
-	icon_state = "carpetside"
-	},
-/area/space)
 "blx" = (
 /obj/effect/landmark/newplayer_start,
 /turf/open/floor/mainship/empty,
@@ -182,8 +169,13 @@
 /turf/open/floor/mainship/cargo,
 /area/mainship/squads/req)
 "bqF" = (
-/obj/structure/table/wood/fancy,
-/turf/open/floor/officetiles,
+/obj/structure/bed,
+/obj/item/bedsheet/blue,
+/obj/item/toy/plush/farwa,
+/turf/open/floor/carpet{
+	dir = 5;
+	icon_state = "carpetside"
+	},
 /area/space)
 "bxZ" = (
 /obj/structure/table,
@@ -194,56 +186,68 @@
 /obj/item/toy/deck/kotahi,
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
-"bFh" = (
+"bFJ" = (
+/obj/structure/flora/ausbushes/lavendergrass,
+/turf/open/ground/grass,
+/area/space)
+"bHu" = (
 /turf/open/floor/carpet{
-	dir = 9;
+	dir = 6;
 	icon_state = "carpetside"
 	},
 /area/space)
-"bGq" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/obj/structure/window/framed/mainship/white/toughened,
-/turf/open/floor/plating,
-/area/space)
-"bPK" = (
-/obj/machinery/door/airlock/glass,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
-"bVK" = (
-/obj/machinery/floodlight/landing,
-/obj/machinery/landinglight/alamo{
-	dir = 8;
-	id = "normandy"
-	},
-/obj/machinery/landinglight/alamo{
-	id = "normandy";
+"bMr" = (
+/obj/machinery/light{
 	dir = 1
 	},
-/turf/open/floor/plating,
+/obj/effect/ai_node,
+/obj/structure/closet/cabinet,
+/obj/item/clothing/under/liaison_suit/formal,
+/obj/item/clothing/under/liaison_suit,
+/obj/item/clothing/under/liaison_suit/outing,
+/obj/item/clothing/under/liaison_suit/suspenders,
+/obj/item/clipboard,
+/obj/item/clothing/suit/armor/bulletproof,
+/obj/item/clothing/under/suit_jacket/female,
+/obj/item/portable_vendor/corporate{
+	req_role = /datum/job/terragov/civilian/liaison_transco;
+	name = "\improper TransCo Automated Storage Briefcase"
+	},
+/turf/open/floor/carpet{
+	dir = 1;
+	icon_state = "carpetside"
+	},
 /area/space)
-"bWB" = (
-/obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/turf/open/floor/plating/plating_catwalk,
+"bRv" = (
+/obj/structure/closet/cabinet,
+/obj/item/clothing/under/suit_jacket/female,
+/obj/item/clothing/suit/armor/bulletproof,
+/obj/item/clipboard,
+/obj/item/clothing/under/liaison_suit/suspenders,
+/obj/item/clothing/under/liaison_suit/outing,
+/obj/item/clothing/under/liaison_suit,
+/obj/item/clothing/under/liaison_suit/formal,
+/obj/item/portable_vendor/corporate{
+	req_role = /datum/job/terragov/civilian/liaison_archercorp;
+	name = "\improper Archercorp Automated Storage Briefcase"
+	},
+/turf/open/floor/carpet{
+	icon_state = "carpetside"
+	},
+/area/space)
+"bTq" = (
+/obj/machinery/light/mainship,
+/turf/open/floor/officesquares,
 /area/space)
 "bZu" = (
 /obj/machinery/door/poddoor/shutters/mainship/thunderdome/one,
 /turf/open/floor/plating,
 /area/tdome)
-"bZV" = (
-/obj/item/bedsheet/blue,
-/obj/item/toy/plush/farwa,
-/obj/structure/bed,
-/turf/open/floor/carpet{
-	dir = 5;
-	icon_state = "carpetside"
-	},
-/area/space)
-"cae" = (
-/obj/machinery/landinglight/alamo{
-	id = "normandy"
-	},
-/turf/open/floor/plating,
+"caI" = (
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/turf/open/floor/plating/plating_catwalk,
 /area/space)
 "cbR" = (
 /turf/open/floor/mainship/empty,
@@ -266,41 +270,31 @@
 	name = "reinforced hull"
 	},
 /area/mainship/squads/req)
-"cmc" = (
-/obj/structure/flora/tree/jungle,
-/obj/effect/ai_node,
-/turf/open/ground/grass,
-/area/space)
-"cnV" = (
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
-"csi" = (
-/obj/structure/bed/chair/wood/wings,
-/turf/open/floor/officetiles,
+"coL" = (
+/obj/machinery/floodlight/landing,
+/obj/machinery/landinglight/alamo{
+	id = "normandy";
+	dir = 4
+	},
+/obj/machinery/landinglight/alamo{
+	id = "normandy";
+	dir = 1
+	},
+/turf/open/floor/plating,
 /area/space)
 "ctg" = (
 /obj/structure/prop/mainship/doorblocker/maint,
 /turf/open/floor/plating,
 /area/mainship/squads/req)
-"ctQ" = (
-/obj/machinery/shower{
-	pixel_y = 16
-	},
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
-"czZ" = (
-/obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
-"cAr" = (
+"cuM" = (
+/obj/structure/prop/urban/misc/machinery/screens/entertainment,
 /turf/closed/wall/mainship/white/outer,
+/area/space)
+"cAP" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/open/floor/officetiles,
 /area/space)
 "cFt" = (
 /obj/item/explosive/grenade/chem_grenade/cleaner,
@@ -317,32 +311,22 @@
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
 "cGo" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/turf/open/ground/grass,
-/area/space)
-"cHk" = (
-/obj/machinery/shower{
+/obj/structure/bed/chair/wood/wings{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
+/turf/open/floor/officetiles,
 /area/space)
-"cKf" = (
-/obj/machinery/landinglight/alamo{
-	id = "normandy";
-	dir = 1
-	},
+"cHN" = (
+/obj/structure/prop/mainship/hangar_stencil,
 /turf/open/floor/plating,
 /area/space)
-"cRJ" = (
+"cIr" = (
+/obj/machinery/shower{
+	pixel_y = 16
+	},
 /obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/machinery/door/airlock/glass,
+/obj/effect/ai_node,
 /turf/open/floor/plating/plating_catwalk,
-/area/space)
-"cRY" = (
-/turf/open/floor/officesquares,
 /area/space)
 "daE" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -350,28 +334,18 @@
 	},
 /turf/open/floor,
 /area/tdome)
+"dcS" = (
+/obj/structure/table/wood/fancy,
+/turf/open/floor/officetiles,
+/area/space)
 "dje" = (
 /obj/machinery/light/mainship{
 	dir = 1
 	},
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"dnY" = (
-/obj/structure/closet/cabinet,
-/obj/item/clothing/under/suit_jacket/female,
-/obj/item/clothing/suit/armor/bulletproof,
-/obj/item/clipboard,
-/obj/item/clothing/under/liaison_suit/suspenders,
-/obj/item/clothing/under/liaison_suit/outing,
-/obj/item/clothing/under/liaison_suit,
-/obj/item/clothing/under/liaison_suit/formal,
-/obj/item/portable_vendor/corporate{
-	req_role = /datum/job/terragov/civilian/liaison_archercorp;
-	name = "\improper Archercorp Automated Storage Briefcase"
-	},
-/turf/open/floor/carpet{
-	icon_state = "carpetside"
-	},
+"dnz" = (
+/turf/closed/wall/mainship/white,
 /area/space)
 "drK" = (
 /obj/item/bedsheet/yellow,
@@ -380,20 +354,16 @@
 	dir = 5
 	},
 /area/tdome/tdomeobserve)
-"dsS" = (
-/turf/open/floor/carpet{
-	dir = 6;
-	icon_state = "carpetside"
-	},
+"drS" = (
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
 /area/space)
 "dtn" = (
 /obj/structure/cargo_container/red,
 /turf/open/floor/mainship/cargo,
 /area/mainship/squads/req)
-"dye" = (
-/obj/structure/window/framed/mainship/white/toughened/hull,
-/turf/open/floor/plating,
-/area/space)
 "dzs" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/ai_node,
@@ -408,22 +378,10 @@
 "dIY" = (
 /turf/open/floor/tile/white,
 /area/tdome/tdomeobserve)
-"dJj" = (
-/obj/structure/window/framed/mainship/white/toughened,
-/turf/open/floor/plating,
-/area/space)
 "dNn" = (
 /obj/structure/disposalpipe/segment,
 /turf/open/floor,
 /area/tdome)
-"dPZ" = (
-/obj/machinery/floodlight/landing/hq,
-/obj/machinery/landinglight/alamo{
-	id = "normandy";
-	dir = 4
-	},
-/turf/open/floor/plating,
-/area/space)
 "dQy" = (
 /obj/structure/table,
 /obj/item/toy/deck,
@@ -432,38 +390,36 @@
 /obj/item/toy/deck,
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
+"dRR" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/turf/open/ground/grass,
+/area/space)
 "dSy" = (
 /obj/machinery/conveyor_switch{
 	id = "round_end_belt"
 	},
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"dXi" = (
-/obj/structure/bed/chair/wood/wings{
-	dir = 1
+"dVr" = (
+/obj/machinery/landinglight/alamo{
+	id = "normandy"
 	},
-/turf/open/floor/officetiles,
-/area/space)
-"dXm" = (
-/obj/machinery/shower{
-	pixel_y = 16
-	},
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/turf/open/floor/plating/plating_catwalk,
+/turf/open/floor/plating,
 /area/space)
 "ean" = (
 /turf/open/floor/carpet/side{
 	dir = 9
 	},
 /area/tdome/tdomeobserve)
-"ecW" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass,
-/area/space)
-"euB" = (
-/obj/docking_port/stationary/marine_dropship/lz2{
-	name = "AC "New Horizon" Space Station";
-	id = "spacestation1"
+"ehY" = (
+/obj/machinery/floodlight/landing,
+/obj/machinery/landinglight/alamo{
+	dir = 8;
+	id = "normandy"
+	},
+/obj/machinery/landinglight/alamo{
+	id = "normandy";
+	dir = 1
 	},
 /turf/open/floor/plating,
 /area/space)
@@ -479,9 +435,14 @@
 	},
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"eFA" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/ground/grass,
+"eAp" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+	dir = 4
+	},
+/obj/structure/bed/chair/wood/wings{
+	dir = 1
+	},
+/turf/open/floor/officetiles,
 /area/space)
 "eLQ" = (
 /obj/effect/landmark/thunderdome/admin,
@@ -490,47 +451,38 @@
 	},
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
-"eNF" = (
-/obj/machinery/light{
-	dir = 1
-	},
+"eOJ" = (
+/obj/structure/flora/tree/jungle,
 /obj/effect/ai_node,
-/obj/structure/closet/cabinet,
-/obj/item/clothing/under/liaison_suit/formal,
-/obj/item/clothing/under/liaison_suit,
-/obj/item/clothing/under/liaison_suit/outing,
-/obj/item/clothing/under/liaison_suit/suspenders,
-/obj/item/clipboard,
-/obj/item/clothing/suit/armor/bulletproof,
-/obj/item/clothing/under/suit_jacket/female,
-/obj/item/portable_vendor/corporate{
-	req_role = /datum/job/terragov/civilian/liaison_transco;
-	name = "\improper TransCo Automated Storage Briefcase"
-	},
-/turf/open/floor/carpet{
-	dir = 1;
-	icon_state = "carpetside"
-	},
+/turf/open/ground/grass,
 /area/space)
 "ePE" = (
 /obj/structure/bed/stool,
 /turf/open/floor/wood,
 /area/tdome/tdomeobserve)
+"eRr" = (
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
 "eRU" = (
 /turf/closed/wall/mainship/outer{
 	name = "reinforced hull"
 	},
 /area/mainship/squads/req)
-"fgD" = (
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/obj/machinery/door/airlock/glass,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
-"fmN" = (
-/obj/machinery/light/mainship{
-	dir = 4
+"eTf" = (
+/obj/structure/bed,
+/obj/item/bedsheet/blue,
+/obj/item/toy/plush/farwa,
+/turf/open/floor/carpet{
+	dir = 6;
+	icon_state = "carpetside"
 	},
-/turf/open/floor/officesquares,
+/area/space)
+"fog" = (
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/turf/open/floor/plating/plating_catwalk,
 /area/space)
 "foG" = (
 /obj/structure/table,
@@ -542,6 +494,12 @@
 /obj/machinery/camera/autoname/thunderdome/hidden,
 /turf/open/floor/plating,
 /area/tdome/tdome1)
+"frZ" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/officesquares,
+/area/space)
 "fsw" = (
 /obj/structure/ladder/id_linked{
 	id = "reqladder2";
@@ -553,25 +511,19 @@
 /obj/machinery/chem_master/condimaster,
 /turf/open/floor/wood,
 /area/tdome/tdomeobserve)
-"fuY" = (
-/turf/open/floor/carpet{
-	dir = 5;
-	icon_state = "carpetside"
-	},
-/area/space)
 "fzg" = (
 /obj/structure/prop/mainship/doorblocker/patrol_base/wide_right,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"fEt" = (
-/obj/effect/ai_node,
-/turf/open/floor/plating,
-/area/space)
 "fGE" = (
 /obj/structure/cryofeed/right,
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/mainship/squads/req)
+"fKX" = (
+/obj/structure/bed/bunkbed,
+/turf/open/floor/officetiles,
+/area/space)
 "fLA" = (
 /obj/structure/closet/secure_closet/freezer/meat,
 /turf/open/floor/tile/white,
@@ -596,9 +548,22 @@
 /obj/machinery/light/red,
 /turf/open/floor/mainship/empty,
 /area/mainship/squads/req)
-"gds" = (
-/obj/structure/flora/tree/jungle/small,
+"gaw" = (
+/obj/structure/flora/ausbushes/sparsegrass,
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 8
+	},
 /turf/open/ground/grass,
+/area/space)
+"gbw" = (
+/obj/effect/ai_node,
+/turf/open/floor/plating,
+/area/space)
+"geA" = (
+/turf/open/floor/carpet{
+	dir = 10;
+	icon_state = "carpetside"
+	},
 /area/space)
 "glQ" = (
 /obj/structure/disposalpipe/segment,
@@ -608,19 +573,18 @@
 	},
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
-"gnF" = (
-/obj/machinery/door/firedoor,
-/obj/machinery/light/mainship{
-	dir = 4
-	},
-/turf/open/floor/officesquares,
-/area/space)
 "gtW" = (
 /obj/structure/ladder/id_linked{
 	id = "reqladder2"
 	},
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
+"gwH" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 1
+	},
+/turf/open/floor/officetiles,
+/area/space)
 "gxT" = (
 /obj/item/camera,
 /obj/structure/table,
@@ -630,6 +594,10 @@
 /obj/effect/landmark/thunderdome/two,
 /turf/open/floor/plating,
 /area/tdome/tdome2)
+"gJB" = (
+/obj/structure/flora/tree/jungle/small,
+/turf/open/ground/grass,
+/area/space)
 "gKz" = (
 /obj/structure/cryofeed/right,
 /obj/structure/catwalk,
@@ -640,6 +608,10 @@
 	},
 /turf/open/floor/plating,
 /area/mainship/squads/req)
+"gQv" = (
+/obj/effect/ai_node,
+/turf/open/floor/officesquares,
+/area/space)
 "gRv" = (
 /obj/structure/bed/roller/hospital_empty/bigrollerempty3,
 /obj/effect/landmark/reclone_tp,
@@ -657,17 +629,6 @@
 "hau" = (
 /turf/open/floor/mainship/cargo,
 /area/mainship/squads/req)
-"hbF" = (
-/obj/machinery/door/airlock/glass,
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/turf/open/floor/iron/white/smooth_large,
-/area/space)
-"hhR" = (
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
 "hlk" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 1
@@ -679,18 +640,17 @@
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/mainship/squads/req)
-"hnG" = (
-/obj/machinery/door/airlock/glass{
-	dir = 1
-	},
-/turf/open/floor/officetiles,
-/area/space)
 "hnP" = (
 /obj/structure/cargo_container/nt,
 /turf/open/floor/mainship/cargo,
 /area/mainship/squads/req)
-"hnQ" = (
-/turf/open/floor/plating/plating_catwalk,
+"hrg" = (
+/obj/structure/closet/secure_closet,
+/turf/open/floor/officetiles,
+/area/space)
+"hwm" = (
+/obj/machinery/door/firedoor,
+/turf/open/floor/officesquares,
 /area/space)
 "hyi" = (
 /obj/structure/catwalk,
@@ -702,17 +662,18 @@
 /obj/docking_port/stationary/supply/ntc_pad,
 /turf/open/floor/elevatorshaft,
 /area/mainship/squads/req)
+"hCL" = (
+/obj/machinery/floodlight/landing/hq,
+/obj/machinery/landinglight/alamo{
+	id = "normandy";
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/space)
 "hGe" = (
 /obj/machinery/door/poddoor/shutters/mainship/thunderdome/two,
 /turf/open/floor/plating,
 /area/tdome)
-"hJN" = (
-/obj/machinery/landinglight/alamo{
-	id = "normandy"
-	},
-/obj/effect/ai_node,
-/turf/open/floor/plating,
-/area/space)
 "hMw" = (
 /obj/structure/prop/mainship/dnascanner{
 	name = "\improper Cloner"
@@ -734,31 +695,34 @@
 "ibs" = (
 /turf/closed/wall/mainship,
 /area/tdome/tdomeobserve)
-"ieT" = (
-/obj/machinery/door/airlock/glass{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
 "ihc" = (
 /obj/structure/cargo_container/nt{
 	dir = 4
 	},
 /turf/open/floor/mainship/cargo,
 /area/mainship/squads/req)
-"ihP" = (
-/turf/open/floor/carpet{
-	dir = 10;
-	icon_state = "carpetside"
-	},
+"ioO" = (
+/obj/structure/flora/ausbushes/sparsegrass,
+/turf/open/ground/grass,
+/area/space)
+"ipO" = (
+/turf/open/floor/plating/plating_catwalk,
 /area/space)
 "itM" = (
 /turf/open/floor/carpet/side{
 	dir = 1
 	},
 /area/tdome/tdomeobserve)
+"ixm" = (
+/obj/machinery/shower{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
+"iCm" = (
+/turf/open/ground/grass,
+/area/space)
 "iGF" = (
 /obj/structure/cryofeed/middle,
 /obj/structure/catwalk,
@@ -766,25 +730,6 @@
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/plating,
 /area/mainship/squads/req)
-"iKC" = (
-/obj/machinery/door/airlock/glass{
-	dir = 1
-	},
-/obj/machinery/door/firedoor{
-	dir = 2
-	},
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
-"iNd" = (
-/obj/machinery/floodlight/landing/hq,
-/obj/machinery/landinglight/alamo{
-	dir = 8;
-	id = "normandy"
-	},
-/turf/open/floor/plating,
-/area/space)
 "iNX" = (
 /obj/structure/largecrate/random/mini,
 /turf/open/floor/mainship/cargo,
@@ -800,6 +745,22 @@
 	},
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
+"iSQ" = (
+/obj/item/bedsheet/blue,
+/obj/item/toy/plush/farwa,
+/obj/structure/bed,
+/turf/open/floor/carpet{
+	dir = 5;
+	icon_state = "carpetside"
+	},
+/area/space)
+"iVt" = (
+/obj/docking_port/stationary/marine_dropship/lz2{
+	name = "AC "New Horizon" Space Station";
+	id = "spacestation1"
+	},
+/turf/open/floor/plating,
+/area/space)
 "iVF" = (
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
@@ -808,17 +769,16 @@
 /obj/structure/table,
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
-"jhC" = (
-/obj/machinery/floodlight/landing,
-/obj/machinery/landinglight/alamo{
-	id = "normandy";
-	dir = 4
-	},
-/obj/machinery/landinglight/alamo{
-	id = "normandy";
+"jdS" = (
+/obj/machinery/light{
 	dir = 1
 	},
-/turf/open/floor/plating,
+/obj/effect/ai_node,
+/obj/effect/landmark/start/job/corporateliaison,
+/turf/open/floor/carpet{
+	dir = 1;
+	icon_state = "carpetside"
+	},
 /area/space)
 "jla" = (
 /obj/structure/disposalpipe/segment/corner{
@@ -830,6 +790,10 @@
 /obj/structure/largecrate/random,
 /turf/open/floor/mainship/cargo,
 /area/mainship/squads/req)
+"jrB" = (
+/obj/structure/window/framed/mainship/white/toughened,
+/turf/open/floor/plating,
+/area/space)
 "jrF" = (
 /obj/structure/table,
 /obj/item/stack/medical/heal_pack/gauze,
@@ -846,11 +810,36 @@
 	},
 /turf/open/floor/mainship/cargo,
 /area/mainship/squads/req)
+"jvA" = (
+/obj/item/weapon/gun/pistol/vp70,
+/obj/structure/safe,
+/obj/item/stack/sheet/mineral/diamond,
+/obj/item/stack/sheet/mineral/gold,
+/obj/item/attachable/suppressor,
+/obj/item/ammo_magazine/pistol/vp70,
+/obj/item/ammo_magazine/pistol/vp70,
+/obj/item/ammo_magazine/pistol/vp70,
+/obj/item/ammo_magazine/pistol/vp70,
+/turf/open/floor/carpet{
+	dir = 9;
+	icon_state = "carpetside"
+	},
+/area/space)
+"jDO" = (
+/obj/machinery/landinglight/alamo{
+	id = "normandy";
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/space)
 "kaA" = (
 /obj/machinery/computer/security/telescreen,
 /obj/structure/table,
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
+"kdT" = (
+/turf/closed/wall/mainship/white/outer,
+/area/space)
 "keG" = (
 /obj/structure/table,
 /turf/open/floor/tile/red/yellowfull,
@@ -859,20 +848,14 @@
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/wood,
 /area/tdome/tdomeobserve)
-"knm" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
-	dir = 4
-	},
-/turf/open/floor/officetiles,
-/area/space)
 "kqk" = (
 /obj/structure/cryofeed/middle,
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/mainship/squads/req)
 "kuq" = (
-/obj/structure/closet/secure_closet,
-/turf/open/floor/officetiles,
+/obj/machinery/door/airlock/glass,
+/turf/open/floor/plating/plating_catwalk,
 /area/space)
 "kuQ" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -884,38 +867,37 @@
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/wood,
 /area/tdome/tdomeobserve)
-"kym" = (
-/obj/structure/prop/mainship/hangar_stencil,
-/turf/open/floor/plating,
-/area/space)
 "kzS" = (
 /obj/structure/largecrate/random,
 /obj/structure/largecrate/random,
 /turf/open/floor/mainship/cargo,
 /area/mainship/squads/req)
+"kCM" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/officesquares,
+/area/space)
 "kHt" = (
 /obj/structure/table/wood,
 /obj/structure/reagent_dispensers/beerkeg,
 /turf/open/floor/wood,
 /area/tdome/tdomeobserve)
+"kIe" = (
+/obj/effect/landmark/start/job/corporateliaison,
+/turf/open/floor/carpet{
+	icon_state = "carpetside"
+	},
+/area/space)
 "kMT" = (
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
-"kRr" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/ground/grass,
-/area/space)
 "ldg" = (
 /obj/structure/sign/double/barsign/carp{
 	dir = 1
 	},
 /turf/open/floor/wood,
 /area/tdome/tdomeobserve)
-"lhY" = (
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
 "lmE" = (
 /obj/structure/bed/roller/hospital_empty/bigrollerempty3,
 /obj/effect/landmark/reclone_tp,
@@ -953,8 +935,17 @@
 /turf/closed/wall/mainship,
 /area/tdome)
 "lOG" = (
-/obj/effect/ai_node,
-/turf/open/ground/grass,
+/obj/machinery/door/firedoor,
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/officesquares,
+/area/space)
+"lQk" = (
+/turf/open/floor/carpet{
+	dir = 5;
+	icon_state = "carpetside"
+	},
 /area/space)
 "lQr" = (
 /obj/structure/sign/safety/cryogenic{
@@ -962,12 +953,9 @@
 	},
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"lRu" = (
-/obj/machinery/shower{
-	dir = 1
-	},
+"lXm" = (
 /obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/turf/open/floor/plating/plating_catwalk,
+/turf/open/ground/grass,
 /area/space)
 "meN" = (
 /obj/structure/rack/nometal,
@@ -987,20 +975,24 @@
 	},
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
+"mqB" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+	dir = 8
+	},
+/turf/open/floor/officetiles,
+/area/space)
 "muw" = (
 /obj/machinery/door/airlock/command/thunderdome{
 	dir = 2
 	},
 /turf/open/floor,
 /area/tdome)
-"muI" = (
-/turf/open/ground/grass,
-/area/space)
 "mwV" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
-	dir = 1
+/obj/machinery/landinglight/alamo{
+	id = "normandy"
 	},
-/turf/open/floor/officetiles,
+/obj/effect/ai_node,
+/turf/open/floor/plating,
 /area/space)
 "mzc" = (
 /obj/machinery/status_display,
@@ -1037,30 +1029,9 @@
 	dir = 6
 	},
 /area/tdome/tdomeobserve)
-"mNo" = (
-/obj/machinery/firealarm/directional/south,
-/turf/open/floor/officesquares,
-/area/space)
 "mQe" = (
 /turf/open/ai_visible,
 /area/ai_multicam_room)
-"mUA" = (
-/obj/effect/landmark/start/job/corporateliaison,
-/turf/open/floor/carpet{
-	icon_state = "carpetside"
-	},
-/area/space)
-"mWF" = (
-/obj/machinery/floodlight/landing,
-/obj/machinery/landinglight/alamo{
-	id = "normandy"
-	},
-/obj/machinery/landinglight/alamo{
-	id = "normandy";
-	dir = 4
-	},
-/turf/open/floor/plating,
-/area/space)
 "nbQ" = (
 /obj/structure/table,
 /obj/item/storage/toolbox/mechanical,
@@ -1082,10 +1053,7 @@
 /obj/machinery/camera/autoname/thunderdome/hidden,
 /turf/open/floor/plating,
 /area/tdome/tdome2)
-"ndS" = (
-/obj/machinery/light/mainship{
-	dir = 1
-	},
+"njt" = (
 /turf/open/floor/officesquares,
 /area/space)
 "nzE" = (
@@ -1099,6 +1067,10 @@
 /obj/item/storage/box/handcuffs,
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
+"nCA" = (
+/obj/effect/ai_node,
+/turf/open/ground/grass,
+/area/space)
 "nKi" = (
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/squads/req)
@@ -1127,14 +1099,12 @@
 /obj/vehicle/ridden/powerloader,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"ogJ" = (
-/obj/structure/bed,
-/obj/item/bedsheet/blue,
-/obj/item/toy/plush/farwa,
-/turf/open/floor/carpet{
-	dir = 6;
-	icon_state = "carpetside"
+"nXU" = (
+/obj/machinery/landinglight/alamo{
+	id = "normandy";
+	dir = 4
 	},
+/turf/open/floor/plating,
 /area/space)
 "onv" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -1149,12 +1119,10 @@
 	},
 /turf/open/space/basic,
 /area/tdome)
-"ovc" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
-	dir = 4
-	},
+"ouT" = (
 /obj/structure/bed/chair/wood/wings{
-	dir = 1
+	dir = 4;
+	pixel_x = 6
 	},
 /turf/open/floor/officetiles,
 /area/space)
@@ -1199,11 +1167,6 @@
 	dir = 8
 	},
 /area/mainship/squads/req)
-"oSc" = (
-/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
 "oUy" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -1221,10 +1184,6 @@
 /obj/machinery/light/mainship,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"pec" = (
-/obj/effect/ai_node,
-/turf/open/floor/officesquares,
-/area/space)
 "ped" = (
 /obj/structure/table,
 /obj/item/toy/deck/kotahi,
@@ -1234,6 +1193,17 @@
 /obj/item/toy/deck/kotahi,
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
+"pvl" = (
+/obj/machinery/floodlight/landing,
+/obj/machinery/landinglight/alamo{
+	id = "normandy"
+	},
+/obj/machinery/landinglight/alamo{
+	id = "normandy";
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/space)
 "pBq" = (
 /turf/open/floor/tile/red/redtaupe{
 	dir = 8
@@ -1258,6 +1228,11 @@
 	name = "reinforced hull"
 	},
 /area/mainship/squads/req)
+"pFR" = (
+/obj/machinery/door/airlock/glass,
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/turf/open/floor/iron/white/smooth_large,
+/area/space)
 "pJJ" = (
 /obj/structure/bed/roller/hospital_empty/bigrollerempty3,
 /obj/effect/landmark/reclone_tp,
@@ -1268,17 +1243,20 @@
 	dir = 4
 	},
 /area/mainship/squads/req)
-"pLZ" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/ground/grass,
-/area/space)
 "pSH" = (
 /obj/structure/prop/mainship/doorblocker/patrol_base/wide_left,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"qkB" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
+"pTP" = (
+/obj/machinery/shower{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
+"qhn" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
 	dir = 8
 	},
 /turf/open/ground/grass,
@@ -1315,9 +1293,6 @@
 /obj/item/storage/box/drinkingglasses,
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
-"qwh" = (
-/turf/closed/wall/mainship/white,
-/area/space)
 "qAa" = (
 /obj/machinery/computer/pod{
 	id = "thunderdomeaxe";
@@ -1340,9 +1315,20 @@
 	},
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
+"qOf" = (
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
 "qPR" = (
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/squads/req)
+"qTr" = (
+/turf/open/floor/carpet{
+	dir = 9;
+	icon_state = "carpetside"
+	},
+/area/space)
 "qUt" = (
 /obj/machinery/gibber,
 /turf/open/floor/tile/white,
@@ -1357,19 +1343,16 @@
 /obj/structure/table/mainship,
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
-"rfV" = (
-/obj/structure/bed/chair/wood/wings{
-	dir = 4;
-	pixel_x = 6
-	},
-/turf/open/floor/officetiles,
-/area/space)
 "rmS" = (
 /obj/machinery/light/red{
 	dir = 1
 	},
 /turf/open/floor/mainship/empty,
 /area/mainship/squads/req)
+"rsX" = (
+/obj/machinery/firealarm/directional/south,
+/turf/open/floor/officesquares,
+/area/space)
 "rwm" = (
 /obj/structure/table,
 /obj/item/storage/box/drinkingglasses,
@@ -1386,16 +1369,15 @@
 /obj/item/storage/box/drinkingglasses,
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
+"rwP" = (
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
 "rxq" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
-"rxJ" = (
-/obj/machinery/light/mainship{
-	dir = 8
-	},
-/turf/open/floor/officesquares,
-/area/space)
 "ryr" = (
 /obj/structure/prop/mainship/dnascanner{
 	name = "\improper Cloner"
@@ -1423,6 +1405,28 @@
 	dir = 1
 	},
 /area/mainship/squads/req)
+"rYj" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/effect/ai_node,
+/obj/structure/closet/cabinet,
+/obj/item/clothing/under/liaison_suit/formal,
+/obj/item/clothing/under/liaison_suit,
+/obj/item/clothing/under/liaison_suit/outing,
+/obj/item/clothing/under/liaison_suit/suspenders,
+/obj/item/clipboard,
+/obj/item/clothing/suit/armor/bulletproof,
+/obj/item/clothing/under/suit_jacket/female,
+/obj/item/portable_vendor/corporate{
+	req_role = /datum/job/terragov/civilian/liaison_novamed;
+	name = "\improper Novamed Automated Storage Briefcase"
+	},
+/turf/open/floor/carpet{
+	dir = 1;
+	icon_state = "carpetside"
+	},
+/area/space)
 "sbq" = (
 /obj/structure/bed/roller/hospital_empty/bigrollerempty3,
 /obj/effect/landmark/reclone_tp,
@@ -1448,6 +1452,10 @@
 	dir = 4
 	},
 /area/tdome)
+"sor" = (
+/obj/structure/window/framed/mainship/white/toughened/hull,
+/turf/open/floor/plating,
+/area/space)
 "sqp" = (
 /obj/machinery/chem_dispenser/soda{
 	dir = 4;
@@ -1455,10 +1463,6 @@
 	},
 /turf/closed/wall/mainship,
 /area/tdome)
-"sqZ" = (
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/turf/open/ground/grass,
-/area/space)
 "suv" = (
 /obj/structure/cryofeed,
 /obj/structure/catwalk,
@@ -1474,16 +1478,14 @@
 /obj/structure/bed/chair/sofa/left,
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
+"sJK" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on,
+/turf/open/floor/officetiles,
+/area/space)
 "sMc" = (
 /obj/effect/decal/cleanable/blood/splatter/girlcum,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"sRK" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/open/ground/grass,
-/area/space)
 "sYw" = (
 /turf/open/floor/elevatorshaft,
 /area/mainship/squads/req)
@@ -1511,16 +1513,11 @@
 /obj/machinery/conveyor/centcom_auto,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
-"thx" = (
-/obj/machinery/landinglight/alamo{
-	dir = 8;
-	id = "normandy"
+"tiz" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+	dir = 1
 	},
-/obj/machinery/landinglight/alamo{
-	id = "normandy"
-	},
-/obj/machinery/floodlight/landing,
-/turf/open/floor/plating,
+/turf/open/floor/officesquares,
 /area/space)
 "tiO" = (
 /obj/effect/landmark/thunderdome/admin,
@@ -1574,13 +1571,15 @@
 /obj/effect/landmark/ai_multicam_room,
 /turf/open/ai_visible,
 /area/ai_multicam_room)
-"tvT" = (
-/obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/turf/open/floor/plating/plating_catwalk,
+"tzB" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/obj/effect/ai_node,
+/turf/open/ground/grass,
 /area/space)
-"tAV" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on,
+"tAQ" = (
+/obj/machinery/atm{
+	pixel_y = 32
+	},
 /turf/open/floor/officesquares,
 /area/space)
 "tFt" = (
@@ -1601,6 +1600,11 @@
 	dir = 8
 	},
 /area/mainship/squads/req)
+"uaG" = (
+/obj/structure/flora/ausbushes/sparsegrass,
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/turf/open/ground/grass,
+/area/space)
 "uaI" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/tile/white,
@@ -1653,6 +1657,11 @@
 /obj/structure/drop_pod_launcher,
 /turf/open/floor/mainship,
 /area/mainship/squads/req)
+"uID" = (
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/obj/machinery/door/airlock/glass,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
 "uOO" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 10
@@ -1677,19 +1686,19 @@
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
 "uVb" = (
-/obj/item/weapon/gun/pistol/vp70,
-/obj/structure/safe,
-/obj/item/stack/sheet/mineral/diamond,
-/obj/item/stack/sheet/mineral/gold,
-/obj/item/attachable/suppressor,
-/obj/item/ammo_magazine/pistol/vp70,
-/obj/item/ammo_magazine/pistol/vp70,
-/obj/item/ammo_magazine/pistol/vp70,
-/obj/item/ammo_magazine/pistol/vp70,
-/turf/open/floor/carpet{
-	dir = 9;
-	icon_state = "carpetside"
+/obj/machinery/door/airlock/glass{
+	dir = 1
 	},
+/obj/machinery/door/firedoor{
+	dir = 2
+	},
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
+"vbq" = (
+/obj/structure/bed/chair/wood/wings,
+/turf/open/floor/officetiles,
 /area/space)
 "vef" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -1700,6 +1709,11 @@
 /obj/machinery/microwave,
 /turf/open/floor/tile/white,
 /area/tdome/tdomeobserve)
+"vhv" = (
+/obj/effect/mapping_helpers/simple_pipes/supply/hidden/layer3,
+/obj/machinery/door/airlock/glass,
+/turf/open/floor/plating/plating_catwalk,
+/area/space)
 "vnF" = (
 /obj/effect/landmark/thunderdome/admin,
 /obj/structure/bed/chair/sofa/right{
@@ -1746,10 +1760,6 @@
 /obj/structure/bed/chair/sofa/left,
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
-"vDx" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on,
-/turf/open/floor/officetiles,
-/area/space)
 "vFf" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/tile/white,
@@ -1760,13 +1770,11 @@
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/plating,
 /area/mainship/squads/req)
-"vMi" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/effect/ai_node,
-/turf/open/ground/grass,
-/area/space)
 "vQc" = (
 /turf/open/floor/plating,
+/area/space)
+"wbj" = (
+/turf/open/floor/officetiles,
 /area/space)
 "wee" = (
 /obj/structure/bed/chair/sofa{
@@ -1774,6 +1782,10 @@
 	},
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
+"wfL" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on,
+/turf/open/floor/officesquares,
+/area/space)
 "wrn" = (
 /turf/open/floor/tile/red/redblue/full,
 /area/tdome/tdomeobserve)
@@ -1792,19 +1804,6 @@
 	},
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
-"wIE" = (
-/obj/effect/mapping_helpers/simple_pipes/scrubbers/hidden/layer2,
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
-/area/space)
-"wIH" = (
-/obj/machinery/light/mainship,
-/turf/open/floor/officesquares,
-/area/space)
-"wOD" = (
-/obj/structure/bed/bunkbed,
-/turf/open/floor/officetiles,
-/area/space)
 "wRc" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/tile/red/redblue/full,
@@ -1822,25 +1821,26 @@
 	},
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
-"xaB" = (
-/obj/machinery/atm{
-	pixel_y = 32
-	},
-/turf/open/floor/officesquares,
-/area/space)
 "xdq" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 8
 	},
 /turf/open/floor/wood,
 /area/tdome/tdomeobserve)
-"xhC" = (
-/obj/machinery/door/firedoor,
-/turf/open/floor/officesquares,
-/area/space)
-"xkj" = (
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
+"xlM" = (
+/obj/structure/safe,
+/obj/item/stack/sheet/mineral/diamond,
+/obj/item/stack/sheet/mineral/gold,
+/obj/item/weapon/gun/pistol/vp70,
+/obj/item/ammo_magazine/pistol/vp70,
+/obj/item/ammo_magazine/pistol/vp70,
+/obj/item/ammo_magazine/pistol/vp70,
+/obj/item/ammo_magazine/pistol/vp70,
+/obj/item/attachable/suppressor,
+/turf/open/floor/carpet{
+	dir = 10;
+	icon_state = "carpetside"
+	},
 /area/space)
 "xlO" = (
 /obj/effect/turf_decal/medical_decals/cryo,
@@ -2934,25 +2934,25 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-dye
-dye
-cAr
-cAr
-dye
-dye
-cAr
-cAr
-cAr
-dye
-dye
-cAr
-cAr
-dye
-dye
-cAr
-cAr
+kdT
+kdT
+sor
+sor
+kdT
+kdT
+sor
+sor
+kdT
+kdT
+kdT
+sor
+sor
+kdT
+kdT
+sor
+sor
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -3190,27 +3190,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-cRY
-cRY
-pec
-cRY
-rxJ
-cRY
-cRY
-cRY
-rxJ
-cRY
-cRY
-cRY
-rxJ
-pec
-cRY
-cRY
-cRY
-cAr
-cAr
+kdT
+kdT
+njt
+njt
+gQv
+njt
+frZ
+njt
+njt
+njt
+frZ
+njt
+njt
+njt
+frZ
+gQv
+njt
+njt
+njt
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -3447,27 +3447,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-bVK
-aAJ
-aAJ
-aAJ
-aAJ
-aAJ
-aAJ
-aAJ
-aAJ
-iNd
-aAJ
-aAJ
-aAJ
-aAJ
-aAJ
+kdT
+njt
+ehY
+asl
+asl
+asl
+asl
+asl
+asl
+asl
+asl
+aad
+asl
+asl
+asl
+asl
+asl
 vQc
-thx
-cRY
-cAr
+aof
+njt
+kdT
 xrI
 xrI
 xrI
@@ -3704,9 +3704,9 @@ xrI
 xrI
 xrI
 xrI
-dye
-pec
-cKf
+sor
+gQv
+jDO
 vQc
 vQc
 vQc
@@ -3722,9 +3722,9 @@ vQc
 vQc
 vQc
 vQc
-cae
-pec
-dye
+dVr
+gQv
+sor
 xrI
 xrI
 xrI
@@ -3961,9 +3961,9 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cKf
+sor
+njt
+jDO
 vQc
 vQc
 vQc
@@ -3971,7 +3971,7 @@ vQc
 vQc
 vQc
 vQc
-fEt
+gbw
 vQc
 vQc
 vQc
@@ -3979,9 +3979,9 @@ vQc
 vQc
 vQc
 vQc
-cae
-cRY
-dye
+dVr
+njt
+sor
 xrI
 xrI
 xrI
@@ -4218,9 +4218,9 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cKf
+sor
+njt
+jDO
 vQc
 vQc
 vQc
@@ -4236,9 +4236,9 @@ vQc
 vQc
 vQc
 vQc
-cae
-cRY
-dye
+dVr
+njt
+sor
 xrI
 xrI
 xrI
@@ -4475,27 +4475,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-cKf
+kdT
+njt
+jDO
 vQc
 vQc
 vQc
 vQc
-kym
-vQc
-vQc
-vQc
-vQc
-vQc
+cHN
 vQc
 vQc
 vQc
 vQc
 vQc
-cae
-cRY
-cAr
+vQc
+vQc
+vQc
+vQc
+vQc
+dVr
+njt
+kdT
 xrI
 xrI
 xrI
@@ -4732,27 +4732,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-ndS
-cKf
+kdT
+aLi
+jDO
 vQc
 vQc
 vQc
-fEt
+gbw
 vQc
 vQc
 vQc
-euB
+iVt
 vQc
 vQc
 vQc
 vQc
-fEt
+gbw
 vQc
 vQc
-cae
-wIH
-cAr
+dVr
+bTq
+kdT
 xrI
 xrI
 xrI
@@ -4989,9 +4989,9 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-cKf
+kdT
+njt
+jDO
 vQc
 vQc
 vQc
@@ -5007,9 +5007,9 @@ vQc
 vQc
 vQc
 vQc
-cae
-cRY
-cAr
+dVr
+njt
+kdT
 xrI
 xrI
 xrI
@@ -5246,9 +5246,9 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cKf
+sor
+njt
+jDO
 vQc
 vQc
 vQc
@@ -5264,9 +5264,9 @@ vQc
 vQc
 vQc
 vQc
-cae
-cRY
-dye
+dVr
+njt
+sor
 xrI
 xrI
 xrI
@@ -5503,9 +5503,9 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cKf
+sor
+njt
+jDO
 vQc
 vQc
 vQc
@@ -5513,7 +5513,7 @@ vQc
 vQc
 vQc
 vQc
-fEt
+gbw
 vQc
 vQc
 vQc
@@ -5521,9 +5521,9 @@ vQc
 vQc
 vQc
 vQc
-cae
-cRY
-dye
+dVr
+njt
+sor
 xrI
 xrI
 xrI
@@ -5760,9 +5760,9 @@ xrI
 xrI
 xrI
 xrI
-dye
-pec
-cKf
+sor
+gQv
+jDO
 vQc
 vQc
 vQc
@@ -5778,9 +5778,9 @@ vQc
 vQc
 vQc
 vQc
-hJN
-pec
-dye
+mwV
+gQv
+sor
 xrI
 xrI
 xrI
@@ -6017,27 +6017,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-jhC
-apf
-apf
-apf
-apf
-apf
-apf
-apf
-apf
-dPZ
-apf
-apf
-apf
-apf
-apf
+kdT
+njt
+coL
+nXU
+nXU
+nXU
+nXU
+nXU
+nXU
+nXU
+nXU
+hCL
+nXU
+nXU
+nXU
+nXU
+nXU
 vQc
-mWF
-cRY
-cAr
+pvl
+njt
+kdT
 xrI
 xrI
 xrI
@@ -6274,27 +6274,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-cRY
-cRY
-cRY
-cRY
-fmN
-cRY
-tAV
-oSc
-cRY
-wIE
-arc
-cRY
-fmN
-cRY
-cRY
-cRY
-cRY
-cAr
-cAr
+kdT
+kdT
+njt
+njt
+njt
+njt
+kCM
+njt
+wfL
+rwP
+njt
+qOf
+tiz
+njt
+kCM
+njt
+njt
+njt
+njt
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -6532,25 +6532,25 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-dye
-dye
-dye
-cAr
-cAr
-cAr
-bWB
-gnF
-tvT
-cAr
-cAr
-cAr
-dye
-dye
-dye
-cAr
-cAr
+kdT
+kdT
+sor
+sor
+sor
+kdT
+kdT
+kdT
+eRr
+lOG
+aSD
+kdT
+kdT
+kdT
+sor
+sor
+sor
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -6796,11 +6796,11 @@ xrI
 xXc
 xrI
 xrI
-cAr
-aRf
-qwh
-hbF
-cAr
+kdT
+aAJ
+dnz
+pFR
+kdT
 xrI
 xrI
 xXc
@@ -7053,11 +7053,11 @@ xrI
 xXc
 xrI
 xrI
-dye
-dXm
-dJj
-lRu
-dye
+sor
+ati
+jrB
+ixm
+sor
 xrI
 xrI
 xXc
@@ -7310,11 +7310,11 @@ xrI
 xXc
 xrI
 xrI
-dye
-ctQ
-dJj
-cHk
-dye
+sor
+cIr
+jrB
+pTP
+sor
 xrI
 xrI
 xXc
@@ -7557,31 +7557,31 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-dye
-dye
-dye
-cAr
-cAr
+kdT
+kdT
+sor
+sor
+sor
+kdT
+kdT
 xXc
 xXc
 xXc
-cAr
-aRf
-qwh
-hbF
-cAr
+kdT
+aAJ
+dnz
+pFR
+kdT
 xXc
 xXc
 xXc
-cAr
-cAr
-dye
-dye
-dye
-cAr
-cAr
+kdT
+kdT
+sor
+sor
+sor
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -7813,33 +7813,33 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-aLR
-aLR
-aLR
-aLR
-aLR
-cAr
-cAr
+kdT
+kdT
+wbj
+wbj
+wbj
+wbj
+wbj
+kdT
+kdT
 xrI
 xrI
-cAr
-oSc
-lhY
-wIE
-cAr
+kdT
+rwP
+fog
+qOf
+kdT
 xrI
 xrI
-cAr
-cAr
-rfV
-rfV
-aLR
-aLR
-kuq
-cAr
-cAr
+kdT
+kdT
+ouT
+ouT
+wbj
+wbj
+hrg
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -8070,33 +8070,33 @@ xrI
 xrI
 xrI
 xrI
-cAr
-aLR
-aLR
-aLR
-aLR
-aLR
-aLR
-aLR
-cAr
+kdT
+wbj
+wbj
+wbj
+wbj
+wbj
+wbj
+wbj
+kdT
 xrI
 xrI
-cAr
-cRY
-lhY
-wIH
-cAr
+kdT
+njt
+fog
+bTq
+kdT
 xrI
 xrI
-cAr
-csi
-bqF
-bqF
-dXi
-aLR
-aLR
-kuq
-cAr
+kdT
+vbq
+dcS
+dcS
+cGo
+wbj
+wbj
+hrg
+kdT
 xrI
 xrI
 xrI
@@ -8327,33 +8327,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aLR
-aLR
-aLR
-knm
-aLR
-aLR
-aLR
-cAr
-dye
-dye
-cAr
-xaB
-lhY
-cRY
-cAr
-dye
-dye
-avM
-csi
-bqF
-bqF
-ovc
-aLR
-aLR
-kuq
-dye
+sor
+wbj
+wbj
+wbj
+cAP
+wbj
+wbj
+wbj
+kdT
+sor
+sor
+kdT
+tAQ
+fog
+njt
+kdT
+sor
+sor
+cuM
+vbq
+dcS
+dcS
+eAp
+wbj
+wbj
+hrg
+sor
 xrI
 xrI
 xrI
@@ -8584,33 +8584,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aLR
-aLR
-vDx
-hhR
-lhY
-lhY
-lhY
-ieT
-cnV
-lhY
-iKC
-lhY
-cnV
-lhY
-iKC
-lhY
-cnV
-ieT
-lhY
-lhY
-lhY
-cnV
-mwV
-aLR
-kuq
-dye
+sor
+wbj
+wbj
+sJK
+drS
+fog
+fog
+fog
+aHF
+aLd
+fog
+uVb
+fog
+aLd
+fog
+uVb
+fog
+aLd
+aHF
+fog
+fog
+fog
+aLd
+gwH
+wbj
+hrg
+sor
 xrI
 xrI
 xrI
@@ -8841,33 +8841,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-cAr
-dye
-dye
-cAr
-cRY
-lhY
-cRY
-cAr
-dye
-dye
-cAr
-wOD
-aLR
-wOD
-hnQ
-wOD
-aLR
-wOD
-dye
+sor
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+kdT
+sor
+sor
+kdT
+njt
+fog
+njt
+kdT
+sor
+sor
+kdT
+fKX
+wbj
+fKX
+ipO
+fKX
+wbj
+fKX
+sor
 xrI
 xrI
 xrI
@@ -9098,33 +9098,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-cAr
+sor
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+kdT
 xrI
 xrI
-cAr
-mNo
-lhY
-wIH
-cAr
+kdT
+rsX
+fog
+bTq
+kdT
 xrI
 xrI
-cAr
-kuq
-aLR
-aLR
-hnQ
-aLR
-aLR
-kuq
-dye
+kdT
+hrg
+wbj
+wbj
+ipO
+wbj
+wbj
+hrg
+sor
 xrI
 xrI
 xrI
@@ -9355,33 +9355,33 @@ xrI
 xrI
 xrI
 xrI
-cAr
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-cAr
+kdT
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+kdT
 xrI
 xrI
-cAr
-tAV
-lhY
-arc
-cAr
+kdT
+wfL
+fog
+tiz
+kdT
 xrI
 xrI
-cAr
-wOD
-kuq
-wOD
-hnQ
-wOD
-kuq
-wOD
-cAr
+kdT
+fKX
+hrg
+fKX
+ipO
+fKX
+hrg
+fKX
+kdT
 xrI
 xrI
 xrI
@@ -9612,33 +9612,33 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-cAr
-cAr
-bPK
-cAr
-cAr
-cAr
-cAr
+kdT
+dnz
+dnz
+dnz
+kuq
+dnz
+dnz
+dnz
+kdT
 xXc
 xXc
-cAr
-xhC
-czZ
-xhC
-cAr
+kdT
+hwm
+caI
+hwm
+kdT
 xXc
 xXc
-cAr
-cAr
-cAr
-cAr
-bPK
-cAr
-cAr
-cAr
-cAr
+kdT
+dnz
+dnz
+dnz
+kuq
+dnz
+dnz
+dnz
+kdT
 xrI
 xrI
 xrI
@@ -9869,33 +9869,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-uVb
-ihP
-cAr
-hnQ
-cAr
-bFh
-aqQ
-dye
+sor
+jvA
+geA
+dnz
+ipO
+dnz
+qTr
+xlM
+sor
 xrI
 xrI
-cAr
-cRY
-lhY
-cRY
-cAr
+kdT
+njt
+fog
+njt
+kdT
 xrI
 xrI
-dye
-uVb
-ihP
-cAr
-hnQ
-cAr
-aLR
-aLR
-dye
+sor
+jvA
+geA
+dnz
+ipO
+dnz
+wbj
+wbj
+sor
 xrI
 xrI
 xrI
@@ -10126,33 +10126,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-eNF
-mUA
-hnG
-xkj
-hnG
-biW
-dnY
-dye
+sor
+bMr
+kIe
+aud
+ayd
+aud
+jdS
+bRv
+sor
 xrI
 xrI
-cAr
-cRY
-cnV
-cRY
-cAr
+kdT
+njt
+aLd
+njt
+kdT
 xrI
 xrI
-dye
-apm
-mUA
-hnG
-hnQ
-cAr
-aLR
-aLR
-dye
+sor
+rYj
+kIe
+aud
+ipO
+dnz
+wbj
+wbj
+sor
 xrI
 xrI
 xrI
@@ -10383,33 +10383,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aaa
-dsS
-cAr
-hnQ
-cAr
-fuY
-ogJ
-dye
+sor
+bqF
+bHu
+dnz
+ipO
+dnz
+lQk
+eTf
+sor
 xrI
 xrI
-cAr
-xhC
-czZ
-xhC
-cAr
+kdT
+hwm
+caI
+hwm
+kdT
 xrI
 xrI
-dye
-bZV
-dsS
-cAr
-hnQ
-cAr
-aLR
-aLR
-dye
+sor
+iSQ
+bHu
+dnz
+ipO
+dnz
+wbj
+wbj
+sor
 xrI
 xrI
 xrI
@@ -10640,33 +10640,33 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-cAr
-cAr
-bPK
-cAr
-cAr
-cAr
-cAr
+kdT
+dnz
+dnz
+dnz
+kuq
+dnz
+dnz
+dnz
+kdT
 xXc
 xXc
-cAr
-tAV
-lhY
-arc
-cAr
+kdT
+wfL
+fog
+tiz
+kdT
 xXc
 xXc
-cAr
-cAr
-cAr
-cAr
-bPK
-cAr
-aLR
-aLR
-cAr
+kdT
+dnz
+dnz
+dnz
+kuq
+dnz
+wbj
+wbj
+kdT
 xrI
 xrI
 xrI
@@ -10897,33 +10897,33 @@ xrI
 xrI
 xrI
 xrI
-cAr
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-cAr
+kdT
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+kdT
 xrI
 xrI
-cAr
-mNo
-lhY
-wIH
-cAr
+kdT
+rsX
+fog
+bTq
+kdT
 xrI
 xrI
-cAr
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-cAr
+kdT
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+kdT
 xrI
 xrI
 xrI
@@ -11154,33 +11154,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-cAr
+sor
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+kdT
 xrI
 xrI
-cAr
-cRY
-lhY
-cRY
-cAr
+kdT
+njt
+fog
+njt
+kdT
 xrI
 xrI
-cAr
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-dye
+kdT
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+sor
 xrI
 xrI
 xrI
@@ -11411,33 +11411,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-cAr
-dye
-dye
-cAr
-xaB
-lhY
-cRY
-cAr
-dye
-dye
-cAr
-aLR
-aLR
-aLR
-hnQ
-aLR
-aLR
-aLR
-dye
+sor
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+kdT
+sor
+sor
+kdT
+tAQ
+fog
+njt
+kdT
+sor
+sor
+kdT
+wbj
+wbj
+wbj
+ipO
+wbj
+wbj
+wbj
+sor
 xrI
 xrI
 xrI
@@ -11668,33 +11668,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aLR
-aLR
-vDx
-hhR
-lhY
-lhY
-lhY
-ieT
-cnV
-lhY
-iKC
-lhY
-cnV
-lhY
-iKC
-lhY
-cnV
-ieT
-lhY
-lhY
-lhY
-cnV
-mwV
-aLR
-aLR
-dye
+sor
+wbj
+wbj
+sJK
+drS
+fog
+fog
+fog
+aHF
+aLd
+fog
+uVb
+fog
+aLd
+fog
+uVb
+fog
+aLd
+aHF
+fog
+fog
+fog
+aLd
+gwH
+wbj
+wbj
+sor
 xrI
 xrI
 xrI
@@ -11925,33 +11925,33 @@ xrI
 xrI
 xrI
 xrI
-dye
-aLR
-aLR
-aLR
-aik
-aLR
-aLR
-aLR
-cAr
-dye
-dye
-cAr
-cRY
-lhY
-cRY
-cAr
-dye
-dye
-cAr
-aLR
-aLR
-aLR
-aik
-aLR
-aLR
-aLR
-dye
+sor
+wbj
+wbj
+wbj
+mqB
+wbj
+wbj
+wbj
+kdT
+sor
+sor
+kdT
+njt
+fog
+njt
+kdT
+sor
+sor
+kdT
+wbj
+wbj
+wbj
+mqB
+wbj
+wbj
+wbj
+sor
 xrI
 xrI
 xrI
@@ -12182,33 +12182,33 @@ xrI
 xrI
 xrI
 xrI
-cAr
-aLR
-aLR
-aLR
-aLR
-aLR
-aLR
-aLR
-cAr
+kdT
+wbj
+wbj
+wbj
+wbj
+wbj
+wbj
+wbj
+kdT
 xrI
 xrI
-cAr
-mNo
-lhY
-wIH
-cAr
+kdT
+rsX
+fog
+bTq
+kdT
 xrI
 xrI
-cAr
-aLR
-aLR
-aLR
-aLR
-aLR
-aLR
-aLR
-cAr
+kdT
+wbj
+wbj
+wbj
+wbj
+wbj
+wbj
+wbj
+kdT
 xrI
 xrI
 xrI
@@ -12439,33 +12439,33 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-aLR
-aLR
-aLR
-aLR
-aLR
-cAr
-cAr
+kdT
+kdT
+wbj
+wbj
+wbj
+wbj
+wbj
+kdT
+kdT
 xrI
 xrI
-cAr
-cRY
-lhY
-cRY
-cAr
+kdT
+njt
+fog
+njt
+kdT
 xrI
 xrI
-cAr
-cAr
-aLR
-aLR
-aLR
-aLR
-aLR
-cAr
-cAr
+kdT
+kdT
+wbj
+wbj
+wbj
+wbj
+wbj
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -12697,31 +12697,31 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-dye
-dye
-dye
-cAr
-cAr
+kdT
+kdT
+sor
+sor
+sor
+kdT
+kdT
 xXc
 xXc
 xXc
-cAr
-cRY
-lhY
-cRY
-cAr
+kdT
+njt
+fog
+njt
+kdT
 xXc
 xXc
 xXc
-cAr
-cAr
-dye
-dye
-dye
-cAr
-cAr
+kdT
+kdT
+sor
+sor
+sor
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -12964,11 +12964,11 @@ xrI
 xXc
 xrI
 xrI
-dye
-cRY
-lhY
-cRY
-dye
+sor
+njt
+fog
+njt
+sor
 xrI
 xrI
 xXc
@@ -13221,11 +13221,11 @@ xrI
 xXc
 xrI
 xrI
-dye
-cRY
-cnV
-cRY
-dye
+sor
+njt
+aLd
+njt
+sor
 xrI
 xrI
 xXc
@@ -13478,11 +13478,11 @@ xrI
 xXc
 xrI
 xrI
-cAr
-cRY
-lhY
-wIH
-cAr
+kdT
+njt
+fog
+bTq
+kdT
 xrI
 xrI
 xXc
@@ -13728,25 +13728,25 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-dye
-dye
-cAr
-cAr
-dye
-cAr
-xhC
-czZ
-xhC
-cAr
-dye
-cAr
-cAr
-dye
-dye
-cAr
-cAr
+kdT
+kdT
+sor
+sor
+kdT
+kdT
+sor
+kdT
+hwm
+caI
+hwm
+kdT
+sor
+kdT
+kdT
+sor
+sor
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -13984,27 +13984,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-lhY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cAr
-cAr
+kdT
+kdT
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+fog
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -14241,27 +14241,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-pec
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-oSc
-lhY
-wIE
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-pec
-cRY
-cAr
+kdT
+njt
+gQv
+njt
+njt
+njt
+njt
+njt
+njt
+rwP
+fog
+qOf
+njt
+njt
+njt
+njt
+njt
+njt
+gQv
+njt
+kdT
 xrI
 xrI
 xrI
@@ -14498,27 +14498,27 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cRY
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-cRJ
-dJj
-fgD
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-cRY
-cRY
-dye
+sor
+njt
+njt
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+vhv
+jrB
+uID
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+njt
+njt
+sor
 xrI
 xrI
 xrI
@@ -14755,27 +14755,27 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cRY
-dJj
-pLZ
-pLZ
-ecW
-muI
-eFA
-cGo
-gds
-sqZ
-muI
-pLZ
-kRr
-muI
-ecW
-dJj
-cRY
-cRY
-dye
+sor
+njt
+njt
+jrB
+ioO
+ioO
+dRR
+iCm
+bFJ
+uaG
+gJB
+lXm
+iCm
+ioO
+baD
+iCm
+dRR
+jrB
+njt
+njt
+sor
 xrI
 xrI
 xrI
@@ -15012,27 +15012,27 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cRY
-dJj
-muI
-kRr
-eFA
-muI
-gds
-cGo
-eFA
-sqZ
-pLZ
-muI
-pLZ
-eFA
-gds
-dJj
-cRY
-cRY
-dye
+sor
+njt
+njt
+jrB
+iCm
+baD
+bFJ
+iCm
+gJB
+uaG
+bFJ
+lXm
+ioO
+iCm
+ioO
+bFJ
+gJB
+jrB
+njt
+njt
+sor
 xrI
 xrI
 xrI
@@ -15269,27 +15269,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-cRY
-bGq
-muI
-pLZ
-muI
-muI
-muI
-qkB
-muI
-sRK
-muI
-eFA
-gds
-muI
-pLZ
-dJj
-cRY
-cRY
-cAr
+kdT
+njt
+njt
+aNv
+iCm
+ioO
+iCm
+iCm
+iCm
+gaw
+iCm
+qhn
+iCm
+bFJ
+gJB
+iCm
+ioO
+jrB
+njt
+njt
+kdT
 xrI
 xrI
 xrI
@@ -15526,27 +15526,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-cRY
-dJj
-lOG
-pLZ
-gds
-pLZ
-eFA
-vMi
-pLZ
-lOG
-pLZ
-muI
-ecW
-pLZ
-cmc
-dJj
-cRY
-cRY
-cAr
+kdT
+njt
+njt
+jrB
+nCA
+ioO
+gJB
+ioO
+bFJ
+tzB
+ioO
+nCA
+ioO
+iCm
+dRR
+ioO
+eOJ
+jrB
+njt
+njt
+kdT
 xrI
 xrI
 xrI
@@ -15783,27 +15783,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-cRY
-dJj
-pLZ
-muI
-muI
-muI
-muI
-kRr
-muI
-eFA
-muI
-gds
-muI
-eFA
-ecW
-dJj
-cRY
-cRY
-cAr
+kdT
+njt
+njt
+jrB
+ioO
+iCm
+iCm
+iCm
+iCm
+baD
+iCm
+bFJ
+iCm
+gJB
+iCm
+bFJ
+dRR
+jrB
+njt
+njt
+kdT
 xrI
 xrI
 xrI
@@ -16040,27 +16040,27 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cRY
-dJj
-ecW
-eFA
-muI
-ecW
-pLZ
-eFA
-muI
-ecW
-pLZ
-eFA
-muI
-gds
-pLZ
-dJj
-cRY
-cRY
-dye
+sor
+njt
+njt
+jrB
+dRR
+bFJ
+iCm
+dRR
+ioO
+bFJ
+iCm
+dRR
+ioO
+bFJ
+iCm
+gJB
+ioO
+jrB
+njt
+njt
+sor
 xrI
 xrI
 xrI
@@ -16297,27 +16297,27 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cRY
-dJj
-pLZ
-muI
-gds
-muI
-pLZ
-gds
-muI
-pLZ
-muI
-kRr
-muI
-eFA
-ecW
-dJj
-cRY
-cRY
-dye
+sor
+njt
+njt
+jrB
+ioO
+iCm
+gJB
+iCm
+ioO
+gJB
+iCm
+ioO
+iCm
+baD
+iCm
+bFJ
+dRR
+jrB
+njt
+njt
+sor
 xrI
 xrI
 xrI
@@ -16554,27 +16554,27 @@ xrI
 xrI
 xrI
 xrI
-dye
-cRY
-cRY
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-dJj
-cRY
-cRY
-dye
+sor
+njt
+njt
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+jrB
+njt
+njt
+sor
 xrI
 xrI
 xrI
@@ -16811,27 +16811,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cRY
-pec
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-pec
-cRY
-cAr
+kdT
+njt
+gQv
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+gQv
+njt
+kdT
 xrI
 xrI
 xrI
@@ -17068,27 +17068,27 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cRY
-cAr
-cAr
+kdT
+kdT
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+njt
+kdT
+kdT
 xrI
 xrI
 xrI
@@ -17326,25 +17326,25 @@ xrI
 xrI
 xrI
 xrI
-cAr
-cAr
-dye
-dye
-dye
-cAr
-cAr
-cAr
-cAr
-cAr
-cAr
-cAr
-cAr
-cAr
-dye
-dye
-dye
-cAr
-cAr
+kdT
+kdT
+sor
+sor
+sor
+kdT
+kdT
+kdT
+kdT
+kdT
+kdT
+kdT
+kdT
+kdT
+sor
+sor
+sor
+kdT
+kdT
 xrI
 xrI
 xrI
