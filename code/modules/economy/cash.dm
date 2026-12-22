@@ -1,6 +1,6 @@
 /obj/item/spacecash
-	name = "0 dollars"
-	desc = "You have no dollars."
+	name = "0 credits"
+	desc = "You have no credits."
 	gender = PLURAL
 	icon = 'icons/obj/stack_objects.dmi'
 	icon_state = "spacecash1"
@@ -38,7 +38,7 @@
 			h_user.temporarilyRemoveItemFromInventory(src)
 			h_user.temporarilyRemoveItemFromInventory(bundle)
 			h_user.put_in_hands(bundle)
-		to_chat(user, span_notice("You add [worth] dollars worth of money to the bundles.<br>It holds [bundle.worth] dollars now."))
+		to_chat(user, span_notice("You add [worth] papercreds worth of money to the bundles.<br>It holds [bundle.worth] credits now."))
 		qdel(src)
 
 /obj/item/spacecash/bundle
@@ -75,7 +75,7 @@
 
 /obj/item/spacecash/bundle/attack_self(mob/user)
 	var/oldloc = loc
-	var/amount = tgui_input_number(user, "How many dollars do you want to take? (0 to [src.worth])", "Take Money", 20)
+	var/amount = tgui_input_number(user, "How many credits do you want to take? (0 to [src.worth])", "Take Money", 20)
 	amount = round(clamp(amount, 0, src.worth))
 	if(amount==0) return 0
 	if(gc_destroyed || loc != oldloc) return
@@ -97,45 +97,45 @@
 		qdel(src)
 
 /obj/item/spacecash/c1
-	name = "1 dollar bill"
+	name = "1 papercred"
 	icon_state = "spacecash1"
-	desc = "A single US Government minted one dollar bill. It has a picture of George Washington printed on it. Makes most people of english origin cry, but isn't worth very much. Could probably get you half a hot-dog in some systems. "
+	desc = "A single ATM-printed one papercred. Waste of paper, Could probably get you half a gum (if you also had a knife). "
 	worth = 1
 
 /obj/item/spacecash/c10
-	name = "10 dollar bill"
+	name = "10 papercred"
 	icon_state = "spacecash10"
-	desc = "A single US Government minted ten dollar bill. It has a picture of Alexander Hamilton on it, federal bank enthusiast, and victim of a terrible griefing incident. Could probably pay for a meal at a cheap restaurant, before tax and tip."
+	desc = "A single ATM-printed ten papercred. Waste of paper, Could probably pay for a stale kibble."
 	worth = 10
 
 /obj/item/spacecash/c20
-	name = "20 dollar bill"
+	name = "20 papercred"
 	icon_state = "spacecash20"
-	desc = "A single US Government minted twenty dollar bill. It has a picture of Andrew Jackson on it, famed hero of the War of 1812 and slayer of indigenous peoples everywhere. Could probably afford you a nice 2-course meal at the local colony steakhouse."
+	desc = "A single ATM-printed twenty papercred. Waste of paper, Could probably afford you a 9mm magazine... excluding the bullets.."
 	worth = 20
 
 /obj/item/spacecash/c50
-	name = "50 dollar bill"
+	name = "50 papercred"
 	icon_state = "spacecash50"
-	desc = "A single US Government minted fifty dollar bill. It has a picture of Ulysses S. Grant, a man known for expendable troop tactics in the civil war, and probable distant relative of Bill Carson. You could probably buy the whole bar a beer with this, assuming there are 4 other people in the bar."
+	desc = "A single ATM-printed fifty papercred. Waste of paper, You could probably buy a locust pizza slice with this."
 	worth = 50
 
 /obj/item/spacecash/c100
-	name = "100 dollar bill"
+	name = "100 papercred"
 	icon_state = "spacecash100"
-	desc = "A single US Government minted hundred dollar bill. It has a picture of Ben Franklin, lightning kite extraordinaire. You could probably pay for an entire day of shore leave activities with this, provided you aren't careless. (which you are)"
+	desc = "A single ATM-printed hundred papercred. Waste of paper, You could probably finally buy a full 9mm magazine with this."
 	worth = 100
 
 /obj/item/spacecash/c200
-	name = "200 dollars"
+	name = "200 papercreds"
 	icon_state = "spacecash200"
-	desc = "Two US Government minted hundred dollar bills. They both have pictures of Ben Franklin on them. Both Bens look at you expectedly and passionately from different angles."
+	desc = "Two ATM-printed hundred papercreds. Waste of paper, Now you can buy two magazines but not a gun for them."
 	worth = 200
 
 /obj/item/spacecash/c500
-	name = "500 dollars"
+	name = "500 papercreds"
 	icon_state = "spacecash500"
-	desc = "Five US Government minted hundred dollar bills. All of them have pictures of Ben Franklin on them. They all eagarly glare at you, making you feel as if you owe them something. "
+	desc = "Five ATM-printed hundred papercreds. Waste of paper, You could probably buy one full magazine of 9mm and a g-force pistol, now you can finally end it once and for all after seeing this economy."
 	worth = 500
 
 
@@ -153,13 +153,13 @@
 		human_user.put_in_hands(bundle)
 
 /obj/item/spacecash/ewallet
-	name = "\improper Ninetails cash card"
+	name = "\improper Phabank cash card"
 	icon = 'icons/obj/items/items.dmi'
 	icon_state = "efundcard"
-	desc = "A Ninetails backed cash card that holds an amount of money."
+	desc = "A Phabank backed cash card that holds an amount of money."
 	var/owner_name = "" //So the ATM can set it so the EFTPOS can put a valid name on transactions.
 
 /obj/item/spacecash/ewallet/examine(mob/user)
 	. = ..()
 	if(user == loc)
-		. += span_notice("Charge card's owner: [owner_name]. Dollars remaining: [worth].")
+		. += span_notice("Charge card's owner: [owner_name]. creds remaining: [worth].")

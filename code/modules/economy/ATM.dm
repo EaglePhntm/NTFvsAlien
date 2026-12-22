@@ -109,97 +109,87 @@ log transactions
 	if(.)
 		return
 
-	var/dat
-	dat += "For all your monetary needs!<br>"
-	dat += "<i>This terminal is</i> [machine_id]. <i>Report this code when contacting Phabank IT Support</i><br/>"
-
-	dat += "Card: <a href='byond://?src=[text_ref(src)];choice=insert_card'>[held_card ? held_card.name : "------"]</a><br><br>"
+	var/dat = bank_ui_style()
+	dat += "<div class='bank-header'><h2>Ninetails Automatic Teller Machine</h2>"
+	dat += "<div class='bank-sub'>Terminal [machine_id] &middot; Report this code when contacting Phabank IT Support</div></div>"
+	dat += "<div class='bank-card'><div class='bank-row'><span class='bank-label'>Card</span>"
+	dat += "<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=insert_card'>[held_card ? held_card.name : "No card inserted"]</a></div></div>"
 
 	if(ticks_left_locked_down > 0)
-		dat += span_alert("Maximum number of pin attempts exceeded! Access to this ATM has been temporarily disabled.")
+		dat += "<div class='bank-card'><span class='bank-warn'>Maximum number of PIN attempts exceeded! Access to this ATM has been temporarily disabled.</span></div>"
 
 	else if(authenticated_account)
 		if(authenticated_account.suspended)
-			dat += span_warning("<b>Access to this account has been suspended, and the funds within frozen.</b>")
+			dat += "<div class='bank-card'><span class='bank-warn'><b>Access to this account has been suspended, and the funds within frozen.</b></span></div>"
 		else
+			dat += "<div class='bank-nav'>"
+			dat += "<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=0'>Account home</a>"
+			dat += "<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=1'>Security level</a>"
+			dat += "<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=2'>Transfer</a>"
+			dat += atm_extra_links(src)
+			dat += "<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=3'>Transaction log</a>"
+			dat += "<a class='bank-btn bank-btn-bad' href='byond://?src=[text_ref(src)];choice=logout'>Log out</a>"
+			dat += "</div>"
+
 			switch(view_screen)
 				if(CHANGE_SECURITY_LEVEL)
-					dat += "Select a new security level for this account:<br><hr>"
+					dat += "<div class='bank-card'><h3>Account security level</h3>"
 					var/text = "Zero - Either the account number or card is required to access this account. EFTPOS transactions will require a card and ask for a pin, but not verify the pin is correct."
 					if(authenticated_account.security_level != 0)
-						text = "<A href='byond://?src=[text_ref(src)];choice=change_security_level;new_security_level=0'>[text]</a>"
-					dat += "[text]<hr>"
+						text = "<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=change_security_level;new_security_level=0'>[text]</a>"
+					dat += "<div class='bank-row'>[text]</div>"
 					text = "One - An account number and pin must be manually entered to access this account and process transactions."
 					if(authenticated_account.security_level != 1)
-						text = "<A href='byond://?src=[text_ref(src)];choice=change_security_level;new_security_level=1'>[text]</a>"
-					dat += "[text]<hr>"
+						text = "<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=change_security_level;new_security_level=1'>[text]</a>"
+					dat += "<div class='bank-row'>[text]</div>"
 					text = "Two - In addition to account number and pin, a card is required to access this account and process transactions."
 					if(authenticated_account.security_level != 2)
-						text = "<A href='byond://?src=[text_ref(src)];choice=change_security_level;new_security_level=2'>[text]</a>"
-					dat += "[text]<hr><br>"
-					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=0'>Back</a>"
+						text = "<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=change_security_level;new_security_level=2'>[text]</a>"
+					dat += "<div class='bank-row'>[text]</div></div>"
 				if(VIEW_TRANSACTION_LOGS)
-					dat += "<b>Transaction logs</b><br>"
-					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=0'>Back</a>"
-					dat += "<table border=1 style='width:100%'>"
-					dat += "<tr>"
-					dat += "<td><b>Date</b></td>"
-					dat += "<td><b>Time</b></td>"
-					dat += "<td><b>Target</b></td>"
-					dat += "<td><b>Purpose</b></td>"
-					dat += "<td><b>Value</b></td>"
-					dat += "<td><b>Source terminal ID</b></td>"
-					dat += "</tr>"
+					dat += "<div class='bank-card'><h3>Transaction logs</h3>"
+					dat += "<table class='bank-table'><tr><th>Date</th><th>Time</th><th>Target</th><th>Purpose</th><th>Value</th><th>Terminal</th></tr>"
 					for(var/datum/transaction/T in authenticated_account.transaction_log)
-						dat += "<tr>"
-						dat += "<td>[T.date]</td>"
-						dat += "<td>[T.time]</td>"
-						dat += "<td>[T.target_name]</td>"
-						dat += "<td>[T.purpose]</td>"
-						dat += "<td>$[T.amount]</td>"
-						dat += "<td>[T.source_terminal]</td>"
-						dat += "</tr>"
+						dat += "<tr><td>[T.date]</td><td>[T.time]</td><td>[T.target_name]</td><td>[T.purpose]</td><td>$[T.amount]</td><td>[T.source_terminal]</td></tr>"
 					dat += "</table>"
-					dat += "<A href='byond://?src=[text_ref(src)];choice=print_transaction'>Print</a><br>"
+					dat += "<div class='bank-row'><a class='bank-btn' href='byond://?src=[text_ref(src)];choice=print_transaction'>Print logs</a></div></div>"
 				if(TRANSFER_FUNDS)
-					dat += "<b>Account balance:</b> $[authenticated_account.money]<br>"
-					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=0'>Back</a><br><br>"
+					dat += "<div class='bank-card'><h3>Transfer funds</h3>"
+					dat += "<div class='bank-row'><span class='bank-label'>Account balance</span><span class='bank-balance'>$[round(authenticated_account.money, 0.01)]</span></div>"
 					dat += "<form name='transfer' action='?src=[text_ref(src)]' method='get'>"
-					dat += "<input type='hidden' name='src' value='\ref[src]'>"
-					dat += "<input type='hidden' name='choice' value='transfer'>"
-					dat += "Target account number: <input type='text' name='target_acc_number' value='' style='width:200px; background-color:white;'><br>"
-					dat += "Funds to transfer: <input type='text' name='funds_amount' value='' style='width:200px; background-color:white;'><br>"
-					dat += "Transaction purpose: <input type='text' name='purpose' value='Funds transfer' style='width:200px; background-color:white;'><br>"
-					dat += "<input type='submit' value='Transfer funds'><br>"
-					dat += "</form>"
+					dat += "<input type='hidden' name='src' value='\ref[src]'><input type='hidden' name='choice' value='transfer'>"
+					dat += "<div class='bank-row'><span class='bank-label'>Target account</span><input class='bank-input' type='text' name='target_acc_number' value='' placeholder='Account number'></div>"
+					dat += "<div class='bank-row'><span class='bank-label'>Amount</span><input class='bank-input' type='text' name='funds_amount' value='' placeholder='0.00'></div>"
+					dat += "<div class='bank-row'><span class='bank-label'>Purpose</span><input class='bank-input' type='text' name='purpose' value='Funds transfer'></div>"
+					dat += "<div class='bank-row'><span class='bank-label'></span><input class='bank-btn bank-btn-good' type='submit' value='Transfer funds'></div>"
+					dat += "</form></div>"
 				if(4) // FUND_TRANSFER, defined in modular economy defines
 					dat += atm_fund_transfer_screen(src, user)
 				if(5) // FUND_WITHDRAW, defined in modular economy defines
 					dat += atm_fund_withdraw_screen(src, user)
 				else
-					dat += "Welcome, <b>[authenticated_account.owner_name].</b><br/>"
-					dat += "<b>Account balance:</b> $[authenticated_account.money]"
+					dat += "<div class='bank-card'><h3>Account overview</h3>"
+					dat += "<div class='bank-row'><span class='bank-label'>Account holder</span><span class='bank-accent'>[authenticated_account.owner_name]</span></div>"
+					dat += "<div class='bank-row'><span class='bank-label'>Balance</span><span class='bank-balance'>$[round(authenticated_account.money, 0.01)]</span></div></div>"
+					dat += "<div class='bank-card'><h3>Withdraw funds</h3>"
 					dat += "<form name='withdrawal' action='?src=[text_ref(src)]' method='get'>"
 					dat += "<input type='hidden' name='src' value='\ref[src]'>"
-					dat += "<input type='radio' name='choice' value='withdrawal' checked> Cash  <input type='radio' name='choice' value='e_withdrawal'> Chargecard<br>"
-					dat += "<input type='text' name='funds_amount' value='' style='width:200px; background-color:white;'><input type='submit' value='Withdraw'>"
+					dat += "<div class='bank-row'><label><input type='radio' name='choice' value='withdrawal' checked> Cash</label><label><input type='radio' name='choice' value='e_withdrawal'> Chargecard</label></div>"
+					dat += "<div class='bank-row'><span class='bank-label'>Amount</span><input class='bank-input' type='text' name='funds_amount' value='' placeholder='0.00'><input class='bank-btn bank-btn-good' type='submit' value='Withdraw'></div>"
 					dat += "</form>"
-					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=1'>Change account security level</a><br>"
-					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=2'>Make transfer</a><br>"
-					dat += atm_extra_links(src)
-					dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=3'>View transaction log</a><br>"
-					dat += "<A href='byond://?src=[text_ref(src)];choice=balance_statement'>Print balance statement</a><br>"
-					dat += "<A href='byond://?src=[text_ref(src)];choice=logout'>Logout</a><br>"
+					dat += "<div class='bank-row'><a class='bank-btn' href='byond://?src=[text_ref(src)];choice=balance_statement'>Print balance statement</a></div></div>"
 	else
+		dat += "<div class='bank-card'><h3>Account login</h3>"
+		dat += "<div class='bank-muted'>Insert a card or enter your account number and PIN.</div>"
 		dat += "<form name='atm_auth' action='?src=[text_ref(src)]' method='get'>"
-		dat += "<input type='hidden' name='src' value='\ref[src]'>"
-		dat += "<input type='hidden' name='choice' value='attempt_auth'>"
-		dat += "<b>Account:</b> <input type='text' id='account_num' name='account_num' style='width:250px; background-color:white;'><br>"
-		dat += "<b>PIN:</b> <input type='text' id='account_pin' name='account_pin' style='width:250px; background-color:white;'><br>"
-		dat += "<input type='submit' value='Submit'><br>"
-		dat += "</form>"
+		dat += "<input type='hidden' name='src' value='\ref[src]'><input type='hidden' name='choice' value='attempt_auth'>"
+		dat += "<div class='bank-row'><span class='bank-label'>Account number</span><input class='bank-input' type='text' id='account_num' name='account_num'></div>"
+		dat += "<div class='bank-row'><span class='bank-label'>PIN</span><input class='bank-input' type='text' id='account_pin' name='account_pin'></div>"
+		dat += "<div class='bank-row'><span class='bank-label'></span><input class='bank-btn bank-btn-good' type='submit' value='Log in'></div>"
+		dat += "</form></div>"
 
-	var/datum/browser/popup = new(user, "atm", "<div align='center'>Ninetails Automatic Teller Machine</div>", 550, 650)
+	dat += "</div>"
+	var/datum/browser/popup = new(user, "atm", "<div align='center'>Ninetails Automatic Teller Machine</div>", 760, 720)
 	popup.set_content(dat)
 	popup.open()
 

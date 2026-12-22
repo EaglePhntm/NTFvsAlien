@@ -161,7 +161,6 @@
 /turf/open/floor/prison,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "ahJ" = (
-/obj/machinery/computer/emails,
 /obj/machinery/light{
 	dir = 8
 	},
@@ -170,6 +169,7 @@
 	name = "Window Shutters"
 	},
 /obj/structure/table/wood/fancy,
+/obj/item/pizzabox/meat,
 /turf/open/floor/wood,
 /area/sulaco/liaison/quarters{
 	outside = 0;
@@ -735,10 +735,6 @@
 /turf/open/floor/grass,
 /area/mainship/hull/upper_hull)
 "aHQ" = (
-/obj/machinery/computer/security/marinemainship{
-	dir = 4;
-	pixel_x = 17
-	},
 /obj/structure/table/mainship,
 /obj/structure/paper_bin,
 /obj/item/tool/pen/blue,
@@ -747,6 +743,16 @@
 	dir = 8;
 	pixel_y = 10;
 	pixel_x = -5
+	},
+/obj/machinery/computer/liaison_office{
+	dir = 4;
+	pixel_y = 10;
+	pixel_x = 17
+	},
+/obj/machinery/computer/security/marinemainship{
+	dir = 4;
+	pixel_x = 17;
+	pixel_y = -5
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/corporateliaison)
@@ -1045,8 +1051,13 @@
 "aTb" = (
 /obj/item/clothing/mask/cigarette/emergency,
 /obj/structure/table/wood/fancy,
+/obj/machinery/computer/liaison_office{
+	dir = 4;
+	pixel_y = 10
+	},
 /obj/machinery/computer/communications/ntc{
-	dir = 4
+	dir = 4;
+	pixel_y = -5
 	},
 /turf/open/floor/wood,
 /area/sulaco/liaison/quarters{
@@ -1496,9 +1507,16 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "bnE" = (
-/obj/docking_port/stationary/marine_dropship/crash_target,
-/turf/open/space/basic,
-/area/space)
+/obj/machinery/computer/faction_bank{
+	pixel_y = -15;
+	pixel_x = -10
+	},
+/obj/machinery/computer/faction_wages{
+	pixel_y = -15;
+	pixel_x = 10
+	},
+/turf/closed/wall/mainship,
+/area/mainship/command/cic)
 "bnG" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -14656,11 +14674,6 @@
 /obj/machinery/computer/security/telescreen{
 	pixel_y = 10
 	},
-/obj/item/spacecash/bundle{
-	worth = 5000000;
-	desc = "They are worth 5000000 dollars.";
-	icon_state = "spacecash500"
-	},
 /obj/item/reagent_containers/hypospray/autoinjector/spacedrugs,
 /obj/item/reagent_containers/hypospray/autoinjector/spacedrugs,
 /obj/item/reagent_containers/hypospray/autoinjector/spacedrugs,
@@ -22461,7 +22474,6 @@
 /obj/item/supplytablet{
 	home_id = "supply_hq"
 	},
-/obj/item/pizzabox/meat,
 /obj/effect/ai_node,
 /obj/structure/table/wood/fancy,
 /turf/open/floor/wood,
@@ -31460,7 +31472,7 @@ nwr
 nwr
 nwr
 nwr
-bnE
+nwr
 nwr
 nwr
 nwr
@@ -48424,7 +48436,7 @@ nwr
 tkp
 tkp
 dHm
-tkp
+bnE
 dqF
 cGc
 tje

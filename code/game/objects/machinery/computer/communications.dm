@@ -10,6 +10,7 @@
 #define STATE_ALERT_LEVEL 9
 #define STATE_CONFIRM_LEVEL 10
 #define STATE_RELATIONS 11
+#define STATE_LOANS 12
 
 //Note: Commented out procs are things I left alone and did not revise. Usually AI-related interactions.
 
@@ -110,6 +111,17 @@
 			"name" = GLOB.faction_to_acronym[other_faction] || other_faction,
 			"relation" = get_faction_relation(faction, other_faction), // directional IFF
 		))
+
+	data["loanTargets"] = list()
+	for(var/other_faction in loanable_factions(faction))
+		data["loanTargets"] += list(list(
+			"faction" = other_faction,
+			"name" = GLOB.faction_to_acronym[other_faction] || other_faction,
+		))
+	data["loans"] = loan_ui_entries(faction)
+	var/datum/money_account/command_fund = GLOB.command_funds[faction]
+	data["commandBalance"] = command_fund ? round(command_fund.money, 0.01) : 0
+	data["loanTerms"] = faction_loan_terms()
 
 	return data
 
@@ -441,6 +453,41 @@
 			state = STATE_RELATIONS
 			return TRUE
 
+		if("loans")
+			state = STATE_LOANS
+			return TRUE
+
+		if("requestloan")
+			if(authenticated != 2)
+				return TRUE
+			var/target_faction = params["target"]
+			var/amount = round(text2num(params["amount"]), 0.01)
+			var/datum/faction_loan/loan = request_faction_loan(faction, target_faction, amount, user?.real_name)
+			if(!loan)
+				to_chat(user, span_warning("Loan request failed. Check the amount, active loans, and both factions' command funds."))
+			else
+				to_chat(user, span_info("Loan #[loan.id] requested from [target_faction]. Awaiting their approval."))
+			state = STATE_LOANS
+			return TRUE
+
+		if("acceptloan")
+			if(authenticated != 2)
+				return TRUE
+			var/datum/faction_loan/loan = get_faction_loan(params["id"])
+			if(!accept_faction_loan(loan, faction, user?.real_name))
+				to_chat(user, span_warning("Unable to accept that loan request."))
+			state = STATE_LOANS
+			return TRUE
+
+		if("denyloan")
+			if(authenticated != 2)
+				return TRUE
+			var/datum/faction_loan/loan = get_faction_loan(params["id"])
+			if(!deny_faction_loan(loan, faction, user?.real_name))
+				to_chat(user, span_warning("Unable to deny that loan request."))
+			state = STATE_LOANS
+			return TRUE
+
 		if("setrelation")
 			if(authenticated != 2)
 				return TRUE
@@ -542,3 +589,4 @@
 #undef STATE_ALERT_LEVEL
 #undef STATE_CONFIRM_LEVEL
 #undef STATE_RELATIONS
+#undef STATE_LOANS

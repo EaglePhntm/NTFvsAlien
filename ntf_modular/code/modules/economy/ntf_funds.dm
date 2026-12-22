@@ -20,6 +20,9 @@
 			GLOB.department_funds[faction] = departments
 
 		for(var/department in GLOB.department_names)
+			if(department == "Command" || department == COMMAND_FUND_KEY)
+				departments[department] = command_fund
+				continue
 			var/datum/money_account/fund = departments[department]
 			if(!fund)
 				fund = create_account("[faction] [department] Fund", DEPARTMENT_STARTING_FUNDS)
@@ -27,11 +30,15 @@
 				departments[department] = fund
 			register_faction_account(fund, faction, department)
 
+	initialize_operational_budgets()
+
 
 /proc/get_command_fund(faction)
 	return GLOB.command_funds[faction]
 
 /proc/get_department_fund(faction, department)
+	if(!department || department == "Command" || department == COMMAND_FUND_KEY)
+		return get_command_fund(faction)
 	var/list/datum/money_account/departments = GLOB.department_funds[faction]
 	if(!departments)
 		return null
@@ -133,7 +140,7 @@
 	return TRUE
 
 /proc/fine_faction_account(datum/money_account/account, amount, reason, actor)
-	if(!account)
+	if(!account || is_operational_budget_account(account))
 		return FALSE
 	var/faction = faction_of_account(account)
 	var/datum/money_account/treasury = get_command_fund(faction)
@@ -188,10 +195,10 @@
 		set_department_head_role(roles, "/datum/job/terragov/medical/researcher", "Research")
 		set_department_head_role(roles, "/datum/job/terragov/requisitions/officer", "Requisitions")
 		set_department_head_role(roles, "/datum/job/som/requisitions/officer", "Requisitions")
-		set_department_head_role(roles, "/datum/job/terragov/command/staffofficer", "Service")
-		set_department_head_role(roles, "/datum/job/som/command/staffofficer", "Service")
-		set_department_head_role(roles, "/datum/job/icc/department_head", "Service")
-		set_department_head_role(roles, "/datum/job/clf/messiah", "Service")
+		set_department_head_role(roles, "/datum/job/terragov/command/staffofficer", "Command")
+		set_department_head_role(roles, "/datum/job/som/command/staffofficer", "Command")
+		set_department_head_role(roles, "/datum/job/icc/department_head", "Command")
+		set_department_head_role(roles, "/datum/job/clf/messiah", "Command")
 		set_department_head_role(roles, "/datum/job/clf/mo", "Medical")
 		set_department_head_role(roles, "/datum/job/som/command/chiefmp", "Security")
 		set_department_head_role(roles, "/datum/job/terragov/engineering/chief", "Requisitions")
@@ -299,8 +306,12 @@
 
 	var/job_path = "[J.type]"
 
+	// Command leadership and liaisons.
+	if(findtext(job_path, "/command/") || findtext(job_path, "/captain") || findtext(job_path, "/commander") || findtext(job_path, "/admiral") || findtext(job_path, "/executive") || findtext(job_path, "/fieldcommander") || findtext(job_path, "/staff_officer") || findtext(job_path, "/staffofficer") || findtext(job_path, "/liaison") || findtext(job_path, "corporate_liaison"))
+		return "Command"
+
 	// Medical
-	if(findtext(job_path, "/medical/") || findtext(job_path, "/medic") || findtext(job_path, "/corpsman") || findtext(job_path, "/researcher"))
+	if(findtext(job_path, "/medical/") || findtext(job_path, "/medic") || findtext(job_path, "/corpsman") || findtext(job_path, "/researcher") || findtext(job_path, "chief_medical"))
 		return "Medical"
 
 	// Research (kept separate; medical jobs above already caught medics/corpsmen)
@@ -319,15 +330,68 @@
 	if(findtext(job_path, "/pilot") || findtext(job_path, "/transport") || findtext(job_path, "/mech") || findtext(job_path, "/assault_crew") || findtext(job_path, "/vehicle") || findtext(job_path, "/squad/smartgunner") || findtext(job_path, "/squad/specialist"))
 		return "Auxiliary"
 
-	// Service / command / general ship support / civilians
-	if(findtext(job_path, "/civilian") || findtext(job_path, "/survivor") || findtext(job_path, "/colonist") || findtext(job_path, "/staff_officer") || findtext(job_path, "/captain") || findtext(job_path, "/executive") || findtext(job_path, "/fieldcommander") || findtext(job_path, "/synthetic") || findtext(job_path, "/silicon") || findtext(job_path, "/liaison") || findtext(job_path, "/chaplain") || findtext(job_path, "chief_medical") || findtext(job_path, "corporate_liaison"))
+	// Service / general ship support / civilians / synthetics
+	if(findtext(job_path, "/civilian") || findtext(job_path, "/survivor") || findtext(job_path, "/colonist") || findtext(job_path, "/synthetic") || findtext(job_path, "/silicon") || findtext(job_path, "/chaplain"))
 		return "Service"
 
-	// Combat engineers and squad line roles fall under service/ops support unless clearly auxiliary.
+	// Combat engineers and squad line roles fall under auxiliary/line support unless clearly command/service/medical.
 	if(findtext(job_path, "/engineer") || findtext(job_path, "/squad/") || findtext(job_path, "/marine") || findtext(job_path, "/som/") || findtext(job_path, "/vsd/") || findtext(job_path, "/clf/") || findtext(job_path, "/pmc/") || findtext(job_path, "/icc/"))
 		return "Auxiliary"
 
 	return "Service"
+
+/proc/faction_staffed_wage_cycle_total(faction)
+	var/total = 0
+	for(var/mob/living/carbon/human/H as anything in GLOB.alive_human_list)
+		if(H.stat == DEAD)
+			continue
+		if(human_wage_faction(H) != faction)
+			continue
+		if(!job_in_active_gamemode(H.job))
+			continue
+		total += get_job_wage(H.job)
+	return round(total, 0.01)
+
+/proc/faction_staffed_wage_department_totals(faction)
+	var/list/totals = list()
+	for(var/mob/living/carbon/human/H as anything in GLOB.alive_human_list)
+		if(H.stat == DEAD)
+			continue
+		if(human_wage_faction(H) != faction)
+			continue
+		if(!job_in_active_gamemode(H.job))
+			continue
+		var/department = department_for_job(H.job)
+		totals[department] = (totals[department] || 0) + get_job_wage(H.job)
+	return totals
+
+/proc/fund_runway_text(balance, burn_per_cycle)
+	balance = round(balance, 0.01)
+	burn_per_cycle = round(burn_per_cycle, 0.01)
+	if(burn_per_cycle <= 0)
+		return "No automatic drain detected; balance should hold steady without manual spending."
+	var/cycles = balance / burn_per_cycle
+	var/minutes = cycles * (WAGE_PAY_INTERVAL / (1 MINUTES))
+	if(minutes < 60)
+		return "At this rate, funds run out in about [round(minutes)] minute\s (~[round(cycles, 0.1)] cycles)."
+	var/hours = minutes / 60
+	if(hours < 48)
+		return "At this rate, funds run out in about [round(hours, 0.1)] hour\s (~[round(cycles, 0.1)] cycles)."
+	return "At this rate, funds run out in about [round(hours / 24, 0.1)] day\s (~[round(cycles, 0.1)] cycles)."
+
+/proc/fund_trend_text(balance, net_per_cycle, cap = null)
+	net_per_cycle = round(net_per_cycle, 0.01)
+	if(net_per_cycle == 0)
+		return "Net change is flat at the current rate."
+	if(net_per_cycle < 0)
+		return fund_runway_text(balance, -net_per_cycle)
+	if(!isnull(cap) && balance >= cap)
+		return "Already at cap ([round(cap, 0.01)]c)."
+	if(!isnull(cap) && cap > balance)
+		var/cycles = (cap - balance) / net_per_cycle
+		var/hours = cycles * (WAGE_PAY_INTERVAL / (1 HOURS))
+		return "At this rate, balance rises by [net_per_cycle]c per cycle and reaches cap in about [round(hours, 0.1)] hour\s."
+	return "At this rate, balance rises by [net_per_cycle]c per cycle."
 
 /proc/pay_wage(mob/living/carbon/human/H)
 	var/datum/job/J = H.job
@@ -352,7 +416,10 @@
 		return FALSE
 
 	var/purpose = "Automatic wage - [job_display_name(J)]"
-	return transfer_between_accounts(source, payee, wage, purpose, "NTF PAYROLL")
+	if(!transfer_between_accounts(source, payee, wage, purpose, "NTF PAYROLL"))
+		return FALSE
+	record_faction_payroll(faction, wage)
+	return TRUE
 
 // Requisitions money bridge. ASRS uses this instead of supply points.
 /proc/get_requisitions_budget(faction)
@@ -366,15 +433,19 @@
 		return 0
 	amount = round(amount, 0.01)
 	if(amount > 0)
-		deposit_to_account(account, amount, "ASRS", reason, source_terminal)
+		if(!deposit_to_account(account, amount, "ASRS", reason, source_terminal))
+			return 0
+		record_faction_gain(faction, amount, reason)
 		supply_points_sync(faction)
 		return amount
 
-	// Negative amount means spend.
+	// Negative amount means spend (including recloning costs).
 	var/spend = abs(amount)
 	if(account.money < spend)
 		return 0
-	withdraw_from_account(account, spend, "ASRS", reason, source_terminal)
+	if(!withdraw_from_account(account, spend, "ASRS", reason, source_terminal))
+		return 0
+	record_faction_spend(faction, spend, reason)
 	supply_points_sync(faction)
 	return -spend
 
@@ -388,7 +459,7 @@
 	var/new_amount = max(0, round(amount, 0.01))
 	var/change = new_amount - account.money
 	account.money = new_amount
-	log_transaction(account, "ASRS", "Budget set to $[new_amount]", change, "ASRS")
+	log_transaction(account, "ASRS", "Budget set to [new_amount]c", change, "ASRS")
 	supply_points_sync(faction)
 	return new_amount
 

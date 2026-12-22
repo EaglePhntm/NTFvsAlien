@@ -77,7 +77,7 @@
 		if(GLOB.faction_account_ownership[key] != faction || (key in accounts))
 			continue
 		var/datum/money_account/account = get_account(text2num(key))
-		if(account)
+		if(account && !is_operational_budget_account(account))
 			accounts[key] = list(account, GLOB.faction_account_labels[key] || "Account")
 
 	return accounts
@@ -135,6 +135,15 @@
 		sheet.info = "<b>Faction Fund Credentials</b><br>[credentials]<br><br>Command use only. Keep this with your command equipment."
 		sheet.update_icon()
 		give_bank_item(H, sheet)
+
+	if(is_liaison_job(J))
+		var/datum/money_account/budget = get_operational_budget(faction)
+		if(budget)
+			var/obj/item/card/id/fund/budget_card = create_operational_budget_card(H, faction)
+			if(budget_card)
+				give_bank_item(H, budget_card)
+			memory += "<b>[faction] [OPERATIONAL_BUDGET_KEY]</b>: account #[budget.account_number], PIN [budget.remote_access_pin]"
+			memory += "Use the liaison office terminal to manage the operational budget, wage-cycle transfers, and bonuses."
 
 	if(length(memory) && mind)
 		mind.store_memory(memory.Join("<br>"))

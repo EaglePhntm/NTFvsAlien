@@ -26,69 +26,62 @@
 	initialize_funds()
 	var/list/accounts = collect_faction_accounts(faction)
 
-	var/dat = "<b>Faction Bank Control - [faction]</b><br>"
-	dat += "Only [faction] accounts are shown. Suspended accounts cannot be used at ATMs or EFTPOS.<br>"
-	dat += "Fines are transferred to the faction [COMMAND_FUND_KEY].<br><hr>"
+	var/dat = bank_ui_style()
+	dat += "<div class='bank-header'><h2>Faction Bank Control - [faction]</h2>"
+	dat += "<div class='bank-sub'>Only [faction] accounts are shown. Suspended accounts cannot be used at ATMs or EFTPOS. Fines transfer to the faction [COMMAND_FUND_KEY].</div></div>"
 
 	for(var/key in accounts)
 		var/list/info = accounts[key]
 		var/datum/money_account/account = info[1]
 		var/label = info[2]
-		var/status = account.suspended ? "<span style='color:red'>SECURED</span>" : "<span style='color:green'>ACTIVE</span>"
+		var/status = account.suspended ? "<span class='bank-pill bank-pill-locked'>SECURED</span>" : "<span class='bank-pill bank-pill-active'>ACTIVE</span>"
 
-		dat += "<b>[label]</b><br>"
-		dat += "Account #[account.account_number] | Balance $[round(account.money, 0.01)] | PIN [account.remote_access_pin] | Status: [status]<br>"
-
-		dat += "<form name='bank_rotate' action='?src=[text_ref(owner)]' method='get'>"
-		dat += "<input type='hidden' name='src' value='\ref[owner]'>"
-		dat += "<input type='hidden' name='bank_action' value='rotate'>"
-		dat += "<input type='hidden' name='target' value='[key]'>"
-		dat += "<input type='submit' value='Rotate PIN'>"
-		dat += "</form>"
-
-		dat += "<form name='bank_lock' action='?src=[text_ref(owner)]' method='get'>"
-		dat += "<input type='hidden' name='src' value='\ref[owner]'>"
-		dat += "<input type='hidden' name='bank_action' value='[account.suspended ? "activate" : "suspend"]'>"
-		dat += "<input type='hidden' name='target' value='[key]'>"
-		dat += "<input type='submit' value='[account.suspended ? "Reactivate" : "Secure account"]'>"
-		dat += "</form>"
-
-		if(label == COMMAND_FUND_KEY || (label in GLOB.department_names))
-			dat += "<form name='bank_reissue' action='?src=[text_ref(owner)]' method='get'>"
-			dat += "<input type='hidden' name='src' value='\ref[owner]'>"
-			dat += "<input type='hidden' name='bank_action' value='reissue'>"
-			dat += "<input type='hidden' name='target' value='[key]'>"
-			dat += "<input type='submit' value='Rotate PIN and reissue card'>"
-			dat += "</form>"
+		dat += "<div class='bank-card'><h3>[label]</h3>"
+		dat += "<div class='bank-row'><span class='bank-label'>Account number</span><span>#[account.account_number]</span>"
+		dat += "<span class='bank-label'>PIN</span><span class='bank-accent'>[account.remote_access_pin]</span>"
+		dat += "<span class='bank-label'>Status</span>[status]</div>"
+		dat += "<div class='bank-row'><span class='bank-label'>Balance</span><span class='bank-balance'>$[round(account.money, 0.01)]</span></div>"
 
 		dat += "<form name='bank_fine' action='?src=[text_ref(owner)]' method='get'>"
-		dat += "<input type='hidden' name='src' value='\ref[owner]'>"
-		dat += "<input type='hidden' name='bank_action' value='fine'>"
-		dat += "<input type='hidden' name='target' value='[key]'>"
-		dat += "Fine: $<input type='text' name='amount' value='100' style='width:80px; background-color:white;'>"
-		dat += " Reason: <input type='text' name='reason' value='Infraction' style='width:200px; background-color:white;'>"
-		dat += "<input type='submit' value='Issue fine'>"
-		dat += "</form><hr>"
+		dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='fine'><input type='hidden' name='target' value='[key]'>"
+		dat += "<div class='bank-row'><span class='bank-label'>Issue fine</span>$<input class='bank-input bank-input-sm' type='text' name='amount' value='100'>"
+		dat += "Reason: <input class='bank-input' type='text' name='reason' value='Infraction'>"
+		dat += "<input class='bank-btn bank-btn-bad' type='submit' value='Issue fine'></div></form>"
+
+		dat += "<div class='bank-actions'>"
+		dat += "<form name='bank_rotate' action='?src=[text_ref(owner)]' method='get'>"
+		dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='rotate'><input type='hidden' name='target' value='[key]'>"
+		dat += "<input class='bank-btn' type='submit' value='Rotate PIN'>"
+		dat += "</form>"
+		dat += "<form name='bank_lock' action='?src=[text_ref(owner)]' method='get'>"
+		dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='[account.suspended ? "activate" : "suspend"]'><input type='hidden' name='target' value='[key]'>"
+		dat += "<input class='bank-btn [account.suspended ? "bank-btn-good" : "bank-btn-bad"]' type='submit' value='[account.suspended ? "Reactivate" : "Secure account"]'>"
+		dat += "</form>"
+		if(label == COMMAND_FUND_KEY || (label in GLOB.department_names))
+			dat += "<form name='bank_reissue' action='?src=[text_ref(owner)]' method='get'>"
+			dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='reissue'><input type='hidden' name='target' value='[key]'>"
+			dat += "<input class='bank-btn' type='submit' value='Rotate PIN and reissue card'>"
+			dat += "</form>"
+		dat += "</div></div>"
 
 	var/obj/item/card/id/inserted = bank_console_inserted_id(owner)
-	dat += "<b>Inserted ID</b><br>"
+	dat += "<div class='bank-card'><h3>Inserted ID</h3>"
 	if(inserted)
 		var/datum/money_account/inserted_account = inserted.associated_account_number ? get_account(inserted.associated_account_number) : null
-		dat += "Card: [inserted.registered_name || inserted.name] (#[inserted.associated_account_number || "none"]) "
-		dat += "<a href='byond://?src=[text_ref(owner)];bank_action=eject'>Eject</a><br>"
+		dat += "<div class='bank-row'><span class='bank-label'>Card</span><span>[inserted.registered_name || inserted.name] (#[inserted.associated_account_number || "none"])</span>"
+		dat += "<a class='bank-btn bank-btn-bad' href='byond://?src=[text_ref(owner)];bank_action=eject'>Eject</a></div>"
 		if(inserted_account && faction_of_account(inserted_account) == faction)
-			dat += "This card already has a [faction] bank account (account #[inserted_account.account_number], PIN [inserted_account.remote_access_pin]).<br>"
+			dat += "<div class='bank-muted'>This card already has a [faction] bank account (account #[inserted_account.account_number], PIN [inserted_account.remote_access_pin]).</div>"
 		else
 			dat += "<form name='bank_create' action='?src=[text_ref(owner)]' method='get'>"
-			dat += "<input type='hidden' name='src' value='\ref[owner]'>"
-			dat += "<input type='hidden' name='bank_action' value='create'>"
-			dat += "Starting balance: $<input type='text' name='starting_amount' value='0' style='width:100px; background-color:white;'>"
-			dat += "<input type='submit' value='Create and link bank account'>"
-			dat += "</form>"
+			dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='create'>"
+			dat += "<div class='bank-row'><span class='bank-label'>Starting balance</span>$<input class='bank-input bank-input-sm' type='text' name='starting_amount' value='0'>"
+			dat += "<input class='bank-btn bank-btn-good' type='submit' value='Create and link account'></div></form>"
 	else
-		dat += "Insert an ID card to create and link a new bank account.<br>"
+		dat += "<div class='bank-muted'>Insert an ID card to create and link a new bank account.</div>"
+	dat += "</div></div>"
 
-	var/datum/browser/popup = new(user, "faction_bank", "<div align='center'>Faction Bank Control</div>", 820, 800)
+	var/datum/browser/popup = new(user, "faction_bank", "<div align='center'>Faction Bank Control</div>", 920, 820)
 	popup.set_content(dat)
 	popup.open()
 
@@ -121,12 +114,21 @@
 			owner.interact(user)
 			return TRUE
 
+		var/start = max(0, round(text2num(href_list["starting_amount"]), 0.01))
+		var/datum/money_account/command_fund = get_command_fund(faction)
+		if(!command_fund || command_fund.money < start)
+			to_chat(user, span_warning("Insufficient funds in the [COMMAND_FUND_KEY] to create this account with a $[start] balance."))
+			owner.interact(user)
+			return TRUE
+
 		var/owner_name = inserted.registered_name || user?.real_name || "Unknown"
-		var/datum/money_account/account = create_account(owner_name, max(0, round(text2num(href_list["starting_amount"]), 0.01)))
+		var/datum/money_account/account = create_account(owner_name, start)
 		account.security_level = 1
+		command_fund.money -= start
+		log_transaction(command_fund, owner_name, "Account creation [account.account_number]", -start, "BANK CONTROL")
 		register_faction_account(account, faction, "Personal - [owner_name]")
 		inserted.associated_account_number = account.account_number
-		to_chat(user, span_info("Created account #[account.account_number] for [owner_name]. PIN: [account.remote_access_pin]."))
+		to_chat(user, span_info("Created account #[account.account_number] for [owner_name] with $[start]. PIN: [account.remote_access_pin]."))
 		log_account_action(account, user?.real_name, "Account created and linked to ID")
 		owner.interact(user)
 		return TRUE
@@ -140,7 +142,7 @@
 
 	var/target_key = account_key(url_decode(href_list["target"]))
 	var/datum/money_account/account = get_account(text2num(target_key))
-	if(!account || faction_of_account(account) != faction)
+	if(!account || faction_of_account(account) != faction || is_operational_budget_account(account))
 		to_chat(user, span_warning("That account is not one of your faction's accounts."))
 		return TRUE
 
@@ -232,6 +234,7 @@
 		user.put_in_hands(inserted_card)
 	to_chat(user, span_info("You remove [inserted_card] from [src]."))
 	inserted_card = null
+	owner.interact(user)
 	return TRUE
 
 /obj/machinery/computer/faction_bank/verb/eject_card()

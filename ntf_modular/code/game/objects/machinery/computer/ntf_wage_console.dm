@@ -36,35 +36,56 @@
 	var/label = remap_wage_faction_text(faction)
 	var/enabled = wages_enabled_for_faction(faction)
 
-	var/dat = "<b>Automatic Wage Configuration - [label]</b><br>"
-	dat += "Payroll status: <b>[enabled ? "ENABLED" : "DISABLED"]</b> "
-	dat += "<a href='byond://?src=[text_ref(owner)];wage_action=toggle'>[enabled ? "Disable" : "Enable"] [label] wages</a><br>"
-	dat += "<a href='byond://?src=[text_ref(owner)];wage_action=revoke_all'>Revoke [label] wages</a> | "
-	dat += "<a href='byond://?src=[text_ref(owner)];wage_action=restore_defaults'>Restore [label] defaults</a><br>"
-	dat += "Only your faction's roles in the current gamemode are shown. Faction funds remain separate.<br><hr>"
-
+	var/status_class = enabled ? "bank-pill-active" : "bank-pill-locked"
 	var/list/jobs = wage_console_jobs(faction)
+	var/list/department_totals = faction_staffed_wage_department_totals(faction)
+	var/cycle_total = faction_staffed_wage_cycle_total(faction)
 
-	dat += "Set a role's wage to <b>0</b> to revoke it entirely. Values are dollars per [WAGE_PAY_INTERVAL / (1 MINUTES)] minutes.<br>"
+	var/dat = bank_ui_style()
+	dat += "<div class='bank-header'><h2>Automatic Wage Configuration - [label]</h2>"
+	dat += "<div class='bank-sub'>Only your faction's roles in the current gamemode are shown. Faction funds remain separate.</div></div>"
+
+	dat += "<div class='bank-card'><h3>Payroll controls</h3>"
+	dat += "<div class='bank-row'><span class='bank-label'>Payroll status</span><span class='bank-pill [status_class]'>[enabled ? "ENABLED" : "DISABLED"]</span></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Projected payroll / cycle</span><span class='bank-balance'>$[cycle_total]</span><span class='bank-muted'>(current live staffed roles)</span></div>"
+	dat += "<div class='bank-nav'>"
+	dat += "<a class='bank-btn [enabled ? "bank-btn-bad" : "bank-btn-good"]' href='byond://?src=[text_ref(owner)];wage_action=toggle'>[enabled ? "Disable" : "Enable"] [label] wages</a>"
+	dat += "<a class='bank-btn bank-btn-bad' href='byond://?src=[text_ref(owner)];wage_action=revoke_all'>Revoke all wages</a>"
+	dat += "<a class='bank-btn bank-btn-good' href='byond://?src=[text_ref(owner)];wage_action=restore_defaults'>Restore defaults</a>"
+	dat += "</div>"
+	dat += "<div class='bank-muted'>Set a role's wage to 0 to revoke it entirely. Values are dollars per [WAGE_PAY_INTERVAL / (1 MINUTES)] minutes. Changes are announced to your faction.</div></div>"
+
+	dat += "<div class='bank-card'><h3>Department payroll forecast</h3>"
+	dat += "<table class='bank-table'><tr><th>Department</th><th>Staffed wage/cycle</th><th>Fund balance</th><th>Forecast</th></tr>"
+	for(var/department in GLOB.department_names)
+		var/datum/money_account/fund = get_department_fund(faction, department)
+		var/burn = round(department_totals[department] || 0, 0.01)
+		var/balance = fund ? round(fund.money, 0.01) : 0
+		dat += "<tr><td>[department]</td><td>$[burn]</td><td>$[balance]</td><td>[fund_runway_text(balance, burn)]</td></tr>"
+	var/datum/money_account/command_fund = get_command_fund(faction)
+	var/command_balance = command_fund ? round(command_fund.money, 0.01) : 0
+	dat += "<tr><td>[COMMAND_FUND_KEY] (fallback)</td><td>-</td><td>$[command_balance]</td><td class='bank-muted'>Used only when a department fund cannot cover a wage.</td></tr>"
+	dat += "</table></div>"
+
+	dat += "<div class='bank-card'><h3>Role wages</h3>"
 	dat += "<form name='wages' action='?src=[text_ref(owner)]' method='get'>"
-	dat += "<input type='hidden' name='src' value='\ref[owner]'>"
-	dat += "<input type='hidden' name='wage_action' value='save'>"
-	dat += "<table border='1' style='width:100%'>"
-	dat += "<tr><th>Role</th><th>Faction</th><th>Department Fund</th><th>Wage</th></tr>"
+	dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='wage_action' value='save'>"
+	dat += "<table class='bank-table'><tr><th>Role</th><th>Faction</th><th>Department Fund</th><th>Wage</th></tr>"
 
 	for(var/datum/job/J in jobs)
+		var/wage = get_job_wage(J)
 		dat += "<tr>"
 		dat += "<td>[job_display_name(J)]</td>"
 		dat += "<td>[remap_wage_faction_text(job_faction(J))]</td>"
 		dat += "<td>[department_for_job(J)]</td>"
-		dat += "<td><input type='text' name='wage_[text_ref(J)]' value='[get_job_wage(J)]' style='width:80px; background-color:white;'></td>"
+		dat += "<td><input class='bank-input bank-input-sm' type='text' name='wage_[text_ref(J)]' value='[wage]'></td>"
 		dat += "</tr>"
 
-	dat += "</table><br>"
-	dat += "<input type='submit' value='Save wages'>"
-	dat += "</form>"
+	dat += "</table>"
+	dat += "<div class='bank-row'><input class='bank-btn bank-btn-good' type='submit' value='Save wages'></div>"
+	dat += "</form></div></div>"
 
-	var/datum/browser/popup = new(user, "wages", "<div align='center'>Faction Wage Console</div>", 820, 700)
+	var/datum/browser/popup = new(user, "wages", "<div align='center'>Faction Wage Console</div>", 900, 760)
 	popup.set_content(dat)
 	popup.open()
 

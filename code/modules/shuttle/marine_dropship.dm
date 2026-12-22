@@ -983,7 +983,7 @@
 	desc = "The flight controls for the 'Normandy' Dropship. Named after a department in France, noteworthy for the famous naval invasion of Normandy on the 6th of June 1944, a bloody but decisive victory in World War II and the campaign for the Liberation of France."
 	icon_state = "dropship_console2"
 	screen_overlay = "dropship_console2_emissive"
-	possible_destinations = "lz1;lz2;alamo;normandy"
+	possible_destinations = "lz1;lz2;alamo;normandy;spacestation1"
 
 /obj/machinery/door/poddoor/shutters/transit/afterShuttleMove(turf/oldT, list/movement_force, shuttle_dir, shuttle_preferred_direction, move_dir, rotation)
 	. = ..()
@@ -1714,7 +1714,7 @@
 	name = "\improper 'Normandy' dropship console"
 	desc = "The remote controls for the 'Normandy' Dropship. Named after a department in France, noteworthy for the famous naval invasion of Normandy on the 6th of June 1944, a bloody but decisive victory in World War II and the campaign for the Liberation of France."
 	shuttleId = SHUTTLE_NORMANDY
-	possible_destinations = "lz1;lz2;alamo;normandy"
+	possible_destinations = "lz1;lz2;alamo;normandy;spacestation1"
 
 /obj/machinery/computer/shuttle/shuttle_control/canterbury
 	name = "\improper 'Canterbury' shuttle console"

@@ -201,6 +201,7 @@
 	total_positions = 1
 	access = ALL_ACCESS
 	minimal_access = ALL_ACCESS
+	faction = FACTION_NANOTRASEN
 	outfit = /datum/outfit/job/civilian/liaison_archercorp
 	html_description = {"
 		<b>Difficulty</b>: Hard (varies)<br /><br />

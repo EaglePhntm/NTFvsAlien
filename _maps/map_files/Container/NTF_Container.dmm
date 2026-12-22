@@ -21535,11 +21535,6 @@
 	points = 10000
 	},
 /obj/structure/table/wood/fancy,
-/obj/item/spacecash/bundle{
-	worth = 5000000;
-	desc = "They are worth 5000000 dollars.";
-	icon_state = "spacecash500"
-	},
 /obj/item/reagent_containers/hypospray/autoinjector/spacedrugs,
 /obj/item/reagent_containers/hypospray/autoinjector/spacedrugs,
 /obj/structure/transmitter/desk{

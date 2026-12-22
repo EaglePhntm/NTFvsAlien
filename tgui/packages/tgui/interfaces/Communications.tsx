@@ -24,6 +24,7 @@ const SCREEN = {
   ALERT_LEVEL: 9,
   CONFIRM_LEVEL: 10,
   RELATIONS: 11,
+  LOANS: 12,
 };
 
 type RelationEntry = {
@@ -39,6 +40,26 @@ type MessageEntry = {
 };
 
 type AlertLevelEntry = {
+  name: string;
+};
+
+type LoanEntry = {
+  id: string;
+  role: string;
+  other: string;
+  principal: number;
+  balance: number;
+  status: string;
+  requester: string;
+  decided_by: string;
+  days_elapsed: number;
+  daily_principal: number;
+  interest_rate: number;
+  can_accept: boolean;
+};
+
+type LoanTarget = {
+  faction: string;
   name: string;
 };
 
@@ -72,6 +93,13 @@ type CommData = {
   statusMsg1: string;
   statusMsg2: string;
   relations: RelationEntry[];
+  loanTargets: LoanTarget[];
+  loans: LoanEntry[];
+  commandBalance: number;
+  loanTerms: {
+    principal_percent: number;
+    interest_percent: number;
+  };
 };
 
 type ActionFn = (action: string, params?: Record<string, unknown>) => void;
@@ -137,6 +165,14 @@ const MainMenu = ({ act, data }: { act: ActionFn; data: CommData }) => {
             disabled={!data.fullyAuthenticated}
           >
             Set faction IFF relations
+          </MenuButton>
+          <MenuButton
+            act={act}
+            action="loans"
+            icon="hand-holding-usd"
+            disabled={!data.fullyAuthenticated}
+          >
+            Inter-faction loans
           </MenuButton>
           <MenuButton
             act={act}
@@ -443,6 +479,118 @@ const Relations = ({ act, data }: { act: ActionFn; data: CommData }) => (
   </Section>
 );
 
+const Loans = ({ act, data }: { act: ActionFn; data: CommData }) => (
+  <Stack vertical>
+    <Section title="Inter-Faction Loans">
+      <Box mb={1} italic>
+        Repay {data.loanTerms?.principal_percent ?? 5}% of the original principal
+        plus {data.loanTerms?.interest_percent ?? 2}% interest on the remaining
+        balance every
+        in-game day, from the borrower&apos;s Command Fund to the lender&apos;s
+        Command Fund. One active loan per faction at a time.
+      </Box>
+      <LabeledList>
+        <LabeledList.Item label="Your Command Fund">
+          ${data.commandBalance}
+        </LabeledList.Item>
+      </LabeledList>
+      <Box mt={1} mb={0.5} bold>
+        Request a loan
+      </Box>
+      {(data.loanTargets || []).length ? (
+        <LabeledList>
+          <LabeledList.Item label="Lender">
+            <select
+              id="loan-target"
+              style={{ backgroundColor: 'white', color: 'black' }}
+            >
+              {(data.loanTargets || []).map((target) => (
+                <option key={target.faction} value={target.faction}>
+                  {target.name}
+                </option>
+              ))}
+            </select>
+          </LabeledList.Item>
+          <LabeledList.Item label="Amount">
+            <input
+              id="loan-amount"
+              type="number"
+              min={100}
+              max={100000}
+              defaultValue={5000}
+              style={{ backgroundColor: 'white', color: 'black' }}
+            />
+          </LabeledList.Item>
+        </LabeledList>
+      ) : (
+        <NoticeBox info>No eligible lender factions available.</NoticeBox>
+      )}
+      <Box mt={1}>
+        <Button
+          color="good"
+          icon="hand-holding-usd"
+          disabled={!(data.loanTargets || []).length || !data.fullyAuthenticated}
+          onClick={() =>
+            act('requestloan', {
+              target: (document.getElementById('loan-target') as HTMLSelectElement)
+                ?.value,
+              amount: (document.getElementById('loan-amount') as HTMLInputElement)
+                ?.value,
+            })
+          }
+        >
+          Send loan request
+        </Button>
+      </Box>
+    </Section>
+
+    <Section title="Loan Ledger">
+      {(data.loans || []).length ? (
+        <Flex direction="column">
+          {(data.loans || []).map((loan) => (
+            <Box key={loan.id} mb={1} className="section">
+              <b>
+                #{loan.id}: {loan.role} &rarr; {loan.other}
+              </b>
+              <Box>
+                Status: {loan.status} | Principal: ${loan.principal} | Balance: $
+                {loan.balance} | Daily principal: ${loan.daily_principal} | Interest:{' '}
+                {loan.interest_rate}% per day | Days paid: {loan.days_elapsed}
+              </Box>
+              <Box italic>
+                Requested by {loan.requester}
+                {loan.decided_by ? ` | Decided by ${loan.decided_by}` : ''}
+              </Box>
+              {!!loan.can_accept && data.fullyAuthenticated && (
+                <Flex>
+                  <Flex.Item mr={1}>
+                    <Button
+                      color="good"
+                      onClick={() => act('acceptloan', { id: loan.id })}
+                    >
+                      Accept
+                    </Button>
+                  </Flex.Item>
+                  <Flex.Item>
+                    <Button
+                      color="bad"
+                      onClick={() => act('denyloan', { id: loan.id })}
+                    >
+                      Deny
+                    </Button>
+                  </Flex.Item>
+                </Flex>
+              )}
+            </Box>
+          ))}
+        </Flex>
+      ) : (
+        <NoticeBox info>No loan requests or active loans.</NoticeBox>
+      )}
+    </Section>
+  </Stack>
+);
+
 export const Communications = (props) => {
   const { act, data } = useBackend<CommData>();
   const screen = data.screen ?? SCREEN.DEFAULT;
@@ -549,6 +697,7 @@ export const Communications = (props) => {
               />
             )}
             {screen === SCREEN.RELATIONS && <Relations act={act} data={data} />}
+            {screen === SCREEN.LOANS && <Loans act={act} data={data} />}
           </Stack.Item>
         </Stack>
       </Window.Content>

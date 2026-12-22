@@ -6,6 +6,8 @@
 	"disk_sets": {
 		"basic": 1
 	},
+	"map_owner": "Sons of Mars",
+	"map_owner_short": "SOM",
 	"quickbuilds": 1800,
 	"announce_text": "An automated distress signal has been received from Ninetails colony Kutjevo Refinery, known for botanical research, export, and raw materials processing and refinement. The [shipname] has been dispatched to investigate.",
 	"traits":[{

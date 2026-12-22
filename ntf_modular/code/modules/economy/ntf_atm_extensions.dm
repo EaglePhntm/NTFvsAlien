@@ -38,44 +38,47 @@
 /obj/machinery/atm/proc/extra_links()
 	if(view_screen != 0 || ticks_left_locked_down > 0 || !authenticated_account || authenticated_account.suspended)
 		return ""
-	var/dat = ""
-	dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=[FUND_TRANSFER]'>Transfer to faction fund</a><br>"
-	dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=[FUND_WITHDRAW]'>Withdraw from department fund</a><br>"
-	return dat
+	return "<a class='bank-btn bank-btn-good' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=[FUND_TRANSFER]'>Transfer to faction fund</a> \
+<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=[FUND_WITHDRAW]'>Withdraw from department fund</a>"
+
+/obj/machinery/atm/proc/atm_nav()
+	return "<div class='bank-nav'>\
+<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=0'>Account home</a>\
+<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=2'>Transfer</a>\
+<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=[FUND_TRANSFER]'>Faction deposit</a>\
+<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=[FUND_WITHDRAW]'>Department withdrawal</a>\
+<a class='bank-btn' href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=3'>Transaction log</a>\
+<a class='bank-btn bank-btn-bad' href='byond://?src=[text_ref(src)];choice=logout'>Log out</a>\
+</div>"
 
 /obj/machinery/atm/proc/fund_transfer_screen(mob/user)
-	var/dat = ""
-	dat += "<b>Transfer to faction fund</b><br>"
-	dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=0'>Back</a><br><br>"
-	dat += "<b>Account balance:</b> $[authenticated_account.money]<br>"
+	var/dat = atm_nav()
+	dat += "<div class='bank-card'><h3>Transfer to faction fund</h3>"
+	dat += "<div class='bank-row'><span class='bank-label'>Account balance</span><span class='bank-balance'>[round(authenticated_account.money, 0.01)]c</span></div>"
 	dat += "<form name='fund_transfer' action='?src=[text_ref(src)]' method='get'>"
-	dat += "<input type='hidden' name='src' value='\ref[src]'>"
-	dat += "<input type='hidden' name='choice' value='fund_transfer'>"
-	dat += "Faction: <select name='faction'>[faction_select_options()]</select><br>"
-	dat += "Fund: <select name='fund'>[fund_select_options(TRUE)]</select><br>"
-	dat += "Funds to transfer: <input type='text' name='funds_amount' value='' style='width:200px; background-color:white;'><br>"
-	dat += "Transaction purpose: <input type='text' name='purpose' value='Funds transfer' style='width:200px; background-color:white;'><br>"
-	dat += "<input type='submit' value='Transfer to fund'><br>"
-	dat += "</form>"
+	dat += "<input type='hidden' name='src' value='\ref[src]'><input type='hidden' name='choice' value='fund_transfer'>"
+	dat += "<div class='bank-row'><span class='bank-label'>Faction</span><select class='bank-select' name='faction'>[faction_select_options()]</select></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Fund</span><select class='bank-select' name='fund'>[fund_select_options(TRUE)]</select></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Amount</span><input class='bank-input' type='text' name='funds_amount' value='' placeholder='0.00'></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Purpose</span><input class='bank-input' type='text' name='purpose' value='Funds transfer'></div>"
+	dat += "<div class='bank-row'><span class='bank-label'></span><input class='bank-btn bank-btn-good' type='submit' value='Transfer to fund'></div>"
+	dat += "</form></div>"
 	return dat
 
 /obj/machinery/atm/proc/fund_withdraw_screen(mob/user)
 	var/obj/item/card/id/id_card = get_inserted_id(user)
-	var/dat = ""
-	dat += "<b>Withdraw from department fund</b><br>"
-	dat += "<A href='byond://?src=[text_ref(src)];choice=view_screen;view_screen=0'>Back</a><br><br>"
-	dat += "ID: [id_card ? id_card.name : "None"]<br>"
-	dat += "Requires an inserted/worn ID with matching department access.<br>"
-	dat += "Funds withdraw to your logged-in personal account.<br><br>"
+	var/dat = atm_nav()
+	dat += "<div class='bank-card'><h3>Withdraw from department fund</h3>"
+	dat += "<div class='bank-row'><span class='bank-label'>ID card</span><span class='bank-accent'>[id_card ? id_card.name : "None"]</span></div>"
+	dat += "<div class='bank-muted'>Requires an inserted or worn ID with matching department access. Funds move to your logged-in personal account.</div>"
 	dat += "<form name='fund_withdraw' action='?src=[text_ref(src)]' method='get'>"
-	dat += "<input type='hidden' name='src' value='\ref[src]'>"
-	dat += "<input type='hidden' name='choice' value='fund_withdraw'>"
-	dat += "Faction: <select name='faction'>[faction_select_options()]</select><br>"
-	dat += "Fund: <select name='fund'>[fund_select_options(TRUE)]</select><br>"
-	dat += "Amount: <input type='text' name='funds_amount' value='' style='width:200px; background-color:white;'><br>"
-	dat += "Purpose: <input type='text' name='purpose' value='Department withdrawal' style='width:200px; background-color:white;'><br>"
-	dat += "<input type='submit' value='Withdraw'><br>"
-	dat += "</form>"
+	dat += "<input type='hidden' name='src' value='\ref[src]'><input type='hidden' name='choice' value='fund_withdraw'>"
+	dat += "<div class='bank-row'><span class='bank-label'>Faction</span><select class='bank-select' name='faction'>[faction_select_options()]</select></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Fund</span><select class='bank-select' name='fund'>[fund_select_options(TRUE)]</select></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Amount</span><input class='bank-input' type='text' name='funds_amount' value='' placeholder='0.00'></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Purpose</span><input class='bank-input' type='text' name='purpose' value='Department withdrawal'></div>"
+	dat += "<div class='bank-row'><span class='bank-label'></span><input class='bank-btn bank-btn-good' type='submit' value='Withdraw'></div>"
+	dat += "</form></div>"
 	return dat
 
 /proc/atm_extra_links(obj/machinery/atm/atm)

@@ -28,7 +28,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "abH" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/medbay/morgue)
 "abK" = (
 /obj/structure/cable,
@@ -88,7 +88,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/staff)
 "aeH" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/security/cell)
 "aeN" = (
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
@@ -737,7 +737,7 @@
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/vsd/hall)
 "aRv" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/preparation)
 "aRN" = (
 /turf/open/floor/kutjevo,
@@ -976,7 +976,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "blg" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/upperladders)
 "blh" = (
@@ -1086,6 +1086,10 @@
 /obj/item/tool/pen/blue{
 	pixel_y = 6
 	},
+/obj/item/portable_vendor/corporate{
+	req_role = /datum/job/terragov/civilian/liaison_som;
+	name = "\improper Novamed Automated Storage Briefcase"
+	},
 /turf/open/floor/mainship/blue{
 	dir = 1
 	},
@@ -1102,7 +1106,7 @@
 /area/antag_ship/clf_base/facade/fakechapel)
 "bpz" = (
 /obj/structure/disposalpipe/segment,
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/bathroom)
 "bqA" = (
 /obj/effect/step_trigger/teleporter/random,
@@ -1332,7 +1336,7 @@
 /area/antag_ship/vsd/med)
 "bDf" = (
 /obj/structure/disposalpipe/segment,
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/bathroom)
 "bDk" = (
 /obj/structure/cable,
@@ -1373,7 +1377,7 @@
 	},
 /area/antag_ship/pmc_ntf/center/armory)
 "bEI" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/security)
 "bEL" = (
 /obj/structure/drop_pod_launcher,
@@ -1515,7 +1519,7 @@
 /turf/open/floor/plating,
 /area/antag_ship/icc/warehouse)
 "bMd" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/mech_bay)
 "bMo" = (
 /obj/machinery/optable,
@@ -1643,6 +1647,10 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/preparation)
+"bSS" = (
+/obj/structure/window/framed/kutjevo/reinforced/orange,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/engi)
 "bTE" = (
 /obj/structure/closet/secure_closet/staff_officer{
 	req_access = list(204)
@@ -1709,7 +1717,7 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
 "cbK" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/requisition)
 "ccd" = (
@@ -1893,7 +1901,7 @@
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander)
 "cnS" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/mess/officers)
 "cok" = (
 /obj/effect/turf_decal/siding/wood/end{
@@ -1942,7 +1950,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/upperladders)
 "csx" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/office/staff)
 "csS" = (
 /obj/machinery/vending/armor_supply/icc,
@@ -2407,9 +2415,12 @@
 /obj/effect/landmark/start/job/som/fieldcommander,
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander/field)
+"cVV" = (
+/turf/closed/wall/kutjevo,
+/area/antag_ship/som/cryobay)
 "cWc" = (
 /obj/structure/curtain/open/black,
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/staff)
 "cXd" = (
@@ -2470,6 +2481,10 @@
 /obj/machinery/vending/som/uniform_supply,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/cryobay)
+"ddY" = (
+/obj/structure/window/framed/mainship/white/toughened,
+/turf/open/floor/mainship/office,
+/area/antag_ship)
 "deX" = (
 /turf/open/floor/mainship_hull/dir{
 	dir = 1
@@ -2615,6 +2630,10 @@
 "dlC" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
 /area/space)
+"dlP" = (
+/obj/structure/window/framed/mainship/white/toughened,
+/turf/open/floor/mainship/sterile/plain,
+/area/antag_ship)
 "dlT" = (
 /obj/structure/bed/chair/pew{
 	dir = 4
@@ -2724,7 +2743,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/officers)
 "dsN" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/bathroom/lower)
 "dsP" = (
 /obj/effect/turf_decal/siding/wideplating_new/light{
@@ -2752,7 +2771,7 @@
 /area/antag_ship/som/upperladders)
 "dvd" = (
 /obj/structure/disposalpipe/segment,
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/engi)
 "dvW" = (
 /obj/machinery/light/mainship{
@@ -2966,7 +2985,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security/cell)
 "dSG" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/security/chief)
 "dSI" = (
@@ -2977,9 +2996,8 @@
 /turf/open/floor/prison/blackfloor,
 /area/antag_ship/vsd/bridge)
 "dTT" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
-/turf/open/floor/plating,
-/area/antag_ship/som/requisition)
+/turf/closed/wall/kutjevo,
+/area/antag_ship/som/engi)
 "dUp" = (
 /turf/open/urban/street/sidewalk{
 	dir = 8
@@ -3073,7 +3091,7 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
 "dZt" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/office/commander/field)
 "dZw" = (
@@ -3503,7 +3521,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/hangar)
 "evc" = (
 /obj/structure/flora/pottedplant,
@@ -3690,7 +3708,7 @@
 /turf/closed/wall/r_wall/prison_unmeltable,
 /area/antag_ship)
 "eLs" = (
-/obj/structure/window/framed/mainship/hull,
+/obj/structure/window/framed/mainship/white/toughened/hull,
 /turf/open/floor/mainship/sterile/plain,
 /area/antag_ship)
 "eNs" = (
@@ -3782,6 +3800,7 @@
 /area/antag_ship/som/preparation)
 "eRM" = (
 /obj/structure/table/reinforced,
+/obj/machinery/computer/faction_bank,
 /turf/open/floor/mainship/blue{
 	dir = 5
 	},
@@ -4471,7 +4490,7 @@
 	},
 /area/antag_ship/som/bridge)
 "fTc" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/bridge)
 "fTH" = (
@@ -4681,7 +4700,8 @@
 /turf/open/floor/mainship/sterile/plain,
 /area/antag_ship/pmc_ntf/aft/engiroom/port)
 "gfD" = (
-/turf/closed/wall/mainship/gray/outer,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
+/turf/open/floor/plating,
 /area/antag_ship/som/requisition)
 "gfM" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -4851,7 +4871,7 @@
 /turf/open/floor/wood,
 /area/antag_ship/som/office/staff)
 "gtp" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/mech_bay)
 "gtu" = (
 /turf/open/floor/urban/carpet/carpetblack,
@@ -4968,12 +4988,19 @@
 /area/antag_ship/som/bridge)
 "gDN" = (
 /obj/structure/table/reinforced,
+/obj/machinery/computer/liaison_office{
+	dir = 4;
+	pixel_y = 14
+	},
+/obj/machinery/computer/faction_wages{
+	dir = 4
+	},
 /turf/open/floor/mainship/blue{
 	dir = 4
 	},
 /area/antag_ship/som/bridge)
 "gDT" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/bathroom)
 "gDW" = (
 /obj/structure/cable,
@@ -5182,7 +5209,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
 "gTF" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/office/commander)
 "gTR" = (
@@ -5354,6 +5381,12 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/mess)
+"heV" = (
+/obj/structure/bed/chair/comfy{
+	dir = 4
+	},
+/turf/open/floor/mainship/floor,
+/area/antag_ship/som/bridge)
 "hfA" = (
 /obj/machinery/light{
 	dir = 8
@@ -5565,7 +5598,7 @@
 /turf/open/floor/plating/heatinggrate,
 /area/antag_ship/icc/generator_room)
 "hrn" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/bathroom/lower)
 "hrG" = (
 /obj/structure/table/mainship{
@@ -5712,11 +5745,11 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "hFJ" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/security/cell)
 "hGf" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/barracks)
 "hGE" = (
 /obj/machinery/light/mainship{
@@ -7061,7 +7094,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base/facade/entryway)
 "juk" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/medbay)
 "jup" = (
 /turf/open/floor/kutjevo/colors/orange/edge,
@@ -7386,7 +7419,7 @@
 	},
 /area/antag_ship/clf_base/real/medbay)
 "jQV" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/security/cell)
 "jRT" = (
 /obj/structure/cable,
@@ -7759,7 +7792,7 @@
 	},
 /area/antag_ship/clf_base/real/reedroom)
 "kvO" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/upperladders)
 "kxq" = (
 /obj/structure/ladder,
@@ -7891,7 +7924,7 @@
 /area/antag_ship/vsd/engi)
 "kEl" = (
 /obj/structure/curtain/open/black,
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/barracks)
 "kED" = (
@@ -8307,7 +8340,7 @@
 /turf/open/floor/iron/dark,
 /area/antag_ship/vsd/hall)
 "lfs" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/medbay)
 "lgb" = (
 /obj/structure/bed/chair/stasis{
@@ -8445,7 +8478,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/bridge/hall)
 "lmg" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/security/chief)
 "lmz" = (
 /turf/open/floor/mainship/som/se,
@@ -8913,7 +8946,7 @@
 /turf/open/floor/grimy,
 /area/antag_ship/som/security/chief)
 "lPu" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/office/officers)
 "lQb" = (
@@ -9170,7 +9203,7 @@
 /turf/open/shuttle/dropship/three,
 /area/shuttle/transport)
 "mgY" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/mess/officers)
 "mhI" = (
 /obj/effect/turf_decal/tile/full/black,
@@ -9280,7 +9313,7 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
 "mnJ" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/engi)
 "mnP" = (
 /obj/machinery/light,
@@ -9576,7 +9609,7 @@
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom/lower)
 "mKb" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/bridge)
 "mKv" = (
 /obj/structure/cable,
@@ -9758,7 +9791,7 @@
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/entryway)
 "mUS" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/office/commander/field)
 "mUU" = (
 /obj/effect/turf_decal/warning_stripes/box/arrow{
@@ -9834,7 +9867,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/hangar)
 "ndD" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/barracks)
 "neb" = (
 /obj/structure/cable,
@@ -10618,7 +10651,7 @@
 /turf/open/floor/mainship/sterile/plain,
 /area/antag_ship/pmc_ntf/fore/restroom)
 "odB" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/bathroom)
 "odV" = (
 /obj/structure/bed/chair/comfy{
@@ -10721,7 +10754,7 @@
 	},
 /area/antag_ship/clf_base/real/reedroom)
 "okQ" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/mess)
 "olF" = (
@@ -11119,7 +11152,7 @@
 /area/antag_ship/vsd/hall)
 "oOm" = (
 /obj/structure/curtain/open/black,
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/officers)
 "oOC" = (
@@ -11137,9 +11170,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/east)
 "oPC" = (
-/obj/structure/window/framed/mainship/gray/toughened,
-/turf/open/floor/mainship/mono,
-/area/antag_ship/som/cryobay)
+/turf/closed/wall/kutjevo,
+/area/antag_ship/som/preparation)
 "oPD" = (
 /obj/effect/turf_decal/trimline/brown/filled/warning{
 	dir = 4
@@ -11612,7 +11644,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
 "pCQ" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/office/officers)
 "pDd" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -11668,7 +11700,7 @@
 /turf/open/floor/mainship/sterile/plain,
 /area/antag_ship/pmc_ntf/center/armory)
 "pFt" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/security/chief)
 "pFw" = (
 /obj/structure/bed/chair/dropship/passenger{
@@ -11755,6 +11787,10 @@
 	dir = 4
 	},
 /obj/structure/table/black,
+/obj/item/portable_vendor/corporate{
+	req_role = /datum/job/vsd_squad/liaison_kurogane;
+	name = "\improper Novamed Automated Storage Briefcase"
+	},
 /turf/open/floor/prison/redfloor,
 /area/antag_ship/vsd/bridge)
 "pMR" = (
@@ -11822,7 +11858,7 @@
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/pmc_ntf/aft/engiroom/starboard)
 "pRb" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/cryobay)
 "pRe" = (
 /obj/effect/turf_decal/warning_stripes/leader,
@@ -11952,7 +11988,7 @@
 /turf/open/shuttle/dropship/floor,
 /area/shuttle/transport)
 "pZq" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/office/staff)
 "pZt" = (
 /obj/machinery/vending/medical/icc,
@@ -12010,7 +12046,7 @@
 /turf/open/space/basic,
 /area/antag_ship/icc/hangar/east)
 "qdm" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/telecomms)
 "qdD" = (
 /obj/effect/spawner/random/engineering/cable,
@@ -12041,7 +12077,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/hangar)
 "qeM" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/space)
 "qeR" = (
 /obj/item/plantable_flag/clf,
@@ -12388,7 +12424,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
 "qvF" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/requisition)
 "qwu" = (
 /obj/structure/table/mainship,
@@ -12403,7 +12439,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/mess)
 "qwN" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/security)
 "qwY" = (
 /turf/open/floor/kutjevo/colors/orange/edge{
@@ -12850,7 +12886,7 @@
 /turf/open/floor/iron/dark,
 /area/antag_ship/vsd/port)
 "qWj" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/cryobay)
 "qWl" = (
@@ -12935,7 +12971,7 @@
 	},
 /area/antag_ship/icc/hangar/west)
 "rcF" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/security)
 "rcN" = (
@@ -13554,7 +13590,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security/cell)
 "rUD" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/mess/officers)
 "rUP" = (
@@ -13888,7 +13924,7 @@
 	},
 /area/antag_ship/clf_base/real/dorms)
 "soz" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/office/commander)
 "soH" = (
 /obj/effect/ai_node,
@@ -13983,7 +14019,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/east)
 "syE" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/office/commander)
 "szf" = (
 /obj/machinery/light/mainship{
@@ -14164,7 +14200,7 @@
 /turf/closed/shuttle/dropship_regular/top_corner/alt,
 /area/shuttle/transport)
 "sKH" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/hangar)
 "sLu" = (
 /obj/structure/table,
@@ -14180,7 +14216,7 @@
 /turf/open/floor/iron/dark,
 /area/antag_ship/vsd/med)
 "sNa" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/upperladders)
 "sNh" = (
@@ -14285,7 +14321,7 @@
 /turf/open/floor/carpet/green,
 /area/antag_ship/som/office/commander)
 "sYv" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/mess/officers)
 "sYF" = (
@@ -15366,7 +15402,7 @@
 	},
 /area/antag_ship/clf_base/real/dorms)
 "urj" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/medbay)
 "urZ" = (
@@ -15531,7 +15567,7 @@
 	},
 /area/antag_ship/icc/medical_room)
 "uAQ" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/office/officers)
 "uAU" = (
 /obj/structure/bed/fancy,
@@ -15687,7 +15723,7 @@
 	},
 /area/antag_ship/clf_base/real/bathroom)
 "uIL" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/upperladders)
 "uJk" = (
 /obj/structure/table/black,
@@ -15919,7 +15955,7 @@
 	},
 /area/antag_ship/icc/hangar/west)
 "uZX" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/office/commander/field)
 "vba" = (
@@ -16018,7 +16054,7 @@
 	},
 /area/antag_ship/vsd/hall)
 "vjO" = (
-/obj/structure/window/framed/mainship/gray/toughened/hull,
+/obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
 /area/antag_ship/som/hangar)
 "vkf" = (
@@ -16133,6 +16169,10 @@
 "vsu" = (
 /turf/open/floor/mech_bay_recharge_floor,
 /area/antag_ship/som/mech_bay)
+"vsI" = (
+/obj/structure/window/framed/mainship/white/toughened/hull,
+/turf/open/floor/mainship/office,
+/area/antag_ship)
 "vtp" = (
 /obj/machinery/vending/marineFood,
 /turf/open/floor/mainship/sterile/plain,
@@ -16293,7 +16333,7 @@
 /turf/open/floor/mainship/blue/full,
 /area/antag_ship/som/bridge)
 "vFH" = (
-/turf/closed/wall/mainship/gray,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/office/commander/field)
 "vFT" = (
 /obj/structure/cable,
@@ -16441,6 +16481,9 @@
 /obj/effect/spawner/random/misc/structure/closet/tool,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
+"vMt" = (
+/turf/closed/wall/mainship/white/outer,
+/area/antag_ship)
 "vMZ" = (
 /obj/machinery/bodyscanner,
 /turf/open/floor/iron/dark/textured_corner{
@@ -17281,8 +17324,11 @@
 /turf/open/floor/cult,
 /area/antag_ship/clf_base/real/reedroom)
 "wXC" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/medbay/morgue)
+"wXL" = (
+/turf/closed/wall/r_wall/kutjevo/hull,
+/area/antag_ship/som/requisition)
 "wYh" = (
 /obj/machinery/door/airlock/mainship/generic{
 	name = "\improper PMC Airlock";
@@ -17641,7 +17687,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
 "xrJ" = (
-/obj/structure/window/framed/mainship/gray/toughened,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/bridge)
 "xrP" = (
@@ -17782,7 +17828,7 @@
 /turf/open/floor/mainship/sterile/side,
 /area/antag_ship/icc/medical_room)
 "xEn" = (
-/turf/closed/wall/mainship/gray/outer,
+/turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/mess)
 "xES" = (
 /obj/machinery/disposal,
@@ -18398,31 +18444,31 @@ vDr
 oRF
 vDr
 vDr
-cjR
-cjR
-jAV
-cjR
-jAV
-cjR
-cjR
+vMt
+vMt
+vsI
+vMt
+vsI
+vMt
+vMt
 fRu
-cjR
-jAV
-cjR
-cjR
+vMt
+vsI
+vMt
+vMt
 ptY
 ptY
 ptY
 ptY
 ptY
-cjR
+vMt
 vDr
 vDr
 vDr
-cjR
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
+vMt
 vDr
 vDr
 vDr
@@ -18493,33 +18539,33 @@ oRF
 vDr
 oRF
 vDr
-cjR
-cjR
+vMt
+vMt
 xhD
 rDd
-cjR
+vMt
 rDd
 xhD
-cjR
+vMt
 xrp
-cjR
+vMt
 uCn
-cjR
-cjR
+vMt
+vMt
 jKM
 unn
 hOM
 hOM
 jKM
-cjR
-cjR
+vMt
+vMt
 eLs
-cjR
-cjR
+vMt
+vMt
 lZi
 jvt
-cjR
-cjR
+vMt
+vMt
 vDr
 vDr
 vDr
@@ -18576,31 +18622,31 @@ lfs
 avU
 nmL
 juk
-gfD
-dTT
-dTT
-dTT
+wXL
 gfD
 gfD
+gfD
+wXL
+wXL
 vDr
 oRF
 "}
 (5,1,1) = {"
 vDr
 oRF
-cjR
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
+vMt
 iBs
-cjR
+vMt
 iBs
-cjR
-cjR
+vMt
+vMt
 fRu
-cjR
+vMt
 dcO
-cjR
+vMt
 pyu
 oxR
 uQK
@@ -18608,13 +18654,13 @@ biu
 ukb
 oPD
 iaT
-cjR
+vMt
 tqY
 geK
 kqB
 hVD
 wQs
-cjR
+vMt
 lnm
 euh
 vDr
@@ -18677,14 +18723,14 @@ mwk
 mwk
 chU
 tIz
-gfD
+wXL
 vDr
 oRF
 "}
 (6,1,1) = {"
 vDr
 oRF
-cjR
+vMt
 qqa
 qqa
 qqa
@@ -18710,7 +18756,7 @@ oyA
 kqB
 hbP
 hbP
-cjR
+vMt
 uBF
 rAq
 vDr
@@ -18773,26 +18819,26 @@ mwk
 xzD
 mwk
 mwk
-gfD
+wXL
 vDr
 oRF
 "}
 (7,1,1) = {"
 vDr
 oRF
-cjR
+vMt
 uHl
 hje
 bXH
 bXH
-cjR
+vMt
 rDQ
-cjR
-cjR
+vMt
+vMt
 dcO
 kal
 eoM
-cjR
+vMt
 bEC
 pmL
 tEA
@@ -18800,14 +18846,14 @@ tEA
 tEA
 tEA
 tBE
-cjR
+vMt
 jca
 lwd
 bBn
 sBp
 sBp
-cjR
-cjR
+vMt
+vMt
 vDr
 vDr
 vDr
@@ -18869,40 +18915,40 @@ mwk
 mwk
 mwk
 qVh
-gfD
+wXL
 vDr
 oRF
 "}
 (8,1,1) = {"
 vDr
 oRF
-cjR
-cjR
+vMt
+vMt
 xcq
 dWc
 uBZ
-cjR
+vMt
 wNf
 bQH
-cjR
-cjR
+vMt
+vMt
 gYV
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
 upG
 tEA
 lXa
 aas
 szu
 cIb
-cjR
-cjR
+vMt
+vMt
 hmi
-cjR
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
+vMt
 vDr
 vDr
 vDr
@@ -18965,7 +19011,7 @@ mwk
 mwk
 mwk
 mwk
-gfD
+wXL
 vDr
 oRF
 "}
@@ -18973,32 +19019,32 @@ oRF
 vDr
 oRF
 vDr
-cjR
-cjR
-cjR
-cjR
-cjR
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
+vMt
+vMt
+vMt
+vMt
+vMt
 vtp
 iAR
 cKC
 yia
-cjR
+vMt
 fWQ
 vyo
 wZS
 gli
 szu
 tEA
-cjR
+vMt
 mJj
 cOi
 fQF
 xuo
 xqF
-jAV
+vsI
 oRF
 oRF
 vDr
@@ -19061,7 +19107,7 @@ php
 nDi
 mwk
 uon
-gfD
+wXL
 vDr
 oRF
 "}
@@ -19072,7 +19118,7 @@ vDr
 vDr
 vDr
 vDr
-jAV
+vsI
 blh
 goQ
 juC
@@ -19081,20 +19127,20 @@ odl
 lgJ
 reg
 lMS
-jAV
+ddY
 qlG
 tEA
 tEA
 tEA
 tEA
 tEA
-eLs
+dlP
 fQF
 vWK
 lto
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
 vDr
 oRF
 vDr
@@ -19157,7 +19203,7 @@ mwk
 xzD
 mwk
 fZB
-gfD
+wXL
 vDr
 oRF
 "}
@@ -19168,7 +19214,7 @@ vDr
 vDr
 vDr
 vDr
-jAV
+vsI
 dXz
 fZb
 ePo
@@ -19177,14 +19223,14 @@ xbR
 iAR
 xoc
 xcm
-jAV
+ddY
 glx
 tEA
 iIf
 nnB
 aca
 tEA
-eLs
+dlP
 dNj
 sOr
 fQF
@@ -19253,7 +19299,7 @@ gtF
 bew
 mwk
 fkL
-gfD
+wXL
 vDr
 oRF
 "}
@@ -19264,7 +19310,7 @@ vDr
 vDr
 vDr
 vDr
-jAV
+vsI
 ptd
 ePo
 fLj
@@ -19273,14 +19319,14 @@ iAR
 iAR
 pxz
 npw
-jAV
+ddY
 sjc
 tEA
 yha
 atX
 ooB
 tEA
-eLs
+dlP
 dNj
 wsc
 fQF
@@ -19349,7 +19395,7 @@ ntk
 aQj
 mwk
 rys
-gfD
+wXL
 vDr
 oRF
 "}
@@ -19360,7 +19406,7 @@ vDr
 vDr
 vDr
 vDr
-jAV
+vsI
 vSd
 sgv
 stw
@@ -19369,20 +19415,20 @@ rip
 lgJ
 lMS
 lMS
-jAV
+ddY
 onu
 tEA
 tEA
 tEA
 tEA
 tEA
-eLs
+dlP
 oEZ
 vWK
 dlv
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
 vDr
 oRF
 vDr
@@ -19445,7 +19491,7 @@ ntk
 aQj
 mwk
 qVh
-gfD
+wXL
 vDr
 oRF
 "}
@@ -19453,32 +19499,32 @@ oRF
 vDr
 oRF
 vDr
-cjR
-cjR
-cjR
-cjR
-cjR
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
+vMt
+vMt
+vMt
+vMt
+vMt
 vtp
 iAR
 piZ
 hhO
-cjR
+vMt
 fWQ
 tEA
 wZS
 atX
 szu
 gli
-cjR
+vMt
 doI
 cOi
 orw
 xuo
 xqF
-jAV
+vsI
 oRF
 oRF
 vDr
@@ -19548,33 +19594,33 @@ oRF
 (15,1,1) = {"
 vDr
 oRF
-cjR
-cjR
+vMt
+vMt
 wdc
 ekJ
 fcz
 gOu
 aID
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
 gYV
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
 uxL
 tEA
 lXa
 vpg
 szu
 cIb
-cjR
-cjR
+vMt
+vMt
 wYh
-cjR
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
+vMt
 vDr
 vDr
 vDr
@@ -19644,19 +19690,19 @@ oRF
 (16,1,1) = {"
 vDr
 oRF
-cjR
+vMt
 kxs
 ekG
 vnY
 eEk
 vnY
 hvN
-cjR
-cjR
+vMt
+vMt
 xSM
 hlF
 fZd
-cjR
+vMt
 fmk
 fMg
 tEA
@@ -19664,14 +19710,14 @@ tEA
 tEA
 tEA
 eUC
-cjR
+vMt
 rKy
 rTs
 wrq
 chk
 gLH
-cjR
-cjR
+vMt
+vMt
 vDr
 vDr
 vDr
@@ -19740,7 +19786,7 @@ oRF
 (17,1,1) = {"
 vDr
 oRF
-cjR
+vMt
 rsV
 ekG
 joP
@@ -19766,7 +19812,7 @@ rTs
 aJm
 dSI
 pQn
-cjR
+vMt
 lnm
 euh
 vDr
@@ -19836,19 +19882,19 @@ oRF
 (18,1,1) = {"
 vDr
 oRF
-cjR
-cjR
+vMt
+vMt
 gtA
 qsr
 vnY
 dYL
 doy
-cjR
-cjR
+vMt
+vMt
 pfo
-cjR
+vMt
 tln
-cjR
+vMt
 yeK
 fyc
 mtb
@@ -19856,13 +19902,13 @@ fdF
 pER
 fdF
 bLi
-cjR
+vMt
 etw
 fBK
 xsK
 dSI
 wPv
-cjR
+vMt
 uBF
 rAq
 vDr
@@ -19925,7 +19971,7 @@ ntk
 aQj
 mwk
 iic
-gfD
+wXL
 vDr
 oRF
 "}
@@ -19933,33 +19979,33 @@ oRF
 vDr
 oRF
 vDr
-cjR
-cjR
+vMt
+vMt
 gyS
 xlL
 xdR
 ioY
-cjR
-cjR
+vMt
+vMt
 bzT
-cjR
+vMt
 gcT
-cjR
-cjR
+vMt
+vMt
 fQD
 unn
 hOM
 uBt
 ebN
-cjR
-cjR
+vMt
+vMt
 eLs
-cjR
-cjR
+vMt
+vMt
 cPq
 wrw
-cjR
-cjR
+vMt
+vMt
 vDr
 vDr
 vDr
@@ -20021,7 +20067,7 @@ bGS
 aQj
 mwk
 tXe
-gfD
+wXL
 vDr
 oRF
 "}
@@ -20030,31 +20076,31 @@ vDr
 oRF
 vDr
 vDr
-cjR
-cjR
-cjR
-cjR
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
+vMt
+vMt
+vMt
+vMt
 pfo
-cjR
-jAV
-cjR
-cjR
+vMt
+vsI
+vMt
+vMt
 qWD
 qWD
 qWD
 qWD
 qWD
-cjR
+vMt
 vDr
 vDr
 vDr
-cjR
-cjR
-cjR
-cjR
+vMt
+vMt
+vMt
+vMt
 vDr
 vDr
 vDr
@@ -20117,7 +20163,7 @@ fCV
 cUG
 mwk
 iic
-gfD
+wXL
 vDr
 oRF
 "}
@@ -20213,7 +20259,7 @@ mwk
 mwk
 mwk
 ruM
-gfD
+wXL
 vDr
 oRF
 "}
@@ -20309,7 +20355,7 @@ avA
 twc
 mwk
 mwk
-gfD
+wXL
 vDr
 oRF
 "}
@@ -20395,16 +20441,16 @@ drO
 iRy
 drO
 drO
-sGa
-sGa
-sGa
-sGa
-sGa
-sGa
-sGa
-sGa
-sGa
-mnJ
+dTT
+dTT
+dTT
+dTT
+dTT
+dTT
+dTT
+dTT
+dTT
+dTT
 mnJ
 vDr
 oRF
@@ -20491,13 +20537,13 @@ drO
 kfc
 drO
 drO
-sGa
+dTT
 sfk
 uJV
 gan
 hOo
 atJ
-sGa
+dTT
 gan
 fXF
 mnJ
@@ -20587,7 +20633,7 @@ drO
 iRy
 drO
 drO
-sGa
+dTT
 qOC
 qOC
 hoR
@@ -20683,13 +20729,13 @@ drO
 iRy
 drO
 drO
-sGa
+dTT
 kaL
 wYC
 dLv
 iSi
 lDV
-sGa
+dTT
 kaL
 iip
 mnJ
@@ -20779,15 +20825,15 @@ drO
 iRy
 drO
 nSV
-sGa
-sGa
+dTT
+dTT
 glU
 sGa
 wjW
 wjW
-sGa
-sGa
-sGa
+dTT
+dTT
+dTT
 mnJ
 vDr
 vDr
@@ -20875,7 +20921,7 @@ drO
 iRy
 drO
 drO
-sGa
+dTT
 nPO
 shz
 kaL
@@ -20971,7 +21017,7 @@ knP
 ndi
 drO
 eYn
-sGa
+dTT
 kaL
 gRZ
 kaL
@@ -21067,7 +21113,7 @@ drO
 iRy
 drO
 eYn
-sGa
+dTT
 nco
 aGI
 cUv
@@ -21355,7 +21401,7 @@ drO
 iRy
 drO
 drO
-sGa
+dTT
 hho
 kaL
 kaL
@@ -21451,7 +21497,7 @@ drO
 kfc
 drO
 drO
-sGa
+dTT
 mlW
 kaL
 kaL
@@ -21547,15 +21593,15 @@ drO
 iRy
 drO
 drO
-sGa
-sGa
-wjW
-wjW
-wjW
-sGa
-sGa
+dTT
+dTT
+bSS
+bSS
+bSS
+dTT
+dTT
 vwM
-sGa
+dTT
 mnJ
 vDr
 vDr
@@ -21643,7 +21689,7 @@ drO
 iRy
 mkC
 woC
-sGa
+dTT
 kaL
 kaL
 kaL
@@ -21739,7 +21785,7 @@ drO
 iRy
 drO
 pnr
-sGa
+dTT
 qeU
 qCa
 cUv
@@ -21835,7 +21881,7 @@ drO
 iRy
 drO
 pnr
-sGa
+dTT
 obq
 kaL
 kaL
@@ -21931,7 +21977,7 @@ drO
 iRy
 drO
 drO
-sGa
+dTT
 qeU
 kaL
 kaL
@@ -22016,13 +22062,13 @@ vdz
 qez
 drO
 qRA
-aRv
-aRv
-aRv
-aRv
-aRv
-aRv
-aRv
+oPC
+oPC
+oPC
+oPC
+oPC
+oPC
+oPC
 nNm
 uUI
 nNm
@@ -22112,12 +22158,12 @@ gtp
 iJz
 ijO
 gtp
-aRv
+oPC
 jnU
 xCf
 fam
 faF
-aRv
+oPC
 nNm
 nNm
 qBn
@@ -22208,7 +22254,7 @@ wvZ
 ifN
 mOw
 vpS
-aRv
+oPC
 pgk
 epL
 xIR
@@ -22304,12 +22350,12 @@ eQa
 tBh
 xoM
 qgV
-aRv
+oPC
 aUt
 azY
 eBP
 odX
-aRv
+oPC
 itA
 eRu
 qBn
@@ -22400,12 +22446,12 @@ kxS
 wLJ
 uPA
 uPA
-aRv
-aRv
-aRv
-aRv
-aRv
-aRv
+oPC
+oPC
+oPC
+oPC
+oPC
+oPC
 pgk
 nNm
 rSz
@@ -22496,12 +22542,12 @@ uPA
 vwO
 lbK
 uPA
-aRv
+oPC
 fXz
 qBX
 tiY
 faF
-aRv
+oPC
 nNm
 nNm
 uUI
@@ -22592,7 +22638,7 @@ ybz
 hWU
 itp
 uPA
-aRv
+oPC
 pgk
 epL
 xIR
@@ -22688,12 +22734,12 @@ uPA
 gLr
 dED
 uPA
-aRv
+oPC
 aUt
 azY
 eBP
 odX
-aRv
+oPC
 nNm
 nNm
 qBn
@@ -22784,12 +22830,12 @@ uPA
 uPA
 uPA
 vhV
-aRv
-aRv
-aRv
-aRv
-aRv
-aRv
+oPC
+oPC
+oPC
+oPC
+oPC
+oPC
 pgk
 nNm
 qBn
@@ -22880,12 +22926,12 @@ vsu
 uPA
 uPA
 vhV
-aRv
+oPC
 jnU
 qBX
 qXT
 faF
-aRv
+oPC
 nNm
 nNm
 qBn
@@ -22976,7 +23022,7 @@ hTV
 dpT
 uPA
 vhV
-aRv
+oPC
 pgk
 epL
 xIR
@@ -23072,12 +23118,12 @@ gtp
 gtp
 gtp
 gtp
-aRv
+oPC
 aUt
 azY
 eBP
 odX
-aRv
+oPC
 nNm
 nNm
 qBn
@@ -23168,12 +23214,12 @@ jAt
 evL
 wUN
 nSa
-aRv
-aRv
-aRv
-aRv
-aRv
-aRv
+oPC
+oPC
+oPC
+oPC
+oPC
+oPC
 pgk
 nNm
 qBn
@@ -23264,12 +23310,12 @@ nSa
 nSa
 nSa
 nSa
-aRv
+oPC
 jnU
 tIB
 jKF
 faF
-aRv
+oPC
 nNm
 nNm
 qBn
@@ -23360,7 +23406,7 @@ asM
 tRw
 elV
 pJA
-aRv
+oPC
 pgk
 epL
 xIR
@@ -23456,12 +23502,12 @@ tnq
 mUC
 vkB
 sPC
-aRv
+oPC
 aUt
 azY
 eBP
 odX
-aRv
+oPC
 nNm
 nNm
 uYN
@@ -23552,13 +23598,13 @@ xEn
 sEY
 ehC
 sEY
-aRv
-aRv
-aRv
-aRv
-aRv
-aRv
-aRv
+oPC
+oPC
+oPC
+oPC
+oPC
+oPC
+oPC
 nNm
 uUI
 nNm
@@ -24708,13 +24754,13 @@ pnB
 mKv
 kng
 kng
-oPC
-oPC
-oPC
-oPC
-oPC
-kng
-kng
+pnB
+pnB
+pnB
+pnB
+pnB
+cVV
+cVV
 dsN
 vVP
 vVP
@@ -24810,7 +24856,7 @@ uwO
 uwO
 uwO
 uwO
-kng
+cVV
 xjO
 vVP
 exF
@@ -24906,7 +24952,7 @@ fPf
 fPf
 fPf
 fPf
-kng
+cVV
 xjO
 dfw
 dfw
@@ -25002,7 +25048,7 @@ tPS
 qXP
 qXP
 eNs
-kng
+cVV
 vVP
 qVd
 rIk
@@ -32766,7 +32812,7 @@ fVI
 fVI
 fTc
 boT
-xwD
+heV
 xwD
 dal
 doh
@@ -38154,7 +38200,7 @@ qwN
 jQV
 jQV
 jQV
-jQV
+aeH
 aeH
 bQC
 aeH
