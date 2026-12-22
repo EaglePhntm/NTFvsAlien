@@ -780,9 +780,9 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 				if(isxenohivemind(X))
 					continue
 
-			num_humans += XENO_MARINE_RATIO
-			if (is_mainship_level(z))
-				num_humans_ship += XENO_MARINE_RATIO
+				num_humans += XENO_MARINE_RATIO
+				if (is_mainship_level(z))
+					num_humans_ship += XENO_MARINE_RATIO
 
 	return list(num_humans, num_xenos, num_humans_ship)
 
