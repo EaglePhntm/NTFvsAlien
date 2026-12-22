@@ -17,6 +17,9 @@
 	var/cooldown_time = 10 SECONDS
 	var/cum_time = 29.9 SECONDS
 
+/obj/structure/bed/nest/advanced/get_xeno_hivenumber()
+	return hivenumber
+
 /obj/structure/bed/nest/advanced/Initialize(mapload, _hivenumber)
 	. = ..()
 	if(_hivenumber) ///because admins can spawn them

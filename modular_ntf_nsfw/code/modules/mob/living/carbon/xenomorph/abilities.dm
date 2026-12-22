@@ -1,5 +1,8 @@
 // Adult xenomorph abilities. Compiled only with the NSFW module.
 
+#define NTF_RESIN_NEST_ADVANCED "tendril propagation nest"
+#define NTF_RESIN_NEST_SENTIENT "sentient tendril propagation nest"
+
 /////////////////////////////////
 // Impregnate
 /////////////////////////////////
@@ -253,3 +256,25 @@
 		actions |= list(/datum/action/ability/activable/xeno/impregnatequeen)
 	if(istype(src, /datum/xeno_caste/queen))
 		actions |= list(/datum/action/ability/xeno_action/lay_egg/advanced)
+
+/datum/action/ability/activable/xeno/secrete_resin/New(Target)
+	. = ..()
+	if(!islist(buildable_structures))
+		return
+	if(!(/obj/structure/bed/nest/advanced in buildable_structures))
+		buildable_structures += /obj/structure/bed/nest/advanced
+	if(!(/obj/structure/bed/nest/advanced/special in buildable_structures))
+		buildable_structures += /obj/structure/bed/nest/advanced/special
+
+/proc/initialize_nsfw_resin_build_menu()
+	if(GLOB.resin_images_list)
+		if(!(NTF_RESIN_NEST_ADVANCED in GLOB.resin_images_list))
+			GLOB.resin_images_list[NTF_RESIN_NEST_ADVANCED] = image('ntf_modular/icons/Xeno/construction.dmi', icon_state = RESIN_NEST)
+		if(!(NTF_RESIN_NEST_SENTIENT in GLOB.resin_images_list))
+			GLOB.resin_images_list[NTF_RESIN_NEST_SENTIENT] = image('ntf_modular/icons/Xeno/construction.dmi', icon_state = RESIN_NEST)
+	if(GLOB.xeno_resin_keys)
+		GLOB.xeno_resin_keys[/obj/structure/bed/nest/advanced] = NTF_RESIN_NEST_ADVANCED
+		GLOB.xeno_resin_keys[/obj/structure/bed/nest/advanced/special] = NTF_RESIN_NEST_SENTIENT
+	if(GLOB.xeno_resin_costs)
+		GLOB.xeno_resin_costs[/obj/structure/bed/nest/advanced] = 60
+		GLOB.xeno_resin_costs[/obj/structure/bed/nest/advanced/special] = 150
