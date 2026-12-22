@@ -179,7 +179,7 @@ SUBSYSTEM_DEF(vote)
 			return
 		if(SSVOTE_GROUNDMAP)
 			var/antag_change_required
-			var/datum/game_mode/new_gamemode = config.pick_mode(.)
+			var/datum/game_mode/new_gamemode = config.pick_mode(GLOB.next_gamemode)
 			log_game("new_gamemode.whitelist_antag_maps = [english_list(new_gamemode.whitelist_antag_maps)]")
 			log_game("SSmapping.configs\[ANTAG_MAP\].map_name = [SSmapping.configs[ANTAG_MAP].map_name]")
 			if(new_gamemode.whitelist_antag_maps ? (!(SSmapping.configs[ANTAG_MAP].map_name in new_gamemode.whitelist_antag_maps)) : (new_gamemode.blacklist_antag_maps && (SSmapping.configs[ANTAG_MAP].map_name in new_gamemode.blacklist_antag_maps)))
@@ -210,44 +210,6 @@ SUBSYSTEM_DEF(vote)
 						var/datum/map_config/next_antag = pick(maps)
 						log_game("changing antag map to [next_antag.map_name]")
 						SSmapping.changemap(next_antag, ANTAG_MAP)
-			if(timeleft(shipmap_timer_id))
-				status_update_next_gamemode(.)
-			if(GLOB.master_mode == .)
-				return
-			if(SSticker.current_state == GAME_STATE_PLAYING)
-				//If round is ongoing, we keep playing the round - vote for restart manually
-				return
-			if(timeleft(shipmap_timer_id))
-				//the votes are already queued, skip this
-				return
-			var/ship_change_required
-			var/ground_change_required
-			GLOB.master_mode = . //changes the current gamemode
-			//we check the gamemode's whitelists and blacklists to see if a map change and restart is required
-			if(new_gamemode.whitelist_ship_maps ? !(SSmapping.configs[SHIP_MAP].map_name in new_gamemode.whitelist_ship_maps) : (new_gamemode.blacklist_ship_maps && (SSmapping.configs[SHIP_MAP].map_name in new_gamemode.blacklist_ship_maps)))
-				ship_change_required = TRUE
-			if(new_gamemode.whitelist_ground_maps ? !(SSmapping.configs[GROUND_MAP].map_name in new_gamemode.whitelist_ground_maps) : (new_gamemode.blacklist_ground_maps && (SSmapping.configs[GROUND_MAP].map_name in new_gamemode.blacklist_ground_maps)))
-				ground_change_required = TRUE
-			//we queue up the required votes and restarts
-			if(ship_change_required && ground_change_required)
-				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_SHIPMAP, null, TRUE), 5 SECONDS)
-				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_GROUNDMAP, null, TRUE), CONFIG_GET(number/vote_period) + 5 SECONDS)
-				SSticker.Reboot("Restarting server when valid ship and ground map selected", (CONFIG_GET(number/vote_period) * 2) + 15 SECONDS)
-				return
-			else if(ship_change_required)
-				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_SHIPMAP, null, TRUE), 5 SECONDS)
-				SSticker.Reboot("Restarting server when valid ship map selected", CONFIG_GET(number/vote_period) + 15 SECONDS)
-			else if(ground_change_required)
-				addtimer(CALLBACK(src, PROC_REF(initiate_vote), SSVOTE_GROUNDMAP, null, TRUE), 5 SECONDS)
-				SSticker.Reboot("Restarting server when valid ground map selected", CONFIG_GET(number/vote_period) + 15 SECONDS)
-			else if(antag_change_required)
-				SSticker.Reboot("Restarting server to switch antag map", 15 SECONDS)
-			else
-				if(SSticker.current_state < GAME_STATE_PLAYING)
-					//if the game is in preround, we can play the newly voted mode immediately
-					GLOB.master_mode = .
-			return
-		if(SSVOTE_GROUNDMAP)
 			VM = config.maplist[GROUND_MAP][.]
 			SSmapping.changemap(VM, GROUND_MAP)
 			SEND_SIGNAL(src, COMSIG_GROUNDMAP_VOTE_RESULT, .)
