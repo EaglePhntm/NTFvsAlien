@@ -234,7 +234,7 @@
 		user.put_in_hands(inserted_card)
 	to_chat(user, span_info("You remove [inserted_card] from [src]."))
 	inserted_card = null
-	owner.interact(user)
+	user.interact(user)
 	return TRUE
 
 /obj/machinery/computer/faction_bank/verb/eject_card()
