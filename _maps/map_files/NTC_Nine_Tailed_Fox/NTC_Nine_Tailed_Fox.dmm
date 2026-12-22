@@ -233,6 +233,9 @@
 /obj/item/tool/weldingtool/largetank,
 /obj/item/tool/weldingtool/largetank,
 /obj/item/clothing/head/welding,
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
 /turf/open/floor/mainship/sterile,
 /area/mainship/medical/lower_medical)
 "akQ" = (
@@ -746,6 +749,9 @@
 	dir = 8;
 	pixel_y = 10;
 	pixel_x = -5
+	},
+/obj/item/supplytablet{
+	pixel_y = 5
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/corporateliaison)
@@ -1788,9 +1794,7 @@
 	})
 "bBU" = (
 /obj/structure/table/mainship/nometal,
-/obj/machinery/computer/operating{
-	dir = 1
-	},
+/obj/machinery/computer/operating,
 /turf/open/floor/mainship/sterile/purple/side{
 	dir = 4
 	},
@@ -2545,6 +2549,14 @@
 "ciJ" = (
 /obj/structure/table/mainship,
 /obj/machinery/keycard_auth,
+/obj/item/paper/nukedisknote{
+	pixel_y = 15;
+	icon_state = "paper_words"
+	},
+/obj/item/tool/lighter/zippo{
+	pixel_y = 15;
+	pixel_x = 10
+	},
 /turf/open/floor/mainship/mono,
 /area/mainship/command/cic)
 "ciU" = (
@@ -6506,10 +6518,21 @@
 	name = "CC Office"
 	})
 "fza" = (
-/turf/open/floor/mainship/research/containment/floor2,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/obj/structure/table/mainship,
+/obj/machinery/keycard_auth,
+/obj/item/squad_transfer_tablet{
+	pixel_y = 5;
+	pixel_x = -5
+	},
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
+/obj/item/minimap_tablet{
+	pixel_x = 9;
+	pixel_y = 5
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/command/cic)
 "fzc" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner{
@@ -6980,9 +7003,6 @@
 /obj/item/stack/sheet/mineral/phoron,
 /obj/item/reagent_containers/glass/beaker/large,
 /obj/item/reagent_containers/dropper,
-/obj/machinery/light/mainship{
-	dir = 1
-	},
 /turf/open/floor/mainship/sterile/purple/side{
 	dir = 4
 	},
@@ -7249,10 +7269,6 @@
 	dir = 1
 	},
 /obj/effect/landmark/start/job/captain,
-/obj/item/minimap_tablet{
-	pixel_x = 9;
-	pixel_y = 5
-	},
 /turf/open/floor/plating/mainship,
 /area/mainship/command/cic)
 "fYs" = (
@@ -8980,7 +8996,38 @@
 /turf/open/floor/mainship/floor,
 /area/mainship/command/airoom)
 "hpp" = (
-/obj/machinery/computer/rnd_console,
+/obj/item/stack/sheet/glass/glass/large_stack,
+/obj/item/stack/sheet/glass/glass/large_stack,
+/obj/item/stack/sheet/glass/glass/large_stack,
+/obj/item/stack/sheet/metal/large_stack,
+/obj/item/stack/sheet/metal/large_stack,
+/obj/item/stack/sheet/metal/large_stack,
+/obj/item/stack/sheet/mineral/plastic/large_stack,
+/obj/item/stack/sheet/mineral/plastic/large_stack,
+/obj/item/stack/sheet/plasteel/large_stack,
+/obj/item/stack/sheet/plasteel/large_stack,
+/obj/item/stack/sheet/mineral/silver{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/silver{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/gold{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/gold{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/phoron{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/phoron{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/plastic/large_stack,
+/obj/item/stack/sheet/plasteel/large_stack,
+/obj/item/stack/sheet/mineral/uranium/medium_stack,
+/obj/structure/table/reinforced,
 /turf/open/floor/mainship/sterile/purple/side{
 	dir = 8
 	},
@@ -9330,6 +9377,7 @@
 "hIV" = (
 /obj/structure/ladder,
 /obj/structure/catwalk,
+/obj/machinery/firealarm,
 /turf/open/openspace,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
@@ -10010,6 +10058,9 @@
 /obj/structure/table/mainship,
 /obj/item/storage/fancy/cigarettes/kpack,
 /obj/item/blueprints,
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
 /turf/open/floor/mainship,
 /area/mainship/groundhq/ntf/engineering/ce_room)
 "ihL" = (
@@ -10921,9 +10972,10 @@
 /turf/open/floor/plating,
 /area/mainship/hallways/hangar)
 "iRu" = (
-/obj/machinery/firealarm{
-	dir = 8
+/obj/machinery/light/mainship{
+	dir = 4
 	},
+/obj/machinery/rnd/production/exofab,
 /turf/open/floor/mainship/sterile/purple/side{
 	dir = 4
 	},
@@ -13064,6 +13116,7 @@
 /obj/machinery/door/airlock/mainship/medical/glass/research{
 	dir = 1
 	},
+/obj/structure/curtain/medical,
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
@@ -22448,12 +22501,10 @@
 	dir = 8
 	},
 /obj/item/reagent_containers/food/drinks/coffee/cafe_latte,
-/obj/item/supplytablet{
-	home_id = "supply_hq"
-	},
 /obj/item/pizzabox/meat,
 /obj/effect/ai_node,
 /obj/structure/table/wood/fancy,
+/obj/item/supplytablet,
 /turf/open/floor/wood,
 /area/sulaco/liaison/quarters{
 	outside = 0;
@@ -24080,6 +24131,9 @@
 	},
 /obj/structure/table/mainship/nometal,
 /obj/item/folder/white,
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
 /turf/open/floor/mainship/sterile/purple/corner{
 	dir = 8
 	},
@@ -24312,7 +24366,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
 "tzS" = (
-/obj/machinery/rnd/production/exofab,
+/obj/machinery/computer/rnd_console,
 /turf/open/floor/mainship/sterile/purple/side{
 	dir = 4
 	},
@@ -25305,6 +25359,9 @@
 "uqv" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
 /turf/open/floor/mainship/sterile/purple/side{
 	dir = 8
 	},
@@ -27562,6 +27619,9 @@
 "wmy" = (
 /obj/machinery/recharger,
 /obj/structure/table/urban/shiny_black,
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
@@ -34386,7 +34446,7 @@ xHV
 tQU
 mgR
 eMw
-fza
+iDw
 rdz
 vzE
 xgW
@@ -45698,11 +45758,11 @@ tsU
 ouh
 viR
 yfV
-hpp
+ryz
 eGC
 agh
 xqb
-ryz
+hpp
 gQM
 xSY
 toZ
@@ -47344,7 +47404,7 @@ ntt
 ntt
 feR
 pUN
-ciJ
+fza
 dqF
 ifx
 qEk

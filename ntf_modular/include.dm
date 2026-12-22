@@ -205,6 +205,7 @@
 #include "code\modules\factory\howtopaper.dm"
 #include "code\modules\factory\parts.dm"
 #include "code\modules\factory\unboxer.dm"
+#include "code\modules\paperwork\paper.dm"
 #include "code\modules\geo_survey\_deposits.dm"
 #include "code\modules\geo_survey\deposit_drill.dm"
 #include "code\modules\geo_survey\ore_refinery.dm"
