@@ -7,4 +7,5 @@
 	icon = "larvasilo"
 	gamemode_flags = ABILITY_SOLMODE
 	upgrade_flags = UPGRADE_FLAG_USES_TACTICAL
+	building_type = /obj/structure/bed/nest/advanced/special
 	building_time = 2 SECONDS

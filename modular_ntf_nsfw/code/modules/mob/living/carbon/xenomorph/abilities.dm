@@ -251,3 +251,5 @@
 	actions |= list(/datum/action/ability/activable/xeno/impregnate)
 	if(istype(src, /datum/xeno_caste/queen) || istype(src, /datum/xeno_caste/king))
 		actions |= list(/datum/action/ability/activable/xeno/impregnatequeen)
+	if(istype(src, /datum/xeno_caste/queen))
+		actions |= list(/datum/action/ability/xeno_action/lay_egg/advanced)
