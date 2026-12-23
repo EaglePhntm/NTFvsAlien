@@ -45,8 +45,9 @@
 /obj/machinery/mech_bay_recharge_port/process(delta_time)
 	var/obj/vehicle/sealed/mecha/mech = docked_mech()
 	var/obj/item/cell/cell = mech?.cell
-	if(is_operational() && !QDELETED(cell) && cell.charge < cell.maxcharge)
-		var/delta = min(recharge_power * delta_time, cell.maxcharge - cell.charge)
+	var/room = mech?.get_recharge_room()
+	if(is_operational() && room > 0)
+		var/delta = min(recharge_power * delta_time, room)
 		if(delta > 0 && mech.give_power(delta))
 			use_power(delta + active_power_usage)
 	if(recharge_console && (recharge_console.screen_overlay == "recharge_comp_on") != (!QDELETED(cell) && cell.is_fully_charged()))

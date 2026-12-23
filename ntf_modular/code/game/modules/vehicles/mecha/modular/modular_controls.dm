@@ -217,7 +217,7 @@
 	set category = "Object"
 	set src = usr.loc
 	var/mob/living/pilot = usr
-	if(!istype(pilot) || !(pilot in occupants) || is_currently_ejecting)
+	if(!istype(pilot) || !(pilot in occupants) || (is_currently_ejecting && !flipped))
 		return
 	resisted_against(pilot)
 

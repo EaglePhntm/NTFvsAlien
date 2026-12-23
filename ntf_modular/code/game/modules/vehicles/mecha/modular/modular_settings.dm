@@ -9,12 +9,17 @@
  * - Auto-reload: weapons reload from the ammo cache shortly after they run dry (needs power).
  * - Auto hatch: the hatch shuts shortly after a pilot climbs in, once there's power.
  * - Close hatch on entry, safe hands on exit, low-power alarm, and smashing through obstacles.
+ * - Backup battery (only with one fitted): how low the main cell gets before it takes over.
  * - Guns: full auto (default) or bursts.
+ * - Legs (tracks, wheels and quadlegs only): free, or locked in place to hold firm against a towline.
+ * - Rename: gives the exosuit a new name. Defaults don't undo it.
  * - Spotlight: colour (colour picker), hue (turned in steps) and brightness (also sets reach).
  */
 
 /// Low-power alarm thresholds to cycle through, in percent. 0 is off.
 #define MECH_LOW_POWER_STEPS list(0, 10, 25, 50)
+/// Main cell levels for the backup batteries to take over at to cycle through, in percent. 0 is empty.
+#define MECH_BACKUP_TAKEOVER_STEPS list(0, 10, 25, 50, 75)
 /// Time from a weapon running empty to auto-reload loading it.
 #define MECH_AUTO_RELOAD_DELAY (1.5 SECONDS)
 /// Time from climbing in (or powering up) to auto hatch shutting the hatch.
@@ -453,8 +458,13 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 			"pivot turn: [uses_pivot_turn() ? "on" : "off"]" = "pivot_turn",
 			"guns: [burst_weapons_full_auto ? "full auto" : "bursts"]" = "burst_mode",
 			"spotlight" = "spotlight",
+			"rename" = "rename",
 			"defaults" = "defaults",
 		)
+		if(legs_locked || can_lock_legs())
+			choices["legs: [legs_locked ? "locked" : "free"]"] = "leg_lock"
+		if(locate(/obj/item/mecha_parts/mecha_equipment/backup_battery) in flat_equipment)
+			choices["backup at: [backup_takeover ? "[backup_takeover]%" : "empty"]"] = "backup_takeover"
 		var/picked = modular_mech_pick(user, src, choices)
 		if(!picked || !(user in occupants) || user.incapacitated(TRUE))
 			return
@@ -477,6 +487,8 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 				var/list/steps = MECH_LOW_POWER_STEPS
 				low_power_alarm = steps[(steps.Find(low_power_alarm) % length(steps)) + 1]
 				low_power_warned = FALSE
+			if("backup_takeover")
+				cycle_backup_takeover()
 			if("bumpsmash")
 				bumpsmash = !bumpsmash
 			if("auto_crawl")
@@ -486,9 +498,13 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 			if("burst_mode")
 				set_burst_weapons_full_auto(!burst_weapons_full_auto)
 				balloon_alert(user, "guns: [burst_weapons_full_auto ? "full auto" : "bursts"]")
+			if("leg_lock")
+				set_legs_locked(!legs_locked, user)
 			if("spotlight")
 				open_spotlight_menu(user)
 				return
+			if("rename")
+				rename_exosuit(user)
 			if("defaults")
 				reset_settings()
 				balloon_alert(user, "settings reset")
@@ -517,6 +533,16 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	for(var/obj/item/mecha_parts/mecha_equipment/weapon/gun in flat_equipment)
 		gun.set_full_auto(full_auto)
 
+/// Moves to the next level for the backup batteries to take over at, wrapping round.
+/obj/vehicle/sealed/mecha/modular/proc/cycle_backup_takeover()
+	var/list/steps = MECH_BACKUP_TAKEOVER_STEPS
+	set_backup_takeover(steps[(steps.Find(backup_takeover) % length(steps)) + 1])
+
+/obj/vehicle/sealed/mecha/modular/proc/set_backup_takeover(percent)
+	backup_takeover = percent
+	stay_on_main_cell = FALSE
+	update_backup_power()
+
 /// Puts every setting back as it was when the exosuit was built.
 /obj/vehicle/sealed/mecha/modular/proc/reset_settings()
 	melee_arm_mode = initial(melee_arm_mode)
@@ -526,13 +552,16 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	safe_hands_on_exit = initial(safe_hands_on_exit)
 	auto_crawl = initial(auto_crawl)
 	pivot_turn_choice = null
+	set_legs_locked(FALSE)
 	low_power_alarm = initial(low_power_alarm)
 	low_power_warned = FALSE
+	set_backup_takeover(initial(backup_takeover))
 	bumpsmash = initial(bumpsmash)
 	set_burst_weapons_full_auto(initial(burst_weapons_full_auto))
 	reset_spotlight_settings()
 
 #undef MECH_LOW_POWER_STEPS
+#undef MECH_BACKUP_TAKEOVER_STEPS
 #undef MECH_AUTO_RELOAD_DELAY
 #undef MECH_AUTO_HATCH_DELAY
 #undef MECH_SPOTLIGHT_BRIGHTNESS_STEPS

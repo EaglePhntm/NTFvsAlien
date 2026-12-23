@@ -39,19 +39,28 @@
 	var/visor_alpha = 0
 	/// The sensors aren't drawn: the chassis's own sprite has them built in (the pod).
 	var/hides_head = FALSE
+	/// The sensors look out of a viewport on the front (the cubical), so only their "_overlay" sprite is drawn, over that.
+	var/sensor_viewport = FALSE
 	/// Pilots are drawn on the exosuit when they can be seen. Only for chassis whose sprites have
 	/// a "[icon_state]_pilot_mask" state to cut the pilot to the cockpit; other sprites don't fit a pilot.
 	var/show_pilot = FALSE
+	/// The pilot's head and shoulders stick out of a hatch in the roof while it's open. An assoc list
+	/// of "[dir]" = list(left, right): the opening's columns in the open sprite, which the pilot is
+	/// cut to below the roof line. Facing away there's no entry: the raised hatch covers them instead.
+	var/list/roof_hatch
 	/// What to call the cockpit door in messages.
 	var/hatch_descriptor = "cockpit"
 	/// Which side the cockpit opens on (MECH_FLIP_*), or null for a cockpit open all round.
 	/// Pilots of an exosuit toppled onto this side have a hard time getting out.
+	/// MECH_HATCH_TOP can't be pinned, but lets water in whichever side the exosuit is lying on.
 	var/cockpit_side = MECH_FLIP_FRONT
 	/// How wide and top-heavy the chassis is, 1-3. A chassis wider than its legs' footprint is unstable.
 	var/width = 2
 	/// Pixel offsets for each seat. A list of seats, each an assoc list of "[dir]" = list(x, y) (dir as a number string).
-	/// The number of seats is the number of pilots the exosuit can carry.
+	/// These are the seats that can be seen into; passenger_seats adds more.
 	var/list/pilot_positions
+	/// Seats further inside, on top of pilot_positions. Whoever sits there is never drawn.
+	var/passenger_seats = 0
 	/// Time to climb into the cockpit.
 	var/climb_time = 2.5 SECONDS
 	var/damage_sound = 'sound/effects/bang.ogg'
@@ -251,6 +260,7 @@
 	max_damage = 150
 	power_use = POWER_USAGE_LOW
 	has_hardpoints = list(HARDPOINT_BACK)
+	passenger_seats = 2
 	width = 1
 	pilot_positions = list(
 		list("1" = list(8, 3), "2" = list(8, 2), "4" = list(4, 3), "8" = list(12, 3)),
@@ -270,6 +280,7 @@
 	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
 	has_hardpoints = list(HARDPOINT_BACK)
+	passenger_seats = 1
 	width = 3
 	pilot_positions = list(
 		list("1" = list(8, 8), "2" = list(9, 2), "4" = list(4, 8), "8" = list(12, 8)),
@@ -288,6 +299,7 @@
 	mech_health = 500
 	power_use = POWER_USAGE_MED
 	climb_time = 1.5 SECONDS
+	passenger_seats = 1
 	width = 2
 	pilot_positions = list(
 		list("1" = list(8, 8), "2" = list(8, 8), "4" = list(4, 8), "8" = list(12, 8)),
@@ -353,12 +365,20 @@
 	desc = "A boxy, sealed cockpit built like a strongbox: thick walls on every side and one cramped hatch. Slow to climb into, hard to crack."
 	icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
 	icon_state = "cubical_body"
+	show_pilot = TRUE
+	roof_hatch = list("2" = list(20, 29), "4" = list(26, 33), "8" = list(16, 23))
+	pilot_positions = list(
+		list("1" = list(8, 15), "2" = list(8, 11), "4" = list(12, 12), "8" = list(4, 12)),
+	)
 	on_mech_icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
 	exosuit_desc_string = "a boxy, sealed chassis"
 	hatch_descriptor = "hatch"
+	cockpit_side = MECH_HATCH_TOP
+	sensor_viewport = TRUE
 	max_damage = 250
 	mech_health = 750 // gotta aim for the limbs
 	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
+	passenger_seats = 2
 	width = 2
 

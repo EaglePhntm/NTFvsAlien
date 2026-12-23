@@ -90,6 +90,11 @@
 	contains = list(/obj/item/mech_part/legs/tracks)
 	cost = 30
 
+/datum/supply_packs/modular_exosuit/legs_wheels
+	name = "wheels"
+	contains = list(/obj/item/mech_part/legs/wheels)
+	cost = 25
+
 /datum/supply_packs/modular_exosuit/legs_combat
 	name = "combat leg"
 	contains = list(/obj/item/mech_part/legs/combat)
@@ -126,13 +131,8 @@
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/software_utility
-	name = "Exosuit Software (Utility) (Inert into control module"
+	name = "Exosuit Software (Utility) (Insert into control module)"
 	contains = list(/obj/item/mech_software_board/utility)
-	cost = 5
-
-/datum/supply_packs/modular_exosuit/software_engineering
-	name = "Exosuit Software (Engineering) (Insert into control module)"
-	contains = list(/obj/item/mech_software_board/engineering)
 	cost = 5
 
 /datum/supply_packs/modular_exosuit/software_medical
@@ -169,6 +169,12 @@
 	name = "spotlights"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/spotlight)
 	cost = 5
+
+/datum/supply_packs/modular_exosuit/backup_battery
+	name = "Exosuit Backup Battery"
+	notes = "Shoulder-mounted. Comes with a high-capacity power cell; takes any other."
+	contains = list(/obj/item/mecha_parts/mecha_equipment/backup_battery)
+	cost = 40
 
 /datum/supply_packs/modular_exosuit/drill
 	name = "exosuit drill"

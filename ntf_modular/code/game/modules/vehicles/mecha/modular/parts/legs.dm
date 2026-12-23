@@ -1,7 +1,7 @@
 /**
  * Exosuit legs. Set speed, turning and footstep sounds.
  * Ordinary legs come one at a time and go on whichever side they're fitted to, so an exosuit has
- * a left and a right leg (they needn't match). Quadlegs and tracks are one stiff two-in-one unit
+ * a left and a right leg (they needn't match). Quadlegs, tracks and wheels are one stiff two-in-one unit
  * that fills both sides. One working leg can only hop (slow and unsteady); with none the exosuit
  * sits where it is. Legs are optional.
  */
@@ -30,6 +30,8 @@
 	var/tow_traction = 1
 	/// Braced wide enough that being dragged by a towline doesn't knock the exosuit over.
 	var/tow_braced = FALSE
+	/// Can be locked in place from the settings menu, to hold firm against a towline.
+	var/can_lock = FALSE
 	/// Heavy equipment doesn't slow these legs down (tracks).
 	var/ignores_load = FALSE
 	/// Supports stepping in the new direction on the same step it turns.
@@ -157,6 +159,7 @@
 	footprint = 3
 	tow_traction = 1.5
 	tow_braced = TRUE
+	can_lock = TRUE
 
 /obj/item/mech_part/legs/tracks
 	part_armor = list(MELEE = 90, BULLET = 70, LASER = 60, ENERGY = 15, BOMB = 50)
@@ -177,4 +180,32 @@
 	trips_when_damaged = FALSE
 	tow_traction = 2
 	tow_braced = TRUE
+	can_lock = TRUE
+	ignores_load = TRUE
+
+/obj/item/mech_part/legs/wheels
+	part_armor = list(MELEE = 60, BULLET = 40, LASER = 35, ENERGY = 10, BOMB = 30)
+	name = "wheels"
+	gender = PLURAL
+	exosuit_desc_string = "a wheeled truck base"
+	desc = "The bottom half of a truck, more or less. Quicker, nimbler and easier on the cell than tracks, and set wide enough to be hard to tip, but the tyres don't take much punishment or grip the ground as well. Takes up both sides of an exosuit."
+	icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
+	icon_state = "wheels"
+	on_mech_icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
+	pixel_x = -8
+	pixel_y = 0
+	paired = TRUE
+	max_damage = 110
+	move_delay = 1
+	turn_delay = 2
+	power_use = POWER_USAGE_LOW
+	step_sound = 'sound/mecha/engine.ogg'
+	turn_sound = 'sound/mecha/mechmove04.ogg'
+	stability = 80
+	footprint = 3
+	trips_when_damaged = FALSE
+	pivot_turn = TRUE
+	tow_traction = 1.2
+	tow_braced = TRUE
+	can_lock = TRUE
 	ignores_load = TRUE

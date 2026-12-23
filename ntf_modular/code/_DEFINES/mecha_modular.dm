@@ -41,9 +41,7 @@
 /// Sleeper, mender.
 #define MECH_SOFTWARE_MEDICAL "medical support systems"
 /// Ballistic and energy weapons.
-#define MECH_SOFTWARE_WEAPONS "standard weapon systems"
-/// RCD.
-#define MECH_SOFTWARE_ENGINEERING "advanced engineering systems"
+#define MECH_SOFTWARE_WEAPONS "weapon systems"
 
 // Mech part damage states.
 #define MECH_PART_UNDAMAGED 1
@@ -64,11 +62,47 @@
 #define MECH_FLIP_BACK "back"
 #define MECH_FLIP_LEFT "left side"
 #define MECH_FLIP_RIGHT "right side"
+/// A chassis's cockpit_side for a hatch in the roof: no side it can fall on pins that.
+#define MECH_HATCH_TOP "top"
 
 /// Highest chance (percent) that an exosuit's stability stops it toppling.
 #define MECH_MAX_STABILITY 95
 /// Stability gained or lost per point of difference between leg footprint and chassis width.
 #define MECH_STABILITY_PER_WIDTH 15
+
+// Energy shield field animations (equipment/shields.dm). The first and last match shield.dmi.
+#define MECH_ENERGY_FIELD_RAISE_TIME (0.6 SECONDS)
+#define MECH_ENERGY_FIELD_DROP_TIME (0.7 SECONDS)
+/// How long it keeps flickering after a hit.
+#define MECH_ENERGY_FIELD_DAMAGED_TIME (1.7 SECONDS)
+
+// Getting out of an exosuit that's lying on its cockpit (modular_flip.dm).
+/// Time each attempt to squeeze out takes.
+#define MECH_PINNED_ESCAPE_TIME (5 SECONDS)
+/// Percent chance each attempt works. At 20%, five attempts (25 seconds) on average.
+#define MECH_PINNED_ESCAPE_CHANCE 20
+
+// Cockpits pinned underwater (modular_flooding.dm). Water levels are percentages of the cockpit.
+/// Water that seeps in each second past a shut hatch.
+#define MECH_FLOOD_RATE_SHUT 1.5
+/// Water that pours in each second through an open hatch or a badly damaged chassis.
+#define MECH_FLOOD_RATE_OPEN 5
+/// Water that drains out each second once the cockpit is clear of the water.
+#define MECH_FLOOD_DRAIN_RATE 20
+/// Water level at which the electrics start leaking charge and shorting out.
+#define MECH_FLOOD_ELECTRICS_LEVEL 25
+/// Water level at which it's over the pilot's head.
+#define MECH_FLOOD_DROWN_LEVEL 50
+/// Oxygen damage per second while drowning, on top of the suffocation from not breathing.
+#define MECH_FLOOD_OXYLOSS 2.5
+/// Percent of the cell's capacity that leaks away each second in a completely flooded, running exosuit.
+#define MECH_FLOOD_CELL_LEAK 1
+/// Percent chance each second that a completely flooded, running exosuit shorts out and shuts down.
+#define MECH_FLOOD_SHORT_CHANCE 8
+/// Time between the sounds of water getting into a cockpit, and of someone drowning in it.
+#define MECH_FLOOD_SOUND_DELAY (3 SECONDS)
+/// How far from the exosuit those sounds carry, in tiles: 1.5 is the eight tiles around it. The people inside always hear them.
+#define MECH_FLOOD_SOUND_RANGE 1.5
 
 /// Furthest a shoulder weapon can be traversed either side of straight ahead, in degrees.
 /// Wider than NTF's normal firing cone: shoulder weapons skip that check (see _core_hooks.dm).
@@ -114,20 +148,85 @@
 #define MECH_TOW_MASS_PER_HEALTH 10
 /// Mass each piece of mounted equipment adds, before MECH_TOW_MASS_PER_HEALTH.
 #define MECH_TOW_EQUIPMENT_MASS 25
-/// How hard the winch motor reels in.
-#define MECH_TOW_WINCH_FORCE 20000
 /// Tension the towline takes before it snaps.
 #define MECH_TOW_LINE_STRENGTH 15000
-/// Load of anything that isn't a modular exosuit but is a vehicle (mechs, power loaders...).
-#define MECH_TOW_VEHICLE_LOAD 8000
+/// Mass of other vehicles per point of max_integrity: anything small on wheels, other mechs, and
+/// armoured vehicles (per tile they cover, so a tank is far heavier than a tankette).
+#define MECH_TOW_VEHICLE_MASS_PER_HEALTH 10
+#define MECH_TOW_MECHA_MASS_PER_HEALTH 18
+#define MECH_TOW_ARMORED_MASS_PER_HEALTH 48
+/// Counterweight on the RPL-Y cargo loader, which has little health but is built like a forklift.
+#define MECH_TOW_CARGO_LOADER_COUNTERWEIGHT 8000
 /// Furthest the hook can be thrown, and the longest the line runs out to.
 #define MECH_TOW_HOOK_RANGE 6
-/// Time between winch reels, each one tile of line.
+/// Time between the winch's pulses.
 #define MECH_TOW_REEL_DELAY (1 SECONDS)
-/// Power each reel of the winch uses.
+/// Tension each pulse winds onto a taut line. Once there's enough to shift one end, that end moves.
+#define MECH_TOW_PULSE_TENSION 3000
+/// Share of the tension left on the line after something moves a tile.
+#define MECH_TOW_TENSION_KEPT 0.5
+/// Percent chance a pulse, or a heave, shifts a load just too heavy for it. It falls off with this
+/// power of how much too heavy: at 3, a load twice too heavy has an eighth of the chance.
+#define MECH_TOW_LUCK_CHANCE 40
+#define MECH_TOW_LUCK_POWER 3
+/// Percent chance a pulse against a load that's too heavy is the one the exosuit's footing gives out on
+/// (or, past MECH_TOW_LINE_STRENGTH, the line).
+#define MECH_TOW_GIVE_CHANCE 20
+/// Pulled harder than its footing holds, an exosuit slides or tips over. At or below the first footing it
+/// always slides; from there the chance to tip climbs to MECH_TOW_TIP_CHANCE percent at the second.
+#define MECH_TOW_SLIDE_FOOTING 2500
+#define MECH_TOW_TIP_FOOTING 7500
+#define MECH_TOW_TIP_CHANCE 85
+/// Walking against a load that's too heavy, time between heaves, and the percent chance, before
+/// stability, that each one topples the exosuit.
+#define MECH_TOW_HEAVE_DELAY (1 SECONDS)
+#define MECH_TOW_HEAVE_TOPPLE_CHANCE 5
+/// A load pulled against something it can't get past takes this much damage a second, and so does what the
+/// hook's fixed to (MECH_TOW_ATTACH_HEALTH). A person's arm or leg gives out first, at MECH_TOW_LIMB_TEAR.
+#define MECH_TOW_JAM_DAMAGE 20
+/// The same for being pulled along freely by the head or body. Arms and legs take that without harm.
+#define MECH_TOW_DRAG_DAMAGE 5
+/// A hook thrown at someone only catches on what they're wearing: it does no harm, but works loose this much faster.
+#define MECH_TOW_THROWN_SLIP 2
+#define MECH_TOW_ATTACH_HEALTH 120
+#define MECH_TOW_LIMB_TEAR 80
+/// Time for someone on foot to fix the hook onto something.
+#define MECH_TOW_ATTACH_TIME (1.5 SECONDS)
+/// Power each pulse of the winch uses.
 #define MECH_TOW_REEL_POWER 30
-/// Percent chance an exosuit dragged by its own towline falls over, unless its legs are made to anchor.
-#define MECH_TOW_TOPPLE_CHANCE 70
+/// Percent chance, before stability, that each tile an exosuit on ordinary legs, powered up, is towed
+/// or winched along topples it. Locked tracks, wheels or quadlegs risk this much whatever their stability.
+/// It can't trip while the winch is reeling it in and it's right next to the exosuit towing it.
+#define MECH_TOWED_TOPPLE_CHANCE 25
+/// The same for tracks, wheels and quadlegs left free, which just roll or scuttle along.
+#define MECH_TOWED_TOPPLE_CHANCE_BRACED 3
+/// Percent chance a tile, whatever its stability, for one towed on ordinary legs with its power off:
+/// they're stiff, so it can't keep up.
+#define MECH_TOWED_STIFF_TOPPLE_CHANCE 60
+/// How hard anything on free tracks, wheels or quadlegs is to tow, per unit of mass. Locked, it digs in.
+#define MECH_TOW_ROLLING_DRAG 0.8
+/// How hard an exosuit lying on the ground is to drag, per unit of mass.
+#define MECH_TOW_FLIPPED_DRAG 1.3
+/// Bad footing (water, stairs, broken floor) adds its own chance this many times over for one on ordinary legs being towed.
+#define MECH_TOWED_TERRAIN_MULT 3
+/// Percent chance, before stability, that each tile an exosuit winches itself forwards topples it.
+#define MECH_SELF_WINCH_TOPPLE_CHANCE 30
+/// The same for low, wide bases: tracks, wheels, quadlegs, or no legs at all.
+#define MECH_SELF_WINCH_TOPPLE_CHANCE_BRACED 6
+/// Those chances are multiplied by this when it's winched backwards or sideways.
+#define MECH_SELF_WINCH_TOPPLE_ASKEW 0.3
+/// Locked tracks, wheels or quadlegs make the exosuit this many times harder to drag.
+#define MECH_LEG_LOCK_FOOTING 3
+/// Time each attempt by a toppled exosuit to winch itself upright takes.
+#define MECH_WINCH_RIGHT_TIME (4 SECONDS)
+/// Percent chance each attempt works for an exosuit of MECH_WINCH_RIGHT_MASS. Twice the mass, half the chance.
+#define MECH_WINCH_RIGHT_CHANCE 40
+#define MECH_WINCH_RIGHT_MASS 5000
+/// The least and most that chance can be, however heavy or light the exosuit.
+#define MECH_WINCH_RIGHT_CHANCE_MIN 5
+#define MECH_WINCH_RIGHT_CHANCE_MAX 80
+/// Longest name a player can give an exosuit, in characters.
+#define MECH_MAX_PLAYER_NAME 40
 /// Time for someone hooked to work the hook loose.
 #define MECH_TOW_UNHOOK_TIME (3 SECONDS)
 /// Towline modes.

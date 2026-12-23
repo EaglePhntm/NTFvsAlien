@@ -318,13 +318,15 @@
 	// Cockpit.
 	if(body)
 		enclosed = body.is_enclosed()
-		max_occupants = max(1, length(body.pilot_positions))
+		max_occupants = max(1, length(body.pilot_positions) + body.passenger_seats)
 	if(enclosed)
 		mecha_flags |= IS_ENCLOSED
 	else
 		mecha_flags &= ~IS_ENCLOSED
 
 	refresh_movement()
+	if(legs_locked && !can_lock_legs()) // Broken or taken off.
+		set_legs_locked(FALSE)
 
 	// Arms: the strongest working arm punches.
 	force = 0
@@ -482,6 +484,15 @@
 		return TRUE
 	if(istype(thing, /obj/item/cell))
 		target = body
+		// Its own slot first, then an empty backup battery.
+		if(!body || body.cell)
+			for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
+				if(battery.cell)
+					continue
+				if(!parts_accessible())
+					break
+				battery.install_cell(thing, user)
+				return TRUE
 	else if(istype(thing, /obj/item/mech_software_module))
 		// Sensors first; the chassis takes one too (the only place on exosuits without sensors).
 		if(head && !head.software)
@@ -531,6 +542,9 @@
 	// So a flat cell can be swapped without stripping the exosuit down to its chassis.
 	if(body?.cell)
 		.["[body.cell.name] (chassis)"] = body.cell
+	for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
+		if(battery.cell)
+			.["[battery.cell.name] (backup battery, [battery.mounted_hardpoint])"] = battery.cell
 
 /// The base mech's examine lines for its integrity. Modular exosuits describe their chassis's frame instead.
 GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "It's slightly damaged.", "It's badly damaged.", "It's heavily damaged.", "It's falling apart."))
@@ -600,6 +614,8 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	. = list("Chassis frame: [round(100 * obj_integrity / max_integrity)]%")
 	for(var/obj/item/mech_part/part as anything in get_parts())
 		. += part.get_diagnostics()
+	for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
+		. += "Backup battery ([battery.mounted_hardpoint]): [battery.cell ? "[battery.cell.name] ([round(battery.cell.percent())]%)" : "no power cell"]"
 
 /obj/vehicle/sealed/mecha/modular/can_use_hands(mob/living/user)
 	// During a click, only the arm on the clicked button's side counts (see on_mouseclick()).
@@ -617,6 +633,8 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 			to_chat(occupants, span_warning("Error: propulsion unit is not responding!"))
 			TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
 		return FALSE
+	if(check_legs_locked(user))
+		return FALSE
 	var/atom/old_loc = loc
 	var/old_dir = dir
 	pivot_step = uses_pivot_turn()
@@ -624,9 +642,15 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	// exosuits have neither: the exosuit fills them itself for the move only.
 	scanmod = src
 	capacitor = src
+	// Nor without a cell of its own, but a backup battery will do.
+	if(!cell)
+		var/list/backups = get_power_cells()
+		if(length(backups))
+			cell = backups[1]
 	. = ..()
 	scanmod = null
 	capacitor = null
+	cell = body?.cell
 	// Turning on the spot uses the legs' turn delay instead of the step delay.
 	if(loc == old_loc && dir != old_dir)
 		COOLDOWN_START(src, cooldown_vehicle_move, turn_delay)

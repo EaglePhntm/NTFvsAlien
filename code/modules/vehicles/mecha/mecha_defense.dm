@@ -136,7 +136,7 @@
 /obj/vehicle/sealed/mecha/emp_act(severity)
 	. = ..()
 	playsound(src, 'sound/magic/lightningshock.ogg', 50, FALSE)
-	use_power((cell.maxcharge * 0.4) / (severity))
+	use_power((cell?.maxcharge * 0.4) / (severity))
 	take_damage(100 / severity, BURN, ENERGY)
 
 	for(var/mob/living/living_occupant AS in occupants)

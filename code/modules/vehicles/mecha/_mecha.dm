@@ -521,7 +521,7 @@
 			take_damage(10, BURN, FIRE)
 
 		if(internal_damage & MECHA_INT_SHORT_CIRCUIT)
-			if(get_charge())
+			if(cell?.charge)
 				spark_system.start()
 				cell.charge -= min(10 * delta_time, cell.charge)
 				cell.maxcharge -= min(10 * delta_time, cell.maxcharge)

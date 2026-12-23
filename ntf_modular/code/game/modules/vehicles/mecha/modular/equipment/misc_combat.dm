@@ -217,6 +217,12 @@
 	var/zap_stamina_damage = 80
 	/// How long a zap knocks someone down.
 	var/knockdown_time = 6 SECONDS
+	/// The same for a xenomorph that's out of plasma. They only stay down for a fifth of it: 3 seconds.
+	var/xeno_knockdown_time = 15 SECONDS
+	/// Share of a xenomorph's plasma a zap drains. It's only knocked down once it hasn't got that much left.
+	var/xeno_plasma_drain = 0.35
+	/// Slowdown per zap on a xenomorph. Doesn't add up.
+	var/xeno_slowdown = 1
 
 /obj/item/mecha_parts/mecha_equipment/stun_baton/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
 	return FALSE // Needs a modular exosuit's hand hardpoints.
@@ -282,12 +288,29 @@
 /obj/item/mecha_parts/mecha_equipment/stun_baton/proc/zap(mob/living/victim, mob/living/user)
 	playsound(chassis, 'sound/weapons/egloves.ogg', 60, TRUE)
 	chassis.visible_message(span_danger("[chassis] jams [src] into [victim]!"), blind_message = span_hear("You hear a loud electrical crack."))
-	if(!HAS_TRAIT(victim, TRAIT_BATONIMMUNE))
+	if(isxeno(victim))
+		zap_xeno(victim)
+	else if(!HAS_TRAIT(victim, TRAIT_BATONIMMUNE))
 		victim.apply_effects(stutter = 10, eye_blur = 5, stamloss = zap_stamina_damage)
 		victim.ParalyzeNoChain(knockdown_time)
 		victim.Confused(10 SECONDS)
 	if(user)
 		log_combat(user, victim, "stunned", src, "(exosuit [chassis])")
+
+/// Batons don't stun xenomorphs, but this one is strong enough to slow them and burn off their plasma. One
+/// that can't cover the drain goes down. Castes whose plasma can't be drained are only slowed.
+/obj/item/mecha_parts/mecha_equipment/stun_baton/proc/zap_xeno(mob/living/carbon/xenomorph/victim)
+	victim.slowdown(xeno_slowdown)
+	var/drain = xeno_plasma_drain * victim.xeno_caste.plasma_max * victim.xeno_caste.plasma_regen_limit
+	if(!drain || (victim.xeno_caste.caste_flags & CASTE_PLASMADRAIN_IMMUNE))
+		return
+	var/drained_dry = victim.plasma_stored <= 0 || victim.plasma_stored < drain
+	victim.use_plasma(drain)
+	if(!drained_dry)
+		to_chat(victim, span_xenowarning("The shock burns away some of our plasma!"))
+		return
+	to_chat(victim, span_xenodanger("We have no plasma left to resist the shock!"))
+	victim.ParalyzeNoChain(xeno_knockdown_time)
 
 #define MECH_CROSSBOW_MAX_BOLTS 7
 #define MECH_CROSSBOW_PER_BOLT 5

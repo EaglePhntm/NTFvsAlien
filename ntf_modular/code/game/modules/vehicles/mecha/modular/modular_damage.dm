@@ -442,16 +442,52 @@
 	. = ..()
 	pending_hit_zone = null
 
-/// Asks for a new name (plain BYOND input, no tgui).
-/obj/vehicle/sealed/mecha/modular/proc/rename_exosuit(mob/user)
-	var/new_name = reject_bad_name(input(user, "Choose a new exosuit name", "Rename [src]", name) as text|null, allow_numbers = TRUE)
-	if(!new_name || !user.modular_mech_can_reach(src) || !parts_accessible())
+/// TRUE if `user` can rename it: from the controls, or with a pen on its open maintenance panel.
+/obj/vehicle/sealed/mecha/modular/proc/can_rename(mob/living/user)
+	if(QDELETED(src) || QDELETED(user) || user.incapacitated(TRUE))
+		return FALSE
+	if(user in occupants)
+		return user in return_controllers_with_flag(VEHICLE_CONTROL_SETTINGS)
+	return parts_accessible() && !LAZYLEN(occupants) && user.modular_mech_can_reach(src) && istype(user.get_active_held_item(), /obj/item/tool/pen)
+
+/// Asks `user` for a new name, in the text box they've picked in their preferences.
+/obj/vehicle/sealed/mecha/modular/proc/rename_exosuit(mob/living/user)
+	if(!user.client || !can_rename(user))
+		return FALSE
+	// Not encoded here: clean_player_name() drops everything that isn't plain text.
+	var/new_name = tgui_input_text(user, "Choose a new name for the exosuit (up to [MECH_MAX_PLAYER_NAME] characters).", "Rename exosuit", strip_improper(name), MECH_MAX_PLAYER_NAME, encode = FALSE)
+	// They may have climbed out or walked off while typing.
+	if(isnull(new_name) || !can_rename(user))
+		return FALSE
+	return set_player_name(new_name, user)
+
+/**
+ * Makes a name typed by a player safe to show anywhere, keeping its upper and lower case (reject_bad_name()
+ * would capitalise every word). Only letters, numbers, spaces and symbols that mean nothing to HTML are left,
+ * starting with a letter. Null if what's left isn't a usable name.
+ */
+/proc/clean_player_name(text, max_length = MAX_NAME_LEN)
+	var/static/regex/unsafe = regex(@"[^A-Za-z0-9 '.~|@:#$%*+-]", "g")
+	var/static/regex/lead_in = regex(@"^[^A-Za-z]+")
+	var/static/regex/spaces = regex(@" {2,}", "g")
+	text = lead_in.Replace(unsafe.Replace("[text]", ""), "")
+	text = trim(copytext(spaces.Replace(text, " "), 1, max_length + 1))
+	// Still turns down names that are too short or reserved.
+	return reject_bad_name(text, allow_numbers = TRUE, max_length = max_length) ? text : null
+
+/// Gives it a name typed by a player, cleaned up and checked against the word filter. Returns TRUE if it took.
+/obj/vehicle/sealed/mecha/modular/proc/set_player_name(new_name, mob/living/user)
+	new_name = clean_player_name(new_name, MECH_MAX_PLAYER_NAME)
+	if(!new_name)
+		to_chat(user, span_warning("That isn't a valid name. Use letters, numbers and basic punctuation, with at least two letters or numbers."))
 		return FALSE
 	if(is_ic_filtered(new_name) || is_soft_ic_filtered(new_name))
 		to_chat(user, span_warning("That name contains a prohibited word."))
 		return FALSE
+	var/old_name = name
 	name = new_name
-	to_chat(user, span_notice("You write \"[new_name]\" on [src]'s maintenance plate."))
+	log_game("[key_name(user)] renamed the exosuit [old_name] to [new_name] at [AREACOORD(src)].")
+	to_chat(user, span_notice("The exosuit is now called \"[new_name]\"."))
 	update_hud()
 	return TRUE
 
@@ -635,7 +671,7 @@
 		return
 	var/obj/item/thing = modular_mech_pick(user, src, choices)
 	var/atom/holder = thing?.loc
-	if(!thing || !(holder == src || (holder in get_parts())) || !user.modular_mech_can_reach(src))
+	if(!thing || !(holder == src || (holder in get_parts()) || (holder in flat_equipment)) || !user.modular_mech_can_reach(src))
 		return
 	user.visible_message(span_notice("[user] starts removing [thing] from [src]."), span_notice("You start removing [thing] from [src]."))
 	if(!tool.use_tool(src, user, 3 SECONDS, volume = 50) || thing.loc != holder || LAZYLEN(occupants))
@@ -645,6 +681,9 @@
 	else if(istype(thing, /obj/item/mecha_parts/mecha_equipment))
 		var/obj/item/mecha_parts/mecha_equipment/equip = thing
 		equip.detach(drop_location())
+	else if(istype(holder, /obj/item/mecha_parts/mecha_equipment/backup_battery))
+		thing.forceMove(drop_location())
+		thing.update_appearance()
 	else
 		// A sub-part inside one of the mech parts.
 		var/obj/item/mech_part/part = holder

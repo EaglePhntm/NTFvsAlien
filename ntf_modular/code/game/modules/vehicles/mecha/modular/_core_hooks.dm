@@ -17,6 +17,8 @@
 	var/mech_overlay_state
 	/// Icon holding the overlay states.
 	var/mech_overlay_icon = 'ntf_modular/icons/mecha/modular/mech_weapon_overlays.dmi'
+	/// Works on a toppled modular exosuit too, and in any direction (weapons only fire ahead).
+	var/usable_while_down = FALSE
 	/// Hardpoint this is mounted on, when on a modular exosuit.
 	var/mounted_hardpoint
 
@@ -172,13 +174,32 @@
 /mob/living/carbon/human/update_sight()
 	. = ..()
 	var/obj/vehicle/sealed/mecha/modular/mech = loc
-	if(!client || stat == DEAD || !istype(mech) || !mech.sensors_working())
+	if(!client || !istype(mech) || !mech.sees_through_sensors(src))
+		clear_fullscreen("modular_mech_lens", 0.3 SECONDS)
+		clear_fullscreen("modular_mech_static", 0.3 SECONDS)
 		return
-	set_sight(sight | (mech.head.vision_flags & (SEE_MOBS|SEE_TURFS|SEE_OBJS)))
-	if(mech.head.vision_flags & SEE_MOBS)
-		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_MEDIUM)
-		see_in_dark = max(see_in_dark, 8)
-	sync_lighting_plane_cutoff()
+	mech.head.apply_vision(src)
+
+/// Adds the sensors' vision to what `pilot` sees, on top of any night vision they're wearing.
+/obj/item/mech_part/sensors/proc/apply_vision(mob/living/pilot)
+	pilot.set_sight(pilot.sight | vision_flags)
+	// The lens: the edges of the view darken to a fifth of the picture's own brightness, in its tint.
+	var/atom/movable/screen/fullscreen/lens = pilot.overlay_fullscreen("modular_mech_lens", /atom/movable/screen/fullscreen/damage/brute/nvg/mech_lens, 4)
+	lens.color = list(0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, night_vision[1] / 500, night_vision[2] / 500, night_vision[3] / 500, 0)
+	if(has_static)
+		pilot.overlay_fullscreen("modular_mech_static", /atom/movable/screen/fullscreen/flash/noise/mech_static)
+	else
+		pilot.clear_fullscreen("modular_mech_static", 0)
+	pilot.lighting_color_cutoffs = blend_cutoff_colors(pilot.lighting_color_cutoffs, night_vision)
+	pilot.sync_lighting_plane_cutoff()
+
+/// The rim of the sensors' lens while their night vision is on. Lower `alpha` for a fainter one.
+/atom/movable/screen/fullscreen/damage/brute/nvg/mech_lens
+	alpha = 190
+
+/// The static in basic sensors' night vision: fainter than the faintest goggles' (20).
+/atom/movable/screen/fullscreen/flash/noise/mech_static
+	alpha = 12
 
 /*
  * Helpers.
@@ -252,7 +273,10 @@
 		return
 	var/dir_to_target = get_dir(src, target)
 	if(!(mecha_flags & OMNIDIRECTIONAL_ATTACKS) && dir_to_target && !(dir_to_target & dir))//wrong direction
-		return
+		// Lying down it can't turn to face anything.
+		var/obj/item/mecha_parts/mecha_equipment/aimed = flipped && get_click_equipment(user, modifiers)
+		if(!aimed?.usable_while_down)
+			return
 	var/mob/living/livinguser = user
 	if(!is_equipment_controller(user))
 		balloon_alert(user, "wrong seat for equipment!")

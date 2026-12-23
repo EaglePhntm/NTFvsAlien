@@ -176,6 +176,17 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 /obj/vehicle/sealed/mecha/modular/proc/get_part_image(obj/item/mech_part/part, state_suffix = "", painted = TRUE)
 	return part.get_mech_image(state_suffix, painted)
 
+/// The sensors as drawn on the exosuit, or null if they can't be seen.
+/obj/vehicle/sealed/mecha/modular/proc/get_sensor_image()
+	if(!head || body.hides_head)
+		return
+	if(!body.sensor_viewport)
+		return get_part_image(head)
+	// The viewport is on the front, and dark once the sensors behind it are wrecked.
+	if(dir != SOUTH || head.is_wrecked() || body.is_wrecked())
+		return
+	return get_modular_mech_image(replacetext(head.icon_state, "_head", "_overlay"), MECH_PARTS_EXTRA_ICON, body.color)
+
 /// TRUE while the cockpit hatch is shut.
 /obj/vehicle/sealed/mecha/modular/proc/is_hatch_closed()
 	return LAZYLEN(occupants) > 0
@@ -199,26 +210,32 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	// With the canopy shut, only the visor pass below should show the pilot.
 	if(side_profile && (!hatch_closed || body.is_wrecked()))
 		. += get_pilot_overlays(hatch_closed)
-	var/image/layer_image = get_part_image(body)
+	// A chassis with a roof hatch is drawn whole in its open sprite, so that goes in place of the shut
+	// one: over the top of everything it would hide the sensors, the spotlight and the legs.
+	var/roof_open = body.roof_hatch && !hatch_closed && !body.is_wrecked()
+	// Facing away, the raised hatch is in front of the pilot.
+	var/pilot_behind_hatch = body.roof_hatch && dir == NORTH
+	if(pilot_behind_hatch)
+		. += get_pilot_overlays(hatch_closed)
+	var/image/layer_image = get_part_image(body, roof_open ? "_overlay_open" : "")
 	if(layer_image)
 		. += layer_image
-	if(head && !body.hides_head)
-		layer_image = get_part_image(head)
-		if(layer_image)
-			. += layer_image
+	layer_image = get_sensor_image()
+	if(layer_image)
+		. += layer_image
 	// As on Bay: head equipment, the pilot, then the legs, then the hatch (shut or open) over them,
 	// then the arms.
 	. += get_equipment_overlays(under_pilot = TRUE)
 	// From the rear the crawler rider sits in front of the handlebars and tracks.
 	var/rider_in_front = dir == NORTH && istype(body, /obj/item/mech_part/chassis/crawler)
-	if(!rider_in_front && !side_profile)
+	if(!rider_in_front && !side_profile && !pilot_behind_hatch)
 		. += get_pilot_overlays(hatch_closed)
 	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
 		layer_image = get_part_image(leg)
 		if(layer_image)
 			. += layer_image
 	// A wrecked chassis has no canopy or cage left to draw.
-	if(!body.is_wrecked())
+	if(!body.is_wrecked() && !roof_open)
 		layer_image = get_part_image(body, hatch_closed ? "_overlay" : "_overlay_open")
 		if(layer_image)
 			. += layer_image
@@ -239,8 +256,10 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	. = list()
 	if(!body || !body.show_pilot || !(body.transparent_cabin || !body.is_enclosed() || !hatch_closed))
 		return
-	var/mask_state = body.pilot_masked_by_body ? body.icon_state : "[body.icon_state]_pilot_mask[hatch_closed ? "" : "_open"]"
-	var/has_mask = body.pilot_masked_by_body || body.has_pilot_mask(mask_state)
+	var/mask_state = (body.pilot_masked_by_body || body.roof_hatch) ? body.icon_state : "[body.icon_state]_pilot_mask[hatch_closed ? "" : "_open"]"
+	if(body.roof_hatch && body.is_wrecked()) // No hatch left to stick out of.
+		return
+	var/has_mask = body.pilot_masked_by_body || body.roof_hatch || body.has_pilot_mask(mask_state)
 	var/seat = 0
 	for(var/mob/living/pilot as anything in occupants)
 		if(!ishuman(pilot))
@@ -350,6 +369,12 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 			var/icon/canvas = icon('icons/blanks/32x32.dmi', "nothing")
 			if(!mask.Width() || !mask.Height())
 				return null
+			if(body.roof_hatch)
+				// Everything above the roof line, and only what's inside the opening below it.
+				var/list/opening = body.roof_hatch["[facing]"] || list(1, mask.Width())
+				mask.DrawBox(null, 1, 1, mask.Width(), mask.Height())
+				mask.DrawBox("#ffffff", 1, 38, mask.Width(), mask.Height())
+				mask.DrawBox("#ffffff", opening[1], 34, opening[2], 37)
 			canvas.Scale(mask.Width(), mask.Height())
 			canvas.Blend(flat, ICON_OVERLAY, offsets[1] + 1, offsets[2] + 1)
 			if(body.pilot_masked_by_body && (facing == EAST || facing == WEST))
@@ -455,6 +480,6 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 	// NTF mechs turn to face dir_in (south) whenever someone gets in or out. Modular exosuits stay
 	// facing the way they are.
 	dir_in = dir
-	// Pilots and the energy shield bubble are drawn differently depending on facing.
+	// Pilots and equipment are drawn differently depending on facing.
 	if(dir != old_dir)
 		update_appearance(UPDATE_OVERLAYS)

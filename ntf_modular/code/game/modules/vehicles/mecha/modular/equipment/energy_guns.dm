@@ -20,9 +20,8 @@
 	return FALSE
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/get_hud_status_value()
-	if(!chassis?.cell)
-		return 0
-	return chassis.cell.charge / chassis.cell.maxcharge
+	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	return istype(mech) ? mech.get_charge_fraction() : 0
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/taser
 	name = "mounted taser carbine"

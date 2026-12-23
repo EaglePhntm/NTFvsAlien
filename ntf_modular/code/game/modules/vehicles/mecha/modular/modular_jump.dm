@@ -131,7 +131,7 @@
 /obj/vehicle/sealed/mecha/modular/proc/try_jump(mob/living/pilot)
 	if(jumping || climbing || flipped || power != MECH_POWER_ON || !(pilot in occupants) || pilot.stat != CONSCIOUS)
 		return FALSE
-	if(TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_JUMP))
+	if(TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_JUMP) || check_legs_locked(pilot))
 		return FALSE
 	if(get_working_leg_sides() < 2)
 		balloon_alert(pilot, "legs can't take it")
