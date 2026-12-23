@@ -401,10 +401,10 @@
 					<li>Secure the mainboard with a screwdriver.</li>
 					<li>Install the peripherals control module (Not included. Use supplied datadisk to create one).</li>
 					<li>Secure the peripherals control module with a screwdriver.</li>
-					<li>Install the internal armor plating (Not included due to NTC regulations. Can be made using 5 metal sheets).</li>
+					<li>Install the internal armor plating (Not included. Can be made using 5 metal sheets).</li>
 					<li>Secure the internal armor plating with a wrench.</li>
 					<li>Weld the internal armor plating to the chassis.</li>
-					<li>Install the external reinforced armor plating (Not included due to NTC regulations. Can be made using 5 reinforced metal sheets).</li>
+					<li>Install the external reinforced armor plating (Not included. Can be made using 5 reinforced metal sheets).</li>
 					<li>Secure the external reinforced armor plating with a wrench.</li>
 					<li>Weld the external reinforced armor plating to the chassis.</li>
 				</ol>
@@ -699,7 +699,7 @@
 
 /obj/item/book/manual/security_space_law
 	name = "Corporate Regulations"
-	desc = "A set of NTC guidelines for keeping law and order on their space stations."
+	desc = "A set of corporate guidelines for keeping law and order on their space stations."
 	icon_state = "bookSpaceLaw"
 	author = "The Ninetails Corporation"
 	title = "Corporate Regulations"
@@ -740,11 +740,11 @@
 
 
 /obj/item/book/manual/medical_diagnostics_manual
-	name = "NTC Medical Diagnostics Manual"
+	name = "NM Medical Diagnostics Manual"
 	desc = "First, do no harm. A detailed medical practitioner's guide."
 	icon_state = "bookMedical"
-	author = "NTC Medicine Department"
-	title = "NTC Medical Diagnostics Manual"
+	author = "NM Medicine Department"
+	title = "NM Medical Diagnostics Manual"
 
 	dat = {"<html>
 				<head>
