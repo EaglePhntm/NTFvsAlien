@@ -336,7 +336,7 @@
 	id = "resin_synthesis"
 	ui_icon = "toxincoater"
 	name = "Resin Synthesis"
-	desc = "Fire-proofing jelly grown from xenomorph resin."
+	desc = "Fire-proofing jelly grown from xenomorph resin, still only works on xenomorphs."
 	cost = 10000
 	prereq_ids = list("xenobiology_2", "phoron_2")
 	possible_sources = list(RND_ARTIFACT_ALIEN, RND_ARTIFACT_EXCAVATION)
@@ -346,7 +346,7 @@
 	id = "autodoc_armor"
 	ui_icon = "traumateam"
 	name = "Autodoc Armour"
-	desc = "Armour that treats its wearer."
+	desc = "Armour module that treats its wearer."
 	cost = 12000
 	prereq_ids = list("biotech_2", "parts_3")
 	possible_sources = list(RND_ARTIFACT_ALIEN, RND_ARTIFACT_INTEL)

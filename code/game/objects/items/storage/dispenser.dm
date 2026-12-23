@@ -120,7 +120,9 @@
 	var/obj/item/storage/internal_bag = get_internal_item()
 	for(var/mob/watching in internal_bag?.storage_datum.content_watchers)
 		internal_bag.storage_datum.close(watching)
-	return ..()
+	. = ..()
+	if(!. && internal_bag && !QDELETED(src))
+		deploy() //we were shut down to be packed up, so go back to working or we'd be stuck inactive
 
 /obj/item/storage/backpack/dispenser
 	name = "TX-9000 provisions dispenser"

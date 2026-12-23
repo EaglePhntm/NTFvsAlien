@@ -187,31 +187,23 @@
 
 	if(!issamexenohive(AM))
 		if(living_stepper)
-			living_stepper.next_move_slowdown += charges * 2 //Acid spray has slow down so this should too; scales with charges, Min 2 slowdown, Max 10
-			living_stepper.apply_damage(charges * 10, BURN, BODY_ZONE_PRECISE_L_FOOT, ACID, penetration = 33)
-			living_stepper.apply_damage(charges * 10, BURN, BODY_ZONE_PRECISE_R_FOOT, ACID, penetration = 33)
+			punish_stepper(living_stepper)
 			charges_used = charges
 
 		else if(isvehicle(AM))
 			var/obj/vehicle/vehicle_stepper = AM
-			vehicle_stepper.take_damage(charges * 20, BURN, ACID, armour_penetration = 33)
-			COOLDOWN_INCREMENT(vehicle_stepper, cooldown_vehicle_move, charges * 2)
-			charges_used = charges
+			if(punish_vehicle(vehicle_stepper))
+				charges_used = charges
 
 		if(!charges_used)
 			return
 
-		AM.visible_message(span_danger("[AM] is immersed in [src]'s acid!") , \
-		span_danger("We are immersed in [src]'s acid!") , null, 5)
-		playsound(AM, "sound/bullets/acid_impact1.ogg", 10 * charges)
-		new /obj/effect/temp_visual/acid_bath(get_turf(src))
-
 	if(!charges_used)
 		return
 
-	var/datum/effect_system/smoke_spread/xeno/acid/opaque/acid_smoke = new(get_turf(src)) //spawn acid smoke when charges are actually used
-	acid_smoke.set_up(0, src) //acid smoke in the immediate vicinity
-	acid_smoke.start()
+	var/datum/effect_system/smoke_spread/smoke_cloud = new smoketype(get_turf(src)) //spawn the well's smoke when charges are actually used
+	smoke_cloud.set_up(0, src) //smoke in the immediate vicinity
+	smoke_cloud.start()
 
 	charges -= charges_used
 	update_icon()
@@ -224,3 +216,13 @@
 	span_danger("We are immersed in [src]'s acid!") , null, 5)
 	playsound(stepper, "sound/bullets/acid_impact1.ogg", 10 * charges)
 	new /obj/effect/temp_visual/acid_bath(get_turf(stepper))
+
+/// Handles a vehicle entering the well. Return TRUE to consume its charges and release smoke.
+/obj/structure/xeno/acidwell/proc/punish_vehicle(obj/vehicle/vehicle_stepper)
+	vehicle_stepper.take_damage(charges * 20, BURN, ACID, armour_penetration = 33)
+	COOLDOWN_INCREMENT(vehicle_stepper, cooldown_vehicle_move, charges * 2)
+	vehicle_stepper.visible_message(span_danger("[vehicle_stepper] is immersed in [src]'s [content_name]!") , \
+	span_danger("We are immersed in [src]'s [content_name]!") , null, 5)
+	playsound(vehicle_stepper, "sound/bullets/acid_impact1.ogg", 10 * charges)
+	new /obj/effect/temp_visual/acid_bath(get_turf(src))
+	return TRUE

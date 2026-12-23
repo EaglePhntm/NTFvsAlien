@@ -732,11 +732,6 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	keyslot = /obj/item/encryptionkey/retired
 	frequency = FREQ_RETIRED
 
-/obj/item/radio/headset/distress/erp
-	name = "prankster headset"
-	keyslot = /obj/item/encryptionkey/erp
-	frequency = FREQ_ERP
-
 //SOM headsets
 
 /obj/item/radio/headset/mainship/som

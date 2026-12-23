@@ -28,9 +28,7 @@
 /obj/item/mecha_parts/mecha_equipment
 	/// Takes the paint of the exosuit part it's mounted on.
 	var/takes_paint = TRUE
-	/// In a hand on the far side of the exosuit (both hands facing north, the left facing east, the
-	/// right facing west), draw it behind the exosuit instead of over it. For big one-piece sprites
-	/// like the ballistic shield.
+	/// Keep the entire hand sprite together even facing south (e.g. a ballistic shield).
 	var/hides_behind_on_far_side = FALSE
 
 /// Called when the hand this is mounted in is armed or made safe.
@@ -43,9 +41,9 @@
 		if(NORTH)
 			return TRUE
 		if(EAST)
-			return hardpoint == HARDPOINT_LEFT_HAND
-		if(WEST)
 			return hardpoint == HARDPOINT_RIGHT_HAND
+		if(WEST)
+			return hardpoint == HARDPOINT_LEFT_HAND
 	return FALSE
 
 /// Hardpoints a piece of equipment can go on.
@@ -277,8 +275,8 @@
 
 /**
  * Overlays for mounted equipment.
- * Equipment whose sprite comes in two pieces ("[state]" and "[state]_over", like the ballistic
- * shield) draws the first piece behind the exosuit (`behind` = TRUE) and the second in front.
+ * Two-piece sprites normally straddle the hull. From the sides and back, both pieces of
+ * a hand tool stay on the same side of the hull as its hand.
  */
 /obj/vehicle/sealed/mecha/modular/get_equipment_overlays(behind = FALSE, under_pilot = FALSE)
 	. = list()
@@ -299,10 +297,13 @@
 				state = equip.mech_overlay_state
 				if(!modular_mech_overlay_exists(equip.mech_overlay_icon, state))
 					continue
-		if(equip.hides_behind_on_far_side && is_hand_hardpoint(hardpoint))
-			// One piece, drawn behind the exosuit when its hand is on the far side.
+		// Keep both tools. Draw the far hand behind the chassis and the near hand over it.
+		if(is_hand_hardpoint(hardpoint) && (dir != SOUTH || equip.hides_behind_on_far_side))
 			if(behind != mech_hand_is_far_side(hardpoint, dir))
 				continue
+			if(modular_mech_overlay_exists(equip.mech_overlay_icon, "[state]_over"))
+				. += get_modular_mech_equipment_image(state, equip.mech_overlay_icon, equip.takes_paint ? get_hardpoint_paint(hardpoint) : null)
+				state = "[state]_over"
 		else
 			var/two_piece = modular_mech_overlay_exists(equip.mech_overlay_icon, "[state]_over")
 			if(behind)
@@ -430,7 +431,7 @@ GLOBAL_LIST_EMPTY(modular_mech_auto_mask_cache)
 		painted.color = paint
 		painted.blend_mode = BLEND_MULTIPLY
 		base.overlays += painted
-	base.appearance_flags |= RESET_COLOR
+	base.appearance_flags |= RESET_COLOR|KEEP_TOGETHER
 	GLOB.modular_mech_image_cache[key] = base
 	return base
 

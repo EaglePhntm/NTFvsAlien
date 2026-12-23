@@ -28,9 +28,6 @@
 /particles/xeno_slash/ozelomelyn
 	color = "#CCB7C5"
 
-/particles/xeno_slash/aphrotoxin
-	color = "#ff02ab"
-
 /particles/xeno_smoke
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "smoke"
@@ -60,9 +57,6 @@
 
 /particles/xeno_smoke/ozelomelyn
 	color = "#CCB7C5"
-
-/particles/xeno_smoke/aphrotoxin
-	color = "#ff02ab"
 
 // ***************************************
 // *********** Defile
@@ -255,11 +249,6 @@
 					emitted_gas = new /datum/effect_system/smoke_spread/xeno/ozelomelyn(xeno_owner)
 				else
 					emitted_gas = new /datum/effect_system/smoke_spread/xeno/ozelomelyn/light(xeno_owner)
-			if(/datum/reagent/toxin/xeno_aphrotoxin)
-				if(opaque)
-					emitted_gas = new /datum/effect_system/smoke_spread/xeno/aphrotoxin/opaque(xeno_owner)
-				else
-					emitted_gas = new /datum/effect_system/smoke_spread/xeno/aphrotoxin/light(xeno_owner)
 
 	if(xeno_owner.IsStaggered()) //If we got staggered, return
 		to_chat(xeno_owner, span_xenowarning("We try to emit toxins but are staggered!"))
@@ -295,8 +284,6 @@
 			particle_holder = new(owner, /particles/xeno_smoke/transvitox)
 		if(/datum/reagent/toxin/xeno_ozelomelyn)
 			particle_holder = new(owner, /particles/xeno_smoke/ozelomelyn)
-		if(/datum/reagent/toxin/xeno_aphrotoxin)
-			particle_holder = new(owner, /particles/xeno_smoke/aphrotoxin)
 	particle_holder.pixel_x = 16
 	particle_holder.pixel_y = 16
 
@@ -364,8 +351,6 @@
 			newegg.gas_type = /datum/effect_system/smoke_spread/xeno/hemodile
 		if(/datum/reagent/toxin/xeno_transvitox)
 			newegg.gas_type = /datum/effect_system/smoke_spread/xeno/transvitox
-		if(/datum/reagent/toxin/xeno_aphrotoxin)
-			newegg.gas_type = /datum/effect_system/smoke_spread/xeno/aphrotoxin
 	qdel(alien_egg)
 
 	owner.record_war_crime()
@@ -379,7 +364,7 @@
 	name = "Select Reagent"
 	action_icon_state = "select_reagent0"
 	action_icon = 'icons/Xeno/actions/defiler.dmi'
-	desc = "Selects which reagent to use for reagent slash and noxious gas. Neuro causes increasing pain and stamina damage. Hemodile slows targets down, multiplied by each other xeno-based toxin. Transvitox converts burns to toxin, and causes additional toxin damage when they take brute damage, both effects multiplied by other xeno-based toxins. Ozelomelyn purges all medicines from their system rapidly and causes minor toxin damage. Aphrotoxin boosts larva growth in hosts and makes them stumble around."
+	desc = "Selects which reagent to use for reagent slash and noxious gas. Neuro causes increasing pain and stamina damage. Hemodile slows targets down, multiplied by each other xeno-based toxin. Transvitox converts burns to toxin, and causes additional toxin damage when they take brute damage, both effects multiplied by other xeno-based toxins. Ozelomelyn purges all medicines from their system rapidly and causes minor toxin damage."
 	use_state_flags = ABILITY_USE_BUSY|ABILITY_USE_LYING|ABILITY_USE_STAGGERED
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_SELECT_REAGENT,
@@ -425,7 +410,6 @@
 		DEFILER_HEMODILE = image('icons/Xeno/actions/defiler.dmi', icon_state = DEFILER_HEMODILE),
 		DEFILER_TRANSVITOX = image('icons/Xeno/actions/defiler.dmi', icon_state = DEFILER_TRANSVITOX),
 		DEFILER_OZELOMELYN = image('icons/Xeno/actions/defiler.dmi', icon_state = DEFILER_OZELOMELYN),
-		DEFILER_APHROTOXIN = image('ntf_modular/icons/Xeno/actions.dmi', icon_state = DEFILER_APHROTOXIN),
 		)
 	var/toxin_choice = show_radial_menu(owner, owner, defiler_toxin_images_list, radius = 48)
 	if(!toxin_choice)
@@ -541,8 +525,6 @@
 			particle_holder = new(owner, /particles/xeno_slash/transvitox)
 		if(/datum/reagent/toxin/xeno_ozelomelyn)
 			particle_holder = new(owner, /particles/xeno_slash/ozelomelyn)
-		if(/datum/reagent/toxin/xeno_aphrotoxin)
-			particle_holder = new(owner, /particles/xeno_slash/aphrotoxin)
 	particle_holder.pixel_x = 16
 	particle_holder.pixel_y = 12
 
@@ -648,4 +630,3 @@
 #undef DEFILER_HEMODILE
 #undef DEFILER_TRANSVITOX
 #undef DEFILER_OZELOMELYN
-#undef DEFILER_APHROTOXIN

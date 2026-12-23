@@ -196,19 +196,6 @@
 /obj/item/mecha_parts/mecha_equipment/mech_machete/get_hud_status_value()
 	return null
 
-/*
- * Exosuit weapons from CEV-Eris (sprites CC BY-SA 3.0): the "Compliance" stun baton and the
- * mounted crossbow.
- */
-
-/**
- * # "Compliance" exosuit stun baton
- *
- * An exosuit-sized stun baton: double the zap for three times the size. Arming its hand (click the
- * hand's HUD button) switches it on, making the hand safe switches it off; it needs power, goes out
- * when the exosuit powers down and comes back on at power-up if the hand is still armed.
- * Swing it at someone next to the exosuit with its hand's mouse button. Each zap costs power.
- */
 /obj/item/mecha_parts/mecha_equipment/stun_baton
 	name = "\improper \"Compliance\" exosuit stun baton"
 	desc = "An exosuit-mounted stun baton. Double the zap for three times the size."
@@ -222,7 +209,7 @@
 	range = MECHA_MELEE
 	harmful = TRUE
 	equip_cooldown = 2.5 SECONDS
-	energy_drain = 1000
+	energy_drain = POWER_USAGE_HIGH
 	takes_paint = FALSE
 	/// Switched on.
 	var/baton_active = FALSE
@@ -302,17 +289,6 @@
 	if(user)
 		log_combat(user, victim, "stunned", src, "(exosuit [chassis])")
 
-/**
- * # Exosuit crossbow
- *
- * CEV-Eris's mounted crossbow. Fires heavy bolts made from whatever it's fed: hit the exosuit (or
- * the crossbow) with sheets or rods to load it. Each bolt takes MECH_CROSSBOW_PER_BOLT sheets (or
- * two rods); it holds MECH_CROSSBOW_MAX_BOLTS. Each shot also costs a little power to draw the string.
- *
- * Harder, heavier materials make bolts that hit harder and punch through more armour (see
- * GLOB.modular_mech_bolt_materials). Soft sheets (cloth, leather, cardboard) make feeble bolts.
- */
-
 #define MECH_CROSSBOW_MAX_BOLTS 7
 #define MECH_CROSSBOW_PER_BOLT 5
 /// Bolt stats for sheets that aren't in the material list.
@@ -380,7 +356,7 @@ GLOBAL_LIST_INIT(modular_mech_bolt_materials, list(
 	fire_sound = 'sound/weapons/stringsmash.ogg'
 	ammotype = /datum/ammo/bullet/exosuit_bolt
 	projectile_delay = 1 SECONDS
-	energy_drain = 50
+	energy_drain = POWER_USAGE_MED
 	projectiles = 0
 	projectiles_cache = 0
 	projectiles_cache_max = 0

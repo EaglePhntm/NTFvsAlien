@@ -204,7 +204,7 @@
 	var/zone_name = parse_zone(zone)
 	pilot.visible_message(span_danger("[pilot] spills out of [src], and it lands on [pilot.p_their()] [zone_name]!"), span_userdanger("You spill out of [src], and it comes down on your [zone_name]!"))
 	playsound(src, 'sound/effects/bone_break1.ogg', 70, TRUE)
-	pilot.apply_damage(rand(30, 45), BRUTE, zone)
+	pilot.apply_damage(rand(50, 75), BRUTE, zone)
 	if(prob(60))
 		var/datum/limb/limb = pilot.get_limb(zone)
 		limb?.fracture()
@@ -218,9 +218,6 @@
 
 /obj/vehicle/sealed/mecha/modular/vehicle_move(mob/living/user, direction, forcerotate = FALSE)
 	if(flipped)
-		if(!TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_MESSAGE))
-			to_chat(occupants, "[icon2html(src, occupants)][span_warning("The exosuit is lying on its [flipped]. It needs help to get up.")]")
-			TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
 		return FALSE
 	var/turf/old_loc = loc
 	. = ..()
@@ -235,11 +232,18 @@
 		return FALSE
 	return ..()
 
+/// Only a mech actually lying on its cockpit side can have a pinned entrance.
+/obj/vehicle/sealed/mecha/modular/proc/cockpit_is_pinned()
+	return flipped && body?.cockpit_side == flipped
+
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
-	if(flipped)
+	if(cockpit_is_pinned())
 		to_chat(entering_mob, span_warning("You can't climb into [src] while it's lying on its [flipped]."))
 		return FALSE
 	return ..()
+
+/obj/vehicle/sealed/mecha/modular/enter_checks(mob/entering_mob, loc_override = FALSE)
+	return !cockpit_is_pinned() && ..()
 
 /obj/vehicle/sealed/mecha/modular/resisted_against(mob/living/user)
 	if(!flipped)
@@ -249,7 +253,7 @@
 		return FALSE
 	if(is_currently_ejecting)
 		return FALSE
-	var/pinned = body?.cockpit_side == flipped
+	var/pinned = cockpit_is_pinned()
 	if(pinned)
 		to_chat(user, span_warning("The [body.hatch_descriptor] is pinned against the ground! You start forcing it open and squeezing through the gap..."))
 	else
@@ -267,10 +271,6 @@
 	if(flipped)
 		. += span_warning("It has toppled over onto its [flipped]!")
 		. += span_notice("It can be levered upright with a crowbar, or pulled up by another exosuit's clamp.")
-
-/*
- * Getting it back up.
- */
 
 /// Time for one person with a crowbar to lever the exosuit upright. Heavier exosuits take longer.
 /obj/vehicle/sealed/mecha/modular/proc/get_crowbar_right_time()

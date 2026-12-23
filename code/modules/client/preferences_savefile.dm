@@ -6,70 +6,6 @@
 //	where you would want the updater procs below to run
 #define SAVEFILE_VERSION_MAX 46
 
-/datum/preferences/proc/normalize_genital_style_and_size()
-	var/list/sized_styles = list("sextuple_s", "sextuple", "sheath_s", "sheath", "quad_s", "quad", "pair_s", "pair")
-
-	if(istext(genitalia_ass))
-		for(var/style in sized_styles)
-			if(findtext(genitalia_ass, "[style]_") == 1)
-				genitalia_ass_size = text2num(copytext(genitalia_ass, length(style) + 2)) || genitalia_ass_size
-				genitalia_ass = style
-				break
-		if(genitalia_ass == "pair_s")
-			genitalia_ass = "pair"
-
-	if(istext(genitalia_boobs))
-		for(var/style in sized_styles)
-			if(findtext(genitalia_boobs, "[style]_") == 1)
-				genitalia_boobs_size = text2num(copytext(genitalia_boobs, length(style) + 2)) || genitalia_boobs_size
-				genitalia_boobs = style
-				break
-
-	if(istext(genitalia_belly))
-		var/belly_number = text2num(genitalia_belly)
-		if(belly_number)
-			genitalia_belly_size = belly_number
-			genitalia_belly = "pair"
-		else
-			for(var/style in sized_styles)
-				if(findtext(genitalia_belly, "[style]_") == 1)
-					genitalia_belly_size = text2num(copytext(genitalia_belly, length(style) + 2)) || genitalia_belly_size
-					genitalia_belly = style
-					break
-		if(genitalia_belly == "pair_s")
-			genitalia_belly = "pair"
-
-	if(istext(genitalia_testicles))
-		for(var/style in sized_styles)
-			if(findtext(genitalia_testicles, "[style]_") == 1)
-				genitalia_testicles_size = text2num(copytext(genitalia_testicles, length(style) + 2)) || genitalia_testicles_size
-				genitalia_testicles = style
-				break
-		if(genitalia_testicles == "pair_s")
-			genitalia_testicles = "pair"
-		if(genitalia_testicles == "sheath_s")
-			genitalia_testicles = "sheath"
-
-	if(istext(genitalia_cock))
-		var/list/cock_styles = list("nondescript", "hemiknot", "barbknot", "tentacle", "knotted", "tapered", "flared", "human", "hemi")
-		for(var/style in cock_styles)
-			if(findtext(genitalia_cock, "[style]_") == 1)
-				genitalia_cock_size = text2num(copytext(genitalia_cock, length(style) + 2)) || genitalia_cock_size
-				genitalia_cock = style
-				break
-
-/datum/preferences/proc/normalize_cock_storage_state()
-	if(genitalia_vagina == COCK_STORAGE_SLIT)
-		if(!genitalia_cock_storage)
-			genitalia_cock_storage = COCK_STORAGE_SLIT
-		genitalia_vagina = initial(genitalia_vagina)
-	genitalia_cock_storage = sanitize_inlist_assoc(genitalia_cock_storage, GLOB.possible_cock_storage, initial(genitalia_cock_storage))
-	genitalia_cock_state = sanitize_inlist_assoc(genitalia_cock_state, GLOB.possible_cock_states, initial(genitalia_cock_state))
-	if(!cock_style_supports_storage(genitalia_cock))
-		genitalia_cock_storage = initial(genitalia_cock_storage)
-	if((genitalia_cock_state in list(COCK_STATE_STORED, COCK_STATE_PARTIAL)) && !genitalia_cock_storage)
-		genitalia_cock_state = COCK_STATE_FLACCID
-
 /datum/preferences/proc/savefile_needs_update(savefile/S)
 	var/savefile_version
 	READ_FILE(S["version"], savefile_version)
@@ -243,8 +179,6 @@
 	READ_FILE(S["allow_being_shown_health_scan"], allow_being_shown_health_scan)
 	READ_FILE(S["fast_mc_refresh"], fast_mc_refresh)
 	READ_FILE(S["split_admin_tabs"], split_admin_tabs)
-	READ_FILE(S["sex_pref_flags"], sex_pref_flags)
-	READ_FILE(S["sex_pref_hud_icon"], sex_pref_hud_icon)
 	READ_FILE(S["hear_ooc_anywhere_as_staff"], hear_ooc_anywhere_as_staff)
 
 	READ_FILE(S["key_bindings"], key_bindings)
@@ -326,7 +260,6 @@
 	favourite_decals = sanitize_islist(favourite_decals, list())
 	slot_draw_order_pref = sanitize_islist(slot_draw_order_pref, SLOT_DRAW_ORDER, length(SLOT_DRAW_ORDER), TRUE, SLOT_DRAW_ORDER)
 	status_toggle_flags = sanitize_integer(status_toggle_flags, NONE, MAX_BITFLAG, initial(status_toggle_flags))
-	sex_pref_hud_icon = sanitize_inlist(sex_pref_hud_icon, list("None", "freeuse bottom", "freeuse top", "freeuse switch"), initial(sex_pref_hud_icon))
 
 	toggle_bump_attacking = sanitize_integer(toggle_bump_attacking, FALSE, TRUE, initial(toggle_bump_attacking))
 	mute_self_combat_messages = sanitize_integer(mute_self_combat_messages, FALSE, TRUE, initial(mute_self_combat_messages))
@@ -415,7 +348,7 @@
 	favourite_decals = sanitize_islist(favourite_decals, list())
 	slot_draw_order_pref = sanitize_islist(slot_draw_order_pref, SLOT_DRAW_ORDER, length(SLOT_DRAW_ORDER), TRUE, SLOT_DRAW_ORDER)
 	status_toggle_flags = sanitize_integer(status_toggle_flags, NONE, MAX_BITFLAG, initial(status_toggle_flags))
-	sex_pref_hud_icon = sanitize_inlist(sex_pref_hud_icon, list("None", "freeuse bottom", "freeuse top", "freeuse switch"), initial(sex_pref_hud_icon))
+
 
 	stim_sequences = sanitize_islist(stim_sequences, list())
 	for(var/spell_sequence in stim_sequences)
@@ -479,8 +412,6 @@
 	WRITE_FILE(S["favourite_decals"], favourite_decals)
 	WRITE_FILE(S["slot_draw_order"], slot_draw_order_pref)
 	WRITE_FILE(S["status_toggle_flags"], status_toggle_flags)
-	WRITE_FILE(S["sex_pref_flags"], sex_pref_flags)
-	WRITE_FILE(S["sex_pref_hud_icon"], sex_pref_hud_icon)
 
 	WRITE_FILE(S["toggle_bump_attacking"], toggle_bump_attacking)
 	WRITE_FILE(S["mute_self_combat_messages"], mute_self_combat_messages)
@@ -614,7 +545,6 @@
 
 	READ_FILE(S["moth_wings"], moth_wings)
 	READ_FILE(S["allow_mismatched_parts"], allow_mismatched_parts)
-	READ_FILE(S["use_genital_size_controls"], use_genital_size_controls)
 	READ_FILE(S["allow_emissives"], allow_emissives)
 
 	READ_FILE(S["tail"], tail)
@@ -683,37 +613,7 @@
 
 	READ_FILE(S["xeno_desc"], xeno_desc)
 	READ_FILE(S["profile_pic"], profile_pic)
-	READ_FILE(S["nsfwprofile_pic"], nsfwprofile_pic)
 	READ_FILE(S["xenoprofile_pic"], xenoprofile_pic)
-	READ_FILE(S["xenogender"], xenogender)
-	READ_FILE(S["genitalia_ass"], genitalia_ass)
-	READ_FILE(S["genitalia_ass_size"], genitalia_ass_size)
-	READ_FILE(S["genitalia_ass_color"], genitalia_ass_color)
-	READ_FILE(S["genitalia_ass_emissive"], genitalia_ass_emissive)
-	READ_FILE(S["genitalia_boobs"], genitalia_boobs)
-	READ_FILE(S["genitalia_boobs_size"], genitalia_boobs_size)
-	READ_FILE(S["genitalia_boobs_color"], genitalia_boobs_color)
-	READ_FILE(S["genitalia_boobs_color_secondary"], genitalia_boobs_color_secondary)
-	READ_FILE(S["genitalia_boobs_emissive"], genitalia_boobs_emissive)
-	READ_FILE(S["genitalia_cock"], genitalia_cock)
-	READ_FILE(S["genitalia_cock_size"], genitalia_cock_size)
-	READ_FILE(S["genitalia_cock_storage"], genitalia_cock_storage)
-	READ_FILE(S["genitalia_cock_state"], genitalia_cock_state)
-	READ_FILE(S["genitalia_cock_color"], genitalia_cock_color)
-	READ_FILE(S["genitalia_cock_color_secondary"], genitalia_cock_color_secondary)
-	READ_FILE(S["genitalia_cock_emissive"], genitalia_cock_emissive)
-	READ_FILE(S["genitalia_vagina"], genitalia_vagina)
-	READ_FILE(S["genitalia_vagina_color"], genitalia_vagina_color)
-	READ_FILE(S["genitalia_vagina_emissive"], genitalia_vagina_emissive)
-	READ_FILE(S["genitalia_belly"], genitalia_belly)
-	READ_FILE(S["genitalia_belly_size"], genitalia_belly_size)
-	READ_FILE(S["genitalia_belly_color"], genitalia_belly_color)
-	READ_FILE(S["genitalia_belly_emissive"], genitalia_belly_emissive)
-	READ_FILE(S["genitalia_testicles"], genitalia_testicles)
-	READ_FILE(S["genitalia_testicles_size"], genitalia_testicles_size)
-	READ_FILE(S["genitalia_testicles_color"], genitalia_testicles_color)
-	READ_FILE(S["genitalia_testicles_color_secondary"], genitalia_testicles_color_secondary)
-	READ_FILE(S["genitalia_testicles_emissive"], genitalia_testicles_emissive)
 	READ_FILE(S["xeno_edible_jelly_name"], xeno_edible_jelly_name)
 	READ_FILE(S["r_jelly"], r_jelly)
 	READ_FILE(S["g_jelly"], g_jelly)
@@ -802,7 +702,6 @@
 
 	moth_wings = sanitize_inlist(moth_wings, GLOB.moth_wings_list, initial(moth_wings))
 	allow_mismatched_parts = sanitize_integer(allow_mismatched_parts, FALSE, TRUE, initial(allow_mismatched_parts))
-	use_genital_size_controls = sanitize_integer(use_genital_size_controls, FALSE, TRUE, initial(use_genital_size_controls))
 	allow_emissives = sanitize_integer(allow_emissives, FALSE, TRUE, initial(allow_emissives))
 
 	tail = sanitize_inlist(tail, GLOB.lizard_tails_list, initial(tail))
@@ -891,39 +790,7 @@
 	flavor_text = sanitize_text(flavor_text, initial(flavor_text))
 	xeno_desc = sanitize_text(xeno_desc, initial(xeno_desc))
 	profile_pic = sanitize_text(profile_pic, initial(profile_pic))
-	nsfwprofile_pic = sanitize_text(nsfwprofile_pic, initial(nsfwprofile_pic))
 	xenoprofile_pic = sanitize_text(xenoprofile_pic, initial(xenoprofile_pic))
-	xenogender = sanitize_integer(xenogender, 1, 4, initial(xenogender))
-	normalize_genital_style_and_size()
-	normalize_cock_storage_state()
-	genitalia_ass = sanitize_inlist_assoc(genitalia_ass, GLOB.possible_ass_sprites, initial(genitalia_ass))
-	genitalia_ass_size = sanitize_integer(genitalia_ass_size, 1, 8, initial(genitalia_ass_size))
-	genitalia_ass_color = sanitize_hexcolor(genitalia_ass_color, 6, TRUE, initial(genitalia_ass_color))
-	genitalia_ass_emissive = sanitize_character_creator_emissive_list(genitalia_ass_emissive)
-	genitalia_boobs = sanitize_inlist_assoc(genitalia_boobs, GLOB.possible_boob_sprites, initial(genitalia_boobs))
-	genitalia_boobs_size = sanitize_integer(genitalia_boobs_size, 0, 19, initial(genitalia_boobs_size))
-	genitalia_boobs_color = sanitize_hexcolor(genitalia_boobs_color, 6, TRUE, initial(genitalia_boobs_color))
-	genitalia_boobs_color_secondary = sanitize_hexcolor(genitalia_boobs_color_secondary, 6, TRUE, initial(genitalia_boobs_color_secondary))
-	genitalia_boobs_emissive = sanitize_character_creator_emissive_list(genitalia_boobs_emissive)
-	genitalia_cock = sanitize_inlist_assoc(genitalia_cock, GLOB.possible_cock_sprites, initial(genitalia_cock))
-	genitalia_cock_size = sanitize_integer(genitalia_cock_size, 1, 7, initial(genitalia_cock_size))
-	normalize_cock_storage_state()
-	genitalia_cock_color = sanitize_hexcolor(genitalia_cock_color, 6, TRUE, initial(genitalia_cock_color))
-	genitalia_cock_color_secondary = sanitize_hexcolor(genitalia_cock_color_secondary, 6, TRUE, initial(genitalia_cock_color_secondary))
-	genitalia_cock_emissive = sanitize_character_creator_emissive_list(genitalia_cock_emissive)
-	genitalia_vagina = sanitize_inlist_assoc(genitalia_vagina, GLOB.possible_vagina_sprites, initial(genitalia_vagina))
-	genitalia_vagina_color = sanitize_hexcolor(genitalia_vagina_color, 6, TRUE, initial(genitalia_vagina_color))
-	genitalia_vagina_emissive = sanitize_character_creator_emissive_list(genitalia_vagina_emissive)
-	genitalia_belly = sanitize_inlist_assoc(genitalia_belly, GLOB.possible_belly_sprites, initial(genitalia_belly))
-	genitalia_belly_size = sanitize_integer(genitalia_belly_size, 0, 10, initial(genitalia_belly_size))
-	genitalia_belly_color = sanitize_hexcolor(genitalia_belly_color, 6, TRUE, initial(genitalia_belly_color))
-	genitalia_belly_emissive = sanitize_character_creator_emissive_list(genitalia_belly_emissive)
-	genitalia_testicles = sanitize_inlist_assoc(genitalia_testicles, GLOB.possible_testicle_sprites, initial(genitalia_testicles))
-	genitalia_testicles_size = sanitize_integer(genitalia_testicles_size, 0, 8, initial(genitalia_testicles_size))
-	genitalia_testicles_color = sanitize_hexcolor(genitalia_testicles_color, 6, TRUE, initial(genitalia_testicles_color))
-	genitalia_testicles_color_secondary = sanitize_hexcolor(genitalia_testicles_color_secondary, 6, TRUE, initial(genitalia_testicles_color_secondary))
-	genitalia_testicles_emissive = sanitize_character_creator_emissive_list(genitalia_testicles_emissive)
-	sex_pref_flags = sanitize_integer(sex_pref_flags, NONE, MAX_BITFLAG, initial(sex_pref_flags))
 
 	metadata = sanitize_text(metadata, initial(metadata))
 	metadata_likes = sanitize_text(metadata_likes, initial(metadata_likes))
@@ -1042,7 +909,6 @@
 
 	moth_wings = sanitize_inlist(moth_wings, GLOB.moth_wings_list, initial(moth_wings))
 	allow_mismatched_parts = sanitize_integer(allow_mismatched_parts, FALSE, TRUE, initial(allow_mismatched_parts))
-	use_genital_size_controls = sanitize_integer(use_genital_size_controls, FALSE, TRUE, initial(use_genital_size_controls))
 	allow_emissives = sanitize_integer(allow_emissives, FALSE, TRUE, initial(allow_emissives))
 
 	tail = sanitize_inlist(tail, GLOB.lizard_tails_list, initial(tail))
@@ -1112,39 +978,7 @@
 	flavor_text = sanitize_text(flavor_text, initial(flavor_text))
 	xeno_desc = sanitize_text(xeno_desc, initial(xeno_desc))
 	profile_pic = sanitize_text(profile_pic, initial(profile_pic))
-	nsfwprofile_pic = sanitize_text(nsfwprofile_pic, initial(nsfwprofile_pic))
 	xenoprofile_pic = sanitize_text(xenoprofile_pic, initial(xenoprofile_pic))
-	xenogender = sanitize_integer(xenogender, 1, 4, initial(xenogender))
-	normalize_genital_style_and_size()
-	normalize_cock_storage_state()
-	genitalia_ass = sanitize_inlist_assoc(genitalia_ass, GLOB.possible_ass_sprites, initial(genitalia_ass))
-	genitalia_ass_size = sanitize_integer(genitalia_ass_size, 1, 8, initial(genitalia_ass_size))
-	genitalia_ass_color = sanitize_hexcolor(genitalia_ass_color, 6, TRUE, initial(genitalia_ass_color))
-	genitalia_ass_emissive = sanitize_character_creator_emissive_list(genitalia_ass_emissive)
-	genitalia_boobs = sanitize_inlist_assoc(genitalia_boobs, GLOB.possible_boob_sprites, initial(genitalia_boobs))
-	genitalia_boobs_size = sanitize_integer(genitalia_boobs_size, 0, 19, initial(genitalia_boobs_size))
-	genitalia_boobs_color = sanitize_hexcolor(genitalia_boobs_color, 6, TRUE, initial(genitalia_boobs_color))
-	genitalia_boobs_color_secondary = sanitize_hexcolor(genitalia_boobs_color_secondary, 6, TRUE, initial(genitalia_boobs_color_secondary))
-	genitalia_boobs_emissive = sanitize_character_creator_emissive_list(genitalia_boobs_emissive)
-	genitalia_cock = sanitize_inlist_assoc(genitalia_cock, GLOB.possible_cock_sprites, initial(genitalia_cock))
-	genitalia_cock_size = sanitize_integer(genitalia_cock_size, 1, 7, initial(genitalia_cock_size))
-	normalize_cock_storage_state()
-	genitalia_cock_color = sanitize_hexcolor(genitalia_cock_color, 6, TRUE, initial(genitalia_cock_color))
-	genitalia_cock_color_secondary = sanitize_hexcolor(genitalia_cock_color_secondary, 6, TRUE, initial(genitalia_cock_color_secondary))
-	genitalia_cock_emissive = sanitize_character_creator_emissive_list(genitalia_cock_emissive)
-	genitalia_vagina = sanitize_inlist_assoc(genitalia_vagina, GLOB.possible_vagina_sprites, initial(genitalia_vagina))
-	genitalia_vagina_color = sanitize_hexcolor(genitalia_vagina_color, 6, TRUE, initial(genitalia_vagina_color))
-	genitalia_vagina_emissive = sanitize_character_creator_emissive_list(genitalia_vagina_emissive)
-	genitalia_belly = sanitize_inlist_assoc(genitalia_belly, GLOB.possible_belly_sprites, initial(genitalia_belly))
-	genitalia_belly_size = sanitize_integer(genitalia_belly_size, 0, 10, initial(genitalia_belly_size))
-	genitalia_belly_color = sanitize_hexcolor(genitalia_belly_color, 6, TRUE, initial(genitalia_belly_color))
-	genitalia_belly_emissive = sanitize_character_creator_emissive_list(genitalia_belly_emissive)
-	genitalia_testicles = sanitize_inlist_assoc(genitalia_testicles, GLOB.possible_testicle_sprites, initial(genitalia_testicles))
-	genitalia_testicles_size = sanitize_integer(genitalia_testicles_size, 0, 8, initial(genitalia_testicles_size))
-	genitalia_testicles_color = sanitize_hexcolor(genitalia_testicles_color, 6, TRUE, initial(genitalia_testicles_color))
-	genitalia_testicles_color_secondary = sanitize_hexcolor(genitalia_testicles_color_secondary, 6, TRUE, initial(genitalia_testicles_color_secondary))
-	genitalia_testicles_emissive = sanitize_character_creator_emissive_list(genitalia_testicles_emissive)
-	sex_pref_flags = sanitize_integer(sex_pref_flags, NONE, MAX_BITFLAG, initial(sex_pref_flags))
 
 	metadata = sanitize_text(metadata, initial(metadata))
 	metadata_likes = sanitize_text(metadata_likes, initial(metadata_likes))
@@ -1213,7 +1047,6 @@
 
 	WRITE_FILE(S["moth_wings"], moth_wings)
 	WRITE_FILE(S["allow_mismatched_parts"], allow_mismatched_parts)
-	WRITE_FILE(S["use_genital_size_controls"], use_genital_size_controls)
 	WRITE_FILE(S["allow_emissives"], allow_emissives)
 
 	WRITE_FILE(S["tail"], tail)
@@ -1283,37 +1116,7 @@
 
 	WRITE_FILE(S["xeno_desc"], xeno_desc)
 	WRITE_FILE(S["profile_pic"], profile_pic)
-	WRITE_FILE(S["nsfwprofile_pic"], nsfwprofile_pic)
 	WRITE_FILE(S["xenoprofile_pic"], xenoprofile_pic)
-	WRITE_FILE(S["xenogender"], xenogender)
-	WRITE_FILE(S["genitalia_ass"], genitalia_ass)
-	WRITE_FILE(S["genitalia_ass_size"], genitalia_ass_size)
-	WRITE_FILE(S["genitalia_ass_color"], genitalia_ass_color)
-	WRITE_FILE(S["genitalia_ass_emissive"], genitalia_ass_emissive)
-	WRITE_FILE(S["genitalia_boobs"], genitalia_boobs)
-	WRITE_FILE(S["genitalia_boobs_size"], genitalia_boobs_size)
-	WRITE_FILE(S["genitalia_boobs_color"], genitalia_boobs_color)
-	WRITE_FILE(S["genitalia_boobs_color_secondary"], genitalia_boobs_color_secondary)
-	WRITE_FILE(S["genitalia_boobs_emissive"], genitalia_boobs_emissive)
-	WRITE_FILE(S["genitalia_cock"], genitalia_cock)
-	WRITE_FILE(S["genitalia_cock_size"], genitalia_cock_size)
-	WRITE_FILE(S["genitalia_cock_storage"], genitalia_cock_storage)
-	WRITE_FILE(S["genitalia_cock_state"], genitalia_cock_state)
-	WRITE_FILE(S["genitalia_cock_color"], genitalia_cock_color)
-	WRITE_FILE(S["genitalia_cock_color_secondary"], genitalia_cock_color_secondary)
-	WRITE_FILE(S["genitalia_cock_emissive"], genitalia_cock_emissive)
-	WRITE_FILE(S["genitalia_vagina"], genitalia_vagina)
-	WRITE_FILE(S["genitalia_vagina_color"], genitalia_vagina_color)
-	WRITE_FILE(S["genitalia_vagina_emissive"], genitalia_vagina_emissive)
-	WRITE_FILE(S["genitalia_belly"], genitalia_belly)
-	WRITE_FILE(S["genitalia_belly_size"], genitalia_belly_size)
-	WRITE_FILE(S["genitalia_belly_color"], genitalia_belly_color)
-	WRITE_FILE(S["genitalia_belly_emissive"], genitalia_belly_emissive)
-	WRITE_FILE(S["genitalia_testicles"], genitalia_testicles)
-	WRITE_FILE(S["genitalia_testicles_size"], genitalia_testicles_size)
-	WRITE_FILE(S["genitalia_testicles_color"], genitalia_testicles_color)
-	WRITE_FILE(S["genitalia_testicles_color_secondary"], genitalia_testicles_color_secondary)
-	WRITE_FILE(S["genitalia_testicles_emissive"], genitalia_testicles_emissive)
 
 	WRITE_FILE(S["metadata"], metadata)
 	WRITE_FILE(S["metadata_likes"], metadata_likes)

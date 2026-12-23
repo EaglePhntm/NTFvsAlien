@@ -59,7 +59,7 @@
 	paired = TRUE
 	integrated = TRUE
 	single_state = null
-	power_use = 0 // The chassis's own draw covers them.
+	power_use = 0 // Built into the chassis, which powers them.
 
 /obj/item/mech_part/arms/integrated/get_mech_image(state_suffix = "", painted = TRUE, broken = FALSE)
 	return null
@@ -71,6 +71,7 @@
 	exosuit_desc_string = "a pair of built-in claws"
 	desc = "The crawler chassis's own heavy claws."
 	icon_state = "heavy_arms"
+	power_use = POWER_USAGE_MED
 	action_delay = 15
 	melee_damage = 35
 	max_damage = 150
@@ -83,7 +84,7 @@
 	action_delay = 15
 	melee_damage = 20
 	max_damage = 50
-	power_use = 15
+	power_use = POWER_USAGE_MED
 	single_state = "loader_arms"
 
 /obj/item/mech_part/arms/light
@@ -95,7 +96,7 @@
 	action_delay = 10
 	melee_damage = 30 // make it do less structural
 	max_damage = 25
-	power_use = 5
+	power_use = POWER_USAGE_LOW
 	single_state = "light_arms"
 
 /obj/item/mech_part/arms/heavy
@@ -107,7 +108,7 @@
 	action_delay = 20
 	melee_damage = 30
 	max_damage = 75
-	power_use = 30
+	power_use = POWER_USAGE_MED
 	single_state = "heavy_arms"
 
 /obj/item/mech_part/arms/combat
@@ -119,5 +120,5 @@
 	action_delay = 10
 	melee_damage = 20
 	max_damage = 50
-	power_use = 25
+	power_use = POWER_USAGE_MED
 	single_state = "combat_arm"

@@ -182,7 +182,7 @@
 	var/silicon_icon_state = null
 	///Currently ejecting, and unable to do things
 	var/is_currently_ejecting = FALSE
-	///Safety for weapons. Won't fire if enabled, and toggled by middle click.
+	///Safety for weapons. Won't fire if enabled.
 	var/weapons_safety = FALSE
 
 	var/datum/effect_system/smoke_spread/bad/smoke_system = new
@@ -586,9 +586,8 @@
 		modifiers["icon-x"] = num2text(ABS_PIXEL_TO_REL(text2num(modifiers["icon-x"])))
 		modifiers["icon-y"] = num2text(ABS_PIXEL_TO_REL(text2num(modifiers["icon-y"])))
 	//tgmc add end
-	if(LAZYACCESS(modifiers, MIDDLE_CLICK))
-		set_safety(user)
-		return COMSIG_MOB_CLICK_CANCELED
+	if(LAZYACCESS(modifiers, MIDDLE_CLICK) || LAZYACCESS(modifiers, BUTTON) == MIDDLE_CLICK)
+		return
 	if(modifiers[SHIFT_CLICK]) //Allows things to be examined.
 		return target.mech_shift_click(src, user)
 	if(weapons_safety)

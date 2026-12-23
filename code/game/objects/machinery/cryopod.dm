@@ -356,7 +356,7 @@
 		log_game("Freeing 1 [job.title] slot due to [logdetails(src)] being cryoed.")
 		job.free_job_positions(1)
 	*/
-	if(job in SSjob.active_joinable_occupations && issynth(src)) //synths get early return on undefib
+	if((job in (SSjob.active_joinable_occupations)) && issynth(src)) //synths get early return on undefib
 		log_game("Freeing 1 [job.title] slot due to [logdetails(src)] being cryoed.")
 		job.free_job_positions(1)
 

@@ -2354,10 +2354,6 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 			"alien_lens" = "night",
 			"m56sunglasses" = "sunglasses",
 			"syringe_kit" = "thermoncle",
-			"hypnogoggles" = "gglasses",
-			"hypnogoggles_pink" = "hypnogoggles_pink",
-			"hypnogoggles_teal" = "hypnogoggles_teal",
-			"hypnosis" = "gglasses",
 			"thermalimplants" = "thermalimplants",
 		)
 		return teshari_glasses_state_aliases[state_to_use]

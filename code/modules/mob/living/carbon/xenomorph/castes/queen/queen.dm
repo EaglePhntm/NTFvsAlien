@@ -16,6 +16,37 @@
 	inherent_verbs = list(
 		/mob/living/carbon/xenomorph/proc/hijack,
 	)
+	footstep_type = FOOTSTEP_XENO_HEAVY
+
+
+/mob/living/carbon/xenomorph/queen/generate_name()
+	var/playtime_mins = client?.get_exp(xeno_caste.caste_name)
+	var/rank_name
+	var/prefix = "[hive.prefix ? "[hive.prefix] " : ""][xeno_caste.upgrade_name ? "[xeno_caste.upgrade_name] " : ""]"
+	if(!client?.prefs.show_xeno_rank || !client)
+		name = prefix + "[xeno_caste.display_name] ([nicknumber])"
+		real_name = name
+		if(mind)
+			mind.name = name
+		return
+	switch(playtime_mins)
+		if(601 to 1500) //10 hours
+			rank_name = "Mature"
+		if(1501 to 4200) //25 hours
+			rank_name = "Elder"
+		if(4201 to 10500) //70 hours
+			rank_name = "Ancient"
+		if(10501 to INFINITY) //175 hours
+			rank_name = "Prime"
+		else
+			rank_name = "Immature"
+	if(!client?.prefs.show_xeno_rank || !client)
+		rank_name = ""
+	name = prefix + "[rank_name ? "[rank_name] " : ""][xeno_caste.display_name][src == hive.living_xeno_ruler ? " Regnant" :""] ([nicknumber])"
+	real_name = name
+	if(mind)
+		mind.name = name
+
 
 // ***************************************
 // *********** Init

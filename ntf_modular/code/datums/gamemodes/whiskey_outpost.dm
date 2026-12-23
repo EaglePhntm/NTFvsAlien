@@ -21,7 +21,6 @@
 		/datum/job/terragov/squad/leader = 4,
 		/datum/job/terragov/squad/specialist = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/terragov/squad/slut = -1,
 		/datum/job/xenomorph = 5,
 		/datum/job/xenomorph/queen = 1,
 	)

@@ -16,7 +16,7 @@
 
 /obj/vehicle/sealed/mecha/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
 	for(var/mob/living/carbon/human/crew AS in occupants)
-		if(proj.firer?.faction && factions_are_allied(proj.firer.faction, crew.faction))
+		if(proj.iff_signal && factions_are_allied(proj.iff_signal, crew.faction))
 			return FALSE
 	return ..()
 

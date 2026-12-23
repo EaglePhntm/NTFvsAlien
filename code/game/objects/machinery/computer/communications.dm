@@ -21,6 +21,7 @@
 	screen_overlay = "comm"
 	req_access = list(ACCESS_MARINE_BRIDGE)
 	circuit = /obj/item/circuitboard/computer/communications
+	interaction_flags = INTERACT_MACHINE_TGUI
 	var/prints_intercept = TRUE
 	var/authenticated = 0
 	var/list/messagetitle = list()
@@ -49,486 +50,443 @@
 	update_icon()
 
 
-/obj/machinery/computer/communications/Topic(href, href_list)
+/obj/machinery/computer/communications/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Communications", name)
+		ui.open()
+
+/obj/machinery/computer/communications/ui_data(mob/living/user)
+	var/list/data = list()
+	data["authenticated"] = authenticated
+	data["fullyAuthenticated"] = authenticated == 2
+	data["screen"] = state
+	data["faction"] = faction
+	data["factionName"] = GLOB.faction_to_acronym[faction] || faction
+	data["basicComms"] = basic_comms
+	data["alertLevel"] = SSsecurity_level.get_current_level_as_text()
+	data["shipName"] = SSmapping.configs[SHIP_MAP].map_name
+	data["evacStatus"] = SSevacuation.evac_status
+	data["evacuationInProgress"] = SSevacuation.evac_status == EVACUATION_STATUS_INITIATING
+	data["evacuationStandingBy"] = SSevacuation.evac_status == EVACUATION_STATUS_STANDING_BY
+	data["evacEta"] = SSevacuation.get_status_panel_eta()
+	data["selfDestructActive"] = SSevacuation.dest_status >= NUKE_EXPLOSION_ACTIVE
+	data["stateOfEmergency"] = !!(SSsecurity_level.current_security_level.sec_level_flags & SEC_LEVEL_FLAG_STATE_OF_EMERGENCY)
+	data["canChangeAlert"] = !(SSsecurity_level.current_security_level.sec_level_flags & SEC_LEVEL_FLAG_CANNOT_SWITCH)
+	data["tmpAlertLevel"] = SSsecurity_level.number_level_to_text(tmp_alertlevel)
+	data["distressAllowed"] = CONFIG_GET(flag/infestation_ert_allowed)
+	data["highCommandOnline"] = length(GLOB.admins) > 0
+	data["canAward"] = ishuman(user) && ismarinecommandjob(user.job)
+	data["onCooldown"] = TIMER_COOLDOWN_RUNNING(user, COOLDOWN_HUD_ORDER) || world.time < cooldown_message + COOLDOWN_COMM_MESSAGE
+	data["centralCooldown"] = world.time < cooldown_central + COOLDOWN_COMM_CENTRAL
+	data["statusMsg1"] = stat_msg1
+	data["statusMsg2"] = stat_msg2
+
+	data["messages"] = list()
+	for(var/i in length(messagetitle))
+		data["messages"] += list(list(
+			"id" = i,
+			"title" = messagetitle[i],
+			"body" = messagetext[i],
+		))
+	data["currentMessage"] = currmsg
+	if(currmsg && currmsg <= length(messagetitle))
+		data["messageTitle"] = messagetitle[currmsg]
+		data["messageBody"] = messagetext[currmsg]
+
+	data["alertLevels"] = list()
+	for(var/iter_level_text AS in SSsecurity_level.available_levels)
+		var/datum/security_level/iter_level_datum = SSsecurity_level.available_levels[iter_level_text]
+		if(!(iter_level_datum.sec_level_flags & SEC_LEVEL_FLAG_CAN_SWITCH_COMMS_CONSOLE))
+			continue
+		data["alertLevels"] += list(list("name" = iter_level_datum.name))
+
+	data["relations"] = list()
+	for(var/other_faction in get_faction_relation_targets(faction))
+		if(other_faction in GLOB.noncanon_factions) //we dont let them see or change relations with secret factions.
+			continue
+		data["relations"] += list(list(
+			"faction" = other_faction,
+			"name" = GLOB.faction_to_acronym[other_faction] || other_faction,
+			"relation" = get_faction_relation(faction, other_faction), // directional IFF
+		))
+
+	return data
+
+///All actions return TRUE when handled so tgui refreshes immediately after every button press.
+/obj/machinery/computer/communications/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/ui_state)
 	. = ..()
 	if(.)
-		return
+		return TRUE
 
-	switch(href_list["operation"])
+	var/mob/user = ui?.user || usr
+	if(!user || !can_interact(user))
+		return FALSE
+
+	switch(action)
 		if("main")
 			state = STATE_DEFAULT
+			return TRUE
 
 		if("login")
-			if(isAI(usr))
+			if(isAI(user))
 				authenticated = 2
-				updateUsrDialog()
-				return
-			var/mob/living/carbon/human/C = usr
+				return TRUE
+			if(!ishuman(user))
+				to_chat(user, span_warning("Only crew with an ID can log in."))
+				return TRUE
+			var/mob/living/carbon/human/C = user
 			var/obj/item/card/id/I = C.get_active_held_item()
-			if(istype(I))
-				if(check_access(I))
-					authenticated = 2
-				/*
-				if(ACCESS_MARINE_BRIDGE in I.access)
-					authenticated = 2
-				*/
-			else
+			if(!istype(I))
 				I = C.wear_id
-				if(istype(I))
-					if(check_access(I))
-						authenticated = 2
-					/*
-					if(ACCESS_MARINE_BRIDGE in I.access)
-						authenticated = 2
-					*/
+			if(istype(I) && check_access(I))
+				authenticated = 2
+			else
+				to_chat(user, span_warning("Access denied."))
+			return TRUE
+
 		if("logout")
 			authenticated = 0
+			state = STATE_DEFAULT
+			return TRUE
 
 		if("swipeidseclevel")
-			var/mob/M = usr
+			var/mob/M = user
 			var/obj/item/card/id/I = M.get_active_held_item()
-			if(istype(I))
-				if((ACCESS_MARINE_CAPTAIN in I.access) || (ACCESS_MARINE_BRIDGE in I.access)) //Let heads change the alert level.
-					switch_alert_level(tmp_alertlevel)
-				else
-					to_chat(usr, span_warning("You are not authorized to do this."))
-				tmp_alertlevel = SEC_LEVEL_GREEN //Reset to green.
-				state = STATE_DEFAULT
+			if(istype(I) && ((ACCESS_MARINE_CAPTAIN in I.access) || (ACCESS_MARINE_BRIDGE in I.access)))
+				switch_alert_level(tmp_alertlevel)
 			else
-				to_chat(usr, span_warning("You need to swipe your ID."))
+				to_chat(user, span_warning("ID required, hold the authorized ID in your hand."))
+			tmp_alertlevel = SEC_LEVEL_GREEN //Reset to green.
+			state = STATE_DEFAULT
+			return TRUE
 
 		if("announce")
-			if(authenticated == 2)
-				if(TIMER_COOLDOWN_RUNNING(usr, COOLDOWN_HUD_ORDER))
-					to_chat(usr, span_warning("You've sent an announcement or message too recently!"))
-					return
-				if(world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
-					to_chat(usr, span_warning("Please allow at least [COOLDOWN_COMM_MESSAGE*0.1] second\s to pass between announcements."))
-					return FALSE
+			if(authenticated != 2)
+				return TRUE
+			if(TIMER_COOLDOWN_RUNNING(user, COOLDOWN_HUD_ORDER))
+				to_chat(user, span_warning("You've sent an announcement or message too recently!"))
+				return TRUE
+			if(world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
+				to_chat(user, span_warning("Please allow at least [COOLDOWN_COMM_MESSAGE*0.1] second\s to pass between announcements."))
+				return TRUE
 
-				var/input = tgui_input_text(usr, "Please write a message to announce to the the public.", "[faction] Public Announcement", "",multiline = TRUE, encode = FALSE, max_length = 500)
-				if(!input || !(usr in view(1,src)) || authenticated != 2 || world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
-					return FALSE
+			var/input = tgui_input_text(user, "Please write a message to announce to the the public.", "[faction] Public Announcement", "", multiline = TRUE, encode = FALSE, max_length = 500)
+			if(!input || !(user in view(1,src)) || authenticated != 2 || world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
+				return TRUE
 
-				var/filter_result = CAN_BYPASS_FILTER(usr) ? null : is_ic_filtered(input)
-				if(filter_result)
-					to_chat(usr, span_warning("That announcement contained a word prohibited in IC chat! Consider reviewing the server rules.\n<span replaceRegex='show_filtered_ic_chat'>\"[input]\"</span>"))
-					SSblackbox.record_feedback(FEEDBACK_TALLY, "ic_blocked_words", 1, lowertext(config.ic_filter_regex.match))
-					REPORT_CHAT_FILTER_TO_USER(src, filter_result)
-					log_filter("IC", input, filter_result)
-					return FALSE
+			var/filter_result = CAN_BYPASS_FILTER(user) ? null : is_ic_filtered(input)
+			if(filter_result)
+				to_chat(user, span_warning("That announcement contained a word prohibited in IC chat! Consider reviewing the server rules.\n<span replaceRegex='show_filtered_ic_chat'>\"[input]\"</span>"))
+				SSblackbox.record_feedback(FEEDBACK_TALLY, "ic_blocked_words", 1, lowertext(config.ic_filter_regex.match))
+				REPORT_CHAT_FILTER_TO_USER(src, filter_result)
+				log_filter("IC", input, filter_result)
+				return TRUE
 
-				if(NON_ASCII_CHECK(input))
-					to_chat(usr, span_warning("That announcement contained characters prohibited in IC chat! Consider reviewing the server rules."))
-					return FALSE
+			if(NON_ASCII_CHECK(input))
+				to_chat(user, span_warning("That announcement contained characters prohibited in IC chat! Consider reviewing the server rules."))
+				return TRUE
 
-				var/mob/living/carbon/human/sender = usr
-				priority_announce(input, subtitle = "Sent by [sender.get_paygrade(PAYGRADE_FULL) ? sender.get_paygrade(PAYGRADE_FULL) : sender.job.title] [sender.real_name]")
-				message_admins("[ADMIN_TPMONTY(usr)] has just sent a public announcement")
-				log_game("[key_name(usr)] has just sent a public announcement.")
-				TIMER_COOLDOWN_START(usr, COOLDOWN_HUD_ORDER, CIC_ORDER_COOLDOWN)
-				cooldown_message = world.time
+			var/subtitle = "Sent by [user]"
+			if(ishuman(user))
+				var/mob/living/carbon/human/sender = user
+				subtitle = "Sent by [sender.get_paygrade(PAYGRADE_FULL) ? sender.get_paygrade(PAYGRADE_FULL) : sender.job.title] [sender.real_name]"
+			priority_announce(input, subtitle = subtitle)
+			message_admins("[ADMIN_TPMONTY(user)] has just sent a public announcement")
+			log_game("[key_name(user)] has just sent a public announcement.")
+			TIMER_COOLDOWN_START(user, COOLDOWN_HUD_ORDER, CIC_ORDER_COOLDOWN)
+			cooldown_message = world.time
+			return TRUE
+
+		if("factionannounce")
+			if(authenticated != 2)
+				return TRUE
+			if(TIMER_COOLDOWN_RUNNING(user, COOLDOWN_HUD_ORDER))
+				to_chat(user, span_warning("You've sent an announcement or message too recently!"))
+				return TRUE
+			if(world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
+				to_chat(user, span_warning("Please allow at least [COOLDOWN_COMM_MESSAGE*0.1] second\s to pass between announcements."))
+				return TRUE
+
+			var/input = tgui_input_text(user, "Please write a message to announce to the console's faction..", "[faction] Announcement", "", multiline = TRUE, encode = FALSE, max_length = 500)
+			if(!input || !(user in view(1,src)) || authenticated != 2 || world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
+				return TRUE
+
+			var/filter_result = CAN_BYPASS_FILTER(user) ? null : is_ic_filtered(input)
+			if(filter_result)
+				to_chat(user, span_warning("That announcement contained a word prohibited in IC chat! Consider reviewing the server rules.\n<span replaceRegex='show_filtered_ic_chat'>\"[input]\"</span>"))
+				SSblackbox.record_feedback(FEEDBACK_TALLY, "ic_blocked_words", 1, lowertext(config.ic_filter_regex.match))
+				REPORT_CHAT_FILTER_TO_USER(src, filter_result)
+				log_filter("IC", input, filter_result)
+				return TRUE
+
+			if(NON_ASCII_CHECK(input))
+				to_chat(user, span_warning("That announcement contained characters prohibited in IC chat! Consider reviewing the server rules."))
+				return TRUE
+
+			var/subtitle = "Sent by [user]"
+			if(ishuman(user))
+				var/mob/living/carbon/human/sender = user
+				subtitle = "Sent by [sender.get_paygrade(PAYGRADE_FULL) ? sender.get_paygrade(PAYGRADE_FULL) : sender.job.title] [sender.real_name]"
+			faction_announce(input, subtitle = subtitle, to_faction = faction)
+			message_admins("[ADMIN_TPMONTY(user)] has just sent a faction announcement")
+			log_game("[key_name(user)] has just sent a faction announcement.")
+			TIMER_COOLDOWN_START(user, COOLDOWN_HUD_ORDER, CIC_ORDER_COOLDOWN)
+			cooldown_message = world.time
+			return TRUE
 
 		if("award")
-			if(!isliving(usr))
-				to_chat(usr, span_warning("Only the Captain can award medals."))
-				return
-			var/mob/living/user = usr
-			if(!ismarinecommandjob(user.job))
-				to_chat(usr, span_warning("Only the Captain can award medals."))
-				return
-
-			if(do_award_medal(usr))
+			if(!isliving(user))
+				to_chat(user, span_warning("Only the Captain can award medals."))
+				return TRUE
+			var/mob/living/user_living = user
+			if(!ismarinecommandjob(user_living.job))
+				to_chat(user, span_warning("Only the Captain can award medals."))
+				return TRUE
+			if(do_award_medal(user))
 				visible_message(span_notice("[src] prints a medal."))
+			return TRUE
 
 		if("evacuation_start")
-			if(state == STATE_EVACUATION)
-				if(world.time < EVACUATION_TIME_LOCK) //Cannot call it early in the round.
-					to_chat(usr, span_warning("NTC protocol does not allow immediate evacuation. Please wait another [round((EVACUATION_TIME_LOCK-world.time)/600)] minutes before trying again."))
-					return FALSE
-
-				if(!SSticker?.mode)
-					to_chat(usr, span_warning("The [SSmapping.configs[SHIP_MAP].map_name]'s distress beacon must be activated prior to evacuation taking place."))
-					return FALSE
-
-				if(SSsecurity_level.get_current_level_as_number() < SEC_LEVEL_RED)
-					to_chat(usr, span_warning("The ship must be under red alert in order to enact evacuation procedures."))
-					return FALSE
-
-				/*
-				if(SSevacuation.scuttle_flags & FLAGS_SDEVAC_TIMELOCK)
-					to_chat(usr, span_warning("The sensors do not detect a sufficient threat present."))
-					return FALSE
-				*/
-
-				if(SSevacuation.scuttle_flags & FLAGS_EVACUATION_DENY)
-					to_chat(usr, span_warning("The NTC has placed a lock on deploying the evacuation pods."))
-					return FALSE
-
-				if(!SSevacuation.initiate_evacuation())
-					to_chat(usr, span_warning("You are unable to initiate an evacuation procedure right now!"))
-					return FALSE
-
-				if(!SSevacuation.dest_master)
-					SSevacuation.prepare()
-				SSevacuation.enable_self_destruct()
-
-				log_game("[key_name(usr)] has called for an emergency evacuation.")
-				message_admins("[ADMIN_TPMONTY(usr)] has called for an emergency evacuation.")
-				post_status("shuttle")
+			if(state != STATE_EVACUATION)
+				state = STATE_EVACUATION
 				return TRUE
 
-			state = STATE_EVACUATION
+			if(world.time < EVACUATION_TIME_LOCK) //Cannot call it early in the round.
+				to_chat(user, span_warning("NTC protocol does not allow immediate evacuation. Please wait another [round((EVACUATION_TIME_LOCK-world.time)/600)] minutes before trying again."))
+				return TRUE
+
+			if(!SSticker?.mode)
+				to_chat(user, span_warning("The [SSmapping.configs[SHIP_MAP].map_name]'s distress beacon must be activated prior to evacuation taking place."))
+				return TRUE
+
+			if(SSsecurity_level.get_current_level_as_number() < SEC_LEVEL_RED)
+				to_chat(user, span_warning("The ship must be under red alert in order to enact evacuation procedures."))
+				return TRUE
+
+			if(SSevacuation.scuttle_flags & FLAGS_EVACUATION_DENY)
+				to_chat(user, span_warning("The NTC has placed a lock on deploying the evacuation pods."))
+				return TRUE
+
+			if(!SSevacuation.initiate_evacuation())
+				to_chat(user, span_warning("You are unable to initiate an evacuation procedure right now!"))
+				return TRUE
+
+			if(!SSevacuation.dest_master)
+				SSevacuation.prepare()
+			SSevacuation.enable_self_destruct()
+			log_game("[key_name(user)] has called for an emergency evacuation.")
+			message_admins("[ADMIN_TPMONTY(user)] has called for an emergency evacuation.")
+			post_status("shuttle")
+			state = STATE_DEFAULT
+			return TRUE
 
 		if("delta_cancel")
-			if(state == STATE_EVACUATION_CANCEL)
-				if(!SSevacuation.cancel_evacuation())
-					to_chat(usr, span_warning("You are unable to cancel the evacuation right now!"))
-					return FALSE
-
-				spawn(35)//some time between AI announcements for evac cancel and SD cancel.
-					if(SSevacuation.evac_status == EVACUATION_STATUS_STANDING_BY)//nothing changed during the wait
-						//if the self_destruct is active we try to cancel it (which includes lowering alert level to red)
-						if(!SSevacuation.cancel_self_destruct(1))
-							//if SD wasn't active (likely canceled manually in the SD room), then we lower the alert level manually.
-							SSsecurity_level.set_level(SEC_LEVEL_RED, TRUE) //both SD and evac are inactive, lowering the security level.
-
-				log_game("[key_name(usr)] has canceled the emergency evacuation.")
-				message_admins("[ADMIN_TPMONTY(usr)] has canceled the emergency evacuation.")
+			if(state != STATE_EVACUATION_CANCEL)
+				state = STATE_EVACUATION_CANCEL
 				return TRUE
 
-			state = STATE_EVACUATION_CANCEL
+			if(!SSevacuation.cancel_evacuation())
+				to_chat(user, span_warning("You are unable to cancel the evacuation right now!"))
+				return TRUE
+
+			spawn(35) //some time between AI announcements for evac cancel and SD cancel.
+				if(SSevacuation.evac_status == EVACUATION_STATUS_STANDING_BY)
+					//if the self_destruct is active we try to cancel it (which includes lowering alert level to red)
+					if(!SSevacuation.cancel_self_destruct(1))
+						//if SD wasn't active (likely canceled manually in the SD room), then we lower the alert level manually.
+						SSsecurity_level.set_level(SEC_LEVEL_RED, TRUE)
+
+			log_game("[key_name(user)] has canceled the emergency evacuation.")
+			message_admins("[ADMIN_TPMONTY(user)] has canceled the emergency evacuation.")
+			state = STATE_DEFAULT
+			return TRUE
 
 		if("distress")
-			if(state == STATE_DISTRESS)
-				if(!CONFIG_GET(flag/infestation_ert_allowed))
-					log_admin_private("[key_name(usr)] may have attempted a href exploit on a [src]. [AREACOORD(usr)].")
-					message_admins("[ADMIN_TPMONTY(usr)] may be attempting a href exploit on a [src]. [ADMIN_VERBOSEJMP(usr)].")
-					return FALSE
-
-				if(!SSticker?.mode)
-					return FALSE //Not a game mode?
-
-				if(just_called || SSticker.mode.waiting_for_candidates)
-					to_chat(usr, span_warning("The distress beacon has been just launched."))
-					return FALSE
-
-				if(SSticker.mode.on_distress_cooldown)
-					to_chat(usr, span_warning("The distress beacon is currently recalibrating."))
-					return FALSE
-
-				//ntf removal
-				//var/Ship[] = SSticker.mode.count_humans_and_xenos(SSmapping.levels_by_trait(ZTRAIT_MARINE_MAIN_SHIP), COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES )
-				//var/ShipMarines[] = Ship[1]
-				//var/ShipXenos[] = Ship[2]
-				var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
-				var/AllMarines[] = All[1]
-				var/AllXenos[] = All[2]
-				//ntf removal
-				/* this shit just doesnt work with us.
-				if((AllXenos < round(AllMarines * 0.8)) && (ShipXenos < round(ShipMarines * 0.5))) //If there's less humans (weighted) than xenos, humans get home-turf advantage
-					to_chat(usr, span_warning("The sensors aren't picking up enough of a threat to warrant a distress beacon."))
-					return TRUE
-				*/
-
-				SSticker.mode.distress_cancelled = FALSE
-				just_called = TRUE
-
-				var/datum/emergency_call/E = SSticker.mode.get_random_call()
-
-				var/admin_response = admin_approval("<span color='prefix'>DISTRESS:</span> [ADMIN_TPMONTY(usr)] has called a Distress Beacon that was received by [E.name]. Humans: [AllMarines], Xenos: [AllXenos].",
-					user_message = span_boldnotice("A distress beacon will launch in 60 seconds unless High Command responds otherwise."),
-					options = list("approve" = "approve", "deny" = "deny", "deny without annoncing" = "deny without annoncing"),
-					user = usr, admin_sound = sound('sound/effects/sos-morse-code.ogg', channel = CHANNEL_ADMIN))
-				just_called = FALSE
-				cooldown_request = world.time
-				if(admin_response == "deny")
-					SSticker.mode.distress_cancelled = TRUE
-					priority_announce("The distress signal has been blocked, the launch tubes are now recalibrating.", "Distress Beacon")
-					return FALSE
-				if(admin_response =="deny without annoncing")
-					SSticker.mode.distress_cancelled = TRUE
-					return FALSE
-				if(SSticker.mode.on_distress_cooldown || SSticker.mode.waiting_for_candidates)
-					return FALSE
-				SSticker.mode.activate_distress(E)
-				E.base_probability = 0
+			if(state != STATE_DISTRESS)
+				state = STATE_DISTRESS
 				return TRUE
-			state = STATE_DISTRESS
+
+			if(!CONFIG_GET(flag/infestation_ert_allowed))
+				log_admin_private("[key_name(user)] may have attempted a href exploit on a [src]. [AREACOORD(user)].")
+				message_admins("[ADMIN_TPMONTY(user)] may be attempting a href exploit on a [src]. [ADMIN_VERBOSEJMP(user)].")
+				return TRUE
+
+			if(!SSticker?.mode)
+				return TRUE //Not a game mode?
+
+			if(just_called || SSticker.mode.waiting_for_candidates)
+				to_chat(user, span_warning("The distress beacon has been just launched."))
+				return TRUE
+
+			if(SSticker.mode.on_distress_cooldown)
+				to_chat(user, span_warning("The distress beacon is currently recalibrating."))
+				return TRUE
+
+			var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
+			var/AllMarines[] = All[1]
+			var/AllXenos[] = All[2]
+
+			SSticker.mode.distress_cancelled = FALSE
+			just_called = TRUE
+			var/datum/emergency_call/E = SSticker.mode.get_random_call()
+			var/admin_response = admin_approval("<span color='prefix'>DISTRESS:</span> [ADMIN_TPMONTY(user)] has called a Distress Beacon that was received by [E.name]. Humans: [AllMarines], Xenos: [AllXenos].",
+				user_message = span_boldnotice("A distress beacon will launch in 60 seconds unless High Command responds otherwise."),
+				options = list("approve" = "approve", "deny" = "deny", "deny without annoncing" = "deny without annoncing"),
+				user = user, admin_sound = sound('sound/effects/sos-morse-code.ogg', channel = CHANNEL_ADMIN))
+			just_called = FALSE
+			cooldown_request = world.time
+			if(admin_response == "deny")
+				SSticker.mode.distress_cancelled = TRUE
+				priority_announce("The distress signal has been blocked, the launch tubes are now recalibrating.", "Distress Beacon")
+				return TRUE
+			if(admin_response == "deny without annoncing")
+				SSticker.mode.distress_cancelled = TRUE
+				return TRUE
+			if(SSticker.mode.on_distress_cooldown || SSticker.mode.waiting_for_candidates)
+				return TRUE
+			SSticker.mode.activate_distress(E)
+			E.base_probability = 0
+			state = STATE_DEFAULT
+			return TRUE
 
 		if("messagelist")
 			currmsg = 0
 			state = STATE_MESSAGELIST
+			return TRUE
 
 		if("viewmessage")
 			state = STATE_VIEWMESSAGE
 			if(!currmsg)
-				if(href_list["message-num"])
-					currmsg = text2num(href_list["message-num"])
+				if(params["message-num"])
+					currmsg = text2num(params["message-num"])
 				else
 					state = STATE_MESSAGELIST
+			return TRUE
 
 		if("delmessage")
 			state = (currmsg) ? STATE_DELMESSAGE : STATE_MESSAGELIST
+			return TRUE
 
 		if("delmessage2")
-			if(authenticated)
-				if(currmsg)
-					var/title = messagetitle[currmsg]
-					var/text = messagetext[currmsg]
-					messagetitle.Remove(title)
-					messagetext.Remove(text)
-					if(currmsg == aicurrmsg)
-						aicurrmsg = 0
-					currmsg = 0
-				state = STATE_MESSAGELIST
-			else
-				state = STATE_VIEWMESSAGE
-
+			if(authenticated && currmsg)
+				var/title = messagetitle[currmsg]
+				var/text = messagetext[currmsg]
+				messagetitle.Remove(title)
+				messagetext.Remove(text)
+				if(currmsg == aicurrmsg)
+					aicurrmsg = 0
+				currmsg = 0
+			state = (authenticated) ? STATE_MESSAGELIST : STATE_VIEWMESSAGE
+			return TRUE
 
 		if("status")
 			state = STATE_STATUSDISPLAY
+			return TRUE
 
-		// Status display stuff
 		if("setstat")
-			switch(href_list["statdisp"])
+			switch(params["statdisp"])
 				if("message")
 					post_status("message", stat_msg1, stat_msg2)
 				if("alert")
-					post_status("alert", href_list["alert"])
+					post_status("alert", params["alert"])
 				else
-					post_status(href_list["statdisp"])
+					post_status(params["statdisp"])
+			return TRUE
 
 		if("setmsg1")
-			stat_msg1 = reject_bad_text(tgui_input_text(usr, "Line 1", "Enter Message Text", stat_msg1, 40, encode = FALSE))
+			stat_msg1 = reject_bad_text(params["value"], 40)
+			post_status("message", stat_msg1, stat_msg2)
+			return TRUE
 
 		if("setmsg2")
-			stat_msg2 = reject_bad_text(tgui_input_text(usr, "Line 2", "Enter Message Text", stat_msg2, 40, encode = FALSE))
+			stat_msg2 = reject_bad_text(params["value"], 40)
+			post_status("message", stat_msg1, stat_msg2)
+			return TRUE
 
 		if("messageNTC")
-			if(authenticated == 2)
-				if(world.time < cooldown_central + COOLDOWN_COMM_CENTRAL)
-					to_chat(usr, span_warning("Arrays recycling.  Please stand by."))
-					return FALSE
+			if(authenticated != 2)
+				return TRUE
+			if(world.time < cooldown_central + COOLDOWN_COMM_CENTRAL)
+				to_chat(user, span_warning("Arrays recycling.  Please stand by."))
+				return TRUE
 
-				var/msg = tgui_input_text(usr, "Please choose a message to transmit to the NTC High Command.  Please be aware that this process is very expensive, and abuse will lead to termination.  Transmission does not guarantee a response. There is a small delay before you may send another message. Be clear and concise.", "To abort, send an empty message.", "", encode = FALSE)
-				if(!msg || !usr.Adjacent(src) || authenticated != 2 || world.time < cooldown_central + COOLDOWN_COMM_CENTRAL)
-					return FALSE
+			var/msg = tgui_input_text(user, "Please choose a message to transmit to the NTC High Command.  Please be aware that this process is very expensive, and abuse will lead to termination.  Transmission does not guarantee a response. There is a small delay before you may send another message. Be clear and concise.", "To abort, send an empty message.", "", encode = FALSE)
+			if(!msg || !user.Adjacent(src) || authenticated != 2 || world.time < cooldown_central + COOLDOWN_COMM_CENTRAL)
+				return TRUE
 
-
-				tgmc_message(msg, usr)
-				to_chat(usr, span_notice("Message transmitted."))
-				usr.log_talk(msg, LOG_SAY, tag = "NTC announcement")
-				cooldown_central = world.time
+			tgmc_message(msg, user)
+			to_chat(user, span_notice("Message transmitted."))
+			user.log_talk(msg, LOG_SAY, tag = "NTC announcement")
+			cooldown_central = world.time
+			return TRUE
 
 		if("securitylevel")
-			tmp_alertlevel = SSsecurity_level.text_level_to_number(href_list["newalertlevel"])
+			tmp_alertlevel = SSsecurity_level.text_level_to_number(params["newalertlevel"])
 			if(!tmp_alertlevel)
 				tmp_alertlevel = SEC_LEVEL_GREEN
-			if(isAI(usr))
+			if(isAI(user))
 				switch_alert_level(tmp_alertlevel)
 				tmp_alertlevel = SEC_LEVEL_GREEN
 				state = STATE_DEFAULT
 			else
 				state = STATE_CONFIRM_LEVEL
+			return TRUE
 
 		if("changeseclevel")
 			state = STATE_ALERT_LEVEL
-
-		if("factionannounce")
-			if(authenticated == 2)
-				if(TIMER_COOLDOWN_RUNNING(usr, COOLDOWN_HUD_ORDER))
-					to_chat(usr, span_warning("You've sent an announcement or message too recently!"))
-					return
-				if(world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
-					to_chat(usr, span_warning("Please allow at least [COOLDOWN_COMM_MESSAGE*0.1] second\s to pass between announcements."))
-					return FALSE
-
-				var/input = tgui_input_text(usr, "Please write a message to announce to the console's faction..", "[faction] Announcement", "",multiline = TRUE, encode = FALSE, max_length = 500)
-				if(!input || !(usr in view(1,src)) || authenticated != 2 || world.time < cooldown_message + COOLDOWN_COMM_MESSAGE)
-					return FALSE
-
-				var/filter_result = CAN_BYPASS_FILTER(usr) ? null : is_ic_filtered(input)
-				if(filter_result)
-					to_chat(usr, span_warning("That announcement contained a word prohibited in IC chat! Consider reviewing the server rules.\n<span replaceRegex='show_filtered_ic_chat'>\"[input]\"</span>"))
-					SSblackbox.record_feedback(FEEDBACK_TALLY, "ic_blocked_words", 1, lowertext(config.ic_filter_regex.match))
-					REPORT_CHAT_FILTER_TO_USER(src, filter_result)
-					log_filter("IC", input, filter_result)
-					return FALSE
-
-				if(NON_ASCII_CHECK(input))
-					to_chat(usr, span_warning("That announcement contained characters prohibited in IC chat! Consider reviewing the server rules."))
-					return FALSE
-
-				var/mob/living/carbon/human/sender = usr
-				faction_announce(input, subtitle = "Sent by [sender.get_paygrade(PAYGRADE_FULL) ? sender.get_paygrade(PAYGRADE_FULL) : sender.job.title] [sender.real_name]", to_faction = faction)
-				message_admins("[ADMIN_TPMONTY(usr)] has just sent a faction announcement")
-				log_game("[key_name(usr)] has just sent a faction announcement.")
-				TIMER_COOLDOWN_START(usr, COOLDOWN_HUD_ORDER, CIC_ORDER_COOLDOWN)
-				cooldown_message = world.time
+			return TRUE
 
 		if("relations")
 			state = STATE_RELATIONS
+			return TRUE
 
 		if("setrelation")
 			if(authenticated != 2)
-				return FALSE
-			var/target_faction = href_list["target"]
-			var/new_relation = href_list["relation"]
+				return TRUE
+			var/target_faction = params["target"]
+			var/new_relation = params["relation"]
 			if(!target_faction || target_faction == faction)
-				return FALSE
+				return TRUE
+			if(!(target_faction in get_faction_relation_targets(faction)))
+				return TRUE
 			if(!(new_relation in list(FACTION_RELATION_HOSTILE, FACTION_RELATION_NEUTRAL, FACTION_RELATION_ALLIED)))
-				return FALSE
+				return TRUE
 			if(!set_faction_relation(faction, target_faction, new_relation))
-				return FALSE
-			log_game("[key_name(usr)] set faction relation: [faction] -> [target_faction] = [new_relation].")
-			message_admins("[ADMIN_TPMONTY(usr)] set faction relation: [faction] -> [target_faction] = [new_relation].")
-			to_chat(usr, span_notice("set faction relation towards [target_faction] to [new_relation]."))
+				return TRUE
+			log_game("[key_name(user)] set [faction] IFF recognition: [faction] -> [target_faction] = [new_relation] (one-way).")
+			message_admins("[ADMIN_TPMONTY(user)] set [faction] IFF recognition: [faction] -> [target_faction] = [new_relation] (one-way).")
 			if(new_relation != FACTION_RELATION_NEUTRAL) //dont spam neutraling
-				faction_announce("[faction] set IFF for [target_faction] to [new_relation].", "IFF Change.", "Faction relations adjusted.", should_play_sound = FALSE, to_faction = faction)
+				faction_announce("[faction] IFF now recognizes [target_faction] as [new_relation].", "IFF Change.", "Faction relations adjusted.", should_play_sound = FALSE, to_faction = faction)
 			state = STATE_RELATIONS
+			return TRUE
 
-		else
-			return FALSE
-
-	updateUsrDialog()
-
-
-/obj/machinery/computer/communications/interact(mob/user)
-	. = ..()
-	if(.)
-		return
-
-	var/dat
-	if(SSevacuation.evac_status == EVACUATION_STATUS_INITIATING)
-		dat += "<B>Evacuation in Progress</B>\n<BR>\nETA: [SSevacuation.get_status_panel_eta()]<BR>"
-
-
-	switch(state)
-		if(STATE_DEFAULT)
-			if(authenticated)
-				dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=logout'>LOG OUT</A> \]"
-				if(!basic_comms)
-					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=changeseclevel'>Change alert level</A> \]"
-					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=status'>Set status display</A> \]"
-					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=messagelist'>Message list</A> \]"
-				dat += "<BR><hr>"
-
-				if(authenticated == 2)
-					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=announce'>Make a public announcement</A> \]"
-					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=factionannounce'>Make \a [faction] announcement</A> \]"
-					dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=relations'>Set faction relations</A> \]"
-					dat += length(GLOB.admins) > 0 ? "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=messageNTC'>Send a message to [faction] high command</A> \]" : "<BR>\[ [faction] communication offline \]"
-					if(!basic_comms)
-						dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=award'>Award a medal</A> \]"
-						if(CONFIG_GET(flag/infestation_ert_allowed)) // We only add the UI if the flag is allowed
-							dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=distress'>Send Distress Beacon</A> \]"
-						switch(SSevacuation.evac_status)
-							if(EVACUATION_STATUS_STANDING_BY) dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=evacuation_start'>Initiate emergency evacuation</A> \]"
-							if(EVACUATION_STATUS_INITIATING) dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=delta_cancel'>Cancel Delta Alert</A> \]"
-
-			else
-				dat += "<BR>\[ <A href='byond://?src=[text_ref(src)];operation=login'>LOG IN</A> \]"
-
-		if(STATE_EVACUATION)
-			dat += "Are you sure you want to evacuate the [SSmapping.configs[SHIP_MAP].map_name]? \[ <A href='byond://?src=[text_ref(src)];operation=evacuation_start'>Confirm</A>\]"
-
-		if(STATE_EVACUATION_CANCEL)
-			dat += "Are you sure you want to cancel Delta Alert and prevent the evacuation and/or self destruction of the [SSmapping.configs[SHIP_MAP].map_name]? \[ <A href='byond://?src=[text_ref(src)];operation=delta_cancel'>Confirm</A>\]"
-
-		if(STATE_DISTRESS)
-			if(CONFIG_GET(flag/infestation_ert_allowed))
-				dat += "Are you sure you want to trigger a distress signal? The signal can be picked up by anyone listening, friendly or not. \[ <A href='byond://?src=[text_ref(src)];operation=distress'>Confirm</A>\]"
-
-		if(STATE_MESSAGELIST)
-			dat += "Messages:"
-			for(var/i = 1; length(i<=messagetitle); i++)
-				dat += "<BR><A href='byond://?src=[text_ref(src)];operation=viewmessage;message-num=[i]'>[messagetitle[i]]</A>"
-
-		if(STATE_VIEWMESSAGE)
-			if (currmsg)
-				dat += "<B>[messagetitle[currmsg]]</B><BR><BR>[messagetext[currmsg]]"
-				if (authenticated)
-					dat += "<BR><BR>\[ <A href='byond://?src=[text_ref(src)];operation=delmessage'>Delete \]"
-			else
-				state = STATE_MESSAGELIST
-				attack_hand(user)
-				return FALSE
-
-		if(STATE_DELMESSAGE)
-			if (currmsg)
-				dat += "Are you sure you want to delete this message? \[ <A href='byond://?src=[text_ref(src)];operation=delmessage2'>OK</A>|<A href='byond://?src=[text_ref(src)];operation=viewmessage'>Cancel</A> \]"
-			else
-				state = STATE_MESSAGELIST
-				attack_hand(user)
-				return FALSE
-
-		if(STATE_STATUSDISPLAY)
-			dat += "Set Status Displays<BR>"
-			dat += "\[ <A href='byond://?src=[text_ref(src)];operation=setstat;statdisp=blank'>Clear</A> \]<BR>"
-			dat += "\[ <A href='byond://?src=[text_ref(src)];operation=setstat;statdisp=time'>Station Time</A> \]<BR>"
-			dat += "\[ <A href='byond://?src=[text_ref(src)];operation=setstat;statdisp=shuttle'>Shuttle ETA</A> \]<BR>"
-			dat += "\[ <A href='byond://?src=[text_ref(src)];operation=setstat;statdisp=message'>Message</A> \]"
-			dat += "<ul><li> Line 1: <A href='byond://?src=[text_ref(src)];operation=setmsg1'>[ stat_msg1 ? stat_msg1 : "(none)"]</A>"
-			dat += "<li> Line 2: <A href='byond://?src=[text_ref(src)];operation=setmsg2'>[ stat_msg2 ? stat_msg2 : "(none)"]</A></ul><br>"
-			dat += "\[ Alert: <A href='byond://?src=[text_ref(src)];operation=setstat;statdisp=alert;alert=default'>None</A> |"
-			dat += " <A href='byond://?src=[text_ref(src)];operation=setstat;statdisp=alert;alert=redalert'>Red Alert</A> |"
-			dat += " <A href='byond://?src=[text_ref(src)];operation=setstat;statdisp=alert;alert=lockdown'>Lockdown</A> |"
-			dat += " <A href='byond://?src=[text_ref(src)];operation=setstat;statdisp=alert;alert=biohazard'>Biohazard</A> \]<BR><HR>"
-
-		if(STATE_ALERT_LEVEL)
-			dat += "Current alert level: [SSsecurity_level.get_current_level_as_text()]<BR>"
-			if((SSsecurity_level.current_security_level.sec_level_flags & SEC_LEVEL_FLAG_STATE_OF_EMERGENCY) || SSevacuation.evac_status)
-				if(SSevacuation.dest_status >= NUKE_EXPLOSION_ACTIVE)
-					dat += "<font color='red'><b>The self-destruct mechanism is active. [SSevacuation.evac_status != EVACUATION_STATUS_INITIATING ? "You have to manually deactivate the self-destruct mechanism." : ""]</b></font><BR>"
-				switch(SSevacuation.evac_status)
-					if(EVACUATION_STATUS_INITIATING)
-						dat += "<font color='red'><b>Evacuation initiated. Evacuate or rescind evacuation orders.</b></font><BR>"
-					if(EVACUATION_STATUS_IN_PROGRESS)
-						dat += "<font color='red'><b>Evacuation in progress.</b></font><BR>"
-					if(EVACUATION_STATUS_COMPLETE)
-						dat += "<font color='red'><b>Evacuation complete.</b></font><BR>"
-			if(!(SSsecurity_level.current_security_level.sec_level_flags & SEC_LEVEL_FLAG_CANNOT_SWITCH))
-				for(var/iter_level_text AS in SSsecurity_level.available_levels)
-					var/datum/security_level/iter_level_datum = SSsecurity_level.available_levels[iter_level_text]
-					if(!(iter_level_datum.sec_level_flags & SEC_LEVEL_FLAG_CAN_SWITCH_COMMS_CONSOLE))
-						continue
-					dat += "<A href='byond://?src=[text_ref(src)];operation=securitylevel;newalertlevel=[iter_level_datum.name]'>[iter_level_datum.name]</A><BR>"
-
-		if(STATE_CONFIRM_LEVEL)
-			dat += "Current alert level: [SSsecurity_level.get_current_level_as_text()]<BR>"
-			dat += "Confirm the change to: [SSsecurity_level.number_level_to_text(tmp_alertlevel)]<BR>"
-			dat += "<A href='byond://?src=[text_ref(src)];operation=swipeidseclevel'>Swipe ID</A> to confirm change.<BR>"
-
-		if(STATE_RELATIONS)
-			dat += "<B>Faction Relations</B><BR>"
-			dat += "Current faction: [faction]<BR>"
-			dat += "<i>Neutral is treated as hostile for targeting and IFF.</i><BR><HR>"
-			dat += "<i>(Abuse of this system will get you job banned or worse.)</i><BR><HR>"
-			var/list/known_factions = list()
-			for(var/other_faction in GLOB.faction_to_alignement)
-				known_factions += other_faction
-			for(var/other_faction in GLOB.faction_to_acronym)
-				if(!(other_faction in known_factions))
-					known_factions += other_faction
-			for(var/other_faction in known_factions)
-				if(other_faction == faction)
-					continue
-				var/current_relation = get_faction_relation(faction, other_faction)
-				if(!(other_faction in GLOB.noncanon_factions)) //hide noncanon factions or unknown
-					dat += "<B>[other_faction]</B>: [uppertext(current_relation)] "
-					dat += "\[ <A href='byond://?src=[text_ref(src)];operation=setrelation;target=[url_encode(other_faction)];relation=[FACTION_RELATION_HOSTILE]'>Hostile</A> | "
-					dat += "<A href='byond://?src=[text_ref(src)];operation=setrelation;target=[url_encode(other_faction)];relation=[FACTION_RELATION_NEUTRAL]'>Neutral</A> | "
-					dat += "<A href='byond://?src=[text_ref(src)];operation=setrelation;target=[url_encode(other_faction)];relation=[FACTION_RELATION_ALLIED]'>Allied</A> \]<BR>"
-
-	dat += "<BR>\[ [(state != STATE_DEFAULT) ? "<A href='byond://?src=[text_ref(src)];operation=main'>Main Menu</A>|" : ""]\]"
-
-	var/datum/browser/popup = new(user, "communications", "<div align='center'>Communications Console</div>", 500, 600)
-	popup.set_content(dat)
-	popup.open(FALSE)
-	onclose(user, "communications")
+	return FALSE
 
 /obj/machinery/computer/communications/proc/post_status(command, data1, data2)
+	for(var/obj/machinery/status_display/display as anything in GLOB.machines)
+		if(istype(display, /obj/machinery/status_display/ai))
+			continue
+		if(display.machine_stat & (NOPOWER|BROKEN))
+			continue
+		switch(command)
+			if("blank")
+				display.remove_display()
+				display.set_message(null, null)
+			if("time")
+				display.set_message(time2text(world.realtime, "hh:mm"), "STATION TIME")
+				display.update()
+			if("shuttle")
+				display.set_message("SHUTTLE ETA", SSevacuation.get_status_panel_eta())
+				display.update()
+			if("message")
+				display.set_message(data1, data2)
+				display.update()
+			if("alert")
+				var/picture = data1
+				if(!(picture in GLOB.status_display_icons))
+					picture = "default"
+				display.set_picture(picture)
 
 
 /obj/machinery/computer/communications/proc/switch_alert_level(new_level)

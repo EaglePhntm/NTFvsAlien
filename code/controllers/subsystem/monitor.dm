@@ -281,6 +281,8 @@ SUBSYSTEM_DEF(monitor)
 	var/admin_response = admin_approval("<span color='prefix'>AUTO BALANCE SYSTEM:</span> An excessive amount of burrowed was detected, while the balance system consider that marines are winning. [span_boldnotice("Considering the amount of burrowed larvas, a stat buff of [buff_needed_estimation * 100]% will be applied to health, health recovery, and melee damages.")]",
 		options = list("approve" = "approve", "deny" = "deny", "shutdown balance system" = "shutdown balance system"),
 		admin_sound = sound('sound/effects/sos-morse-code.ogg', channel = CHANNEL_ADMIN))
+	if(admin_response == "approve")
+		priority_announce("WARNING: Strange energy signatures appear to cause XX-121 lifeforms to collectively mutate to be approximately [buff_needed_estimation * 100]% stronger compared to recorded baseline.", "WARNING", "XENOS ARE STRENGTHTENING")
 	if(admin_response != "approve")
 		if(admin_response == "shutdown balance system")
 			is_automatic_balance_on = FALSE

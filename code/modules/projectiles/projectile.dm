@@ -760,7 +760,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	bullet_act(proj)
 
 /obj/machinery/deployable/mounted/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(proj.firer?.faction && operator?.faction && factions_are_allied(proj.firer.faction, operator.faction))
+	if(proj.iff_signal && operator?.faction && factions_are_allied(proj.iff_signal, operator.faction))
 		return FALSE
 	if(src == proj.original_target)
 		return TRUE
@@ -772,7 +772,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	return prob(hit_chance)
 
 /obj/machinery/deployable/mounted/sentry/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(proj.firer?.faction && factions_are_allied(proj.firer.faction, faction))
+	if(proj.iff_signal && factions_are_allied(proj.iff_signal, faction))
 		return FALSE
 	return ..()
 
@@ -789,7 +789,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	return src == proj.original_target
 
 /obj/vehicle/unmanned/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(proj.firer?.faction && factions_are_allied(proj.firer.faction, faction))
+	if(proj.iff_signal && factions_are_allied(proj.iff_signal, faction))
 		proj.damage -= proj.damage*proj.damage_marine_falloff
 		return FALSE
 	return ..()
@@ -806,8 +806,8 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	if(proj.firer == src)
 		return FALSE
 	if(lying_angle && src != proj.original_target)
-		if(proj.firer?.faction)
-			if(factions_are_allied(proj.firer.faction, faction) || incapacitated())
+		if(proj.iff_signal)
+			if(factions_are_allied(proj.iff_signal, faction) || incapacitated())
 				return FALSE
 		else //normal behavior if no faction on proj
 			return FALSE
@@ -825,7 +825,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	///Is the shooter a living mob. Defined before the check as used later as well
 	if(proj.firer)
 	/* NTF Edit - full accuracy friendly fire
-		if(proj.firer.faction == faction)
+		if(proj.iff_signal == faction)
 			hit_chance = round(hit_chance*0.85) //You (presumably) aren't trying to shoot your friends
 	*/
 		var/obj/item/shot_source = proj.shot_from
@@ -901,7 +901,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	return ..()
 
 /mob/living/carbon/human/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(proj.firer?.faction && factions_are_allied(proj.firer.faction, faction))
+	if(proj.iff_signal && factions_are_allied(proj.iff_signal, faction))
 		proj.damage -= proj.damage*proj.damage_marine_falloff
 		return FALSE
 	if((proj.ammo.ammo_behavior_flags & AMMO_SKIPS_ZOMBIE) && iszombie(src))
@@ -910,8 +910,10 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 
 
 /mob/living/carbon/xenomorph/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
-	if(proj.firer?.faction && factions_are_allied(proj.firer.faction, faction))
+	/* xenos dont have iff
+	if(proj.iff_signal && factions_are_allied(proj.iff_signal, faction))
 		return FALSE
+	*/
 	if(SEND_SIGNAL(src, COMSIG_XENO_PROJECTILE_HIT, proj, cardinal_move, uncrossing) & COMPONENT_PROJECTILE_DODGE)
 		return FALSE
 	if(HAS_TRAIT(src, TRAIT_BURROWED))
@@ -980,7 +982,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		slowdown(SNIPER_LASER_SLOWDOWN_STACKS)
 
 	//friendly fire reduces the damage of the projectile, so only applies the multiplier if a hit is confirmed
-	if(proj.firer && proj.firer.faction == faction)
+	if(proj.firer && proj.iff_signal == faction)
 		damage *= PROJECTILE_FF_MULT
 
 	damage = check_shields(COMBAT_PROJ_ATTACK, damage, proj.ammo.armor_type, FALSE, proj.penetration)

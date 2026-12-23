@@ -228,8 +228,6 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		/obj/structure/mineral_door/resin/thick = 50,
 		/obj/structure/bed/nest = 50,
 		/obj/structure/xeno/lighttower = 50,
-		/obj/structure/bed/nest/advanced = 60,
-		/obj/structure/bed/nest/advanced/special = 150,
 	))
 
 // Secrete Resin
@@ -256,8 +254,6 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		/obj/structure/mineral_door/resin,
 		/obj/structure/bed/nest,
 		/obj/structure/xeno/lighttower,
-		/obj/structure/bed/nest/advanced,
-		/obj/structure/bed/nest/advanced/special,
 		/turf/closed/wall/resin/regenerating/special/bulletproof,
 		/turf/closed/wall/resin/regenerating/special/fireproof,
 		/turf/closed/wall/resin/regenerating/special/hardy,
@@ -1251,9 +1247,6 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	var/use_selected_hugger = FALSE
 	/// The amount to multiply the created hugger's hand attach time by.
 	var/hand_attach_time_multiplier = 1
-	//dont give advanced version of lay eggs with use_selected_hugger to ones without hugger selection, like carrier has it so they can have it.
-	///static hugger to use if we cant select huggers, for advanced version
-	var/hugger_to_use = /obj/item/clothing/mask/facehugger/latching
 
 /datum/action/ability/xeno_action/lay_egg/action_activate(mob/living/carbon/xenomorph/user)
 	var/mob/living/carbon/xenomorph/xeno = owner
@@ -1275,10 +1268,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(!xeno.loc_weeds_type)
 		return fail_activate()
 
-	if(!use_advanced_huggers)
-		new /obj/alien/egg/hugger(current_turf, xeno.get_xeno_hivenumber(), use_selected_hugger ? xeno_owner.selected_hugger_type : null, hand_attach_time_multiplier)
-	else
-		advanced_plant_egg(current_turf, xeno, user)
+	new /obj/alien/egg/hugger(current_turf, xeno.get_xeno_hivenumber(), use_selected_hugger ? xeno_owner.selected_hugger_type : null, hand_attach_time_multiplier)
 
 	playsound(current_turf, 'sound/effects/splat.ogg', 15, 1, SHORT_SOUND_RANGE)
 
@@ -1523,94 +1513,6 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	var/mob/living/living_target = target
 	return istype(living_target) && living_target.stat
 
-/////////////////////////////////
-// Impregnate
-/////////////////////////////////
-
-/datum/action/ability/activable/xeno/impregnate
-	name = "Impregnate"
-	action_icon = 'ntf_modular/icons/Xeno/actions.dmi'
-	action_icon_state = "impregnate"
-	desc = "Infect your victim with a young one without a facehugger. This will burn them a bit due to acidic release."
-	cooldown_duration = 30 SECONDS
-	use_state_flags = ABILITY_USE_STAGGERED
-	ability_cost = 50
-	target_flags = ABILITY_HUMAN_TARGET
-	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_IMPREGNATE,
-	)
-
-/datum/action/ability/activable/xeno/impregnate/can_use_ability(atom/A, silent, override_flags)
-	. = ..()
-	if(!.)
-		return FALSE
-	var/mob/living/carbon/xenomorph/X = owner
-	if(!can_implant_embryo(A))
-		to_chat(owner, span_warning("This host is already full of young ones."))
-		return FALSE
-	if(owner.do_actions) //can't use if busy
-		return FALSE
-	if(!owner.Adjacent(A)) //checks if owner next to target
-		return FALSE
-	if(!ishuman(A) && !isxeno(A))
-		to_chat(owner, span_warning("This one wouldn't be able to bear a young one."))
-		return FALSE
-	if(X.is_on_fire())
-		if(!silent)
-			to_chat(X, span_warning("We're too busy being on fire to do this!"))
-		return FALSE
-	if(X.status_flags & INCORPOREAL)
-		to_chat(X, span_warning("We can't do that while incorporeal."))
-	if(A.gender == X.gender && X.client?.prefs?.xenogender != 4)
-		to_chat(X, span_xenonotice("We can't get anywhere [A.gender == FEMALE ? "clam mashing." : "sword fighting."]."))
-		return FALSE
-	log_combat(X, A, "started to use their impregnate ability on")
-	X.visible_message(span_danger("[X] starts to fuck [A]!"), \
-	span_danger("We start to fuck [A]!"), null, 5)
-
-/datum/action/ability/activable/xeno/impregnate/use_ability(mob/living/A)
-	var/channel = SSsounds.random_available_channel()
-	var/mob/living/carbon/xenomorph/X = owner
-	if(ishuman(A))
-		var/mob/living/carbon/human/victim = A
-		X.face_atom(victim)
-		X.do_jitter_animation()
-		A.do_jitter_animation()
-		to_chat(owner, span_warning("We will cum in 7 seconds! Do not walk away until it is done."))
-		playsound(X, 'sound/effects/alien_plapping.ogg', 40, channel = channel)
-		if(!do_after(X, 7 SECONDS, FALSE, victim, BUSY_ICON_DANGER, extra_checks = CALLBACK(owner, TYPE_PROC_REF(/mob, break_do_after_checks), list("health" = X.health))))
-			to_chat(owner, span_warning("We stop fucking \the [victim]. [victim.gender == FEMALE ? "They probably were loose anyways." : "They were probably small anyways."]"))
-			X.stop_sound_channel(channel)
-			return fail_activate()
-		owner.visible_message(span_warning("[X] fucks [victim]!"), span_warning("We fuck [victim]!"), span_warning("You hear slapping."), 5, victim)
-		if(victim.stat == CONSCIOUS)
-			to_chat(victim, span_warning("[X] fucks you!"))
-		if(X.client?.prefs?.xenogender > 2)
-			X.impregify(victim, HOLE_VAGINA, damagemult = 3)
-		else
-			X.xenoimpregify(victim)
-		add_cooldown()
-		succeed_activate()
-	if(isxeno(A))
-		var/mob/living/carbon/xenomorph/victim = A
-		X.face_atom(A)
-		X.do_jitter_animation()
-		A.do_jitter_animation()
-		to_chat(X, span_warning("We will cum in 7 seconds! Do not walk away until it is done."))
-		playsound(X, 'sound/effects/alien_plapping.ogg', 40, channel = channel)
-		if(!do_after(X, 7 SECONDS, FALSE, victim, BUSY_ICON_DANGER, extra_checks = CALLBACK(X, TYPE_PROC_REF(/mob, break_do_after_checks), list("health" = X.health))))
-			to_chat(X, span_warning("We stop fucking \the [victim]. [victim.gender == FEMALE ? "They probably were loose anyways." : "They were probably small anyways."]"))
-			X.stop_sound_channel(channel)
-			return fail_activate()
-		X.visible_message(span_warning("[X] fucks [victim]!"), span_warning("We fuck [victim]!"), span_warning("You hear slapping."), 5, victim)
-		if(victim.stat == CONSCIOUS)
-			to_chat(victim, span_warning("[X] fucks you!"))
-			victim.emote("moan")
-		if(victim.gender == FEMALE)
-			victim.xenoimpregify(X)
-		if(X.gender == FEMALE)
-			X.xenoimpregify(victim)
-		succeed_activate()
 /////////////////////////////////
 // Cocoon
 /////////////////////////////////

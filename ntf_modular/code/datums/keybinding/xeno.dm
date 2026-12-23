@@ -17,12 +17,6 @@
 	description = ""
 	keybind_signal = COMSIG_XENOABILITY_PSYCHIC_RADIANCE
 
-/datum/keybinding/xeno/impregnate
-	name = "Impregnate"
-	full_name = "Impregnate"
-	description = "Infect an adjacent host with a larva without needing a hugger. This will burn them a bit due to acidic release."
-	keybind_signal = COMSIG_XENOABILITY_IMPREGNATE
-
 /datum/keybinding/xeno/dash_explosion
 	name = "Dash Explosion"
 	full_name = "Baneling: Dash Explode"

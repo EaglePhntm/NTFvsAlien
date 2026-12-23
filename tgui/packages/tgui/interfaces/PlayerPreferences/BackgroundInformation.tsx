@@ -106,7 +106,6 @@ export const BackgroundInformation = (props) => {
     exploit_record,
     xeno_desc,
     profile_pic,
-    nsfwprofile_pic,
     xenoprofile_pic,
     metadata,
     metadata_favs,
@@ -123,7 +122,6 @@ export const BackgroundInformation = (props) => {
   const [exploitsDesc, setExploitsDesc] = useState(exploit_record);
   const [xenoDesc, setXenoDesc] = useState(xeno_desc);
   const [profilePic, setProfilePic] = useState(profile_pic);
-  const [nsfwprofilePic, setNSFWProfilePic] = useState(nsfwprofile_pic);
   const [xenoprofilePic, setXenoProfilePic] = useState(xenoprofile_pic);
   const [oocNotes, setOocNotes] = useState(metadata);
   const [oocFavs, setOocFavs] = useState(metadata_favs);
@@ -315,18 +313,6 @@ export const BackgroundInformation = (props) => {
               action="profile_pic"
               param="profilePic"
               onChange={setProfilePic}
-              width={300}
-              height={350}
-            />
-          </Stack.Item>
-          <Stack.Item grow>
-            <PictureSection
-              title="Human Nude Picture"
-              value={nsfwprofilePic}
-              original={nsfwprofile_pic}
-              action="nsfwprofile_pic"
-              param="nsfwprofilePic"
-              onChange={setNSFWProfilePic}
               width={300}
               height={350}
             />

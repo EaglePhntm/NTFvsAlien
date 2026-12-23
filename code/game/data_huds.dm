@@ -178,13 +178,11 @@
 	var/static/image/neurotox_image = image('icons/mob/hud/human.dmi', icon_state = "neurotoxin")
 	var/static/image/hemodile_image = image('icons/mob/hud/human.dmi', icon_state = "hemodile")
 	var/static/image/transvitox_image = image('icons/mob/hud/human.dmi', icon_state = "transvitox")
-	var/static/image/aphrotoxin_image = image('ntf_modular/icons/mob/hud/human.dmi', icon_state = "aphrotoxin")
 	var/static/image/sanguinal_image = image('icons/mob/hud/human.dmi', icon_state = "sanguinal")
 	var/static/image/ozelomelyn_image = image('icons/mob/hud/human.dmi', icon_state = "ozelomelyn")
 	var/static/image/neurotox_high_image = image('icons/mob/hud/human.dmi', icon_state = "neurotoxin_high")
 	var/static/image/hemodile_high_image = image('icons/mob/hud/human.dmi', icon_state = "hemodile_high")
 	var/static/image/transvitox_high_image = image('icons/mob/hud/human.dmi', icon_state = "transvitox_high")
-	var/static/image/aphrotoxin_high_image = image('ntf_modular/icons/mob/hud/human.dmi', icon_state = "aphrotoxin_high")
 	var/static/image/sanguinal_high_image = image('icons/mob/hud/human.dmi', icon_state = "sanguinal_high")
 	var/static/image/intoxicated_image = image('icons/mob/hud/intoxicated.dmi', icon_state = "intoxicated")
 	var/static/image/intoxicated_amount_image = image('icons/mob/hud/intoxicated.dmi', icon_state = "intoxicated_amount0")
@@ -202,7 +200,6 @@
 		var/transvitox_amount = reagents.get_reagent_amount(/datum/reagent/toxin/xeno_transvitox)
 		var/sanguinal_amount = reagents.get_reagent_amount(/datum/reagent/toxin/xeno_sanguinal)
 		var/ozelomelyn_amount = reagents.get_reagent_amount(/datum/reagent/toxin/xeno_ozelomelyn)
-		var/aphrotoxin_amount = reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin)
 
 		if(neurotox_amount > 10) //Blinking image for particularly high concentrations
 			xeno_reagent.overlays += neurotox_high_image
@@ -216,11 +213,6 @@
 			xeno_reagent.overlays += hemodile_high_image
 		else if(hemodile_amount > 0)
 			xeno_reagent.overlays += hemodile_image
-
-		if(aphrotoxin_amount > 15)
-			xeno_reagent.overlays += aphrotoxin_high_image
-		else if(aphrotoxin_amount > 0)
-			xeno_reagent.overlays += aphrotoxin_image
 
 		if(transvitox_amount > 10)
 			xeno_reagent.overlays += transvitox_high_image
@@ -593,6 +585,8 @@
 	holder.icon = 'icons/mob/hud/xeno.dmi'
 	holder.icon_state = ""
 	var/minutes = client?.get_exp_living(pure_numeric = TRUE)
+	if(!SSdbcore.IsConnected())
+		return
 	if(client && minutes < SPROUT_MAX_MINUTES)
 		holder.icon_state = "sprout"
 	else if(stat != DEAD && playtime_as_number() > 0 && client.prefs.show_xeno_rank)
@@ -686,7 +680,11 @@
 			holder.overlays += image('icons/mob/hud/job.dmi', src, "[job.comm_title]")
 
 	var/minutes = client?.get_exp_living(pure_numeric = TRUE)
-	if(client && minutes < SPROUT_MAX_MINUTES) // 10 hours in minutes
+	if(!SSdbcore.IsConnected())
+		return
+	if(client && minutes < SPROUT_MAX_MINUTES) // 10 hours in minutes.
+		if(minutes == "No data" || minutes == 0)  //ntf addition: maybe stops no-DB sprouts.
+			return
 		holder.overlays += image('icons/mob/hud/job.dmi', src, "sprout")
 
 	hud_list[hud_type] = holder

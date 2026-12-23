@@ -225,9 +225,6 @@
 		modifiers["icon-y"] = num2text(ABS_PIXEL_TO_REL(text2num(modifiers["icon-y"])))
 	if(!target)
 		return
-	if(LAZYACCESS(modifiers, MIDDLE_CLICK))
-		set_safety(user)
-		return COMSIG_MOB_CLICK_CANCELED
 	if(LAZYACCESS(modifiers, SHIFT_CLICK)) //Allows things to be examined.
 		return target.mech_shift_click(src, user)
 	if(weapons_safety)

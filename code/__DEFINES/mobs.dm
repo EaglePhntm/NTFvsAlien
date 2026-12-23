@@ -1,16 +1,9 @@
-GLOBAL_VAR_INIT(max_larva_count_per_mob, 3) //Added for adminbus reasons
 
 //Some mob defines below
 #define AI_CAMERA_LUMINOSITY 6
 ///Comment out if you don't want VOX to be enabled and have players download the voice sounds.
 #define AI_VOX
 
-#define COCK_STORAGE_SHEATH "sheath"
-#define COCK_STORAGE_SLIT "slit"
-#define COCK_STATE_STORED "stored"
-#define COCK_STATE_FLACCID "flaccid"
-#define COCK_STATE_PARTIAL "partial"
-#define COCK_STATE_ERECT "erect"
 
 #define TAUR_CLOTHING_SNAKE "snake"
 #define TAUR_CLOTHING_PAW "paw"
@@ -33,7 +26,6 @@ GLOBAL_VAR_INIT(max_larva_count_per_mob, 3) //Added for adminbus reasons
 #define ACCESSORY_WINGS_LAYER 37
 #define ACCESSORY_EARS_LAYER 36
 #define SNOUT_LAYER 35
-#define GENITAL_LAYER 34 //totally nothing bad is going to happen.
 #define LIZARD_TAIL_LAYER 33
 #define BODYPARTS_LAYER 32
 #define WOUND_LAYER 31

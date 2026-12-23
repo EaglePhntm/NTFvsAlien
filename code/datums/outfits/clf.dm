@@ -375,29 +375,6 @@
 		/obj/item/explosive/grenade/smokebomb = 1,
 	)
 
-/datum/outfit/job/clf/breeder
-	name = "Cult Offering"
-	jobtype = /datum/job/clf/breeder
-
-	id = /obj/item/card/id/clf
-	ears = /obj/item/radio/headset/distress/dutch
-	w_uniform = /obj/item/clothing/under/lewd/gear_harness
-	shoes = /obj/item/clothing/shoes/marine/clf/full
-	belt = /obj/item/storage/holster/t19/full
-	r_pocket = /obj/item/flashlight
-	l_pocket = /obj/item/storage/pouch/medkit/firstaid
-	back = /obj/item/storage/backpack/marine/satchel
-
-/datum/outfit/job/clf/breeder/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
-	. = ..()
-	H.equip_to_slot_or_del(new /obj/item/stack/medical/heal_pack/gauze, SLOT_IN_BACKPACK)
-	H.equip_to_slot_or_del(new /obj/item/stack/medical/heal_pack/ointment, SLOT_IN_BACKPACK)
-	H.equip_to_slot_or_del(new /obj/item/reagent_containers/hypospray/autoinjector/peridaxon_plus, SLOT_IN_BACKPACK)
-	H.equip_to_slot_or_del(new /obj/item/tool/crowbar/red, SLOT_IN_BACKPACK)
-	H.equip_to_slot_or_del(new /obj/item/storage/box/MRE, SLOT_IN_BACKPACK)
-	H.equip_to_slot_or_del(new /obj/item/reagent_containers/food/snacks/monkeycube/wrapped, SLOT_IN_BELT)
-	H.equip_to_slot_or_del(new /obj/item/reagent_containers/food/snacks/monkeycube/wrapped, SLOT_IN_BELT)
-
 /datum/outfit/job/civilian/synthetic/clf
 	name = SYNTHETIC
 	jobtype = /datum/job/clf/silicon/synthetic

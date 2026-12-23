@@ -29,12 +29,6 @@
 			"icon_state": "male_longjohns"
 		}
 	],
-	"male_kinky":[
-		{
-			"type": "hyperscale",
-			"icon_state": "male_kinky"
-		}
-	],
 	"male_mankini":[
 		{
 			"type": "hyperscale",

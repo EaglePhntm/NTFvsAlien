@@ -11,11 +11,11 @@
 	paired = FALSE
 	icon_state = "loader_legs"
 	pixel_y = 12
-	power_use = 50
-	/// Delay between steps, in deciseconds, before MODULAR_MECH_SPEED_MULT.
-	var/move_delay = 5
-	/// Delay for turning on the spot, in deciseconds, before MODULAR_MECH_SPEED_MULT.
-	var/turn_delay = 5
+	power_use = 10
+	/// Delay between steps, in deciseconds.
+	var/move_delay = 7.5
+	/// Delay for turning on the spot, in deciseconds.
+	var/turn_delay = 7.5
 	/// Most damage taken from falling down a z-level. 0 means falls are harmless.
 	var/max_fall_damage = 90
 	/// Can move diagonally.
@@ -32,7 +32,7 @@
 	var/tow_braced = FALSE
 	/// Heavy equipment doesn't slow these legs down (tracks).
 	var/ignores_load = FALSE
-	/// Pivot turn by default: the exosuit steps off in a new direction on the same step it turns.
+	/// Supports stepping in the new direction on the same step it turns.
 	var/pivot_turn = FALSE
 	var/step_sound = 'sound/mecha/mechstep.ogg'
 	var/turn_sound = 'sound/mecha/mechturn.ogg'
@@ -43,7 +43,7 @@
 
 /// Step delay in deciseconds, including damage.
 /obj/item/mech_part/legs/proc/get_move_delay()
-	. = move_delay * MODULAR_MECH_SPEED_MULT
+	. = move_delay
 	if(damage_state >= MECH_PART_DAMAGED_BAD)
 		. *= 2
 	else if(damage_state == MECH_PART_DAMAGED)
@@ -52,7 +52,7 @@
 
 /// Turn delay in deciseconds, including damage.
 /obj/item/mech_part/legs/proc/get_turn_delay()
-	. = turn_delay * MODULAR_MECH_SPEED_MULT
+	. = turn_delay
 	if(damage_state >= MECH_PART_DAMAGED_BAD)
 		. *= 2
 	. = max(1, .)
@@ -77,10 +77,11 @@
 	name = "exosuit leg"
 	exosuit_desc_string = "a reinforced hydraulic leg"
 	desc = "Wide-set and stable, but not particularly fast. Fits either side of an exosuit."
-	max_damage = 50
-	move_delay = 3
-	turn_delay = 3
-	power_use = 5
+	power_use = POWER_USAGE_MED
+	max_damage = 75
+	move_delay = 4.5
+	turn_delay = 4.5
+	power_use = POWER_USAGE_LOW
 	step_sound = 'sound/mecha/powerloader_step.ogg'
 	turn_sound = 'sound/mecha/powerloader_turn2.ogg'
 	stability = 55
@@ -92,10 +93,10 @@
 	exosuit_desc_string = "a flexible electromechanic leg"
 	desc = "Built from lightweight, flexible polymers. It can take a long fall without damage, as long as the exosuit lands on its feet. Fits either side of an exosuit."
 	icon_state = "light_legs"
-	move_delay = 1
-	turn_delay = 2
+	move_delay = 1.5
+	turn_delay = 3
 	max_damage = 25
-	power_use = 3
+	power_use = POWER_USAGE_TINY
 	max_fall_damage = 0
 	turn_sound = 'sound/mecha/mechmove01.ogg'
 	stability = 20
@@ -109,10 +110,10 @@
 	exosuit_desc_string = "a heavy hydraulic leg"
 	desc = "An oversized actuator struggles to move this armoured leg. Fits either side of an exosuit."
 	icon_state = "heavy_legs"
-	move_delay = 5
-	turn_delay = 4
+	move_delay = 7.5
+	turn_delay = 6
 	max_damage = 100
-	power_use = 50
+	power_use = POWER_USAGE_MED
 	stability = 60
 	footprint = 2
 
@@ -122,10 +123,10 @@
 	exosuit_desc_string = "a sleek hydraulic leg"
 	desc = "A fast, sure-footed leg for front-line exosuits. Fits either side of an exosuit."
 	icon_state = "combat_legs"
-	move_delay = 3
-	turn_delay = 2
+	move_delay = 4.5
+	turn_delay = 3
 	max_damage = 75
-	power_use = 10
+	power_use = POWER_USAGE_MED
 	turn_sound = 'sound/mecha/mechmove03.ogg'
 	stability = 40
 	jump_agility = 3
@@ -144,9 +145,9 @@
 	icon_state = "spiderlegs"
 	paired = TRUE
 	max_damage = 100
-	move_delay = 3
-	turn_delay = 1
-	power_use = 25
+	move_delay = 4.5
+	turn_delay = 1.5
+	power_use = POWER_USAGE_LOW
 	allow_diagonal = TRUE
 	turn_sound = 'sound/mecha/mechmove03.ogg'
 	stability = 70
@@ -166,10 +167,10 @@
 	icon_state = "tracks"
 	paired = TRUE
 	max_damage = 200
-	move_delay = 1
-	turn_delay = 5
-	power_use = 150
-	step_sound = 'sound/mecha/mechmove04.ogg'
+	move_delay = 1.5
+	turn_delay = 7.5
+	power_use = POWER_USAGE_MED
+	step_sound = 'sound/mecha/engine.ogg'
 	turn_sound = 'sound/mecha/mechmove04.ogg'
 	stability = 75
 	footprint = 3

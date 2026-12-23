@@ -47,10 +47,16 @@
 		return FALSE
 	var/turf/next
 	var/had_cover = FALSE
-	if(jumping)
-		// In the air, the exosuit goes where it's steered, as far as the jump carries it.
-		if(jump_steps_left <= 0)
+	if(jumping && !COOLDOWN_FINISHED(src, cooldown_vehicle_move))
+		return FALSE
+	if(jumping && jump_steps_left <= 0)
+		// A hop or a collision still stops movement until the timed landing.
+		if(!jump_potential || jump_slammed)
 			return FALSE
+		touch_down()
+		if(flipped || !(user in occupants))
+			return FALSE
+	if(jumping)
 		next = get_step(src, direction)
 		if(next && direction == dir)
 			if(!jump_through_windows(next))
@@ -140,39 +146,54 @@
 	if(potential < MECH_JUMP_MIN_POTENTIAL)
 		if(ahead && get_low_cover(ahead))
 			return climb_over_cover(pilot, ahead)
-		hop()
-		return TRUE
+		return hop()
 	return jump(potential)
 
-/// The exosuit's jump component, the same one NTF's other mechs jump with. It's driven from
-/// try_jump() only, so the pilot's jump key goes through the legs' checks first.
+/// Uses the shared animation and jump timer, with an early landing for modular exosuits.
+/datum/component/jump/modular_mech
+	/// An early landing already ran. The original timer still needs to fire once.
+	var/awaiting_landing_timer = FALSE
+
+/datum/component/jump/modular_mech/proc/land_early()
+	awaiting_landing_timer = TRUE
+	end_jump(parent, jumper_allow_pass_flags, early = TRUE)
+
+/datum/component/jump/modular_mech/end_jump(atom/movable/jumper, old_pass_flags, early = FALSE)
+	if(awaiting_landing_timer && !early)
+		awaiting_landing_timer = FALSE
+		return
+	return ..(jumper, old_pass_flags)
+
+/// Only try_jump() drives this component, so the pilot's jump key checks the legs first.
 /obj/vehicle/sealed/mecha/modular/proc/get_jump_component()
-	var/datum/component/jump/jumper = GetComponent(/datum/component/jump)
+	var/datum/component/jump/modular_mech/jumper = GetExactComponent(/datum/component/jump/modular_mech)
 	if(!jumper)
-		jumper = AddComponent(/datum/component/jump)
+		jumper = AddComponent(/datum/component/jump/modular_mech)
 		jumper.UnregisterSignal(src, COMSIG_VEHICLE_GRANT_CONTROL_FLAG)
 	return jumper
 
 /// A hop on the spot: all the jump some legs have in them.
 /obj/vehicle/sealed/mecha/modular/proc/hop()
-	leave_ground(0, 0.4 SECONDS, 5, NONE)
+	jump_potential = 0
+	return leave_ground(0, 0.4 SECONDS, 5, NONE)
 
 /**
  * Leaps into the air with `potential`. The jump moves nothing by itself: the pilot steers it, and it
  * carries the exosuit two steps on a long jump, one otherwise, over low cover and through weak
- * windows (see vehicle_move()). It comes down when its air time is up.
+ * windows (see vehicle_move()). The landing follows the last airborne step at walking cadence.
  */
 /obj/vehicle/sealed/mecha/modular/proc/jump(potential)
 	var/reach = potential >= MECH_JUMP_LONG_POTENTIAL ? 2 : 1
 	jump_potential = potential
-	// Long enough for the steps it has, at the exosuit's pace, and a moment to land.
-	var/air_time = reach * max(move_delay, MECH_JUMP_STEP_TIME) + MECH_JUMP_STEP_TIME
-	leave_ground(reach, air_time, 8 + 4 * reach, PASS_LOW_STRUCTURE|PASS_FIRE|PASS_TANK)
-	return TRUE
+	// Include whatever remains of the current ground step, then time the arc to the air steps.
+	var/air_time = COOLDOWN_TIMELEFT(src, cooldown_vehicle_move) + reach * max(move_delay, world.tick_lag) + world.tick_lag
+	return leave_ground(reach, air_time, 8 + 4 * reach, PASS_LOW_STRUCTURE|PASS_FIRE|PASS_TANK)
 
 /// Jumps with NTF's jump component, `steps` steps of steering, and the pass flags it gets in the air.
 /obj/vehicle/sealed/mecha/modular/proc/leave_ground(steps, air_time, height, air_pass_flags)
-	var/datum/component/jump/jumper = get_jump_component()
+	var/datum/component/jump/modular_mech/jumper = get_jump_component()
+	if(jumper.awaiting_landing_timer)
+		return FALSE
 	jumper.set_vars(air_time, MECH_JUMP_COOLDOWN, 0, height, null, JUMP_SHADOW, air_pass_flags)
 	jumping = TRUE
 	jump_steps_left = steps
@@ -180,6 +201,14 @@
 	jump_slammed = FALSE
 	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_JUMP, MECH_JUMP_COOLDOWN)
 	jumper.do_jump(src)
+	return TRUE
+
+/// Land before the next ground step so it uses ordinary collision rules and step sounds.
+/obj/vehicle/sealed/mecha/modular/proc/touch_down()
+	if(!jumping)
+		return
+	var/datum/component/jump/modular_mech/jumper = get_jump_component()
+	jumper.land_early()
 
 // Landing: NTF's dust and stomp, then a clumsy jump can come down badly on whatever it cleared.
 /obj/vehicle/sealed/mecha/modular/on_jump_land_async()
@@ -191,13 +220,14 @@
 		return
 	jumping = FALSE
 	jump_steps_left = 0
-	momentum = 0
-	if(jump_slammed)
-		return
 	var/cleared = jump_cleared
 	jump_cleared = 0
+	if(jump_slammed || !jump_potential)
+		momentum = 0
+		return
 	for(var/i in 1 to cleared)
 		if(try_topple(mech_jump_risk(jump_potential), "lands badly", MECH_FLIP_FRONT))
+			momentum = 0
 			break
 
 /**

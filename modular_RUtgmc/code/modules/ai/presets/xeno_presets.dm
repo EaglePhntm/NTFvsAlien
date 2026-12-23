@@ -17,9 +17,7 @@
 	. = ..()
 	AddComponent(/datum/component/ai_controller, /datum/ai_behavior/xeno)
 
-/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin/ai
 
-/mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin/ai/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/ai_controller, /datum/ai_behavior/xeno)
 

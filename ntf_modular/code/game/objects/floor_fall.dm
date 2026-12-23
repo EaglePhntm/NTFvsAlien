@@ -90,7 +90,7 @@
 				aliving.ParalyzeNoChain(15 SECONDS)
 				if(ishuman(aliving) && aliving.faction)
 					for(var/mob/living/carbon/human/human AS in GLOB.alive_human_list)
-						if(factions_are_allied(human.faction, aliving.faction))
+						if(factions_are_mutually_allied(human.faction, aliving.faction))
 							to_chat(human, span_danger("(N-UI) Req Alert: '[aliving]' seems to have fallen down the requisitons elevator shaft, Mind the elevator and recover them swiftly."))
 				if(isrobot(A))
 					playsound(A.loc, 'ntf_modular/sound/misc/metal_rod_fall_meme.ogg', 75, FALSE)

@@ -3,7 +3,6 @@ GLOBAL_LIST_INIT(panther_toxin_type_list, list(
 		/datum/reagent/toxin/xeno_transvitox,
 		/datum/reagent/toxin/xeno_ozelomelyn,
 		/datum/reagent/toxin/xeno_sanguinal,
-		/datum/reagent/toxin/xeno_aphrotoxin,
 		))
 
 /// runner abilities
@@ -310,7 +309,6 @@ GLOBAL_LIST_INIT(panther_toxin_type_list, list(
 			PANTHER_TRANSVITOX = image('modular_RUtgmc/icons/Xeno/actions.dmi', icon_state = PANTHER_TRANSVITOX),
 			PANTHER_OZELOMELYN = image('modular_RUtgmc/icons/Xeno/actions.dmi', icon_state = PANTHER_OZELOMELYN),
 			PANTHER_SANGUINAL = image('modular_RUtgmc/icons/Xeno/actions.dmi', icon_state = PANTHER_SANGUINAL),
-			PANTHER_APHROTOXIN = image('ntf_modular/icons/Xeno/actions.dmi', icon_state = PANTHER_APHROTOXIN),
 			)
 	var/toxin_choice = show_radial_menu(owner, owner, panther_toxin_images_list, radius = 48)
 	if(!toxin_choice)
@@ -329,4 +327,3 @@ GLOBAL_LIST_INIT(panther_toxin_type_list, list(
 #undef PANTHER_TRANSVITOX
 #undef PANTHER_OZELOMELYN
 #undef PANTHER_SANGUINAL
-#undef PANTHER_APHROTOXIN

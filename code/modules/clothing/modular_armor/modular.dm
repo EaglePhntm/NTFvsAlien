@@ -163,10 +163,6 @@
 	///Uniform type that is allowed to be worn with this.
 	var/allowed_uniform_type = /obj/item/clothing/under
 
-	shows_butt = TRUE
-	shows_bottom_genital = TRUE
-	shows_top_genital = TRUE
-
 /obj/item/clothing/suit/modular/apply_custom(mutable_appearance/standing, inhands, icon_used, state_used)
 	if(inhands)
 		return
@@ -309,17 +305,9 @@
 	wearer.add_movespeed_modifier("rownin_emp", TRUE, 0, NONE, TRUE, 0.2)
 	addtimer(CALLBACK(src, PROC_REF(rownin_emp_end), wearer), severity * 2 SECONDS)
 
-/obj/item/clothing/suit/modular/rownin/proc/rownin_emp_end(mob/living/carbon/human/wearussy)
-	if(wearussy)
-		wearussy.remove_movespeed_modifier("rownin_emp", TRUE)
-
-/obj/item/clothing/suit/modular/rownin/erp
-	name = "\improper ERP rownin Skeleton"
-	desc = "A modified version of the Rowning Skeleton that offers much better, more entertaining and prank-inducing, design. Oh, also improved armor, but that part isn't as important. Alt-Click to remove attached items. Use it to toggle the built-in flashlight."
-	soft_armor = MARINE_ARMOR_MEDIUM
-	slowdown = SLOWDOWN_ARMOR_MEDIUM
-
-	allowed_uniform_type = /obj/item/clothing/under/rank/clown/erp
+/obj/item/clothing/suit/modular/rownin/proc/rownin_emp_end(mob/living/carbon/human/wearer)
+	if(wearer)
+		wearer.remove_movespeed_modifier("rownin_emp", TRUE)
 
 /obj/item/clothing/suit/modular/rownin/vsdelite
 	name = "KN Rownin Skeleton"
@@ -455,7 +443,6 @@
 		/obj/item/armor_module/armor/arms/marine/vsd_hardsuit/hephaestus,
 		/obj/item/armor_module/armor/legs/marine/vsd_hardsuit/hephaestus,
 
-		/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/aphrodite,
 
 		/obj/item/armor_module/module/better_shoulder_lamp,
 		/obj/item/armor_module/module/valkyrie_autodoc,

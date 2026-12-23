@@ -10,9 +10,6 @@
 
 	handle_status_effects()
 
-	if(sexcon)
-		sexcon.process_sexcon(1 SECONDS)
-
 /mob/living/carbon/handle_regular_hud_updates()
 	. = ..()
 	if(.)

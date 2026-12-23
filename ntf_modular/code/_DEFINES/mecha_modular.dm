@@ -56,15 +56,8 @@
 #define MECH_POWER_TRANSITION 1
 #define MECH_POWER_ON 2
 
-/// Multiplier applied to part move/turn delays (which are in deciseconds) to get the mech's delays.
-#define MODULAR_MECH_SPEED_MULT 1.5
-
 /// Default paint for exosuit parts.
 #define MECH_COLOR_GUNMETAL "#545c68"
-
-/// Fraction of the parts' power_use drained per second while an exosuit is powered on.
-#define MODULAR_MECH_IDLE_DRAIN_MULT 0.05
-
 
 // Sides a modular exosuit can topple onto, relative to the way it faces.
 #define MECH_FLIP_FRONT "front"
@@ -181,8 +174,6 @@
 #define MECH_JUMP_SLAM_DAMAGE 20
 /// Time between jumps.
 #define MECH_JUMP_COOLDOWN (2 SECONDS)
-/// Time in the air per tile of a jump.
-#define MECH_JUMP_STEP_TIME (0.25 SECONDS)
 /// Time spider legs take to crawl over an obstacle.
 #define MECH_CRAWL_TIME (1.5 SECONDS)
 /// Time other legs take to clamber over an obstacle.
@@ -214,3 +205,7 @@
 #define COOLDOWN_MECHA_GROUND_FIRE "modular_mech_ground_fire"
 #define COOLDOWN_MECHA_GROUND_ACID "modular_mech_ground_acid"
 
+#define POWER_USAGE_TINY 1
+#define POWER_USAGE_LOW 3
+#define POWER_USAGE_MED 8
+#define POWER_USAGE_HIGH 16

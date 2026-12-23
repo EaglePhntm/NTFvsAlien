@@ -39,6 +39,8 @@
 	name = "mounted PDW"
 	desc = "A compact automatic weapon chambered in 9mm NATO."
 	fire_sound = 'sound/weapons/guns/fire/colt.ogg'
+	mech_overlay_state = "mech_shoulder_ballistic"
+	mech_overlay_fallback = "mech_shoulder_ballistic"
 	fire_mode = GUN_FIREMODE_AUTOMATIC
 	projectile_delay = 0.15 SECONDS
 	ammotype = /datum/ammo/bullet/smg
@@ -66,8 +68,8 @@
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/machine_gun
 	name = "mounted machine gun"
 	desc = "A belt-fed general purpose machine gun chambered in 7.62 NATO. Can only be attached to a arm mount."
-	icon_state = "mech_uac2"
-	mech_overlay_state = "mech_ballistic2"
+	icon_state = "mech_ballistic"
+	mech_overlay_state = "mech_ballistic"
 	fire_sound = 'sound/weapons/guns/fire/m16.ogg'
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
 	fire_mode = GUN_FIREMODE_AUTOMATIC
@@ -103,9 +105,8 @@
 	name = "mounted grenade launcher"
 	desc = "A launcher for variable-payload grenades, for an exosuit's arm or shoulder, contains cutting-edge matter fabrication technology, allowing it to modify its payload on the fly. "
 	icon_state = "mech_grenadelnchr"
-	mech_overlay_state = "mech_launcher"
-	// The launcher sprite only comes in shoulder versions.
-	mech_overlay_fallback = "mech_ballistic"
+	mech_overlay_state = "mech_explosive"
+	mech_overlay_fallback = "mech_explosive"
 	fire_sound = 'sound/weapons/guns/fire/grenadelauncher.ogg'
 	projectile_delay = 2 SECONDS
 	ammotype = /datum/ammo/grenade_container/exosuit

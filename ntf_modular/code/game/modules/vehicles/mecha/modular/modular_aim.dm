@@ -62,6 +62,8 @@
 	// NTF mechs act on mouse down, with the params still as text.
 	if(!islist(modifiers))
 		modifiers = params2list(modifiers)
+	if(LAZYACCESS(modifiers, MIDDLE_CLICK) || LAZYACCESS(modifiers, BUTTON) == MIDDLE_CLICK)
+		return // Leave middle click to the pilot, including over the fire button.
 	// The HUD's FIRE button fires the selected shoulder weapon. Pressing it on mouse down lets an
 	// automatic weapon keep firing until the button comes up.
 	if(istype(target, /atom/movable/screen/modular_mech/fire))
@@ -74,7 +76,7 @@
 		return
 	// Clicking the exosuit itself from inside works the hatch: left-click opens or closes it,
 	// right-click (or alt-click) locks or unlocks it.
-	if(target == src && !LAZYACCESS(modifiers, SHIFT_CLICK) && !LAZYACCESS(modifiers, MIDDLE_CLICK) && !isAI(user))
+	if(target == src && !LAZYACCESS(modifiers, SHIFT_CLICK) && !isAI(user))
 		if(LAZYACCESS(modifiers, ALT_CLICK) || LAZYACCESS(modifiers, RIGHT_CLICK))
 			INVOKE_ASYNC(src, PROC_REF(set_hatch_lock), !hatch_locked, user)
 		else
@@ -162,7 +164,9 @@
  */
 /obj/vehicle/sealed/mecha/modular/proc/wind_up_punch(mob/living/pilot, atom/target, hand)
 	var/obj/item/mech_part/arms/arm = get_arm_for_hand(hand)
-	if(punch_winding_up || !arm?.is_functional() || !has_charge(melee_energy_drain))
+	// A punch costs the exosuit's melee drain plus the arm's own use.
+	var/punch_cost = melee_energy_drain + get_arm_use_cost(hand)
+	if(punch_winding_up || !arm?.is_functional() || !has_charge(punch_cost))
 		return FALSE
 	punch_winding_up = TRUE
 	var/side = hand == HARDPOINT_LEFT_HAND ? MECH_SIDE_LEFT : MECH_SIDE_RIGHT
@@ -176,7 +180,7 @@
 		visible_message(span_warning("[src]'s blow swings through empty air!"))
 		playsound(src, 'sound/weapons/punchmiss.ogg', 40, TRUE)
 		return FALSE
-	if(!use_power(melee_energy_drain))
+	if(!use_power(punch_cost))
 		return FALSE
 	land_blow(target, pilot, arm.melee_damage, knockback_size = MOB_SIZE_HUMAN)
 	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MELEE_ATTACK, max(2, round(arm.get_action_delay() / 2)))

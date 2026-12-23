@@ -6,7 +6,7 @@
 	mech_overlay_state = "mech_tow"
 	range = MECHA_MELEE | MECHA_RANGED
 	equip_cooldown = 1 SECONDS
-	energy_drain = 20
+	energy_drain = POWER_USAGE_MED
 	required_software = MECH_SOFTWARE_UTILITY
 	modular_hardpoints = list(HARDPOINT_BACK)
 	/// What the hook is on, or null.

@@ -164,3 +164,65 @@
 		HARDPOINT_RIGHT_HAND = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/pdw,
 		HARDPOINT_LEFT_SHOULDER = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/rifle,
 	)
+
+/obj/vehicle/sealed/mecha/modular/premade/random
+	name = "mismatched exosuit"
+	desc = "It seems to have been roughly thrown together and then spraypainted a single colour."
+	var/list/paint_palette = list(
+		MECH_COLOR_GUNMETAL, COLOR_GRAY, COLOR_SILVER, COLOR_BEIGE,
+		COLOR_NAVY, COLOR_TEAL, COLOR_OLIVE, COLOR_BRIGHT_BLUE,
+		COLOR_RED, COLOR_ORANGE, COLOR_YELLOW, COLOR_VIOLET,
+	)
+	var/paint_parts_separately = FALSE
+
+/obj/vehicle/sealed/mecha/modular/premade/random/Initialize(mapload)
+	if(!body_type)
+		body_type = pick(subtypesof(/obj/item/mech_part/chassis))
+	if(!legs_type)
+		legs_type = pick(subtypesof(/obj/item/mech_part/legs))
+
+	// The crawler chassis installs its own claws and has no sensor mount.
+	if(!ispath(body_type, /obj/item/mech_part/chassis/crawler))
+		if(!arms_type)
+			arms_type = pick(subtypesof(/obj/item/mech_part/arms) - typesof(/obj/item/mech_part/arms/integrated))
+		if(!head_type)
+			head_type = pick(subtypesof(/obj/item/mech_part/sensors))
+
+	if(!paint && !paint_parts_separately)
+		paint = pick(paint_palette)
+
+	. = ..()
+	if(paint_parts_separately && !paint)
+		for(var/obj/item/mech_part/part as anything in get_parts())
+			part.color = pick(paint_palette)
+		update_appearance()
+
+// Keep the paired assemblies on the normal install path. Single limbs get a fresh right-side roll.
+/obj/vehicle/sealed/mecha/modular/premade/random/install_limb_pair(part_type)
+	if(initial(part_type:paired))
+		return ..()
+
+	var/limb_family = ispath(part_type, /obj/item/mech_part/arms) ? /obj/item/mech_part/arms : /obj/item/mech_part/legs
+	var/list/right_choices = list()
+	for(var/limb_type as anything in subtypesof(limb_family))
+		if(!initial(limb_type:paired))
+			right_choices += limb_type
+
+	var/obj/item/mech_part/left_part = new part_type(src)
+	if(!install_part(left_part, prebuild = TRUE, side = MECH_SIDE_LEFT))
+		qdel(left_part)
+		return
+
+	var/right_type = pick(right_choices)
+	install_part(new right_type(src), prebuild = TRUE, side = MECH_SIDE_RIGHT)
+
+/obj/vehicle/sealed/mecha/modular/premade/random/normal
+
+/obj/vehicle/sealed/mecha/modular/premade/random/boring
+	paint_palette = list(
+		MECH_COLOR_GUNMETAL, COLOR_GRAY, COLOR_SILVER,
+		COLOR_BEIGE, COLOR_DARK_BROWN, COLOR_OLIVE,
+	)
+
+/obj/vehicle/sealed/mecha/modular/premade/random/extra
+	paint_parts_separately = TRUE

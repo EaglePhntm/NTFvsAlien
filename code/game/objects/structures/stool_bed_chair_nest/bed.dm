@@ -821,16 +821,16 @@ GLOBAL_LIST_EMPTY(activated_medevac_stretchers)
 	rollertype = /obj/structure/bed/bedroll
 
 /obj/structure/bed/bedroll/sec
-	name = "deployed quik-clap bedroll"
-	desc = "Corpsec Standard issue bedroll for when you need to deliver surprise buttsex to criminals."
+	name = "deployed security bedroll"
+	desc = "Corpsec standard issue bedroll, for comfort while deployed."
 	icon_state = "bedroll_sec_o"
 	foldabletype = /obj/item/roller/bedroll/sec
 
 /obj/item/roller/bedroll/sec
-	name = "folded quik-clap bedroll"
+	name = "folded security bedroll"
 	icon = 'icons/ntfcustom.dmi'
 	icon_state = "bedroll_sec"
-	desc = "Corpsec Standard issue bedroll to deliver express hole-gaping punishments with comfort of a bed for the slut/stud-curity."
+	desc = "Corpsec standard issue bedroll, for comfort while deployed."
 	rollertype = /obj/structure/bed/bedroll/sec
 
 //Hospital Rollers (non foldable)

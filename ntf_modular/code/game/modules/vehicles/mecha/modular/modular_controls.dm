@@ -19,12 +19,30 @@
 	var/hatch_closed = FALSE
 	var/hatch_locked = FALSE
 
-/// Total power the parts drain per second while on.
+/*
+ * Where power goes. Each part's power_use is cell charge, like equipment's energy_drain:
+ * - chassis: per second while the exosuit is on (get_passive_drain()).
+ * - sensors: per second while their vision modes work (sensors_working()).
+ * - arms: per punch or click with what the arm holds (use_arm_power()).
+ * - legs: per step, each leg (update_part_values() in _modular.dm sets step_energy_drain).
+ * Equipment pays its own energy_drain on top.
+ */
+
+/// Power drained per second while on: the chassis, plus the sensors while their vision modes work.
 /obj/vehicle/sealed/mecha/modular/proc/get_passive_drain()
-	. = 0
-	for(var/obj/item/mech_part/part as anything in get_parts())
-		. += part.power_use
-	. *= MODULAR_MECH_IDLE_DRAIN_MULT
+	. = body?.power_use || 0
+	if(sensors_working())
+		. += head.power_use
+
+/// Power `hand`'s arm takes for one use. 0 for other hardpoints.
+/obj/vehicle/sealed/mecha/modular/proc/get_arm_use_cost(hand)
+	var/obj/item/mech_part/arms/arm = get_arm_for_hand(hand)
+	return arm?.power_use || 0
+
+/// Pays for one use of `hand`'s arm. Returns FALSE, and takes nothing, if the cell can't cover it.
+/obj/vehicle/sealed/mecha/modular/proc/use_arm_power(hand)
+	var/cost = get_arm_use_cost(hand)
+	return !cost || use_power(cost)
 
 /obj/vehicle/sealed/mecha/modular/process(delta_time)
 	. = ..()
@@ -76,13 +94,7 @@
 	if(power == MECH_POWER_OFF)
 		return
 	power = MECH_POWER_OFF
-	for(var/obj/item/mecha_parts/mecha_equipment/spotlight/spotlight in flat_equipment)
-		spotlight.set_lit(FALSE)
-	// Ballistic shields fold away without power to hold the mechanism open.
-	for(var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/shield in flat_equipment)
-		shield.set_raised(FALSE)
-	for(var/obj/item/mecha_parts/mecha_equipment/stun_baton/baton in flat_equipment)
-		baton.set_active(FALSE)
+	deactivate_mounted_equipment()
 	// The hardpoint clamps are held shut electrically: no power, no lock.
 	if(hardpoints_locked)
 		hardpoints_locked = FALSE
@@ -93,6 +105,20 @@
 	SEND_SOUND(occupants, sound('sound/machines/terminal_off.ogg', volume = 50))
 	log_message("Powered down. [reason]", LOG_MECHA)
 	update_hud()
+
+/// Ends sustained fire and switches off powered gear while leaving the power setting to the caller.
+/obj/vehicle/sealed/mecha/modular/proc/deactivate_mounted_equipment()
+	for(var/obj/item/mecha_parts/mecha_equipment/weapon/weapon in flat_equipment)
+		if(weapon.current_firer)
+			weapon.reset_fire()
+	for(var/obj/item/mecha_parts/mecha_equipment/spotlight/spotlight in flat_equipment)
+		spotlight.set_lit(FALSE)
+	for(var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/plate in flat_equipment)
+		plate.set_raised(FALSE)
+	for(var/obj/item/mecha_parts/mecha_equipment/shield_generator/field in flat_equipment)
+		field.set_raised(FALSE)
+	for(var/obj/item/mecha_parts/mecha_equipment/stun_baton/baton in flat_equipment)
+		baton.set_active(FALSE)
 
 /obj/vehicle/sealed/mecha/modular/vehicle_move(mob/living/user, direction, forcerotate = FALSE)
 	if(power != MECH_POWER_ON)

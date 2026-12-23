@@ -37,7 +37,6 @@
 		/datum/job/terragov/squad/specialist = 4,
 		/datum/job/terragov/squad/smartgunner = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/terragov/squad/slut = -1,
 		/datum/job/moraleofficer = -1,
 		/datum/job/worker = -1,
 		/datum/job/terragov/offduty = -1,
@@ -56,7 +55,6 @@
 		/datum/job/survivor/marshal = 1,
 		/datum/job/survivor/non_deployed_operative = 2,
 		/datum/job/survivor/prisoner = 2,
-		/datum/job/survivor/stripper = -1,
 		/datum/job/survivor/maid = 3,
 		/datum/job/survivor/bartender = 1,
 		/datum/job/survivor/chemist = 1,
@@ -80,14 +78,12 @@
 		/datum/job/som/engineering/tech = 2,
 		/datum/job/som/medical/professor = 1,
 		/datum/job/som/medical/medicalofficer = 2,
-		/datum/job/som/squad/slut = 3,
 		/datum/job/som/squad/standard = 4,
 		/datum/job/som/squad/medic = 2,
 		/datum/job/som/squad/engineer = 2,
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 3,
 		/datum/job/other/prisonersom = 4,
-		/datum/job/clf/breeder = 2,
 		/datum/job/clf/standard = 4,
 		/datum/job/clf/medic = 2,
 		/datum/job/clf/specialist = 2,
@@ -135,7 +131,6 @@
 		/datum/xeno_caste/king = 0,
 		/datum/xeno_caste/dragon = 0,
 	)
-	max_larva_preg_at_once = MAX_LARVA_PREGNANCIES_SOL
 	time_between_round_group = 0
 	time_between_round_group_name = "GROUP_Extended"
 	spawn_xeno_shit = FALSE
@@ -199,7 +194,6 @@
 		round_type_flags &= ~MODE_XENO_GRAB_DEAD_ALLOWED
 		round_type_flags2 &= ~(MODE_2_CHILL_RULES|MODE_2_MINER_RUSH_PROT)
 		GLOB.time_before_dnr = STANDARD_DNR_TIME
-		GLOB.max_larva_count_per_mob = MAX_LARVA_PREGNANCIES
 		GLOB.phoron_crate_value = PHORON_CRATE_SELL_AMOUNT
 		GLOB.plat_crate_value = PLATINUM_CRATE_SELL_AMOUNT
 	else
@@ -214,7 +208,6 @@
 		xeno_job.total_positions = saved_larva_count
 		message_admins("re-setting [saved_larva_count] burrowed for normal hive.")
 		GLOB.time_before_dnr = SOL_DNR_TIME
-		GLOB.max_larva_count_per_mob = MAX_LARVA_PREGNANCIES_SOL
 		GLOB.phoron_crate_value = PHORON_CRATE_SELL_AMOUNT_WAR
 		GLOB.plat_crate_value = PLATINUM_CRATE_SELL_AMOUNT_WAR
 		respawn_time = initial(respawn_time)
@@ -232,7 +225,6 @@
 		sound_override = sound_to_play,
 		style = OOC_ALERT_GAME,
 	)
-	SSvote.initiate_vote()
 
 //have to have this late
 /datum/game_mode/post_setup()
@@ -464,7 +456,6 @@ alt gamemodes
 		/datum/job/terragov/squad/leader = 4,
 		/datum/job/terragov/squad/specialist = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/terragov/squad/slut = -1,
 		/datum/job/moraleofficer = -1,
 		/datum/job/worker = -1,
 		/datum/job/terragov/offduty = -1,
@@ -477,7 +468,6 @@ alt gamemodes
 		/datum/job/clf/medic = 4,
 		/datum/job/clf/mo = 1,
 		/datum/job/clf/standard = 4,
-		/datum/job/clf/breeder = 2,
 		/datum/job/clf/messiah = 1,
 		/datum/job/other/prisonerclf = 2,
 		/datum/job/som/silicon/synthetic/som = 1,
@@ -494,7 +484,6 @@ alt gamemodes
 		/datum/job/som/engineering/tech = 2,
 		/datum/job/som/medical/professor = 1,
 		/datum/job/som/medical/medicalofficer = 2,
-		/datum/job/som/squad/slut = 3,
 		/datum/job/som/squad/standard = 4,
 		/datum/job/som/squad/medic = 2,
 		/datum/job/som/squad/engineer = 2,
@@ -544,7 +533,6 @@ alt gamemodes
 		/datum/job/terragov/squad/leader = 4,
 		/datum/job/terragov/squad/specialist = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/terragov/squad/slut = -1,
 		/datum/job/moraleofficer = -1,
 		/datum/job/worker = -1,
 		/datum/job/terragov/offduty = -1,
@@ -558,7 +546,6 @@ alt gamemodes
 		/datum/job/clf/medic = 4,
 		/datum/job/clf/standard = 4,
 		/datum/job/clf/mo = 1,
-		/datum/job/clf/breeder = 2,
 		/datum/job/som/silicon/synthetic/som = 1,
 		/datum/job/som/command/commander = 1,
 		/datum/job/som/command/fieldcommander = 1,
@@ -573,7 +560,6 @@ alt gamemodes
 		/datum/job/som/engineering/tech = 2,
 		/datum/job/som/medical/professor = 1,
 		/datum/job/som/medical/medicalofficer = 2,
-		/datum/job/som/squad/slut = 3,
 		/datum/job/som/squad/standard = 4,
 		/datum/job/som/squad/medic = 2,
 		/datum/job/som/squad/engineer = 2,
@@ -618,7 +604,6 @@ alt gamemodes
 		/datum/job/terragov/squad/leader = 4,
 		/datum/job/terragov/squad/specialist = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/terragov/squad/slut = -1,
 		/datum/job/moraleofficer = -1,
 		/datum/job/worker = -1,
 		/datum/job/terragov/offduty = -1,
@@ -664,7 +649,6 @@ alt gamemodes
 		/datum/job/terragov/squad/specialist = 4,
 		/datum/job/terragov/squad/smartgunner = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/terragov/squad/slut = -1,
 		/datum/job/moraleofficer = -1,
 		/datum/job/worker = -1,
 		/datum/job/terragov/offduty = -1,
@@ -683,7 +667,6 @@ alt gamemodes
 		/datum/job/survivor/marshal = 1,
 		/datum/job/survivor/non_deployed_operative = 2,
 		/datum/job/survivor/prisoner = 4,
-		/datum/job/survivor/stripper = -1,
 		/datum/job/survivor/maid = 4,
 		/datum/job/survivor/synth = 1,
 		/datum/job/survivor/bartender = 1,
@@ -693,7 +676,6 @@ alt gamemodes
 		/datum/job/xenomorph = 5,
 		/datum/job/xenomorph/green = FREE_XENO_AT_START_CORRUPT,
 		/datum/job/xenomorph/queen = 1,
-		/datum/job/clf/breeder = -1,
 		/datum/job/clf/standard = -1,
 		/datum/job/clf/medic = 6,
 		/datum/job/clf/tech = 6,
@@ -742,7 +724,6 @@ alt gamemodes
 		/datum/job/terragov/squad/specialist = 4,
 		/datum/job/terragov/squad/smartgunner = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/terragov/squad/slut = -1,
 		/datum/job/moraleofficer = -1,
 		/datum/job/worker = -1,
 		/datum/job/terragov/offduty = -1,
@@ -761,7 +742,6 @@ alt gamemodes
 		/datum/job/survivor/marshal = 1,
 		/datum/job/survivor/non_deployed_operative = 2,
 		/datum/job/survivor/prisoner = 2,
-		/datum/job/survivor/stripper = -1,
 		/datum/job/survivor/maid = 3,
 		/datum/job/survivor/bartender = 1,
 		/datum/job/survivor/chemist = 1,
@@ -785,14 +765,12 @@ alt gamemodes
 		/datum/job/som/engineering/tech = 2,
 		/datum/job/som/medical/professor = 1,
 		/datum/job/som/medical/medicalofficer = 2,
-		/datum/job/som/squad/slut = 3,
 		/datum/job/som/squad/standard = 4,
 		/datum/job/som/squad/medic = 2,
 		/datum/job/som/squad/engineer = 2,
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 3,
 		/datum/job/other/prisonersom = 4,
-		/datum/job/clf/breeder = 2,
 		/datum/job/clf/standard = 4,
 		/datum/job/clf/medic = 2,
 		/datum/job/clf/specialist = 2,

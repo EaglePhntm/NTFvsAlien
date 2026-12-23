@@ -25,7 +25,7 @@
 		/datum/job/xenomorph = CRASH_LARVA_POINTS_NEEDED,
 	)
 	whitelist_ship_maps = null
-	blacklist_ground_maps = list(MAP_COLONY1, MAP_BIG_RED, MAP_DELTA_STATION, MAP_LV_624, MAP_LV_624BASES, MAP_WHISKEY_OUTPOST, MAP_OSCAR_OUTPOST, MAP_FORT_PHOBOS, MAP_CHIGUSA, MAP_LAVA_OUTPOST, MAP_CORSAT, MAP_KUTJEVO_REFINERY, MAP_BLUESUMMERS)
+	blacklist_ground_maps = list(MAP_COLONY1, MAP_BIG_RED, MAP_DELTA_STATION, MAP_LV_624, MAP_LV_624BASES, MAP_WHISKEY_OUTPOST, MAP_OSCAR_OUTPOST, MAP_FORT_PHOBOS, MAP_CHIGUSA, MAP_LAVA_OUTPOST, MAP_CORSAT, MAP_KUTJEVO_REFINERY, MAP_BLUESUMMERS, MAP_SECTOR_ALPHA)
 	time_between_round = 1 HOURS
 	xenorespawn_time = 3 MINUTES
 	max_larva_preg_at_once = 3
@@ -201,7 +201,7 @@
 		round_finished = MODE_INFESTATION_M_MAJOR
 		return TRUE
 
-	var/list/living_player_list = count_humans_and_xenos(count_flags = COUNT_IGNORE_HUMAN_SSD| COUNT_GREENOS_TOWARDS_MARINES)
+	var/list/living_player_list = count_humans_and_xenos(count_flags = COUNT_IGNORE_ALIVE_SSD | COUNT_GREENOS_TOWARDS_MARINES)
 	var/num_humans = living_player_list[1]
 	if(num_humans && planet_nuked == INFESTATION_NUKE_NONE && marines_evac == CRASH_EVAC_NONE && !force_end)
 		return FALSE
@@ -212,7 +212,7 @@
 				message_admins("Round finished: [MODE_ZOMBIE_Z_MAJOR]") //zombies wiped out ALL the marines
 				round_finished = MODE_ZOMBIE_Z_MAJOR
 				return TRUE
-			if(marines_evac == CRASH_EVAC_COMPLETED || (!length(GLOB.active_nuke_list) && marines_evac != CRASH_EVAC_NONE))
+			if(marines_evac != CRASH_EVAC_NONE && !length(GLOB.active_nuke_list)) //if a nuke is ticking, wait for it to explode or be defused
 				message_admins("Round finished: [MODE_ZOMBIE_Z_MINOR]") //marines evaced without a nuke
 				round_finished = MODE_ZOMBIE_Z_MINOR
 				return TRUE
@@ -283,6 +283,9 @@
 			endround_music = sound('ntf_modular/sound/music/war_mode/adminmusic/zombies/der_riese.ogg')
 		if(MODE_GENERIC_DRAW_NUKE)
 			endround_music = sound('ntf_modular/sound/music/war_mode/adminmusic/zombies/nacht.ogg')
+
+	if(!endround_music) //admin, vote and other results have no zombie music
+		return
 
 	endround_music.channel = CHANNEL_CINEMATIC
 

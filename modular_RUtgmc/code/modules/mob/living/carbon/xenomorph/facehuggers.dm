@@ -34,8 +34,6 @@
 		to_chat(src, span_warning("You can't resist in your current state."))
 		return FALSE
 
-	if(sexcon)
-		sexcon.try_stop_current_action()
 
 	changeNext_move(CLICK_CD_RESIST)
 

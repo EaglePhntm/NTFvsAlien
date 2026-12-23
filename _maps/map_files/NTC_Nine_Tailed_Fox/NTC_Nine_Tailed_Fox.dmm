@@ -39,16 +39,6 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
-"abG" = (
-/obj/structure/closet/secure_closet/CMO,
-/obj/item/clothing/underwear/shirt/tanktop_midriff_alt,
-/obj/item/facepaint/black,
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-21"
-	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
-	})
 "acl" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -92,7 +82,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "aeM" = (
-/obj/structure/bed/chair/stasis/sec,
 /turf/open/floor/prison/darkyellow{
 	dir = 8
 	},
@@ -119,6 +108,14 @@
 /obj/effect/ai_node,
 /turf/open/floor/wood,
 /area/mainship/hallways/dorm3)
+"agh" = (
+/obj/machinery/rnd/production/circuit_imprinter,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 8
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "agx" = (
 /obj/structure/table/reinforced,
 /obj/item/folder/red,
@@ -236,10 +233,11 @@
 /obj/item/tool/weldingtool/largetank,
 /obj/item/tool/weldingtool/largetank,
 /obj/item/clothing/head/welding,
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "akQ" = (
 /obj/effect/turf_decal/warning_stripes/thick{
 	dir = 8
@@ -301,6 +299,14 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/stairs/rampbottom,
 /area/mainship/hull/upper_hull)
+"apA" = (
+/obj/effect/ai_node,
+/turf/open/floor/mainship/research/containment/floor2{
+	dir = 8
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "apV" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -497,6 +503,12 @@
 /area/mainship/hallways/bow_hallway{
 	name = "Ship Floor 1 Hallways"
 	})
+"azG" = (
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/medical/upper_medical{
+	name = "Shipside Medbay"
+	})
 "azY" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 1
@@ -548,12 +560,6 @@
 /obj/machinery/door/poddoor/mainship,
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hull/upper_hull)
-"aBF" = (
-/obj/structure/bed/chair/stasis{
-	anchored = 1
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/living/cryo_cells)
 "aBL" = (
 /obj/machinery/cic_maptable/drawable/big{
 	pixel_y = -7;
@@ -634,9 +640,7 @@
 	dir = 5
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "aDW" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -672,9 +676,7 @@
 "aFe" = (
 /obj/structure/closet/secure_closet/personal/morgue,
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "aFj" = (
 /obj/machinery/marine_selector/clothes/medic,
 /turf/open/floor/mainship/floor,
@@ -693,12 +695,11 @@
 /turf/open/floor/mainship/floor,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "aGk" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/layer1{
-	dir = 1;
-	on = 1
+/obj/machinery/camera/autoname/mainship{
+	dir = 4
 	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
+/turf/open/floor/prison/darkred/full,
+/area/mainship/groundhq/ntf/crimsonveil)
 "aGr" = (
 /turf/closed/wall/mainship,
 /area/mainship/groundhq/ntf/command/corporateliaison)
@@ -748,6 +749,9 @@
 	dir = 8;
 	pixel_y = 10;
 	pixel_x = -5
+	},
+/obj/item/supplytablet{
+	pixel_y = 5
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/corporateliaison)
@@ -894,6 +898,11 @@
 	},
 /turf/open/floor/mainship/red,
 /area/mainship/groundhq/ntf/shipboard/brig)
+"aMp" = (
+/turf/open/floor/mainship/sterile/purple/side,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "aMB" = (
 /obj/structure/cable,
 /obj/machinery/power/terminal{
@@ -1107,9 +1116,7 @@
 /obj/item/storage/box/drinkingglasses,
 /obj/item/storage/box/donkpockets,
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "aVn" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 8
@@ -1241,13 +1248,6 @@
 /area/mainship/hallways/port_umbilical{
 	name = "Ship Floor 2 Hallways"
 	})
-"baC" = (
-/obj/structure/stripper_pole,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
-	dir = 10
-	},
-/turf/open/floor/urban/carpet/carpetdarkerblue,
-/area/mainship/groundhq/ntf/hallways/gardens)
 "baH" = (
 /obj/machinery/vending/armor_supply,
 /turf/open/floor/mainship,
@@ -1411,10 +1411,15 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/living/tankerbunks)
 "bkL" = (
-/obj/machinery/door/poddoor/mainship/open/cic,
-/turf/open/floor/mainship/stripesquare,
-/area/mainship/hallways/bow_hallway{
-	name = "Ship Floor 1 Hallways"
+/obj/machinery/door/poddoor/shutters/mainship{
+	name = "\improper Privacy Shutters";
+	id = "corpsec_commander"
+	},
+/obj/structure/window/framed/mainship/requisitions,
+/turf/open/floor/plating,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
 	})
 "blT" = (
 /turf/closed/wall/mainship/outer,
@@ -1475,7 +1480,6 @@
 	name = "Field Commander's formal uniform";
 	desc = "A male Field Commander's formal-wear, for special occasions."
 	},
-/obj/item/disk/nuclear/blue,
 /obj/structure/closet/secure_closet/hos{
 	name = "Corpsec Commander's Locker"
 	},
@@ -1513,15 +1517,11 @@
 	name = "Research"
 	})
 "boI" = (
-/obj/structure/table/urban/shiny_black,
-/obj/machinery/chem_dispenser/beer{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 5
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
+/obj/machinery/researchcomp,
+/turf/open/floor/mainship/sterile/purple/corner,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "boN" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -1559,9 +1559,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "bqh" = (
 /obj/machinery/portable_atmospherics/canister/nitrogen,
 /turf/open/floor/engine,
@@ -1594,12 +1592,13 @@
 	outside = 1
 	})
 "brC" = (
-/obj/structure/bed/chair/sofa/left{
-	dir = 8
+/obj/structure/table/mainship/nometal,
+/obj/item/storage/surgical_tray,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
 	},
-/turf/open/floor/wood/darker,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "brP" = (
 /obj/machinery/marine_selector/gear/commander,
@@ -1671,24 +1670,6 @@
 /obj/structure/cable,
 /turf/open/floor/mainship_hull,
 /area/mainship/groundhq/ntf/hallways/gardens)
-"bus" = (
-/obj/structure/table/mainship/nometal,
-/obj/machinery/reagentgrinder,
-/obj/item/stack/sheet/mineral/phoron,
-/obj/item/stack/sheet/mineral/phoron,
-/obj/item/stack/sheet/mineral/phoron,
-/obj/item/stack/sheet/mineral/phoron,
-/obj/item/reagent_containers/glass/beaker/large,
-/obj/item/reagent_containers/dropper,
-/obj/machinery/light/mainship{
-	dir = 1
-	},
-/turf/open/floor/mainship/sterile/purple/side{
-	dir = 1
-	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "bvb" = (
 /obj/structure/bed/roller/hospital_empty/bigrollerempty3,
 /turf/open/floor/mainship/sterile,
@@ -1812,30 +1793,13 @@
 	name = "Ship Floor 2 Hallways"
 	})
 "bBU" = (
-/obj/machinery/light{
-	dir = 1
+/obj/structure/table/mainship/nometal,
+/obj/machinery/computer/operating,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
 	},
-/obj/structure/paper_bin,
-/obj/structure/table/reinforced,
-/obj/item/folder/white{
-	pixel_x = 6;
-	pixel_y = -13
-	},
-/obj/item/clipboard{
-	pixel_x = 6;
-	pixel_y = 2
-	},
-/obj/item/tool/pen{
-	pixel_x = 6;
-	pixel_y = 6
-	},
-/obj/item/flashlight/lamp{
-	pixel_x = -10;
-	pixel_y = 12
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "bBX" = (
 /obj/machinery/light/small{
@@ -1894,7 +1858,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "bFL" = (
 /obj/structure/fulton_extraction_point{
 	pixel_x = -1
@@ -2006,9 +1970,6 @@
 /obj/machinery/door/poddoor/lift/preopen{
 	elevator_mode = 1;
 	transport_linked_id = "elevator"
-	},
-/obj/structure/barricade/folding{
-	dir = 8
 	},
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/port_umbilical{
@@ -2132,15 +2093,6 @@
 	dir = 4
 	},
 /area/mainship/command/self_destruct)
-"bQb" = (
-/obj/structure/bed/chair/office/dark{
-	dir = 1
-	},
-/obj/effect/landmark/start/job/researcher,
-/turf/open/floor/mainship/sterile/purple/side,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "bQd" = (
 /obj/structure/table/wood/fancy,
 /turf/open/floor/urban/wood,
@@ -2286,7 +2238,7 @@
 	elevator_mode = 1;
 	transport_linked_id = "elevator"
 	},
-/turf/closed/wall/mainship,
+/turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
 	})
@@ -2361,12 +2313,9 @@
 /obj/structure/table/mainship/nometal,
 /obj/item/reagent_containers/spray/cleaner,
 /obj/item/storage/box/monkeycubes,
-/obj/machinery/door_display/research_cell/cell/cell1{
-	id = containmentcell_1
-	},
 /obj/item/camera,
 /obj/item/tool/extinguisher,
-/turf/open/floor/mainship/sterile/dark,
+/turf/open/floor/mainship/sterile/purple/corner,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -2418,9 +2367,7 @@
 	},
 /obj/machinery/door/firedoor/mainship,
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "bZO" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/cargo/arrow,
@@ -2602,6 +2549,14 @@
 "ciJ" = (
 /obj/structure/table/mainship,
 /obj/machinery/keycard_auth,
+/obj/item/paper/nukedisknote{
+	pixel_y = 15;
+	icon_state = "paper_words"
+	},
+/obj/item/tool/lighter/zippo{
+	pixel_y = 15;
+	pixel_x = 10
+	},
 /turf/open/floor/mainship/mono,
 /area/mainship/command/cic)
 "ciU" = (
@@ -2737,6 +2692,13 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/green/corner,
 /area/mainship/squads/req)
+"com" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/prop/mainship/railing,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
+	})
 "coD" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
@@ -2804,9 +2766,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "crQ" = (
 /obj/structure/cable,
 /obj/machinery/computer/cryopod,
@@ -2825,11 +2785,6 @@
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
 	})
-"csI" = (
-/turf/open/floor/prison/darkyellow{
-	dir = 8
-	},
-/area/mainship/groundhq/ntf/shipboard/brig_cells)
 "csL" = (
 /obj/machinery/disposal,
 /turf/open/floor/urban/wood/redwood,
@@ -3017,9 +2972,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "czt" = (
 /obj/machinery/vending/weapon,
 /turf/open/floor/mainship/white{
@@ -3051,9 +3004,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 8
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "cAh" = (
 /obj/machinery/shower{
 	dir = 4
@@ -3065,13 +3016,6 @@
 "cAI" = (
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/workerprep)
-"cBc" = (
-/obj/structure/bed/chair/stasis/dark,
-/obj/machinery/light/blue{
-	dir = 8
-	},
-/turf/open/floor/prison/darkred/full,
-/area/mainship/groundhq/ntf/crimsonveil)
 "cBj" = (
 /obj/structure/closet/secure_closet/medical3,
 /obj/machinery/light/mainship{
@@ -3080,21 +3024,18 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "cBt" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible,
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/plating,
 /area/mainship/engineering/port_atmos)
 "cBx" = (
-/obj/effect/ai_node,
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-255"
-	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/obj/effect/landmark/start/job/researcher,
+/obj/structure/bed/chair/office/dark,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "cBM" = (
 /obj/structure/cable,
@@ -3172,9 +3113,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "cFc" = (
 /obj/structure/window/framed/mainship/white,
 /obj/machinery/door/firedoor/mainship,
@@ -3219,9 +3158,16 @@
 /area/mainship/command/cic)
 "cGE" = (
 /obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/structure/bed/urban/chairs/black{
+	buckle_lying = 0;
+	dir = 8
+	},
 /turf/open/floor/urban/wood,
 /area/sulaco/command{
-	name = "Commander's Room";
+	name = "Captain's Room";
 	outside = 0
 	})
 "cGX" = (
@@ -3386,9 +3332,11 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/corporateliaison)
 "cNC" = (
-/turf/closed/wall/mainship,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/obj/item/disk/nuclear/blue,
+/obj/structure/safe,
+/turf/open/floor/carpet/red,
+/area/mainship/groundhq/ntf/shipboard/chief_mp_office{
+	name = "CC Office"
 	})
 "cNP" = (
 /obj/structure/table/wood,
@@ -3522,17 +3470,6 @@
 	},
 /turf/open/floor/prison,
 /area/mainship/groundhq/ntf/shipboard/brig)
-"cRK" = (
-/obj/machinery/camera/autoname/mainship{
-	dir = 1
-	},
-/obj/structure/bed/chair/stasis/pilot{
-	anchored = 1
-	},
-/turf/open/floor/mainship/white{
-	dir = 6
-	},
-/area/mainship/living/pilotbunks)
 "cSc" = (
 /obj/machinery/telecomms/bus/preset_one,
 /turf/open/floor/mainship/tcomms,
@@ -3732,6 +3669,13 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/lower_hull)
+"dbb" = (
+/obj/structure/table/urban/shiny_brown,
+/turf/open/floor/urban/wood,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
+	})
 "dbd" = (
 /obj/structure/bed/chair/comfy/black{
 	dir = 1
@@ -3966,12 +3910,13 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/hangar)
 "dnh" = (
+/obj/structure/cable,
 /obj/machinery/camera/autoname/mainship{
 	dir = 4
 	},
-/obj/effect/ai_node,
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/dark,
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 1
+	},
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -4322,6 +4267,15 @@
 	},
 /obj/item/storage/pouch/magazine/large/pmc_famas,
 /obj/item/storage/pouch/magazine/large/pmc_famas,
+/obj/item/storage/pouch/magazine/large/pmc_famas,
+/obj/item/storage/pouch/magazine/large/pmc_famas,
+/obj/item/storage/pouch/magazine/large/pmc_famas,
+/obj/item/ammo_magazine/rifle/famasext,
+/obj/item/ammo_magazine/rifle/famasext,
+/obj/item/ammo_magazine/rifle/famasext,
+/obj/item/ammo_magazine/rifle/famasext,
+/obj/item/ammo_magazine/rifle/famasext,
+/obj/item/ammo_magazine/rifle/famasext,
 /turf/open/floor/mainship/red{
 	dir = 10
 	},
@@ -4512,6 +4466,16 @@
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/hallways/hangar)
+"dNf" = (
+/obj/structure/table/urban/shiny_brown,
+/obj/machinery/computer/camera_advanced{
+	dir = 8
+	},
+/turf/open/floor/urban/wood,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
+	})
 "dNt" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner{
@@ -4543,23 +4507,6 @@
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
-"dOG" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
-/obj/machinery/light/mainship{
-	dir = 1
-	},
-/turf/open/floor/urban/wood,
-/area/mainship/hallways/aft_hallway{
-	name = "Ship Floor 3 Hallways"
-	})
-"dOP" = (
-/obj/structure/bed/chair/sofa/right{
-	dir = 8
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
-	})
 "dOU" = (
 /obj/item/reagent_containers/spray/pepper,
 /obj/item/megaphone,
@@ -4601,9 +4548,7 @@
 	dir = 5;
 	icon_state = "carpetside"
 	},
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "dRx" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -5051,9 +4996,7 @@
 /obj/item/reagent_scanner,
 /obj/machinery/light/mainship,
 /turf/open/floor/mainship/sterile/side,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "elF" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 8
@@ -5105,9 +5048,7 @@
 	pixel_x = -24
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "enI" = (
 /obj/structure/table/wood/gambling/urban/black,
 /obj/item/spacecash/c200{
@@ -5210,13 +5151,12 @@
 /obj/docking_port/stationary/marine_dropship/crash_target,
 /turf/open/floor/mainship/mono,
 /area/mainship/squads/req)
-"esK" = (
-/obj/item/clothing/under/dress/maid,
-/obj/item/clothing/underwear/undies/female_kinky,
-/obj/item/clothing/gloves/latex,
-/obj/structure/rack,
-/turf/open/floor/prison/darkred/full,
-/area/mainship/groundhq/ntf/crimsonveil)
+"esO" = (
+/obj/machinery/chem_dispenser,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "esZ" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/tcomms,
@@ -5283,9 +5223,7 @@
 "ewZ" = (
 /obj/machinery/computer/med_data,
 /turf/open/floor/mainship/sterile/side,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "exf" = (
 /obj/machinery/door_control/mainship/corporate{
 	id = "ceoescape";
@@ -5458,11 +5396,12 @@
 	name = "Ship Floor 2 Hallways"
 	})
 "eGC" = (
-/obj/machinery/light,
-/obj/structure/cable,
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hallways/bow_hallway{
-	name = "Ship Floor 1 Hallways"
+/obj/machinery/rnd/scanner,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 8
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "eHu" = (
 /turf/open/floor/mainship/sterile/side{
@@ -5828,6 +5767,10 @@
 	dir = 6
 	},
 /area/mainship/squads/req)
+"eUU" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/medical/medical_science)
 "eUZ" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
@@ -5876,6 +5819,13 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/command/cic)
+"eWM" = (
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 1
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "eWT" = (
 /obj/item/radio/intercom/general,
 /obj/structure/ship_ammo/cas/heavygun/highvelocity,
@@ -6098,14 +6048,6 @@
 	dir = 8
 	},
 /area/mainship/command/cic)
-"feS" = (
-/obj/machinery/door/airlock/mainship/research/pen,
-/obj/machinery/door/firedoor/mainship,
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "ffc" = (
 /obj/effect/decal/cleanable/blood/gibs/robot,
 /turf/open/floor/mech_bay_recharge_floor,
@@ -6151,11 +6093,15 @@
 /turf/open/floor/mainship/red/full,
 /area/mainship/hull/upper_hull)
 "fgI" = (
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-110"
+/obj/structure/window/framed/mainship/requisitions,
+/obj/machinery/door/poddoor/shutters/mainship{
+	name = "\improper Privacy Shutters";
+	id = "captainprivacyshutters"
 	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/turf/open/floor/plating,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
 	})
 "fgO" = (
 /obj/structure/closet/toolcloset,
@@ -6180,9 +6126,7 @@
 "fhb" = (
 /obj/effect/spawner/random/misc/structure/flavorvending/snackweighted,
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "fhq" = (
 /obj/effect/landmark/start/latejoin,
 /turf/open/floor/plating/plating_catwalk,
@@ -6335,8 +6279,8 @@
 	})
 "fop" = (
 /obj/structure/cable,
-/obj/vehicle/ridden/powerloader,
-/turf/open/floor/mainship/mono,
+/obj/vehicle/sealed/mecha/modular/premade/powerloader,
+/turf/open/floor/mech_bay_recharge_floor,
 /area/mainship/squads/req)
 "foH" = (
 /obj/structure/largecrate/random/barrel/red,
@@ -6364,6 +6308,12 @@
 /area/mainship/groundhq/ntf/crimsonveil)
 "fqs" = (
 /turf/open/floor/step_trigger/supply_fall/row_two/five,
+/area/mainship/squads/req)
+"fqy" = (
+/obj/effect/map_spawner/hypersleep/indust,
+/turf/open/floor/mainship/green{
+	dir = 4
+	},
 /area/mainship/squads/req)
 "fqA" = (
 /obj/item/stool,
@@ -6472,6 +6422,13 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
+"fvu" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/obj/machinery/mech_bay_recharge_port,
+/turf/open/floor/mainship/floor,
+/area/mainship/living/tankerbunks)
 "fwd" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/mainship{
@@ -6507,7 +6464,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "fxk" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/firedoor/mainship,
@@ -6560,6 +6517,22 @@
 /area/mainship/groundhq/ntf/shipboard/chief_mp_office{
 	name = "CC Office"
 	})
+"fza" = (
+/obj/structure/table/mainship,
+/obj/machinery/keycard_auth,
+/obj/item/squad_transfer_tablet{
+	pixel_y = 5;
+	pixel_x = -5
+	},
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
+/obj/item/minimap_tablet{
+	pixel_x = 9;
+	pixel_y = 5
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/command/cic)
 "fzc" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner{
@@ -6579,10 +6552,10 @@
 /turf/open/floor/tile/dark,
 /area/mainship/groundhq/ntf/hallways/gardens)
 "fzz" = (
-/obj/machinery/light/mainship{
-	dir = 8
+/obj/structure/toilet{
+	dir = 4
 	},
-/turf/open/floor/urban/wood,
+/turf/open/floor/mainship/sterile/dark,
 /area/sulaco/command{
 	name = "Captain's Room";
 	outside = 0
@@ -6897,9 +6870,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "fLi" = (
 /obj/structure/sign/directions/evac{
 	dir = 4
@@ -7024,12 +6995,20 @@
 /turf/open/floor/mainship/black/full,
 /area/mainship/command/self_destruct)
 "fPY" = (
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 6
+/obj/structure/table/mainship/nometal,
+/obj/machinery/reagentgrinder,
+/obj/item/stack/sheet/mineral/phoron,
+/obj/item/stack/sheet/mineral/phoron,
+/obj/item/stack/sheet/mineral/phoron,
+/obj/item/stack/sheet/mineral/phoron,
+/obj/item/reagent_containers/glass/beaker/large,
+/obj/item/reagent_containers/dropper,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
 	},
-/obj/machinery/vending/boozeomat,
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "fQh" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/cable,
@@ -7076,6 +7055,17 @@
 /obj/item/tool/crowbar,
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/hangar)
+"fQE" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/carpet/royalblack{
+	icon_state = "carpet_royalblack-21"
+	},
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
+	})
 "fQR" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -7279,10 +7269,6 @@
 	dir = 1
 	},
 /obj/effect/landmark/start/job/captain,
-/obj/item/minimap_tablet{
-	pixel_x = 9;
-	pixel_y = 5
-	},
 /turf/open/floor/plating/mainship,
 /area/mainship/command/cic)
 "fYs" = (
@@ -7327,6 +7313,14 @@
 /obj/machinery/door/airlock/mainship/maint,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/living/cryo_cells)
+"gas" = (
+/obj/effect/map_spawner/hypersleep/med,
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 4
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "gaG" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -7440,7 +7434,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "gdX" = (
 /obj/machinery/door/airlock/mainship/evacuation,
 /turf/open/floor/mainship/mono,
@@ -7464,6 +7458,13 @@
 	dir = 4
 	},
 /area/mainship/hull/upper_hull)
+"ggv" = (
+/obj/structure/flora/ausbushes/palebush,
+/obj/structure/prop/mainship/railing,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
+	})
 "ghc" = (
 /obj/machinery/computer/telecomms/monitor/preset,
 /turf/open/floor/mainship/mono,
@@ -7624,9 +7625,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "gnT" = (
 /obj/machinery/door/poddoor/shutters/mainship/open{
 	dir = 2;
@@ -7854,7 +7853,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 4
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "gvU" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 4
@@ -7931,15 +7930,10 @@
 /obj/effect/ai_node,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/lower_hull)
-"gAe" = (
-/turf/open/floor/wood/darker,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
-	})
 "gAu" = (
-/turf/open/floor/mainship/research/containment/floor2{
-	dir = 5
-	},
+/obj/machinery/door/airlock/mainship/research/glass/cell/cell2,
+/obj/machinery/door/poddoor/shutters/mainship/containment/cell2,
+/turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -8101,6 +8095,13 @@
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
 	})
+"gHN" = (
+/obj/structure/cable,
+/obj/effect/map_spawner/hypersleep/med{
+	spawn_anchored = 1
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/medical/lower_medical)
 "gHT" = (
 /obj/machinery/light{
 	dir = 1
@@ -8169,18 +8170,14 @@
 "gLc" = (
 /obj/machinery/vending/MarineMed/Blood,
 /turf/open/floor/mainship/sterile/side,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "gLi" = (
 /turf/open/floor/freezer,
 /area/mainship/living/cafeteria_starboard)
 "gLm" = (
 /obj/machinery/vending/dress_supply,
 /turf/open/floor/cult,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "gLn" = (
 /obj/structure/flora/pottedplant/twentytwo,
 /turf/open/floor/mainship/red{
@@ -8293,11 +8290,12 @@
 /turf/open/floor/mainship/floor,
 /area/mainship/squads/general)
 "gQM" = (
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-55"
+/obj/machinery/photocopier,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 8
 	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "gQR" = (
 /obj/machinery/camera/autoname{
@@ -8444,8 +8442,8 @@
 	dir = 4
 	},
 /turf/closed/wall/mainship,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "gUR" = (
 /obj/machinery/vending/cola,
@@ -8467,9 +8465,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "gVq" = (
 /obj/item/reagent_containers/food/drinks/flask/barflask,
 /obj/structure/table/wood/fancy,
@@ -8536,9 +8532,6 @@
 /area/mainship/living/officer_study)
 "gYV" = (
 /obj/structure/bed/chair/office/dark{
-	dir = 8
-	},
-/obj/structure/window/reinforced/tinted/frosted{
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
@@ -8802,6 +8795,14 @@
 "hgm" = (
 /turf/closed/wall/mainship,
 /area/mainship/living/port_emb)
+"hgs" = (
+/obj/structure/table/mainship/nometal,
+/obj/item/tool/hand_labeler,
+/obj/effect/map_spawner/hugger_medical,
+/turf/open/floor/mainship/sterile/side,
+/area/mainship/medical/upper_medical{
+	name = "Shipside Medbay"
+	})
 "hgA" = (
 /obj/structure/table/wood/fancy,
 /obj/item/flashlight/lamp/green{
@@ -8994,6 +8995,45 @@
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/command/airoom)
+"hpp" = (
+/obj/item/stack/sheet/glass/glass/large_stack,
+/obj/item/stack/sheet/glass/glass/large_stack,
+/obj/item/stack/sheet/glass/glass/large_stack,
+/obj/item/stack/sheet/metal/large_stack,
+/obj/item/stack/sheet/metal/large_stack,
+/obj/item/stack/sheet/metal/large_stack,
+/obj/item/stack/sheet/mineral/plastic/large_stack,
+/obj/item/stack/sheet/mineral/plastic/large_stack,
+/obj/item/stack/sheet/plasteel/large_stack,
+/obj/item/stack/sheet/plasteel/large_stack,
+/obj/item/stack/sheet/mineral/silver{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/silver{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/gold{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/gold{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/phoron{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/phoron{
+	amount = 50
+	},
+/obj/item/stack/sheet/mineral/plastic/large_stack,
+/obj/item/stack/sheet/plasteel/large_stack,
+/obj/item/stack/sheet/mineral/uranium/medium_stack,
+/obj/structure/table/reinforced,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 8
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "hqD" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -9090,20 +9130,13 @@
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "htu" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
 /area/mainship/medical/operating_room_one)
-"huE" = (
-/turf/open/floor/mainship/sterile/purple/side,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "hvB" = (
 /obj/structure/flora/ausbushes/leafybush,
 /turf/open/floor/grass,
@@ -9246,11 +9279,9 @@
 	name = "Ship Floor 2 Hallways"
 	})
 "hEy" = (
-/obj/machinery/chem_master,
-/obj/item/reagent_containers/glass/beaker/bluespace,
-/obj/machinery/camera/autoname/mainship,
-/turf/open/floor/mainship/sterile/purple/side{
-	dir = 1
+/obj/structure/fulton_extraction_point,
+/turf/open/floor/mainship/research/containment/floor2{
+	dir = 5
 	},
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
@@ -9318,9 +9349,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 9
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "hHT" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -9346,12 +9375,13 @@
 /turf/open/floor/stairs/rampbottom,
 /area/mainship/hallways/hangar)
 "hIV" = (
-/obj/structure/cable,
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 1
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
+/obj/structure/ladder,
+/obj/structure/catwalk,
+/obj/machinery/firealarm,
+/turf/open/openspace,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "hJe" = (
 /obj/effect/decal/cleanable/blood/gibs/robot/limb,
 /obj/structure/disposalpipe/segment{
@@ -9397,6 +9427,16 @@
 /obj/structure/flora/pottedplant/ten,
 /turf/open/floor/urban/wood/blackwood,
 /area/mainship/groundhq/ntf/crimsonveil)
+"hLS" = (
+/obj/effect/map_spawner/hypersleep/med{
+	spawn_anchored = 1
+	},
+/turf/open/floor/mainship/sterile/side{
+	dir = 10
+	},
+/area/mainship/medical/upper_medical{
+	name = "Shipside Medbay"
+	})
 "hMj" = (
 /obj/structure/sign/poster{
 	dir = 1
@@ -9451,9 +9491,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "hOa" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -9469,9 +9507,7 @@
 	name = "\improper CMO Office"
 	},
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "hOG" = (
 /obj/item/ammo_magazine/bike_autocannon,
 /obj/item/ammo_magazine/bike_autocannon,
@@ -9610,9 +9646,7 @@
 	},
 /obj/item/storage/firstaid/adv,
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "hSP" = (
 /obj/structure/ship_ammo/cas/heavygun,
 /turf/open/floor/mainship/cargo/arrow,
@@ -9670,6 +9704,7 @@
 "hTK" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
+/obj/machinery/mech_bay_recharge_port,
 /turf/open/floor/mainship/mono,
 /area/mainship/squads/req)
 "hUg" = (
@@ -9715,11 +9750,11 @@
 /area/mainship/hallways/hangar)
 "hVV" = (
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
-	dir = 4
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 9
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "hWW" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
@@ -9742,8 +9777,8 @@
 /turf/open/floor/plating,
 /area/mainship/engineering/port_atmos)
 "hXW" = (
-/obj/structure/closet/l3closet/virology,
-/turf/open/floor/mainship/sterile/dark,
+/obj/machinery/door_display/research_cell/cell/cell2,
+/turf/closed/wall/mainship/white,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -9941,7 +9976,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "iem" = (
 /obj/machinery/elevator_control_panel/directional/east{
 	linked_elevator_id = "cargoelevator"
@@ -9982,16 +10017,15 @@
 /obj/structure/window/reinforced/toughened{
 	dir = 4
 	},
-/obj/machinery/cic_maptable/drawable,
+/obj/machinery/computer/camera_advanced/overwatch/military,
 /turf/open/floor/plating/mainship,
 /area/mainship/command/cic)
 "igy" = (
-/obj/structure/filingcabinet/medical,
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-157"
-	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/obj/structure/table/mainship/nometal,
+/obj/machinery/faxmachine/research,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "igB" = (
 /obj/machinery/atm,
@@ -10010,9 +10044,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 8
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "ihh" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -10026,6 +10058,9 @@
 /obj/structure/table/mainship,
 /obj/item/storage/fancy/cigarettes/kpack,
 /obj/item/blueprints,
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
 /turf/open/floor/mainship,
 /area/mainship/groundhq/ntf/engineering/ce_room)
 "ihL" = (
@@ -10045,8 +10080,9 @@
 /obj/machinery/light/mainship{
 	dir = 4
 	},
-/obj/machinery/researchcomp,
-/turf/open/floor/mainship/sterile/dark,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
+	},
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -10090,7 +10126,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "ilH" = (
 /obj/machinery/light,
 /obj/structure/closet/secure_closet/hydroponics{
@@ -10164,6 +10200,22 @@
 "inX" = (
 /turf/open/floor/squares,
 /area/mainship/living/officer_study)
+"ioM" = (
+/obj/structure/safe,
+/obj/item/clothing/mask/cigarette/cigar/havana,
+/obj/item/clothing/mask/cigarette/cigar/havana,
+/obj/item/clothing/mask/cigarette/cigar/havana,
+/obj/item/clothing/mask/cigarette/cigar/havana,
+/obj/item/clothing/mask/cigarette/cigar/havana,
+/obj/item/clothing/mask/cigarette/cigar/havana,
+/obj/item/moneybag,
+/obj/item/weapon/sword/captain,
+/obj/item/disk/nuclear/red,
+/turf/open/floor/urban/wood,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
+	})
 "ipA" = (
 /obj/structure/cable,
 /turf/open/floor/plating,
@@ -10359,15 +10411,6 @@
 /obj/machinery/computer/marine_card,
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/shipboard/brig)
-"ixQ" = (
-/obj/structure/bed/chair/stasis/captain{
-	anchored = 1
-	},
-/turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
 "ixY" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment{
@@ -10379,9 +10422,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 5
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "iyc" = (
 /obj/machinery/light{
 	dir = 4
@@ -10557,13 +10598,6 @@
 /area/mainship/hallways/bow_hallway{
 	name = "Ship Floor 1 Hallways"
 	})
-"iEd" = (
-/obj/structure/table/mainship/nometal,
-/obj/machinery/computer/med_data/laptop,
-/turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "iEI" = (
 /obj/structure/disposalpipe/segment/corner,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -10585,9 +10619,7 @@
 "iFm" = (
 /obj/effect/spawner/random/misc/structure/flavorvending/cigaretteweighted,
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "iFL" = (
 /turf/open/floor/mainship/sterile/side{
 	dir = 6
@@ -10633,9 +10665,7 @@
 "iGC" = (
 /obj/structure/largecrate/supply/medicine/iv,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "iGE" = (
 /obj/effect/turf_decal/warning_stripes/thick{
 	dir = 4
@@ -10755,6 +10785,19 @@
 /obj/structure/curtain/open/temple,
 /turf/open/floor/plating,
 /area/mainship/groundhq/ntf/crimsonveil)
+"iKB" = (
+/obj/structure/sink{
+	dir = 4
+	},
+/obj/structure/mirror{
+	dir = 4;
+	pixel_x = 25
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
+	})
 "iKC" = (
 /obj/machinery/marine_selector/clothes/medic,
 /obj/machinery/light/mainship{
@@ -10929,21 +10972,16 @@
 /turf/open/floor/plating,
 /area/mainship/hallways/hangar)
 "iRu" = (
-/obj/effect/turf_decal/siding/thinplating/dark{
+/obj/machinery/light/mainship{
 	dir = 4
 	},
-/obj/structure/closet/secure_closet/freezer/fridge,
-/obj/item/reagent_containers/food/snacks/omelette,
-/obj/item/reagent_containers/food/snacks/omelette,
-/obj/item/reagent_containers/food/snacks/sliceable/pastries/cheesecake,
-/obj/item/reagent_containers/food/snacks/eggplantparm,
-/obj/item/reagent_containers/food/snacks/meatsteak,
-/obj/item/reagent_containers/food/snacks/meatsteak,
-/obj/item/reagent_containers/food/snacks/meatsteak,
-/obj/item/reagent_containers/food/snacks/soup/aesirsalad,
-/obj/item/reagent_containers/food/snacks/soup/aesirsalad,
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
+/obj/machinery/rnd/production/exofab,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "iRH" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
@@ -10975,10 +11013,13 @@
 	},
 /turf/open/floor/tile/darkish,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
-"iSz" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
+"iSF" = (
+/obj/machinery/camera/autoname,
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
+	})
 "iSM" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
@@ -11073,35 +11114,13 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "iVB" = (
 /obj/machinery/optable,
 /obj/item/tank/anesthetic,
 /obj/item/clothing/mask/breath/medical,
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/operating_room_four)
-"iWa" = (
-/obj/structure/table/mainship/nometal,
-/obj/effect/spawner/random/misc/paperbin,
-/obj/item/clipboard{
-	pixel_x = -6;
-	pixel_y = 1
-	},
-/obj/item/tool/pen,
-/obj/structure/transmitter/desk{
-	pixel_x = 6;
-	pixel_y = 6;
-	phone_category = "Medical";
-	phone_id = "Research"
-	},
-/turf/open/floor/mainship/sterile/purple/side{
-	dir = 8
-	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "iWx" = (
 /obj/effect/landmark/start/job/staffofficer,
 /obj/effect/landmark/start/job/staffofficer,
@@ -11114,15 +11133,12 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/living/cryo_cells)
 "iWD" = (
-/obj/structure/window/framed/mainship,
-/obj/machinery/door/poddoor/mainship/open/cic{
-	id = "shipside_cic_lockdown";
-	dir = 2
+/obj/machinery/door_display/research_cell/cell/cell1{
+	id = containmentcell_1
 	},
-/turf/open/floor/plating,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
+/turf/closed/wall/mainship/white,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "iWN" = (
 /obj/machinery/vending/cola,
@@ -11176,17 +11192,6 @@
 /area/mainship/medical/upper_medical{
 	name = "Shipside Medbay"
 	})
-"iXG" = (
-/obj/machinery/camera/autoname/mainship{
-	dir = 1
-	},
-/obj/structure/bed/chair/stasis/pilot{
-	anchored = 1
-	},
-/turf/open/floor/mainship/white{
-	dir = 6
-	},
-/area/mainship/living/tankerbunks)
 "iXO" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/mainship{
@@ -11282,9 +11287,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "jeZ" = (
 /turf/open/floor/plating/ground/dirtgrassborder/corner{
 	dir = 4
@@ -11612,9 +11615,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
 "jvk" = (
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/side{
 	dir = 10
 	},
@@ -11715,27 +11715,11 @@
 /obj/effect/spawner/random/misc/cigar,
 /turf/open/floor/mainship/floor,
 /area/mainship/hull/lower_hull)
-"jCA" = (
-/obj/effect/turf_decal/siding/thinplating/dark,
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
 "jCB" = (
 /turf/closed/wall/mainship,
 /area/outpost/cargo{
 	outside = 1
 	})
-"jCI" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/structure/bed/chair/comfy/black{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 8
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
 "jDn" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/wood,
@@ -11835,9 +11819,7 @@
 	dir = 9;
 	icon_state = "carpetside"
 	},
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "jGk" = (
 /obj/machinery/holopad,
 /turf/open/floor/mainship/sterile/dark,
@@ -11947,19 +11929,13 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "jJN" = (
 /obj/machinery/floodlight/landing,
 /turf/open/floor/mainship/cargo,
 /area/outpost/cargo{
 	outside = 1
 	})
-"jJT" = (
-/obj/structure/stripper_pole,
-/turf/open/floor/tile/darkish,
-/area/mainship/groundhq/ntf/crimsonveil)
 "jJZ" = (
 /obj/machinery/vending/MarineMed,
 /turf/open/floor/mainship/red{
@@ -12053,7 +12029,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "jML" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/mainship/marine/general/sl,
@@ -12358,9 +12334,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "jZf" = (
 /obj/effect/turf_decal/warning_stripes/thick{
 	dir = 4
@@ -12490,25 +12464,8 @@
 	name = "Security Checkpoint"
 	})
 "keH" = (
-/obj/machinery/door/airlock/mainship/maint{
-	req_one_access = null;
-	req_access = list(13)
-	},
-/obj/machinery/door/poddoor/shutters/opened{
-	id = "Shipside Containment Cell"
-	},
-/obj/structure/cable,
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
-"keO" = (
-/obj/structure/table/reinforced,
-/obj/machinery/computer/med_data/laptop,
-/turf/open/floor/wood/darker,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
-	})
+/turf/closed/wall/mainship/white,
+/area/mainship/medical/cmo_office)
 "kfi" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
 	dir = 4
@@ -12521,16 +12478,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
-"kfS" = (
-/obj/machinery/camera/autoname,
-/obj/structure/bed/chair/stasis/captain{
-	anchored = 1
-	},
-/turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
 "kgf" = (
 /obj/machinery/chem_dispenser/marine,
 /turf/open/floor/mainship/black/corner{
@@ -12742,9 +12689,7 @@
 /obj/structure/table/mainship/nometal,
 /obj/machinery/microwave,
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "kox" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -12762,9 +12707,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "kqB" = (
 /obj/item/storage/box/visual/grenade/impact,
 /obj/structure/closet/secure_closet/guncabinet{
@@ -12827,22 +12770,12 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "krG" = (
 /turf/open/floor/mainship/cargo/arrow{
 	dir = 4
 	},
 /area/mainship/groundhq/ntf/engineering/engine_core)
-"krS" = (
-/obj/machinery/chem_dispenser,
-/turf/open/floor/mainship/sterile/purple/corner{
-	dir = 1
-	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "ksj" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -12908,6 +12841,14 @@
 	dir = 8
 	},
 /area/mainship/groundhq/ntf/shipboard/brig)
+"ktB" = (
+/obj/structure/bed,
+/obj/item/bedsheet/red,
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/carpet/side{
+	dir = 4
+	},
+/area/mainship/ntf/fcroom)
 "ktK" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -13023,16 +12964,6 @@
 /area/mainship/hallways/port_umbilical{
 	name = "Ship Floor 2 Hallways"
 	})
-"kwR" = (
-/obj/structure/bed/bedroll{
-	pixel_x = -1;
-	pixel_y = -3
-	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
-/turf/open/floor/urban/wood,
-/area/mainship/hallways/aft_hallway{
-	name = "Ship Floor 3 Hallways"
-	})
 "kwS" = (
 /obj/machinery/light/mainship/small{
 	dir = 1
@@ -13064,7 +12995,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "kyy" = (
 /obj/effect/turf_decal/warning_stripes/thick/corner{
 	dir = 4
@@ -13179,13 +13110,17 @@
 /area/mainship/ntf/fcroom)
 "kFD" = (
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
-/obj/machinery/door/airlock/mainship/medical/glass/NM_CEO{
+/obj/machinery/door/firedoor/mainship{
+	dir = 2
+	},
+/obj/machinery/door/airlock/mainship/medical/glass/research{
 	dir = 1
 	},
 /obj/structure/curtain/medical,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "kFK" = (
 /obj/structure/window/framed/mainship/bulletproof,
 /turf/open/floor/mainship/black/full,
@@ -13228,6 +13163,7 @@
 /obj/machinery/door/poddoor/mainship/open/cic{
 	id = "shipside_cic_lockdown"
 	},
+/obj/machinery/cic_maptable/drawable,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/lower_hull)
 "kGQ" = (
@@ -13367,9 +13303,7 @@
 /obj/structure/closet/secure_closet/medical_doctor,
 /obj/machinery/air_alarm,
 /turf/open/floor/mainship/sterile/corner,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "kNa" = (
 /obj/structure/bed/chair/sofa/corner,
 /obj/effect/landmark/start/job/squadcorpsman,
@@ -13534,9 +13468,7 @@
 /turf/open/floor/carpet{
 	icon_state = "carpetside"
 	},
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "kQs" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 9
@@ -13686,9 +13618,7 @@
 /obj/structure/table/mainship/nometal,
 /obj/machinery/chem_dispenser/soda,
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "kTD" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
@@ -13856,9 +13786,7 @@
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "lat" = (
 /turf/open/floor/mainship/sterile/side,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "lau" = (
 /obj/machinery/camera/autoname{
 	dir = 4
@@ -13878,6 +13806,13 @@
 	dir = 5
 	},
 /area/mainship/command/cic)
+"lbl" = (
+/obj/machinery/light/blue{
+	dir = 8
+	},
+/obj/effect/map_spawner/hypersleep/dark,
+/turf/open/floor/prison/darkred/full,
+/area/mainship/groundhq/ntf/crimsonveil)
 "lbs" = (
 /obj/item/stack/sheet/mineral/diamond,
 /obj/item/stack/sheet/mineral/gold,
@@ -13904,7 +13839,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 1
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "lci" = (
 /obj/structure/barricade/solid/plasteel{
 	dir = 1
@@ -13922,9 +13857,7 @@
 /obj/structure/table/mainship/nometal,
 /obj/machinery/chem_dispenser/beer,
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "lcB" = (
 /obj/structure/dropship_equipment/shuttle/weapon_holder/mortar_holder,
 /turf/open/floor/mainship/office,
@@ -14003,6 +13936,13 @@
 	dir = 8
 	},
 /area/mainship/groundhq/ntf/shipboard/brig)
+"lfF" = (
+/obj/structure/cable,
+/obj/effect/map_spawner/hypersleep/engi{
+	spawn_anchored = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/upper_engine_monitoring)
 "lfT" = (
 /obj/structure/window/framed/mainship,
 /obj/machinery/door/poddoor/shutters/mainship/corporate{
@@ -14039,13 +13979,6 @@
 /area/sulaco/engineering/lower_engineering{
 	name = "Lower Power"
 	})
-"lhe" = (
-/obj/effect/turf_decal/siding/thinplating/dark/corner,
-/obj/effect/turf_decal/siding/thinplating/dark/corner{
-	dir = 8
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
 "lhX" = (
 /obj/structure/table/reinforced/fabric,
 /obj/machinery/microwave,
@@ -14063,9 +13996,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 10
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "liJ" = (
 /obj/structure/sign/poster,
 /turf/open/floor/mainship/cargo,
@@ -14117,9 +14048,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "ljl" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -14189,6 +14118,13 @@
 /obj/machinery/computer/squad_manager,
 /turf/open/floor/mainship,
 /area/mainship/squads/general)
+"lnc" = (
+/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/prop/mainship/railing,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
+	})
 "lns" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -14220,14 +14156,10 @@
 	name = "Ship Floor 1 Hallways"
 	})
 "lnS" = (
-/obj/machinery/door/airlock/mainship/research/pen{
-	dir = 1
+/obj/machinery/door/airlock/mainship/medical/glass{
+	dir = 2
 	},
-/obj/machinery/door/firedoor/mainship{
-	dir = 1
-	},
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/dark,
+/turf/open/floor/plating/plating_catwalk,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -14338,6 +14270,10 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/lower_hull)
+"lta" = (
+/obj/effect/map_spawner/standing_pole,
+/turf/open/floor/tile/darkish,
+/area/mainship/groundhq/ntf/crimsonveil)
 "ltn" = (
 /obj/item/storage/toolbox/mechanical,
 /obj/item/clothing/glasses/welding,
@@ -14591,10 +14527,16 @@
 	pixel_x = -6;
 	pixel_y = 1
 	},
-/turf/open/floor/mainship/sterile/dark,
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 4
+	},
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
+"lCY" = (
+/obj/effect/map_spawner/hypersleep/dark,
+/turf/open/floor/prison/darkred/full,
+/area/mainship/groundhq/ntf/crimsonveil)
 "lDb" = (
 /obj/machinery/vending/uniform_supply,
 /turf/open/floor/mainship/green{
@@ -14666,6 +14608,9 @@
 	})
 "lEE" = (
 /obj/structure/cable,
+/obj/machinery/camera/autoname/mainship{
+	dir = 4
+	},
 /turf/open/floor/urban/wood/blackwood,
 /area/mainship/groundhq/ntf/crimsonveil)
 "lFf" = (
@@ -14704,11 +14649,16 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "lGu" = (
 /obj/structure/rack,
-/obj/item/weapon/gun/shotgun/pump/cmb,
-/obj/item/weapon/gun/shotgun/pump/cmb,
+/obj/item/weapon/gun/shotgun/pump/t35/pointman,
+/obj/item/weapon/gun/shotgun/pump/t35/pointman,
+/obj/item/weapon/gun/shotgun/pump/t35/pointman,
+/obj/item/ammo_magazine/shotgun/beanbag,
+/obj/item/ammo_magazine/shotgun/beanbag,
+/obj/item/ammo_magazine/shotgun/tracker,
+/obj/item/storage/belt/shotgun/mixed,
 /turf/open/floor/mainship/red{
 	dir = 9
 	},
@@ -14759,18 +14709,12 @@
 /turf/open/floor/mainship/floor,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "lHC" = (
-/obj/machinery/light{
+/obj/effect/ai_node,
+/turf/open/floor/mainship/sterile/purple/side{
 	dir = 4
 	},
-/obj/structure/closet/cabinet,
-/obj/item/megaphone,
-/obj/item/book/manual/medical_diagnostics_manual,
-/obj/item/clothing/glasses/hud/health,
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-203"
-	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "lHD" = (
 /obj/effect/soundplayer,
@@ -14864,6 +14808,12 @@
 /area/mainship/hallways/port_umbilical{
 	name = "Ship Floor 2 Hallways"
 	})
+"lLM" = (
+/obj/effect/map_spawner/hypersleep{
+	spawn_anchored = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/living/cryo_cells)
 "lLY" = (
 /turf/closed/wall/mainship/outer,
 /area/deltastation/engineering{
@@ -14901,6 +14851,12 @@
 	},
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/hallways/dorm2)
+"lMO" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
+	})
 "lNx" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -15355,8 +15311,13 @@
 	},
 /obj/structure/table/reinforced,
 /turf/open/floor/wood,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
+/area/mainship/medical/cmo_office)
+"mgR" = (
+/turf/open/floor/mainship/research/containment/floor2{
+	dir = 1
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "mhv" = (
 /obj/machinery/light{
@@ -15426,9 +15387,7 @@
 /obj/item/clothing/glasses/hud/health,
 /obj/item/book/manual/medical_diagnostics_manual,
 /turf/open/floor/wood,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "mkE" = (
 /obj/structure/bed/stool{
 	pixel_y = 8
@@ -15720,13 +15679,6 @@
 /obj/structure/table/black,
 /turf/open/floor/urban/carpet/carpetdarkerblue,
 /area/mainship/groundhq/ntf/hallways/gardens)
-"muR" = (
-/obj/structure/cable,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/groundhq/ntf/engineering/upper_engine_monitoring)
 "mva" = (
 /obj/structure/sign/directions/evac,
 /obj/structure/sign/directions/evac{
@@ -15743,20 +15695,21 @@
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
 	})
-"mwg" = (
-/obj/structure/table/mainship/nometal,
-/obj/item/tool/hand_labeler,
-/obj/item/clothing/mask/facehugger/latching/chemical/medical,
-/turf/open/floor/mainship/sterile/side,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
 "mwJ" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/black{
 	dir = 4
 	},
 /area/mainship/command/self_destruct)
+"mwK" = (
+/obj/machinery/chem_master,
+/obj/item/reagent_containers/glass/beaker/bluespace,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "mwN" = (
 /obj/item/flashlight/lamp,
 /obj/item/assembly/prox_sensor,
@@ -15775,10 +15728,19 @@
 	})
 "mxn" = (
 /obj/structure/rack,
-/obj/item/storage/belt/shotgun,
-/obj/item/weapon/gun/shotgun/pump,
-/obj/item/weapon/gun/shotgun/pump,
-/obj/item/storage/belt/shotgun,
+/obj/item/storage/box/emps,
+/obj/item/storage/box/emps,
+/obj/item/storage/box/emps,
+/obj/item/storage/box/emps,
+/obj/machinery/door/window/secure{
+	req_access = list(3);
+	dir = 2
+	},
+/obj/item/storage/box/crate/minisentry,
+/obj/item/storage/box/crate/minisentry,
+/obj/structure/window/reinforced/toughened{
+	dir = 8
+	},
 /turf/open/floor/mainship/red{
 	dir = 5
 	},
@@ -16071,9 +16033,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "mJf" = (
 /obj/machinery/camera/autoname{
 	dir = 1
@@ -16344,9 +16304,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "mVk" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/storage/pill_bottle/dylovene{
@@ -16359,9 +16317,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "mVu" = (
 /obj/structure/bed/chair/nometal{
 	dir = 8
@@ -16372,9 +16328,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "mWm" = (
 /obj/machinery/door/poddoor/mainship/open/cic{
 	id = "shipside_cic_lockdown"
@@ -16432,11 +16386,30 @@
 /area/outpost/cargo{
 	outside = 1
 	})
+"mYP" = (
+/obj/structure/bed/bedroll{
+	pixel_x = -1;
+	pixel_y = -3
+	},
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/urban/wood,
+/area/mainship/hallways/aft_hallway{
+	name = "Ship Floor 3 Hallways"
+	})
 "mYR" = (
 /turf/open/floor/mainship/black{
 	dir = 4
 	},
 /area/mainship/living/cafeteria_starboard)
+"mZa" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/urban/wood,
+/area/mainship/hallways/aft_hallway{
+	name = "Ship Floor 3 Hallways"
+	})
 "mZq" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -16614,6 +16587,21 @@
 	dir = 8
 	},
 /area/mainship/groundhq/ntf/hallways/gardens)
+"niD" = (
+/obj/structure/closet/secure_closet/captain,
+/obj/item/armor_module/module/valkyrie_autodoc,
+/obj/item/clothing/under/redpyjamas{
+	pixel_y = 5
+	},
+/obj/item/whistle,
+/obj/item/weapon/gun/revolver/standard_magnum/fancy/gold,
+/turf/open/floor/carpet/royalblack{
+	icon_state = "carpet_royalblack-38"
+	},
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
+	})
 "niN" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -16674,7 +16662,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "nkv" = (
 /turf/open/shuttle/escapepod,
 /area/mainship/hallways/hangar/droppod)
@@ -16743,12 +16731,8 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "npS" = (
-/obj/machinery/door/airlock/mainship/research,
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/turf/closed/wall/mainship/white,
+/area/mainship/medical/lower_medical)
 "nqn" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/whistle,
@@ -17286,6 +17270,16 @@
 	},
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/shipboard/brig)
+"nQp" = (
+/obj/machinery/camera/autoname,
+/obj/effect/map_spawner/hypersleep/captain{
+	spawn_anchored = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/centcom/valhalla/crew_quarters/cryo{
+	static_lighting = 1;
+	base_lighting_alpha = 0
+	})
 "nQu" = (
 /obj/structure/table/mainship,
 /turf/open/floor/wood,
@@ -17379,9 +17373,7 @@
 	phone_category = "Medical"
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "nTt" = (
 /obj/machinery/light/mainship/small{
 	dir = 4
@@ -17455,6 +17447,12 @@
 	},
 /turf/open/ground/grass,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
+"nVg" = (
+/obj/effect/map_spawner/hypersleep/sec,
+/turf/open/floor/prison/darkyellow{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/shipboard/brig_cells)
 "nVh" = (
 /obj/machinery/hydroponics,
 /turf/open/floor/prison/darkyellow,
@@ -17487,6 +17485,9 @@
 /obj/machinery/light{
 	dir = 4
 	},
+/obj/machinery/camera/autoname/mainship{
+	dir = 8
+	},
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
@@ -17511,9 +17512,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 10
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "nYc" = (
 /obj/machinery/door/airlock/mainship/maint{
 	dir = 2
@@ -17522,6 +17521,13 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
+"nYf" = (
+/obj/machinery/computer/camera_advanced/overwatch/military/main,
+/turf/open/floor/urban/wood,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
+	})
 "nYr" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
@@ -17618,17 +17624,6 @@
 	dir = 8
 	},
 /area/mainship/squads/general)
-"oav" = (
-/obj/machinery/power/apc/mainship{
-	dir = 8
-	},
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/purple/corner{
-	dir = 4
-	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "oaL" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -17651,9 +17646,10 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/command/corporateliaison)
 "obn" = (
-/obj/machinery/holopad,
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/dark,
+/obj/structure/ladder,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
+	},
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -17672,9 +17668,7 @@
 	},
 /area/mainship/command/self_destruct)
 "ocg" = (
-/turf/open/floor/mainship/research/containment/floor2{
-	dir = 6
-	},
+/turf/open/floor/mainship/research/containment/corner1,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -17692,7 +17686,9 @@
 	})
 "oct" = (
 /obj/structure/closet/secure_closet/guncabinet/mp_armory,
-/turf/open/floor/mainship/sterile/dark,
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 8
+	},
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -17854,13 +17850,6 @@
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
 	})
-"okK" = (
-/obj/effect/landmark/start/job/researcher,
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "okS" = (
 /obj/structure/table/wood/gambling/urban/black,
 /obj/item/spacecash/c20{
@@ -17906,15 +17895,6 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/mainship/hull/upper_hull)
-"onh" = (
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
-	},
-/turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
 "onk" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -17980,9 +17960,7 @@
 "oqJ" = (
 /obj/structure/cable,
 /turf/closed/wall/mainship/white,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "oqM" = (
 /obj/effect/spawner/random/food_or_drink/sugary_snack,
 /obj/machinery/light{
@@ -18071,12 +18049,15 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/groundhq/ntf/engineering/engine_core)
 "ouh" = (
-/obj/structure/bed/chair/comfy/black,
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 9
+/obj/structure/cable,
+/obj/machinery/power/apc/mainship,
+/obj/machinery/rnd/server,
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 1
 	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "ouw" = (
 /obj/structure/disposalpipe/segment/corner,
 /obj/structure/cable,
@@ -18090,9 +18071,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "ouD" = (
 /obj/machinery/door/airlock/mainship/secure/tcomms,
 /obj/machinery/door/poddoor/mainship/open/cic{
@@ -18218,7 +18197,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "ozw" = (
 /obj/effect/ai_node,
 /obj/machinery/light{
@@ -18353,9 +18332,7 @@
 	dir = 5
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "oES" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -18577,14 +18554,6 @@
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/groundhq/ntf/shipboard/brig_cells)
-"oPQ" = (
-/obj/structure/cable,
-/obj/effect/ai_node,
-/obj/structure/bed/chair/stasis/engi{
-	anchored = 1
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/groundhq/ntf/engineering/upper_engine_monitoring)
 "oPR" = (
 /obj/structure/bed/chair/comfy{
 	dir = 4
@@ -18638,18 +18607,23 @@
 	name = "Ship Floor 3 Hallways"
 	})
 "oSh" = (
-/obj/machinery/camera/autoname/mainship{
-	dir = 4
-	},
 /obj/effect/ai_node,
 /obj/machinery/light/mainship{
 	dir = 8
 	},
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/dark,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 8
+	},
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
+"oSt" = (
+/obj/item/clothing/under/dress/maid,
+/obj/item/clothing/gloves/latex,
+/obj/structure/rack,
+/obj/effect/map_spawner/lingerie,
+/turf/open/floor/prison/darkred/full,
+/area/mainship/groundhq/ntf/crimsonveil)
 "oSX" = (
 /obj/machinery/computer/marine_card{
 	dir = 4
@@ -18678,9 +18652,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "oTP" = (
 /obj/machinery/smartfridge,
 /turf/closed/wall/mainship,
@@ -18789,17 +18761,16 @@
 	name = "Ship Floor 1 Hallways"
 	})
 "oYD" = (
-/obj/machinery/light/mainship{
-	dir = 8
+/obj/structure/table/reinforced,
+/obj/machinery/door/window/secure{
+	req_access = list(3)
 	},
-/obj/structure/table/mainship/nometal,
-/obj/item/folder/white,
-/turf/open/floor/mainship/sterile/purple/corner{
-	dir = 8
+/obj/machinery/door/window/secure{
+	dir = 8;
+	req_access = list(3)s)
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/shipboard/brig)
 "oYF" = (
 /obj/structure/window/framed/mainship/requisitions,
 /turf/open/floor/plating,
@@ -18918,6 +18889,12 @@
 	},
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/groundhq/ntf/hallways/bathroom)
+"pfj" = (
+/obj/structure/table/mainship/nometal,
+/obj/effect/spawner/random/food_or_drink/bread,
+/obj/effect/map_spawner/hugger_friendly,
+/turf/open/floor/mainship,
+/area/mainship/living/cafeteria_starboard)
 "pfl" = (
 /turf/open/floor/plating/ground/dirtgrassborder/corner{
 	dir = 1
@@ -19118,10 +19095,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/corporateliaison)
-"pnc" = (
-/obj/structure/cable,
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
 "pnp" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -19366,11 +19339,9 @@
 /turf/open/floor/tile/dark,
 /area/mainship/groundhq/ntf/hallways/gardens)
 "pyn" = (
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-255"
-	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/turf/closed/wall/mainship/research/containment/wall/west,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "pyC" = (
 /obj/machinery/door_control/mainship/ammo{
@@ -19389,6 +19360,11 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
+	})
+"pAY" = (
+/turf/open/floor/mainship/research/containment/corner2,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "pBp" = (
 /obj/machinery/light/mainship,
@@ -19662,6 +19638,15 @@
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
 	})
+"pOA" = (
+/obj/effect/map_spawner/hypersleep/captain{
+	spawn_anchored = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/centcom/valhalla/crew_quarters/cryo{
+	static_lighting = 1;
+	base_lighting_alpha = 0
+	})
 "pPb" = (
 /turf/open/floor/step_trigger/supply_fall/row_four/four,
 /area/mainship/squads/req)
@@ -19738,12 +19723,6 @@
 	static_lighting = 1;
 	base_lighting_alpha = 0
 	})
-"pSS" = (
-/obj/item/clothing/under/dress/maid/sexy,
-/obj/item/clothing/under/sexymime,
-/obj/structure/rack,
-/turf/open/floor/prison/darkred/full,
-/area/mainship/groundhq/ntf/crimsonveil)
 "pTk" = (
 /turf/open/ground/coast/corner{
 	dir = 4
@@ -19907,6 +19886,14 @@
 "pXX" = (
 /obj/structure/table/mainship,
 /obj/item/storage/box/visual/grenade/teargas,
+/obj/machinery/door/window/secure{
+	dir = 8;
+	req_access = list(3)s)
+	},
+/obj/structure/window/reinforced/toughened{
+	dir = 1
+	},
+/obj/item/storage/box/visual/grenade/teargas,
 /turf/open/floor/mainship/red{
 	dir = 6
 	},
@@ -20005,6 +19992,12 @@
 /area/mainship/groundhq/ntf/shipboard/chief_mp_office{
 	name = "CC Office"
 	})
+"qbG" = (
+/obj/machinery/computer/mecha{
+	pixel_y = -10
+	},
+/turf/closed/wall/mainship,
+/area/mainship/command/cic)
 "qbN" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
@@ -20043,14 +20036,11 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
 "qcW" = (
-/obj/structure/table/reinforced,
-/obj/structure/transmitter/desk{
-	phone_category = "Command";
-	phone_id = "NM CEO Office"
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/obj/structure/cable,
+/obj/structure/closet/l3closet/virology,
+/turf/open/floor/mainship/sterile/purple/corner,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "qcY" = (
 /obj/machinery/computer/mech_bay_power_console,
@@ -20275,6 +20265,15 @@
 /obj/machinery/marine_selector/gear/engi,
 /turf/open/floor/mainship,
 /area/mainship/squads/general)
+"qmy" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 1
+	},
+/obj/effect/landmark/start/job/researcher,
+/turf/open/floor/mainship/sterile/purple/side,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "qmI" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -20586,9 +20585,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "qxW" = (
 /obj/machinery/computer/telecomms/server/preset,
 /turf/open/floor/mainship/mono,
@@ -20612,9 +20609,6 @@
 /obj/machinery/door/firedoor/mainship,
 /obj/machinery/door/poddoor/mainship/droppod,
 /obj/structure/cable,
-/obj/structure/barricade/folding{
-	dir = 4
-	},
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/hangar/droppod)
 "qzi" = (
@@ -20640,30 +20634,13 @@
 "qAW" = (
 /obj/machinery/iv_drip,
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "qBf" = (
 /turf/open/floor/plating/mainship,
 /area/mainship/command/cic)
 "qBo" = (
 /turf/open/floor/mainship_hull,
 /area/mainship/groundhq/ntf/hallways/gardens)
-"qBV" = (
-/obj/structure/cable,
-/turf/open/floor/mainship/sterile/purple/side{
-	dir = 4
-	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
-"qCl" = (
-/turf/open/floor/mainship/sterile/side{
-	dir = 10
-	},
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
 "qCt" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating,
@@ -20687,9 +20664,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "qDb" = (
 /obj/machinery/door/airlock/centcom{
 	name = "\improper Stage Room"
@@ -20714,9 +20689,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 4
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "qDN" = (
 /turf/open/ground/coast,
 /area/mainship/groundhq/ntf/hallways/gardens)
@@ -20799,9 +20772,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "qFH" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 8
@@ -20944,14 +20915,11 @@
 	name = "CEO Office"
 	})
 "qMb" = (
-/obj/structure/toilet{
-	dir = 4
-	},
-/obj/structure/mirror,
-/turf/open/floor/mainship/sterile/dark,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
+/obj/structure/flora/ausbushes/palebush,
+/obj/machinery/floodlight/landing/hq,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
 	})
 "qMh" = (
 /turf/open/floor/mainship/black/corner,
@@ -21186,15 +21154,15 @@
 	})
 "qVP" = (
 /obj/structure/rack,
-/obj/item/weapon/gun/rifle/m16,
-/obj/item/weapon/gun/rifle/m16,
-/obj/item/weapon/gun/rifle/m16,
 /obj/item/ammo_magazine/rifle/m16,
 /obj/item/ammo_magazine/rifle/m16,
 /obj/item/ammo_magazine/rifle/m16,
 /obj/item/ammo_magazine/rifle/m16,
 /obj/item/ammo_magazine/rifle/m16,
 /obj/item/ammo_magazine/rifle/m16,
+/obj/item/weapon/gun/rifle/m16/spec_op,
+/obj/item/weapon/gun/rifle/m16/spec_op,
+/obj/item/weapon/gun/rifle/m16/spec_op,
 /turf/open/floor/mainship/red{
 	dir = 1
 	},
@@ -21354,20 +21322,13 @@
 	name = "Ship Floor 3 Hallways"
 	})
 "rdh" = (
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-21"
-	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/obj/machinery/cryopod/right,
+/turf/open/floor/mainship/tcomms,
+/area/mainship/command/self_destruct)
 "rdz" = (
-/obj/effect/soundplayer,
-/obj/structure/sign/science,
-/turf/closed/wall/mainship,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
+/turf/closed/wall/mainship/research/containment/wall/divide,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "rdG" = (
 /obj/structure/cable,
@@ -21376,9 +21337,7 @@
 	dir = 10
 	},
 /turf/open/floor/mainship/sterile/corner,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "rdJ" = (
 /obj/machinery/firealarm{
 	dir = 4
@@ -21394,6 +21353,12 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
+	})
+"rep" = (
+/obj/structure/flora/ausbushes/genericbush,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
 	})
 "reL" = (
 /obj/structure/window/framed/mainship/requisitions,
@@ -21453,9 +21418,7 @@
 /obj/machinery/door/airlock/mainship/medical/glass,
 /obj/machinery/door/firedoor/mainship,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "rkB" = (
 /obj/structure/sign/security{
 	dir = 8
@@ -21535,27 +21498,27 @@
 	outside = 0;
 	name = "CEO Office"
 	})
-"rmu" = (
+"rmO" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
+/obj/effect/map_spawner/hypersleep/med{
+	spawn_anchored = 1
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
-"rnp" = (
-/obj/structure/bed,
-/obj/item/bedsheet/red,
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
+/area/mainship/medical/lower_medical)
+"rmS" = (
+/obj/structure/table/urban/shiny_black,
+/obj/item/spacecash/c1{
+	pixel_x = 5;
+	pixel_y = 8
 	},
-/turf/open/floor/carpet/side{
-	dir = 4
+/obj/item/spacecash/c1{
+	pixel_x = 9;
+	pixel_y = 15
 	},
-/area/mainship/ntf/fcroom)
+/obj/effect/map_spawner/standing_pole,
+/turf/open/floor/carpet/red,
+/area/mainship/groundhq/ntf/crimsonveil)
 "rnH" = (
 /obj/machinery/light/floor,
 /turf/open/floor/mainship/mono,
@@ -21643,9 +21606,7 @@
 	dir = 10;
 	icon_state = "carpetside"
 	},
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "rte" = (
 /obj/effect/landmark/start/job/squadmarine,
 /obj/effect/landmark/start/job/crash/squadmarine,
@@ -21675,15 +21636,6 @@
 	},
 /turf/open/floor/wood,
 /area/mainship/hallways/dorm2)
-"ruN" = (
-/obj/structure/bed/chair/stasis/sec,
-/obj/machinery/camera/autoname/mainship{
-	dir = 4
-	},
-/turf/open/floor/prison/darkyellow{
-	dir = 8
-	},
-/area/mainship/groundhq/ntf/shipboard/brig_cells)
 "ruP" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/freezer,
@@ -21791,30 +21743,16 @@
 /turf/closed/wall/mainship,
 /area/mainship/hull/upper_hull)
 "ryz" = (
-/obj/machinery/light{
+/turf/open/floor/mainship/sterile/purple/side{
 	dir = 8
 	},
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-38"
-	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "ryE" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/mainship,
 /area/mainship/groundhq/ntf/engineering/ce_room)
-"rzb" = (
-/obj/machinery/light/mainship/small,
-/obj/structure/toilet{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
-	},
-/turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
 "rzr" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -21956,11 +21894,15 @@
 /turf/open/floor/mainship/red,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "rFD" = (
-/obj/structure/cable,
-/obj/machinery/door/poddoor/mainship/open/cic,
-/turf/open/floor/mainship/stripesquare,
-/area/mainship/hallways/bow_hallway{
-	name = "Ship Floor 1 Hallways"
+/obj/structure/window/framed/mainship/requisitions,
+/obj/machinery/door/poddoor/shutters/mainship{
+	name = "\improper Privacy Shutters";
+	id = "corpsec_commander"
+	},
+/turf/open/floor/plating,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
 	})
 "rFK" = (
 /obj/effect/turf_decal/warning_stripes/thick/corner{
@@ -22302,6 +22244,14 @@
 /area/outpost/cargo{
 	outside = 1
 	})
+"rWE" = (
+/obj/effect/map_spawner/hypersleep/sec{
+	spawn_anchored = 1
+	},
+/turf/open/floor/mainship/red{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/shipboard/brig)
 "rWN" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
@@ -22450,6 +22400,13 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
+"sbw" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 10
+	},
+/obj/effect/map_spawner/standing_pole,
+/turf/open/floor/urban/carpet/carpetdarkerblue,
+/area/mainship/groundhq/ntf/hallways/gardens)
 "sbM" = (
 /turf/closed/shuttle/ert{
 	icon_state = "rightengine_2";
@@ -22490,7 +22447,7 @@
 /area/mainship/shipboard/firing_range)
 "scr" = (
 /obj/structure/table/mainship/nometal,
-/obj/machinery/faxmachine/research,
+/obj/machinery/computer/med_data/laptop,
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
@@ -22544,12 +22501,10 @@
 	dir = 8
 	},
 /obj/item/reagent_containers/food/drinks/coffee/cafe_latte,
-/obj/item/supplytablet{
-	home_id = "supply_hq"
-	},
 /obj/item/pizzabox/meat,
 /obj/effect/ai_node,
 /obj/structure/table/wood/fancy,
+/obj/item/supplytablet,
 /turf/open/floor/wood,
 /area/sulaco/liaison/quarters{
 	outside = 0;
@@ -22588,16 +22543,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
-"sfA" = (
-/obj/machinery/holopad,
-/obj/structure/bed/chair/stasis/med,
-/turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "sfE" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -22693,14 +22639,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/mainship/medical/lower_medical)
-"smE" = (
-/obj/item/clothing/underwear/undies/male_kinky,
-/obj/item/clothing/underwear/bra/bra_kinky,
-/obj/item/clothing/gloves/latex,
-/obj/structure/rack,
-/turf/open/floor/prison/darkred/full,
-/area/mainship/groundhq/ntf/crimsonveil)
+/area/mainship/medical/medical_science)
 "smP" = (
 /turf/open/floor/mainship/sterile/dark,
 /area/sulaco/command{
@@ -22790,9 +22729,7 @@
 "sqt" = (
 /obj/structure/morgue/crematorium,
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "sqx" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -22809,7 +22746,7 @@
 /area/mainship/groundhq/ntf/shipboard/brig)
 "sqH" = (
 /turf/closed/wall/mainship,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "sqW" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
 	dir = 8
@@ -23000,9 +22937,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "swI" = (
 /obj/structure/flora/ausbushes/reedbush,
 /turf/open/ground/grass,
@@ -23178,7 +23113,8 @@
 	name = "Shipside Medbay"
 	})
 "sCF" = (
-/turf/open/floor/wood/darker,
+/obj/machinery/holopad,
+/turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/lower_medical)
 "sCN" = (
 /obj/structure/bed/stool{
@@ -23229,11 +23165,6 @@
 /area/mainship/hallways/port_umbilical{
 	name = "Ship Floor 2 Hallways"
 	})
-"sEE" = (
-/obj/effect/decal/cleanable/blood/splatter/cum,
-/obj/effect/landmark/start/job/prisoner,
-/turf/open/floor/prison,
-/area/mainship/groundhq/ntf/shipboard/brig_cells)
 "sEQ" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
@@ -23449,9 +23380,22 @@
 	dir = 4
 	},
 /area/mainship/ntf/fcroom)
+"sOz" = (
+/turf/closed/wall/mainship/research/containment/wall/connect_w2,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "sOB" = (
 /turf/open/floor/step_trigger/supply_fall/row_two/three,
 /area/mainship/squads/req)
+"sON" = (
+/obj/machinery/holopad,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "sPm" = (
 /obj/structure/table/wood/fancy,
 /obj/item/coin/gold,
@@ -23459,26 +23403,15 @@
 	icon_state = "carpet_royalblack-110"
 	},
 /area/mainship/groundhq/ntf/living/grunt_rnr)
-"sPt" = (
-/obj/structure/bed/chair/stasis/sec{
-	anchored = 1
-	},
-/turf/open/floor/mainship/red{
-	dir = 4
-	},
-/area/mainship/groundhq/ntf/shipboard/brig)
 "sPI" = (
 /mob/living/simple_animal/hostile/retaliate/goat,
 /turf/open/floor/plating/ground/dirt,
 /area/mainship/groundhq/ntf/hallways/gardens)
 "sPS" = (
-/obj/structure/sink{
-	dir = 4
-	},
-/turf/open/floor/mainship/sterile/dark,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
+/obj/structure/flora/ausbushes/leafybush,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
 	})
 "sQj" = (
 /obj/structure/cable,
@@ -23526,9 +23459,7 @@
 	phone_id = "Morgue"
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "sRK" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -23536,23 +23467,12 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/workerprep)
-"sSG" = (
-/obj/machinery/firealarm{
-	dir = 8
-	},
-/obj/structure/fulton_extraction_point,
-/turf/open/floor/mainship/sterile/purple/corner,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "sSW" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "sTx" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -23757,16 +23677,6 @@
 	outside = 0;
 	name = "CEO Office"
 	})
-"tac" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/machinery/camera/autoname/mainship{
-	dir = 1
-	},
-/turf/open/floor/prison/darkred/full,
-/area/mainship/groundhq/ntf/hallways/gardens)
 "taD" = (
 /obj/structure/catwalk,
 /turf/open/floor/mainship/mono,
@@ -23844,15 +23754,13 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "tcR" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
 /turf/open/floor/mainship/sterile/side,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "tdf" = (
 /obj/structure/closet/secure_closet/engineering_chief,
 /obj/item/clothing/glasses/welding,
@@ -23902,6 +23810,14 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/command/self_destruct)
+"tfA" = (
+/obj/effect/map_spawner/padded_bed,
+/turf/open/floor/mainship/research/containment/floor2{
+	dir = 4
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "tfG" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -24039,7 +23955,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "tjw" = (
 /obj/structure/ship_ammo/cas/heavygun,
 /turf/open/floor/mainship/cargo,
@@ -24049,26 +23965,11 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
 "tjR" = (
-/obj/structure/table/black,
-/obj/item/reagent_containers/cup/glass/bottle/vodka/badminka{
-	pixel_y = 9;
-	pixel_x = 9
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
 	},
-/obj/item/reagent_containers/food/drinks/bottle/specialwhiskey{
-	pixel_x = -3;
-	pixel_y = 10
-	},
-/obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{
-	pixel_x = -1
-	},
-/obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{
-	pixel_x = -10
-	},
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-203"
-	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "tkg" = (
 /obj/structure/disposalpipe/segment{
@@ -24079,6 +23980,12 @@
 "tkp" = (
 /turf/closed/wall/mainship,
 /area/mainship/command/cic)
+"tkJ" = (
+/obj/structure/flora/ausbushes/ppflowers,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
+	})
 "tkS" = (
 /obj/machinery/computer/general_air_control/large_tank_control{
 	frequency = 1443;
@@ -24105,9 +24012,7 @@
 "tlP" = (
 /obj/effect/landmark/start/job/medicalofficer,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "tlR" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -24146,9 +24051,7 @@
 	phone_category = "Medical"
 	},
 /turf/open/floor/wood,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "tmj" = (
 /turf/open/floor/mainship_hull/dir{
 	dir = 1
@@ -24204,6 +24107,14 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/living/port_emb)
+"tog" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 1
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "tor" = (
 /obj/structure/disposalpipe/segment{
 	dir = 1
@@ -24215,13 +24126,19 @@
 /turf/open/floor/urban/wood,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "toZ" = (
-/obj/structure/bed,
-/obj/item/bedsheet/green,
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-137"
+/obj/machinery/light/mainship{
+	dir = 8
 	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/obj/structure/table/mainship/nometal,
+/obj/item/folder/white,
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 8
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "tpi" = (
 /obj/structure/ladder,
@@ -24353,7 +24270,9 @@
 	})
 "tux" = (
 /obj/structure/closet/secure_closet/xeno_cage,
-/turf/open/floor/mainship/sterile/dark,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
+	},
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
@@ -24447,11 +24366,12 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
 "tzS" = (
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-74"
+/obj/machinery/computer/rnd_console,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 4
 	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "tzT" = (
 /obj/machinery/telecomms/server/presets/command,
@@ -24515,14 +24435,10 @@
 /area/mainship/living/port_garden)
 "tCM" = (
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "tCP" = (
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "tDi" = (
 /obj/structure/sign/restroom,
 /turf/closed/wall/mainship,
@@ -24649,17 +24565,6 @@
 /area/mainship/medical/upper_medical{
 	name = "Shipside Medbay"
 	})
-"tJA" = (
-/obj/machinery/camera/autoname/mainship{
-	dir = 8
-	},
-/obj/structure/window/reinforced/tinted/frosted{
-	dir = 4
-	},
-/turf/open/floor/mainship/red{
-	dir = 4
-	},
-/area/mainship/groundhq/ntf/shipboard/brig)
 "tJQ" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -24869,6 +24774,12 @@
 "tQT" = (
 /turf/closed/wall/mainship/outer,
 /area/mainship/groundhq/ntf/engineering/engine_core)
+"tQU" = (
+/obj/machinery/flasher/cell2,
+/turf/closed/wall/mainship/research/containment/wall/north,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "tRf" = (
 /obj/machinery/door/airlock/mainship/generic{
 	name = "\improper Synth Quarters"
@@ -25027,6 +24938,11 @@
 	dir = 4
 	},
 /area/mainship/groundhq/ntf/shipboard/brig)
+"tWP" = (
+/obj/effect/landmark/start/job/prisoner,
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/prison,
+/area/mainship/groundhq/ntf/shipboard/brig_cells)
 "tXd" = (
 /turf/open/floor/prison,
 /area/mainship/groundhq/ntf/shipboard/brig_cells)
@@ -25124,9 +25040,7 @@
 "uax" = (
 /obj/machinery/gibber/apc,
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "uaM" = (
 /obj/structure/catwalk,
 /mob/living/simple_animal/parrot,
@@ -25151,9 +25065,7 @@
 /obj/structure/window/framed/mainship/white,
 /obj/machinery/door/firedoor/mainship,
 /turf/open/floor/plating,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "udK" = (
 /obj/structure/largecrate/supply/supplies/mre,
 /turf/open/floor/mainship/cargo,
@@ -25280,9 +25192,7 @@
 "uiu" = (
 /obj/item/reagent_containers/spray/cleaner,
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "uiM" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/plating,
@@ -25349,9 +25259,7 @@
 	dir = 1;
 	icon_state = "carpetside"
 	},
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "ukU" = (
 /obj/structure/disposalpipe/segment/corner,
 /obj/structure/cable,
@@ -25363,6 +25271,17 @@
 	},
 /turf/open/floor/urban/wood/blackwood,
 /area/mainship/groundhq/ntf/crimsonveil)
+"umd" = (
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/machinery/cic_maptable/drawable,
+/turf/open/floor/urban/wood,
+/area/sulaco/command{
+	name = "Captain's Room";
+	outside = 0
+	})
 "umR" = (
 /obj/structure/cable,
 /obj/machinery/light/small,
@@ -25437,6 +25356,27 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1,
 /turf/open/floor/mainship/floor,
 /area/mainship/living/pilotbunks)
+"uqv" = (
+/obj/structure/cable,
+/obj/effect/ai_node,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 8
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
+"ure" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 4
+	},
+/obj/effect/map_spawner/hypersleep/sec,
+/turf/open/floor/prison/darkyellow{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/shipboard/brig_cells)
 "urx" = (
 /turf/open/floor/mainship/mono,
 /area/outpost/cargo{
@@ -25582,6 +25522,14 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/floor,
 /area/mainship/groundhq/ntf/shipboard/brig)
+"uwz" = (
+/obj/item/tank/anesthetic,
+/obj/item/clothing/mask/breath/medical,
+/obj/machinery/optable/stasis,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "uwF" = (
 /obj/structure/ship_ammo/cas/minirocket/illumination,
 /turf/open/floor/mainship/cargo,
@@ -25616,11 +25564,13 @@
 /turf/closed/wall/mainship,
 /area/mainship/hull/upper_hull)
 "uxD" = (
-/obj/effect/soundplayer,
-/turf/closed/wall/mainship,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
+/obj/structure/prop/mainship/railing{
+	dir = 4
+	},
+/obj/structure/flora/ausbushes/lavendergrass,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
 	})
 "uxE" = (
 /obj/machinery/vending/cola,
@@ -25662,17 +25612,12 @@
 /area/mainship/hull/upper_hull)
 "uzU" = (
 /obj/structure/cable,
-/obj/structure/bed/chair/stasis/med{
-	anchored = 1
-	},
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "uzZ" = (
 /obj/machinery/vending/MarineMed,
 /turf/open/floor/mainship/sterile/corner,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "uAb" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 6
@@ -25722,9 +25667,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "uBk" = (
 /obj/machinery/door_control/mainship/checkpoint{
 	id = "Lowershiplockdown";
@@ -25795,9 +25738,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "uEW" = (
 /obj/machinery/light{
 	dir = 1
@@ -25806,19 +25747,13 @@
 /turf/open/floor/tile/barber,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "uGP" = (
-/obj/structure/safe,
-/obj/item/clothing/mask/cigarette/cigar/havana,
-/obj/item/clothing/mask/cigarette/cigar/havana,
-/obj/item/clothing/mask/cigarette/cigar/havana,
-/obj/item/clothing/mask/cigarette/cigar/havana,
-/obj/item/clothing/mask/cigarette/cigar/havana,
-/obj/item/clothing/mask/cigarette/cigar/havana,
-/obj/item/moneybag,
-/obj/item/weapon/sword/captain,
-/turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
+/obj/structure/prop/mainship/railing{
+	dir = 4
+	},
+/obj/structure/flora/ausbushes/brflowers,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
 	})
 "uGX" = (
 /obj/machinery/vending/cola,
@@ -25964,9 +25899,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "uMA" = (
 /obj/machinery/vending/MarineMed/Blood,
 /turf/open/floor/mainship/sterile/side,
@@ -25983,6 +25916,13 @@
 	},
 /turf/open/floor/plating,
 /area/mainship/hallways/hangar)
+"uNI" = (
+/turf/open/floor/mainship/research/containment/floor2{
+	dir = 4
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "uNX" = (
 /obj/structure/lattice,
 /turf/closed/shuttle/ert{
@@ -26302,6 +26242,13 @@
 	},
 /turf/open/floor/urban/wood/blackwood,
 /area/mainship/groundhq/ntf/crimsonveil)
+"vas" = (
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 4
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "vaS" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -26353,9 +26300,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "vcI" = (
 /obj/structure/rack,
 /obj/item/reagent_containers/cup/glass/bottle/wine,
@@ -26416,9 +26361,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 6
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "vgl" = (
 /obj/machinery/power/apc/mainship,
 /obj/structure/cable,
@@ -26473,24 +26416,24 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/hull/upper_hull)
 "viR" = (
-/obj/structure/table/wood/fancy,
-/obj/item/reagent_containers/cup/glass/bottle/champagne{
-	pixel_y = 9;
-	pixel_x = -4
-	},
-/obj/effect/turf_decal/siding/thinplating/dark{
+/obj/structure/cable,
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/purple/side{
 	dir = 8
 	},
-/obj/item/tool/kitchen/utensil/fork{
-	pixel_x = 8
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "viV" = (
 /obj/structure/bed,
 /obj/item/bedsheet/hos,
 /turf/open/floor/mainship/black/full,
 /area/mainship/groundhq/ntf/shipboard/brig)
+"vjo" = (
+/turf/closed/wall/mainship/research/containment/wall/connect_e2,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "vjs" = (
 /obj/effect/turf_decal/warning_stripes/thick{
 	dir = 9
@@ -26513,9 +26456,7 @@
 "vjQ" = (
 /obj/effect/spawner/random/misc/structure/flavorvending/coffeeweighted,
 /turf/open/floor/mainship/sterile,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "vjR" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 1
@@ -26597,15 +26538,6 @@
 /obj/effect/ai_node,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
-"vmy" = (
-/obj/structure/cable,
-/obj/effect/ai_node,
-/turf/open/floor/mainship/sterile/purple/side{
-	dir = 4
-	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "vnw" = (
 /obj/effect/ai_node,
 /obj/machinery/holopad,
@@ -26673,6 +26605,12 @@
 /obj/structure/cable,
 /turf/open/space/basic,
 /area/space)
+"vpO" = (
+/obj/item/clothing/under/sexymime,
+/obj/structure/rack,
+/obj/effect/map_spawner/maid,
+/turf/open/floor/prison/darkred/full,
+/area/mainship/groundhq/ntf/crimsonveil)
 "vpR" = (
 /obj/effect/landmark/start/job/fieldcommander,
 /obj/machinery/light,
@@ -26831,9 +26769,7 @@
 "vvN" = (
 /obj/docking_port/stationary/marine_dropship/crash_target,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "vvU" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -27121,7 +27057,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 8
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "vLz" = (
 /obj/structure/table/mainship,
 /obj/item/fuel_cell/full,
@@ -27148,23 +27084,6 @@
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/living/tankerbunks)
-"vNz" = (
-/obj/structure/curtain/open/temple,
-/obj/machinery/door/airlock/mainship/medical/glass/NM_CEO{
-	dir = 1
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
-"vNB" = (
-/obj/machinery/camera/autoname/mainship{
-	dir = 8
-	},
-/turf/open/floor/mainship/research/containment/floor2{
-	dir = 4
-	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "vOb" = (
 /obj/item/reagent_containers/food/snacks/grown/poppy,
 /turf/open/floor/mainship/mono,
@@ -27176,6 +27095,14 @@
 /obj/structure/ship_ammo/cas/minirocket/illumination,
 /turf/open/floor/plating,
 /area/mainship/hallways/hangar)
+"vPB" = (
+/obj/structure/cable,
+/obj/effect/ai_node,
+/obj/effect/map_spawner/hypersleep/engi{
+	spawn_anchored = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/upper_engine_monitoring)
 "vPH" = (
 /obj/machinery/landinglight/cas{
 	dir = 1
@@ -27233,9 +27160,7 @@
 /area/mainship/groundhq/ntf/hallways/gardens)
 "vSy" = (
 /turf/open/floor/wood,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "vSB" = (
 /turf/open/floor/plating/ground/dirt,
 /area/mainship/groundhq/ntf/hallways/gardens)
@@ -27291,12 +27216,6 @@
 	},
 /turf/open/floor/wood,
 /area/mainship/hallways/dorm3)
-"vVP" = (
-/obj/structure/table/mainship/nometal,
-/obj/effect/spawner/random/food_or_drink/bread,
-/obj/item/clothing/mask/facehugger/latching/friendly,
-/turf/open/floor/mainship,
-/area/mainship/living/cafeteria_starboard)
 "vWu" = (
 /obj/structure/reagent_dispensers/fueltank/barrel,
 /turf/open/floor/mainship/cargo,
@@ -27360,6 +27279,17 @@
 	},
 /turf/open/floor/mainship,
 /area/mainship/groundhq/ntf/engineering/ce_room)
+"way" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 1
+	},
+/obj/effect/map_spawner/hypersleep/pilot{
+	spawn_anchored = 1
+	},
+/turf/open/floor/mainship/white{
+	dir = 6
+	},
+/area/mainship/living/pilotbunks)
 "waQ" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder,
@@ -27389,6 +27319,13 @@
 "wcR" = (
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/groundhq/ntf/engineering/lower_engineering)
+"wdk" = (
+/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/ausbushes/stalkybush,
+/turf/open/floor/grass,
+/area/mainship/hallways/bow_hallway{
+	name = "Ship Floor 1 Hallways"
+	})
 "wei" = (
 /obj/machinery/computer/camera_advanced/overwatch/military/alpha,
 /turf/open/floor/mainship/red{
@@ -27474,9 +27411,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "wfY" = (
 /obj/machinery/light/small{
 	dir = 1
@@ -27501,18 +27436,10 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "wgC" = (
 /turf/open/floor/mainship_hull,
 /area/mainship/hull/upper_hull)
-"wgF" = (
-/obj/machinery/researchcomp,
-/turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
 "wgI" = (
 /obj/structure/window/framed/mainship/requisitions,
 /obj/machinery/door/poddoor/shutters/mainship/req/ro{
@@ -27591,10 +27518,7 @@
 /turf/open/ground/coast/corner,
 /area/mainship/groundhq/ntf/hallways/gardens)
 "wje" = (
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 10
-	},
-/turf/open/floor/wood/darker,
+/turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/lower_medical)
 "wjC" = (
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
@@ -27695,6 +27619,9 @@
 "wmy" = (
 /obj/machinery/recharger,
 /obj/structure/table/urban/shiny_black,
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
@@ -27733,9 +27660,7 @@
 /obj/item/assembly/timer,
 /obj/item/assembly/timer,
 /turf/open/floor/mainship/sterile/side,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "wmN" = (
 /obj/machinery/atmospherics/components/binary/valve/digital/on{
 	dir = 4
@@ -27773,13 +27698,11 @@
 	outside = 1
 	})
 "wnH" = (
-/obj/machinery/door/poddoor/shutters/mainship{
-	name = "\improper Privacy Shutters";
-	dir = 2;
-	id = "corpsec_commander"
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
 	},
-/obj/structure/window/framed/mainship/requisitions,
-/turf/open/floor/plating,
+/turf/open/floor/urban/wood,
 /area/sulaco/command{
 	name = "Captain's Room";
 	outside = 0
@@ -27925,9 +27848,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "wxw" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 9
@@ -27966,6 +27887,17 @@
 /area/mainship/medical/upper_medical{
 	name = "Shipside Medbay"
 	})
+"wyW" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 1
+	},
+/obj/effect/map_spawner/hypersleep/pilot{
+	spawn_anchored = 1
+	},
+/turf/open/floor/mainship/white{
+	dir = 6
+	},
+/area/mainship/living/tankerbunks)
 "wyY" = (
 /obj/structure/stairs{
 	dir = 4
@@ -28049,9 +27981,7 @@
 /obj/machinery/light/mainship,
 /obj/machinery/bot/cleanbot,
 /turf/open/floor/mainship/sterile/side,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "wCP" = (
 /obj/machinery/vending/nanomed{
 	dir = 4
@@ -28138,17 +28068,6 @@
 /area/outpost/cargo{
 	outside = 1
 	})
-"wIw" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
-/obj/effect/turf_decal/siding/thinplating/dark/corner{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/thinplating/dark/corner{
-	dir = 1
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
 "wIy" = (
 /obj/item/weapon/gun/sentry/big_sentry/premade,
 /obj/structure/barricade/solid/plasteel{
@@ -28305,17 +28224,10 @@
 	},
 /area/mainship/squads/general)
 "wMI" = (
-/obj/structure/closet/secure_closet/captain,
-/obj/item/disk/nuclear/red,
-/obj/item/armor_module/module/valkyrie_autodoc,
-/obj/item/clothing/under/redpyjamas{
-	pixel_y = 5
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
 	},
-/obj/item/whistle,
-/obj/item/weapon/gun/revolver/standard_magnum/fancy/gold,
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-38"
-	},
+/turf/open/floor/urban/wood,
 /area/sulaco/command{
 	name = "Captain's Room";
 	outside = 0
@@ -28398,13 +28310,6 @@
 /obj/structure/table/mainship,
 /turf/open/floor/wood,
 /area/mainship/hallways/dorm1)
-"wPM" = (
-/turf/open/floor/carpet/royalblack{
-	icon_state = "carpet_royalblack-157"
-	},
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
-	})
 "wPX" = (
 /obj/machinery/space_heater{
 	pixel_y = 12
@@ -28564,6 +28469,14 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
+	})
+"wWo" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/purple/corner{
+	dir = 8
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "wWu" = (
 /obj/structure/table/mainship/nometal,
@@ -28787,12 +28700,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/living/port_emb)
-"xdp" = (
-/obj/structure/bed/chair/stasis/indust,
-/turf/open/floor/mainship/green{
-	dir = 4
-	},
-/area/mainship/squads/req)
 "xea" = (
 /obj/machinery/door/airlock/multi_tile/mainship/maint,
 /obj/machinery/door/firedoor/multi_tile,
@@ -28899,9 +28806,6 @@
 /area/mainship/hallways/dorm3)
 "xiR" = (
 /obj/structure/rack,
-/obj/item/ammo_magazine/shotgun/tracker,
-/obj/item/ammo_magazine/shotgun/beanbag,
-/obj/item/ammo_magazine/shotgun/beanbag,
 /obj/item/weapon/gun/rifle/pepperball,
 /obj/item/weapon/gun/rifle/pepperball,
 /obj/item/weapon/gun/rifle/pepperball,
@@ -29043,9 +28947,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "xmr" = (
 /obj/structure/cable,
 /obj/machinery/computer/ordercomp,
@@ -29153,13 +29055,12 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "xqb" = (
-/obj/structure/bed/chair/comfy{
-	dir = 4
+/obj/machinery/rnd/production/protolathe,
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 8
 	},
-/obj/effect/landmark/start/job/nm_ceo,
-/turf/open/floor/wood/darker,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "xqo" = (
 /obj/structure/cable,
@@ -29188,19 +29089,13 @@
 	dir = 8
 	},
 /area/mainship/squads/general)
-"xrC" = (
-/obj/structure/bed/chair/stasis/dark,
-/turf/open/floor/prison/darkred/full,
-/area/mainship/groundhq/ntf/crimsonveil)
 "xrS" = (
 /obj/structure/window/framed/mainship/white,
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
 	},
 /turf/open/floor/plating,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "xsg" = (
 /obj/item/ashtray/glass{
 	pixel_x = 10;
@@ -29229,9 +29124,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 4
 	},
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "xtn" = (
 /obj/machinery/door_control/old{
 	id = "officermess";
@@ -29277,6 +29170,14 @@
 /area/mainship/hallways/port_umbilical{
 	name = "Ship Floor 2 Hallways"
 	})
+"xvd" = (
+/obj/machinery/light/mainship/small,
+/obj/structure/toilet{
+	dir = 1
+	},
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/mainship/floor,
+/area/campaign/jungle_outpost/outpost/living/bathroom)
 "xvy" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -29402,6 +29303,13 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/squares,
 /area/mainship/groundhq/ntf/shipboard/brig)
+"xyK" = (
+/obj/item/clothing/gloves/latex,
+/obj/structure/rack,
+/obj/effect/map_spawner/jockstrap,
+/obj/effect/map_spawner/bra,
+/turf/open/floor/prison/darkred/full,
+/area/mainship/groundhq/ntf/crimsonveil)
 "xzp" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -29556,9 +29464,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/mainship/medical/surgery_hallway{
-	name = "Research"
-	})
+/area/mainship/medical/lower_medical)
 "xFW" = (
 /obj/machinery/door/airlock/multi_tile/mainship/medidoor{
 	dir = 2;
@@ -29652,7 +29558,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "xIW" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 8
@@ -29913,18 +29819,29 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/clf/living/cafeteria)
 "xSY" = (
-/obj/effect/ai_node,
-/obj/structure/bed/chair{
+/obj/structure/table/mainship/nometal,
+/obj/effect/spawner/random/misc/paperbin,
+/obj/item/clipboard{
+	pixel_x = -6;
+	pixel_y = 1
+	},
+/obj/item/tool/pen,
+/obj/structure/transmitter/desk{
+	pixel_x = 6;
+	pixel_y = 6;
+	phone_category = "Medical";
+	phone_id = "Research"
+	},
+/turf/open/floor/mainship/sterile/purple/side{
 	dir = 8
 	},
-/turf/open/floor/wood/darker,
-/area/mainship/hallways/port_hallway{
-	name = "Ship Floor 2 Hallways"
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
 	})
 "xTp" = (
 /obj/effect/turf_decal/tile/transparent/blue/anticorner/contrasted,
 /turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/lower_medical)
+/area/mainship/medical/medical_science)
 "xTA" = (
 /obj/structure/table/urban/shiny_brown,
 /obj/item/megaphone,
@@ -29982,6 +29899,12 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hallways/hangar)
+"xWX" = (
+/obj/structure/cable,
+/turf/closed/wall/mainship,
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "xXf" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 8
@@ -30167,16 +30090,6 @@
 	},
 /turf/open/floor/mainship/black/full,
 /area/mainship/groundhq/ntf/shipboard/brig)
-"yfC" = (
-/obj/structure/table/urban/shiny_black,
-/obj/machinery/chem_dispenser/soda{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 4
-	},
-/turf/open/floor/wood/darker,
-/area/mainship/medical/lower_medical)
 "yfD" = (
 /obj/machinery/telecomms/bus/preset_two,
 /turf/open/floor/mainship/tcomms,
@@ -30185,6 +30098,16 @@
 /obj/machinery/vending/cigarette,
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/corporateliaison)
+"yfV" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/sterile/purple/side{
+	dir = 8
+	},
+/area/mainship/medical/surgery_hallway{
+	name = "Research"
+	})
 "ygI" = (
 /obj/machinery/self_destruct/console,
 /obj/structure/cable,
@@ -30237,19 +30160,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/hull/lower_hull)
-"yiz" = (
-/obj/structure/table/urban/shiny_black,
-/obj/structure/stripper_pole,
-/obj/item/spacecash/c1{
-	pixel_x = 5;
-	pixel_y = 8
-	},
-/obj/item/spacecash/c1{
-	pixel_x = 9;
-	pixel_y = 15
-	},
-/turf/open/floor/carpet/red,
-/area/mainship/groundhq/ntf/crimsonveil)
 "yjf" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -30315,9 +30225,7 @@
 	dir = 6;
 	icon_state = "carpetside"
 	},
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
+/area/mainship/medical/cmo_office)
 "yme" = (
 /obj/item/portable_vendor/corporate{
 	req_role = /datum/job/terragov/command/ceo;
@@ -33829,9 +33737,9 @@ jwc
 jwc
 heq
 jwc
-fwn
-fwn
-fwn
+jwc
+jwc
+jwc
 fwn
 dSF
 vQG
@@ -33948,7 +33856,7 @@ lFt
 xHV
 xHV
 xHV
-keH
+xHV
 xHV
 lFt
 cCH
@@ -34061,13 +33969,13 @@ mzg
 xHV
 cAh
 dnh
-uEl
-uEl
+uqv
+wWo
 lnS
-uEl
-uEl
+eWM
+yfV
 oSh
-uEl
+ryz
 oct
 xHV
 kjD
@@ -34179,14 +34087,14 @@ tFl
 jwc
 xHV
 hXW
-uEl
+qcW
 iiz
-wgF
-xHV
+gas
+iWD
 bYZ
+obn
+sON
 tux
-jxm
-sfA
 lCc
 xHV
 kjD
@@ -34297,12 +34205,12 @@ wpa
 wpa
 qjb
 xHV
-xHV
-feS
-xHV
-xHV
-xHV
 vFE
+fAa
+gAu
+wim
+sOz
+pyn
 fAa
 hzx
 wim
@@ -34416,13 +34324,13 @@ wpa
 iXO
 qsW
 xHV
-krS
-uEl
-iWa
-oYD
-xHV
 ygZ
 rUF
+xgW
+gNf
+rdz
+rUF
+xgW
 xgW
 gNf
 boD
@@ -34535,14 +34443,14 @@ ftl
 vvC
 hGS
 xHV
-hEy
-okK
-scr
-bQb
-xHV
-ygZ
-vzE
+tQU
+mgR
 eMw
+iDw
+rdz
+vzE
+xgW
+apA
 iDw
 boD
 xHV
@@ -34654,14 +34562,14 @@ uog
 pef
 lgT
 xHV
-bus
-obn
-iEd
-huE
-xHV
 ygZ
-gAu
-vNB
+hEy
+tfA
+pAY
+rdz
+hEy
+uNI
+uNI
 ocg
 boD
 xHV
@@ -34773,12 +34681,12 @@ oCT
 vuk
 vuk
 qOE
-sSG
-vmy
-qBV
-oav
-xHV
 uwk
+xxZ
+xxZ
+xxZ
+vjo
+xxZ
 xxZ
 xxZ
 xxZ
@@ -34891,9 +34799,9 @@ btz
 ePf
 pSz
 ePf
-rdz
-tsU
-npS
+ePf
+slL
+slL
 slL
 slL
 slL
@@ -35011,13 +34919,13 @@ ile
 oHt
 phM
 ePf
-aXE
-kjD
-slL
 scY
 jIr
 xlz
 vqC
+wMI
+wMI
+wMI
 tAw
 hch
 kNA
@@ -35130,13 +35038,13 @@ oHt
 oHt
 phM
 ePf
-kyS
-kjD
-slL
 dyR
 gTW
 hTv
 ljZ
+eSQ
+eSQ
+eSQ
 oyH
 byD
 oyy
@@ -35157,7 +35065,7 @@ jJg
 rUZ
 iCo
 sfV
-rzb
+xvd
 gkJ
 kyS
 tKP
@@ -35243,19 +35151,19 @@ aYm
 cMb
 cMb
 ePf
-kfS
-ixQ
-ixQ
+nQp
+pOA
+pOA
 oHt
 phM
-iWD
-kyS
-kjD
-slL
+ePf
 dQa
 swp
 xTA
 eSQ
+nYf
+dbb
+dNf
 oyH
 rlb
 oyt
@@ -35268,7 +35176,7 @@ rZp
 kTN
 vHr
 dZV
-iXG
+wyW
 sIF
 gkJ
 gkJ
@@ -35367,14 +35275,14 @@ oHt
 oHt
 iRH
 pOb
-iWD
-fYO
-kjD
-slL
+ePf
 chh
 pxB
-cGE
 dRN
+wnH
+umd
+cGE
+wnH
 xil
 bJO
 osi
@@ -35486,17 +35394,17 @@ cMb
 lyD
 oHt
 phM
-iWD
-kyS
-eGC
-slL
-slL
+ePf
 slL
 slL
 uTq
 slL
 slL
 slL
+slL
+slL
+fgI
+fgI
 slL
 aHt
 rZs
@@ -35606,17 +35514,17 @@ cMb
 ddE
 icG
 ePf
-kyS
-kjD
-wnH
-wMI
-rdh
-fzz
+niD
+fQE
 iGd
+eSQ
 slL
-qMb
+fzz
 kXS
 slL
+qMb
+wdk
+lnc
 aHt
 kyS
 sIF
@@ -35725,17 +35633,17 @@ cMb
 cXO
 reL
 ePf
-kyS
-kjD
-wnH
 lxq
 nTM
-eSQ
 rXp
+eSQ
 fOp
 smP
 vDu
 slL
+lMO
+tkJ
+ggv
 aHt
 kyS
 sIF
@@ -35844,17 +35752,17 @@ cMb
 ddE
 bSt
 ePf
-kyS
-kjD
-wnH
 gVq
 wmm
 vwi
-uGP
+ioM
 slL
-sPS
+iKB
 smP
 slL
+sPS
+rep
+com
 tED
 kyS
 aXE
@@ -35963,17 +35871,17 @@ cMb
 nAP
 rSe
 ePf
-bkL
 rFD
+rFD
+bkL
 slL
 slL
 slL
 slL
 slL
-slL
-slL
+uGP
 uxD
-slL
+ybJ
 aHt
 kyS
 wZr
@@ -36082,8 +35990,8 @@ lyD
 aiF
 rSe
 ePf
-hew
-kjD
+iSF
+kyS
 utK
 kyS
 kyS
@@ -36091,7 +35999,7 @@ kyS
 kyS
 kyS
 kyS
-aXE
+kyS
 kyS
 aHt
 kyS
@@ -36345,10 +36253,10 @@ kPs
 sik
 kNL
 ocM
-qCl
+jvk
 fnS
 ocM
-qCl
+jvk
 gLJ
 asD
 nqZ
@@ -36680,7 +36588,7 @@ ePf
 jKQ
 iBn
 flS
-iBn
+rdh
 hfs
 flS
 iBn
@@ -36704,7 +36612,7 @@ kWG
 clo
 ocM
 kmc
-qCl
+jvk
 ctw
 dJC
 asD
@@ -36944,7 +36852,7 @@ iYu
 bHD
 iFL
 rOw
-jvk
+hLS
 qGj
 mie
 lqb
@@ -37147,9 +37055,9 @@ aYm
 cMb
 cMb
 ePf
-kfS
-ixQ
-ixQ
+nQp
+pOA
+pOA
 oHt
 vZC
 fkb
@@ -37187,7 +37095,7 @@ aNT
 aNT
 vAd
 vYS
-qCl
+jvk
 uiT
 kyS
 juD
@@ -37535,7 +37443,7 @@ xHJ
 pVs
 kXC
 fgY
-xHV
+npS
 bpK
 iVt
 swD
@@ -37656,13 +37564,13 @@ aNT
 dJC
 xrS
 qxk
-uEl
-uEl
-uEl
+uzU
+uzU
+uzU
 elz
 xHJ
 dGg
-qCl
+jvk
 vnz
 xHJ
 kyS
@@ -37772,16 +37680,16 @@ cje
 xHJ
 xXf
 aNT
-mwg
+hgs
 xrS
 cyC
-uEl
+uzU
 qAW
-uEl
-uEl
+uzU
+uzU
 aIn
 kzk
-onh
+azG
 eAS
 xHJ
 kyS
@@ -37894,9 +37802,9 @@ poJ
 nFH
 xrS
 uMy
-uEl
+uzU
 hSC
-jxm
+wje
 gLc
 xHJ
 niN
@@ -38011,11 +37919,11 @@ lQc
 aqz
 oHh
 mRN
-xHV
+npS
 wfX
-uEl
+uzU
 akz
-odT
+sCF
 wmC
 xHJ
 adS
@@ -38130,7 +38038,7 @@ xHJ
 xHJ
 xHJ
 xHJ
-xHV
+npS
 mIO
 tlP
 jJF
@@ -38249,7 +38157,7 @@ xHJ
 kTk
 mVh
 gnJ
-xHV
+npS
 cBj
 tlP
 qAW
@@ -38368,10 +38276,10 @@ xHJ
 lcv
 tCM
 aVi
-xHV
+npS
 kMX
 xmn
-jxm
+wje
 xmn
 xtg
 xHJ
@@ -38479,20 +38387,20 @@ yhQ
 yhQ
 aya
 tZR
-xHV
+npS
 vjQ
 jZb
 lat
-xHV
+npS
 kow
 tCM
 xFN
-xHV
-xHV
+npS
+npS
 ucz
 rks
 ucz
-xHV
+npS
 xHJ
 eTc
 gSv
@@ -38598,25 +38506,25 @@ kYC
 kYC
 aya
 vtl
-xHV
+npS
 fhb
 jZb
 liC
 hNL
-jxm
-odT
+wje
+sCF
 vvN
 hNL
 vcH
 vcH
-jxm
+wje
 vcH
 tcn
 hNL
 hHH
 nXf
 ihe
-xHV
+npS
 kyS
 kjD
 mmS
@@ -38717,7 +38625,7 @@ kYC
 kYC
 aya
 tZR
-xHV
+npS
 iFm
 rdG
 sfc
@@ -38725,17 +38633,17 @@ jen
 jen
 jen
 oEs
-rmu
+rmO
+gHN
+gHN
 uzU
-uzU
-uEl
 sSW
 sSW
 sSW
 crB
 sSW
 qDK
-xHV
+npS
 kyS
 kjD
 mmS
@@ -38762,7 +38670,7 @@ uRk
 ksU
 lDb
 jVB
-xdp
+fqy
 crQ
 pUI
 vZa
@@ -38836,10 +38744,10 @@ kYC
 kYC
 aya
 tZR
-xHV
-xHV
-xHV
-xHV
+npS
+npS
+npS
+npS
 iGC
 mVu
 lji
@@ -38847,14 +38755,14 @@ ixY
 ven
 uEV
 uEV
-jxm
-xHV
-xHV
-xHV
+wje
+npS
+npS
+npS
 hOc
 oqJ
-xHV
-xHV
+npS
+npS
 kyS
 kjD
 mmS
@@ -38955,30 +38863,30 @@ kYC
 kYC
 aya
 tZR
-xHV
+npS
 sqt
 enH
-xHV
-xHV
-xHV
-xHV
+npS
+npS
+npS
+npS
 oTB
-xHV
-xHV
+npS
+npS
 bZN
 uBe
-xHV
+npS
 vSy
 krq
 vSy
 jGi
 rsG
-xHJ
+keH
 kyS
 kjD
 mmS
 wZE
-rnp
+ktB
 aBQ
 cNP
 mmS
@@ -39074,7 +38982,7 @@ kYC
 kYC
 aya
 tZR
-xHV
+npS
 sRF
 tCP
 tCP
@@ -39086,13 +38994,13 @@ tCP
 qCW
 tCP
 tCP
-xHV
+npS
 tmh
 mgJ
 vSy
 ukK
 kQo
-xHJ
+keH
 aya
 tET
 mmS
@@ -39193,7 +39101,7 @@ kYC
 kYC
 aya
 vtl
-xHV
+npS
 htb
 nTf
 gVg
@@ -39205,13 +39113,13 @@ qFC
 aDF
 uiu
 uax
-xHV
+npS
 mkz
 cEY
 fKN
 dRv
 ylS
-xHJ
+keH
 ehT
 aEA
 daX
@@ -39312,25 +39220,25 @@ kYC
 kYC
 aya
 tZR
-xHV
-xHV
-xHV
-xHV
-xHV
-xHV
-xHV
-xHV
-xHV
+npS
+npS
+npS
+npS
+npS
+npS
+npS
+npS
+npS
 wxq
-xHV
-xHV
-xHV
-xHJ
-xHJ
-xHJ
-xHJ
-xHJ
-xHJ
+npS
+npS
+npS
+keH
+keH
+keH
+keH
+keH
+keH
 bWr
 aya
 aya
@@ -45727,18 +45635,18 @@ aMa
 aMa
 aMa
 aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
+tsU
+tsU
+tsU
+tsU
+tsU
+tsU
+tsU
+tsU
+xWX
+tsU
+tsU
+tsU
 hTH
 uZs
 eeM
@@ -45846,18 +45754,18 @@ nks
 ozo
 xIU
 vJt
-sqH
+tsU
 ouh
 viR
-jCI
-wje
-sqH
-keO
-xqb
+yfV
 ryz
+eGC
+agh
+xqb
+hpp
 gQM
-gQM
-abG
+xSY
+toZ
 hTH
 hTH
 hTH
@@ -45965,18 +45873,18 @@ xTp
 bFJ
 iei
 tcR
-sqH
+tsU
 hIV
-pnc
-sCF
-jCA
-sqH
-bBU
-qcW
-fgI
+uEl
+jxm
+jxm
+jxm
+jxm
+jxm
+jxm
 cBx
-pyn
 igy
+qmy
 hTH
 bnc
 czK
@@ -46083,19 +45991,19 @@ ilm
 jMx
 fwF
 hVV
-fwF
+eUU
 kFD
-wIw
-iSz
-aGk
-lhe
-vNz
-gAe
-xSY
-fgI
-pyn
-pyn
-wPM
+tog
+uEl
+jxm
+esO
+jxm
+uwz
+jxm
+odT
+jxm
+scr
+aMp
 hTH
 qbB
 czK
@@ -46203,21 +46111,21 @@ kyk
 slM
 gdV
 gvP
-sqH
+tsU
 boI
-yfC
+tjR
 iRu
 fPY
-sqH
-dOP
+mwK
+bBU
 brC
 tzS
 lHC
 tjR
-toZ
+vas
 hTH
 hgA
-czK
+cNC
 bZr
 nWE
 hTH
@@ -46322,15 +46230,15 @@ tjv
 sqH
 sqH
 sqH
-sqH
-sqH
-sqH
-sqH
-sqH
-sqH
-cNC
-cNC
-cNC
+tsU
+tsU
+tsU
+tsU
+tsU
+tsU
+tsU
+tsU
+tsU
 gUM
 sIF
 sIF
@@ -46791,7 +46699,7 @@ pFk
 qPd
 rte
 gZb
-aBF
+lLM
 pTu
 hXu
 ljl
@@ -46910,7 +46818,7 @@ aYx
 tPq
 fBZ
 qWQ
-aBF
+lLM
 pTu
 lLi
 ljl
@@ -47029,7 +46937,7 @@ hnC
 mpj
 kbR
 mFZ
-aBF
+lLM
 sTX
 hXu
 nJz
@@ -47050,7 +46958,7 @@ sIF
 fHv
 aTZ
 lWu
-kGW
+fvu
 kGW
 jWG
 sIF
@@ -47377,7 +47285,7 @@ nwr
 vqp
 tkp
 dHm
-tkp
+qbG
 dqF
 dqF
 mRz
@@ -47496,7 +47404,7 @@ ntt
 ntt
 feR
 pUN
-ciJ
+fza
 dqF
 ifx
 qEk
@@ -48933,7 +48841,7 @@ syB
 nsp
 bHY
 aas
-aBF
+lLM
 sTX
 jSO
 gOK
@@ -49052,7 +48960,7 @@ vCU
 bDK
 nlC
 oIc
-aBF
+lLM
 pTu
 sWc
 gOK
@@ -49101,7 +49009,7 @@ ooD
 oVp
 fSC
 xNc
-cRK
+way
 aMa
 rRj
 aMa
@@ -49171,7 +49079,7 @@ imf
 iOv
 lFz
 ybi
-aBF
+lLM
 pTu
 thH
 qzZ
@@ -50040,7 +49948,7 @@ jTz
 svO
 gKN
 bsl
-vVP
+pfj
 nOt
 bwQ
 ffZ
@@ -57165,7 +57073,7 @@ lTk
 xQi
 xQi
 lTk
-kwR
+mYP
 aPj
 ncE
 wSE
@@ -57279,7 +57187,7 @@ aMa
 aMa
 iSM
 aMa
-dOG
+mZa
 lTk
 lTk
 lTk
@@ -57429,7 +57337,7 @@ ilX
 bTT
 ikg
 kQC
-wWc
+qZo
 cqi
 cqi
 cqi
@@ -57446,11 +57354,11 @@ aOn
 tXI
 jFV
 vpC
-xrC
-xrC
-cBc
+lCY
+lCY
+lbl
 izI
-izI
+aGk
 izI
 vtx
 aMa
@@ -57524,24 +57432,24 @@ ybU
 gul
 ybU
 awG
-sEE
+tWP
 tXd
 aPj
 aPj
 aPj
 aPj
 oel
-csI
-csI
+aeM
+aeM
+rVa
+nVg
+ure
+rVa
+kNk
+kNk
 rVa
 aeM
-ruN
-rVa
-kNk
-kNk
-rVa
-csI
-csI
+aeM
 oDJ
 aPj
 cqi
@@ -57562,7 +57470,7 @@ jFV
 aUk
 kwE
 aOn
-jJT
+lta
 jFV
 bcE
 mxv
@@ -57690,7 +57598,7 @@ vpC
 vpC
 hqX
 mxv
-pSS
+vpO
 aMa
 iSM
 aMa
@@ -57786,7 +57694,7 @@ bTT
 ikg
 kQC
 wJU
-qZo
+wWc
 cqi
 gJd
 qtZ
@@ -57807,9 +57715,9 @@ wlg
 aUk
 iYQ
 vpC
-esK
+oSt
 mxv
-smE
+xyK
 aMa
 iSM
 aMa
@@ -57905,7 +57813,7 @@ cqi
 cqi
 cqi
 vHt
-wWc
+qZo
 cqi
 ptU
 ifA
@@ -57915,7 +57823,7 @@ szY
 lXC
 cqi
 akc
-yiz
+rmS
 aUk
 aUk
 aUk
@@ -58262,7 +58170,7 @@ mmj
 cqi
 cqi
 fIr
-wWc
+qZo
 cqi
 txr
 hnR
@@ -58613,7 +58521,7 @@ wNd
 mmj
 iUr
 gFZ
-sPt
+rWE
 xuf
 jJZ
 mmj
@@ -59441,7 +59349,7 @@ nGx
 fPG
 aAz
 nWi
-tJA
+hxd
 hxd
 cPJ
 ltG
@@ -59590,7 +59498,7 @@ rVr
 dbT
 pPn
 gYb
-tac
+pYO
 vpC
 rSp
 rSp
@@ -59834,7 +59742,7 @@ nRr
 nRr
 loz
 dIx
-oPQ
+vPB
 dIx
 upT
 xSt
@@ -59953,7 +59861,7 @@ wXF
 qBo
 loz
 dIx
-muR
+lfF
 dIx
 upT
 xSt
@@ -60155,7 +60063,7 @@ jUb
 eoX
 mmj
 mmj
-iDo
+oYD
 dej
 mmj
 iDo
@@ -61475,7 +61383,7 @@ typ
 typ
 typ
 omI
-wWc
+qZo
 typ
 weT
 aVn
@@ -61835,7 +61743,7 @@ iIR
 ifN
 fVX
 qBo
-dZF
+qBo
 qBo
 xLo
 pij
@@ -61848,7 +61756,7 @@ qBo
 qBo
 fcB
 fcB
-dZF
+qBo
 qBo
 qBo
 qBo
@@ -62209,7 +62117,7 @@ lJI
 aMa
 jvM
 hCt
-baC
+sbw
 ikl
 hCt
 utn

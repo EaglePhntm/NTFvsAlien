@@ -106,11 +106,6 @@ CLOTHING
 	contains = list(/obj/item/clothing/glasses/night/m42_night_goggles/upp)
 	cost = 3000
 
-/datum/supply_packs/clothing/hypnogoggles
-	name = "Hypnotic goggles"
-	contains = list(/obj/item/clothing/glasses/hypno)
-	cost = 100
-
 /datum/supply_packs/clothing/insuls
 	name = "Insulated gloves"
 	notes = "For only 10 more points you can get these as part of the Electrical Maintenance crate under engineering"

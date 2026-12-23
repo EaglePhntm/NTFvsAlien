@@ -33,7 +33,6 @@
 
 	// *** Ranged Attack *** //
 	spit_delay = 1.8 SECONDS
-	spit_types = list(/datum/ammo/xeno/toxin, /datum/ammo/xeno/acid/passthrough, /datum/ammo/xeno/toxin/aphrotoxin)
 
 	minimap_icon = "xenominion"
 
@@ -44,7 +43,6 @@
 		/datum/action/ability/activable/xeno/corrosive_acid/drone,
 		/datum/action/ability/xeno_action/psychic_influence,
 		/datum/action/ability/xeno_action/create_edible_jelly,
-		/datum/action/ability/activable/xeno/impregnate,
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/devour,
 		/datum/action/ability/xeno_action/place_stew_pod,

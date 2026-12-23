@@ -49,7 +49,6 @@
 
 	// *** Ranged Attack *** //
 	spit_delay = 1.1 SECONDS
-	spit_types = list(/datum/ammo/xeno/sticky, /datum/ammo/xeno/acid/medium, /datum/ammo/xeno/toxin/aphrotoxin/upgrade3, /datum/ammo/xeno/toxin/upgrade3)
 
 	// *** Pheromones *** //
 	aura_strength = 5 //The Queen's aura is strong and stays so, and gets devastating late game. Climbs by 1 to 5
@@ -60,12 +59,10 @@
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
 		/datum/action/ability/xeno_action/psychic_radiance,
-		/datum/action/ability/activable/xeno/impregnate,
 		/datum/action/ability/activable/xeno/psydrain,
 		/datum/action/ability/activable/xeno/devour,
 		/datum/action/ability/activable/xeno/cocoon,
 		/datum/action/ability/activable/xeno/plant_weeds,
-		/datum/action/ability/xeno_action/lay_egg/advanced,
 		/datum/action/ability/activable/xeno/secrete_resin/hivelord,
 		/datum/action/ability/xeno_action/blessing_menu,
 		/datum/action/ability/activable/xeno/tail_stab,
@@ -90,7 +87,6 @@
 		/datum/action/ability/xeno_action/rally_hive,
 		/datum/action/ability/activable/xeno/command_minions,
 		/datum/action/ability/activable/psionic_interact, //Psychics for all the psykers!
-		/datum/action/ability/activable/xeno/impregnatequeen, //So the Queen doesn't want to end themselves.
 		/datum/action/ability/activable/xeno/place_pattern,
 		/datum/action/ability/xeno_action/place_jelly_pod, // So queens can make jelly exports too
 		/datum/action/ability/xeno_action/create_edible_jelly,
@@ -117,12 +113,10 @@
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
 		/datum/action/ability/xeno_action/psychic_radiance,
-		/datum/action/ability/activable/xeno/impregnate,
 		/datum/action/ability/activable/xeno/psydrain,
 		/datum/action/ability/activable/xeno/devour,
 		/datum/action/ability/activable/xeno/cocoon,
 		/datum/action/ability/activable/xeno/plant_weeds,
-		/datum/action/ability/xeno_action/lay_egg/advanced,
 		/datum/action/ability/activable/xeno/secrete_resin/hivelord,
 		/datum/action/ability/xeno_action/blessing_menu,
 		/datum/action/ability/activable/xeno/tail_stab,
@@ -147,7 +141,6 @@
 		/datum/action/ability/xeno_action/rally_hive,
 		/datum/action/ability/activable/xeno/command_minions,
 		/datum/action/ability/activable/psionic_interact, //Psychics for all the psykers!
-		/datum/action/ability/activable/xeno/impregnatequeen, //So the Queen doesn't want to end themselves.
 		/datum/action/ability/xeno_action/ready_charge/queen_charge,
 		/datum/action/ability/activable/xeno/place_pattern,
 		/datum/action/ability/xeno_action/create_edible_jelly,

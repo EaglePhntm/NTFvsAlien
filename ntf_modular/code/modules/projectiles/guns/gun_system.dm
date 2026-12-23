@@ -1,13 +1,13 @@
 /obj/item/weapon/gun/proc/bipod_check(mob/user)
 	if(user.lying_angle && !(gun_skill_category == SKILL_PISTOLS || gun_skill_category == SKILL_SMGS || gun_skill_category == SKILL_RIFLES || gun_skill_category == SKILL_POLICE))
-		var/obj/item/attachable/foldable/bipod/bipussy
+		var/obj/item/attachable/foldable/bipod/found_bipod
 		for(var/key in attachments_by_slot)
 			var/obj/item/attachment = attachments_by_slot[key]
 			if(!istype(attachment, /obj/item/attachable/foldable/bipod))
 				continue
-			bipussy = attachment
-		if(bipussy)
-			if(bipussy.folded)
+			found_bipod = attachment
+		if(found_bipod)
+			if(found_bipod.folded)
 				balloon_alert(user, "Bipod is not unfolded!")
 				to_chat(user, span_warning("The bipod is not unfolded!"))
 				return FALSE

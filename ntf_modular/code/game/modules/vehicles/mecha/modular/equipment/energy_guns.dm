@@ -1,12 +1,3 @@
-/**
- * # Mounted energy guns
- *
- * Bay-style exosuit energy weapons: an energy gun bolted to a hardpoint and run off the exosuit's
- * own cell, a little power per shot. No exosuit power means no shots. They're NTF energy mech
- * weapons underneath, so they fire NTF ammunition.
- *
- * Modular exosuits only.
- */
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted
 	name = "mounted energy gun"
 	desc = "An energy gun built to bolt onto an exosuit hardpoint and draw power from it."
@@ -22,7 +13,7 @@
 	fire_sound = 'sound/weapons/guns/fire/laser.ogg'
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND, HARDPOINT_LEFT_SHOULDER, HARDPOINT_RIGHT_SHOULDER)
 	projectile_delay = 1 SECONDS
-	energy_drain = 20
+	energy_drain = POWER_USAGE_HIGH
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
 	// Needs a modular exosuit's hardpoints and power management.
@@ -51,7 +42,6 @@
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
 	fire_mode = GUN_FIREMODE_AUTOMATIC
 	projectile_delay = 0.4 SECONDS
-	energy_drain = 12
 	muzzle_iconstate = "muzzle_flash_laser"
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/ion
@@ -62,7 +52,6 @@
 	ammotype = /datum/ammo/energy/lasgun/marine/shocking
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
 	projectile_delay = 1.5 SECONDS
-	energy_drain = 40
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter
 	name = "mounted plasma cutter"
@@ -72,4 +61,3 @@
 	ammotype = /datum/ammo/energy/plasma
 	required_software = MECH_SOFTWARE_UTILITY
 	projectile_delay = 0.8 SECONDS
-	energy_drain = 30

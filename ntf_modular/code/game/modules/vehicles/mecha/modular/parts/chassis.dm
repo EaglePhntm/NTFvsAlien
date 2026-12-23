@@ -11,7 +11,7 @@
 	has_hardpoints = list(HARDPOINT_BACK, HARDPOINT_LEFT_SHOULDER, HARDPOINT_RIGHT_SHOULDER)
 	/// Frame health. Separate from the part's own damage (max_damage): wrecking the chassis part
 	/// stops it working, breaking the frame wrecks the whole exosuit.
-	var/mech_health = 300
+	var/mech_health = 400
 	/// Frame health left when off an exosuit, or null for undamaged. 0 means broken apart: a
 	/// chassis salvaged from a wreck can't be set up again.
 	var/frame_integrity
@@ -120,7 +120,7 @@
 		return
 	var/list/missing = get_missing_parts()
 	if(length(missing))
-		to_chat(user, span_warning("[src] has no [english_list(missing)]. It'll still go up, but won't work properly until it does."))
+		to_chat(user, span_warning("Note: [src] has no [english_list(missing)]."))
 	var/turf/here = loc
 	if(!can_deploy_at(here))
 		to_chat(user, span_warning("There's no room to set [src] up here."))
@@ -129,10 +129,8 @@
 	if(!tool.use_tool(src, user, 3 SECONDS, volume = 50) || loc != here)
 		return
 	var/obj/vehicle/sealed/mecha/modular/mech = deploy_chassis(here, user.dir)
-	user.visible_message(span_notice("[user] sets up [mech]."), span_notice("You set up [mech]. Legs, arms and sensors are all optional: without legs it can't walk."))
+	user.visible_message(span_notice("[user] sets up [mech]."), span_notice("You set up the [mech]'s chassis, opening the bolts for adding components."))
 
-/// TRUE if there's room to set the chassis up on `where`: no wall, vehicle or anything solid in the
-/// way. Things on the floor (cables, pipes, catwalks...) don't matter.
 /obj/item/mech_part/chassis/proc/can_deploy_at(turf/where)
 	if(!where || where.density || (locate(/obj/vehicle) in where))
 		return FALSE
@@ -207,7 +205,7 @@
 	show_pilot = TRUE
 	pilot_coverage = 40
 	max_damage = 100
-	power_use = 0
+	power_use = POWER_USAGE_MED
 	climb_time = 0.5 SECONDS
 	width = 2
 	cockpit_side = null
@@ -229,7 +227,7 @@
 	pilot_masked_by_body = TRUE
 	visor_alpha = 140
 	max_damage = 100
-	power_use = 5
+	power_use = POWER_USAGE_LOW
 	has_hardpoints = list(HARDPOINT_BACK, HARDPOINT_LEFT_SHOULDER)
 	damage_sound = 'sound/effects/Glasshit.ogg'
 	climb_time = 1 SECONDS
@@ -251,7 +249,7 @@
 	show_pilot = TRUE
 	hides_head = TRUE
 	max_damage = 150
-	power_use = 5
+	power_use = POWER_USAGE_LOW
 	has_hardpoints = list(HARDPOINT_BACK)
 	width = 1
 	pilot_positions = list(
@@ -268,8 +266,8 @@
 	icon_state = "heavy_body"
 	hatch_descriptor = "hatch"
 	max_damage = 300
-	mech_health = 500
-	power_use = 50
+	mech_health = 600
+	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
 	has_hardpoints = list(HARDPOINT_BACK)
 	width = 3
@@ -287,8 +285,8 @@
 	icon_state = "combat_body"
 	hatch_descriptor = "canopy"
 	max_damage = 200
-	mech_health = 400
-	power_use = 40
+	mech_health = 500
+	power_use = POWER_USAGE_MED
 	climb_time = 1.5 SECONDS
 	width = 2
 	pilot_positions = list(
@@ -328,7 +326,7 @@
 	cockpit_side = null
 	max_damage = 400
 	mech_health = 900
-	power_use = 40
+	power_use = POWER_USAGE_MED
 	climb_time = 1 SECONDS
 	width = 1 // Low to the ground: hard to tip.
 	pilot_positions = list(
@@ -359,8 +357,8 @@
 	exosuit_desc_string = "a boxy, sealed chassis"
 	hatch_descriptor = "hatch"
 	max_damage = 250
-	mech_health = 600
-	power_use = 30
+	mech_health = 750 // gotta aim for the limbs
+	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
 	width = 2
 

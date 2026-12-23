@@ -389,6 +389,7 @@
 	Master.UpdateTickRate()
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_CLIENT_CONNECT, src)
 	fully_created = TRUE
+	GLOB.whitelisted_clients += src
 
 //////////////////
 //  DISCONNECT  //

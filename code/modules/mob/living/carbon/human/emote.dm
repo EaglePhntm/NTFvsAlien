@@ -341,14 +341,6 @@
 	message = "moans!"
 	emote_type = EMOTE_TYPE_AUDIBLE
 
-/* ew
-/datum/emote/living/carbon/human/moan/get_sound(mob/living/user)
-	if(user.gender == FEMALE)
-		return pick('sound/voice/sexymoan_female1.ogg', 'sound/voice/sexymoan_female2.ogg', 'sound/voice/sexymoan_female3.ogg', 'sound/voice/sexymoan_female4.ogg', 'sound/voice/sexymoan_female5.ogg', 'sound/voice/sexymoan_female6.ogg', 'sound/voice/sexymoan_female7.ogg')
-	else
-		return pick('sound/voice/sexymoan_male1.ogg', 'sound/voice/sexymoan_male2.ogg', 'sound/voice/sexymoan_male3.ogg', 'sound/voice/sexymoan_male4.ogg', 'sound/voice/sexymoan_male5.ogg')
-*/
-
 /datum/emote/living/carbon/human/laugh
 	key = "laugh"
 	key_third_person = "laughs"
@@ -534,32 +526,6 @@
 	var/image/pain = image('icons/mob/talk.dmi', user, icon_state = "pain")
 	user.add_emote_overlay(pain)
 
-
-/datum/emote/living/carbon/human/burstscream
-	key = "burstscream"
-	message = "screams in agony!"
-	emote_type = EMOTE_TYPE_AUDIBLE
-	emote_flags = EMOTE_FORCED_AUDIO
-	stat_allowed = UNCONSCIOUS
-
-
-/datum/emote/living/carbon/human/burstscream/get_sound(mob/living/carbon/human/user)
-	if(!user.species)
-		return
-	if(user.client?.prefs?.sex_pref_flags & SEXPREF_BURSTSCREAMS)
-		return
-	if(user.species.burstscreams[user.gender])
-		return user.species.burstscreams[user.gender]
-	if(user.species.burstscreams[NEUTER])
-		return user.species.burstscreams[NEUTER]
-
-
-/datum/emote/living/carbon/human/burstscream/run_emote(mob/user, params, type_override, intentional = FALSE, prefix)
-	. = ..()
-	if(!.)
-		return
-	var/image/pain = image('icons/mob/talk.dmi', user, icon_state = "pain")
-	user.add_emote_overlay(pain)
 
 /datum/emote/living/carbon/human/trick
 	key = "trick"

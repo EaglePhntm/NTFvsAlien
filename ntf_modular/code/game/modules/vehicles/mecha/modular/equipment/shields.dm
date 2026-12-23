@@ -1,21 +1,3 @@
-/*
- * Exosuit shields. Modular exosuits only.
- *
- * Ballistic shield: a thick steel plate held in a hand. Raised (one click on its hardpoint button;
- * needs power to unfold but draws none, and folds when the power goes), it stands in front of the
- * chassis and the arm holding it, against hits from the front and that arm's side. Like real armour
- * plate it doesn't soak a share of every hit: a hit that can't out-penetrate it is stopped dead,
- * one that can punches through, slowed, and carries on to the armour behind. Every hit dents it,
- * and a dented, holed plate stops less. Legs, the sensors and the other arm stick out past it.
- * Folded, it covers nothing. Needs a working arm to hold it up. Sprite from CEV-Eris (CC BY-SA 3.0).
- *
- * Energy shield: mounted on the back. While raised and powered, absorbs most incoming damage,
- * paying for it from the exosuit's cell. Collapses when the cell can't pay. Raised and lowered by
- * one click on its hardpoint button.
- */
-
-/// Runs damage that's got through the armour through the energy shield. Returns the damage left over.
-/// (The ballistic shield is a plate in front of the armour instead: see get_covering_plate().)
 /obj/vehicle/sealed/mecha/modular/proc/apply_shields(damage, damage_type, attack_dir)
 	if(damage <= 0)
 		return damage
@@ -57,11 +39,6 @@
 	set_raised(FALSE)
 	return ..()
 
-/**
- * Raises or folds the shield. Raising needs a working arm and the exosuit's power (the unfolding
- * mechanism is powered, though holding it up draws nothing); losing power folds it again.
- * Returns TRUE if it changed.
- */
 /obj/item/mecha_parts/mecha_equipment/ballistic_shield/proc/set_raised(new_raised, mob/user)
 	if(raised == new_raised)
 		return FALSE

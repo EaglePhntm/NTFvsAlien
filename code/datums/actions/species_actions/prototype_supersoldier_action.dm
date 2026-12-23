@@ -390,8 +390,8 @@ GLOBAL_LIST_INIT(stim_type_lookup, init_stims())
 
 /datum/stim/trait/hivetarget
 	name = "Alien Pheromones"
-	desc = "Enhances your body's breedability, driving xenomorphs insane."
-	cast_say = "Adjusting desirability..."
+	desc = "Alters your body's pheromone profile, marking you as a priority target for xenomorphs."
+	cast_say = "Adjusting pheromone markers..."
 	stim_uid = "hivetarget"
 	stim_flags = NONE
 	trait_type = TRAIT_HIVE_TARGET

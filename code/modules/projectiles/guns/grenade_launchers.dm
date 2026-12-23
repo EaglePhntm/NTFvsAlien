@@ -39,7 +39,6 @@ The Grenade Launchers
 		/obj/item/explosive/grenade/stick,
 		/obj/item/explosive/grenade/som,
 		/obj/item/explosive/grenade/sectoid,
-		/obj/item/explosive/grenade/creampie,
 		/obj/item/explosive/grenade/incendiary,
 		/obj/item/explosive/grenade/incendiary/som,
 		/obj/item/explosive/grenade/incendiary/molotov,
@@ -52,7 +51,6 @@ The Grenade Launchers
 		/obj/item/explosive/grenade/smokebomb/neuro/alt,
 		/obj/item/explosive/grenade/smokebomb/acid,
 		/obj/item/explosive/grenade/smokebomb/satrapine,
-		/obj/item/explosive/grenade/smokebomb/aphrotoxin,
 		/obj/item/explosive/grenade/smokebomb/sleep,
 		/obj/item/explosive/grenade/phosphorus,
 		/obj/item/explosive/grenade/phosphorus/upp,
@@ -158,14 +156,6 @@ The Grenade Launchers
 /obj/item/weapon/gun/grenade_launcher/multinade_launcher/unloaded
 	default_ammo_type = null
 
-/obj/item/weapon/gun/grenade_launcher/multinade_launcher/erp
-	name = "\improper PL-70 assault pie launcher"
-	icon_state = "t70_erp"
-	worn_icon_state = "t70_erp"
-	fire_animation = "t70_erp_fire"
-	starting_attachment_types = list(/obj/item/attachable/magnetic_harness)
-	default_ammo_type = /obj/item/explosive/grenade/creampie
-
 /obj/item/weapon/gun/grenade_launcher/underslung
 	name = "underslung grenade launcher"
 	desc = "A weapon-mounted, reloadable, two-shot grenade launcher."
@@ -202,7 +192,6 @@ The Grenade Launchers
 		/obj/item/explosive/grenade/smokebomb/antigas,
 		/obj/item/explosive/grenade/smokebomb/neuro,
 		/obj/item/explosive/grenade/smokebomb/neuro/alt,
-		/obj/item/explosive/grenade/smokebomb/aphrotoxin,
 		/obj/item/explosive/grenade/smokebomb/sleep,
 		/obj/item/explosive/grenade/smokebomb/acid,
 		/obj/item/explosive/grenade/smokebomb/satrapine,
