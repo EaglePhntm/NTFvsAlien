@@ -172,15 +172,11 @@
 	if(!leader)
 		leader = H
 		var/datum/job/J = SSjob.GetJobType(/datum/job/freelancer/leader)
-		if(!J)
-			J = SSjob.GetJobType(/datum/job/freelancer/leader)
 		H.apply_assigned_role_to_spawn(J)
 		to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are the Trauma Response Team Lead! Direct your paramedics, cover them and save lives!")]</p>")
 		return
 
 	var/datum/job/J = SSjob.GetJobType(/datum/job/freelancer/medic)
-	if(!J)
-		J = SSjob.GetJobType(/datum/job/freelancer/medic)
 	H.apply_assigned_role_to_spawn(J)
 	to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are a Trauma Response Paramedic! Treat casualties, stabilize critical patients, and keep your squad standing!")]</p>")
 
@@ -210,15 +206,11 @@
 	if(!leader)
 		leader = H
 		var/datum/job/J = SSjob.GetJobType(/datum/job/pmc/squad/leader)
-		if(!J)
-			J = SSjob.GetJobType(/datum/job/freelancer/leader)
 		H.apply_assigned_role_to_spawn(J)
 		to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are the Precision Marksman Team Leader! Designate targets, command overwatch, and eliminate high-value threats.")]</p>")
 		return
 
 	var/datum/job/J = SSjob.GetJobType(/datum/job/pmc/squad/sniper)
-	if(!J)
-		J = SSjob.GetJobType(/datum/job/freelancer/medic)
 	H.apply_assigned_role_to_spawn(J)
 	to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are a Precision Sniper! Provide long-range fire support and neutralize key targets from afar.")]</p>")
 
@@ -249,23 +241,17 @@
 	if(!leader)
 		leader = H
 		var/datum/job/J = SSjob.GetJobType(/datum/job/special_forces/leader)
-		if(!J)
-			J = SSjob.GetJobType(/datum/job/freelancer/leader)
 		H.apply_assigned_role_to_spawn(J)
 		to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are the Recon Fireteam Leader! Lead your squad in scouting, breaching, and tactical assault.")]</p>")
 		return
 
 	if(max_specialists > 0)
 		var/datum/job/J = SSjob.GetJobType(/datum/job/special_forces/drone_operator)
-		if(!J)
-			J = SSjob.GetJobType(/datum/job/freelancer/specialist)
 		H.apply_assigned_role_to_spawn(J)
 		to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are the Recon Specialist! Provide drone recon and heavy breach support.")]</p>")
 		max_specialists--
 		return
 
 	var/datum/job/J = SSjob.GetJobType(/datum/job/special_forces/breacher)
-	if(!J)
-		J = SSjob.GetJobType(/datum/job/freelancer/standard)
 	H.apply_assigned_role_to_spawn(J)
 	to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are a Recon Operative! Clear rooms, eliminate hostile forces, and secure objectives.")]</p>")
