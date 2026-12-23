@@ -28,7 +28,6 @@
 	new_skills.large_vehicle = large_vehicle
 	new_skills.mech = mech
 	new_skills.stamina = stamina
-	new_skills.sex = sex
 	return new_skills
 
 /obj/structure/bed/chair/kn/neural_station
@@ -134,9 +133,8 @@
 		return FALSE
 	if(current_occupant.handcuffed)
 		return FALSE
-	var/obj/item/restraints/handcuffs/milker/cuffs = new(current_occupant)
+	var/obj/item/restraints/handcuffs/cuffs = new(current_occupant)
 	current_occupant.equip_to_slot_if_possible(cuffs, SLOT_HANDCUFFED, 1, 0, 1, 1)
-	cuffs.parent_chair = WEAKREF(src)
 	current_occupant.update_abstract_handcuffed()
 
 /obj/structure/bed/chair/kn/neural_station/post_unbuckle_mob(mob/living/affected_mob)
@@ -208,7 +206,7 @@
 		"unarmed","melee_weapons","combat","pistols","shotguns",
 		"rifles","smgs","heavy_weapons","smartgun","engineer",
 		"construction","leadership","medical","surgery","pilot",
-		"police","powerloader","large_vehicle","mech","stamina","sex","chemistry")
+		"police","powerloader","large_vehicle","mech","stamina","chemistry")
 	var/list/old_values = list()
 	for(var/skill in skill_names)
 		old_values[skill] = target.skills.vars[skill]
@@ -263,7 +261,7 @@
 		"unarmed","melee_weapons","combat","pistols","shotguns",
 		"rifles","smgs","heavy_weapons","smartgun","engineer",
 		"construction","leadership","medical","surgery","pilot",
-		"police","powerloader","large_vehicle","mech","stamina","sex","chemistry")
+		"police","powerloader","large_vehicle","mech","stamina","chemistry")
 	for(var/skill in skill_names)
 		var/base_value = target_base.vars[skill]
 		var/disk_value = disk_skills.vars[skill]
@@ -366,7 +364,7 @@
 		"unarmed","melee_weapons","combat","pistols","shotguns",
 		"rifles","smgs","heavy_weapons","smartgun","engineer",
 		"construction","leadership","medical","surgery","pilot",
-		"police","powerloader","large_vehicle","mech","stamina","sex","chemistry")
+		"police","powerloader","large_vehicle","mech","stamina","chemistry")
 	for(var/skill in skill_names)
 		pre_extraction_skills[skill] = current_skills.vars[skill]
 		if(current_skills.vars[skill] > 0)
@@ -513,7 +511,7 @@
 			"unarmed","melee_weapons","combat","pistols","shotguns",
 			"rifles","smgs","heavy_weapons","smartgun","engineer",
 			"construction","leadership","medical","surgery","pilot",
-			"police","powerloader","large_vehicle","mech","stamina","sex","chemistry")
+			"police","powerloader","large_vehicle","mech","stamina","chemistry")
 		for(var/skill in skill_names)
 			var/base_value = target.base_skills.vars[skill]
 			var/current_value = target.skills.vars[skill]

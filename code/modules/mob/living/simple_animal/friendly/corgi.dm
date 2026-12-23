@@ -117,7 +117,6 @@
 
 /mob/living/simple_animal/corgi/puppy/Initialize(mapload)
 	. = ..()
-	QDEL_NULL(sexcon)
 
 
 /mob/living/simple_animal/corgi/puppy/mrwiggles

@@ -147,11 +147,6 @@ GLOBAL_VAR(common_report) //Contains common part of roundend report
 	for(var/faction in human_factions)
 		stat_list[faction] = new /datum/faction_stats(faction)
 
-	if(max_larva_preg_at_once)
-		GLOB.max_larva_count_per_mob = max_larva_preg_at_once
-	else
-		GLOB.max_larva_count_per_mob = MAX_LARVA_PREGNANCIES
-
 	return TRUE
 
 ///Sets up the gamemode
@@ -518,13 +513,6 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 		parts += "[GLOB.round_statistics.biomass_from_cocoons] biomass was obtained from [GLOB.round_statistics.cocoons] cocoons, for an average of [GLOB.round_statistics.biomass_from_cocoons/GLOB.round_statistics.cocoons] points per cocoon."
 	if(GLOB.round_statistics.biomass_from_psydrains)
 		parts += "[GLOB.round_statistics.biomass_from_psydrains] biomass was obtained from [GLOB.round_statistics.psydrains] psydrains, for an average of [GLOB.round_statistics.biomass_from_psydrains/GLOB.round_statistics.psydrains] points per psydrain."
-	if(GLOB.round_statistics.monkey_orgasms)
-		parts += "[GLOB.round_statistics.monkey_orgasms] orgasms were experienced by monkies"
-	if(GLOB.round_statistics.human_orgasms)
-		parts += "[GLOB.round_statistics.human_orgasms] orgasms were experienced by humans"
-	if(GLOB.round_statistics.xeno_orgasms)
-		parts += "[GLOB.round_statistics.xeno_orgasms] orgasms were experienced by xenos"
-
 	if(GLOB.round_statistics.grenades_thrown)
 		parts += "[GLOB.round_statistics.grenades_thrown] total grenades exploded."
 	else
@@ -650,8 +638,6 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 		parts += "[GLOB.round_statistics.boiler_acid_smokes] number of times Boilers spat out a glob of acid."
 	if(GLOB.round_statistics.boiler_neuro_smokes)
 		parts += "[GLOB.round_statistics.boiler_neuro_smokes] number of times Boilers spat out a glob of neurotoxin."
-	if(GLOB.round_statistics.boiler_aphro_smokes)
-		parts += "[GLOB.round_statistics.boiler_aphro_smokes] number of times Boilers spat out a glob of aphrotoxin."
 	if(GLOB.round_statistics.psy_crushes)
 		parts += "[GLOB.round_statistics.psy_crushes] number of times Warlocks used psychic crush."
 	if(GLOB.round_statistics.psy_blasts)
@@ -794,9 +780,9 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 				if(isxenohivemind(X))
 					continue
 
-			num_humans += XENO_MARINE_RATIO
-			if (is_mainship_level(z))
-				num_humans_ship += XENO_MARINE_RATIO
+				num_humans += XENO_MARINE_RATIO
+				if (is_mainship_level(z))
+					num_humans_ship += XENO_MARINE_RATIO
 
 	return list(num_humans, num_xenos, num_humans_ship)
 

@@ -26,13 +26,9 @@
 	var/groundside_time_total = 0
 	var/points_from_intel = 0
 	var/points_from_ambrosia = 0
-	var/monkey_orgasms = 0
-	var/human_orgasms = 0
-	var/xeno_orgasms = 0
 	var/intel_max_chain = 0
 	var/intel_chain_sold_for_list = list()
 	var/intel_chain_sold_by_list = list()
-	var/boiler_aphro_smokes = 0
 	var/portable_stats_by_sheet_name = list()
 	var/geothermal_output_ground = 0
 	var/smes_input_ground = 0

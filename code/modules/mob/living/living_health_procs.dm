@@ -274,8 +274,6 @@
 	setBrainLoss(0)
 	remove_all_status_effect()
 	extinguish_mob()
-	if(admin_revive)
-		sexcon?.set_arousal(0)
 
 	// shut down ongoing problems
 	bodytemperature = get_standard_bodytemperature()

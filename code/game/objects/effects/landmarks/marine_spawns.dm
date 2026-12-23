@@ -112,7 +112,6 @@
 
 /obj/effect/landmark/start/job/squadslut
 	icon_state = "PFC"
-	job = /datum/job/terragov/squad/slut
 
 /obj/effect/landmark/start/job/squadengineer
 	icon_state = "Eng"
@@ -227,7 +226,6 @@
 
 /obj/effect/landmark/start/job/clf/breeder
 	icon_state = "Shaft Miner"
-	job = /datum/job/clf/breeder
 
 /obj/effect/landmark/start/job/prisoner
 	icon_state = "Shaft Miner"

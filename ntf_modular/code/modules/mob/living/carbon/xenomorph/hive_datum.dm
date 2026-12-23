@@ -138,7 +138,7 @@
 
 /mob/living/proc/transfer_to_hive(_hivenumber)
 	hivenumber = _hivenumber
-	faction = GLOB.hives_to_factions[_hivenumber]
+	faction = GLOB.hives_to_factions[_hivenumber] || faction //zombies are not a real hive, so they keep the faction they already have
 
 /mob/living/carbon/xenomorph/finish_evolve(new_mob_type)
 	. = ..()

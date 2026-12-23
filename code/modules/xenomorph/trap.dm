@@ -48,8 +48,6 @@
 			icon_state = "traphugger"
 		if(TRAP_SMOKE_NEURO)
 			icon_state = "trapneurogas"
-		if(TRAP_SMOKE_APHRO)
-			icon_state = "trapaphrogas"
 		if(TRAP_SMOKE_ACID)
 			icon_state = "trapacidgas"
 		if(TRAP_ACID_WEAK)
@@ -88,8 +86,6 @@
 			. += hugger_amount == 1 ? "There's a little one inside." : "There's [hugger_amount] little ones inside."
 		if(TRAP_SMOKE_NEURO)
 			. += "There's pressurized neurotoxin inside."
-		if(TRAP_SMOKE_APHRO)
-			. += "There's pressurized aphrotoxin inside."
 		if(TRAP_SMOKE_ACID)
 			. += "There's pressurized acid gas inside."
 		if(TRAP_ACID_WEAK)
@@ -136,7 +132,7 @@
 			if(!could_be_hugged)
 				return
 			drop_huggers()
-		if(TRAP_SMOKE_NEURO, TRAP_SMOKE_APHRO, TRAP_SMOKE_ACID)
+		if(TRAP_SMOKE_NEURO, TRAP_SMOKE_ACID)
 			smoke.start()
 		if(TRAP_ACID_WEAK)
 			for(var/turf/acided AS in RANGE_TURFS(1, src))

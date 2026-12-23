@@ -81,10 +81,6 @@
 	desc = "They don't hide much of anything..."
 	icon_state = "panties_fishnet"
 
-/obj/item/clothing/underwear/briefs/panties/kinky
-	name = "kinky panties"
-	icon_state = "panties_kinky"
-
 /obj/item/clothing/underwear/briefs/panties/neko
 	name = "neko panties"
 	desc = "Favored by cat \"girls\"."

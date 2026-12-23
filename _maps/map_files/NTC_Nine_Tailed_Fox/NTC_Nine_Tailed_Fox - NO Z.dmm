@@ -516,9 +516,6 @@
 /area/mainship/medical/operating_room_four)
 "aBQ" = (
 /obj/structure/closet/cabinet,
-/obj/item/clothing/shoes/marine/sneakingboots,
-/obj/item/clothing/under/marine/spec_operative,
-/obj/item/clothing/under/spec_operative/tback,
 /turf/open/floor/carpet/side{
 	dir = 4
 	},
@@ -4874,18 +4871,6 @@
 	},
 /turf/open/floor/engine,
 /area/mainship/engineering/port_atmos)
-"euU" = (
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
-	dir = 4
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hallways/bow_hallway{
-	name = "Ship Floor 1 Hallways"
-	})
 "euW" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass{
 	dir = 1;
@@ -4895,6 +4880,14 @@
 	dir = 9
 	},
 /area/mainship/squads/specialist)
+"evf" = (
+/obj/structure/bed,
+/obj/item/bedsheet/red,
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/carpet/side{
+	dir = 4
+	},
+/area/mainship/ntf/fcroom)
 "ewq" = (
 /obj/item/radio/intercom/general{
 	dir = 8
@@ -6011,10 +6004,6 @@
 /area/mainship/groundhq/ntf/shipboard/chief_mp_office{
 	name = "CC Office"
 	})
-"fxF" = (
-/obj/structure/cable,
-/turf/open/floor/mainship/black,
-/area/mainship/squads/general)
 "fyn" = (
 /obj/machinery/light{
 	dir = 8
@@ -8249,6 +8238,14 @@
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
 	})
+"huR" = (
+/obj/machinery/light/mainship/small,
+/obj/structure/toilet{
+	dir = 1
+	},
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/mainship/floor,
+/area/campaign/jungle_outpost/outpost/living/bathroom)
 "hvs" = (
 /obj/machinery/light{
 	dir = 1
@@ -10334,6 +10331,10 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/command/cic)
+"juZ" = (
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/prison/kitchen,
+/area/mainship/living/officer_study)
 "jve" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 1
@@ -11919,16 +11920,6 @@
 	dir = 8
 	},
 /area/mainship/medical/operating_room_one)
-"kPB" = (
-/obj/machinery/door/airlock/mainship/command/cic{
-	name = "\improper Dolls Dorms"
-	},
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
-	},
-/turf/open/floor/mainship/floor,
-/area/mainship/living/officer_study)
 "kPG" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -12068,6 +12059,12 @@
 /turf/open/floor/wood,
 /area/mainship/medical/surgery_hallway{
 	name = "Research"
+	})
+"kTC" = (
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/medical/upper_medical{
+	name = "Shipside Medbay"
 	})
 "kTD" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -12831,12 +12828,6 @@
 /area/mainship/medical/upper_medical{
 	name = "Shipside Medbay"
 	})
-"lzd" = (
-/obj/structure/cable,
-/turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
 "lAK" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 1
@@ -12955,14 +12946,6 @@
 /obj/machinery/computer/cryopod,
 /turf/open/floor/mainship/mono,
 /area/mainship/living/cryo_cells)
-"lGg" = (
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
-	},
-/obj/item/paper/crumpled,
-/turf/open/floor/wood,
-/area/mainship/living/officer_study)
 "lGo" = (
 /obj/machinery/computer/body_scanconsole,
 /turf/open/floor/mainship/sterile/side{
@@ -14161,16 +14144,6 @@
 /area/mainship/hallways/aft_hallway{
 	name = "Ship Floor 3 Hallways"
 	})
-"mIw" = (
-/obj/machinery/light/mainship,
-/obj/effect/decal/cleanable/blood/drip{
-	basecolor = "#ffffff";
-	name = "drips of cum";
-	desc = "Some small drips of cum."
-	},
-/obj/item/paper,
-/turf/open/floor/wood,
-/area/mainship/living/officer_study)
 "mIH" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/cable,
@@ -14784,6 +14757,13 @@
 	dir = 1
 	},
 /area/mainship/medical/operating_room_four)
+"nrI" = (
+/obj/machinery/door/airlock/mainship/command/cic{
+	name = "\improper Dolls Dorms"
+	},
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/mainship/floor,
+/area/mainship/living/officer_study)
 "nsp" = (
 /obj/effect/landmark/start/job/chiefshipengineer,
 /turf/open/floor/mainship/mono,
@@ -15458,13 +15438,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/mainship/squads/specialist)
-"nZy" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hallways/aft_hallway{
-	name = "Ship Floor 3 Hallways"
-	})
 "oap" = (
 /obj/structure/window/reinforced/extratoughened{
 	dir = 8
@@ -15747,15 +15720,6 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/mainship/hull/upper_hull)
-"onh" = (
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
-	},
-/turf/open/floor/mainship/sterile/dark,
-/area/mainship/medical/upper_medical{
-	name = "Shipside Medbay"
-	})
 "onr" = (
 /obj/machinery/door/airlock/mainship/generic/pilot/bunk{
 	dir = 8
@@ -16937,6 +16901,12 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
+"psP" = (
+/obj/machinery/light/mainship,
+/obj/effect/map_spawner/drip_human_fluid,
+/obj/item/paper,
+/turf/open/floor/wood,
+/area/mainship/living/officer_study)
 "psS" = (
 /obj/structure/filingcabinet,
 /turf/open/floor/wood,
@@ -17257,6 +17227,11 @@
 	},
 /turf/open/floor/wood,
 /area/mainship/ntf/fcroom)
+"pPZ" = (
+/obj/effect/map_spawner/human_fluid,
+/obj/item/paper/crumpled,
+/turf/open/floor/wood,
+/area/mainship/living/officer_study)
 "pQl" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner{
@@ -17950,13 +17925,6 @@
 /area/outpost/cargo{
 	outside = 1
 	})
-"quQ" = (
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
-	},
-/turf/open/floor/prison/kitchen,
-/area/mainship/living/officer_study)
 "qvc" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -18856,24 +18824,6 @@
 	outside = 0;
 	name = "CEO Office"
 	})
-"rmu" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
-	dir = 4
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hull/lower_hull)
-"rnp" = (
-/obj/structure/bed,
-/obj/item/bedsheet/red,
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
-	},
-/turf/open/floor/carpet/side{
-	dir = 4
-	},
-/area/mainship/ntf/fcroom)
 "rnH" = (
 /obj/machinery/light/floor,
 /turf/open/floor/mainship/mono,
@@ -19081,17 +19031,6 @@
 /obj/structure/closet/cabinet,
 /turf/open/floor/mainship,
 /area/mainship/groundhq/ntf/engineering/ce_room)
-"rzb" = (
-/obj/machinery/light/mainship/small,
-/obj/structure/toilet{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/blood{
-	basecolor = "#ffffff";
-	name = "cum"
-	},
-/turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
 "rzr" = (
 /obj/machinery/door_control/mainship{
 	id = "tankdoors";
@@ -19418,13 +19357,6 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/mainship/command/self_destruct)
-"rRj" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
-	dir = 4
-	},
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hull/upper_hull)
 "rRI" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/mono,
@@ -22091,12 +22023,6 @@
 	},
 /turf/open/floor/freezer,
 /area/mainship/living/cafeteria_starboard)
-"usu" = (
-/obj/structure/cable,
-/turf/open/floor/mainship/black{
-	dir = 8
-	},
-/area/mainship/squads/general)
 "usA" = (
 /obj/machinery/door/airlock/mainship/generic{
 	name = "\improper Bathroom"
@@ -24120,11 +24046,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
-"wnb" = (
-/obj/structure/cable,
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hull/upper_hull)
 "wnh" = (
 /turf/open/floor/wood,
 /area/mainship/hallways/aft_hallway{
@@ -24581,8 +24502,6 @@
 "wMI" = (
 /obj/structure/closet/secure_closet/captain,
 /obj/item/disk/nuclear/red,
-/obj/item/clothing/shoes/marine/sneakingboots,
-/obj/item/clothing/under/marine/spec_operative,
 /obj/item/armor_module/module/valkyrie_autodoc,
 /obj/item/clothing/suit/modular/xenonauten/bulletresistant,
 /turf/open/floor/wood,
@@ -25860,11 +25779,6 @@
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
 	})
-"xQf" = (
-/obj/structure/cable,
-/obj/effect/ai_node,
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hull/lower_hull)
 "xQk" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 4
@@ -32891,7 +32805,7 @@ iSM
 iSM
 dnJ
 iSM
-wnb
+boT
 iSM
 iSM
 cBM
@@ -32998,7 +32912,7 @@ syL
 kyS
 wDa
 aya
-xQf
+lGG
 fwn
 nHD
 tgi
@@ -34572,7 +34486,7 @@ rtT
 hXu
 uQq
 aMa
-wnb
+boT
 aMa
 tIk
 leX
@@ -36086,8 +36000,8 @@ nKd
 nKd
 uiM
 bsS
-lGg
-mIw
+pPZ
+psP
 ePf
 uSI
 oHt
@@ -36122,7 +36036,7 @@ jJg
 rUZ
 iCo
 sfV
-rzb
+huR
 gkJ
 kyS
 tKP
@@ -36329,7 +36243,7 @@ uiM
 gsf
 gsf
 dVD
-kPB
+nrI
 ePf
 kfS
 phM
@@ -36348,7 +36262,7 @@ nPI
 rlb
 oyt
 unY
-euU
+aHt
 kyS
 sIF
 ltZ
@@ -36590,7 +36504,7 @@ xil
 bJO
 osi
 slL
-euU
+aHt
 kyS
 sIF
 sIF
@@ -36832,7 +36746,7 @@ slL
 slL
 slL
 slL
-euU
+aHt
 rZs
 sIF
 sIF
@@ -37074,7 +36988,7 @@ slL
 qMb
 kXS
 slL
-euU
+aHt
 kyS
 sIF
 sIF
@@ -37476,7 +37390,7 @@ ljl
 hXu
 uQq
 aMa
-rRj
+qQX
 aMa
 tIk
 lpM
@@ -37718,7 +37632,7 @@ sBC
 hXu
 lqM
 aMa
-rRj
+qQX
 aMa
 tIk
 lpM
@@ -37960,7 +37874,7 @@ ljl
 hXu
 uQq
 aMa
-rRj
+qQX
 aMa
 tIk
 lpM
@@ -38444,7 +38358,7 @@ ljl
 hXu
 uQq
 aMa
-rRj
+qQX
 aMa
 tIk
 lpM
@@ -38928,7 +38842,7 @@ ljl
 hXu
 uQq
 aMa
-rRj
+qQX
 aMa
 tIk
 lpM
@@ -39290,7 +39204,7 @@ tKP
 kyS
 cam
 aya
-rmu
+mFm
 cCs
 qbv
 rJs
@@ -39412,7 +39326,7 @@ ljl
 hXu
 uQq
 aMa
-rRj
+qQX
 aMa
 txM
 tIk
@@ -39714,7 +39628,7 @@ nwr
 uiM
 sBX
 dOu
-quQ
+juZ
 hHn
 hHn
 xWt
@@ -39770,7 +39684,7 @@ cwB
 mKo
 mKo
 bct
-euU
+aHt
 kyS
 cam
 aya
@@ -39896,7 +39810,7 @@ qvc
 ccI
 aMa
 aMa
-rRj
+qQX
 aMa
 kEG
 tIk
@@ -40012,7 +39926,7 @@ eKG
 dCP
 mKo
 iUl
-euU
+aHt
 kyS
 cam
 aya
@@ -40103,7 +40017,7 @@ fnY
 fnY
 bJK
 gHT
-fxF
+dCb
 wMD
 iwi
 wlQ
@@ -40138,7 +40052,7 @@ czt
 sda
 aMa
 aMa
-rRj
+qQX
 aMa
 kkG
 tIk
@@ -40254,7 +40168,7 @@ eKG
 tJc
 mKo
 cam
-euU
+aHt
 kyS
 cam
 aya
@@ -40380,7 +40294,7 @@ fSC
 ooD
 aMa
 aMa
-rRj
+qQX
 aMa
 kEG
 tIk
@@ -40496,7 +40410,7 @@ qFX
 tJc
 mKo
 cam
-euU
+aHt
 kyS
 cam
 aya
@@ -40738,7 +40652,7 @@ nVt
 tJc
 mKo
 cam
-euU
+aHt
 kyS
 cam
 aya
@@ -40864,7 +40778,7 @@ nKR
 cUt
 aMa
 aMa
-rRj
+qQX
 aMa
 xEn
 wuJ
@@ -40980,7 +40894,7 @@ szL
 mKo
 mKo
 cam
-euU
+aHt
 kyS
 cam
 aya
@@ -41222,7 +41136,7 @@ gjY
 kjD
 iTz
 lbF
-euU
+aHt
 kyS
 cam
 aya
@@ -41452,7 +41366,7 @@ uEl
 uEl
 aIn
 kzk
-onh
+kTC
 eAS
 xHJ
 kyS
@@ -41464,7 +41378,7 @@ iyL
 mmS
 mmS
 cam
-euU
+aHt
 kyS
 cam
 aya
@@ -41556,7 +41470,7 @@ ipA
 oar
 oar
 oar
-usu
+oar
 oar
 eqD
 iuZ
@@ -41590,7 +41504,7 @@ gcD
 gcD
 rRP
 aMa
-rRj
+qQX
 aMa
 rlW
 cbl
@@ -41706,7 +41620,7 @@ bol
 gFz
 mmS
 kyS
-euU
+aHt
 kyS
 cam
 aya
@@ -41948,7 +41862,7 @@ rYm
 pPN
 mmS
 kyS
-euU
+aHt
 kyS
 cam
 aya
@@ -42074,7 +41988,7 @@ tIk
 tIk
 pwz
 aMa
-rRj
+qQX
 aMa
 kEG
 tIk
@@ -42190,7 +42104,7 @@ kvc
 pPN
 fij
 xjA
-euU
+aHt
 kyS
 wDa
 wDa
@@ -43879,7 +43793,7 @@ kyS
 kjD
 mmS
 wZE
-rnp
+evf
 aBQ
 cNP
 mmS
@@ -43912,7 +43826,7 @@ urx
 urx
 ixQ
 ixQ
-lzd
+ixQ
 fgO
 urx
 blT
@@ -57331,13 +57245,13 @@ oJY
 iSM
 iSM
 iSM
-wnb
+boT
 iSM
 kwm
 iSM
 iSM
 iSM
-wnb
+boT
 iSM
 aBp
 baU
@@ -58054,7 +57968,7 @@ oJY
 oJY
 reV
 gJN
-wnb
+boT
 aMa
 kQK
 lrN
@@ -58588,7 +58502,7 @@ sNt
 rWN
 qZo
 aMa
-wnb
+boT
 aMa
 vdD
 vpv
@@ -62175,17 +62089,17 @@ hqG
 reh
 reh
 mNH
-nZy
-nZy
-nZy
-nZy
-nZy
-nZy
-nZy
+gFt
+gFt
+gFt
+gFt
+gFt
+gFt
+gFt
 xCS
-nZy
-nZy
-nZy
+gFt
+gFt
+gFt
 gFt
 jlA
 vDH
@@ -65587,8 +65501,8 @@ rWN
 rWN
 nqF
 weL
-nZy
-nZy
+gFt
+gFt
 sRg
 rcP
 mmj

@@ -205,7 +205,7 @@
 /obj/structure/dropship_equipment/shuttle/rappel_system/proc/rappel_animation(mob/living/user)
 	var/pre_rappel_alpha = user.alpha
 	user.alpha = 20
-	user.dir = WEST
+	user.setDir(WEST)
 	user.canmove = FALSE
 	var/matrix/initial_matrix = user.transform
 	initial_matrix.Turn(45)

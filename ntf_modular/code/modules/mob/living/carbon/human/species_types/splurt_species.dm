@@ -14,19 +14,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "akula"
@@ -60,19 +53,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "mammal"
@@ -144,19 +130,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "aquatic"
@@ -186,19 +165,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "insect"
@@ -288,8 +260,8 @@
 	succeed_activate()
 	add_cooldown()
 
-/datum/action/ability/pheromones/proc/clear_phero_filter(mob/living/carbon/gooner)
-	gooner.remove_filter("insectoid_phero_outline")
+/datum/action/ability/pheromones/proc/clear_phero_filter(mob/living/carbon/affected_target)
+	affected_target.remove_filter("insectoid_phero_outline")
 
 /*
 /datum/action/ability/pheromones/proc/end_auras()
@@ -308,19 +280,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "skrell"
@@ -349,19 +314,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "human"
@@ -377,19 +335,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "human"
@@ -402,19 +353,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "human"
@@ -427,19 +371,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "xeno"
@@ -457,12 +394,12 @@
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	Result of few years of totally ethical xenomorph research of collective corporate research. They are hybirdisation of humanoid species and xenomorphs.<br /><br /> \
 	<b>Physiology</b>:<br /><br /> \
-	They are much like humans but are slightly more suspectible to burn damage, but they can use their tail to sting their enemies with aphrotoxin or neurotoxin and can use their physiology to speak in the xenomorph language.<br /><br /> \
+	They are much like humans but are slightly more suspectible to burn damage, but they can use their tail to sting their enemies with neurotoxin and can use their physiology to speak in the xenomorph language.<br /><br /> \
 	<b>Psychology</b>:<br /><br /> \
 	Xenomorph hybrids are a complex species that were man-made, they usually behave similiar to xenomorphs but take their faction for their 'hive'. But it varies, they could be acting more human instead.<br /><br /> \
 	<br /><br /><b>Mechanics:</b><br /><br /> \
 	-Xenomorph-<br /><br /> \
-	Xenomorph hybrids can use their hybrid physique to do a variety of maneuvers, from biting to tail swing that injects aphrotoxin or neurotoxin.<br /><br /> \
+	Xenomorph hybrids can use their hybrid physique to do a variety of maneuvers, from biting to tail swing that injects neurotoxin.<br /><br /> \
 	-Exoskeleton-<br /><br /> \
 	Xenomorph hybrids have a tough exoskeleton that provides them with some brute protection.<br /><br /> \
 	-Fire Weakness-<br /><br /> \
@@ -497,19 +434,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "mammal"
@@ -526,19 +456,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "mammal"
@@ -560,19 +483,12 @@
 	count_human = TRUE
 	// Disabled from player selection for now: too much work, god, the armors and sprites.
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "teshari"
@@ -589,19 +505,12 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
 	goredcries = list(MALE = SFX_MALE_GORED, FEMALE = SFX_FEMALE_GORED)
 	gasps = list(MALE = SFX_MALE_GASP, FEMALE = SFX_FEMALE_GASP)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
-	groans = list(FEMALE = SFX_FEMALE_GROAN)
-	chokes = list(FEMALE = SFX_FEMALE_CHOKE)
-	sexymoanlights = list(FEMALE = SFX_FEMALE_SEXYMOANLIGHT)
-	sexymoanhvys = list(FEMALE = SFX_FEMALE_SEXYMOANHVY)
-	burstscreams = list(MALE = SFX_MALE_PREBURST, FEMALE = SFX_FEMALE_PREBURST)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "vox"

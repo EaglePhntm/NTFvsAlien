@@ -213,9 +213,6 @@
 #define SMOKE_PURGER (1<<22)
 #define SMOKE_XENO_PYROGEN (1<<23) // Smoke that acts like SMOKE_BLISTERING for non-xenos and applies pyrogen's melting fire status effect when entering.
 
-//secondary because it goes up to 23
-#define SMOKE_XENO_APHROTOXIN (1<<1)
-
 //Incapacitated
 #define INCAPACITATED_IGNORE_RESTRAINED (1<<0)
 #define INCAPACITATED_IGNORE_GRAB (1<<1)

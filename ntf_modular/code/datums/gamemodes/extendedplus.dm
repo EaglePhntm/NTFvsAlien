@@ -36,7 +36,6 @@
 		/datum/job/terragov/squad/leader = 4,
 		/datum/job/terragov/squad/specialist = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/terragov/squad/slut = -1,
 		/datum/job/moraleofficer = -1,
 		/datum/job/worker = -1,
 		/datum/job/survivor/assistant = 5,
@@ -54,7 +53,6 @@
 		/datum/job/survivor/marshal = 2,
 		/datum/job/survivor/non_deployed_operative = 2,
 		/datum/job/survivor/prisoner = 2,
-		/datum/job/survivor/stripper = -1,
 		/datum/job/survivor/maid = 3,
 		/datum/job/survivor/synth = 1,
 		/datum/job/other/prisoner = 4,
@@ -77,7 +75,6 @@
 		/datum/job/som/squad/veteran = 4,
 		/datum/job/other/prisonersom = 2,
 		//clf is less than som as a third major faction due being merged with xenos, they still got inf standards
-		/datum/job/clf/breeder = -1,
 		/datum/job/clf/standard = -1,
 		/datum/job/clf/leader = 2,
 		/datum/job/clf/specialist = 2,

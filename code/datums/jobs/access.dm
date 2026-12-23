@@ -189,9 +189,15 @@
 		return "None"
 
 
+/// Extra paygrade display labels registered by optional modules. [paygrade] = list(compact, full)
+GLOBAL_LIST_EMPTY(paygrade_overrides)
+
 /proc/get_paygrades(paygrade, size, gender)
 	if(!paygrade)
 		return
+	if(GLOB.paygrade_overrides && GLOB.paygrade_overrides[paygrade])
+		var/list/override_labels = GLOB.paygrade_overrides[paygrade]
+		return size ? override_labels[1] : override_labels[2]
 	switch(paygrade)
 		if("C")
 			. = size ? "" : "Civilian"
@@ -367,8 +373,6 @@
 			. = size ? "FRE" : "Freelancer Veteran"
 		if("FRE4")
 			. = size ? "FRE" : "Freelancer Leader"
-		if("CLTO")
-			. = size ? "CLTO" : "Cult Offering"
 		if("CLT")
 			. = size ? "CLT" : "Cultist"
 		if("CLTM")

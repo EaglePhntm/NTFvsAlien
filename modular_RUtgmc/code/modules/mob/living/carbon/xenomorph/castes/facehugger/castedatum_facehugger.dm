@@ -69,13 +69,6 @@
 	speed = -1.2
 	attack_delay = 9
 
-/datum/xeno_caste/facehugger/aphro
-	display_name = "Aphrotoxin Facehugger"
-	caste_desc = "This one looks much more active than its fellows. This strange creature has a single prominent sharp proboscis."
-	caste_type_path = /mob/living/carbon/xenomorph/facehugger/chemical/aphrotoxin
-	speed = -1.2
-	attack_delay = 9
-
 /datum/xeno_caste/facehugger/ozelomelyn
 	display_name = "Ozelomelyn Facehugger"
 	caste_desc = "This one looks much more active than its fellows. This strange creature has a single prominent sharp proboscis."

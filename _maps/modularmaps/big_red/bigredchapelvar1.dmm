@@ -94,13 +94,6 @@
 	},
 /turf/open/floor/engine/cult,
 /area/bigredv2/outside/chapel)
-"r" = (
-/obj/structure/bed/chair/pew{
-	dir = 5;
-	name = "bench"
-	},
-/turf/open/floor/tile/chapel,
-/area/bigredv2/outside/chapel)
 "s" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
@@ -369,7 +362,7 @@ a
 a
 n
 k
-r
+V
 o
 F
 E

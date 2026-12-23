@@ -27,7 +27,6 @@
 #define COMSIG_XENOABILITY_RETURN "xenoability_return"
 #define COMSIG_XENOABILITY_CREATE "xenoability_creation"
 #define COMSIG_XENOABILITY_TAIL_STAB "xenoability_tail_stab"
-#define COMSIG_XENOABILITY_IMPREGNATE "xenoability_impregnate"
 #define COMSIG_XENOABILITY_BANELING_DASH_EXPLOSION "xenoability_baneling_dash_explosion"
 #define COMSIG_XENOABILITY_BANELING_SPAWN_POD "xenoability_baneling_spawn_pod"
 #define COMSIG_XENOABILITY_RESIN_SALVE "xenoability_resin_salve"

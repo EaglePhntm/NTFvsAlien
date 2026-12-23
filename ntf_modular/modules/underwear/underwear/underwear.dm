@@ -45,12 +45,6 @@
 	greyscale_config = /datum/greyscale_config/undies
 	colorable_allowed = COLOR_WHEEL_ALLOWED
 
-/obj/item/clothing/underwear/undies/male_kinky
-	name = "jockstrap"
-	icon_state = "male_kinky"
-	greyscale_config = /datum/greyscale_config/undies
-	colorable_allowed = COLOR_WHEEL_ALLOWED
-
 /obj/item/clothing/underwear/undies/male_mankini
 	name = "mankini"
 	icon_state = "male_mankini"
@@ -149,10 +143,6 @@
 	name = "lizared underwear"
 	icon_state = "lizared"
 
-/obj/item/clothing/underwear/undies/female_kinky
-	name = "panties - lingerie"
-	icon_state = "panties_kinky"
-
 /obj/item/clothing/underwear/undies/panties_commie
 	name = "panties - soviet"
 	icon_state = "panties_commie"
@@ -176,18 +166,6 @@
 /obj/item/clothing/underwear/undies/panties_fisnhet_alt
 	name = "panties - fishnet (greyscale)"
 	icon_state = "fishnet_lower_alt"
-
-/obj/item/clothing/underwear/undies/panties_latex
-	name = "panties - latex"
-	icon_state = "panties_latex"
-
-/obj/item/clothing/underwear/undies/panties_chastbelt
-	name = "panties - chastbelt"
-	icon_state = "chastbelt"
-
-/obj/item/clothing/underwear/undies/panties_chastcage
-	name = "panties - chastcage"
-	icon_state = "chastcage"
 
 /obj/item/clothing/underwear/undies/loincloth
 	name = "loincloth"

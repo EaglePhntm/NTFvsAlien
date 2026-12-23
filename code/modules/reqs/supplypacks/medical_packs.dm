@@ -112,14 +112,6 @@ MEDICAL
 	)
 	cost = 50
 
-/datum/supply_packs/medical/aphrotoxin
-	name = "Aphrotoxin bottle"
-	notes = "Contains 1 bottle of aphrotoxin with 60 units each."
-	contains = list(
-		/obj/item/reagent_containers/glass/bottle/aphrotoxin
-	)
-	cost = 50
-
 /datum/supply_packs/medical/emergency_autoinjector
 	name = "Emergency Autoinjector"
 	notes = "Contains 20 units of Russian Red and 10 units of Oxycodone."
