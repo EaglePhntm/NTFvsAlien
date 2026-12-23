@@ -237,12 +237,16 @@
 	// begin loading the shuttle
 	if(!SSmapping.shuttle_templates[shuttle_id])
 		message_admins("Distress beacon: [name] couldn't find a valid shuttle template")
+		if(was_purchased)
+			refund_purchase()
 		CRASH("ert called with invalid shuttle_id")
 	var/datum/map_template/shuttle/S = SSmapping.shuttle_templates[shuttle_id]
 
 	shuttle = SSshuttle.load_template_to_transit(S)
 	if(!shuttle)
 		message_admins("Distress beacon: shuttle loading failed")
+		if(was_purchased)
+			refund_purchase()
 		reset()
 		return
 
@@ -257,6 +261,8 @@
 				create_member(candidate_mind)
 		else
 			message_admins("ERROR: No picked candidates, aborting.")
+			if(was_purchased)
+				refund_purchase()
 			shuttle.intoTheSunset() // delete
 			return
 
@@ -264,6 +270,8 @@
 		if(!shuttle.auto_launch())
 			shuttle.intoTheSunset()
 			message_admins("Distress beacon: [name] couldn't find a valid target to autolaunch")
+			if(was_purchased)
+				refund_purchase()
 			CRASH("can't find a valid place to autolaunch ert shuttle towards")
 
 	message_admins("Distress beacon: [name] finished spawning.")

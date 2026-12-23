@@ -10,7 +10,7 @@
 #define STATE_ALERT_LEVEL 9
 #define STATE_CONFIRM_LEVEL 10
 #define STATE_RELATIONS 11
-#define STATE_LOANS 12
+#define STATE_ERT 13
 
 //Note: Commented out procs are things I left alone and did not revise. Usually AI-related interactions.
 
