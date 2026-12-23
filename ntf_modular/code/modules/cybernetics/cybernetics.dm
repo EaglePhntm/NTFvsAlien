@@ -12,7 +12,7 @@
 	name = "cybernetic implant"
 	implant_flags = BENEFICIAL_IMPLANT
 	w_class = WEIGHT_CLASS_SMALL
-	/// Extra hunger while in use: 0.25 is 25% hungrier than standing still, 0 turns it off. Several in use at once cost no more than one.
+	/// Extra hunger while in use: 0.25 is 25% hungrier, 0 is off. Doesn't stack.
 	var/hunger_drain = 0.25
 	/// A body holds one cybernetic per group.
 	var/cyber_group
@@ -70,11 +70,11 @@
 	starved = FALSE
 	return ..()
 
-/// Whether its owner is using it right now. Always worked out from scratch, so that extra hunger can't outlast the use.
+/// Whether its owner is using it right now.
 /obj/item/implant/cybernetic/proc/in_use()
 	return FALSE
 
-/// Whether this is the one that costs its owner extra hunger this tick. Only the first in use does, so they can't add up.
+/// Only the first one in use drains hunger, so they don't stack.
 /obj/item/implant/cybernetic/proc/drains_hunger()
 	var/mob/living/carbon/human/owner = implant_owner
 	if(owner.stat != CONSCIOUS)
@@ -157,177 +157,150 @@
 	install_zone = BODY_ZONE_HEAD
 	cyber_group = "eyes"
 
-/// Eyes with a vision mode, switched with an action button. Subtypes add it in add_vision().
+/// Eyes that put eyewear in their owner's eye slot. The eyewear does the seeing.
 /obj/item/implant/cybernetic/eyes/vision
 	implant_flags = BENEFICIAL_IMPLANT|GRANT_ACTIVATION_ACTION
-	var/vision_on = TRUE
+	var/eyewear_type
+	var/obj/item/clothing/glasses/cybernetic/eyewear
+	/// Whether the eyewear is meant to be in. It goes back in after a reboot.
+	var/deployed = TRUE
+	var/flash_eye_damage = 5
+	var/flash_downtime = 10 SECONDS
+
+/obj/item/implant/cybernetic/eyes/vision/Destroy(force)
+	QDEL_NULL(eyewear)
+	return ..()
+
+/obj/item/implant/cybernetic/eyes/vision/unimplant()
+	. = ..()
+	deployed = TRUE
 
 /obj/item/implant/cybernetic/eyes/vision/in_use()
-	return vision_on
+	return eyewear && eyewear.loc == implant_owner
 
 /obj/item/implant/cybernetic/eyes/vision/activate()
 	. = ..()
 	if(!.)
 		return
-	vision_on = !vision_on
-	balloon_alert(implant_owner, vision_on ? "vision on" : "vision off")
-	implant_owner.update_sight()
+	if(in_use())
+		retract()
+		deployed = FALSE
+	else
+		deployed = deploy()
+	playsound(implant_owner, deployed ? 'sound/items/googles_on.ogg' : 'sound/items/googles_off.ogg', 15, FALSE, SUPPRESSED_SOUND_RANGE)
+
+/// Puts the eyewear in. FALSE if there's no free eye slot.
+/obj/item/implant/cybernetic/eyes/vision/proc/deploy()
+	if(in_use())
+		return TRUE
+	if(!eyewear)
+		eyewear = new eyewear_type(src)
+		RegisterSignal(eyewear, COMSIG_ITEM_DROPPED, PROC_REF(on_eyewear_dropped))
+		RegisterSignal(eyewear, COMSIG_QDELETING, PROC_REF(on_eyewear_deleted))
+	if(implant_owner.equip_to_slot_if_possible(eyewear, SLOT_GLASSES, warning = FALSE, override_nodrop = TRUE))
+		return TRUE
+	balloon_alert(implant_owner, "no free eye slot")
+	return FALSE
+
+/obj/item/implant/cybernetic/eyes/vision/proc/retract()
+	if(in_use())
+		implant_owner.temporarilyRemoveItemFromInventory(eyewear, TRUE)
+
+/// However it comes off, it goes back in the implant.
+/obj/item/implant/cybernetic/eyes/vision/proc/on_eyewear_dropped(datum/source)
+	SIGNAL_HANDLER
+	if(!QDELETED(eyewear))
+		eyewear.forceMove(src)
+
+/obj/item/implant/cybernetic/eyes/vision/proc/on_eyewear_deleted(datum/source)
+	SIGNAL_HANDLER
+	eyewear = null
 
 /obj/item/implant/cybernetic/eyes/vision/on_enable()
-	RegisterSignal(implant_owner, COMSIG_MOB_UPDATE_SIGHT, PROC_REF(apply_vision))
-	implant_owner.update_sight()
+	RegisterSignal(implant_owner, COMSIG_HUMAN_EYES_DAZZLED, PROC_REF(on_dazzled))
+	if(deployed)
+		deployed = deploy()
 
 /obj/item/implant/cybernetic/eyes/vision/on_disable()
-	UnregisterSignal(implant_owner, COMSIG_MOB_UPDATE_SIGHT)
-	implant_owner.update_sight()
+	UnregisterSignal(implant_owner, COMSIG_HUMAN_EYES_DAZZLED)
+	retract()
 
-/// Sight updates send this after glasses are applied and before lighting is.
-/obj/item/implant/cybernetic/eyes/vision/proc/apply_vision(mob/living/carbon/human/source)
+/obj/item/implant/cybernetic/eyes/vision/proc/on_dazzled(mob/living/carbon/human/source, flashed)
 	SIGNAL_HANDLER
-	if(vision_on && source.stat != DEAD)
-		add_vision(source)
-
-/obj/item/implant/cybernetic/eyes/vision/proc/add_vision(mob/living/carbon/human/source)
-	return
+	if(!in_use() || source.stat == DEAD)
+		return
+	shut_down(flash_downtime, TRUE)
+	if(flashed)
+		var/datum/internal_organ/eyes/eyes = source.get_organ_slot(ORGAN_SLOT_EYES)
+		eyes?.take_damage(flash_eye_damage, TRUE)
 
 /obj/item/implant/cybernetic/eyes/vision/meson
 	name = "meson optics"
 	desc = "Replacement eyes with a built-in meson scanner."
+	action_type = /datum/action/item_action/implant/meson
+	eyewear_type = /obj/item/clothing/glasses/cybernetic/meson
 
-/obj/item/implant/cybernetic/eyes/vision/meson/add_vision(mob/living/carbon/human/source)
-	source.set_sight(source.sight | SEE_TURFS)
-
-/**
- * Night vision without the battery, noise or static of real goggles, so it's worse than them elsewhere:
- * it's dimmer and fades with distance, its eyepiece fills the eye slot, and bright light overloads it while it's switched on.
- */
 /obj/item/implant/cybernetic/eyes/vision/night
 	name = "low-light optics"
 	desc = "Replacement eyes that amplify faint light at short range. Their eyepiece needs an eye slot with no other eyewear in it to deploy, and while they're switched on, bright flashes overload them and burn the eyes behind them."
 	action_type = /datum/action/item_action/implant/low_light
-	/// Light level (percent of red, green, blue) that darkness is raised to at any distance. BE-47 goggles: 10, 30, 10.
-	var/list/far_cutoffs = list(5, 15, 5)
-	/// The same for nearby tiles. Fades out to far_cutoffs between about 4 and 7 tiles away.
-	var/near_color = "#143D14" // 8, 24, 8 percent.
-	/// Eye damage from being flashed, on top of what the flash itself does.
-	var/flash_eye_damage = 5
-	/// How long a flash or an unshielded welding arc knocks it offline.
-	var/flash_downtime = 10 SECONDS
-	/// Fills the owner's eye slot. The optics only work while it's in.
-	var/obj/item/clothing/glasses/low_light_eyepiece/eyepiece
+	eyewear_type = /obj/item/clothing/glasses/cybernetic/low_light
 
-/obj/item/implant/cybernetic/eyes/vision/night/unimplant()
-	. = ..()
-	QDEL_NULL(eyepiece)
-
-/// Deploys the eyepiece if the owner has a free eye slot for it. TRUE if it's in place.
-/obj/item/implant/cybernetic/eyes/vision/night/proc/fit_eyepiece()
-	if(eyepiece)
-		return TRUE
-	var/obj/item/clothing/glasses/low_light_eyepiece/new_eyepiece = new(implant_owner)
-	if(!implant_owner.equip_to_slot_or_del(new_eyepiece, SLOT_GLASSES, override_nodrop = TRUE))
-		return FALSE
-	eyepiece = new_eyepiece
-	RegisterSignal(eyepiece, COMSIG_QDELETING, PROC_REF(on_eyepiece_lost))
-	return TRUE
-
-/obj/item/implant/cybernetic/eyes/vision/night/proc/on_eyepiece_lost(datum/source)
-	SIGNAL_HANDLER
-	eyepiece = null
-	implant_owner?.update_sight()
-
-/obj/item/implant/cybernetic/eyes/vision/night/activate()
-	if(!online || eyepiece || implant_owner.incapacitated())
-		. = ..()
-		update_sensitivity()
-		return
-	// Not deployed yet, or something took it out: deploy it instead of switching the vision off.
-	if(!fit_eyepiece())
-		balloon_alert(implant_owner, "no free eye slot")
-		return FALSE
-	vision_on = TRUE
-	update_sensitivity()
-	implant_owner.update_sight()
-	return TRUE
-
-/// Amplifying light makes the eyes more sensitive to it, so they only are while the vision is on.
-/obj/item/implant/cybernetic/eyes/vision/night/proc/update_sensitivity()
-	eyepiece?.eye_protection = (online && vision_on) ? -1 : 0
-
-/obj/item/implant/cybernetic/eyes/vision/night/on_enable()
-	if(!fit_eyepiece())
-		balloon_alert(implant_owner, "no free eye slot")
-	update_sensitivity()
-	RegisterSignal(implant_owner, COMSIG_HUMAN_EYES_DAZZLED, PROC_REF(on_dazzled))
-	return ..()
-
-/obj/item/implant/cybernetic/eyes/vision/night/on_disable()
-	UnregisterSignal(implant_owner, COMSIG_HUMAN_EYES_DAZZLED)
-	. = ..()
-	update_sensitivity()
-	clear_glow(implant_owner)
-
-/obj/item/implant/cybernetic/eyes/vision/night/apply_vision(mob/living/carbon/human/source)
-	if(eyepiece && vision_on && source.stat != DEAD)
-		add_vision(source)
-	else
-		clear_glow(source)
-
-/obj/item/implant/cybernetic/eyes/vision/night/in_use()
-	return ..() && eyepiece
-
-/obj/item/implant/cybernetic/eyes/vision/night/add_vision(mob/living/carbon/human/source)
-	var/list/current = source.lighting_color_cutoffs || list(0, 0, 0)
-	var/list/raised = list()
-	for(var/i in 1 to 3)
-		raised += max(current[i], far_cutoffs[i])
-	source.lighting_color_cutoffs = raised
-	// Taking the glow away and adding it back raises darkness to it without brightening what's already lit.
-	for(var/screen_type in list(/atom/movable/screen/fullscreen/low_light_glow, /atom/movable/screen/fullscreen/low_light_glow/add))
-		var/atom/movable/screen/glow = source.overlay_fullscreen("[screen_type]", screen_type)
-		glow.color = near_color
-
-/obj/item/implant/cybernetic/eyes/vision/night/proc/clear_glow(mob/living/carbon/human/source)
-	source.clear_fullscreen("[/atom/movable/screen/fullscreen/low_light_glow]", 0)
-	source.clear_fullscreen("[/atom/movable/screen/fullscreen/low_light_glow/add]", 0)
-
-/// Bright light overloads the optics. While they're offline or switched off, it does nothing extra.
-/obj/item/implant/cybernetic/eyes/vision/night/proc/on_dazzled(mob/living/carbon/human/source, flashed)
-	SIGNAL_HANDLER
-	if(!eyepiece || !vision_on || source.stat == DEAD)
-		return
-	shut_down(flash_downtime, TRUE) // Silent: the flash itself, or the welding pain message, already says why.
-	if(flashed)
-		var/datum/internal_organ/eyes/eyes = source.get_organ_slot(ORGAN_SLOT_EYES)
-		eyes?.take_damage(flash_eye_damage, TRUE)
+/datum/action/item_action/implant/meson
+	action_icon = 'icons/obj/clothing/glasses.dmi'
+	action_icon_state = "meson"
+	use_obj_appeareance = FALSE
 
 /datum/action/item_action/implant/low_light
 	action_icon = 'ntf_modular/icons/obj/clothing/low_light_eyepiece.dmi'
 	action_icon_state = "low_light_eyepiece"
 	use_obj_appeareance = FALSE
 
-/// The part of the low-light optics that fills the eye slot. It isn't eyewear, so it covers and protects nothing.
-/obj/item/clothing/glasses/low_light_eyepiece
-	name = "low-light eyepiece"
-	desc = "The outer lenses of a pair of low-light optics. They're part of the implant, and won't come off without surgery."
-	icon = 'ntf_modular/icons/obj/clothing/low_light_eyepiece.dmi'
-	icon_state = "low_light_eyepiece"
-	worn_icon_state = "night"
+/// Eyewear deployed by an implant. Only the implant can take it out.
+/obj/item/clothing/glasses/cybernetic
 	item_state_worn = TRUE
-	item_flags = DELONDROP
 	inventory_flags = NONE
 	armor_protection_flags = NONE
 	resistance_flags = RESIST_ALL
-	prescription = TRUE // Replacement eyes, so the owner's own eyesight doesn't matter.
+	eye_protection = -1
+	prescription = TRUE
 
-/obj/item/clothing/glasses/low_light_eyepiece/Initialize(mapload)
+/obj/item/clothing/glasses/cybernetic/Initialize(mapload)
 	. = ..()
 	ADD_TRAIT(src, TRAIT_NODROP, ABSTRACT_ITEM_TRAIT)
 
-/// The short-range part of the low-light optics' vision. Drawn over the lighting, after everyone's faint glow around themselves.
+/obj/item/clothing/glasses/cybernetic/meson
+	name = "meson eyepiece"
+	desc = "Part of a meson optics implant."
+	icon_state = "meson"
+	worn_icon_state = "meson"
+	vision_flags = SEE_TURFS
+
+/obj/item/clothing/glasses/cybernetic/low_light
+	name = "low-light eyepiece"
+	desc = "Part of a low-light optics implant."
+	icon = 'ntf_modular/icons/obj/clothing/low_light_eyepiece.dmi'
+	icon_state = "low_light_eyepiece"
+	worn_icon_state = "night"
+	color_cutoffs = list(5, 15, 5) // Real goggles: 10, 30, 10.
+
+/obj/item/clothing/glasses/cybernetic/low_light/equipped(mob/user, slot)
+	. = ..()
+	if(slot != SLOT_GLASSES)
+		return
+	user.overlay_fullscreen("low_light_glow", /atom/movable/screen/fullscreen/low_light_glow)
+	user.overlay_fullscreen("low_light_glow_add", /atom/movable/screen/fullscreen/low_light_glow/add)
+
+/obj/item/clothing/glasses/cybernetic/low_light/unequipped(mob/unequipper, slot)
+	. = ..()
+	unequipper.clear_fullscreen("low_light_glow", 0)
+	unequipper.clear_fullscreen("low_light_glow_add", 0)
+
+/// Brightens the tiles nearby. One layer takes the glow away and the other adds it back, so what's already lit stays the same.
 /atom/movable/screen/fullscreen/low_light_glow
 	icon = 'ntf_modular/icons/mob/screen/full/low_light_optics.dmi'
 	icon_state = "glow"
+	color = "#143D14" // 8, 24, 8 percent.
 	plane = LIGHTING_PLANE
 	layer = LIGHTING_ABOVE_ALL + 2
 	blend_mode = BLEND_SUBTRACT
@@ -336,7 +309,7 @@
 	layer = LIGHTING_ABOVE_ALL + 3
 	blend_mode = BLEND_ADD
 
-/// Its range is in tiles, so unlike other fullscreens it isn't stretched to a wider view.
+/// Not stretched to a wider view, as its range is in tiles.
 /atom/movable/screen/fullscreen/low_light_glow/update_for_view(client_view)
 	fs_view = client_view
 
@@ -345,7 +318,6 @@
 	if(.)
 		SEND_SIGNAL(src, COMSIG_HUMAN_EYES_DAZZLED, TRUE)
 
-/// Welding with nothing over your eyes dazzles too. It has already done its own eye damage.
 /obj/item/eyecheck(mob/user)
 	. = ..()
 	if(ishuman(user) && user.get_eye_protection() < 1)
@@ -575,7 +547,7 @@
 /datum/reagent/medicine/crude/overdose_crit_process(mob/living/L, metabolism)
 	L.apply_damage(3*effect_str, TOX)
 
-/// Stops suffocation for longer than the real thing, and clears oxygen damage from blood loss too. It barely dulls pain, and can't jolt anyone out of crit.
+/// Stops suffocation for longer than the real thing, but does little else.
 /datum/reagent/medicine/crude/inaprovaline
 	name = "Crude Inaprovaline"
 	description = "An impure inaprovaline made by trauma response pumps. It keeps the lungs working through critical condition, but lacks the real thing's other benefits. Causes tremors in quantity."
@@ -599,7 +571,7 @@
 /datum/reagent/medicine/crude/inaprovaline/overdose_process(mob/living/L, metabolism)
 	L.apply_damage(effect_str, TOX)
 
-/// About 60% of real tricordrazine's healing, and it adds toxins instead of removing them.
+/// Heals less than the real thing, and adds toxins.
 /datum/reagent/medicine/crude/tricordrazine
 	name = "Crude Tricordrazine"
 	description = "An impure tricordrazine made by trauma response pumps. It heals less than the real thing, and its byproducts are mildly toxic. Causes tremors in quantity."
@@ -623,7 +595,7 @@
 	description = "An impure tramadol made by trauma response pumps. It dulls pain less than the real thing, and wears on the liver. Causes tremors in quantity."
 	color = COLOR_REAGENT_TRAMADOL
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
-	/// Liver damage per life tick, about 7 from a full dose. A healthy liver heals 0.04 per tick, unless toxin damage is over 15.
+	/// Per life tick. About 7 from a full dose.
 	var/liver_damage = 0.07
 
 /datum/reagent/medicine/crude/tramadol/on_mob_life(mob/living/L, metabolism)
