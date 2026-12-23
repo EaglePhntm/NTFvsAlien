@@ -74,7 +74,7 @@
 		GLOB.acid_well_type_images_list[/obj/structure/xeno/acidwell/aphro] = image('ntf_modular/icons/Xeno/aphro_well.dmi', icon_state = "5")
 	// The base chem_booster file undefs its keys and owns a static list; append the adult entry to that list.
 	var/datum/component/chem_booster/chem_booster_type = /datum/component/chem_booster
-	var/list/booster_stats = initial(chem_booster_type.reagent_stats)
+	var/list/booster_stats = chem_booster_type.reagent_stats
 	if(booster_stats)
 		booster_stats[/datum/reagent/toxin/xeno_aphrotoxin] = list("name" = "Aphrotoxin", "requirement" = 3, "brute_amp" = 0.2, "burn_amp" = 0.2, "tox_heal" = 0.1, "stam_reg_amp" = -0.2, "speed_boost" = 0.2)
 	// The baneling smoke list is a static list; use a temporary instance to reach the shared list.

@@ -623,7 +623,7 @@
 	},
 /obj/structure/table/mainship,
 /obj/structure/flora/jungle/vines,
-/obj/item/reagent_containers/food/snacks/pastries/xemeatpie,
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/xemeatpie,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "arG" = (

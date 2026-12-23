@@ -35356,7 +35356,7 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/tile/brown,
-/obj/item/reagent_containers/food/snacks/pastries/applepie,
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/applepie
 /turf/open/floor/grayscale/darkred,
 /area/metnal/inside/cafeteria)
 "xhS" = (

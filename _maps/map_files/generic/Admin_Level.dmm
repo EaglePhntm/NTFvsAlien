@@ -5398,7 +5398,7 @@
 	pixel_x = 1;
 	pixel_y = -2
 	},
-/obj/item/reagent_containers/food/snacks/pastries/applepie{
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/applepie{
 	pixel_x = -4
 	},
 /obj/item/reagent_containers/food/snacks/meatsteak{
@@ -17236,7 +17236,7 @@
 /obj/item/reagent_containers/food/drinks/cans/sodawater,
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/snacks/plumphelmetbiscuit,
-/obj/item/reagent_containers/food/snacks/pastries/xemeatpie{
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/xemeatpie{
 	pixel_y = 7
 	},
 /obj/effect/spawner/random/food_or_drink/burger{

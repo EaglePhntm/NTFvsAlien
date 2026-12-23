@@ -163,7 +163,7 @@
 		/obj/item/reagent_containers/food/snacks/organ = 1,
 		/obj/item/reagent_containers/food/snacks/chocolateegg = 1,
 		/obj/item/reagent_containers/food/snacks/meat/xeno = 1,
-		/obj/item/reagent_containers/food/snacks/pastries/xemeatpie = 1,
+		/obj/item/reagent_containers/food/snacks/sliceable/pastries/xemeatpie = 1,
 		/obj/item/reagent_containers/food/snacks/donut/meat = 1,
 		/obj/item/tool/crowbar = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,

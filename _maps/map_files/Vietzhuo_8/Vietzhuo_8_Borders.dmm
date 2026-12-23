@@ -16727,8 +16727,8 @@
 /area/vietzhuo8/indoors/v8west/city/gym)
 "pzp" = (
 /obj/structure/closet/crate/freezer,
-/obj/item/reagent_containers/food/snacks/pastries/applepie,
-/obj/item/reagent_containers/food/snacks/pastries/applepie,
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/applepie
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/applepie
 /obj/item/reagent_containers/food/snacks/pastries/frostypie,
 /obj/item/reagent_containers/food/snacks/pastries/frostypie,
 /turf/open/floor/freezer,
