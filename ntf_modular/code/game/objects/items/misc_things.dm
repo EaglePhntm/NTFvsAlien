@@ -46,7 +46,7 @@
 
 /obj/item/dropship_points_voucher
 	name = "dropship fabricator voucher"
-	desc = "A small keycard stamped by a NT logo. It contains points you can redeem at a dropship fabricator. One use only."
+	desc = "A small keycard stamped by a NT logo. It contains credit you can redeem at a dropship fabricator. One use only."
 	icon = 'icons/obj/items/card.dmi'
 	icon_state = "centcom"
 	///This is the number of points this thing has to give.
@@ -54,7 +54,7 @@
 
 /obj/item/dropship_points_voucher/examine(mob/user)
 	. = ..()
-	. += "It contains [extra_points] points."
+	. += "It is worth $[extra_points * requisition_cost_multiplier()] of Auxiliary funds."
 
 /obj/item/dropship_points_voucher/get_export_value()
 	return list(0, extra_points)

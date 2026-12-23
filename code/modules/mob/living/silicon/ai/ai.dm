@@ -398,7 +398,7 @@
 
 	. += "Current supply points: [round(SSpoints.supply_points[FACTION_TERRAGOV])]"
 
-	. += "Current dropship points: [round(SSpoints.dropship_points[FACTION_TERRAGOV])]"
+	. += "Current auxiliary funds: $[round(get_account_balance(get_department_fund(FACTION_TERRAGOV, "Auxiliary")))]"
 
 	. += "Current alert level: [SSsecurity_level.get_current_level_as_text()]"
 

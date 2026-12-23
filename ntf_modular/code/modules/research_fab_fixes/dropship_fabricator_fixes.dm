@@ -40,7 +40,7 @@
 		return FALSE
 	if(!user.faction || user.faction == faction)
 		return FALSE
-	return (user.faction in SSpoints.dropship_points)
+	return user.faction != FACTION_NEUTRAL && !!get_department_fund(user.faction, "Auxiliary")
 
 /obj/machinery/dropship_part_fabricator/interact(mob/user)
 	if(is_rival_faction(user))

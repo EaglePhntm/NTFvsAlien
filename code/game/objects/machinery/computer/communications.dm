@@ -123,6 +123,7 @@
 	var/datum/money_account/command_fund = get_department_fund(faction, "Command")
 	data["commandBalance"] = command_fund ? round(command_fund.money, 0.01) : 0
 	data["loanTerms"] = faction_loan_terms()
+	data["withdrawal"] = withdrawal_ui_data(faction)
 
 	return data
 
@@ -468,6 +469,26 @@
 				to_chat(user, span_warning("Loan request failed. Check the amount, active loans, and both factions' Command department funds."))
 			else
 				to_chat(user, span_info("Loan #[loan.id] requested from [target_faction]. Awaiting their approval."))
+			state = STATE_LOANS
+			return TRUE
+
+		if("withdrawal")
+			if(authenticated != 2)
+				return TRUE
+			var/was_active = !!GLOB.faction_withdrawals[faction]
+			if(toggle_faction_withdrawal(faction, user.real_name))
+				message_admins("[ADMIN_TPMONTY(user)] [was_active ? "cancelled" : "started"] the withdrawal of [faction].")
+			else
+				to_chat(user, span_warning("The withdrawal can't be changed right now."))
+			return TRUE
+
+		if("sendfunds")
+			if(authenticated != 2)
+				return TRUE
+			if(send_faction_funds(faction, params["target"], text2num(params["amount"]), user.real_name))
+				message_admins("[ADMIN_TPMONTY(user)] sent [params["amount"]]c from [faction] to [params["target"]].")
+			else
+				to_chat(user, span_warning("Transfer failed. Check the amount and your Command department fund."))
 			state = STATE_LOANS
 			return TRUE
 

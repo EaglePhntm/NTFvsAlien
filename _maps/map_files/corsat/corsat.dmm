@@ -28169,7 +28169,7 @@
 /obj/effect/turf_decal/tile/corsatstraight/red{
 	dir = 4
 	},
-/obj/machinery/prop/computer/skills,
+/obj/machinery/computer/skills,
 /turf/open/floor/grayscale/black,
 /area/corsat/omega/biodome)
 "mwN" = (

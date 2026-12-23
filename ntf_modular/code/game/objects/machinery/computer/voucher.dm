@@ -15,7 +15,7 @@
 /obj/item/card/voucher/examine(mob/user)
 	. = ..()
 	. += "It is issued by [faction]."
-	. += "It is worth [supply_reward] supply points[dropship_reward ? " and [dropship_reward] dropship points" : ""]."
+	. += "It is worth [supply_reward] in requisitions funds[dropship_reward ? " and [dropship_reward] in auxiliary funds" : ""]."
 
 /obj/item/card/voucher/get_export_value()
 	. = list(supply_reward, dropship_reward)
@@ -23,7 +23,14 @@
 /obj/item/card/voucher/supply_export(faction_selling, mob/user)
 	if(faction_selling == faction)
 		return list(new /datum/export_report(0, "[name] (Own faction!)", faction_selling, 0))
-	return ..()
+	if(!supply_reward && !dropship_reward)
+		return FALSE
+	// Paid out at face value: it was already paid for when it was issued.
+	if(supply_reward)
+		SSpoints.add_supply_points(faction_selling, supply_reward)
+	if(dropship_reward)
+		deposit_to_account(get_department_fund(faction_selling, "Auxiliary"), dropship_reward, faction, "Voucher redeemed", "VOUCHER")
+	return list(new /datum/export_report(supply_reward, name, faction_selling, dropship_reward))
 
 /obj/machinery/computer/voucher
 	name = "voucher console"
@@ -81,7 +88,7 @@
 	.["supply_points_to_issue"] = supply_points
 	.["supply_points_max"] = HUMAN_FACTION_MAX_POINTS
 	.["dropship_points_to_issue"] = dropship_points
-	.["dropship_points_available"] = SSpoints.dropship_points[faction]
+	.["dropship_points_available"] = get_account_balance(get_department_fund(faction, "Auxiliary"))
 	.["dropship_points_max"] = HUMAN_FACTION_MAX_DROPSHIP_POINTS
 
 /obj/machinery/computer/voucher/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -90,16 +97,18 @@
 		return
 	switch(action)
 		if("issue")
-			if(!can_afford_requisitions(faction, supply_points))
-				to_chat(ui.user, span_warning("[src] says \"Not enough supply points to issue voucher!\""))
+			var/datum/money_account/auxiliary = get_department_fund(faction, "Auxiliary")
+			if(supply_points > get_supply_budget(faction))
+				to_chat(ui.user, span_warning("[src] says \"Not enough requisitions funds to issue voucher!\""))
 				return FALSE
-			else
-				charge_supply_budget(faction, supply_points, "Voucher issued", name)
-			if(dropship_points > SSpoints.dropship_points[faction])
-				to_chat(ui.user, span_warning("[src] says \"Not enough dropship points to issue voucher!\""))
+			if(dropship_points > get_account_balance(auxiliary))
+				to_chat(ui.user, span_warning("[src] says \"Not enough auxiliary funds to issue voucher!\""))
 				return FALSE
-			else
-				SSpoints.dropship_points[faction] -= dropship_points
+			if(supply_points && !charge_supply_budget(faction, supply_points, "Voucher issued", name))
+				return FALSE
+			if(dropship_points && !withdraw_from_account(auxiliary, dropship_points, name, "Voucher issued", name))
+				credit_supply_budget(faction, supply_points, "Voucher refund", name)
+				return FALSE
 			if(!(supply_points || dropship_points))
 				to_chat(ui.user, span_warning("[src] says \"Select a nonzero amount of points for the voucher!\""))
 				return FALSE
@@ -109,9 +118,9 @@
 			dropship_points = 0
 			return TRUE
 		if("set_supply_points")
-			supply_points = params["new_value"]
+			supply_points = clamp(round(text2num(params["new_value"])), 0, HUMAN_FACTION_MAX_POINTS)
 		if("set_dropship_points")
-			dropship_points = params["new_value"]
+			dropship_points = clamp(round(text2num(params["new_value"])), 0, HUMAN_FACTION_MAX_DROPSHIP_POINTS)
 
 /obj/machinery/computer/voucher/som
 	faction = FACTION_SOM

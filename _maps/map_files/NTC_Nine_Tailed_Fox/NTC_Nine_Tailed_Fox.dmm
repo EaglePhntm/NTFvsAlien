@@ -10,10 +10,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "aas" = (
 /obj/effect/landmark/start/job/requisitionsofficer,
 /obj/effect/landmark/start/job/requisitionsofficer,
@@ -181,10 +178,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "ahN" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -208,10 +202,7 @@
 /obj/structure/cable,
 /obj/machinery/camera/autoname/mainship,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "aiO" = (
 /turf/open/floor/mainship/black{
 	dir = 1
@@ -227,7 +218,7 @@
 /obj/effect/ai_node,
 /obj/structure/cable,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "akc" = (
 /obj/structure/bed/chair/sofa,
 /obj/machinery/light/red{
@@ -638,10 +629,7 @@
 	name = "\improper Blast Door"
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "aCV" = (
 /obj/machinery/light{
 	dir = 8
@@ -799,10 +787,7 @@
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "aIM" = (
 /obj/structure/ship_rail_gun,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -951,9 +936,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "aNG" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -1007,10 +990,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "aPi" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
@@ -1040,9 +1020,7 @@
 	dir = 4
 	},
 /turf/open/floor/elevatorshaft,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "aRE" = (
 /obj/structure/prop/mainship/ship_memorial,
 /turf/open/floor/mainship/mono,
@@ -1072,20 +1050,14 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "aTq" = (
 /turf/open/floor/mainship/mono,
 /area/mainship/hull/lower_hull)
 "aTV" = (
 /obj/machinery/computer/cryopod,
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "aTZ" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -1331,10 +1303,7 @@
 "bds" = (
 /obj/machinery/atm,
 /turf/closed/wall/mainship,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "bdK" = (
 /obj/item/storage/backpack/dispenser/medic,
 /turf/open/floor/mainship/sterile,
@@ -1363,7 +1332,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "bfC" = (
 /obj/structure/bed/chair/sofa/right,
 /obj/machinery/light{
@@ -1421,9 +1390,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "bkI" = (
 /obj/machinery/door/airlock/mainship/generic/mech_pilot/bunk,
 /turf/open/floor/mainship/mono,
@@ -1435,15 +1402,10 @@
 	},
 /obj/structure/window/framed/mainship/requisitions,
 /turf/open/floor/plating,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "blT" = (
 /turf/closed/wall/mainship/outer,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "blZ" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment{
@@ -1484,9 +1446,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "bnc" = (
 /obj/item/clothing/glasses/night/m42_night_goggles,
 /obj/item/clothing/suit/armor/hos,
@@ -1606,9 +1566,7 @@
 "bry" = (
 /obj/machinery/tank_part_fabricator,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "brC" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/storage/surgical_tray,
@@ -1672,10 +1630,7 @@
 /area/mainship/living/tankerbunks)
 "btz" = (
 /turf/closed/wall/mainship/outer,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "btJ" = (
 /obj/machinery/holopad,
 /obj/effect/ai_node,
@@ -1719,16 +1674,11 @@
 	},
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/plating/platebotc,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "bwX" = (
 /obj/structure/reagent_dispensers/watertank,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "bxg" = (
 /turf/open/floor/mainship/black/full,
 /area/mainship/command/self_destruct)
@@ -1749,10 +1699,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-38"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "byX" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/machinery/light{
@@ -1782,9 +1729,7 @@
 "bzX" = (
 /obj/structure/largecrate/supply/supplies/mre,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "bAa" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -1882,9 +1827,7 @@
 	pixel_x = -1
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "bGm" = (
 /obj/structure/bed/chair/sofa/corner,
 /obj/effect/turf_decal/siding/dark,
@@ -1967,10 +1910,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-74"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "bKg" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -2083,9 +2023,7 @@
 	linked_elevator_id = "cargoelevator"
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "bPI" = (
 /obj/machinery/floodlight/landing,
 /obj/machinery/landinglight/alamo{
@@ -2167,10 +2105,7 @@
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod,
 /turf/open/floor/mainship/stripesquare,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "bTq" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/mono,
@@ -2195,7 +2130,7 @@
 /obj/item/weapon/gun/pistol/standard_heavypistol/suppressed,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "bTJ" = (
 /obj/item/bedsheet/green,
 /obj/structure/bed,
@@ -2243,10 +2178,7 @@
 	dir = 10;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "bVA" = (
 /obj/effect/turf_decal/warning_stripes/thick,
 /turf/open/floor/plating,
@@ -2410,9 +2342,7 @@
 	name = "\improper Tank bay"
 	},
 /turf/open/floor/plating,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "caj" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/mainship/mono,
@@ -2436,9 +2366,7 @@
 	dir = 9
 	},
 /turf/open/floor/mainship/floor,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "cbn" = (
 /obj/machinery/landinglight/cas{
 	dir = 4
@@ -2548,10 +2476,7 @@
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "chm" = (
 /obj/structure/dropship_equipment/electronics/spotlights,
 /turf/open/floor/mainship/cargo,
@@ -2561,9 +2486,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "chU" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -2731,9 +2654,7 @@
 "coD" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "coS" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/plating/plating_catwalk,
@@ -2832,9 +2753,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "ctw" = (
 /turf/open/floor/mainship/sterile/corner{
 	dir = 8
@@ -2928,9 +2847,7 @@
 "cwf" = (
 /obj/docking_port/stationary/marine_dropship/crash_target,
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "cwn" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/plating/platebotc,
@@ -3088,10 +3005,7 @@
 "cCy" = (
 /obj/structure/flora/pottedplant/nine,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "cCH" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 8
@@ -3116,10 +3030,7 @@
 	},
 /obj/effect/landmark/start/latejoin,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "cEa" = (
 /obj/structure/table/reinforced/fabric,
 /obj/structure/prop/urban/misc/coffeestuff/coffeemachine1,
@@ -3193,10 +3104,7 @@
 	dir = 8
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "cGX" = (
 /obj/structure/ship_ammo/cas/rocket/keeper,
 /obj/machinery/camera/autoname/mainship{
@@ -3223,9 +3131,7 @@
 "cIF" = (
 /obj/structure/largecrate/supply/medicine/iv,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "cJx" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -3592,10 +3498,7 @@
 	id = "wyoffice3"
 	},
 /turf/open/floor/plating/platebotc,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "cWk" = (
 /obj/docking_port/stationary/marine_dropship/crash_target,
 /turf/open/floor/wood,
@@ -3619,10 +3522,7 @@
 /obj/structure/cable,
 /obj/machinery/door/airlock/mainship/generic,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "cXY" = (
 /obj/structure/closet/firecloset,
 /obj/machinery/firealarm{
@@ -3699,10 +3599,7 @@
 "dbb" = (
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "dbd" = (
 /obj/structure/bed/chair/comfy/black{
 	dir = 1
@@ -3757,10 +3654,7 @@
 "ddE" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "dea" = (
 /obj/item/radio/intercom/general{
 	dir = 8
@@ -3804,10 +3698,7 @@
 	id = "wyoffice3"
 	},
 /turf/open/floor/plating/platebotc,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "dfw" = (
 /obj/effect/landmark/start/job/corpseccommander,
 /turf/open/floor/urban/wood/redwood,
@@ -3904,10 +3795,7 @@
 "djz" = (
 /obj/structure/bed/chair/comfy,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "djA" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -4076,9 +3964,7 @@
 "duO" = (
 /obj/structure/ladder,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "dvw" = (
 /obj/structure/table/wood/fancy,
 /obj/item/trash/plate{
@@ -4113,9 +3999,7 @@
 "dxx" = (
 /obj/structure/largecrate/random/barrel/white,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "dxV" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 4
@@ -4150,10 +4034,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-110"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "dzi" = (
 /obj/machinery/seed_extractor,
 /turf/open/floor/prison/darkyellow{
@@ -4173,9 +4054,7 @@
 "dzM" = (
 /obj/machinery/light/floor,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "dAy" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/storage/firstaid/rad,
@@ -4387,7 +4266,7 @@
 "dHi" = (
 /obj/machinery/light/mainship,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "dHm" = (
 /obj/structure/window/framed/mainship,
 /turf/open/floor/plating,
@@ -4452,9 +4331,7 @@
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "dIJ" = (
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "dJp" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -4522,10 +4399,7 @@
 	dir = 8
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "dNt" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner{
@@ -4584,10 +4458,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-74"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "dQB" = (
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/groundhq/ntf/hallways/bathroom)
@@ -4624,10 +4495,7 @@
 	dir = 6
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "dSb" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -4668,9 +4536,7 @@
 "dTM" = (
 /obj/structure/largecrate/supply/supplies/sandbags,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "dUI" = (
 /obj/machinery/door/poddoor/mainship/hangar{
 	max_integrity = 3000;
@@ -4678,19 +4544,14 @@
 	id = ""
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "dUN" = (
 /obj/machinery/photocopier,
 /turf/open/floor/carpet{
 	icon_state = "carpetside";
 	dir = 8
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "dUR" = (
 /obj/structure/window/framed/mainship/requisitions,
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
@@ -4749,10 +4610,7 @@
 	},
 /obj/structure/window/framed/mainship/toughened,
 /turf/open/floor/plating,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "dYt" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/bottle/whiskey,
@@ -4841,9 +4699,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "ecl" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -4851,19 +4707,14 @@
 "ecq" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "ecx" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 1
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "edj" = (
 /obj/structure/flora/ausbushes/brflowers,
 /turf/open/floor/grass,
@@ -4881,9 +4732,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "eeu" = (
 /obj/machinery/door/poddoor/shutters/mainship/selfdestruct{
 	dir = 1
@@ -4917,7 +4766,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "egB" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
@@ -4932,9 +4781,7 @@
 /obj/structure/rack,
 /obj/item/tool/crowbar,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "egM" = (
 /obj/structure/bed/bedroll{
 	pixel_x = -1;
@@ -4969,9 +4816,7 @@
 /turf/open/floor/mainship/orange{
 	dir = 8
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "ehT" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner{
@@ -5187,10 +5032,7 @@
 	},
 /obj/structure/flora/pottedplant/twentyfive,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "eqD" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/black{
@@ -5202,10 +5044,7 @@
 /obj/structure/flora/pottedplant/twentyone,
 /obj/structure/cable,
 /turf/open/floor/mainship/office,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "erF" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/clipboard{
@@ -5308,10 +5147,7 @@
 	name = "Backdoor Shutter"
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "exx" = (
 /obj/structure/mirror,
 /obj/machinery/light/mainship{
@@ -5431,9 +5267,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "eEo" = (
 /obj/structure/flora/ausbushes/ywflowers,
 /turf/open/floor/grass,
@@ -5451,10 +5285,7 @@
 	dir = 6;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "eFo" = (
 /turf/open/ground/coast/corner2{
 	dir = 4
@@ -5539,9 +5370,7 @@
 	id = "shipside_cic_lockdown"
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "eKG" = (
 /turf/open/floor/wood,
 /area/mainship/squads/specialist)
@@ -5566,9 +5395,7 @@
 "eMv" = (
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "eMw" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/research/containment/floor1,
@@ -5613,9 +5440,7 @@
 /turf/open/floor/mainship/cargo/arrow{
 	dir = 1
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "eOb" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/mainship/mono,
@@ -5631,10 +5456,7 @@
 /obj/item/book/manual/nuclear,
 /obj/item/book/manual/engineering_hacking,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "eOB" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -5664,10 +5486,7 @@
 /area/mainship/hallways/hangar)
 "ePf" = (
 /turf/closed/wall/mainship,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "ePl" = (
 /obj/machinery/shower{
 	dir = 8
@@ -5738,9 +5557,7 @@
 "eRO" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "eSj" = (
 /obj/machinery/floodlight/landing,
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -5787,10 +5604,7 @@
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "eSQ" = (
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "eTc" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -5806,9 +5620,7 @@
 /obj/machinery/vending/nanomed,
 /obj/vehicle/ridden/powerloader,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "eUf" = (
 /obj/effect/turf_decal/warning_stripes/thick/corner{
 	dir = 8
@@ -5829,9 +5641,7 @@
 "eUp" = (
 /obj/structure/largecrate/supply/supplies/tables_racks,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "eUr" = (
 /obj/structure/bed/chair/office/dark,
 /obj/effect/landmark/start/job/security_officer,
@@ -5856,10 +5666,7 @@
 "eUZ" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "eVh" = (
 /obj/structure/bed/chair/wood/wings,
 /obj/structure/barricade/handrail/wire{
@@ -5887,9 +5694,7 @@
 /area/mainship/squads/specialist)
 "eWC" = (
 /turf/open/floor/mainship/cargo/arrow,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "eWG" = (
 /obj/structure/table/mainship,
 /obj/item/storage/box/ids,
@@ -5929,7 +5734,7 @@
 	},
 /obj/effect/landmark/reclone_tp,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "eXt" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
@@ -6142,9 +5947,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "ffB" = (
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
 	dir = 2;
@@ -6175,16 +5978,11 @@
 	id = "captainprivacyshutters"
 	},
 /turf/open/floor/plating,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "fgO" = (
 /obj/structure/closet/toolcloset,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fgU" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/mainship/mono,
@@ -6206,10 +6004,7 @@
 "fhq" = (
 /obj/effect/landmark/start/latejoin,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "fih" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1,
 /turf/open/floor/mainship/mono,
@@ -6252,10 +6047,7 @@
 	dir = 2
 	},
 /turf/open/floor/plating,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "fkE" = (
 /obj/structure/flora/tree/jungle/small,
 /turf/open/floor/plating/ground/dirtgrassborder{
@@ -6293,18 +6085,14 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fmS" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/cable,
 /turf/open/floor/mainship/cargo/arrow{
 	dir = 8
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fnl" = (
 /obj/structure/cable,
 /obj/machinery/computer/communications/ntc{
@@ -6350,9 +6138,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fop" = (
 /obj/structure/cable,
 /obj/vehicle/sealed/mecha/modular/premade/powerloader,
@@ -6361,9 +6147,7 @@
 "foH" = (
 /obj/structure/largecrate/random/barrel/red,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fpa" = (
 /obj/structure/closet/l3closet/security,
 /turf/open/floor/mainship/red{
@@ -6381,10 +6165,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "fpT" = (
 /turf/open/floor/mainship/red/full,
 /area/mainship/groundhq/ntf/crimsonveil)
@@ -6456,9 +6237,7 @@
 	icon_state = "floor_grating"
 	},
 /turf/open/floor/elevatorshaft,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fsV" = (
 /obj/structure/bed/chair/nometal{
 	dir = 4
@@ -6479,9 +6258,7 @@
 /obj/structure/cable,
 /obj/machinery/power/smes/buildable,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "ftH" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -6504,9 +6281,7 @@
 	name = "Cargo Bay Doors"
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fuv" = (
 /obj/structure/table/reinforced/fabric,
 /obj/item/tool/kitchen/knife/butcher,
@@ -6660,10 +6435,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "fzS" = (
 /obj/docking_port/stationary/escape_pod,
 /turf/open/floor/plating,
@@ -6757,9 +6529,7 @@
 "fCs" = (
 /obj/structure/largecrate/supply/supplies/metal,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fCF" = (
 /obj/machinery/vending/weapon{
 	pixel_y = 27;
@@ -6789,9 +6559,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "fEI" = (
 /obj/structure/closet/radiation,
 /turf/open/floor/mainship/sterile/purple/side{
@@ -6825,9 +6593,7 @@
 /turf/open/floor/mainship/green{
 	dir = 6
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fFk" = (
 /turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
@@ -6867,10 +6633,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "fGf" = (
 /obj/machinery/light{
 	dir = 4
@@ -6907,10 +6670,7 @@
 	icon_state = "carpetside";
 	dir = 4
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "fGS" = (
 /obj/docking_port/stationary/ert/target{
 	id = "port_target";
@@ -6971,10 +6731,7 @@
 	pixel_y = 15
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "fJi" = (
 /obj/machinery/light,
 /obj/structure/largecrate/supply/supplies/mre,
@@ -7077,10 +6834,7 @@
 	dir = 2
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "fOv" = (
 /obj/machinery/light{
 	dir = 8
@@ -7099,10 +6853,7 @@
 /obj/structure/table/mainship,
 /obj/machinery/computer/station_alert,
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "fPG" = (
 /obj/structure/flora/pottedplant/nine,
 /turf/open/floor/mainship/red{
@@ -7166,10 +6917,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "fQx" = (
 /obj/item/tool/crowbar,
 /turf/open/floor/mainship/mono,
@@ -7181,10 +6929,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-21"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "fQR" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -7211,18 +6956,14 @@
 "fRo" = (
 /obj/structure/largecrate/packed,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fRN" = (
 /obj/structure/cable,
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "fSb" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -7253,10 +6994,7 @@
 	dir = 10;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "fTu" = (
 /obj/machinery/loadout_vendor,
 /obj/machinery/loadout_vendor,
@@ -7287,7 +7025,7 @@
 /obj/structure/sink,
 /obj/structure/mirror,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "fVd" = (
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/engineering/engine_core)
@@ -7366,9 +7104,7 @@
 "fXQ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fXW" = (
 /obj/machinery/vending/nanomed{
 	dir = 4
@@ -7380,9 +7116,7 @@
 "fYc" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fYe" = (
 /obj/structure/bed/chair/dropship/pilot{
 	dir = 1
@@ -7399,9 +7133,7 @@
 /turf/open/floor/mainship/green{
 	dir = 6
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "fYO" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
@@ -7491,7 +7223,7 @@
 /obj/machinery/light/mainship,
 /obj/structure/cable,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "gcd" = (
 /obj/machinery/door/airlock/mainship/generic/bathroom/toilet{
 	dir = 2
@@ -7562,7 +7294,7 @@
 /obj/structure/cable,
 /obj/machinery/light/mainship,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "gfz" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -7700,7 +7432,7 @@
 /area/mainship/groundhq/ntf/command/corporateliaison)
 "gkJ" = (
 /turf/closed/wall/mainship,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "glF" = (
 /obj/machinery/computer/security/marinemainship,
 /obj/structure/table/mainship,
@@ -7712,10 +7444,7 @@
 /obj/item/storage/box/handcuffs,
 /obj/item/storage/box/stuns,
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "glW" = (
 /obj/structure/curtain/open/shower,
 /obj/item/tool/soap{
@@ -7891,9 +7620,7 @@
 	},
 /obj/structure/barricade/solid/plasteel,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "gsf" = (
 /turf/closed/wall/mainship/outer,
 /area/mainship/living/officer_study)
@@ -8089,9 +7816,7 @@
 "gBG" = (
 /obj/machinery/light,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "gBN" = (
 /obj/structure/bed/chair/comfy,
 /turf/open/floor/carpet/red,
@@ -8120,9 +7845,7 @@
 	icon_state = "floor"
 	},
 /turf/open/floor/elevatorshaft,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "gDj" = (
 /turf/open/floor/urban/wood,
 /area/mainship/living/officer_study)
@@ -8200,9 +7923,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "gFZ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 8
@@ -8368,10 +8089,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "gMs" = (
 /obj/structure/table/mainship,
 /obj/item/storage/pill_bottle/imidazoline,
@@ -8493,9 +8211,7 @@
 /obj/structure/cable,
 /obj/structure/ladder,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "gSv" = (
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -8550,10 +8266,7 @@
 	buckle_lying = 0
 	},
 /turf/open/floor/carpet/royalblack,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "gTZ" = (
 /obj/structure/dropship_equipment/shuttle/weapon_holder/machinegun,
 /turf/open/floor/mainship/office,
@@ -8630,10 +8343,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-74"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "gVy" = (
 /obj/structure/table/urban/shiny_black,
 /turf/open/floor/carpet/red,
@@ -8719,10 +8429,7 @@
 	dir = 1;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "gZH" = (
 /obj/structure/closet/firecloset,
 /obj/machinery/camera/autoname/mainship{
@@ -8798,10 +8505,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "hcn" = (
 /obj/structure/cable,
 /turf/open/shuttle/escapepod,
@@ -8818,19 +8522,14 @@
 	pixel_y = 10
 	},
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "hcG" = (
 /obj/structure/dropship_equipment/shuttle/weapon_holder/heavylaser,
 /turf/open/floor/mainship/office,
 /area/mainship/hallways/hangar)
 "hcP" = (
 /turf/open/floor/mainship/empty,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "hcR" = (
 /turf/closed/wall/mainship,
 /area/mainship/groundhq/ntf/engineering/ce_room)
@@ -8993,9 +8692,7 @@
 "hia" = (
 /obj/structure/largecrate/supply/supplies/plastic,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "hid" = (
 /obj/machinery/light/mainship/small{
 	dir = 8
@@ -9013,10 +8710,7 @@
 /area/mainship/living/tankerbunks)
 "hjG" = (
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "hjS" = (
 /turf/open/floor/step_trigger/supply_fall/row_one/two,
 /area/mainship/squads/req)
@@ -9356,7 +9050,7 @@
 	},
 /obj/effect/spawner/random/misc/soap/regularweighted,
 /turf/open/floor/mainship/sterile/dark,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "hzx" = (
 /obj/machinery/door/airlock/mainship/research/glass/cell/cell1{
 	id = "containmentcell_1"
@@ -9479,9 +9173,7 @@
 "hGS" = (
 /obj/effect/landmark/start/job/shiptech,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "hGU" = (
 /obj/structure/prop/mainship/sensor_computer1/sd,
 /turf/open/floor/mainship/tcomms,
@@ -9701,9 +9393,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "hRi" = (
 /obj/structure/bed/chair/wood/wings,
 /obj/structure/barricade/handrail/wire{
@@ -9823,10 +9513,7 @@
 	dir = 1;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "hTn" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/junction/flipped{
@@ -9847,10 +9534,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-157"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "hTH" = (
 /turf/closed/wall/mainship,
 /area/mainship/groundhq/ntf/shipboard/chief_mp_office{
@@ -9877,9 +9561,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "hUy" = (
 /obj/structure/curtain/open/black,
 /obj/structure/window/framed/mainship/toughened{
@@ -10105,10 +9787,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "ici" = (
 /obj/effect/spawner/random/misc/structure/flavorvending/cigaretteweighted,
 /obj/item/coin/iron,
@@ -10128,10 +9807,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "idg" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/mainship/maint{
@@ -10225,10 +9901,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "ihk" = (
 /obj/structure/table/mainship,
 /obj/item/storage/fancy/cigarettes/kpack,
@@ -10290,10 +9963,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "ilm" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/mainship,
@@ -10378,9 +10048,7 @@
 "iok" = (
 /obj/structure/cable/multilayer/layer12,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "ioM" = (
 /obj/structure/safe,
 /obj/item/clothing/mask/cigarette/cigar/havana,
@@ -10393,10 +10061,7 @@
 /obj/item/weapon/sword/captain,
 /obj/item/disk/nuclear/red,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "ipA" = (
 /obj/structure/cable,
 /turf/open/floor/plating,
@@ -10477,9 +10142,7 @@
 /turf/open/floor/mainship/cargo/arrow{
 	dir = 8
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "itc" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk,
@@ -10640,9 +10303,7 @@
 /area/mainship/ntf/fcroom)
 "izo" = (
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "izB" = (
 /turf/open/floor/mainship_hull/dir{
 	dir = 6
@@ -10682,9 +10343,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "iAq" = (
 /obj/structure/noticeboard,
 /turf/closed/wall/mainship,
@@ -10727,7 +10386,7 @@
 "iCo" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "iCy" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -10825,10 +10484,7 @@
 	dir = 4
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "iGg" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -10970,9 +10626,7 @@
 "iJZ" = (
 /obj/structure/closet/crate/mass_produced_crate/ammo,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "iKr" = (
 /obj/structure/window/framed/mainship,
 /obj/structure/curtain/open/temple,
@@ -10987,10 +10641,7 @@
 	pixel_x = 25
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "iKC" = (
 /obj/machinery/marine_selector/clothes/medic,
 /obj/machinery/light/mainship{
@@ -11018,9 +10669,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "iKY" = (
 /obj/structure/table/wood/fancy,
 /obj/structure/barricade/handrail/wire{
@@ -11185,10 +10834,7 @@
 /obj/effect/ai_node,
 /obj/effect/landmark/start/latejoin,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "iSe" = (
 /obj/machinery/door/airlock/mainship/generic{
 	name = "\improper Quarters"
@@ -11397,9 +11043,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "iYl" = (
 /obj/structure/cable,
 /obj/machinery/light/small,
@@ -11435,9 +11079,7 @@
 "jaF" = (
 /obj/machinery/light/floor,
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "jaO" = (
 /turf/closed/shuttle/ert{
 	icon_state = "leftengine_2";
@@ -11496,7 +11138,7 @@
 /obj/machinery/power/apc,
 /obj/structure/cable,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "jft" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
@@ -11932,9 +11574,7 @@
 /area/mainship/hull/lower_hull)
 "jCB" = (
 /turf/closed/wall/mainship,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "jDn" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/wood,
@@ -12016,9 +11656,7 @@
 "jFp" = (
 /obj/structure/largecrate/supply/supplies/sandbags,
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "jFV" = (
 /turf/open/floor/tile/darkish,
 /area/mainship/groundhq/ntf/crimsonveil)
@@ -12046,9 +11684,7 @@
 /obj/effect/ai_node,
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "jGt" = (
 /obj/structure/barricade/solid{
 	dir = 8
@@ -12072,10 +11708,7 @@
 	pixel_y = 40
 	},
 /turf/open/floor/mainship/sterile/white,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "jHE" = (
 /obj/structure/dropship_equipment/electronics/spotlights,
 /turf/open/floor/mainship/office,
@@ -12103,10 +11736,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-55"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "jIx" = (
 /obj/machinery/firealarm{
 	dir = 8
@@ -12129,7 +11759,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "jJu" = (
 /obj/machinery/door/airlock/mainship/maint{
 	dir = 2
@@ -12156,9 +11786,7 @@
 "jJN" = (
 /obj/machinery/floodlight/landing,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "jJZ" = (
 /obj/machinery/vending/MarineMed,
 /turf/open/floor/mainship/red{
@@ -12179,10 +11807,7 @@
 	dir = 9;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "jKu" = (
 /obj/machinery/door/airlock/mainship/marine/general/corps,
 /obj/machinery/door/firedoor/mainship,
@@ -12332,10 +11957,7 @@
 	dir = 2
 	},
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "jRi" = (
 /obj/machinery/light/mainship/small{
 	dir = 1
@@ -12360,10 +11982,7 @@
 /obj/structure/window/framed/mainship,
 /obj/structure/cable,
 /turf/open/floor/plating,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "jRz" = (
 /obj/structure/bed/chair/sofa/corner{
 	dir = 1
@@ -12493,9 +12112,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/effect/ai_node,
 /turf/open/floor/mainship/floor,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "jXM" = (
 /obj/machinery/door_control{
 	id = "bigdorm5"
@@ -12610,10 +12227,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "kbb" = (
 /obj/structure/bed/chair/comfy{
 	dir = 8
@@ -12633,7 +12247,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "kbR" = (
 /obj/effect/landmark/start/job/staffofficer,
 /obj/effect/landmark/start/job/staffofficer,
@@ -12683,10 +12297,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "keH" = (
 /turf/closed/wall/mainship/white,
 /area/mainship/medical/cmo_office)
@@ -12766,9 +12377,7 @@
 	})
 "kkx" = (
 /turf/open/floor/mainship/orange,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "kkC" = (
 /obj/machinery/pipedispenser,
 /turf/open/floor/mainship/mono,
@@ -12852,10 +12461,7 @@
 /obj/item/stack/medical/heal_pack/advanced/bruise_pack,
 /obj/item/stack/medical/heal_pack/advanced/burn_pack,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "kmX" = (
 /obj/machinery/light/mainship/small{
 	dir = 1
@@ -12871,10 +12477,7 @@
 "kni" = (
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "knp" = (
 /obj/machinery/door/poddoor/mainship/umbilical/south{
 	dir = 2
@@ -12974,10 +12577,7 @@
 /obj/item/attachable/reddot,
 /obj/item/clothing/glasses/night/m42_night_goggles/ntc_b,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "kqK" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/ai_node,
@@ -13143,9 +12743,7 @@
 "kwl" = (
 /obj/machinery/floodlight/landing/hq,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "kwm" = (
 /obj/machinery/light/mainship/small{
 	dir = 4
@@ -13161,9 +12759,7 @@
 	req_access = list(9)
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "kwE" = (
 /obj/structure/table/urban/shiny_black,
 /obj/structure/window/reinforced{
@@ -13275,9 +12871,7 @@
 "kBp" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "kBz" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	name = "\improper Recreation Area";
@@ -13387,10 +12981,7 @@
 	light_color = "#da2f1b"
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "kGJ" = (
 /obj/machinery/door/poddoor/mainship/open/cic{
 	id = "shipside_cic_lockdown"
@@ -13418,9 +13009,7 @@
 "kHA" = (
 /obj/docking_port/stationary/supply/vehicle,
 /turf/open/floor/mainship/empty,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "kHG" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -13497,15 +13086,11 @@
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "kLi" = (
 /obj/machinery/camera/autoname/mainship,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "kLx" = (
 /obj/machinery/smartfridge/drinks,
 /turf/closed/wall/mainship/outer,
@@ -13560,9 +13145,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/orange,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "kNA" = (
 /obj/structure/disposalpipe/segment{
 	dir = 1
@@ -13570,10 +13153,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "kNB" = (
 /obj/machinery/door_control{
 	id = "bigdorm4"
@@ -13644,9 +13224,7 @@
 /obj/machinery/light,
 /obj/effect/ai_node,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "kOX" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -13968,10 +13546,7 @@
 /obj/machinery/door/window,
 /obj/effect/spawner/random/misc/soap/regularweighted,
 /turf/open/floor/mainship/sterile/dark,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "kXT" = (
 /turf/open/floor/mainship/black{
 	dir = 4
@@ -14007,10 +13582,7 @@
 "kZr" = (
 /obj/machinery/status_display,
 /turf/closed/wall/mainship,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "kZX" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave,
@@ -14063,10 +13635,7 @@
 /obj/item/stack/sheet/mineral/gold,
 /obj/structure/safe,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "lbL" = (
 /obj/effect/turf_decal/warning_stripes/thick{
 	dir = 4
@@ -14128,10 +13697,7 @@
 "lcX" = (
 /obj/machinery/holopad,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "ldu" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/cable,
@@ -14169,10 +13735,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "lfd" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -14221,9 +13784,7 @@
 "lgT" = (
 /obj/machinery/light/small,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "lhX" = (
 /obj/structure/table/reinforced/fabric,
 /obj/machinery/microwave,
@@ -14233,10 +13794,7 @@
 /obj/structure/cable,
 /obj/machinery/power/monitor/core,
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "liC" = (
 /turf/open/floor/mainship/sterile/side{
 	dir = 10
@@ -14282,10 +13840,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "lji" = (
 /obj/structure/bed/chair/nometal{
 	dir = 8
@@ -14318,10 +13873,7 @@
 	dir = 1
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "lkK" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 4
@@ -14355,10 +13907,7 @@
 	},
 /obj/structure/table/wood/fancy,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "lmL" = (
 /obj/machinery/computer/squad_manager,
 /turf/open/floor/mainship,
@@ -14522,9 +14071,7 @@
 "ltn" = (
 /obj/machinery/light/small,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "ltB" = (
 /obj/effect/soundplayer,
 /turf/closed/wall/mainship,
@@ -14653,9 +14200,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "lxq" = (
 /obj/structure/bed/fancy{
 	pixel_y = 12
@@ -14674,10 +14219,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-110"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "lxL" = (
 /obj/effect/landmark/start/job/squadsmartgunner,
 /obj/effect/landmark/start/job/squadsmartgunner,
@@ -14714,9 +14256,7 @@
 "lzd" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "lzx" = (
 /obj/structure/transport/linear/public{
 	icon = 'icons/turf/elevator.dmi';
@@ -14741,13 +14281,10 @@
 	},
 /obj/item/reagent_containers/cup/glass/waterbottle/large,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "lAS" = (
 /turf/open/floor/mainship/sterile/dark,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "lBy" = (
 /turf/open/floor/mainship/floor,
 /area/mainship/living/tankerbunks)
@@ -14849,10 +14386,7 @@
 	on = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "lEE" = (
 /obj/structure/cable,
 /obj/machinery/camera/autoname/mainship{
@@ -14942,10 +14476,7 @@
 /obj/item/reagent_containers/hypospray/autoinjector/spacedrugs,
 /obj/structure/table/wood/fancy,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "lHx" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 4
@@ -15074,10 +14605,7 @@
 /area/mainship/living/cryo_cells)
 "lLY" = (
 /turf/closed/wall/mainship/outer,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "lMh" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/mainship,
@@ -15148,10 +14676,7 @@
 	},
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/plating/platebotc,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "lOG" = (
 /obj/structure/largecrate/supply/medicine/optable,
 /turf/open/floor/mainship/cargo,
@@ -15177,9 +14702,7 @@
 "lOS" = (
 /obj/effect/landmark/start/job/shiptech,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "lPh" = (
 /obj/structure/window/reinforced/tinted/frosted{
 	dir = 8
@@ -15196,9 +14719,7 @@
 "lPu" = (
 /obj/structure/largecrate/supply/vehicle/truck_treaded,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "lPC" = (
 /obj/machinery/computer/cloning_console/vats,
 /turf/open/floor/mainship/sterile/corner,
@@ -15259,9 +14780,7 @@
 "lRY" = (
 /obj/machinery/light/floor,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "lSf" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -15296,9 +14815,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "lUE" = (
 /obj/structure/table/wood/fancy,
 /obj/item/trash/plate{
@@ -15593,9 +15110,7 @@
 /obj/structure/cable,
 /obj/machinery/power/smes/buildable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "miE" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -15765,10 +15280,7 @@
 "moY" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "mpf" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
@@ -15988,10 +15500,7 @@
 	dir = 6;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "mxn" = (
 /obj/structure/rack,
 /obj/item/storage/box/emps,
@@ -16096,9 +15605,7 @@
 /obj/item/clothing/glasses/welding,
 /obj/structure/rack,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "mBJ" = (
 /obj/machinery/telecomms/processor/preset_four,
 /turf/open/floor/mainship/tcomms,
@@ -16197,10 +15704,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "mFa" = (
 /obj/machinery/firealarm{
 	dir = 4
@@ -16378,10 +15882,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "mMG" = (
 /obj/machinery/vending/weapon,
 /turf/open/floor/mainship/floor,
@@ -16459,9 +15960,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "mOC" = (
 /obj/machinery/firealarm,
 /obj/structure/table/mainship/nometal,
@@ -16536,9 +16035,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "mTB" = (
 /obj/machinery/door/airlock/mainship/security{
 	dir = 1;
@@ -16659,9 +16156,7 @@
 /turf/open/floor/mainship/orange{
 	dir = 4
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "mYP" = (
 /obj/structure/bed/bedroll{
 	pixel_x = -1;
@@ -16828,10 +16323,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "ngD" = (
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
 	dir = 2;
@@ -16874,10 +16366,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-38"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "niN" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -17171,9 +16660,7 @@
 	},
 /obj/structure/prop/mainship/railing/corner,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "nzk" = (
 /obj/structure/window/framed/mainship/requisitions,
 /obj/machinery/door/poddoor/shutters/mainship/req/ro,
@@ -17199,10 +16686,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "nBn" = (
 /obj/machinery/power/apc/mainship,
 /obj/structure/cable,
@@ -17255,9 +16739,7 @@
 "nEl" = (
 /obj/structure/largecrate/supply/explosives/disposable,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "nEG" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 9
@@ -17488,9 +16970,7 @@
 /turf/open/floor/mainship/orange{
 	dir = 8
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "nOt" = (
 /obj/structure/table/mainship/nometal,
 /obj/effect/spawner/random/food_or_drink/packagedbar,
@@ -17534,10 +17014,7 @@
 /obj/structure/cable,
 /obj/machinery/power/apc/mainship,
 /turf/open/floor/mainship/office,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "nPH" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
@@ -17566,10 +17043,7 @@
 	spawn_anchored = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "nQu" = (
 /obj/structure/table/mainship,
 /turf/open/floor/wood,
@@ -17621,10 +17095,7 @@
 /obj/machinery/door/airlock/mainship/maint,
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "nSt" = (
 /obj/structure/ship_ammo/cas/laser_battery,
 /turf/open/floor/mainship/cargo/arrow{
@@ -17697,20 +17168,14 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-157"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "nUi" = (
 /obj/machinery/cryopod,
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "nUt" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -17721,15 +17186,13 @@
 "nUA" = (
 /obj/structure/largecrate/random/barrel/yellow,
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "nUT" = (
 /obj/machinery/shower{
 	dir = 8
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "nUY" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/window/reinforced{
@@ -17814,10 +17277,7 @@
 "nYf" = (
 /obj/machinery/computer/camera_advanced/overwatch/military/main,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "nYr" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
@@ -18055,10 +17515,7 @@
 /turf/open/floor/carpet{
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "oet" = (
 /obj/machinery/hydroponics,
 /turf/open/floor/prison/darkyellow{
@@ -18120,9 +17577,7 @@
 /obj/effect/ai_node,
 /obj/structure/cable,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "oiw" = (
 /obj/structure/cable,
 /obj/machinery/light{
@@ -18144,7 +17599,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "ojh" = (
 /obj/structure/bed/chair/comfy{
 	dir = 8
@@ -18263,9 +17718,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "opY" = (
 /obj/effect/landmark/start/job/squadcorpsman,
 /obj/effect/landmark/start/job/squadcorpsman,
@@ -18313,9 +17766,7 @@
 "osb" = (
 /obj/structure/largecrate/supply/supplies/plasteel,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "ose" = (
 /obj/machinery/shower{
 	dir = 1
@@ -18329,10 +17780,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-137"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "osB" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -18344,9 +17792,7 @@
 /obj/machinery/power/apc/mainship/hardened,
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "otx" = (
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
 	dir = 2;
@@ -18471,10 +17917,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-157"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "oyy" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 4
@@ -18483,10 +17926,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-21"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "oyH" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -18495,10 +17935,7 @@
 	dir = 4
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "oyN" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment{
@@ -18545,10 +17982,7 @@
 	phone_id = "Third Floor Checkpoint"
 	},
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "oAa" = (
 /turf/closed/wall/mainship,
 /area/mainship/groundhq/ntf/engineering/lower_engineering)
@@ -18613,9 +18047,7 @@
 /obj/structure/cable,
 /obj/structure/ladder,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "oDm" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/cable,
@@ -18742,10 +18174,7 @@
 /obj/structure/cable,
 /obj/effect/landmark/start/latejoin,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "oHB" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -18802,9 +18231,7 @@
 "oJG" = (
 /obj/structure/largecrate/supply/ammo/standard_hmg,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "oJY" = (
 /turf/closed/wall/mainship/outer,
 /area/mainship/hull/upper_hull)
@@ -18907,7 +18334,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "oRf" = (
 /obj/item/camera_film,
 /obj/item/camera,
@@ -18929,9 +18356,7 @@
 "oSa" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "oSb" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 9
@@ -18970,10 +18395,7 @@
 	},
 /obj/structure/table/wood/fancy,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "oTB" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -19056,9 +18478,7 @@
 	},
 /obj/structure/prop/mainship/railing,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "oXl" = (
 /obj/structure/rack,
 /obj/item/reagent_containers/food/drinks/bottle/wine,
@@ -19127,9 +18547,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "oZK" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -19175,10 +18593,7 @@
 	name = "CEO's Office"
 	},
 /turf/open/floor/mainship/office,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "pcv" = (
 /obj/structure/bed/chair/wood{
 	dir = 1
@@ -19200,9 +18615,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "pej" = (
 /obj/machinery/door/airlock/mainship/maint,
 /obj/machinery/door/poddoor/shutters/mainship/selfdestruct,
@@ -19276,9 +18689,7 @@
 "phx" = (
 /obj/item/tool/crowbar,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "phE" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 5
@@ -19286,10 +18697,7 @@
 /turf/open/floor/mainship/red{
 	dir = 8
 	},
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "phH" = (
 /obj/effect/ai_node,
 /obj/machinery/door_control/mainship{
@@ -19297,16 +18705,11 @@
 	name = "tank bay doors"
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "phM" = (
 /obj/machinery/cryopod/right,
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "phN" = (
 /obj/structure/sign/engie,
 /obj/effect/remote_teleporter_linker/pair4,
@@ -19405,9 +18808,7 @@
 	},
 /obj/machinery/camera/autoname/mainship,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "pmp" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -19559,10 +18960,7 @@
 "psS" = (
 /obj/structure/flora/pottedplant/twentytwo,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "ptx" = (
 /obj/structure/window/framed/mainship/toughened{
 	name = "kevlar-weave infused bulletproof window"
@@ -19612,10 +19010,7 @@
 /area/mainship/hallways/synthdorms)
 "pvr" = (
 /turf/closed/wall/mainship,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "pvu" = (
 /obj/machinery/shower{
 	dir = 4
@@ -19673,10 +19068,7 @@
 	dir = 4
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "pyl" = (
 /obj/structure/table/black,
 /obj/structure/flora/pottedplant/fourteen,
@@ -19764,10 +19156,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "pDI" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 4
@@ -19984,10 +19373,7 @@
 "pOb" = (
 /obj/structure/ladder,
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "pOj" = (
 /obj/machinery/vending/cola,
 /turf/open/floor/mainship/mono,
@@ -19999,10 +19385,7 @@
 	spawn_anchored = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "pPb" = (
 /turf/open/floor/step_trigger/supply_fall/row_four/four,
 /area/mainship/squads/req)
@@ -20014,9 +19397,7 @@
 	dir = 1
 	},
 /turf/closed/wall/mainship,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "pPu" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
@@ -20075,10 +19456,7 @@
 /obj/structure/cable,
 /obj/machinery/door/airlock/mainship/maint,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "pTk" = (
 /turf/open/ground/coast/corner{
 	dir = 4
@@ -20094,9 +19472,7 @@
 	},
 /obj/structure/prop/mainship/railing,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "pTL" = (
 /obj/structure/table/reinforced,
 /obj/item/taperecorder,
@@ -20272,10 +19648,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "pYO" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -20326,9 +19699,7 @@
 "qbv" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qbB" = (
 /obj/structure/bed/fancy{
 	pixel_y = 12
@@ -20481,9 +19852,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qgo" = (
 /turf/open/floor/mainship/black,
 /area/mainship/squads/general)
@@ -20569,9 +19938,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "qjj" = (
 /turf/open/floor/mainship_hull/dir,
 /area/mainship/hull/lower_hull)
@@ -20614,9 +19981,7 @@
 /turf/open/floor/mainship/cargo/arrow{
 	dir = 1
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qme" = (
 /obj/structure/disposaloutlet{
 	dir = 4
@@ -20678,10 +20043,7 @@
 /area/mainship/groundhq/ntf/command/corporateliaison)
 "qnG" = (
 /turf/closed/wall/mainship,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "qoX" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -20719,9 +20081,7 @@
 "qpP" = (
 /obj/structure/largecrate/guns/russian,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qqa" = (
 /obj/machinery/elevator_control_panel/directional/north{
 	linked_elevator_id = "elevator"
@@ -20748,9 +20108,7 @@
 "qqi" = (
 /obj/structure/largecrate/random/barrel/brown,
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qqu" = (
 /obj/structure/filingcabinet/medical,
 /turf/open/floor/mainship/floor,
@@ -20758,9 +20116,7 @@
 "qqS" = (
 /obj/machinery/light,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qqZ" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -20782,9 +20138,7 @@
 "qsl" = (
 /obj/structure/largecrate/random/barrel,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qsr" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -20803,9 +20157,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qsO" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 9
@@ -20894,9 +20246,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qvc" = (
 /obj/machinery/holopad,
 /turf/open/floor/mainship/floor,
@@ -21091,9 +20441,7 @@
 "qEd" = (
 /obj/vehicle/ridden/powerloader,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qEk" = (
 /obj/effect/soundplayer,
 /turf/closed/wall/mainship,
@@ -21158,9 +20506,7 @@
 	name = "Cargo Bay Doors"
 	},
 /turf/open/floor/mainship/orange/corner,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qFX" = (
 /obj/structure/bed,
 /obj/effect/spawner/random/misc/bedsheet,
@@ -21193,10 +20539,7 @@
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "qGX" = (
 /obj/machinery/door/airlock/mainship/marine/general/corps,
 /obj/machinery/door/firedoor/mainship,
@@ -21283,10 +20626,7 @@
 "qLy" = (
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "qLX" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/sterile/dark,
@@ -21348,9 +20688,7 @@
 /area/mainship/command/self_destruct)
 "qOE" = (
 /turf/closed/wall/mainship/white,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "qOO" = (
 /obj/machinery/camera/autoname/mainship,
 /obj/machinery/light{
@@ -21487,9 +20825,7 @@
 "qTw" = (
 /obj/structure/largecrate/supply/weapons/hpr,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qUg" = (
 /obj/machinery/door/airlock/mainship/maint,
 /obj/structure/cable,
@@ -21592,9 +20928,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "qYb" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 2
@@ -21749,10 +21083,7 @@
 "reL" = (
 /obj/structure/window/framed/mainship/requisitions,
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "reO" = (
 /obj/structure/window/framed/mainship,
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
@@ -21838,10 +21169,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-110"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "rll" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -21890,10 +21218,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/white,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "rmO" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
@@ -21986,16 +21311,12 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "rsv" = (
 /turf/open/floor/mainship/orange/corner{
 	dir = 4
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "rsG" = (
 /obj/structure/closet/secure_closet/CMO,
 /turf/open/floor/carpet{
@@ -22263,10 +21584,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "rDx" = (
 /obj/structure/table/reinforced,
 /obj/item/healthanalyzer,
@@ -22307,10 +21625,7 @@
 	id = "corpsec_commander"
 	},
 /turf/open/floor/plating,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "rFK" = (
 /obj/effect/turf_decal/warning_stripes/thick/corner{
 	dir = 1
@@ -22358,9 +21673,7 @@
 /turf/open/floor/mainship/orange/corner{
 	dir = 8
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "rJx" = (
 /obj/machinery/door/airlock/mainship/generic{
 	name = "\improper Synth Quarters";
@@ -22409,10 +21722,7 @@
 /obj/item/storage/box/nt_mre,
 /obj/structure/table/reinforced/fabric,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "rMn" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -22433,9 +21743,7 @@
 "rNf" = (
 /obj/structure/largecrate/supply/supplies/cloth,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "rNt" = (
 /obj/machinery/door/poddoor/mainship/mech,
 /obj/structure/cable,
@@ -22501,9 +21809,7 @@
 /area/mainship/groundhq/ntf/shipboard/brig)
 "rPy" = (
 /turf/closed/wall/mainship,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "rQo" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment{
@@ -22557,10 +21863,7 @@
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod,
 /turf/open/floor/mainship/stripesquare,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "rSp" = (
 /obj/structure/window/framed/mainship,
 /obj/structure/curtain/open/temple{
@@ -22631,7 +21934,7 @@
 /area/mainship/squads/general)
 "rUZ" = (
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "rVa" = (
 /turf/open/floor/prison/darkyellow/corner{
 	dir = 4
@@ -22657,9 +21960,7 @@
 /obj/structure/cable,
 /obj/structure/table/mainship/nometal,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "rWE" = (
 /obj/effect/map_spawner/hypersleep/sec{
 	spawn_anchored = 1
@@ -22693,10 +21994,7 @@
 	on = 1
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "rXt" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/mainship_hull/dir{
@@ -22732,10 +22030,7 @@
 	},
 /obj/structure/curtain/open/shower,
 /turf/open/floor/mainship/sterile/white,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "rZg" = (
 /obj/structure/transmitter{
 	phone_category = "Corpsec";
@@ -22783,10 +22078,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "saQ" = (
 /obj/item/reagent_containers/spray/cleaner,
 /obj/item/reagent_containers/spray/cleaner,
@@ -22901,10 +22193,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-38"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "sdr" = (
 /obj/item/storage/firstaid/regular{
 	pixel_x = 3;
@@ -22935,10 +22224,7 @@
 /obj/structure/table/wood/fancy,
 /obj/item/supplytablet,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "sed" = (
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
 	dir = 2;
@@ -22985,7 +22271,7 @@
 	name = "Bathroom"
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "sgM" = (
 /obj/structure/closet/secure_closet/xeno_cage,
 /turf/open/floor/mainship/cargo,
@@ -23012,9 +22298,7 @@
 "shG" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/cargo/arrow,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "shW" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
@@ -23059,10 +22343,7 @@
 /area/mainship/living/officer_study)
 "slL" = (
 /turf/closed/wall/mainship,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "slM" = (
 /obj/machinery/vending/medical,
 /turf/open/floor/mainship/sterile/side{
@@ -23071,10 +22352,7 @@
 /area/mainship/medical/medical_science)
 "smP" = (
 /turf/open/floor/mainship/sterile/dark,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "snR" = (
 /obj/machinery/floodlight/landing,
 /obj/machinery/landinglight/cas{
@@ -23118,9 +22396,7 @@
 	dir = 8
 	},
 /turf/open/floor/elevatorshaft,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "sot" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment{
@@ -23139,9 +22415,7 @@
 	dir = 2
 	},
 /turf/closed/wall/mainship,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "spD" = (
 /obj/machinery/light/mainship/small{
 	dir = 8
@@ -23266,9 +22540,7 @@
 	dir = 2
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "stw" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -23357,10 +22629,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-203"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "swD" = (
 /obj/machinery/vending/medical/shipside,
 /turf/open/floor/mainship/sterile/side{
@@ -23373,9 +22642,7 @@
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "swM" = (
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "sxd" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -23537,7 +22804,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "sCz" = (
 /obj/machinery/door/airlock/multi_tile/mainship/medidoor/medbay/free_access{
 	dir = 2
@@ -23568,9 +22835,7 @@
 /area/mainship/hallways/dorm3)
 "sEl" = (
 /turf/closed/wall/mainship/outer/reinforced,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "sEn" = (
 /obj/item/reagent_containers/food/snacks/meat/monkey,
 /obj/item/reagent_containers/food/snacks/meat/monkey,
@@ -23641,10 +22906,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/mainship/office,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "sHz" = (
 /obj/structure/cable,
 /obj/effect/landmark/start/job/vanguard,
@@ -24028,9 +23290,7 @@
 /area/mainship/squads/req)
 "sVq" = (
 /turf/open/floor/mainship/orange/corner,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "sVH" = (
 /turf/open/floor/mainship/black{
 	dir = 9
@@ -24047,10 +23307,7 @@
 	})
 "sVZ" = (
 /turf/closed/wall/mainship,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "sWc" = (
 /obj/structure/cable,
 /obj/machinery/light/small{
@@ -24155,10 +23412,7 @@
 	},
 /obj/machinery/disposal,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "taD" = (
 /obj/structure/catwalk,
 /turf/open/floor/mainship/mono,
@@ -24197,9 +23451,7 @@
 "taW" = (
 /obj/structure/largecrate/random/barrel/yellow,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "taY" = (
 /obj/machinery/door/airlock/mainship/command/cic{
 	dir = 2
@@ -24388,9 +23640,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "tic" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/cable,
@@ -24847,9 +24097,7 @@
 /turf/open/floor/mainship/orange/corner{
 	dir = 1
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "tzK" = (
 /obj/machinery/camera/autoname/mainship,
 /turf/open/floor/plating/ground/dirt,
@@ -24892,10 +24140,7 @@
 	dir = 8
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "tBd" = (
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
@@ -24940,7 +24185,7 @@
 "tDi" = (
 /obj/structure/sign/restroom,
 /turf/closed/wall/mainship,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "tDw" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/storage/firstaid/adv,
@@ -25004,9 +24249,7 @@
 /turf/open/floor/mainship/orange{
 	dir = 1
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "tFY" = (
 /obj/machinery/light{
 	dir = 1
@@ -25187,10 +24430,7 @@
 	},
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/plating/platebotc,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "tNx" = (
 /obj/structure/cable,
 /obj/machinery/light{
@@ -25232,9 +24472,7 @@
 	specific_transport_id = "cargoelevator"
 	},
 /turf/open/floor/elevatorshaft,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "tPg" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -25324,9 +24562,7 @@
 /obj/structure/ladder,
 /obj/structure/cable/multilayer/layer23,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "tSR" = (
 /obj/machinery/door_control{
 	id = "bigdorm2"
@@ -25373,10 +24609,7 @@
 "tUb" = (
 /obj/structure/window/framed/mainship,
 /turf/closed/wall/mainship/outer,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "tVt" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/cable,
@@ -25674,9 +24907,7 @@
 /obj/machinery/vending/nanomed,
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "uhw" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 9
@@ -25693,9 +24924,7 @@
 /turf/open/floor/mainship/orange{
 	dir = 4
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "uiu" = (
 /obj/item/reagent_containers/spray/cleaner,
 /turf/open/floor/mainship/mono,
@@ -25728,10 +24957,7 @@
 "uiY" = (
 /obj/effect/soundplayer,
 /turf/closed/wall/mainship,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "ujp" = (
 /turf/open/floor/mainship/red{
 	dir = 9
@@ -25793,10 +25019,7 @@
 	},
 /obj/machinery/cic_maptable/drawable,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "umR" = (
 /obj/structure/cable,
 /obj/machinery/light/small,
@@ -25824,10 +25047,7 @@
 	id = "captainprivacyshutters"
 	},
 /turf/open/floor/plating,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "uog" = (
 /obj/machinery/light/small{
 	dir = 1
@@ -25835,9 +25055,7 @@
 /obj/structure/cable,
 /obj/machinery/camera/autoname/mainship,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "uoG" = (
 /obj/machinery/shower{
 	dir = 4;
@@ -25894,9 +25112,7 @@
 /area/mainship/groundhq/ntf/shipboard/brig_cells)
 "urx" = (
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "ury" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -25930,7 +25146,7 @@
 /obj/structure/cable,
 /obj/structure/sign/restroom,
 /turf/open/floor/mainship/mono,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "utl" = (
 /obj/structure/rack,
 /obj/structure/ob_ammo/ob_fuel,
@@ -26151,7 +25367,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "uAq" = (
 /obj/structure/table/mainship,
 /obj/item/toy/deck/kotahi,
@@ -26164,10 +25380,7 @@
 "uBd" = (
 /obj/structure/window/framed/mainship/toughened,
 /turf/open/floor/plating,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "uBe" = (
 /obj/machinery/door/firedoor/mainship,
 /obj/structure/table/reinforced,
@@ -26364,9 +25577,7 @@
 "uJZ" = (
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "uKI" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -26494,9 +25705,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "uRk" = (
 /obj/machinery/vending/weapon,
 /turf/open/floor/mainship/green{
@@ -26538,10 +25747,7 @@
 /obj/structure/cable,
 /obj/effect/landmark/start/latejoin,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "uSQ" = (
 /obj/effect/ai_node,
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
@@ -26596,10 +25802,7 @@
 	dir = 4
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "uUn" = (
 /obj/structure/table/mainship,
 /obj/machinery/computer/atmos_alert,
@@ -26609,10 +25812,7 @@
 	phone_id = "Aux Power Monitoring"
 	},
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "uUO" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 5
@@ -26652,9 +25852,7 @@
 /obj/item/teleporter_kit/premade,
 /obj/effect/turf_decal/warning_stripes,
 /turf/open/floor/mainship/tcomms,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "uWU" = (
 /obj/structure/closet/secure_closet/engineering_personal,
 /obj/item/storage/backpack/marine/engineerpack,
@@ -26743,9 +25941,7 @@
 	height = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "uZJ" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 4
@@ -26896,9 +26092,7 @@
 /obj/machinery/power/apc/mainship,
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "vgL" = (
 /obj/item/spacecash/c20{
 	pixel_x = 3;
@@ -26997,10 +26191,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/white,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "vkz" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -27190,10 +26381,7 @@
 	on = 1
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "vqE" = (
 /obj/structure/cable,
 /obj/machinery/power/fusion_engine/preset,
@@ -27271,19 +26459,14 @@
 "vuk" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "vum" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/red/corner{
 	dir = 8
 	},
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "vun" = (
 /obj/machinery/light{
 	dir = 4
@@ -27307,9 +26490,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "vvN" = (
 /obj/docking_port/stationary/marine_dropship/crash_target,
 /turf/open/floor/mainship/sterile/dark,
@@ -27330,10 +26511,7 @@
 /obj/structure/bookcase,
 /obj/item/book/codebook,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "vxd" = (
 /obj/machinery/door_control/mainship/checkpoint{
 	id = "floor3shiplockdown";
@@ -27397,9 +26575,7 @@
 /obj/structure/cable,
 /obj/machinery/power/smes/buildable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/main{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering)
 "vzV" = (
 /obj/structure/window/reinforced{
 	pixel_y = -6
@@ -27483,10 +26659,7 @@
 "vDu" = (
 /obj/machinery/light/mainship,
 /turf/open/floor/mainship/sterile/dark,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "vDv" = (
 /obj/machinery/vending/cola,
 /turf/open/floor/mainship/black/full,
@@ -27534,10 +26707,7 @@
 	on = 1
 	},
 /turf/open/floor/mainship/sterile/white,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "vGL" = (
 /obj/structure/rack,
 /obj/item/frame/table/gambling,
@@ -27567,9 +26737,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "vIh" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/cargo,
@@ -27614,10 +26782,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "vNj" = (
 /obj/item/toy/beach_ball,
 /turf/open/liquid/water/river/deep,
@@ -27663,10 +26828,7 @@
 	dir = 5;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "vQq" = (
 /obj/structure/cable,
 /obj/structure/table/mainship/nometal,
@@ -27728,9 +26890,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "vTM" = (
 /obj/machinery/door_control/mainship/checkpoint{
 	id = "floor3shipcheckpoint2";
@@ -27751,10 +26911,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/plating/plating_catwalk,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "vVz" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -27765,9 +26922,7 @@
 "vWu" = (
 /obj/structure/reagent_dispensers/fueltank/barrel,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "vWx" = (
 /obj/machinery/light/mainship/small,
 /turf/open/floor/plating/plating_catwalk,
@@ -27804,10 +26959,7 @@
 "vZC" = (
 /obj/machinery/cryopod,
 /turf/open/floor/mainship/mono,
-/area/centcom/valhalla/crew_quarters/cryo{
-	static_lighting = 1;
-	base_lighting_alpha = 0
-	})
+/area/mainship/nine_tailed_fox/cryo)
 "vZK" = (
 /obj/structure/window/framed/mainship/toughened{
 	name = "kevlar-weave infused bulletproof window"
@@ -27970,9 +27122,7 @@
 /obj/structure/cable,
 /obj/machinery/power/smes/buildable,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "wgi" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -28089,9 +27239,7 @@
 "wke" = (
 /obj/machinery/light/small,
 /turf/open/floor/plating/plating_catwalk,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "wkm" = (
 /obj/machinery/loadout_vendor,
 /turf/open/floor/mainship/white{
@@ -28146,9 +27294,7 @@
 /obj/structure/table/mainship/nometal,
 /obj/machinery/computer/voucher,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wlQ" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/black,
@@ -28168,10 +27314,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-137"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "wmy" = (
 /obj/machinery/recharger,
 /obj/structure/table/urban/shiny_black,
@@ -28250,29 +27393,20 @@
 "wnG" = (
 /obj/machinery/floodlight/landing,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wnH" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 1
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "woS" = (
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wpa" = (
 /turf/closed/wall/mainship/outer,
-/area/sulaco/engineering/lower_engineering{
-	name = "Lower Power"
-	})
+/area/mainship/nine_tailed_fox/engineering/lower_power)
 "wpn" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 8;
@@ -28292,10 +27426,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "wqc" = (
 /obj/machinery/vending/armor_supply{
 	pixel_y = 27;
@@ -28342,10 +27473,7 @@
 /obj/structure/cable,
 /obj/structure/window/framed/mainship,
 /turf/open/floor/mainship/mono,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "wsn" = (
 /mob/living/simple_animal/corgi/ranger,
 /turf/open/floor/mainship/black{
@@ -28371,9 +27499,7 @@
 /turf/open/floor/mainship/cargo/arrow{
 	dir = 4
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wuJ" = (
 /obj/structure/bed/chair/comfy/black{
 	dir = 1
@@ -28507,9 +27633,7 @@
 	name = "\improper Tank bay"
 	},
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wAy" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -28618,10 +27742,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "wFM" = (
 /obj/machinery/holopad,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -28643,9 +27764,7 @@
 "wHQ" = (
 /obj/structure/largecrate/random/barrel/green,
 /turf/open/floor/mainship/orange/full,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wIy" = (
 /obj/item/weapon/gun/sentry/big_sentry/premade,
 /obj/structure/barricade/solid/plasteel{
@@ -28783,9 +27902,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wMs" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
@@ -28806,10 +27923,7 @@
 	dir = 1
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "wMT" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -28856,9 +27970,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wOK" = (
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -28942,9 +28054,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wRc" = (
 /obj/structure/ladder,
 /turf/open/floor/mainship/cargo,
@@ -28971,10 +28081,7 @@
 /turf/open/floor/carpet{
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "wSd" = (
 /obj/structure/window/framed/mainship,
 /obj/machinery/door/firedoor/mainship{
@@ -29000,10 +28107,7 @@
 "wSN" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "wTa" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -29024,9 +28128,7 @@
 "wUw" = (
 /obj/structure/closet/crate/ammo,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wUR" = (
 /obj/structure/sign/evac,
 /turf/open/floor/mainship/mono,
@@ -29045,9 +28147,7 @@
 /turf/open/floor/mainship/cargo/arrow{
 	dir = 4
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "wWc" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
@@ -29103,10 +28203,7 @@
 	name = "CEO's Office"
 	},
 /turf/open/floor/wood,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "wXt" = (
 /obj/item/reagent_containers/food/snacks/grown/tomato,
 /obj/item/reagent_containers/food/snacks/grown/tomato,
@@ -29330,10 +28427,7 @@
 	},
 /obj/effect/landmark/start/job/ceo,
 /turf/open/floor/carpet,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "xhQ" = (
 /obj/effect/soundplayer,
 /turf/closed/wall/mainship,
@@ -29349,10 +28443,7 @@
 	dir = 9
 	},
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "xiA" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -29367,9 +28458,7 @@
 "xiJ" = (
 /obj/machinery/camera/autoname/mainship,
 /turf/open/floor/mainship/cargo,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "xiM" = (
 /obj/machinery/air_alarm{
 	dir = 1
@@ -29443,10 +28532,7 @@
 	dir = 9;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "xkf" = (
 /obj/structure/flora/ausbushes/brflowers,
 /turf/open/floor/grass,
@@ -29486,10 +28572,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-21"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "xlD" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -29625,10 +28708,7 @@
 	dir = 9
 	},
 /turf/open/floor/mainship/sterile/white,
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "xpf" = (
 /obj/machinery/power/apc/mainship{
 	dir = 1
@@ -29761,7 +28841,7 @@
 	},
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "xvy" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -29848,10 +28928,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "xxJ" = (
 /obj/structure/sign/fixedinplace/evac{
 	dir = 4;
@@ -29911,7 +28988,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/floor,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "xzT" = (
 /obj/machinery/light{
 	dir = 1
@@ -29921,10 +28998,7 @@
 "xAe" = (
 /obj/structure/window/framed/mainship,
 /turf/open/floor/plating,
-/area/deltastation/engineering{
-	name = "Engine Monitoring";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/monitoring)
 "xAy" = (
 /obj/machinery/floodlight/landing,
 /obj/machinery/landinglight/alamo{
@@ -29984,7 +29058,7 @@
 "xDE" = (
 /obj/effect/soundplayer,
 /turf/closed/wall/mainship,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "xDO" = (
 /obj/structure/disposalpipe/segment{
 	dir = 1
@@ -29996,10 +29070,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/urban/wood,
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "xDZ" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -30155,7 +29226,7 @@
 	pixel_y = -3
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/campaign/jungle_outpost/outpost/living/bathroom)
+/area/mainship/nine_tailed_fox/bathroom)
 "xJo" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -30182,9 +29253,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "xLj" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -30194,9 +29263,7 @@
 "xLn" = (
 /obj/machinery/vending/tool,
 /turf/open/floor/mainship/mono,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "xLo" = (
 /obj/machinery/door/poddoor/shutters/mainship/open/checkpoint{
 	dir = 2;
@@ -30237,9 +29304,7 @@
 /area/mainship/hallways/dorm1)
 "xMV" = (
 /turf/closed/wall/mainship,
-/area/deltastation/engineering/engine_smes{
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/engineering/smes)
 "xNc" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/floor,
@@ -30259,9 +29324,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/plating/plating_catwalk,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "xNL" = (
 /obj/structure/table/urban/shiny_black,
 /obj/machinery/chem_dispenser/soda,
@@ -30306,9 +29369,7 @@
 /turf/open/floor/mainship/orange{
 	dir = 1
 	},
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "xPO" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 8;
@@ -30322,10 +29383,7 @@
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
-/area/security/checkpoint{
-	outside = 0;
-	name = "Security Checkpoint"
-	})
+/area/mainship/nine_tailed_fox/security_checkpoint)
 "xPU" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 1
@@ -30449,10 +29507,7 @@
 /turf/open/floor/carpet/royalblack{
 	icon_state = "carpet_royalblack-137"
 	},
-/area/sulaco/command{
-	name = "Captain's Room";
-	outside = 0
-	})
+/area/mainship/nine_tailed_fox/captain_room)
 "xUc" = (
 /obj/effect/soundplayer,
 /turf/closed/wall/mainship,
@@ -30815,9 +29870,7 @@
 	linked_elevator_id = "cargoelevator"
 	},
 /turf/open/floor/elevatorshaft,
-/area/outpost/cargo{
-	outside = 1
-	})
+/area/mainship/nine_tailed_fox/cargo)
 "ylS" = (
 /obj/structure/bed,
 /obj/item/bedsheet/green,
@@ -30845,10 +29898,7 @@
 	dir = 5;
 	icon_state = "carpetside"
 	},
-/area/sulaco/liaison/quarters{
-	outside = 0;
-	name = "CEO Office"
-	})
+/area/mainship/nine_tailed_fox/ceo_office)
 "ymf" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1,
 /turf/open/floor/urban/wood,

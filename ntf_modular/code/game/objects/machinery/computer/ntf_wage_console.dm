@@ -44,7 +44,6 @@
 
 	var/status_class = enabled ? "bank-pill-active" : "bank-pill-locked"
 	var/list/jobs = wage_console_jobs(faction)
-	var/list/department_totals = faction_staffed_wage_department_totals(faction)
 	var/cycle_total = faction_staffed_wage_cycle_total(faction)
 
 	var/dat = bank_ui_style()
@@ -65,16 +64,11 @@
 	dat += "<a class='bank-btn bank-btn-bad' href='byond://?src=[text_ref(owner)];wage_action=revoke_all'>Revoke all wages</a>"
 	dat += "<a class='bank-btn bank-btn-good' href='byond://?src=[text_ref(owner)];wage_action=restore_defaults'>Restore defaults</a>"
 	dat += "</div>"
-	dat += "<div class='bank-muted'>Set a role's wage to 0 to revoke it entirely. Values are dollars per [WAGE_PAY_INTERVAL / (1 MINUTES)] minutes. Changes are announced to your faction.</div></div>"
+	dat += "<div class='bank-muted'>Set a role's wage to 0 to revoke it entirely. Values are dollars per in-game day. Changes are announced to your faction.</div></div>"
 
 	dat += "<div class='bank-card'><h3>Department payroll forecast</h3>"
-	dat += "<table class='bank-table'><tr><th>Department</th><th>Staffed wage/cycle</th><th>Fund balance</th><th>Forecast</th></tr>"
-	for(var/department in GLOB.department_names)
-		var/datum/money_account/fund = get_department_fund(faction, department)
-		var/burn = round(department_totals[department] || 0, 0.01)
-		var/balance = fund ? round(fund.money, 0.01) : 0
-		dat += "<tr><td>[department]</td><td>$[burn]</td><td>$[balance]</td><td>[fund_runway_text(balance, burn)]</td></tr>"
-	dat += "</table><div class='bank-muted'>Command jobs are paid from the [COMMAND_DEPARTMENT] department fund; no separate command account exists.</div></div>"
+	dat += payroll_forecast_html(faction)
+	dat += "</div>"
 
 	dat += "<div class='bank-card'><h3>Role wages</h3>"
 	dat += "<form name='wages' action='?src=[text_ref(owner)]' method='get'>"

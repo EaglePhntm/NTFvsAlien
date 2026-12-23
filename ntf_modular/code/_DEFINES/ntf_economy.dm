@@ -16,11 +16,9 @@
 #define OPERATIONAL_COMMAND_TRANSFER_DEFAULT (1000)
 #define OPERATIONAL_PROFIT_SHARE 0.5
 #define OPERATIONAL_RECLONE_WEIGHT 0.5
-#define LOAN_DAY_INTERVAL 1 DAYS
 #define LOAN_PRINCIPAL_PERCENT 0.05
 #define LOAN_INTEREST_PERCENT 0.02
 #define DEFAULT_WAGE 100
-#define WAGE_PAY_INTERVAL 15 MINUTES
 
 // Extra ATM screens. Core ATM screens use 0-3.
 #define FUND_TRANSFER 4
@@ -38,7 +36,6 @@ GLOBAL_LIST_EMPTY(operational_command_transfers)	// faction -> per-cycle transfe
 GLOBAL_LIST_EMPTY(operational_cycle_ledgers)	// faction -> cycle gains/spends/payroll/reclones/last_delta
 GLOBAL_LIST_EMPTY(faction_loans)			// unique id -> /datum/faction_loan
 GLOBAL_VAR_INIT(next_loan_id, 1)
-GLOBAL_VAR_INIT(last_loan_day, 0)
 
 // Canonical liaison roles. A faction gets an operational budget only if it has one of these.
 GLOBAL_LIST_INIT(operational_liaison_roles, list(

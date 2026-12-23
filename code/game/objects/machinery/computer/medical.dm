@@ -77,12 +77,6 @@
 				if(3.0)
 					dat += "<B>Records Maintenance</B><HR>\n<A href='byond://?src=[text_ref(src)];back=1'>Backup To Disk</A><BR>\n<A href='byond://?src=[text_ref(src)];u_load=1'>Upload From disk</A><BR>\n<A href='byond://?src=[text_ref(src)];del_all=1'>Delete All Records</A><BR>\n<BR>\n<A href='byond://?src=[text_ref(src)];screen=1'>Back</A>"
 				if(4.0)
-					if(istype(active1.fields["photo_front"], /obj/item/photo))
-						var/obj/item/photo/P1 = active1.fields["photo_front"]
-						DIRECT_OUTPUT(user, browse_rsc(P1.picture.picture_image, "photo_front"))
-					if(istype(active1.fields["photo_side"], /obj/item/photo))
-						var/obj/item/photo/P2 = active1.fields["photo_side"]
-						DIRECT_OUTPUT(user, browse_rsc(P2.picture.picture_image, "photo_side"))
 					dat += "<CENTER><B>Medical Record</B></CENTER><BR>"
 					if ((istype(src.active1, /datum/data/record) && GLOB.datacore.general.Find(src.active1)))
 						dat += "<table><tr><td>Name: [active1.fields["name"]] \
@@ -92,7 +86,7 @@
 								Fingerprint: <A href='byond://?src=[text_ref(src)];field=fingerprint'>[active1.fields["fingerprint"]]</A><BR>\n	\
 								Physical Status: <A href='byond://?src=[text_ref(src)];field=p_stat'>[active1.fields["p_stat"]]</A><BR>\n	\
 								Mental Status: <A href='byond://?src=[text_ref(src)];field=m_stat'>[active1.fields["m_stat"]]</A><BR></td><td align = center valign = top> \
-								Photo:<br><img src=photo_front height=64 width=64 border=5><img src=photo_side height=64 width=64 border=5></td></tr></table>"
+								Photo:<br>[record_photo_html(user, active1, "photo_front", 64)][record_photo_html(user, active1, "photo_side", 64)]</td></tr></table>"
 					else
 						dat += "<B>General Record Lost!</B><BR>"
 					if ((istype(src.active2, /datum/data/record) && GLOB.datacore.medical.Find(src.active2)))
@@ -391,7 +385,7 @@
 			if (!( istype(src.active2, /datum/data/record) ))
 				return
 			var/a2 = src.active2
-			var/t1 = stripped_input("Add Comment:", "Med. records")
+			var/t1 = stripped_input(usr, "Add Comment:", "Med. records")
 			if ((!( t1 ) || !( src.authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && !issilicon(usr)) || src.active2 != a2))
 				return
 			var/counter = 1
@@ -450,7 +444,7 @@
 				P.info += "</TT>"
 				src.printing = null
 
-	updateUsrDialog()
+	refresh_records_dialog(usr)
 
 /obj/machinery/computer/med_data/emp_act(severity)
 	if(machine_stat & (BROKEN|NOPOWER))

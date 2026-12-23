@@ -96,6 +96,12 @@ type CommData = {
   loanTargets: LoanTarget[];
   loans: LoanEntry[];
   commandBalance: number;
+  withdrawal?: {
+    allowed: boolean;
+    active: boolean;
+    finished: boolean;
+    minutes_left: number;
+  };
   loanTerms: {
     principal_percent: number;
     interest_percent: number;
@@ -172,8 +178,30 @@ const MainMenu = ({ act, data }: { act: ActionFn; data: CommData }) => {
             icon="hand-holding-usd"
             disabled={!data.fullyAuthenticated}
           >
-            Inter-faction loans
+            Inter-faction loans and transfers
           </MenuButton>
+          {!!data.withdrawal?.allowed && (
+            <Box mb={0.5}>
+              <Button.Confirm
+                fluid
+                align="left"
+                color={data.withdrawal.active ? 'average' : 'bad'}
+                icon={
+                  data.withdrawal.active ? 'ban' : 'person-walking-arrow-right'
+                }
+                disabled={
+                  !data.fullyAuthenticated || !!data.withdrawal.finished
+                }
+                onClick={() => act('withdrawal')}
+              >
+                {data.withdrawal.finished
+                  ? `${data.factionName} has withdrawn`
+                  : data.withdrawal.active
+                    ? `Cancel withdrawal (${data.withdrawal.minutes_left} min left)`
+                    : `Withdraw ${data.factionName} (15 minutes)`}
+              </Button.Confirm>
+            </Box>
+          )}
           <MenuButton
             act={act}
             action="messageNTC"
@@ -483,11 +511,11 @@ const Loans = ({ act, data }: { act: ActionFn; data: CommData }) => (
   <Stack vertical>
     <Section title="Inter-Faction Loans">
       <Box mb={1} italic>
-        Repay {data.loanTerms?.principal_percent ?? 5}% of the original principal
-        plus {data.loanTerms?.interest_percent ?? 2}% interest on the remaining
-        balance every
-        in-game day, from the borrower&apos;s Command department fund to the
-        lender&apos;s Command department fund. One active loan per faction at a time.
+        Repay {data.loanTerms?.principal_percent ?? 5}% of the original
+        principal plus {data.loanTerms?.interest_percent ?? 2}% interest on the
+        remaining balance every in-game day, from the borrower&apos;s Command
+        department fund to the lender&apos;s Command department fund. One active
+        loan per faction at a time.
       </Box>
       <LabeledList>
         <LabeledList.Item label="Your Command department fund">
@@ -529,18 +557,72 @@ const Loans = ({ act, data }: { act: ActionFn; data: CommData }) => (
         <Button
           color="good"
           icon="hand-holding-usd"
-          disabled={!(data.loanTargets || []).length || !data.fullyAuthenticated}
+          disabled={
+            !(data.loanTargets || []).length || !data.fullyAuthenticated
+          }
           onClick={() =>
             act('requestloan', {
-              target: (document.getElementById('loan-target') as HTMLSelectElement)
-                ?.value,
-              amount: (document.getElementById('loan-amount') as HTMLInputElement)
-                ?.value,
+              target: (
+                document.getElementById('loan-target') as HTMLSelectElement
+              )?.value,
+              amount: (
+                document.getElementById('loan-amount') as HTMLInputElement
+              )?.value,
             })
           }
         >
           Send loan request
         </Button>
+      </Box>
+    </Section>
+
+    <Section title="Send Funds">
+      <NoticeBox info>
+        Sent straight from your Command fund. Nothing is owed back.
+      </NoticeBox>
+      <LabeledList>
+        <LabeledList.Item label="Recipient">
+          <select
+            id="funds-target"
+            style={{ backgroundColor: 'white', color: 'black' }}
+          >
+            {(data.loanTargets || []).map((target) => (
+              <option key={target.faction} value={target.faction}>
+                {target.name}
+              </option>
+            ))}
+          </select>
+        </LabeledList.Item>
+        <LabeledList.Item label="Amount">
+          <input
+            id="funds-amount"
+            type="number"
+            min={1}
+            defaultValue={1000}
+            style={{ backgroundColor: 'white', color: 'black' }}
+          />
+        </LabeledList.Item>
+      </LabeledList>
+      <Box mt={1}>
+        <Button.Confirm
+          color="good"
+          icon="paper-plane"
+          disabled={
+            !(data.loanTargets || []).length || !data.fullyAuthenticated
+          }
+          onClick={() =>
+            act('sendfunds', {
+              target: (
+                document.getElementById('funds-target') as HTMLSelectElement
+              )?.value,
+              amount: (
+                document.getElementById('funds-amount') as HTMLInputElement
+              )?.value,
+            })
+          }
+        >
+          Send funds
+        </Button.Confirm>
       </Box>
     </Section>
 
@@ -553,9 +635,10 @@ const Loans = ({ act, data }: { act: ActionFn; data: CommData }) => (
                 #{loan.id}: {loan.role} &rarr; {loan.other}
               </b>
               <Box>
-                Status: {loan.status} | Principal: ${loan.principal} | Balance: $
-                {loan.balance} | Daily principal: ${loan.daily_principal} | Interest:{' '}
-                {loan.interest_rate}% per day | Days paid: {loan.days_elapsed}
+                Status: {loan.status} | Principal: ${loan.principal} | Balance:
+                ${loan.balance} | Daily principal: ${loan.daily_principal} |
+                Interest: {loan.interest_rate}% per day | Days paid:{' '}
+                {loan.days_elapsed}
               </Box>
               <Box italic>
                 Requested by {loan.requester}

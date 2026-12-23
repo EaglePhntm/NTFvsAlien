@@ -36,12 +36,12 @@ export const VoucherConsole = (props) => {
           <Stack fill vertical>
             <Stack.Item>
               <NoticeBox>
-                Supply points available:{supply_points_available}
+                Requisitions funds available: ${supply_points_available}
               </NoticeBox>
               <Slider
-                key={'Supply Points'}
+                key={'Requisitions funds'}
                 animated
-                unit={'Points'}
+                unit={'$'}
                 minValue={0}
                 maxValue={supply_points_max}
                 stepPixelSize={450 / supply_points_max}
@@ -55,12 +55,12 @@ export const VoucherConsole = (props) => {
             </Stack.Item>
             <Stack.Item>
               <NoticeBox>
-                Dropship points available:{dropship_points_available}
+                Auxiliary funds available: ${dropship_points_available}
               </NoticeBox>
               <Slider
-                key={'Dropship Points'}
+                key={'Auxiliary funds'}
                 animated
-                unit={'Points'}
+                unit={'$'}
                 minValue={0}
                 maxValue={dropship_points_max}
                 stepPixelSize={450 / dropship_points_max}

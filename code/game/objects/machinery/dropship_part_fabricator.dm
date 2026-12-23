@@ -45,7 +45,7 @@
 
 /obj/machinery/dropship_part_fabricator/proc/generate_content()
 	var/dat
-	dat += "<h4>Points Available: [SSpoints.dropship_points[faction]]</h4>"
+	dat += "<h4>Auxiliary funds: $[get_account_balance(get_department_fund(faction, "Auxiliary"))]</h4>"
 	dat += "<a href='byond://?src=[text_ref(src)];choice=clear'>CLEAR PRINT QUEUE</a><br>"
 
 	dat += find_equipment()
@@ -66,35 +66,36 @@
 	for(var/build_type in typesof(/obj/structure/dropship_equipment/cas))
 		var/obj/structure/dropship_equipment/cas/DEC = build_type
 		var/build_name = initial(DEC.name)
-		var/build_cost = initial(DEC.point_cost)
+		var/build_cost = get_price(build_type)
 		if(build_cost)
-			. += "<a href='byond://?src=[text_ref(src)];choice=[build_type]'>[build_name] ([build_cost])</a><br>"
+			. += "<a href='byond://?src=[text_ref(src)];choice=[build_type]'>[build_name] ($[build_cost])</a><br>"
 
 	. += "<h3>Condor Ammo:</h3>"
 	for(var/build_type in typesof(/obj/structure/ship_ammo/cas))
 		var/obj/structure/ship_ammo/cas/SAC = build_type
 		var/build_name = initial(SAC.name)
-		var/build_cost = initial(SAC.point_cost)
+		var/build_cost = get_price(build_type)
 		if(build_cost)
-			. += "<a href='byond://?src=[text_ref(src)];choice=[build_type]'>[build_name] ([build_cost])</a><br>"
+			. += "<a href='byond://?src=[text_ref(src)];choice=[build_type]'>[build_name] ($[build_cost])</a><br>"
 
 /// Starts the printing process, does point calculations
 /obj/machinery/dropship_part_fabricator/proc/build_dropship_part(part_type, mob/user)
-	var/cost = get_cost(part_type)
+	var/cost = get_price(part_type)
 
 	if((machine_stat & NOPOWER) || !cost)
 		next_queue()
 		return
 
-	if(SSpoints.dropship_points[faction] < cost) //We'll check for points again here in case queue has taken too many points
-		balloon_alert_to_viewers("not enough points!")
+	//We'll check for funds again here in case queue has taken too much
+	if(!withdraw_from_account(get_department_fund(faction, "Auxiliary"), cost, name, "Fabricated [initial(part_type:name)]", "FABRICATOR"))
+		balloon_alert_to_viewers("not enough auxiliary funds!")
 		next_queue()
 		return
 
 	balloon_alert_to_viewers("printing...")
 	playsound(src, 'sound/machines/dropship_fabricator.ogg', 55)
 	printing = part_type
-	SSpoints.dropship_points[faction] -= cost
+	record_faction_spend(faction, cost, "Dropship fabrication")
 	busy = TRUE
 	update_icon()
 
@@ -103,6 +104,10 @@
 		personal_statistics.cas_points_used += cost
 
 	addtimer(CALLBACK(src, PROC_REF(do_build_dropship_part), part_type), 10 SECONDS)
+
+/// What a part costs the Auxiliary fund. Inflated the same way as requisitions.
+/obj/machinery/dropship_part_fabricator/proc/get_price(build_type)
+	return round(get_cost(build_type) * requisition_cost_multiplier(), 0.01)
 
 /// Gets the cost of the product we want to make
 /obj/machinery/dropship_part_fabricator/proc/get_cost(build_type)
@@ -164,8 +169,8 @@
 		if(!build_type)
 			return
 
-		if(SSpoints.dropship_points[faction] < get_cost(build_type))
-			to_chat(usr, span_notice("There aren't enough points for that!"))
+		if(get_account_balance(get_department_fund(faction, "Auxiliary")) < get_price(build_type))
+			to_chat(usr, span_notice("The Auxiliary fund can't cover that!"))
 			return
 
 		if(busy)
@@ -192,9 +197,9 @@
 	for(var/build_type in typesof(/obj/structure/dropship_equipment/shuttle))
 		var/obj/structure/dropship_equipment/shuttle/DES = build_type
 		var/build_name = initial(DES.name)
-		var/build_cost = initial(DES.point_cost)
+		var/build_cost = get_price(build_type)
 		if(build_cost)
-			. += "<a href='byond://?src=\ref[src];choice=[build_type]'>[build_name] ([build_cost])</a><br>"
+			. += "<a href='byond://?src=\ref[src];choice=[build_type]'>[build_name] ($[build_cost])</a><br>"
 
 //ntf addition from rutgmc
 /obj/machinery/dropship_part_fabricator/attackby(obj/item/H, mob/user, params)
@@ -202,6 +207,9 @@
 	if(!istype(H, /obj/item/dropship_points_voucher))
 		return
 	var/obj/item/dropship_points_voucher/voucher = H
-	to_chat(user, "<span class='notice'>You add [voucher.extra_points] dropship points to \the [src].</span>")
-	SSpoints.dropship_points[faction] += voucher.extra_points
+	var/value = voucher.extra_points * requisition_cost_multiplier()
+	if(!deposit_to_account(get_department_fund(faction, "Auxiliary"), value, name, "Fabricator voucher redeemed", "FABRICATOR"))
+		to_chat(user, span_warning("[src] rejects the voucher."))
+		return
+	to_chat(user, span_notice("You add $[value] to [faction]'s Auxiliary fund."))
 	qdel(H)
