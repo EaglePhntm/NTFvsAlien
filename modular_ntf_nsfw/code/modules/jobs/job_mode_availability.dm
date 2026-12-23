@@ -28,22 +28,6 @@
 			valid_job_types[/datum/job/clf/breeder] = 2
 			valid_job_types[/datum/job/som/squad/slut] = 3
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
-		if(/datum/game_mode/infestation/secret_of_life/extended_plus)
-			valid_job_types[/datum/job/clf/breeder] = -1
-			valid_job_types[/datum/job/survivor/stripper] = -1
-			valid_job_types[/datum/job/terragov/squad/slut] = -1
-		if(/datum/game_mode/infestation/secret_of_life/extended_plus/extended_mini)
-			valid_job_types[/datum/job/terragov/squad/slut] = -1
-		if(/datum/game_mode/infestation/secret_of_life/extended_plus/extended_surv)
-			valid_job_types[/datum/job/survivor/stripper] = -1
-		if(/datum/game_mode/infestation/secret_of_life/nosub)
-			valid_job_types[/datum/job/clf/breeder] = 2
-			valid_job_types[/datum/job/som/squad/slut] = 3
-			valid_job_types[/datum/job/terragov/squad/slut] = -1
-		if(/datum/game_mode/infestation/secret_of_life/ntf_vs_clf)
-			valid_job_types[/datum/job/clf/breeder] = -1
-			valid_job_types[/datum/job/survivor/stripper] = -1
-			valid_job_types[/datum/job/terragov/squad/slut] = -1
 		if(/datum/game_mode/infestation/sovl_war)
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
 		if(/datum/game_mode/infestation/sovl_war/plus)
