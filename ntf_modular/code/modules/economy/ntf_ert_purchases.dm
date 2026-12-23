@@ -24,7 +24,7 @@
 	P.name = "Trauma Response Team"
 	P.desc = "Rapid medical response team equipped with advanced trauma kits, defibrillators, and combat resuscitation supplies."
 	P.call_type = /datum/emergency_call/trauma_team
-	P.cost = 2500
+	P.cost = 5000
 	P.team_size = "1-4 medics"
 	ert_registry[P.id] = P
 
@@ -171,14 +171,14 @@
 
 	if(!leader)
 		leader = H
-		var/datum/job/J = SSjob.GetJobType(/datum/job/terragov/medical/professor)
+		var/datum/job/J = SSjob.GetJobType(/datum/job/freelancer/leader)
 		if(!J)
-			J = SSjob.GetJobType(/datum/job/freelancer/medic)
+			J = SSjob.GetJobType(/datum/job/freelancer/leader)
 		H.apply_assigned_role_to_spawn(J)
-		to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are the Trauma Response Team Lead! Direct your paramedics, render emergency surgery and triage, and save lives!")]</p>")
+		to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are the Trauma Response Team Lead! Direct your paramedics, cover them and save lives!")]</p>")
 		return
 
-	var/datum/job/J = SSjob.GetJobType(/datum/job/terragov/squad/corpsman)
+	var/datum/job/J = SSjob.GetJobType(/datum/job/freelancer/medic)
 	if(!J)
 		J = SSjob.GetJobType(/datum/job/freelancer/medic)
 	H.apply_assigned_role_to_spawn(J)
