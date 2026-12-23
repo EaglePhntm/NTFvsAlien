@@ -77,7 +77,6 @@ GLOBAL_VAR(restart_counter)
 			return
 #endif
 
-	Profile(PROFILE_RESTART)
 	Profile(PROFILE_RESTART, type = "sendmaps")
 
 	// Write everything to this log file until we get to SetupLogs() later
