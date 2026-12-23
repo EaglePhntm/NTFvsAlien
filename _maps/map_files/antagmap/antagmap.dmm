@@ -14,44 +14,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
-"aaV" = (
-/obj/item/trash/plate{
-	pixel_x = -17;
-	pixel_y = 13;
-	layer = 3.1
-	},
-/obj/item/trash/plate{
-	pixel_x = -17;
-	pixel_y = 11
-	},
-/obj/item/trash/plate{
-	pixel_x = -17;
-	pixel_y = 15;
-	layer = 3.2
-	},
-/obj/item/reagent_containers/cup/glass/drinkingglass{
-	pixel_x = -6;
-	pixel_y = 14;
-	layer = 3.1
-	},
-/obj/structure/table/wood{
-	density = 0;
-	alpha = 0;
-	name = "picnic blanket";
-	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
-	icon = 'icons/turf/floors.dmi';
-	icon_state = "cuppafloor"
-	},
-/obj/effect/map_spawner/wine_vintage{
-	spawn_pixel_x = 1;
-	spawn_pixel_y = 23
-	},
-/turf/open/floor/urban/tile/cuppajoesfloor{
-	barefootstep = "carpet";
-	name = "picnic blanket";
-	desc = "A neatly laid out blanket for having a romantic picnic on."
-	},
-/area/antag_ship/clf_base/facade/parklot)
 "aba" = (
 /obj/machinery/atmospherics/components/unary/cryo_cell,
 /turf/open/floor/iron/dark/small,
@@ -100,8 +62,9 @@
 /area/antag_ship/clf_base/facade/fakechapel)
 "acP" = (
 /obj/structure/table/reinforced,
-/obj/item/tool/soap/nanotrasen{
-	desc = "A bar of soap handmade by the Church of Evolution. Features a stylized depiction of a Xenomorph Larva and smells of Lavender."
+/obj/machinery/reagentgrinder{
+	pixel_x = 0;
+	pixel_y = 9
 	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
@@ -119,6 +82,7 @@
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/som/telecomms)
 "aez" = (
+/obj/structure/bed/chair/stasis/captain,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -271,6 +235,10 @@
 	dir = 1
 	},
 /area/antag_ship/icc/hangar/east)
+"aoO" = (
+/obj/structure/bed/chair/stasis/engi,
+/turf/open/floor/prison/darkpurple,
+/area/antag_ship/vsd/hall)
 "apc" = (
 /obj/structure/window/reinforced/east,
 /obj/machinery/shower{
@@ -290,6 +258,7 @@
 /obj/item/paper{
 	info = "You may be wondering why the 'ominous red mood lighting' isn't covering the entire room. This is due to local power fluctuations partially frying the tubes. Take a Light Replacer (The nearest one will be upstairs in Engineering), take the lights out of their sockets, then replace the lights.";
 	name = "Lighting Notice";
+	pixel_x = 0;
 	pixel_y = 10
 	},
 /obj/structure/table/urban/shiny_black,
@@ -415,6 +384,7 @@
 /area/antag_ship/clf_base/real/dorms)
 "avU" = (
 /obj/machinery/bioprinter/stocked,
+/obj/item/reagent_containers/glass/beaker/biomass,
 /turf/open/floor/mainship/sterile,
 /area/antag_ship/som/medbay)
 "avV" = (
@@ -469,11 +439,9 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 8
 	},
-/obj/structure/table/urban/shiny_black,
-/obj/item/storage/surgical_tray{
-	pixel_x = 1;
-	pixel_y = 7
-	},
+/obj/machinery/optable,
+/obj/item/reagent_containers/blood/OMinus,
+/obj/item/tank/anesthetic,
 /turf/open/floor/whitecyanfour,
 /area/antag_ship/clf_base/real/medbay)
 "azH" = (
@@ -486,6 +454,15 @@
 /obj/machinery/vending/som/armor_supply,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/preparation)
+"aAi" = (
+/obj/structure/cable,
+/obj/structure/extinguisher_cabinet{
+	dir = 8
+	},
+/turf/open/floor/kutjevo/colors/purple/edge{
+	dir = 4
+	},
+/area/antag_ship/clf_base/real/dorms)
 "aAk" = (
 /obj/effect/landmark/start/job/pmc_gunner,
 /obj/structure/cable,
@@ -503,7 +480,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
 "aBV" = (
-/turf/closed/wall,
+/turf/closed/wall/mainship/outer/reinforced,
 /area/antag_ship/clf_base/facade/parklot)
 "aBZ" = (
 /obj/structure/cable,
@@ -555,6 +532,45 @@
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/antag_ship/icc/hangar/east)
+"aGH" = (
+/obj/structure/table/urban/shiny_brown,
+/obj/item/clothing/mask/cigarette/bica{
+	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	desc = "Red tipped. Has a pink heart stamped into the filter.";
+	name = "raspberry flavored cigarette";
+	pixel_x = 7;
+	pixel_y = 8
+	},
+/obj/item/clothing/mask/cigarette/bica{
+	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	desc = "Red tipped. Has a pink heart stamped into the filter.";
+	name = "raspberry flavored cigarette";
+	pixel_x = -4;
+	pixel_y = 7
+	},
+/obj/item/clothing/mask/cigarette/bica{
+	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	desc = "Red tipped. Has a pink heart stamped into the filter.";
+	name = "raspberry flavored cigarette";
+	pixel_x = -6;
+	pixel_y = 11
+	},
+/obj/item/clothing/mask/cigarette/bica{
+	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	desc = "Red tipped. Has a pink heart stamped into the filter.";
+	name = "raspberry flavored cigarette";
+	pixel_x = 5;
+	pixel_y = 12
+	},
+/obj/item/clothing/mask/cigarette/bica{
+	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	desc = "Red tipped. Has a pink heart stamped into the filter.";
+	name = "raspberry flavored cigarette";
+	pixel_x = -4;
+	pixel_y = 15
+	},
+/turf/open/floor/purpthree,
+/area/antag_ship/clf_base/real/reedroom)
 "aGI" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -606,10 +622,12 @@
 /area/antag_ship/pmc_ntf/aft/engiroom/starboard)
 "aKx" = (
 /obj/structure/largecrate/supply/supplies/plasteel{
+	pixel_x = 0;
 	pixel_y = 26;
 	layer = 3.1
 	},
 /obj/structure/largecrate/supply/supplies/metal{
+	pixel_x = 0;
 	pixel_y = 10
 	},
 /turf/open/floor/kutjevo/colors/yellow/edge{
@@ -861,16 +879,8 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
 "bcF" = (
+/obj/item/flashlight/lamp,
 /obj/structure/table,
-/obj/item/flashlight/lamp{
-	pixel_x = -10;
-	pixel_y = 12
-	},
-/obj/structure/paper_bin{
-	pixel_x = -4;
-	pixel_y = 5
-	},
-/obj/item/tool/pen,
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
 "bcL" = (
@@ -940,11 +950,13 @@
 /obj/structure/closet/wardrobe,
 /obj/structure/window/reinforced/tinted{
 	dir = 8;
-	pixel_x = -3
+	pixel_x = -3;
+	pixel_y = 0
 	},
 /obj/structure/window/reinforced/tinted{
 	layer = 4.2;
-	pixel_x = -2
+	pixel_x = -2;
+	pixel_y = 0
 	},
 /turf/open/floor/kutjevo,
 /area/antag_ship/clf_base/real/dorms)
@@ -1067,24 +1079,6 @@
 	},
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander/field)
-"bon" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 8
-	},
-/obj/effect/map_spawner/flower_bowl{
-	spawn_pixel_y = 8
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/structure/table/urban/shiny_brown,
-/obj/effect/map_spawner/sinful_poppy{
-	spawn_pixel_y = 9;
-	spawn_pixel_x = -1;
-	spawn_layer = 4
-	},
-/turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
 "boA" = (
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 8
@@ -1142,14 +1136,6 @@
 	},
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom/lower)
-"bsR" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
-	},
-/obj/structure/table/urban/shiny_brown,
-/obj/item/storage/fancy/candle_box,
-/turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
 "btT" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -1167,6 +1153,14 @@
 	},
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
+"bvn" = (
+/obj/structure/bed/chair/stasis/explo{
+	anchored = 1
+	},
+/turf/open/floor/purpthree{
+	dir = 11
+	},
+/area/antag_ship/clf_base/real/reedroom)
 "bvt" = (
 /obj/effect/urban/decal/road/road_edge/eight,
 /obj/effect/urban/decal/road/lines2,
@@ -1254,6 +1248,7 @@
 	dir = 9
 	},
 /obj/structure/prop/urban/misc/trash/blue{
+	pixel_x = 0;
 	pixel_y = 16
 	},
 /turf/open/floor/wood,
@@ -1409,6 +1404,13 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/som/requisition)
+"bGZ" = (
+/obj/effect/urban/decal/warning/redandwhite_W,
+/obj/structure/bed/chair/stasis/engi{
+	anchored = 1
+	},
+/turf/open/floor/grayscale/darkblue,
+/area/antag_ship/vsd/med)
 "bHb" = (
 /obj/structure/bed/chair/comfy,
 /turf/open/floor/wood,
@@ -1562,6 +1564,9 @@
 /obj/structure/flora/ausbushes{
 	pixel_x = 1;
 	pixel_y = -7
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
 	},
 /turf/open/floor/plating/ground/dirt_alt,
 /area/antag_ship/clf_base/facade/parklot)
@@ -1718,6 +1723,7 @@
 /obj/structure/transmitter/clf_net{
 	phone_category = "Church Base";
 	pixel_y = 32;
+	pixel_x = 0;
 	phone_id = "Requisitions"
 	},
 /turf/open/floor/kutjevo/colors/orange/edge{
@@ -1846,14 +1852,16 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security/cell)
 "cjr" = (
-/obj/structure/sink{
-	pixel_y = 24;
-	layer = 4.2
-	},
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
 /area/antag_ship/clf_base/real/medbay)
+"cjw" = (
+/obj/structure/cable,
+/turf/open/floor/kutjevo/colors/purple/edge{
+	dir = 8
+	},
+/area/antag_ship/clf_base/real/dorms)
 "cjR" = (
 /turf/closed/wall/mainship/outer,
 /area/antag_ship)
@@ -1976,8 +1984,8 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/structure/bed/chair/sofa,
 /obj/effect/landmark/start/job/clf/standard,
+/obj/structure/bed/chair/sofa/right,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/breakroom)
 "cvg" = (
@@ -1987,6 +1995,29 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
+"cvq" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/item/trash/snack_bowl{
+	pixel_y = 8;
+	name = "flower bowl";
+	desc = "A basin usually filled with Aphrotoxin to soak and taint flowers in. Looks like it needs refilling, but that's not your job."
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/table/urban/shiny_brown,
+/obj/item/reagent_containers/food/snacks/grown/poppy{
+	pixel_y = 9;
+	pixel_x = -1;
+	name = "sinful poppy";
+	list_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 10);
+	desc = "Long-used as a symbol of rest, peace, and death. This one has been soaking in a bowl of Aphrotoxin";
+	layer = 4
+	},
+/turf/open/floor/wood,
+/area/antag_ship/clf_base/facade/entryway)
 "cvV" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 8;
@@ -2048,6 +2079,7 @@
 /obj/structure/table/urban/shiny_black,
 /obj/structure/window/reinforced{
 	dir = 1;
+	pixel_x = 0;
 	pixel_y = 15;
 	layer = 2.7
 	},
@@ -2111,6 +2143,14 @@
 /obj/structure/window,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/icc/living_area)
+"cCY" = (
+/obj/item/bedsheet/brown,
+/obj/effect/landmark/start/job/survivor,
+/obj/effect/landmark/start/latejoinsurvivor,
+/obj/item/clothing/under/lewd/panties,
+/obj/structure/bed/bedroll,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
 "cDD" = (
 /obj/machinery/light{
 	dir = 8
@@ -2131,7 +2171,17 @@
 /turf/open/floor/mainship/empty,
 /area/antag_ship/clf_base/real/requisition)
 "cGG" = (
-/obj/machinery/telecomms/hub/preset/clf,
+/obj/machinery/telecomms/hub/preset/clf{
+	pixel_y = 7;
+	pixel_x = 3
+	},
+/obj/effect/turf_decal/siding/wideplating/dark/end{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer3{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/simple/orange/hidden/layer1,
 /turf/open/floor/mainship/tcomms,
 /area/antag_ship/clf_base/real/reedroom)
 "cHj" = (
@@ -2197,6 +2247,9 @@
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander)
 "cLc" = (
+/obj/structure/sink/bathroom{
+	dir = 8
+	},
 /turf/open/floor/mainship/sterile/corner{
 	dir = 1
 	},
@@ -2315,6 +2368,16 @@
 /obj/machinery/robotic_cradle,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
+"cSL" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 10
+	},
+/obj/structure/closet/cabinet,
+/obj/item/storage/pill_bottle/aphrotoxin,
+/obj/item/seeds/goldappleseed,
+/obj/item/book/manual/chef_recipesplus,
+/turf/open/floor/wood/fancy,
+/area/antag_ship/clf_base/real/reedroom)
 "cSM" = (
 /obj/machinery/door_control{
 	id = "clfarmoury";
@@ -2328,14 +2391,6 @@
 /obj/machinery/vending/snack,
 /turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
-"cTh" = (
-/obj/effect/urban/decal/warning/redandwhite_W,
-/obj/effect/urban/decal/warning/redandwhite_S,
-/obj/effect/map_spawner/hypersleep/engi{
-	spawn_anchored = 1
-	},
-/turf/open/floor/grayscale/darkblue,
-/area/antag_ship/vsd/med)
 "cTq" = (
 /obj/effect/turf_decal/trimline/blue/warning{
 	dir = 8
@@ -2493,6 +2548,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/wood/corner,
+/obj/structure/extinguisher_cabinet,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/entryway)
 "dhn" = (
@@ -2538,10 +2594,6 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
 "djG" = (
-/obj/structure/prop/mainship/gelida/lightstick{
-	pixel_x = -1;
-	pixel_y = 13
-	},
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 6
 	},
@@ -2655,7 +2707,10 @@
 	},
 /area/antag_ship/icc/medical_room)
 "drI" = (
-/obj/machinery/photocopier,
+/obj/machinery/door/airlock/mainship/generic/glass{
+	dir = 1;
+	name = "\improper Quarters"
+	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "drO" = (
@@ -2927,17 +2982,6 @@
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/staff)
-"dQL" = (
-/obj/machinery/light/mainship{
-	dir = 4
-	},
-/obj/effect/map_spawner/hypersleep{
-	spawn_anchored = 1
-	},
-/turf/open/floor/prison/whitegreen{
-	dir = 6
-	},
-/area/antag_ship/pmc_ntf/starboard/medbay)
 "dRh" = (
 /obj/machinery/hydroponics,
 /turf/open/floor/mainship/mono,
@@ -3105,9 +3149,9 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/machinery/vending/coffee{
-	pixel_y = 16;
-	density = 0
+/obj/structure/prop/urban/misc/trash/blue{
+	pixel_x = 1;
+	pixel_y = 15
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/breakroom)
@@ -3145,9 +3189,9 @@
 /area/antag_ship/som/security/cell)
 "eht" = (
 /obj/effect/turf_decal/siding/white,
-/obj/machinery/optable,
-/obj/item/tank/anesthetic,
-/obj/item/clothing/mask/breath/medical,
+/obj/structure/sink{
+	dir = 1
+	},
 /turf/open/floor/whitecyanthree,
 /area/antag_ship/clf_base/real/medbay)
 "ehz" = (
@@ -3301,7 +3345,7 @@
 /area/shuttle/transport)
 "enj" = (
 /obj/structure/catwalk,
-/turf/open/floor/plating,
+/turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "enq" = (
 /obj/structure/largecrate/random,
@@ -3396,6 +3440,9 @@
 /area/antag_ship/clf_base/real/reedroom)
 "etn" = (
 /obj/structure/cable,
+/obj/structure/extinguisher_cabinet{
+	dir = 8
+	},
 /turf/open/floor/kutjevo/colors/yellow/inner_corner{
 	dir = 1
 	},
@@ -3407,21 +3454,13 @@
 /turf/open/floor/mainship/sterile/plain,
 /area/antag_ship/pmc_ntf/aft/engiroom/starboard)
 "ety" = (
-/obj/machinery/shower{
-	pixel_y = 16
+/obj/structure/bed/chair/stasis/explo{
+	anchored = 1
 	},
-/obj/structure/window/reinforced/tinted/frosted{
-	dir = 4;
-	pixel_x = 2
+/turf/open/floor/kutjevo/colors/purple/edge{
+	dir = 1
 	},
-/obj/effect/turf_decal/siding/wideplating/light/end,
-/obj/structure/curtain/shower,
-/obj/item/reagent_containers/glass/rag{
-	pixel_x = 2;
-	pixel_y = 9
-	},
-/turf/open/floor/plating,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/clf_base/real/dorms)
 "etB" = (
 /obj/effect/turf_decal/siding/wideplating_new/light{
 	dir = 6
@@ -3526,30 +3565,6 @@
 /obj/machinery/light,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
-"eAk" = (
-/obj/structure/table/urban/shiny_brown,
-/obj/effect/map_spawner/bica{
-	spawn_pixel_x = 7;
-	spawn_pixel_y = 8
-	},
-/obj/effect/map_spawner/bica{
-	spawn_pixel_x = -4;
-	spawn_pixel_y = 7
-	},
-/obj/effect/map_spawner/bica{
-	spawn_pixel_x = -6;
-	spawn_pixel_y = 11
-	},
-/obj/effect/map_spawner/bica{
-	spawn_pixel_x = 5;
-	spawn_pixel_y = 12
-	},
-/obj/effect/map_spawner/bica{
-	spawn_pixel_x = -4;
-	spawn_pixel_y = 15
-	},
-/turf/open/floor/purpthree,
-/area/antag_ship/clf_base/real/reedroom)
 "eBh" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/junction{
@@ -3622,6 +3637,8 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/item/storage/box/handcuffs,
+/obj/item/storage/box/zipcuffs,
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 8
 	},
@@ -3694,15 +3711,6 @@
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/mainship/sterile/plain,
 /area/antag_ship)
-"eLT" = (
-/obj/structure/table/urban/shiny_black,
-/obj/effect/map_spawner/gas_grenade_box{
-	spawn_pixel_y = 10
-	},
-/turf/open/floor/redthree{
-	dir = 1
-	},
-/area/antag_ship/clf_base/real/reedroom)
 "eNs" = (
 /obj/structure/cable,
 /obj/machinery/power/apc{
@@ -3826,6 +3834,15 @@
 "eVy" = (
 /obj/effect/turf_decal/siding/white,
 /obj/structure/table/reinforced,
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "eWa" = (
@@ -3880,6 +3897,10 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/preparation)
+"fbd" = (
+/obj/structure/inflatable/wall,
+/turf/open/floor/plating/ground/drought/cave,
+/area/antag_ship/clf_base/caves/surface)
 "fbt" = (
 /turf/open/floor/grass,
 /area/antag_ship/clf_base/facade/parklot)
@@ -3933,12 +3954,6 @@
 /obj/structure/largecrate/supply/generator,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
-"fgQ" = (
-/obj/machinery/light/red,
-/obj/machinery/light/built,
-/obj/effect/map_spawner/hypersleep/engi,
-/turf/open/floor/prison/darkpurple,
-/area/antag_ship/vsd/hall)
 "fic" = (
 /obj/structure/bed/bunkbed,
 /turf/open/floor/mainship/mono,
@@ -3977,6 +3992,7 @@
 /turf/open/floor/mainship/sterile,
 /area/antag_ship/som/medbay)
 "fjm" = (
+/obj/structure/cable,
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 9
 	},
@@ -4020,6 +4036,10 @@
 /area/antag_ship/icc/commcenter)
 "flX" = (
 /obj/structure/table/urban/shiny_black,
+/obj/item/storage/box/visual/grenade/aphrotoxin{
+	pixel_x = 0;
+	pixel_y = 10
+	},
 /turf/open/floor/redthree{
 	dir = 1
 	},
@@ -4053,6 +4073,7 @@
 	pixel_x = -3;
 	pixel_y = 2
 	},
+/obj/item/reagent_containers/glass/bucket,
 /turf/open/floor/urban/wood/darkerwood,
 /area/antag_ship/clf_base/facade/parklot)
 "frg" = (
@@ -4131,6 +4152,69 @@
 "fvn" = (
 /obj/structure/cable,
 /turf/open/floor/urban/wood/darkerwood,
+/area/antag_ship/clf_base/facade/parklot)
+"fvM" = (
+/obj/item/trash/plate{
+	pixel_x = -17;
+	pixel_y = 13;
+	layer = 3.1
+	},
+/obj/item/trash/plate{
+	pixel_x = -17;
+	pixel_y = 11
+	},
+/obj/item/trash/plate{
+	pixel_x = -17;
+	pixel_y = 15;
+	layer = 3.2
+	},
+/obj/item/reagent_containers/cup/glass/drinkingglass{
+	pixel_x = -6;
+	pixel_y = 14;
+	layer = 3.1
+	},
+/obj/item/reagent_containers/cup/glass/bottle/wine{
+	name = "Evolutionist's special vintage";
+	desc = "A vintage bottle of wine containing trace amounts of Aphrotoxin due to the grapes being grown in a Hivelord-tended vineyard. Sip carefully, lest you succumb to the yearning of a bigger sip.";
+	list_reagents = list(/datum/reagent/consumable/ethanol/wine = 90, /datum/reagent/toxin/xeno_aphrotoxin = 10);
+	pixel_x = 1;
+	pixel_y = 23
+	},
+/obj/structure/table/wood{
+	density = 0;
+	alpha = 0;
+	name = "picnic blanket";
+	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "cuppafloor";
+	pixel_x = -16;
+	pixel_y = 16
+	},
+/obj/structure/table/wood{
+	density = 0;
+	alpha = 0;
+	name = "picnic blanket";
+	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "cuppafloor";
+	pixel_x = 16;
+	pixel_y = 16
+	},
+/obj/structure/table/wood{
+	density = 0;
+	alpha = 0;
+	name = "picnic blanket";
+	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "cuppafloor";
+	pixel_x = -16;
+	pixel_y = -16
+	},
+/turf/open/floor/urban/tile/cuppajoesfloor{
+	barefootstep = "carpet";
+	name = "picnic blanket";
+	desc = "A neatly laid out blanket for having a romantic picnic on."
+	},
 /area/antag_ship/clf_base/facade/parklot)
 "fxk" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -4219,10 +4303,8 @@
 	},
 /area/antag_ship/som/requisition)
 "fDe" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 3
-	},
 /obj/structure/cable,
+/obj/effect/turf_decal/siding/dark,
 /turf/open/floor/freezer,
 /area/antag_ship/clf_base/facade/kitchen)
 "fDr" = (
@@ -4258,6 +4340,9 @@
 	color = "#848484"
 	},
 /obj/effect/teleporter_linker/indestructible,
+/obj/structure/extinguisher_cabinet{
+	dir = 4
+	},
 /turf/open/floor/kutjevo/colors/orange/inner_corner,
 /area/antag_ship/clf_base/real/dorms)
 "fEP" = (
@@ -4275,14 +4360,6 @@
 	},
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/living_area)
-"fFl" = (
-/obj/effect/map_spawner/hypersleep/explo{
-	spawn_anchored = 1
-	},
-/turf/open/floor/purpthree{
-	dir = 8
-	},
-/area/antag_ship/clf_base/real/reedroom)
 "fFU" = (
 /obj/machinery/light,
 /turf/open/floor/mainship/sterile/white,
@@ -4370,7 +4447,19 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "fLU" = (
-/obj/machinery/telecomms/bus/preset_four/clf,
+/obj/effect/turf_decal/siding/wideplating/dark/end{
+	dir = 8
+	},
+/obj/machinery/telecomms/broadcaster/preset_left/clf{
+	pixel_x = 5;
+	pixel_y = 7
+	},
+/obj/machinery/atmospherics/pipe/simple/dark/hidden/layer2{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/orange/hidden/layer1{
+	dir = 10
+	},
 /turf/open/floor/mainship/tcomms,
 /area/antag_ship/clf_base/real/reedroom)
 "fMg" = (
@@ -4478,7 +4567,8 @@
 "fUy" = (
 /obj/structure/window/reinforced/tinted{
 	dir = 8;
-	pixel_x = -3
+	pixel_x = -3;
+	pixel_y = 0
 	},
 /turf/open/floor/kutjevo,
 /area/antag_ship/clf_base/real/dorms)
@@ -4595,13 +4685,6 @@
 	dir = 5
 	},
 /obj/structure/closet/secure_closet/freezer/meat,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/rawmeatball,
-/obj/item/reagent_containers/food/snacks/rawmeatball,
-/obj/item/reagent_containers/food/snacks/rawcutlet,
-/obj/item/reagent_containers/food/snacks/rawcutlet,
 /obj/item/reagent_containers/food/snacks/raw_lizard_sausage,
 /obj/item/reagent_containers/food/snacks/raw_lizard_sausage,
 /turf/open/floor/freezer,
@@ -4649,8 +4732,6 @@
 	dir = 8
 	},
 /obj/structure/table/reinforced,
-/obj/item/tool/kitchen/utensil/knife,
-/obj/item/tool/kitchen/utensil/knife,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "geK" = (
@@ -4803,7 +4884,16 @@
 /turf/open/floor/mainship/black/full,
 /area/antag_ship/pmc_ntf/fore/bridge)
 "gpt" = (
-/turf/open/floor/mainship/tcomms,
+/obj/machinery/atmospherics/pipe/simple/dark/visible/layer2{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/manifold/orange/visible/layer1{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/yellow/visible/layer3{
+	dir = 6
+	},
+/turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/clf_base/real/reedroom)
 "grJ" = (
 /obj/structure/disposalpipe/trunk{
@@ -5007,6 +5097,14 @@
 	},
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
+"gJo" = (
+/obj/effect/urban/decal/warning/redandwhite_W,
+/obj/effect/urban/decal/warning/redandwhite_S,
+/obj/structure/bed/chair/stasis/engi{
+	anchored = 1
+	},
+/turf/open/floor/grayscale/darkblue,
+/area/antag_ship/vsd/med)
 "gJz" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -5330,6 +5428,9 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/structure/sink/bathroom{
+	dir = 8
+	},
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
@@ -5445,12 +5546,6 @@
 	},
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/living_area)
-"hlV" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 3
-	},
-/turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
 "hmi" = (
 /obj/machinery/door/airlock/mainship/generic{
 	name = "\improper PMC Airlock";
@@ -5656,13 +5751,6 @@
 /obj/structure/dropship_equipment/cas/weapon/rocket_pod,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/hangar)
-"hBF" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/map_spawner/hypersleep/captain,
-/turf/open/floor/mainship/mono,
-/area/antag_ship/som/office/staff)
 "hBS" = (
 /turf/open/floor/mainship/blue,
 /area/antag_ship/som/bridge/hall)
@@ -5670,11 +5758,14 @@
 /obj/machinery/door/airlock/urban/medical_solid{
 	dir = 1
 	},
+/obj/machinery/holosign/surgery{
+	id = CoE;
+	pixel_x = 0;
+	pixel_y = 1
+	},
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/effect/mapping_helpers/airlock/free_access,
-/obj/machinery/holosign/surgery{
-	id = CoE
-	},
+/obj/structure/cable,
 /turf/open/floor/mainship/sterile,
 /area/antag_ship/clf_base/real/medbay)
 "hDG" = (
@@ -5732,10 +5823,11 @@
 	},
 /area/space)
 "hKj" = (
-/obj/structure/closet/cabinet,
-/obj/item/clothing/suit/storage/labcoat/researcher,
-/obj/item/clothing/under/marine/officer/researcher,
-/turf/open/floor/urban/carpet,
+/obj/structure/table,
+/obj/machinery/computer/communications/cm{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet/carpetbeige,
 /area/antag_ship/icc/living_area)
 "hLk" = (
 /obj/structure/cable,
@@ -5798,7 +5890,8 @@
 	},
 /obj/structure/window/reinforced/tinted{
 	dir = 8;
-	pixel_x = -3
+	pixel_x = -3;
+	pixel_y = 0
 	},
 /obj/structure/table/mainship{
 	color = "#848484"
@@ -6127,6 +6220,7 @@
 "ijE" = (
 /obj/structure/cable,
 /obj/structure/bed/chair/office/dark/north{
+	pixel_x = 0;
 	pixel_y = 10
 	},
 /turf/open/floor/kutjevo,
@@ -6191,6 +6285,17 @@
 "iol" = (
 /turf/open/floor/prison/plate,
 /area/antag_ship/vsd/engi)
+"ioY" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/bed/chair/stasis{
+	anchored = 1
+	},
+/turf/open/floor/prison/whitegreen{
+	dir = 6
+	},
+/area/antag_ship/pmc_ntf/starboard/medbay)
 "ipp" = (
 /obj/machinery/light/mainship{
 	light_color = "#da2f1b"
@@ -6217,6 +6322,10 @@
 	dir = 10
 	},
 /obj/structure/table/urban/shiny_brown,
+/obj/item/storage/fancy/candle_box{
+	pixel_x = 0;
+	pixel_y = 7
+	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/fakechapel)
 "isY" = (
@@ -6233,6 +6342,16 @@
 	},
 /obj/structure/bed/chair/comfy/black{
 	dir = 1
+	},
+/obj/item/weapon/twohanded/glaive{
+	name = "ornamental halberd";
+	desc = "A huge, gleaming blade honed to a razor-sharp edge fitted on a well kept handle engraved with multiple Xenomorph motifs. The poleaxe is exceptionally heavy, with only the trained and sufficiently strong being able to wield it with awe-inspring grace."
+	},
+/obj/structure/closet/walllocker{
+	dir = 8;
+	color = "#88574b";
+	desc = "A hidden compartment carved into the wall.";
+	name = "hidden compartment"
 	},
 /turf/open/floor/wood/fancy,
 /area/antag_ship/clf_base/real/reedroom)
@@ -6298,31 +6417,16 @@
 /obj/effect/turf_decal/siding/white,
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/snacks/sliceable/pastries/holy_cake{
+	pixel_x = 0;
 	pixel_y = 4;
 	layer = 3.1
 	},
 /obj/item/storage/kitchen_tray{
+	pixel_x = 0;
 	pixel_y = 7
 	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
-"iyU" = (
-/obj/effect/map_spawner/hypersleep/explo{
-	spawn_anchored = 1
-	},
-/turf/open/floor/purpthree{
-	dir = 11
-	},
-/area/antag_ship/clf_base/real/reedroom)
-"iyY" = (
-/obj/structure/cable,
-/obj/item/tool/crowbar/red{
-	pixel_y = 14
-	},
-/turf/open/urban/street/sidewalk{
-	dir = 8
-	},
-/area/antag_ship/clf_base/facade/parklot)
 "iAf" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -6352,7 +6456,8 @@
 /area/antag_ship/pmc_ntf/port/quarters)
 "iBN" = (
 /obj/structure/prop/urban/vehicles/meridian/orange{
-	pixel_x = 3
+	pixel_x = 3;
+	pixel_y = 0
 	},
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
@@ -6567,11 +6672,10 @@
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/vsd/hall)
 "iTG" = (
-/obj/machinery/light,
 /obj/item/tool/wrench,
 /obj/item/paper{
 	name = "Factory Notice";
-	desc = Anoticedetailingthatduetoroomlayouts,theChurchisprovidedwithanexportpointforit'sfactory,shoulditneedit.;
+	desc = "A notice detailing that due to room layouts, the Church is provided with an export point for it's factory, should it need it.";
 	info = "You'll notice that due to the 'big move' to the new location and the dimensions of the requisitions room that making a factory will be difficult. To remedy this, please utilize this bunkroom, the allocated space to make a factory, and this complementary export point."
 	},
 /obj/structure/rack,
@@ -6672,6 +6776,7 @@
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom/lower)
 "iZl" = (
+/obj/structure/bed/nest/advanced,
 /turf/open/floor/cult,
 /area/antag_ship/clf_base/real/reedroom)
 "iZV" = (
@@ -6757,9 +6862,11 @@
 /area/antag_ship/som/engi)
 "jgL" = (
 /obj/item/storage/box/crate/loot/telecomm_tower_pack/clf{
+	pixel_x = 0;
 	pixel_y = 9
 	},
 /obj/item/storage/backpack/marine/radiopack/clf_net{
+	pixel_x = 0;
 	pixel_y = 6
 	},
 /obj/structure/table/mainship{
@@ -6821,13 +6928,9 @@
 	dir = 9
 	},
 /obj/machinery/vending/marineFood{
-	pixel_x = 16;
 	pixel_y = 16;
-	density = 0
-	},
-/obj/structure/prop/urban/misc/trash/blue{
-	pixel_x = -5;
-	pixel_y = 15
+	density = 0;
+	pixel_x = -3
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/breakroom)
@@ -6975,7 +7078,19 @@
 	name = "picnic blanket";
 	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
 	icon = 'icons/turf/floors.dmi';
-	icon_state = "cuppafloor"
+	icon_state = "cuppafloor";
+	pixel_x = -16;
+	pixel_y = 16
+	},
+/obj/structure/table/wood{
+	density = 0;
+	alpha = 0;
+	name = "picnic blanket";
+	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "cuppafloor";
+	pixel_x = -16;
+	pixel_y = -16
 	},
 /turf/open/floor/urban/tile/cuppajoesfloor{
 	barefootstep = "carpet";
@@ -7102,7 +7217,16 @@
 /obj/machinery/light/blue{
 	dir = 4
 	},
-/turf/open/floor/mainship/tcomms,
+/obj/machinery/atmospherics/pipe/simple/dark/visible/layer2{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/manifold/yellow/visible/layer3{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/orange/visible/layer1{
+	dir = 10
+	},
+/turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/clf_base/real/reedroom)
 "jAt" = (
 /obj/item/reagent_containers/food/snacks/grown/tomato,
@@ -7148,7 +7272,7 @@
 	dir = 6
 	},
 /obj/structure/morgue/crematorium{
-	dir = 4
+	dir = 8
 	},
 /turf/open/floor/spiralplate,
 /area/antag_ship/clf_base/facade/fakechapel)
@@ -7456,6 +7580,12 @@
 /obj/item/tweezers,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
+"kbe" = (
+/obj/structure/table/urban/shiny_black,
+/turf/open/floor/redthree{
+	dir = 1
+	},
+/area/antag_ship/clf_base/real/reedroom)
 "kbp" = (
 /obj/structure/cable,
 /obj/machinery/power/terminal{
@@ -7483,6 +7613,13 @@
 	dir = 1
 	},
 /area/antag_ship/icc/hangar/east)
+"kdk" = (
+/obj/structure/bed/chair/stasis/engi{
+	anchored = 1
+	},
+/obj/machinery/light,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/engi)
 "keM" = (
 /obj/structure/bed/bedroll,
 /obj/effect/landmark/start/latejoinsurvivor,
@@ -8202,7 +8339,9 @@
 /area/antag_ship/vsd/hall)
 "lci" = (
 /obj/structure/window/reinforced/tinted/frosted{
-	dir = 8
+	dir = 8;
+	pixel_x = -1;
+	pixel_y = 0
 	},
 /obj/structure/closet/swimsuit,
 /turf/open/floor/mainship/sterile/side,
@@ -8221,7 +8360,10 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 8
 	},
-/obj/structure/closet/secure_closet/medical3/colony,
+/obj/structure/closet/secure_closet/medical3/colony{
+	pixel_x = 0;
+	pixel_y = 0
+	},
 /turf/open/floor/whitecyanthree{
 	dir = 8
 	},
@@ -8239,12 +8381,12 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/hangar)
 "leb" = (
+/obj/machinery/power/terminal{
+	dir = 8
+	},
 /obj/structure/cable,
 /obj/structure/prop/mainship/gelida/powercconnectortwoside{
 	dir = 1
-	},
-/obj/machinery/power/terminal{
-	dir = 4
 	},
 /turf/open/floor/prison/plate,
 /area/antag_ship/vsd/engi)
@@ -8256,7 +8398,9 @@
 /obj/machinery/light/mainship{
 	dir = 1
 	},
-/obj/structure/sink/bathroom,
+/obj/structure/sink/bathroom{
+	dir = 8
+	},
 /obj/effect/turf_decal/stripes/red/line,
 /turf/open/floor/iron/dark,
 /area/antag_ship/vsd/hall)
@@ -8272,6 +8416,9 @@
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/som/medbay)
 "lgb" = (
+/obj/structure/bed/chair/stasis{
+	anchored = 1
+	},
 /turf/open/floor/plating/kutjevo,
 /area/antag_ship/icc/hangar/center)
 "lgJ" = (
@@ -8302,6 +8449,9 @@
 	},
 /obj/structure/table/reinforced,
 /obj/item/tool/kitchen/rollingpin,
+/obj/machinery/chem_dispenser/soda{
+	pixel_y = 22
+	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "lio" = (
@@ -8311,6 +8461,12 @@
 "liq" = (
 /turf/open/floor/floortwo,
 /area/antag_ship/clf_base/real/reedroom)
+"liv" = (
+/obj/structure/extinguisher_cabinet,
+/turf/open/floor/kutjevo/colors/purple/edge{
+	dir = 1
+	},
+/area/antag_ship/clf_base/real/dorms)
 "liD" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
@@ -8344,7 +8500,9 @@
 	name = "picnic blanket";
 	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
 	icon = 'icons/turf/floors.dmi';
-	icon_state = "cuppafloor"
+	icon_state = "cuppafloor";
+	pixel_x = -16;
+	pixel_y = -16
 	},
 /turf/open/floor/urban/tile/cuppajoesfloor{
 	barefootstep = "carpet";
@@ -8412,7 +8570,8 @@
 "lmY" = (
 /obj/structure/bed/chair/dropship/pilot{
 	dir = 8;
-	pixel_x = -11
+	pixel_x = -11;
+	pixel_y = 0
 	},
 /obj/machinery/light{
 	dir = 1
@@ -8456,13 +8615,6 @@
 /obj/structure/cable,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/icc/bathroom)
-"loO" = (
-/obj/machinery/light,
-/obj/effect/map_spawner/hypersleep/engi{
-	spawn_anchored = 1
-	},
-/turf/open/floor/mainship/mono,
-/area/antag_ship/som/engi)
 "lpa" = (
 /obj/structure/toilet{
 	dir = 1
@@ -8673,6 +8825,7 @@
 	dir = 9
 	},
 /obj/structure/prop/urban/misc/trash/blue{
+	pixel_x = 0;
 	pixel_y = 16
 	},
 /turf/open/floor/wood,
@@ -8730,7 +8883,7 @@
 "lGU" = (
 /obj/effect/mapping_helpers/airlock/free_access,
 /obj/machinery/door/airlock/vault,
-/turf/open/floor/mainship/tcomms,
+/turf/open/floor/redone,
 /area/antag_ship/clf_base/real/reedroom)
 "lGZ" = (
 /obj/effect/turf_decal/siding/white{
@@ -8784,10 +8937,6 @@
 /obj/machinery/vending/cola,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
-"lLn" = (
-/obj/effect/map_spawner/standing_pole,
-/turf/open/floor/kutjevo/colors/purple,
-/area/antag_ship/clf_base/real/reedroom)
 "lLF" = (
 /obj/machinery/door/airlock/mainship/medical/glass{
 	req_one_access = null
@@ -8807,10 +8956,6 @@
 /turf/open/floor/wood,
 /area/antag_ship/som/security/chief)
 "lMG" = (
-/obj/structure/prop/mainship/gelida/lightstick{
-	pixel_x = -1;
-	pixel_y = 13
-	},
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 10
 	},
@@ -8861,6 +9006,7 @@
 	},
 /obj/machinery/cryopod/right{
 	dir = 1;
+	pixel_x = 0;
 	pixel_y = 10;
 	layer = 3
 	},
@@ -8972,6 +9118,10 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 4
 	},
+/obj/structure/cable,
+/obj/machinery/power/apc/hyper{
+	dir = 8
+	},
 /turf/open/floor/whitecyanthree{
 	dir = 4
 	},
@@ -8994,6 +9144,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
 "lXQ" = (
+/obj/structure/bed/chair/stasis/indust{
+	anchored = 1
+	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/cryobay)
 "lYc" = (
@@ -9005,6 +9158,7 @@
 "lYy" = (
 /obj/structure/table/urban/shiny_black,
 /obj/item/storage/box/visual/grenade/antigas{
+	pixel_x = 0;
 	pixel_y = 10
 	},
 /turf/open/floor/redthree{
@@ -9195,13 +9349,11 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/bridge/hall)
 "mjE" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 3
-	},
 /obj/machinery/power/apc/hyper{
 	dir = 1
 	},
 /obj/structure/cable,
+/obj/effect/turf_decal/siding/dark,
 /turf/open/floor/freezer,
 /area/antag_ship/clf_base/facade/kitchen)
 "mke" = (
@@ -9246,12 +9398,6 @@
 /obj/structure/prop/urban/vehicles/meridian/purple,
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
-"mnh" = (
-/obj/effect/map_spawner/hypersleep{
-	spawn_anchored = 1
-	},
-/turf/open/floor/plating/kutjevo,
-/area/antag_ship/icc/hangar/center)
 "mnJ" = (
 /turf/closed/wall/mainship/gray/outer,
 /area/antag_ship/som/engi)
@@ -9384,6 +9530,9 @@
 /obj/machinery/vending/armor_supply/icc/clf,
 /turf/open/floor/kutjevo,
 /area/antag_ship/clf_base/real/dorms)
+"mxd" = (
+/turf/open/floor/cult,
+/area/antag_ship/clf_base/real/reedroom)
 "mxJ" = (
 /obj/structure/table/mainship,
 /turf/open/floor/mainship/mono,
@@ -9450,10 +9599,6 @@
 	dir = 8
 	},
 /area/antag_ship/vsd/port)
-"mCN" = (
-/obj/effect/map_spawner/hypersleep/engi,
-/turf/open/floor/prison/darkpurple,
-/area/antag_ship/vsd/hall)
 "mCZ" = (
 /obj/structure/flora/pottedplant/eighteen,
 /turf/open/floor/wood,
@@ -9463,7 +9608,12 @@
 	dir = 1
 	},
 /obj/machinery/vending/cola{
-	pixel_x = 9;
+	pixel_y = 16;
+	density = 0;
+	pixel_x = -12
+	},
+/obj/machinery/vending/coffee{
+	pixel_x = 11;
 	pixel_y = 16;
 	density = 0
 	},
@@ -9727,6 +9877,7 @@
 	dir = 4
 	},
 /obj/structure/prop/urban/misc/trash/blue{
+	pixel_x = 0;
 	pixel_y = 16
 	},
 /turf/open/floor/wood,
@@ -9981,13 +10132,11 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/structure/bed/chair/office/dark{
-	dir = 8
-	},
 /turf/open/floor/urban/carpet/carpetbeige,
 /area/antag_ship/icc/living_area)
 "nqj" = (
 /obj/machinery/door/poddoor/four_tile_hor/secure{
+	pixel_x = 0;
 	pixel_y = 3
 	},
 /obj/effect/urban/decal/road/lines1,
@@ -10168,6 +10317,16 @@
 /obj/effect/ai_node,
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/mess)
+"nBQ" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/structure/prop/urban/misc/trash/blue{
+	pixel_x = 0;
+	pixel_y = 16
+	},
+/turf/open/floor/wood,
+/area/antag_ship/clf_base/facade/breakroom)
 "nBS" = (
 /obj/structure/ladder,
 /turf/open/floor/plating/icefloor,
@@ -10242,6 +10401,7 @@
 	dir = 1
 	},
 /obj/machinery/computer/autodoc_console{
+	pixel_x = 0;
 	pixel_y = 16
 	},
 /obj/machinery/light{
@@ -10311,10 +10471,6 @@
 /turf/open/floor/kutjevo/colors/yellow,
 /area/antag_ship/clf_base/real/engi)
 "nLq" = (
-/obj/structure/prop/mainship/gelida/lightstick{
-	pixel_x = -1;
-	pixel_y = 13
-	},
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 9
 	},
@@ -10351,11 +10507,19 @@
 	dir = 5
 	},
 /obj/structure/table/reinforced,
-/obj/structure/transmitter/clf_net/desk{
-	phone_category = "Church Base";
-	pixel_x = 4;
-	pixel_y = 7;
-	phone_id = "Kitchen"
+/obj/machinery/chem_dispenser/beer{
+	pixel_y = 22;
+	pixel_x = -5
+	},
+/obj/structure/extinguisher_cabinet{
+	dir = 8
+	},
+/obj/item/reagent_containers/food/drinks/shaker{
+	pixel_x = 9;
+	pixel_y = 18
+	},
+/obj/item/tool/soap/nanotrasen{
+	desc = "A bar of soap handmade by the Church of Evolution. Features a stylized depiction of a Xenomorph Larva and smells of Lavender."
 	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
@@ -10381,12 +10545,27 @@
 /turf/open/floor/plating,
 /area/antag_ship/icc/warehouse)
 "nRY" = (
-/obj/machinery/telecomms/receiver/preset_right/clf,
+/obj/effect/turf_decal/siding/wideplating/dark/end{
+	dir = 4
+	},
+/obj/machinery/telecomms/receiver/preset_right/clf{
+	pixel_x = -5;
+	pixel_y = 7
+	},
+/obj/machinery/atmospherics/pipe/simple/dark/hidden/layer2{
+	dir = 8
+	},
 /turf/open/floor/mainship/tcomms,
 /area/antag_ship/clf_base/real/reedroom)
 "nSa" = (
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
+"nSb" = (
+/obj/structure/bed/chair/stasis/engi{
+	anchored = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/engi)
 "nSI" = (
 /turf/open/shuttle/dropship/four,
 /area/shuttle/transport)
@@ -10417,16 +10596,10 @@
 /turf/open/shuttle/dropship/floor,
 /area/shuttle/transport)
 "nTY" = (
+/obj/effect/turf_decal/siding/white,
 /obj/structure/table/reinforced,
-/obj/item/reagent_containers/food/snacks/syndicake{
-	name = "Evo-Cakes"
-	},
-/obj/item/reagent_containers/food/snacks/syndicake{
-	name = "Evo-Cakes"
-	},
-/obj/item/reagent_containers/food/snacks/syndicake{
-	name = "Evo-Cakes"
-	},
+/obj/item/reagent_containers/food/condiment/peppermill,
+/obj/item/reagent_containers/food/condiment/saltshaker,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "nUp" = (
@@ -10775,7 +10948,8 @@
 /area/shuttle/transport)
 "oro" = (
 /obj/structure/curtain/black{
-	pixel_x = -3
+	pixel_x = -3;
+	pixel_y = 0
 	},
 /turf/open/floor/kutjevo,
 /area/antag_ship/clf_base/real/dorms)
@@ -10807,7 +10981,6 @@
 /area/antag_ship/som/medbay/morgue)
 "otN" = (
 /obj/structure/table/reinforced,
-/obj/item/book/manual/chef_recipes,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "otO" = (
@@ -10816,10 +10989,6 @@
 	},
 /area/shuttle/transport)
 "ove" = (
-/obj/structure/prop/mainship/gelida/lightstick{
-	pixel_x = -1;
-	pixel_y = 13
-	},
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 5
 	},
@@ -10908,6 +11077,7 @@
 	dir = 8
 	},
 /obj/structure/table/urban/shiny_brown,
+/obj/item/reagent_containers/cup/glass/bottle/holywater,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/fakechapel)
 "oyy" = (
@@ -10962,13 +11132,12 @@
 /turf/open/floor/mainship_hull,
 /area/space)
 "oGd" = (
-/obj/structure/cable,
-/obj/structure/bed/chair{
-	dir = 8;
-	pixel_x = -6
+/obj/effect/turf_decal/siding/wood,
+/obj/structure/extinguisher_cabinet{
+	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/clf_base/facade/fakechapel)
 "oGk" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -11010,11 +11179,8 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
 "oJg" = (
-/obj/structure/table,
-/obj/machinery/computer/emails{
-	dir = 8;
-	icon_state = "computer_small"
-	},
+/obj/structure/bed,
+/obj/item/bedsheet/red,
 /turf/open/floor/urban/carpet/carpetbeige,
 /area/antag_ship/icc/living_area)
 "oJo" = (
@@ -11081,7 +11247,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/barracks)
 "oOk" = (
-/obj/structure/sink/bathroom,
+/obj/structure/sink/bathroom{
+	dir = 8
+	},
 /obj/effect/turf_decal/stripes/red/line,
 /turf/open/floor/iron/dark,
 /area/antag_ship/vsd/hall)
@@ -11139,13 +11307,6 @@
 /obj/item/storage/backpack/icc,
 /turf/open/floor/plating,
 /area/antag_ship/icc/warehouse)
-"oQW" = (
-/obj/effect/urban/decal/warning/redandwhite_W,
-/obj/effect/map_spawner/hypersleep/engi{
-	spawn_anchored = 1
-	},
-/turf/open/floor/grayscale/darkblue,
-/area/antag_ship/vsd/med)
 "oRF" = (
 /obj/effect/step_trigger/teleporter/random,
 /turf/open/space/basic,
@@ -11164,9 +11325,6 @@
 /area/antag_ship/clf_base/facade/fakechapel)
 "oWY" = (
 /obj/machinery/light/red,
-/obj/effect/turf_decal/siding/dark{
-	dir = 3
-	},
 /obj/structure/closet/coffin{
 	pixel_y = 6
 	},
@@ -11339,6 +11497,7 @@
 	},
 /obj/structure/window/reinforced{
 	dir = 1;
+	pixel_x = 0;
 	pixel_y = 15;
 	layer = 2.7
 	},
@@ -11355,6 +11514,9 @@
 	dir = 6
 	},
 /area/antag_ship/clf_base/facade/parklot)
+"pnB" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/cryobay)
 "pnN" = (
 /turf/open/floor/plating,
 /area/antag_ship/icc/hangar/west)
@@ -11414,6 +11576,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/requisition)
 "psJ" = (
+/obj/structure/stripper_pole,
 /turf/open/floor/kutjevo/colors/purple,
 /area/antag_ship/clf_base/real/reedroom)
 "psN" = (
@@ -11424,8 +11587,6 @@
 	dir = 8
 	},
 /obj/structure/table/reinforced,
-/obj/item/tool/kitchen/utensil/fork,
-/obj/item/tool/kitchen/utensil/fork,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "psV" = (
@@ -11462,10 +11623,11 @@
 	},
 /obj/structure/window/reinforced/tinted/frosted{
 	dir = 4;
-	pixel_x = 2
+	pixel_x = 2;
+	pixel_y = 0
 	},
 /obj/effect/turf_decal/siding/wideplating/light/end,
-/obj/structure/curtain/shower,
+/obj/structure/curtain/open/shower,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/real/bathroom)
 "pwR" = (
@@ -11591,6 +11753,12 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/staff)
+"pDL" = (
+/obj/machinery/atmospherics/pipe/simple/orange/hidden/layer1{
+	dir = 5
+	},
+/turf/closed/mineral/smooth,
+/area/antag_ship/clf_base/caves/underground)
 "pDO" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/mainship/mono,
@@ -11613,11 +11781,6 @@
 	dir = 1
 	},
 /area/antag_ship/som/bridge)
-"pEr" = (
-/obj/item/bedsheet/red,
-/obj/structure/bed,
-/turf/open/floor/urban/carpet/carpetbeige,
-/area/antag_ship/icc/living_area)
 "pEB" = (
 /obj/structure/bed/chair/pew{
 	dir = 4
@@ -11650,6 +11813,14 @@
 	},
 /turf/open/floor/prison/blackfloor,
 /area/antag_ship/vsd/hall)
+"pGG" = (
+/obj/machinery/atmospherics/pipe/manifold/dark/visible/layer2,
+/obj/machinery/atmospherics/pipe/manifold/yellow/visible/layer3,
+/obj/machinery/atmospherics/pipe/simple/orange/visible/layer1{
+	dir = 8
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/antag_ship/clf_base/real/reedroom)
 "pGI" = (
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod,
@@ -11692,7 +11863,8 @@
 "pHA" = (
 /obj/structure/window/reinforced/tinted{
 	dir = 8;
-	pixel_x = -3
+	pixel_x = -3;
+	pixel_y = 0
 	},
 /obj/structure/table/urban/shiny_black,
 /obj/machinery/faxmachine/clf{
@@ -11831,12 +12003,6 @@
 /obj/machinery/quick_vendor/som,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/preparation)
-"pTg" = (
-/obj/effect/map_spawner/hypersleep/engi{
-	spawn_anchored = 1
-	},
-/turf/open/floor/mainship/mono,
-/area/antag_ship/som/engi)
 "pTu" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -11853,8 +12019,11 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 10
 	},
-/obj/machinery/bioprinter,
-/obj/item/reagent_containers/glass/beaker/biomass,
+/obj/structure/table/urban/shiny_black,
+/obj/item/storage/surgical_tray/coe{
+	pixel_x = 2;
+	pixel_y = 9
+	},
 /turf/open/floor/whitecyanfour{
 	dir = 4
 	},
@@ -11898,6 +12067,7 @@
 /area/antag_ship/vsd/bridge)
 "pWk" = (
 /obj/machinery/hydroponics{
+	pixel_x = 0;
 	pixel_y = 25;
 	density = 0
 	},
@@ -11911,9 +12081,11 @@
 /obj/structure/cable,
 /obj/structure/window/reinforced/tinted{
 	dir = 8;
-	pixel_x = -3
+	pixel_x = -3;
+	pixel_y = 0
 	},
 /obj/structure/bed/bedroll/sec{
+	pixel_x = 0;
 	pixel_y = -5;
 	name = "cat bed";
 	desc = "A cat bed laden with embroidered depictions of strange runes of a bygone era. Laying down on this fills you with a slight feeling of dread, but that might just be because you can feel the owner of the bed judging you."
@@ -11978,6 +12150,7 @@
 "qck" = (
 /obj/machinery/washing_machine,
 /obj/structure/bedsheetbin{
+	pixel_x = 0;
 	pixel_y = 18
 	},
 /turf/open/floor/mainship/sterile/corner,
@@ -12283,8 +12456,6 @@
 	dir = 10
 	},
 /obj/structure/table/reinforced,
-/obj/item/tool/kitchen/utensil/spoon,
-/obj/item/tool/kitchen/utensil/spoon,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "qrN" = (
@@ -12419,6 +12590,12 @@
 /obj/effect/urban/decal/road/road_edge/four,
 /turf/open/urban/street/sidewalkcenter,
 /area/antag_ship/clf_base/facade/parklot)
+"qyf" = (
+/obj/machinery/light/red,
+/obj/structure/bed/chair/stasis/engi,
+/obj/machinery/light/built,
+/turf/open/floor/prison/darkpurple,
+/area/antag_ship/vsd/hall)
 "qyR" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
 	dir = 1
@@ -12494,6 +12671,7 @@
 	},
 /obj/structure/table/urban/shiny_black,
 /obj/item/toy/card/ace/hearts{
+	pixel_x = 0;
 	pixel_y = 9;
 	desc = "An ancient copy of an Ace of Hearts from a deck of playing cards. This one has a note scribbled in neat, flowing writing on the back: 'We hope you enjoy the church and it's accomidations."
 	},
@@ -12549,6 +12727,7 @@
 	dir = 1
 	},
 /obj/machinery/autodoc{
+	pixel_x = 0;
 	pixel_y = 17;
 	density = 0
 	},
@@ -12706,10 +12885,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "qPv" = (
-/obj/structure/prop/mainship/gelida/lightstick{
-	pixel_x = -1;
-	pixel_y = 13
-	},
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 9
 	},
@@ -12777,6 +12952,10 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 5
 	},
+/obj/structure/extinguisher_cabinet{
+	dir = 8
+	},
+/obj/structure/cable,
 /turf/open/floor/whitecyanfour{
 	dir = 1
 	},
@@ -12845,8 +13024,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "qXx" = (
-/obj/structure/bed/chair,
 /obj/effect/landmark/start/job/clf/standard,
+/obj/structure/bed/chair/alt,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
 "qXP" = (
@@ -12864,14 +13043,6 @@
 "qYl" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
-"qZC" = (
-/obj/item/bedsheet/brown,
-/obj/effect/landmark/start/job/survivor,
-/obj/effect/landmark/start/latejoinsurvivor,
-/obj/structure/bed/bedroll,
-/obj/effect/map_spawner/panties,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "qZX" = (
 /obj/machinery/power/smes/buildable/empty/backup,
 /obj/structure/cable,
@@ -12893,6 +13064,7 @@
 /area/antag_ship/som/hangar)
 "rbA" = (
 /obj/item/storage/box/crate/loot/materials_pack{
+	pixel_x = 0;
 	pixel_y = 6
 	},
 /obj/structure/table/mainship{
@@ -12978,10 +13150,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship)
-"rgX" = (
-/obj/effect/map_spawner/tentacle_nest,
-/turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
 "rgZ" = (
 /obj/structure/cable,
 /turf/open/urban/street/sidewalkcorner{
@@ -13081,6 +13249,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
 	},
+/obj/structure/extinguisher_cabinet,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
 "rre" = (
@@ -13123,9 +13292,6 @@
 /turf/open/floor/bcircuit/off,
 /area/antag_ship/som/telecomms)
 "rtu" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 3
-	},
 /obj/structure/closet/coffin{
 	pixel_y = 6
 	},
@@ -13143,9 +13309,10 @@
 /turf/open/floor/iron/dark/small,
 /area/antag_ship/vsd/hall)
 "ruJ" = (
-/obj/structure/bed/chair{
+/obj/structure/bed/chair/alt{
 	dir = 1;
 	pixel_y = 12;
+	pixel_x = -1;
 	layer = 2.81
 	},
 /turf/open/floor/wood,
@@ -13159,7 +13326,7 @@
 	id = CoE;
 	pixel_x = 9;
 	pixel_y = 23;
-	layer = 4.2
+	layer = 4.11
 	},
 /turf/open/floor/whitecyanthree{
 	dir = 1
@@ -13191,7 +13358,7 @@
 "ryc" = (
 /obj/structure/cable,
 /obj/effect/landmark/start/job/clf/standard,
-/obj/structure/bed/chair{
+/obj/structure/bed/chair/alt{
 	dir = 8;
 	pixel_x = -6
 	},
@@ -13223,6 +13390,10 @@
 	dir = 1
 	},
 /area/shuttle/transport)
+"rzH" = (
+/obj/structure/inflatable/door,
+/turf/open/floor/plating/ground/drought/cave,
+/area/antag_ship/clf_base/caves/surface)
 "rAq" = (
 /turf/closed/shuttle/ert{
 	icon_state = "leftengine_1";
@@ -13262,11 +13433,11 @@
 	},
 /area/antag_ship/pmc_ntf/center/armory)
 "rBJ" = (
-/obj/structure/bed/chair{
+/obj/structure/cable,
+/obj/structure/bed/chair/alt{
 	dir = 8;
 	pixel_x = -6
 	},
-/obj/structure/cable,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
 "rCf" = (
@@ -13444,6 +13615,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/machinery/processor{
+	pixel_x = 2;
 	pixel_y = 11
 	},
 /turf/open/floor/tile/white/hall/full,
@@ -13466,6 +13638,7 @@
 "rPI" = (
 /obj/structure/ladder,
 /obj/structure/cable/multilayer/multiz,
+/obj/structure/extinguisher_cabinet,
 /turf/open/floor/orange_edge{
 	dir = 1
 	},
@@ -13523,6 +13696,12 @@
 /obj/effect/ai_node,
 /turf/open/floor/redtwo,
 /area/antag_ship/som/security)
+"rTQ" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/office/staff)
 "rUw" = (
 /obj/structure/cable,
 /obj/machinery/power/apc{
@@ -13544,12 +13723,13 @@
 /obj/machinery/vending/marineFood/som{
 	pixel_y = 16;
 	density = 0;
-	pixel_x = 7
+	pixel_x = -12
 	},
-/obj/item/coin/platinum{
+/obj/machinery/vending/cigarette/colony{
+	pixel_y = 16;
+	density = 0;
 	pixel_x = 11;
-	layer = 2.89;
-	pixel_y = 6
+	layer = 3.11
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/breakroom)
@@ -13577,10 +13757,8 @@
 	},
 /area/antag_ship/clf_base/facade/parklot)
 "rWL" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 3
-	},
 /obj/structure/kitchenspike,
+/obj/effect/turf_decal/siding/dark,
 /turf/open/floor/freezer,
 /area/antag_ship/clf_base/facade/kitchen)
 "rXm" = (
@@ -13591,6 +13769,7 @@
 /area/antag_ship/clf_base/real/dorms)
 "rXo" = (
 /obj/structure/bed/urban/bunkbed4{
+	dir = 4;
 	pixel_x = -2
 	},
 /turf/open/floor/kutjevo/colors/purple/edge{
@@ -13610,6 +13789,9 @@
 "rXP" = (
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander)
+"rZi" = (
+/turf/open/floor/plating/kutjevo,
+/area/antag_ship/icc/hangar/center)
 "rZM" = (
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod,
@@ -13673,15 +13855,10 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 9
 	},
-/obj/machinery/vending/cigarette/colony{
-	pixel_x = -5;
-	pixel_y = 16;
-	density = 0
-	},
 /obj/machinery/vending/snack{
-	pixel_x = 18;
 	pixel_y = 16;
-	density = 0
+	density = 0;
+	pixel_x = -3
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/breakroom)
@@ -13786,7 +13963,7 @@
 	},
 /area/antag_ship/clf_base/real/dorms)
 "skw" = (
-/obj/structure/bed/chair,
+/obj/structure/bed/chair/alt,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
 "skH" = (
@@ -13799,6 +13976,7 @@
 	dir = 6
 	},
 /obj/structure/table/reinforced,
+/obj/item/book/manual/chef_recipes,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "slF" = (
@@ -13816,6 +13994,14 @@
 /obj/item/storage/box/monkeycubes,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
+"sma" = (
+/obj/structure/bed/chair/stasis/explo{
+	anchored = 1
+	},
+/turf/open/floor/purpthree{
+	dir = 8
+	},
+/area/antag_ship/clf_base/real/reedroom)
 "snp" = (
 /obj/effect/landmark/start/job/vsd,
 /obj/docking_port/stationary/crashmode{
@@ -13827,6 +14013,7 @@
 /area/antag_ship/vsd/armory)
 "snD" = (
 /obj/item/reagent_containers/cup/glass/drinkingglass{
+	pixel_x = 0;
 	pixel_y = 43;
 	layer = 3.2
 	},
@@ -13836,7 +14023,29 @@
 	name = "picnic blanket";
 	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
 	icon = 'icons/turf/floors.dmi';
-	icon_state = "cuppafloor"
+	icon_state = "cuppafloor";
+	pixel_x = 16;
+	pixel_y = 16
+	},
+/obj/structure/table/wood{
+	density = 0;
+	alpha = 0;
+	name = "picnic blanket";
+	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "cuppafloor";
+	pixel_x = 16;
+	pixel_y = -16
+	},
+/obj/structure/table/wood{
+	density = 0;
+	alpha = 0;
+	name = "picnic blanket";
+	desc = "A neatly laid out blanket for having a romantic picnic on. This is actually an invisible table that has it's 'density' set to '0', meaning you can walk on it, try placing things on the 'blanket'!";
+	icon = 'icons/turf/floors.dmi';
+	icon_state = "cuppafloor";
+	pixel_x = -16;
+	pixel_y = -16
 	},
 /turf/open/floor/urban/tile/cuppajoesfloor{
 	barefootstep = "carpet";
@@ -14001,11 +14210,13 @@
 /obj/structure/cable,
 /obj/structure/window/reinforced/tinted{
 	dir = 8;
-	pixel_x = -3
+	pixel_x = -3;
+	pixel_y = 0
 	},
 /obj/structure/table/urban/shiny_black,
 /obj/machinery/computer/communications/coe{
 	dir = 8;
+	pixel_x = 0;
 	pixel_y = 8
 	},
 /turf/open/floor/kutjevo,
@@ -14085,7 +14296,22 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/clf_base/facade/parklot)
 "sIu" = (
-/obj/machinery/telecomms/server/presets/common/clf,
+/obj/machinery/telecomms/server/presets/common/clf{
+	pixel_y = 7;
+	pixel_x = -6
+	},
+/obj/effect/turf_decal/siding/wideplating/dark/end{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/dark/hidden/layer2{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer3{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/orange/hidden/layer1{
+	dir = 5
+	},
 /turf/open/floor/mainship/tcomms,
 /area/antag_ship/clf_base/real/reedroom)
 "sJl" = (
@@ -14250,12 +14476,6 @@
 /obj/machinery/computer/camera_advanced/overwatch/military/som,
 /turf/open/floor/carpet/green,
 /area/antag_ship/som/office/commander)
-"sWc" = (
-/obj/effect/map_spawner/hypersleep/indust{
-	spawn_anchored = 1
-	},
-/turf/open/floor/mainship/mono,
-/area/antag_ship/som/cryobay)
 "sYv" = (
 /obj/structure/window/framed/mainship/gray/toughened,
 /turf/open/floor/plating,
@@ -14279,6 +14499,7 @@
 	dir = 6
 	},
 /obj/structure/bed{
+	pixel_x = 0;
 	pixel_y = 13
 	},
 /obj/structure/bed{
@@ -14389,14 +14610,6 @@
 	dir = 9
 	},
 /area/antag_ship/clf_base/real/medbay)
-"tiz" = (
-/obj/machinery/light,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/map_spawner/hypersleep/captain,
-/turf/open/floor/mainship/mono,
-/area/antag_ship/som/office/staff)
 "tiY" = (
 /obj/structure/table/mainship,
 /obj/item/book/manual/engineering_construction,
@@ -14493,8 +14706,11 @@
 	dir = 1
 	},
 /obj/structure/table/reinforced,
-/obj/machinery/reagentgrinder{
-	pixel_y = 9
+/obj/structure/transmitter/clf_net/desk{
+	phone_category = "Church Base";
+	pixel_x = 4;
+	pixel_y = 7;
+	phone_id = "Kitchen"
 	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
@@ -14664,7 +14880,7 @@
 	dir = 8
 	},
 /obj/effect/landmark/start/job/clf/standard,
-/obj/structure/bed/chair{
+/obj/structure/bed/chair/alt{
 	dir = 4;
 	pixel_x = 6
 	},
@@ -14823,6 +15039,7 @@
 	},
 /obj/structure/table/urban/shiny_black,
 /obj/machinery/computer/communications/coe{
+	pixel_x = 0;
 	pixel_y = 5
 	},
 /obj/item/flashlight/lamp/green{
@@ -14834,6 +15051,7 @@
 "tJs" = (
 /obj/structure/table/urban/shiny_brown,
 /obj/item/toy/deck{
+	pixel_x = 0;
 	pixel_y = 7
 	},
 /turf/open/floor/wood,
@@ -14870,6 +15088,10 @@
 /area/antag_ship/icc/generator_room)
 "tLm" = (
 /obj/effect/turf_decal/siding/wood,
+/obj/structure/bed/chair/alt{
+	dir = 8;
+	pixel_x = -6
+	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/breakroom)
 "tLC" = (
@@ -14912,11 +15134,11 @@
 /turf/open/floor/kutjevo/colors/orange,
 /area/antag_ship/clf_base/real/requisition)
 "tOf" = (
+/obj/machinery/power/terminal{
+	dir = 8
+	},
 /obj/structure/cable,
 /obj/structure/prop/mainship/gelida/powercconnectortwoside,
-/obj/machinery/power/terminal{
-	dir = 4
-	},
 /turf/open/floor/prison/plate,
 /area/antag_ship/vsd/engi)
 "tOy" = (
@@ -14941,15 +15163,6 @@
 /obj/structure/largecrate/supply/explosives/disposable,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
-"tQI" = (
-/obj/item/paper/crumpled{
-	info = "Locked out? No you're not. There's a crowbar next to the garden shed. Use it.";
-	name = "crumpled note"
-	},
-/turf/open/urban/street/sidewalk{
-	dir = 8
-	},
-/area/antag_ship/clf_base/facade/parklot)
 "tRw" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	on = 1
@@ -15027,14 +15240,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/preparation)
-"tVA" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 10
-	},
-/obj/structure/closet/cabinet,
-/obj/effect/map_spawner/pill_bottle,
-/turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
 "tVD" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/wood{
@@ -15152,9 +15357,10 @@
 "ufb" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/effect/landmark/start/job/clf/standard,
-/obj/structure/bed/chair{
+/obj/structure/bed/chair/alt{
 	dir = 1;
 	pixel_y = 12;
+	pixel_x = -1;
 	layer = 2.81
 	},
 /turf/open/floor/wood,
@@ -15187,7 +15393,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
-/obj/structure/bed/chair{
+/obj/structure/bed/chair/alt{
 	dir = 4;
 	pixel_x = 6
 	},
@@ -15286,14 +15492,6 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/mess/officers)
-"uob" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
-	},
-/obj/structure/bed/chair,
-/obj/structure/cable,
-/turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
 "uon" = (
 /obj/structure/rack,
 /obj/item/storage/belt/utility/full,
@@ -15347,6 +15545,7 @@
 	},
 /obj/machinery/marine_selector/clothes/synth{
 	vendor_role = /datum/job/clf/silicon/synthetic/clf;
+	pixel_x = 0;
 	pixel_y = 2
 	},
 /turf/open/floor/kutjevo/colors/orange/edge{
@@ -15486,7 +15685,7 @@
 	},
 /obj/machinery/power/apc/hyper,
 /obj/structure/cable,
-/obj/structure/bed/chair,
+/obj/structure/bed/chair/alt,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
 "uyK" = (
@@ -15590,7 +15789,17 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security/cell)
 "uFS" = (
-/obj/machinery/telecomms/broadcaster/preset_left/clf,
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wideplating/dark,
+/obj/machinery/telecomms/bus/preset_four/clf{
+	pixel_y = 7
+	},
+/obj/machinery/atmospherics/pipe/simple/dark/hidden/layer2{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer3,
 /turf/open/floor/mainship/tcomms,
 /area/antag_ship/clf_base/real/reedroom)
 "uGb" = (
@@ -16110,10 +16319,6 @@
 /turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
 "vsb" = (
-/obj/structure/prop/mainship/gelida/lightstick{
-	pixel_x = -1;
-	pixel_y = 13
-	},
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 10
 	},
@@ -16185,6 +16390,11 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/engi)
+"vwN" = (
+/obj/effect/turf_decal/siding/white,
+/obj/machinery/iv_drip,
+/turf/open/floor/whitecyanthree,
+/area/antag_ship/clf_base/real/medbay)
 "vwO" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/warning{
 	dir = 9
@@ -16205,6 +16415,9 @@
 	dir = 8
 	},
 /obj/structure/flora/ausbushes/ywflowers,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
 /turf/open/floor/plating/ground/dirt_alt,
 /area/antag_ship/clf_base/facade/parklot)
 "vxL" = (
@@ -16238,6 +16451,14 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
+"vAl" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/structure/bed/chair/alt,
+/turf/open/floor/wood,
+/area/antag_ship/clf_base/facade/canteen)
 "vAJ" = (
 /obj/structure/table/black,
 /obj/item/clothing/mask/muzzle,
@@ -16287,6 +16508,14 @@
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/mess/officers)
+"vGk" = (
+/obj/structure/bed/chair/stasis/captain,
+/obj/machinery/light,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/office/staff)
 "vGp" = (
 /obj/structure/cable,
 /obj/structure/bed/chair/office/dark/north,
@@ -16304,10 +16533,12 @@
 	},
 /obj/structure/table/urban/shiny_black,
 /obj/machinery/reagentgrinder{
+	pixel_x = 0;
 	pixel_y = 15
 	},
 /obj/structure/window/reinforced{
 	dir = 1;
+	pixel_x = 0;
 	pixel_y = 15;
 	layer = 2.7
 	},
@@ -16328,12 +16559,9 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/icc/medical_room)
 "vIt" = (
-/obj/structure/catwalk,
-/obj/machinery/door/airlock/mainship/generic/glass{
-	dir = 1;
-	name = "\improper Quarters"
-	},
-/turf/open/floor/mainship/mono,
+/obj/structure/table,
+/obj/item/flashlight/lamp,
+/turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
 "vIU" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -16343,7 +16571,14 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
 "vJq" = (
-/obj/machinery/telecomms/processor/preset_four/clf,
+/obj/machinery/telecomms/processor/preset_four/clf{
+	pixel_y = 7;
+	pixel_x = -3
+	},
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wideplating/dark,
 /turf/open/floor/mainship/tcomms,
 /area/antag_ship/clf_base/real/reedroom)
 "vJK" = (
@@ -16474,7 +16709,9 @@
 /area/antag_ship/som/upperladders)
 "vPq" = (
 /obj/structure/window/reinforced/tinted/frosted{
-	dir = 8
+	dir = 8;
+	pixel_x = -1;
+	pixel_y = 0
 	},
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/clf_base/real/bathroom)
@@ -16684,6 +16921,12 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
+"wiJ" = (
+/obj/effect/turf_decal/siding/white,
+/obj/machinery/bioprinter,
+/obj/item/reagent_containers/glass/beaker/biomass,
+/turf/open/floor/whitecyanthree,
+/area/antag_ship/clf_base/real/medbay)
 "wiV" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
@@ -16908,7 +17151,7 @@
 /turf/open/floor/kutjevo,
 /area/antag_ship/clf_base/real/dorms)
 "wzT" = (
-/obj/structure/window/framed/colony,
+/obj/structure/window/framed/mainship/hull,
 /turf/open/floor/grass,
 /area/antag_ship/clf_base/facade/parklot)
 "wAR" = (
@@ -16953,6 +17196,7 @@
 	dir = 1
 	},
 /obj/machinery/chem_dispenser/marine{
+	pixel_x = 0;
 	pixel_y = 18;
 	density = 0
 	},
@@ -17126,7 +17370,10 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 8
 	},
-/obj/structure/closet/secure_closet/chemical/colony,
+/obj/structure/closet/secure_closet/chemical/colony{
+	pixel_x = 0;
+	pixel_y = 0
+	},
 /turf/open/floor/whitecyanthree{
 	dir = 8
 	},
@@ -17189,10 +17436,6 @@
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "wUV" = (
-/obj/structure/prop/mainship/gelida/lightstick{
-	pixel_x = -1;
-	pixel_y = 13
-	},
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 5
 	},
@@ -17312,9 +17555,10 @@
 /area/antag_ship/som/hangar)
 "wZE" = (
 /obj/effect/turf_decal/siding/wood,
-/obj/structure/bed/chair{
+/obj/structure/bed/chair/alt{
 	dir = 1;
 	pixel_y = 12;
+	pixel_x = -1;
 	layer = 2.81
 	},
 /turf/open/floor/wood,
@@ -17365,10 +17609,6 @@
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
 "xbz" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 1;
-	pixel_y = 1
-	},
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/white{
 	pixel_y = -1
@@ -17377,6 +17617,9 @@
 	dir = 1
 	},
 /obj/effect/mapping_helpers/airlock_autoname,
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/clf_base/facade/kitchen)
 "xbR" = (
@@ -17471,11 +17714,21 @@
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom/lower)
 "xke" = (
-/obj/effect/turf_decal/siding/white,
-/obj/item/reagent_containers/blood/OMinus,
-/obj/machinery/iv_drip,
-/turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/obj/structure/closet/secure_closet/walllocker/medical{
+	dir = 4;
+	desc = "It's a secure wall-mounted storage unit for emergency entry supplies.";
+	name = "emergency entry cabinet"
+	},
+/obj/item/tool/crowbar/red,
+/obj/item/explosive/grenade/flare/civilian,
+/obj/item/explosive/grenade/flare/civilian,
+/obj/item/paper{
+	name = "Emergency Notice";
+	desc = "A printed notice for entry in the event of power failure.";
+	info = "So, by impossible means, the power to the church has run dry. This is extremely unlikely but still completely possible in the event that the APC units fail. Within this cabinet are a pair of flares and a crowbar to light the way to the south wing of the Church, where the backup generators will be located. They will most likely need repairs, but a toolbox should be close by. If you are reading this and the lights in the entryway are on, please close this cabinet with all emergency supplies still inside, thank you."
+	},
+/turf/open/floor/grass,
+/area/antag_ship/clf_base/facade/parklot)
 "xkI" = (
 /turf/open/urban/street/asphalt,
 /area/lv624/ground/caves/rock)
@@ -17570,12 +17823,8 @@
 	},
 /area/antag_ship/vsd/hall)
 "xpJ" = (
-/obj/structure/catwalk,
-/obj/machinery/door/airlock/mainship/generic/glass{
-	dir = 1;
-	name = "\improper Quarters"
-	},
-/turf/open/floor/plating,
+/obj/structure/window/framed/mainship/gray,
+/turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "xqk" = (
 /obj/structure/table/reinforced,
@@ -17711,10 +17960,6 @@
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
 "xyI" = (
-/obj/structure/prop/mainship/gelida/lightstick{
-	pixel_x = -1;
-	pixel_y = 13
-	},
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 6
 	},
@@ -17822,6 +18067,7 @@
 	dir = 10
 	},
 /obj/machinery/light,
+/obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/breakroom)
 "xJG" = (
@@ -17989,6 +18235,9 @@
 /obj/structure/catwalk,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
+"yaV" = (
+/turf/open/floor/kutjevo/colors/purple,
+/area/antag_ship/clf_base/real/reedroom)
 "yaW" = (
 /obj/machinery/telecomms/receiver/preset_right/kn,
 /obj/structure/window/reinforced/tinted{
@@ -18141,7 +18390,7 @@
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/requisition)
 "yjE" = (
-/obj/structure/window/framed/colony,
+/obj/structure/window/framed/mainship/hull,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/clf_base/facade/parklot)
 "ykU" = (
@@ -19915,7 +20164,7 @@ cjR
 gyS
 xlL
 xdR
-dQL
+ioY
 cjR
 cjR
 bzT
@@ -20860,7 +21109,7 @@ kaL
 kaL
 wrY
 kaL
-pTg
+nSb
 mnJ
 vDr
 vDr
@@ -20956,7 +21205,7 @@ kaL
 kaL
 kaL
 kaL
-pTg
+nSb
 mnJ
 vDr
 vDr
@@ -21052,7 +21301,7 @@ gfM
 kaL
 kaL
 kaL
-loO
+kdk
 mnJ
 vDr
 vDr
@@ -22997,8 +23246,8 @@ qFh
 ikP
 phw
 rUP
-oQW
-cTh
+bGZ
+gJo
 sMA
 lWU
 aba
@@ -23106,7 +23355,7 @@ rSs
 nqI
 vtz
 vtz
-mCN
+aoO
 eLh
 iRH
 gJJ
@@ -23202,7 +23451,7 @@ qIW
 nqI
 vtz
 vtz
-fgQ
+qyf
 eLh
 nvv
 sbb
@@ -24681,7 +24930,7 @@ vDr
 pRb
 pRb
 kng
-lXQ
+pnB
 mKv
 kng
 kng
@@ -24777,12 +25026,12 @@ vDr
 vDr
 pRb
 ddV
-lXQ
+pnB
 hSZ
-sWc
-sWc
-sWc
-sWc
+lXQ
+lXQ
+lXQ
+lXQ
 uwO
 uwO
 uwO
@@ -24872,12 +25121,12 @@ vDr
 vDr
 vDr
 pRb
-lXQ
-lXQ
+pnB
+pnB
 hSZ
-lXQ
-lXQ
-lXQ
+pnB
+pnB
+pnB
 gYL
 fPf
 fPf
@@ -25064,9 +25313,9 @@ vDr
 vDr
 vDr
 qWj
-lXQ
-lXQ
-lXQ
+pnB
+pnB
+pnB
 fPf
 fPf
 fPf
@@ -26451,7 +26700,7 @@ eKi
 iyB
 ksy
 oxZ
-lgb
+rZi
 cjR
 lTC
 lTC
@@ -26535,10 +26784,10 @@ vDr
 oRF
 lTC
 lTC
-lgb
-lgb
-lgb
-lgb
+rZi
+rZi
+rZi
+rZi
 lTC
 qSQ
 qSQ
@@ -26547,7 +26796,7 @@ eKi
 iyB
 ksy
 oxZ
-lgb
+rZi
 cjR
 lTC
 xob
@@ -26631,19 +26880,19 @@ vDr
 oRF
 lTC
 lTC
-mnh
-mnh
-mnh
 lgb
 lgb
 lgb
+rZi
+rZi
+rZi
 uYK
 jLt
 eKi
 gPY
 ksy
 oxZ
-lgb
+rZi
 cjR
 lTC
 bWz
@@ -26727,10 +26976,10 @@ vDr
 oRF
 lTC
 lTC
-mnh
-mnh
-mnh
 lgb
+lgb
+lgb
+rZi
 lTC
 qSQ
 gLE
@@ -26739,7 +26988,7 @@ eKi
 iyB
 ksy
 oxZ
-lgb
+rZi
 cjR
 lTC
 gKK
@@ -26823,10 +27072,10 @@ vDr
 oRF
 lTC
 lTC
-lgb
-lgb
-lgb
-lgb
+rZi
+rZi
+rZi
+rZi
 lTC
 qSQ
 qSQ
@@ -26835,7 +27084,7 @@ eKi
 iyB
 ksy
 oxZ
-lgb
+rZi
 cjR
 lTC
 ife
@@ -26931,7 +27180,7 @@ eKi
 iyB
 ksy
 oxZ
-lgb
+rZi
 cjR
 lTC
 aCB
@@ -27741,8 +27990,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -27755,25 +28002,27 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -27820,8 +28069,8 @@ gIn
 cxs
 qYl
 cxs
-hKj
-bcF
+jTt
+vIt
 gIn
 eQh
 cXp
@@ -27837,7 +28086,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
@@ -27858,18 +28106,19 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -27933,7 +28182,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
@@ -27961,11 +28209,12 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28029,7 +28278,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
@@ -28059,9 +28307,10 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28125,18 +28374,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
-aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -28156,8 +28393,20 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28197,11 +28446,11 @@ cxs
 cHj
 wmk
 qYl
-pyv
+drI
 qYl
 qYl
 qYl
-pyv
+hEm
 qYl
 cxs
 qrN
@@ -28221,15 +28470,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
 aGX
 aGX
 aGX
@@ -28241,19 +28488,21 @@ aGX
 aGX
 aGX
 aGX
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
 aGX
 aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28290,10 +28539,10 @@ hWM
 hWM
 hWM
 cxs
-drI
+qYl
 wmk
 enj
-vIt
+xpJ
 enj
 enj
 enj
@@ -28317,30 +28566,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-djZ
-djZ
-djZ
-djZ
-djZ
-djZ
-aGX
-eYL
-eYL
-eYL
-eYL
-eYL
-eYL
-eYL
-eYL
-eYL
-eYL
-eYL
-aGX
-aGX
-djZ
-djZ
-djZ
 djZ
 djZ
 djZ
@@ -28349,7 +28574,31 @@ djZ
 djZ
 djZ
 aGX
+eYL
+eYL
+eYL
+eYL
+eYL
+eYL
+eYL
+eYL
+eYL
+eYL
+eYL
 aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28389,11 +28638,11 @@ cxs
 pwR
 wmk
 qYl
-pyv
+drI
 qYl
 qYl
 qYl
-pyv
+drI
 agt
 cxs
 jdU
@@ -28413,7 +28662,7 @@ vDr
 oRF
 kjt
 aGX
-aGX
+djZ
 djZ
 djZ
 djZ
@@ -28433,9 +28682,6 @@ qnE
 xei
 eYL
 aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -28444,8 +28690,11 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28478,8 +28727,8 @@ nRO
 vMn
 cxs
 oJg
+hZl
 jdI
-daT
 cxs
 qYl
 qYl
@@ -28509,7 +28758,7 @@ vDr
 oRF
 kjt
 aGX
-aGX
+djZ
 djZ
 djZ
 djZ
@@ -28529,19 +28778,19 @@ jZu
 erR
 eYL
 aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28575,8 +28824,8 @@ opY
 cxs
 npO
 hZl
-hZl
-gUm
+fYT
+cxs
 qYl
 qYl
 wmk
@@ -28605,7 +28854,7 @@ vDr
 oRF
 kjt
 aGX
-aGX
+djZ
 djZ
 djZ
 djZ
@@ -28631,13 +28880,13 @@ aGX
 aGX
 aGX
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28669,10 +28918,10 @@ nRO
 ahF
 dzM
 cxs
-pEr
+daT
 hZl
-fYT
-cxs
+hZl
+gUm
 bPf
 osx
 wmk
@@ -28685,7 +28934,7 @@ cxs
 qYl
 cxs
 jTt
-bcF
+vIt
 gIn
 cxs
 cBC
@@ -28701,20 +28950,20 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
 aGX
 eYL
 tsj
 erR
 bLc
-iZl
-iZl
+mxd
+mxd
 giT
 ePX
 tsj
@@ -28727,13 +28976,13 @@ eYL
 eYL
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28797,21 +29046,21 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
 aGX
 eYL
 tsj
 erR
 bLc
+mxd
 iZl
-rgX
-iZl
+mxd
 ePX
 tsj
 erR
@@ -28823,13 +29072,13 @@ hSm
 pSr
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28893,21 +29142,21 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
 aGX
 eYL
 tsj
 erR
 bLc
-iZl
-iZl
-iZl
+mxd
+mxd
+mxd
 ePX
 tsj
 erR
@@ -28919,13 +29168,13 @@ qjv
 iMZ
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -28989,13 +29238,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
 aGX
 eYL
 kBO
@@ -29008,20 +29257,20 @@ mLL
 tsj
 cQY
 eYL
-ety
+puD
 auk
 lBf
 lBf
 olT
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29070,7 +29319,7 @@ qYl
 cxs
 daT
 jdI
-oJg
+hKj
 eQh
 cXp
 oRF
@@ -29085,13 +29334,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
 aGX
 eYL
 tsj
@@ -29111,13 +29360,13 @@ vPq
 lci
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29181,13 +29430,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
 aGX
 eYL
 tsj
@@ -29207,13 +29456,13 @@ rKF
 lqE
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29277,13 +29526,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 tsj
@@ -29303,13 +29552,13 @@ lbv
 eYL
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29373,13 +29622,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 kBO
@@ -29399,13 +29648,13 @@ bBL
 sTU
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29454,7 +29703,7 @@ qYl
 cxs
 daT
 jdI
-oJg
+hKj
 eQh
 cXp
 oRF
@@ -29469,16 +29718,16 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
-eLT
+flX
 sji
 jpg
 qsE
@@ -29495,13 +29744,13 @@ gbi
 vbZ
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29565,13 +29814,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 lYy
@@ -29591,13 +29840,13 @@ nwG
 dWq
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29661,13 +29910,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 aqa
@@ -29687,13 +29936,13 @@ nwG
 vbZ
 eYL
 aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29757,13 +30006,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 kBO
@@ -29783,13 +30032,13 @@ lSE
 vbZ
 eYL
 aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29853,16 +30102,16 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
-flX
+kbe
 liq
 liq
 erR
@@ -29881,11 +30130,11 @@ eYL
 aGX
 aGX
 aGX
-aGX
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -29949,13 +30198,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 azH
@@ -29977,11 +30226,11 @@ eYL
 eYL
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30045,13 +30294,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 eYL
@@ -30066,18 +30315,18 @@ eYL
 eYL
 pbh
 fIr
-psJ
+yaV
 tOy
 lqs
-fFl
+sma
 epq
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30141,13 +30390,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 fLU
@@ -30158,22 +30407,22 @@ bmR
 oMZ
 lyD
 lyD
-tVA
+cSL
 eYL
 hRv
 rcN
-psJ
+yaV
 lTZ
 aLN
 kcX
 fEG
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30237,17 +30486,17 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 uFS
-gpt
+pGG
 vJq
 eYL
 axD
@@ -30258,18 +30507,18 @@ sty
 eYL
 ukA
 rcN
-psJ
-psJ
-psJ
+yaV
+yaV
+yaV
 krb
-iyU
+bvn
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30333,13 +30582,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 nRY
@@ -30353,19 +30602,19 @@ qCk
 sZW
 eYL
 xyX
-eAk
+aGH
+yaV
 psJ
-lLn
-psJ
+yaV
 krb
 fEG
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30429,13 +30678,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 eYL
@@ -30450,18 +30699,18 @@ eYL
 eYL
 eHj
 keP
-psJ
-psJ
-psJ
+yaV
+yaV
+yaV
 krb
-iyU
+bvn
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30476,7 +30725,7 @@ mbd
 mbd
 mbd
 aua
-qZC
+cCY
 rlZ
 uGc
 sTc
@@ -30525,18 +30774,18 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
 djZ
+djZ
+djZ
 aGX
 aGX
 aGX
-aGX
-aGX
-aGX
+pDL
+pDL
 aGX
 aGX
 aGX
@@ -30553,11 +30802,11 @@ okx
 fEG
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30621,23 +30870,23 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 kvE
@@ -30649,11 +30898,11 @@ yeW
 hgt
 eYL
 aGX
-aGX
-aGX
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30717,7 +30966,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
@@ -30725,15 +30973,16 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 eYL
 eYL
@@ -30745,11 +30994,11 @@ eYL
 eYL
 eYL
 aGX
-aGX
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30813,7 +31062,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
 djZ
 djZ
 djZ
@@ -30824,13 +31072,13 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 aGX
 aGX
@@ -30845,7 +31093,8 @@ aGX
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -30909,8 +31158,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -30927,21 +31174,23 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -31005,8 +31254,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -31037,7 +31284,9 @@ djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -31101,9 +31350,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -31133,7 +31379,10 @@ djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -31197,25 +31446,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
-aGX
-djZ
-djZ
-djZ
-djZ
-djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -31229,7 +31459,26 @@ djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -31293,39 +31542,39 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
-aGX
-aGX
-djZ
-djZ
-djZ
-djZ
-djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
 djZ
 djZ
 djZ
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -31389,11 +31638,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -31402,17 +31646,22 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 djZ
 djZ
 djZ
@@ -31421,7 +31670,7 @@ djZ
 qPv
 lOm
 lMG
-aGX
+djZ
 aGX
 kjt
 oRF
@@ -31485,12 +31734,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -31501,9 +31744,15 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 djZ
 djZ
 djZ
@@ -31517,7 +31766,7 @@ djZ
 woW
 wWa
 tox
-aGX
+djZ
 aGX
 kjt
 oRF
@@ -31581,13 +31830,13 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 djZ
 djZ
 djZ
@@ -31613,7 +31862,7 @@ djZ
 wUV
 uvF
 xyI
-aGX
+djZ
 aGX
 kjt
 oRF
@@ -31677,17 +31926,6 @@ vDr
 oRF
 kjt
 aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
-aGX
 djZ
 djZ
 djZ
@@ -31707,9 +31945,20 @@ djZ
 djZ
 djZ
 djZ
-aGX
-aGX
-aGX
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
+djZ
 aGX
 kjt
 oRF
@@ -34089,7 +34338,7 @@ qbk
 pIZ
 cWc
 jrL
-tiz
+vGk
 csx
 kFV
 pio
@@ -34185,7 +34434,7 @@ csx
 csx
 csx
 jrL
-hBF
+aez
 csx
 bmW
 pio
@@ -34281,7 +34530,7 @@ amJ
 eVx
 aLw
 dQx
-aez
+rTQ
 csx
 kFV
 pio
@@ -41693,7 +41942,7 @@ cwe
 taT
 taT
 uBK
-rvB
+cjr
 eht
 sAm
 kjt
@@ -41768,7 +42017,7 @@ fDe
 xbz
 gTT
 iIt
-nTY
+otN
 nuU
 eVy
 hTm
@@ -41789,8 +42038,8 @@ qEN
 mdB
 taT
 uBK
-cjr
-xke
+rvB
+wiJ
 sAm
 kjt
 oRF
@@ -41856,7 +42105,7 @@ kjt
 bGB
 bMo
 eUy
-hlV
+eUy
 bGB
 oIT
 bIB
@@ -41873,7 +42122,7 @@ sxl
 bcL
 oOM
 qkg
-uIB
+ety
 kIe
 kIe
 obm
@@ -41962,14 +42211,14 @@ tnW
 iIt
 acP
 nuU
-eVy
+nTY
 hTm
 neZ
 tJs
 bcL
 oOM
 qkg
-uIB
+liv
 kIe
 kIe
 obm
@@ -41982,7 +42231,7 @@ taT
 sJK
 pmZ
 taT
-weU
+vwN
 sAm
 kjt
 oRF
@@ -42165,9 +42414,9 @@ uIB
 kIe
 kIe
 fEb
-skj
+cjw
 fjm
-bPu
+obm
 hCG
 qUO
 lWK
@@ -42540,9 +42789,9 @@ rDo
 mNs
 uHV
 rBJ
-oGd
+rBJ
 ryc
-oGd
+rBJ
 iho
 cJU
 rXo
@@ -42726,11 +42975,11 @@ gie
 dlT
 yik
 qkg
-lsZ
+nBQ
 bcL
 xMf
 qkg
-uob
+vAl
 xyA
 ruJ
 skw
@@ -42826,7 +43075,7 @@ cuN
 bcL
 bhD
 qkg
-uob
+vAl
 xyA
 ruJ
 skw
@@ -43018,7 +43267,7 @@ qkg
 qkg
 qkg
 qkg
-uob
+vAl
 xyA
 ruJ
 qXx
@@ -43111,7 +43360,7 @@ jFj
 xHr
 fkr
 mUJ
-bon
+cvq
 kgY
 fkr
 uyC
@@ -43124,7 +43373,7 @@ cJU
 frS
 qCT
 nzu
-qCT
+aAi
 qCT
 qCT
 mke
@@ -43300,7 +43549,7 @@ jFj
 jFj
 jFj
 jFj
-tAv
+oGd
 fkr
 fOZ
 iMO
@@ -43395,7 +43644,7 @@ yhP
 rJF
 yhP
 rJF
-bsR
+yhP
 yiO
 fkr
 iXe
@@ -43774,7 +44023,7 @@ vDr
 oRF
 kjt
 fbt
-aaV
+fvM
 snD
 fbt
 fbt
@@ -43988,17 +44237,17 @@ fbt
 fbt
 fbt
 tbJ
-tbJ
-tbJ
-tbJ
-tbJ
-tbJ
-tbJ
-tbJ
-tbJ
-tbJ
-tbJ
-tbJ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
 tbJ
 kjt
 oRF
@@ -44069,9 +44318,9 @@ rfA
 pWk
 fbt
 fbt
-fbt
+xke
 qma
-tQI
+dUp
 gcW
 fbt
 fbt
@@ -44084,17 +44333,17 @@ fbt
 fbt
 fbt
 tbJ
-tbJ
-tbJ
 ucZ
 ucZ
 ucZ
 ucZ
 ucZ
-tbJ
-tbJ
-tbJ
-tbJ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
 tbJ
 kjt
 oRF
@@ -44180,7 +44429,6 @@ fbt
 fbt
 fbt
 tbJ
-tbJ
 ucZ
 ucZ
 ucZ
@@ -44188,9 +44436,10 @@ ucZ
 ucZ
 ucZ
 ucZ
-tbJ
-tbJ
-tbJ
+ucZ
+ucZ
+ucZ
+ucZ
 tbJ
 kjt
 oRF
@@ -44275,7 +44524,7 @@ fbt
 fbt
 fbt
 fbt
-tbJ
+fbd
 ucZ
 ucZ
 ucZ
@@ -44285,8 +44534,8 @@ ucZ
 ucZ
 ucZ
 ucZ
-tbJ
-tbJ
+ucZ
+ucZ
 tbJ
 kjt
 oRF
@@ -44353,7 +44602,7 @@ hxu
 rWr
 rWr
 rWr
-iyY
+rWr
 rWr
 rWr
 rWr
@@ -44371,6 +44620,7 @@ dUp
 dUp
 dUp
 gcW
+rzH
 ucZ
 ucZ
 ucZ
@@ -44381,8 +44631,7 @@ ucZ
 ucZ
 ucZ
 ucZ
-tbJ
-tbJ
+ucZ
 tbJ
 kjt
 oRF
@@ -44467,18 +44716,18 @@ yhw
 yhw
 yhw
 pnA
+rzH
 ucZ
 ucZ
 ucZ
 ucZ
 ucZ
-tbJ
 ucZ
 ucZ
 ucZ
 ucZ
 ucZ
-tbJ
+ucZ
 tbJ
 kjt
 oRF
@@ -44563,18 +44812,18 @@ cbB
 cbB
 cbB
 pUV
-tbJ
-ucZ
-ucZ
-ucZ
-ucZ
-tbJ
+fbd
 ucZ
 ucZ
 ucZ
 ucZ
 ucZ
-tbJ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
 tbJ
 kjt
 oRF
@@ -44663,14 +44912,14 @@ tbJ
 ucZ
 ucZ
 ucZ
-tbJ
-tbJ
 ucZ
 ucZ
-tbJ
 ucZ
 ucZ
-tbJ
+ucZ
+ucZ
+ucZ
+ucZ
 tbJ
 kjt
 oRF
@@ -44759,14 +45008,14 @@ tbJ
 ucZ
 ucZ
 ucZ
-tbJ
 ucZ
 ucZ
 ucZ
-tbJ
 ucZ
 ucZ
-tbJ
+ucZ
+ucZ
+ucZ
 tbJ
 kjt
 oRF
@@ -44858,8 +45107,8 @@ ucZ
 ucZ
 ucZ
 ucZ
-tbJ
-tbJ
+ucZ
+ucZ
 ucZ
 ucZ
 ucZ
@@ -44948,13 +45197,13 @@ xaJ
 xaJ
 etU
 tbJ
-tbJ
 ucZ
 ucZ
 ucZ
 ucZ
 ucZ
-tbJ
+ucZ
+ucZ
 ucZ
 ucZ
 ucZ
@@ -45044,7 +45293,7 @@ xaJ
 xaJ
 etU
 tbJ
-tbJ
+ucZ
 ucZ
 ucZ
 ucZ
@@ -45140,7 +45389,7 @@ xaJ
 xaJ
 etU
 tbJ
-tbJ
+ucZ
 ucZ
 ucZ
 ucZ
@@ -45236,7 +45485,7 @@ xaJ
 xaJ
 teX
 tbJ
-tbJ
+ucZ
 ucZ
 ucZ
 ucZ
@@ -45332,8 +45581,8 @@ xaJ
 xaJ
 etU
 tbJ
-tbJ
-tbJ
+ucZ
+ucZ
 ucZ
 ucZ
 ucZ
@@ -45428,9 +45677,9 @@ tKf
 tKf
 bXX
 tbJ
-tbJ
-tbJ
-tbJ
+ucZ
+ucZ
+ucZ
 ucZ
 ucZ
 ucZ
@@ -45524,17 +45773,17 @@ dUp
 dUp
 gcW
 tbJ
-tbJ
-tbJ
-tbJ
-tbJ
-tbJ
 ucZ
 ucZ
 ucZ
 ucZ
 ucZ
-tbJ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
+ucZ
 tbJ
 kjt
 oRF
