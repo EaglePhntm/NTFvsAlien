@@ -41,12 +41,17 @@
 	dat += operational_budget_prediction(faction)
 	dat += "</div>"
 
+	dat += "<div class='bank-card'><h3>Expected wages</h3>"
+	dat += "<div class='bank-row'><span class='bank-label'>Projected payroll / cycle</span><span class='bank-balance'>$[faction_staffed_wage_cycle_total(faction)]</span></div>"
+	dat += payroll_forecast_html(faction)
+	dat += "</div>"
+
 	dat += "<div class='bank-card'><h3>Cycle transfer</h3>"
 	dat += "<form name='liaison_transfer' action='?src=[text_ref(owner)]' method='get'>"
 	dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='liaison_action' value='set_transfer'>"
 	dat += "<div class='bank-row'><span class='bank-label'>Amount per cycle</span>$<input class='bank-input bank-input-sm' type='text' name='amount' value='[round(GLOB.operational_command_transfers[faction], 0.01)]'>"
 	dat += "<input class='bank-btn bank-btn-good' type='submit' value='Set transfer'></div>"
-	dat += "<div class='bank-muted'>This amount is moved from the operational budget to [COMMAND_DEPARTMENT] Fund after each wage-cycle review, if funds are available.</div>"
+	dat += "<div class='bank-muted'>This amount is moved from the operational budget to [COMMAND_DEPARTMENT] Fund at the start of each day, on top of the departments' baseline funding, if funds are available.</div>"
 	dat += "</form></div>"
 
 	dat += "<div class='bank-card'><h3>Allocate / deposit / bonus</h3>"

@@ -117,12 +117,6 @@
 				if(3.0)
 					dat += "<CENTER><B>Security Record</B></CENTER><BR>"
 					if ((istype(active1, /datum/data/record) && GLOB.datacore.general.Find(active1)))
-						if(istype(active1.fields["photo_front"], /obj/item/photo))
-							var/obj/item/photo/P1 = active1.fields["photo_front"]
-							DIRECT_OUTPUT(user, browse_rsc(P1.picture.picture_image, "photo_front"))
-						if(istype(active1.fields["photo_side"], /obj/item/photo))
-							var/obj/item/photo/P2 = active1.fields["photo_side"]
-							DIRECT_OUTPUT(user, browse_rsc(P2.picture.picture_image, "photo_side"))
 						dat += "<table><tr><td>	\
 						Name: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=name'>[active1.fields["name"]]</A><BR> \
 						ID: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=id'>[active1.fields["id"]]</A><BR>\n \
@@ -131,10 +125,10 @@
 						Rank: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=rank'>[active1.fields["rank"]]</A><BR>\n	\
 						Fingerprint: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=fingerprint'>[active1.fields["fingerprint"]]</A><BR>\n	\
 						Physical Status: [active1.fields["p_stat"]]<BR>\n	\
-						Mental Status: [active1.fields["m_stat"]]<BR></td>	\
+						Mental Status: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=m_stat'>[active1.fields["m_stat"]]</A><BR></td>	\
 						<td align = center valign = top>Photo:<br> \
-						<table><td align = center><img src=photo_front height=80 width=80 border=4><BR><A href='byond://?src=[text_ref(src)];choice=Edit Field;field=photo front'>Update front photo</A></td> \
-						<td align = center><img src=photo_side height=80 width=80 border=4><BR><A href='byond://?src=[text_ref(src)];choice=Edit Field;field=photo side'>Update side photo</A></td></table> \
+						<table><td align = center>[record_photo_html(user, active1, "photo_front")]<BR><A href='byond://?src=[text_ref(src)];choice=Edit Field;field=photo front'>Update front photo</A></td> \
+						<td align = center>[record_photo_html(user, active1, "photo_side")]<BR><A href='byond://?src=[text_ref(src)];choice=Edit Field;field=photo side'>Update side photo</A></td></table> \
 						</td></tr></table>"
 					else
 						dat += "<B>General Record Lost!</B><BR>"
@@ -169,7 +163,7 @@
 <th>Fingerprints</th>
 <th>Criminal Status</th>
 </tr>					"}
-						for(var/i=1, length(i<=Perp), i += 2)
+						for(var/i = 1, i <= length(Perp), i += 2)
 							var/crimstat = ""
 							var/datum/data/record/R = Perp[i]
 							if(istype(Perp[i+1],/datum/data/record/))
@@ -281,12 +275,13 @@ What a mess.*/
 				return //Lets not let them search too greedily.
 			for(var/datum/data/record/R in GLOB.datacore.general)
 				var/temptext = R.fields["name"] + " " + R.fields["id"] + " " + R.fields["fingerprint"] + " " + R.fields["rank"]
-				for(var/i = 1, length(i<=components), i++)
-					if(findtext(temptext,components[i]))
+				for(var/component in components)
+					if(findtext(temptext, component))
 						var/list/prelist[2]
 						prelist[1] = R
 						Perp += prelist
-			for(var/i = 1, length(i<=Perp), i+=2)
+						break
+			for(var/i = 1, i <= length(Perp), i += 2)
 				for(var/datum/data/record/E in GLOB.datacore.security)
 					var/datum/data/record/R = Perp[i]
 					if ((E.fields["name"] == R.fields["name"] && E.fields["id"] == R.fields["id"]))
@@ -340,7 +335,7 @@ What a mess.*/
 					P.info += "<B>Security Record Lost!</B><BR>"
 				P.info += "</TT>"
 				printing = null
-				updateUsrDialog()
+				refresh_records_dialog(usr)
 //RECORD DELETE
 		if ("Delete All Records")
 			temp = ""
@@ -454,7 +449,7 @@ What a mess.*/
 						active2.fields["ma_crim_d"] = t1
 				if("notes")
 					if (istype(active2, /datum/data/record))
-						var/t1 = stripped_input("Please summarize notes:", "Secure. records", html_decode(active2.fields["notes"]))
+						var/t1 = stripped_input(usr, "Please summarize notes:", "Secure. records", html_decode(active2.fields["notes"]))
 						if (!t1 || active2 != a2)
 							return
 						active2.fields["notes"] = t1
@@ -484,6 +479,13 @@ What a mess.*/
 						if (!t1 || active1 != a1)
 							return
 						active1.fields["species"] = t1
+				if("m_stat")
+					if (istype(active1, /datum/data/record))
+						temp = "<h5>Mental Status:</h5>"
+						temp += "<ul>"
+						for(var/status in list("Stable", "*Watch*", "*Unstable*", "*Insane*"))
+							temp += "<li><a href='byond://?src=[text_ref(src)];choice=Change Mental Status;m_stat=[url_encode(status)]'>[status]</a></li>"
+						temp += "</ul>"
 				if("photo front")
 					var/icon/photo = get_photo(usr)
 					if(photo)
@@ -501,6 +503,10 @@ What a mess.*/
 				if ("Change Rank")
 					if (active1)
 						active1.fields["rank"] = href_list["rank"]
+
+				if ("Change Mental Status")
+					if (active1 && (href_list["m_stat"] in list("Stable", "*Watch*", "*Unstable*", "*Insane*")))
+						active1.fields["m_stat"] = href_list["m_stat"]
 
 				if ("Change Criminal Status")
 					if (active2)
@@ -536,7 +542,7 @@ What a mess.*/
 				else
 					temp = "This function does not appear to be working at the moment. Our apologies."
 
-	updateUsrDialog()
+	refresh_records_dialog(usr)
 
 
 /obj/machinery/computer/secure_data/proc/is_not_allowed(mob/user)

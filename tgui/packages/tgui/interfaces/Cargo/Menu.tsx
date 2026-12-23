@@ -89,12 +89,13 @@ export const Menu = (props: MenuProps) => {
       {personal_purchase ? 'Personal balance' : 'Requisitions budget'}: $
       <AnimatedNumber value={displayedBalance} />
       <Button
-        ml={1}
+        fluid
+        mt={0.5}
         icon="user-tag"
         color={personal_purchase ? 'good' : 'default'}
         onClick={() => act('toggle_personal_purchase')}
       >
-        Personal: {personal_purchase ? 'ON' : 'OFF'}
+        Personal purchases: {personal_purchase ? 'ON' : 'OFF'}
       </Button>
       {personal_purchase ? (
         <Box color="average" fontSize="11px">
@@ -105,28 +106,28 @@ export const Menu = (props: MenuProps) => {
           Requires requisitions/command access
         </Box>
       ) : null}
-      <Button
-        icon="arrow-down"
-        onClick={() =>
-          act('deposit_funds', {
-            amount:
-              window.prompt('Deposit amount to requisitions:', '100') || 0,
-          })
-        }
-      >
-        Req Deposit
-      </Button>
-      <Button
-        icon="arrow-up"
-        onClick={() =>
-          act('withdraw_funds', {
-            amount:
-              window.prompt('Withdraw amount from requisitions:', '100') || 0,
-          })
-        }
-      >
-        Req Withdraw
-      </Button>
+      <Stack my={0.5}>
+        <Stack.Item grow>
+          <Button
+            fluid
+            icon="arrow-down"
+            tooltip="Move money from your account to the requisitions budget"
+            onClick={() => act('deposit_funds')}
+          >
+            Deposit
+          </Button>
+        </Stack.Item>
+        <Stack.Item grow>
+          <Button
+            fluid
+            icon="arrow-up"
+            tooltip="Move money from the requisitions budget to your account"
+            onClick={() => act('withdraw_funds')}
+          >
+            Withdraw
+          </Button>
+        </Stack.Item>
+      </Stack>
       <Stack fill vertical>
         {!readOnly && (
           <>

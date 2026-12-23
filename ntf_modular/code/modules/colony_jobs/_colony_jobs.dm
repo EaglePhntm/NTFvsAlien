@@ -1,0 +1,187 @@
+/*
+ * Colony jobs: ways to earn money on the ground, besides wages.
+ * - Logging (logging.dm): trees grow on open grass. Chop them and sell the logs at an export pad.
+ * - Maintenance (maintenance.dm): potholes, broken lights, tripped APCs, leaks and frayed wiring that pay whoever fixes them.
+ * - Mining (mineshaft.dm): a mine under the ground map, reached by digging down with a pickaxe.
+ * - Mine work (mine_jobs.dm): sewer repairs, ceilings that need propping up, and lost cargo to haul out.
+ * - Rescue (crash_patient.dm): injured people crash-land and pay to be treated, or can be captured and sold.
+ */
+
+/// The share of a sale that goes to the person who dug or chopped the goods up and sold them.
+#define SELLER_SHARE 0.5
+#define MAX_POTHOLES 4
+#define MAX_FAULTS 4
+#define MAX_JOB_LIGHTS 4
+#define FIRST_PATIENT_TIME (15 MINUTES)
+#define PATIENT_INTERVAL_MIN (20 MINUTES)
+#define PATIENT_INTERVAL_MAX (35 MINUTES)
+
+SUBSYSTEM_DEF(colony_jobs)
+	name = "Colony Jobs"
+	wait = 1 MINUTES
+	flags = SS_NO_INIT | SS_BACKGROUND
+	runlevels = RUNLEVEL_GAME
+	/// FALSE until the first fire, and forever in modes without colony jobs.
+	var/running = FALSE
+	var/ground_z
+	/// Z level of the mine, if one was generated.
+	var/mine_z
+	/// The ground map's open turfs, and the grass and road among them.
+	var/list/ground_turfs = list()
+	var/list/grass_turfs = list()
+	var/list/road_turfs = list()
+	/// Open turfs in the mine: the tunnels and the sewer lines.
+	var/list/tunnel_turfs = list()
+	var/list/sewer_turfs = list()
+	var/list/potholes = list()
+	var/list/faults = list()
+	var/list/broken_lights = list()
+	/// Faults and lost cargo in the mine.
+	var/list/mine_faults = list()
+	var/list/lost_cargo = list()
+	var/mob/living/carbon/human/crash_patient/patient
+	var/next_patient = 0
+
+/datum/controller/subsystem/colony_jobs/stat_entry(msg)
+	msg = "Potholes:[length(potholes)] Faults:[length(faults)] Lights:[length(broken_lights)] Mine:[length(mine_faults)]"
+	return ..()
+
+/datum/controller/subsystem/colony_jobs/fire(resumed)
+	if(!istype(SSticker.mode, /datum/game_mode/infestation/secret_of_life))
+		can_fire = FALSE
+		return
+	// These look for free spots across the whole map, so they can sleep.
+	if(!running)
+		INVOKE_ASYNC(src, PROC_REF(start_jobs))
+	else
+		INVOKE_ASYNC(src, PROC_REF(make_work))
+
+/// Adds a little new work. Runs every minute.
+/datum/controller/subsystem/colony_jobs/proc/make_work()
+	grow_trees(1)
+	make_maintenance_work()
+	make_mine_work()
+	if(world.time >= next_patient && !patient)
+		next_patient = world.time + rand(PATIENT_INTERVAL_MIN, PATIENT_INTERVAL_MAX)
+		crash_land_patient()
+
+/// Reads the map and sets up what's there from the start of the round.
+/datum/controller/subsystem/colony_jobs/proc/start_jobs()
+	var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
+	if(!length(ground_levels))
+		can_fire = FALSE
+		return
+	running = TRUE
+	ground_z = ground_levels[1]
+	for(var/turf/open/spot in Z_TURFS(ground_z))
+		if(isspaceturf(spot))
+			continue
+		ground_turfs += spot
+		if(istype(spot, /turf/open/ground/grass))
+			grass_turfs += spot
+		else if(istype(spot, /turf/open/urban/street) || istype(spot, /turf/open/floor/plating/ground/desertdam/asphalt))
+			road_turfs += spot
+		CHECK_TICK
+	next_patient = world.time + FIRST_PATIENT_TIME
+	grow_trees(INITIAL_TREES)
+	if(mine_z)
+		open_mine()
+
+/// A random turf from one of the lists above that passes the check, or null.
+/datum/controller/subsystem/colony_jobs/proc/find_ground_turf(datum/callback/check, list/candidates = ground_turfs, attempts = 300)
+	if(!length(candidates))
+		return null
+	for(var/i in 1 to attempts)
+		var/turf/candidate = pick(candidates)
+		if(is_free_job_turf(candidate) && check.Invoke(candidate))
+			return candidate
+		CHECK_TICK
+	return null
+
+/// TRUE for an open turf away from bases, landing zones and anything solid.
+/proc/is_free_job_turf(turf/candidate)
+	if(!isopenturf(candidate) || candidate.density || isspaceturf(candidate) || istype(candidate, /turf/open/liquid))
+		return FALSE
+	var/area/candidate_area = candidate.loc
+	if(istype(candidate_area, /area/shuttle) || (candidate_area.area_flags & (MARINE_BASE|NEAR_FOB|NO_CONSTRUCTION)))
+		return FALSE
+	for(var/obj/thing in candidate)
+		if(thing.density || istype(thing, /obj/structure/ladder))
+			return FALSE
+	for(var/obj/docking_port/stationary/dock AS in SSshuttle.stationary)
+		if(dock.z != candidate.z)
+			continue
+		var/list/corners = dock.return_coords()
+		if(candidate.x >= min(corners[1], corners[3]) && candidate.x <= max(corners[1], corners[3]) && candidate.y >= min(corners[2], corners[4]) && candidate.y <= max(corners[2], corners[4]))
+			return FALSE
+	return TRUE
+
+/// Shows a job on everyone's map.
+/proc/mark_colony_job(atom/job, icon_state)
+	SSminimaps.add_marker(job, MINIMAP_FLAG_ALL, image('icons/UI_icons/map_blips.dmi', null, icon_state, MINIMAP_BLIPS_LAYER))
+
+/// Pays someone for a job, into their personal account.
+/proc/pay_colony_job(mob/living/carbon/human/worker, amount, purpose)
+	if(!istype(worker) || !worker.ckey)
+		return FALSE
+	var/datum/money_account/account = get_or_create_account(worker)
+	if(!deposit_to_account(account, amount, "Colony Administration", purpose, "Colony Works"))
+		return FALSE
+	to_chat(worker, span_notice("You've been paid $[amount]: [purpose]."))
+	return TRUE
+
+// ---- Selling ----
+
+/// What the goods on an export pad that came from a colony job will sell for.
+/proc/colony_goods_value(atom/movable/goods)
+	. = 0
+	if(istype(goods, /obj/item/ore))
+		var/obj/item/ore/ore = goods
+		if(ore.assay_site == MINESHAFT_SITE)
+			. = ore.assay_value * REQUISITION_COST_MULTIPLIER
+	else if(istype(goods, /obj/item/grown/log))
+		. = LOG_VALUE * REQUISITION_COST_MULTIPLIER
+	else if(istype(goods, /obj/item/research_product/refined_ingots))
+		var/obj/item/research_product/refined_ingots/ingots = goods
+		. = ingots.export_points
+	else if(istype(goods, /obj/structure/closet/crate/lost_cargo))
+		var/obj/structure/closet/crate/lost_cargo/cargo = goods
+		. = cargo.value * REQUISITION_COST_MULTIPLIER
+	else if(istype(goods, /obj/structure/closet/crate/ore_haul))
+		for(var/atom/movable/thing AS in goods)
+			. += colony_goods_value(thing)
+
+/obj/machinery/exportpad/attack_hand(mob/living/user)
+	if(!anchored || !powered() || !COOLDOWN_FINISHED(src, selling_cooldown))
+		return ..()
+	var/turf/pad_turf = get_turf(src)
+	for(var/mob/living/carbon/human/crash_patient/captive in pad_turf)
+		if(captive.sell_captive(user))
+			do_sparks(5, TRUE, src)
+			COOLDOWN_START(src, selling_cooldown, 30 SECONDS)
+			return TRUE
+
+	// The pad doesn't take loose logs, so bundle them up.
+	var/obj/structure/closet/crate/ore_haul/log_bundle
+	for(var/obj/item/grown/log/log in pad_turf)
+		if(!log_bundle)
+			log_bundle = new(pad_turf)
+			log_bundle.name = "log bundle"
+		log.forceMove(log_bundle)
+
+	var/list/goods = list()
+	for(var/atom/movable/thing AS in pad_turf)
+		var/value = colony_goods_value(thing)
+		if(value)
+			goods[thing] = value
+	. = ..()
+	var/sold_value = 0
+	for(var/atom/movable/thing AS in goods)
+		if(QDELETED(thing))
+			sold_value += goods[thing]
+	var/share = round(sold_value * SELLER_SHARE, 0.01)
+	if(share <= 0 || !ishuman(user))
+		return
+	// The faction got the full price, so the seller's share comes out of that.
+	if(transfer_between_accounts(get_requisitions_fund(user.faction), get_or_create_account(user), share, "Seller's share of colony goods", "Export Pad"))
+		to_chat(user, span_notice("Your share of the sale is $[share]."))

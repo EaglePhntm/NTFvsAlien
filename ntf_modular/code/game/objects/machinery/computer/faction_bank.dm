@@ -30,6 +30,21 @@
 	dat += "<div class='bank-header'><h2>Faction Bank Control - [faction]</h2>"
 	dat += "<div class='bank-sub'>Only [faction] accounts are shown. Suspended accounts cannot be used at ATMs or EFTPOS. Fines transfer to the faction [COMMAND_DEPARTMENT] department fund.</div></div>"
 
+	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
+	dat += "<div class='bank-card'><h3>Department funding</h3>"
+	dat += "<div class='bank-row'><span class='bank-label'>[COMMAND_DEPARTMENT] fund</span><span class='bank-balance'>$[get_account_balance(command_fund)]</span></div>"
+	dat += "<table class='bank-table'><tr><th>Department</th><th>Balance</th><th>Send now</th><th>Every cycle</th></tr>"
+	for(var/department in GLOB.department_names)
+		var/datum/money_account/fund = get_department_fund(faction, department)
+		if(!fund || department == COMMAND_DEPARTMENT)
+			continue
+		dat += "<tr><td>[department]</td><td>$[get_account_balance(fund)]</td>"
+		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='allocate'><input type='hidden' name='target' value='[account_key(fund)]'>"
+		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'> <input class='bank-btn bank-btn-good' type='submit' value='Send'></form></td>"
+		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='auto_transfer'><input type='hidden' name='target' value='[account_key(fund)]'>"
+		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='[get_department_auto_transfer(faction, department)]'> <input class='bank-btn' type='submit' value='Set'></form></td></tr>"
+	dat += "</table><div class='bank-muted'>Money is sent from the [COMMAND_DEPARTMENT] fund. A negative amount per cycle takes money back from the department instead. [economy_cycle_text()]</div></div>"
+
 	for(var/key in accounts)
 		var/list/info = accounts[key]
 		var/datum/money_account/account = info[1]
@@ -174,6 +189,20 @@
 				to_chat(user, span_warning("A new card can only be issued for faction fund accounts."))
 			else
 				reissue_fund_card(H, faction, label, account)
+		if("allocate")
+			var/amount = round(text2num(href_list["amount"]), 0.01)
+			if(!(label in GLOB.department_names) || label == COMMAND_DEPARTMENT)
+				to_chat(user, span_warning("Money can only be sent to a department fund."))
+			else if(transfer_between_accounts(get_department_fund(faction, COMMAND_DEPARTMENT), account, amount, "[COMMAND_DEPARTMENT] allocation to [label] (by [actor])", "BANK CONTROL"))
+				to_chat(user, span_info("Sent $[amount] to the [label] fund."))
+			else
+				to_chat(user, span_warning("Transfer failed. Check the amount and the [COMMAND_DEPARTMENT] fund's balance."))
+		if("auto_transfer")
+			var/amount = text2num(href_list["amount"])
+			if((label in GLOB.department_names) && set_department_auto_transfer(faction, label, amount, actor))
+				to_chat(user, span_info("[label] now [amount < 0 ? "returns" : "receives"] $[abs(amount)] every cycle."))
+			else
+				to_chat(user, span_warning("Enter a valid amount."))
 		if("fine")
 			var/amount = round(text2num(href_list["amount"]), 0.01)
 			var/reason = html_encode(url_decode(href_list["reason"] || "Infraction"))

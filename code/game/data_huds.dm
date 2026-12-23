@@ -598,7 +598,9 @@
 	hud_icons = list(WANTED_HUD)
 
 /mob/living/carbon/human/proc/sec_hud_set_security_status()
-	var/image/holder = hud_list[WANTED_HUD]
+	var/image/holder = LAZYACCESS(hud_list, WANTED_HUD)
+	if(!holder) // Still being created
+		return
 	holder.icon_state = ""
 	var/perpname = name
 	var/obj/item/card/id/I = get_idcard()

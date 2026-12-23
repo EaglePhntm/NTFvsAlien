@@ -35,7 +35,9 @@
 		if(!personal)
 			to_chat(tgui_ui.user, span_warning("No personal account found on your ID."))
 			return TRUE
-		var/amount = round(text2num(params["amount"]), 0.01)
+		var/amount = tgui_input_number(H, "How much should be moved from your account to the requisitions fund? You have $[get_account_balance(personal)].", "Requisitions Deposit", 0, max(0, floor(personal.money)), 0)
+		if(!amount || !source.can_interact(H))
+			return TRUE
 		if(amount <= 0 || personal.money < amount)
 			to_chat(tgui_ui.user, span_warning("Invalid amount or insufficient personal funds."))
 			return TRUE
@@ -53,7 +55,9 @@
 		if(!can_use_requisitions_budget(H))
 			to_chat(tgui_ui.user, span_warning("Your ID lacks requisitions/command access for withdrawals."))
 			return TRUE
-		var/amount = round(text2num(params["amount"]), 0.01)
+		var/amount = tgui_input_number(H, "How much should be moved from the requisitions fund to your account? It holds $[get_requisitions_budget(faction)].", "Requisitions Withdrawal", 0, max(0, floor(get_requisitions_budget(faction))), 0)
+		if(!amount || !source.can_interact(H))
+			return TRUE
 		if(amount <= 0)
 			to_chat(tgui_ui.user, span_warning("Invalid amount."))
 			return TRUE

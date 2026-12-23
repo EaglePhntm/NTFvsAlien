@@ -126,19 +126,8 @@
 	ledger["last_delta"] = applied
 	ledger["notes"] = list()
 
-	// Baseline default payout keeps departments running even with no liaison active.
-	var/paid_departments = 0
-	for(var/department in GLOB.department_names)
-		var/datum/money_account/fund = get_department_fund(faction, department)
-		if(!fund)
-			continue
-		var/payout = min(OPERATIONAL_DEPARTMENT_PAYOUT, budget.money)
-		if(payout <= 0)
-			break
-		if(transfer_between_accounts(budget, fund, payout, "Operational baseline department funding", "LIAISON"))
-			paid_departments += payout
-
-	var/command_transfer = max(0, round(GLOB.operational_command_transfers[faction], 0.01))
+	// The departments' baseline goes through Command, which passes it on in process_department_auto_transfers().
+	var/command_transfer = operational_cycle_transfer(faction)
 	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
 	var/paid_command = 0
 	if(command_fund && command_transfer > 0 && budget.money > 0)
@@ -146,8 +135,12 @@
 		if(!transfer_between_accounts(budget, command_fund, paid_command, "Scheduled operational transfer to [COMMAND_DEPARTMENT] department fund", "LIAISON"))
 			paid_command = 0
 
-	announce_operational_budget_change(faction, "Operational budget review: gains [gains]c, spending [spends]c (recloning [reclones]c); budget [applied >= 0 ? "+" : ""][applied] to [round(budget.money, 0.01)]c. Distributed [paid_departments]c to departments and [paid_command]c to [COMMAND_DEPARTMENT].")
+	announce_operational_budget_change(faction, "Operational budget review: gains [gains]c, spending [spends]c (recloning [reclones]c); budget [applied >= 0 ? "+" : ""][applied] to [round(budget.money, 0.01)]c. Sent [paid_command]c to [COMMAND_DEPARTMENT] for itself and the departments.")
 	return TRUE
+
+/// What the budget sends Command each cycle: the liaison's transfer plus the departments' baseline funding.
+/proc/operational_cycle_transfer(faction)
+	return max(0, round((GLOB.operational_command_transfers[faction] || 0) + OPERATIONAL_DEPARTMENT_PAYOUT * (length(GLOB.department_names) - 1), 0.01))
 
 /proc/set_operational_command_transfer(faction, amount, actor)
 	if(!(faction in GLOB.operational_budgets))
@@ -194,7 +187,7 @@
 	var/spends = round(ledger["spends"] + ledger["payroll"], 0.01)
 	var/reclones = round(ledger["reclones"], 0.01)
 	var/review_delta = round((gains - spends) * OPERATIONAL_PROFIT_SHARE - reclones * OPERATIONAL_RECLONE_WEIGHT, 0.01)
-	var/baseline_out = round(OPERATIONAL_DEPARTMENT_PAYOUT * length(GLOB.department_names), 0.01)
+	var/baseline_out = round(OPERATIONAL_DEPARTMENT_PAYOUT * (length(GLOB.department_names) - 1), 0.01)
 	var/command_transfer = round(GLOB.operational_command_transfers[faction] || 0, 0.01)
 	var/net = round(review_delta - baseline_out - command_transfer, 0.01)
 

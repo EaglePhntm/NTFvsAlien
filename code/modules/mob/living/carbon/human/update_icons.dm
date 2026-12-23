@@ -717,6 +717,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 
 /mob/living/carbon/human/update_inv_wear_id()
 	remove_overlay(ID_LAYER)
+	sec_hud_set_security_status()
 	if(!wear_id)
 		return
 

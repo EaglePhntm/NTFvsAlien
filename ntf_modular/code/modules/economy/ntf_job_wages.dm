@@ -1,4 +1,4 @@
-// Per-job wages (modular). Values are in dollars per WAGE_PAY_INTERVAL (30 minutes).
+// Per-job wages (modular). Values are in dollars per in-game day.
 // 0 means no automatic wage. Can still be overridden/revoked at runtime via the wage console.
 
 /proc/register_default_job_wages(faction = null, list/jobs = null)
@@ -18,7 +18,7 @@
 		var/path = "[J.type]"
 
 		// Baseline by role family
-		if(findtext(path, "/captain") || findtext(path, "/commander") || findtext(path, "/admiral" || findtext(path, "/liaison")))
+		if(findtext(path, "/captain") || findtext(path, "/commander") || findtext(path, "/admiral") || findtext(path, "/liaison"))
 			wage = 400
 		else if(findtext(path, "/fieldcommander"))
 			wage = 300

@@ -294,6 +294,14 @@
 
 	var/job_path = "[J.type]"
 
+	// Roles filed under /command/ that work for another department.
+	if(findtext(job_path, "/pilot") || findtext(job_path, "/transport") || findtext(job_path, "/mech") || findtext(job_path, "/assault_crew") || findtext(job_path, "/vehicle"))
+		return "Auxiliary"
+	if(findtext(job_path, "/military_police") || findtext(job_path, "/chiefmp") || findtext(job_path, "/warden") || findtext(job_path, "/mp"))
+		return "Security"
+	if(findtext(job_path, "/researcher"))
+		return "Research"
+
 	// Command leadership and liaisons.
 	if(findtext(job_path, "/command/") || findtext(job_path, "/captain") || findtext(job_path, "/commander") || findtext(job_path, "/admiral") || findtext(job_path, "/executive") || findtext(job_path, "/fieldcommander") || findtext(job_path, "/staff_officer") || findtext(job_path, "/staffofficer") || findtext(job_path, "/liaison") || findtext(job_path, "corporate_liaison"))
 		return COMMAND_DEPARTMENT
@@ -359,7 +367,7 @@
 	if(burn_per_cycle <= 0)
 		return "No drain."
 	var/cycles = balance / burn_per_cycle
-	var/minutes = cycles * (WAGE_PAY_INTERVAL / (1 MINUTES))
+	var/minutes = cycles * (economy_cycle_length() / (1 MINUTES))
 	if(minutes < 60)
 		return "At this rate, funds run out in about [round(minutes)] minute\s (~[round(cycles, 0.1)] cycles)."
 	var/hours = minutes / 60
@@ -377,7 +385,7 @@
 		return "Already at cap ([round(cap, 0.01)]c)."
 	if(!isnull(cap) && cap > balance)
 		var/cycles = (cap - balance) / net_per_cycle
-		var/hours = cycles * (WAGE_PAY_INTERVAL / (1 HOURS))
+		var/hours = cycles * (economy_cycle_length() / (1 HOURS))
 		return "At this rate, balance rises by [net_per_cycle]c per cycle and reaches cap in about [round(hours, 0.1)] hour\s."
 	return "At this rate, balance rises by [net_per_cycle]c per cycle."
 

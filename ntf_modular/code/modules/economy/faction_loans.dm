@@ -30,6 +30,12 @@
 	requested_by = requester || "Unknown"
 	day_created = length(GLOB.faction_loans) + 1
 
+/// GLOB.faction_loans is keyed by id, so looping over it directly gives ids, not loans.
+/proc/all_faction_loans()
+	. = list()
+	for(var/id in GLOB.faction_loans)
+		. += GLOB.faction_loans[id]
+
 /proc/get_faction_loan(id)
 	return GLOB.faction_loans["[id]"]
 
@@ -65,7 +71,7 @@
 	return factions
 
 /proc/faction_has_active_loans(faction)
-	for(var/datum/faction_loan/loan in GLOB.faction_loans)
+	for(var/datum/faction_loan/loan AS in all_faction_loans())
 		if(loan.status == LOAN_STATUS_ACTIVE && (loan.borrower == faction || loan.lender == faction))
 			return TRUE
 	return FALSE
@@ -89,10 +95,6 @@
 		return null
 	if(lender_fund.money < amount)
 		return null
-	if(borrower in GLOB.operational_budgets)
-		var/datum/money_account/operational = get_operational_budget(borrower)
-		if(!operational || operational.suspended || operational.money < amount)
-			return null
 
 	var/datum/faction_loan/loan = new /datum/faction_loan(borrower, lender, amount, requester)
 	GLOB.faction_loans[loan.id] = loan
@@ -116,13 +118,8 @@
 	var/datum/money_account/lender_fund = get_department_fund(loan.lender, COMMAND_DEPARTMENT)
 	if(!borrower_fund || !lender_fund)
 		return FALSE
-	if(loan.borrower in GLOB.operational_budgets)
-		var/datum/money_account/operational = get_operational_budget(loan.borrower)
-		if(!operational || operational.money < loan.principal)
-			return FALSE
-
-	var/datum/money_account/source = (loan.borrower in GLOB.operational_budgets) ? get_operational_budget(loan.borrower) : borrower_fund
-	if(!transfer_between_accounts(source, borrower_fund, loan.principal, "Loan #[loan.id] disbursement from [loan.lender]", "COMMS"))
+	// The lender's money was already set aside when the loan was requested.
+	if(!deposit_to_account(borrower_fund, loan.principal, lender_fund.owner_name, "Loan #[loan.id] disbursement from [loan.lender]", "COMMS"))
 		return FALSE
 
 	loan.status = LOAN_STATUS_ACTIVE
@@ -145,6 +142,18 @@
 	announce_loan_status(loan, "[loan.lender] denied [loan.borrower]'s [loan.principal]c loan (ID #[loan.id]).")
 	return TRUE
 
+/// Sends money from one faction's Command fund to another's, with nothing owed back.
+/proc/send_faction_funds(sender, receiver, amount, actor)
+	if(!isnum(amount) || !is_loan_eligible_faction(sender) || !(receiver in loanable_factions(sender)))
+		return FALSE
+	amount = round(amount, 0.01)
+	if(amount <= 0 || !transfer_between_accounts(get_department_fund(sender, COMMAND_DEPARTMENT), get_department_fund(receiver, COMMAND_DEPARTMENT), amount, "Funds sent from [sender] to [receiver] by [actor || "Command"]", "COMMS"))
+		return FALSE
+	for(var/faction in list(sender, receiver))
+		faction_announce("[sender] sent [amount]c to [receiver].", "Faction Transfer", "Funds transferred.", should_play_sound = TRUE, to_faction = faction)
+	log_game("[actor || "Command"] sent [amount]c from [sender] to [receiver].")
+	return TRUE
+
 /proc/announce_loan_status(datum/faction_loan/loan, message)
 	if(!loan || !message)
 		return
@@ -154,7 +163,7 @@
 	log_game("Loan #[loan.id] ([loan.borrower] -> [loan.lender]): [message]")
 
 /proc/process_daily_faction_loans()
-	for(var/datum/faction_loan/loan in GLOB.faction_loans)
+	for(var/datum/faction_loan/loan AS in all_faction_loans())
 		if(loan.status != LOAN_STATUS_ACTIVE)
 			continue
 		var/datum/money_account/borrower_fund = get_department_fund(loan.borrower, COMMAND_DEPARTMENT)
@@ -186,7 +195,7 @@
 
 /proc/loan_ui_entries(faction)
 	var/list/entries = list()
-	for(var/datum/faction_loan/loan in GLOB.faction_loans)
+	for(var/datum/faction_loan/loan AS in all_faction_loans())
 		if(loan.borrower != faction && loan.lender != faction)
 			continue
 		var/role = (loan.borrower == faction) ? "Borrower" : "Lender"

@@ -67,22 +67,15 @@
 </tr>"}
 					if(!isnull(GLOB.datacore.general))
 						for(var/datum/data/record/R in sortRecord(GLOB.datacore.general, sortBy, order))
-							for(var/datum/data/record/E in GLOB.datacore.security)
-								dat += "<tr style='background-color:#00FF7F;'><td><A href='byond://?src=[text_ref(src)];choice=Browse Record;d_rec=[text_ref(R)]'>[R.fields["name"]]</a></td>"
-								dat += "<td>[R.fields["id"]]</td>"
-								dat += "<td>[R.fields["rank"]]</td>"
-								dat += "<td>[R.fields["fingerprint"]]</td>"
+							dat += "<tr style='background-color:#00FF7F;'><td><A href='byond://?src=[text_ref(src)];choice=Browse Record;d_rec=[text_ref(R)]'>[R.fields["name"]]</a></td>"
+							dat += "<td>[R.fields["id"]]</td>"
+							dat += "<td>[R.fields["rank"]]</td>"
+							dat += "<td>[R.fields["fingerprint"]]</td></tr>"
 						dat += "</table><hr width='75%' />"
 					dat += "<br><br><A href='byond://?src=[text_ref(src)];choice=Log Out'>{Log Out}</A>"
 				if(2)
 					dat += "<CENTER><B>Employment Record</B></CENTER><BR>"
 					if ((istype(active1, /datum/data/record) && GLOB.datacore.general.Find(active1)))
-						if(istype(active1.fields["photo_front"], /obj/item/photo))
-							var/obj/item/photo/P1 = active1.fields["photo_front"]
-							DIRECT_OUTPUT(user, browse_rsc(P1.picture.picture_image, "photo_front"))
-						if(istype(active1.fields["photo_side"], /obj/item/photo))
-							var/obj/item/photo/P2 = active1.fields["photo_side"]
-							DIRECT_OUTPUT(user, browse_rsc(P2.picture.picture_image, "photo_side"))
 						dat += "<table><tr><td>	\
 						Name: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=name'>[active1.fields["name"]]</A><BR> \
 						ID: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=id'>[active1.fields["id"]]</A><BR>\n	\
@@ -93,8 +86,19 @@
 						Physical Status: [active1.fields["p_stat"]]<BR>\n	\
 						Mental Status: [active1.fields["m_stat"]]<BR><BR>\n	\
 						Employment/skills summary:<BR> [decode(active1.fields["notes"])]<BR></td>	\
-						<td align = center valign = top>Photo:<br><img src=photo_front height=80 width=80 border=4>	\
-						<img src=photo_side height=80 width=80 border=4></td></tr></table>"
+						<td align = center valign = top>Photo:<br>[record_photo_html(user, active1, "photo_front")]	\
+						[record_photo_html(user, active1, "photo_side")]</td></tr></table>"
+						var/datum/data/record/medical = find_matching_record(GLOB.datacore.medical, active1)
+						dat += "<BR><CENTER><B>Medical Record</B></CENTER><BR>"
+						if(medical)
+							dat += "Blood Type: [medical.fields["b_type"]]<BR>\
+							Minor Disabilities: [medical.fields["mi_dis"]] ([medical.fields["mi_dis_d"]])<BR>\
+							Major Disabilities: [medical.fields["ma_dis"]] ([medical.fields["ma_dis_d"]])<BR>\
+							Allergies: [medical.fields["alg"]] ([medical.fields["alg_d"]])<BR>\
+							Current Diseases: [medical.fields["cdi"]] ([medical.fields["cdi_d"]])<BR>\
+							Notes:<BR>[decode(medical.fields["notes"])]<BR>"
+						else
+							dat += "No medical record on file.<BR>"
 					else
 						dat += "<B>General Record Lost!</B><BR>"
 					dat += "<BR><BR>\n<A href='byond://?src=[text_ref(src)];choice=Print Record'>Print Record</A><BR>\n<A href='byond://?src=[text_ref(src)];choice=Return'>Back</A><BR>"
@@ -116,7 +120,7 @@
 <th>Rank</th>
 <th>Fingerprints</th>
 </tr>					"}
-						for(var/i=1, length(i<=Perp), i += 2)
+						for(var/i = 1, i <= length(Perp), i += 2)
 							var/crimstat = ""
 							var/datum/data/record/R = Perp[i]
 							if(istype(Perp[i+1],/datum/data/record/))
@@ -132,7 +136,7 @@
 		else
 			dat += "<A href='byond://?src=[text_ref(src)];choice=Log In'>{Log In}</A>"
 
-	var/datum/browser/popup = new(user, "secure_rec", "<div align='center'>Employment Records</div>", 600, 400)
+	var/datum/browser/popup = new(user, "employment_rec", "<div align='center'>Employment Records</div>", 600, 400)
 	popup.set_content(dat)
 	popup.open()
 
@@ -210,12 +214,13 @@ What a mess.*/
 				return //Lets not let them search too greedily.
 			for(var/datum/data/record/R in GLOB.datacore.general)
 				var/temptext = R.fields["name"] + " " + R.fields["id"] + " " + R.fields["fingerprint"] + " " + R.fields["rank"]
-				for(var/i = 1, length(i<=components), i++)
-					if(findtext(temptext,components[i]))
+				for(var/component in components)
+					if(findtext(temptext, component))
 						var/list/prelist[2]
 						prelist[1] = R
 						Perp += prelist
-			for(var/i = 1, length(i<=Perp), i+=2)
+						break
+			for(var/i = 1, i <= length(Perp), i += 2)
 				for(var/datum/data/record/E in GLOB.datacore.security)
 					var/datum/data/record/R = Perp[i]
 					if ((E.fields["name"] == R.fields["name"] && E.fields["id"] == R.fields["id"]))
@@ -228,9 +233,8 @@ What a mess.*/
 			if (!( GLOB.datacore.general.Find(R) ))
 				temp = "Record Not Found!"
 			else
-				for(var/datum/data/record/E in GLOB.datacore.security)
-					active1 = R
-					screen = 2
+				active1 = R
+				screen = 2
 
 		if ("Print Record")
 			if (!( printing ))
@@ -314,7 +318,7 @@ What a mess.*/
 				else
 					temp = "This function does not appear to be working at the moment. Our apologies."
 
-	updateUsrDialog()
+	refresh_records_dialog(usr)
 
 
 /obj/machinery/computer/skills/emp_act(severity)

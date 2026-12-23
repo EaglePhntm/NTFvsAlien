@@ -308,6 +308,8 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 	else
 		G.fields["notes"] = "No notes found."
 	general += G
+	// Give their outfit a moment to finish going on before the photo.
+	addtimer(CALLBACK(src, PROC_REF(snapshot_record_photo), WEAKREF(H), G), 10 SECONDS)
 
 	//Medical Record
 	var/datum/data/record/M = new()
