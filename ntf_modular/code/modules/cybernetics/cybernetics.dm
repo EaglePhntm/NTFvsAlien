@@ -145,6 +145,8 @@
 		to_chat(implant_owner, span_notice("Your [name] reboots."))
 
 /obj/item/implant/cybernetic/activate()
+	if(!implanted || !implant_owner || implant_owner.incapacitated())
+		return FALSE
 	if(!online)
 		balloon_alert(implant_owner, starved ? "starving" : "offline")
 		return FALSE
@@ -242,7 +244,7 @@
 
 /obj/item/implant/cybernetic/eyes/vision/night
 	name = "low-light optics"
-	desc = "Replacement eyes that amplify faint light at short range. Their eyepiece needs an eye slot with no other eyewear in it to deploy, and while they're switched on, bright flashes overload them and burn the eyes behind them."
+	desc = "A pair of low-light optical lenses, implanted into the user's forehead. While completely inferior to most external night-vision granting devices, these require no external power source and are built entirely into the user's body."
 	action_type = /datum/action/item_action/implant/low_light
 	eyewear_type = /obj/item/clothing/glasses/cybernetic/low_light
 
@@ -471,13 +473,9 @@
 
 // --- Chest ---
 
-/**
- * A heart pump with a reservoir of emergency drugs. It injects them when its owner drops into crit or
- * their pain gets bad enough to slow them down, then takes a while to refill.
- */
 /obj/item/implant/cybernetic/heart
 	name = "trauma response pump"
-	desc = "An auxiliary heart pump with a drug reservoir. It doses its owner in crit or severe pain, then slowly synthesises another dose. What it makes is cruder than the real thing, and hard on the liver."
+	desc = "A biologically powered implant that detects when the user is unconscious or has sustained a life threatening amount of trauma, releasing stabilizing medicines into the bloodstream. This appears to be an older model, there are some warning labels printed on the side."
 	allowed_limbs = list(BODY_ZONE_CHEST)
 	cyber_group = "heart"
 	/// Reagent type -> units in one dose.
@@ -524,14 +522,12 @@
 	to_chat(implant_owner, span_notice("You feel a cold rush as your [name] empties into your blood."))
 	playsound(implant_owner, 'sound/items/hypospray.ogg', 25, TRUE)
 
-/// The trauma pump makes its own drugs. A lot of them in your blood gives you the shakes.
 /datum/reagent/medicine/crude
-	name = "" // Not a real drug itself, so it stays out of lists by name.
+	name = ""
 	can_synth = FALSE
 	overdose_threshold = REAGENTS_OVERDOSE
 	overdose_crit_threshold = REAGENTS_OVERDOSE_CRITICAL
 	reagent_ui_priority = REAGENT_UI_BKTT
-	/// Units of all crude drugs together that bring on tremors. One dose is 30, and drops below this after about a minute.
 	var/tremor_threshold = 18
 
 /datum/reagent/medicine/crude/on_mob_life(mob/living/L, metabolism)
@@ -549,10 +545,10 @@
 
 /// Stops suffocation for longer than the real thing, but does little else.
 /datum/reagent/medicine/crude/inaprovaline
-	name = "Crude Inaprovaline"
-	description = "An impure inaprovaline made by trauma response pumps. It keeps the lungs working through critical condition, but lacks the real thing's other benefits. Causes tremors in quantity."
+	name = "synthesized inaprovaline"
+	description = "A variant of inaprovaline, normally released by early-model cybernetic trauma pumps."
 	color = COLOR_REAGENT_INAPROVALINE
-	custom_metabolism = REAGENTS_METABOLISM * 0.4 // A dose has to outlast the pump's refill, or its owner suffocates in between.
+	custom_metabolism = REAGENTS_METABOLISM * 0.4
 	trait_flags = TACHYCARDIC
 
 /datum/reagent/medicine/crude/inaprovaline/on_mob_add(mob/living/L, metabolism)
@@ -565,7 +561,7 @@
 
 /datum/reagent/medicine/crude/inaprovaline/on_mob_life(mob/living/L, metabolism)
 	L.reagent_shock_modifier += PAIN_REDUCTION_VERY_LIGHT
-	L.adjustOxyLoss(-4*effect_str) // Nobody recovers from oxygen damage by themselves in crit, which would keep them there.
+	L.adjustOxyLoss(-4*effect_str)
 	return ..()
 
 /datum/reagent/medicine/crude/inaprovaline/overdose_process(mob/living/L, metabolism)
@@ -573,8 +569,8 @@
 
 /// Heals less than the real thing, and adds toxins.
 /datum/reagent/medicine/crude/tricordrazine
-	name = "Crude Tricordrazine"
-	description = "An impure tricordrazine made by trauma response pumps. It heals less than the real thing, and its byproducts are mildly toxic. Causes tremors in quantity."
+	name = "synthesized tricordrazine"
+	description = "A variant of tricordrazine, normally released by early-model cybernetic trauma pumps."
 	color = COLOR_REAGENT_TRICORDRAZINE
 	purge_list = list(/datum/reagent/medicine/ryetalyn)
 	purge_rate = 1
@@ -583,7 +579,7 @@
 /datum/reagent/medicine/crude/tricordrazine/on_mob_life(mob/living/L, metabolism)
 	L.adjustOxyLoss(-0.5*effect_str)
 	L.heal_overall_damage(0.5*effect_str, 0.5*effect_str)
-	L.apply_damage(0.2*effect_str, TOX) // About 10 from a full dose; a healthy liver clears half of that meanwhile.
+	L.apply_damage(0.2*effect_str, TOX)
 	return ..()
 
 /datum/reagent/medicine/crude/tricordrazine/overdose_process(mob/living/L, metabolism)
@@ -591,8 +587,8 @@
 
 /// As strong as paracetamol, and it wears on the liver.
 /datum/reagent/medicine/crude/tramadol
-	name = "Crude Tramadol"
-	description = "An impure tramadol made by trauma response pumps. It dulls pain less than the real thing, and wears on the liver. Causes tremors in quantity."
+	name = "synthesized tramadol"
+	description = "A variant of tramadol, normally released by early-model cybernetic trauma pumps."
 	color = COLOR_REAGENT_TRAMADOL
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
 	/// Per life tick. About 7 from a full dose.
