@@ -198,7 +198,6 @@
 #include "code\modules\cybernetics\cybernetics_loadout.dm"
 #include "code\modules\cybernetics\cybernetics_loot.dm"
 #include "code\modules\cybernetics\cybernetics_rnd.dm"
-#include "code\modules\cybernetics\cybernetics_tests.dm"
 #include "code\modules\discord_webhooks\webhook.dm"
 #include "code\modules\events\colony_disasters\_colony_disaster.dm"
 #include "code\modules\events\colony_disasters\artillery_barrage.dm"
