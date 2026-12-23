@@ -1,6 +1,7 @@
 /*
  * Modular exosuit rendering. The exosuit is drawn from its parts' sprites (48x48), each tinted
- * with its paint colour through a mask, with an optional decal.
+ * with its paint colour through a mask, with an optional decal. Draw order, back to front:
+ * chassis and sensors, cockpit interior, pilots, legs, cockpit glass/cage, arms, equipment.
  */
 
 GLOBAL_LIST_INIT(modular_mech_icon_states, icon_states('ntf_modular/icons/mecha/modular/mech_parts.dmi'))
@@ -16,26 +17,21 @@ GLOBAL_LIST_EMPTY(modular_mech_decal_icon_cache)
  * * icon_file - the icon to draw from.
  * * paint - colour applied through the "[state]_mask" state, or null for unpainted.
  * * decal - mech_decals.dmi state, masked to the part's paintable area, or null.
- * * side - optional half of a paired sprite to draw for an individual limb.
  */
-/proc/get_modular_mech_image(state, icon_file, paint, decal, borrowed_mask_state, side)
-	var/key = "[side]-[icon_file]-[state]-[paint || "none"]-[decal || "none"]-[borrowed_mask_state || "own"]"
+/proc/get_modular_mech_image(state, icon_file, paint, decal, borrowed_mask_state)
+	var/key = "[icon_file]-[state]-[paint || "none"]-[decal || "none"]-[borrowed_mask_state || "own"]"
 	var/mutable_appearance/cached = GLOB.modular_mech_image_cache[key]
 	if(cached)
 		return cached
-	var/icon/half_icon = side ? get_modular_mech_half_icon(icon_file, state, side) : null
-	var/mutable_appearance/base = half_icon ? mutable_appearance(half_icon) : mutable_appearance(icon_file, state)
-	var/icon/mask_icon = (paint || decal) ? get_modular_mech_mask(state, icon_file, borrowed_mask_state) : null
-	if(half_icon && mask_icon)
-		mask_icon = icon(mask_icon)
-		mask_icon.AddAlphaMask(half_icon)
+	var/mutable_appearance/base = mutable_appearance(icon_file, state)
+	var/icon/mask_icon = get_modular_mech_mask(state, icon_file, borrowed_mask_state)
 	if(paint && mask_icon)
 		var/mutable_appearance/painted = mutable_appearance(mask_icon)
 		painted.color = paint
 		painted.blend_mode = BLEND_MULTIPLY
 		base.overlays += painted
 	if(decal && mask_icon)
-		var/decal_key = "[side]-[decal]-[icon_file]-[state]-[borrowed_mask_state]"
+		var/decal_key = "[decal]-[icon_file]-[state]-[borrowed_mask_state]"
 		var/icon/decal_icon = GLOB.modular_mech_decal_icon_cache[decal_key]
 		if(!decal_icon)
 			decal_icon = icon('ntf_modular/icons/mecha/modular/mech_decals.dmi', decal)
@@ -44,7 +40,7 @@ GLOBAL_LIST_EMPTY(modular_mech_decal_icon_cache)
 		var/mutable_appearance/decal_overlay = mutable_appearance(decal_icon)
 		decal_overlay.blend_mode = BLEND_MULTIPLY
 		base.overlays += decal_overlay
-	base.appearance_flags |= RESET_COLOR|KEEP_TOGETHER
+	base.appearance_flags |= RESET_COLOR
 	GLOB.modular_mech_image_cache[key] = base
 	return base
 
@@ -120,8 +116,32 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	if(!paired && icon_exists(icon, icon_state))
 		icon = get_modular_mech_single_item_icon(icon, icon_state)
 
+/// Like get_modular_mech_image(), for one side of a sprite (see get_modular_mech_half_icon()).
 /proc/get_modular_mech_half_image(state, icon_file, side, paint, decal, borrowed_mask_state)
-	return get_modular_mech_image(state, icon_file, paint, decal, borrowed_mask_state, side)
+	var/key = "half-[icon_file]-[state]-[side]-[paint || "none"]-[decal || "none"]-[borrowed_mask_state || "own"]"
+	var/mutable_appearance/cached = GLOB.modular_mech_image_cache[key]
+	if(cached)
+		return cached
+	var/icon/half_icon = get_modular_mech_half_icon(icon_file, state, side)
+	var/mutable_appearance/base = mutable_appearance(half_icon)
+	var/icon/full_mask = (paint || decal) && get_modular_mech_mask(state, icon_file, borrowed_mask_state)
+	if(full_mask)
+		var/icon/mask_icon = icon(full_mask)
+		mask_icon.AddAlphaMask(half_icon)
+		if(paint)
+			var/mutable_appearance/painted = mutable_appearance(mask_icon)
+			painted.color = paint
+			painted.blend_mode = BLEND_MULTIPLY
+			base.overlays += painted
+		if(decal)
+			var/icon/decal_icon = icon('ntf_modular/icons/mecha/modular/mech_decals.dmi', decal)
+			decal_icon.AddAlphaMask(mask_icon)
+			var/mutable_appearance/decal_overlay = mutable_appearance(decal_icon)
+			decal_overlay.blend_mode = BLEND_MULTIPLY
+			base.overlays += decal_overlay
+	base.appearance_flags |= RESET_COLOR
+	GLOB.modular_mech_image_cache[key] = base
+	return base
 
 /// Sprites for wrecked parts. See get_broken_state().
 #define MECH_PARTS_EXTRA_ICON 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
@@ -174,12 +194,10 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 				. += part_image
 		return
 	var/hatch_closed = is_hatch_closed()
-	var/first_part = length(.) + 1
 	. += get_equipment_overlays(behind = TRUE)
-	var/crawler = istype(body, /obj/item/mech_part/chassis/crawler)
 	var/side_profile = body.pilot_masked_by_body && (dir == EAST || dir == WEST)
 	// With the canopy shut, only the visor pass below should show the pilot.
-	if((crawler && dir == SOUTH) || (side_profile && (!hatch_closed || body.is_wrecked())))
+	if(side_profile && (!hatch_closed || body.is_wrecked()))
 		. += get_pilot_overlays(hatch_closed)
 	var/image/layer_image = get_part_image(body)
 	if(layer_image)
@@ -191,7 +209,9 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	// As on Bay: head equipment, the pilot, then the legs, then the hatch (shut or open) over them,
 	// then the arms.
 	. += get_equipment_overlays(under_pilot = TRUE)
-	if(!side_profile && !(crawler && (dir == NORTH || dir == SOUTH)))
+	// From the rear the crawler rider sits in front of the handlebars and tracks.
+	var/rider_in_front = dir == NORTH && istype(body, /obj/item/mech_part/chassis/crawler)
+	if(!rider_in_front && !side_profile)
 		. += get_pilot_overlays(hatch_closed)
 	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
 		layer_image = get_part_image(leg)
@@ -209,17 +229,9 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		layer_image = get_part_image(arm)
 		if(layer_image)
 			. += layer_image
-	. += get_equipment_overlays()
-	if(crawler && dir == NORTH)
+	if(rider_in_front)
 		. += get_pilot_overlays(hatch_closed)
-
-	// Each mech overlay gets its own relative layer. Keep the pilot's clothing together
-	// on one of them. Never change a cached sprite shared with another mech.
-	for(var/i in first_part to length(.))
-		var/mutable_appearance/part = .[i]
-		var/mutable_appearance/placed = new(part.appearance)
-		placed.layer = i - length(.) - 2
-		.[i] = placed
+	. += get_equipment_overlays()
 
 /// Pilots seen through open or transparent cockpits. `through_visor`: only what shows through the
 /// visor glass of the shut canopy, faintly.
@@ -237,51 +249,52 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		if(seat > length(body.pilot_positions))
 			break
 		var/list/offsets = body.pilot_positions[seat]["[dir]"]
-		// Keep the person's real overlays and filters together. In particular, the
-		// helmet's hidden hair mask must stay a filter input, never a painted layer.
-		var/mutable_appearance/pilot_image = new(pilot.appearance)
-		pilot_image.plane = FLOAT_PLANE
-		pilot_image.appearance_flags = (pilot_image.appearance_flags & ~(KEEP_APART|TILE_BOUND|RESET_TRANSFORM)) | KEEP_TOGETHER | RESET_COLOR
-		pilot_image.render_target = null
-		pilot_image.transform = null
-		pilot_image.dir = dir
-		pilot_image.pixel_x = offsets[1]
-		pilot_image.pixel_y = offsets[2]
-		pilot_image.pixel_w = 0
-		pilot_image.pixel_z = 0
-		if(has_mask)
-			var/icon/cutout = body.get_cockpit_mask(mask_state, dir, through_visor)
-			if(!cutout)
+		// Drawn as one flat picture: a copy of the person, with their body and clothes as nested
+		// sub-layers, ends up under the exosuit's parts in game, all but the sleeves hidden.
+		// The cockpit cut-out is baked in here too, rather than left to a filter: drawn by the client,
+		// the filter's mask didn't line up and left only a few of the pilot's pixels showing.
+		var/icon/pilot_icon = get_flat_pilot_icon(pilot, seat, has_mask ? mask_state : null)
+		if(!pilot_icon)
+			continue
+		if(through_visor)
+			if(!has_mask)
 				continue
-			// Centre the 48px chassis mask on the mech, accounting for the seat offset.
-			pilot_image.filters += filter(type = "alpha", icon = cutout, x = 8 - offsets[1], y = 8 - offsets[2])
+			pilot_icon = get_visor_pilot_icon(pilot, pilot_icon)
+			if(!pilot_icon)
+				continue
+		var/mutable_appearance/pilot_image = mutable_appearance(pilot_icon)
 		if(through_visor)
 			pilot_image.alpha = body.visor_alpha
-		// Sort the seat against the hull, not the human's individual clothing layers.
-		var/mutable_appearance/seat_image = new()
-		seat_image.plane = FLOAT_PLANE
-		seat_image.appearance_flags = KEEP_TOGETHER
+		pilot_image.plane = FLOAT_PLANE
 		pilot_image.layer = FLOAT_LAYER
-		seat_image.overlays += pilot_image
-		. += seat_image
+		if(!has_mask)
+			pilot_image.pixel_x = offsets[1]
+			pilot_image.pixel_y = offsets[2]
+		. += pilot_image
 	// Facing south, the driver sits between the viewer and the rear passenger.
 	if(dir == SOUTH && length(.) == 2 && istype(body, /obj/item/mech_part/chassis/powerloader))
 		reverseRange(.)
 
-/// Only chassis art is cached. Pilot appearances belong to BYOND.
-/obj/item/mech_part/chassis/proc/get_cockpit_mask(state, facing, through_visor)
-	if(through_visor)
-		return get_visor_mask(facing)
-	var/static/list/masks = list()
-	var/key = "[on_mech_icon]-[state]-[facing]"
-	if(!masks[key])
-		var/icon/cutout = icon(on_mech_icon, state, facing, 1)
-		if(pilot_masked_by_body && (facing == EAST || facing == WEST))
-			// The light chassis itself hides the seated pilot below the opening.
-			cutout.DrawBox(null, 1, 1, 48, 48)
-			cutout.DrawBox("#ffffff", 1, 22, 48, 48)
-		masks[key] = cutout
-	return masks[key]
+/obj/vehicle/sealed/mecha/modular
+	/// `pilot`'s picture cut to the visor, by pilot ref: list(the picture it was cut from, the cut).
+	var/list/visor_pilot_cache
+
+/// Cut every facing to its own visor so a turn can use the same icon.
+/obj/vehicle/sealed/mecha/modular/proc/get_visor_pilot_icon(mob/living/pilot, icon/pilot_icon)
+	var/list/cached = LAZYACCESS(visor_pilot_cache, REF(pilot))
+	if(cached && cached[1] == pilot_icon)
+		return cached[2]
+	var/icon/seen = new
+	for(var/facing in GLOB.cardinals)
+		var/icon/visor = body.get_visor_mask(facing)
+		var/icon/cut = icon(pilot_icon, "", facing, 1)
+		if(visor)
+			cut.AddAlphaMask(visor)
+		else
+			cut.DrawBox(null, 1, 1, cut.Width(), cut.Height())
+		seen.Insert(cut, "", facing)
+	LAZYSET(visor_pilot_cache, REF(pilot), list(pilot_icon, seen))
+	return seen
 
 /// Cut-outs of the visor glass in chassis canopies, by "[icon_state]-[dir]". Null if none.
 GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
@@ -315,6 +328,122 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 /// TRUE if the chassis' sprite has a cockpit cut-out for its pilots (`mask_state`, or the shut one).
 /obj/item/mech_part/chassis/proc/has_pilot_mask(mask_state = "[icon_state]_pilot_mask")
 	return mask_state in GLOB.modular_mech_icon_states
+
+/obj/vehicle/sealed/mecha/modular
+	var/list/flat_pilot_cache
+
+/// Build all four frames together. The client can turn the existing sprite immediately.
+/obj/vehicle/sealed/mecha/modular/proc/get_flat_pilot_icon(mob/living/pilot, seat, mask_state)
+	var/pilot_ref = REF(pilot)
+	var/mutable_appearance/look = new(pilot.appearance)
+	look.dir = SOUTH
+	var/list/cached = LAZYACCESS(flat_pilot_cache, pilot_ref)
+	if(cached && cached[1] == look.appearance && cached[2] == seat && cached[3] == mask_state && cached[4] == body.type)
+		return cached[5]
+	var/list/frames = modular_mech_flatten(pilot)
+	var/icon/result = new
+	for(var/facing in GLOB.cardinals)
+		var/icon/flat = frames[facing]
+		if(mask_state)
+			var/list/offsets = body.pilot_positions[seat]["[facing]"]
+			var/icon/mask = icon(body.on_mech_icon, mask_state, facing)
+			var/icon/canvas = icon('icons/blanks/32x32.dmi', "nothing")
+			if(!mask.Width() || !mask.Height())
+				return null
+			canvas.Scale(mask.Width(), mask.Height())
+			canvas.Blend(flat, ICON_OVERLAY, offsets[1] + 1, offsets[2] + 1)
+			if(body.pilot_masked_by_body && (facing == EAST || facing == WEST))
+				// The light cockpit is recessed. Only the head can extend past its front lip.
+				canvas.DrawBox(null, 1, 1, canvas.Width(), 21)
+			else
+				canvas.AddAlphaMask(mask)
+			flat = canvas
+		result.Insert(flat, "", facing)
+	LAZYSET(flat_pilot_cache, pilot_ref, list(look.appearance, seat, mask_state, body.type, result))
+	return result
+
+// Bound both nesting and total work, including repeated subtrees of a pilot appearance.
+#define MECH_PILOT_MAX_DEPTH 16
+#define MECH_PILOT_MAX_LAYERS 256
+
+/// Walk the pilot once. Each layer supplies the first frame for all four directions.
+/proc/modular_mech_flatten(atom/thing)
+	var/list/frames = new/list(8) // Indexed by cardinal direction flags.
+	for(var/facing in GLOB.cardinals)
+		frames[facing] = icon('icons/blanks/32x32.dmi', "nothing")
+	modular_mech_flatten_into(frames, thing.appearance, null, 0, 0, thing.plane)
+	return frames
+
+/// Draw underlays, the layer itself, then overlays. Return the remaining allowance to siblings.
+/proc/modular_mech_flatten_into(list/frames, image/piece, parent_color, offset_x, offset_y, base_plane, depth = 0, remaining = MECH_PILOT_MAX_LAYERS)
+	if(!remaining)
+		return 0
+	remaining--
+	if(!piece || !piece.alpha || depth >= MECH_PILOT_MAX_DEPTH)
+		return remaining
+	var/piece_color = piece.color || parent_color
+	var/x = offset_x + piece.pixel_x
+	var/y = offset_y + piece.pixel_y
+	for(var/image/under as anything in modular_mech_sorted_layers(piece.underlays, base_plane, remaining))
+		remaining = modular_mech_flatten_into(frames, under, piece_color, x, y, base_plane, depth + 1, remaining)
+		if(!remaining)
+			break
+	var/state = modular_mech_drawn_state(piece.icon, piece.icon_state)
+	if(!isnull(state))
+		for(var/facing in GLOB.cardinals)
+			var/icon/sprite = icon(piece.icon, state, facing, 1)
+			if(!sprite.Width() || !sprite.Height())
+				continue
+			if(istext(piece_color) && piece_color != "#ffffff" && piece_color != "#FFFFFF")
+				sprite.Blend(piece_color, ICON_MULTIPLY)
+			else if(islist(piece_color) && (length(piece_color) in list(9, 12, 16, 20)))
+				sprite.MapColors(arglist(piece_color))
+			if(piece.alpha < 255)
+				sprite.ChangeOpacity(piece.alpha / 255)
+			var/icon/canvas = frames[facing]
+			canvas.Blend(sprite, ICON_OVERLAY, 1 + x, 1 + y)
+	for(var/image/over as anything in modular_mech_sorted_layers(piece.overlays, base_plane, remaining))
+		remaining = modular_mech_flatten_into(frames, over, piece_color, x, y, base_plane, depth + 1, remaining)
+		if(!remaining)
+			break
+	return remaining
+
+#undef MECH_PILOT_MAX_DEPTH
+#undef MECH_PILOT_MAX_LAYERS
+
+/**
+ * The state BYOND actually draws for `icon_state` in `icon_file`: that state, or the unnamed one when
+ * it has no such state (a person's body is a generated icon with only an unnamed state, while their
+ * icon_state stays "body_m_s"), or null if neither exists. Reads the icon's own states each time:
+ * generated icons can share a file name with the icon they were made from.
+ */
+/proc/modular_mech_drawn_state(icon_file, icon_state)
+	if(!icon_file)
+		return null
+	var/list/states = icon_states(icon_file)
+	if(icon_state && (icon_state in states))
+		return icon_state
+	if("" in states)
+		return ""
+	return null
+
+/// `layers` (overlays or underlays) that draw with their parent, lowest layer first, ties in order.
+/proc/modular_mech_sorted_layers(list/layers, base_plane, remaining)
+	var/list/sorted = list()
+	for(var/i in 1 to min(length(layers), remaining))
+		var/image/layer_piece = layers[i]
+		if(!layer_piece || !layer_piece.alpha)
+			continue
+		if(layer_piece.plane != FLOAT_PLANE && layer_piece.plane != base_plane)
+			continue
+		var/index = length(sorted) + 1
+		while(index > 1)
+			var/image/before = sorted[index - 1]
+			if(before.layer <= layer_piece.layer)
+				break
+			index--
+		sorted.Insert(index, layer_piece)
+	return sorted
 
 /// Overlays for mounted equipment. Filled in by the hardpoint system.
 /obj/vehicle/sealed/mecha/modular/proc/get_equipment_overlays(behind = FALSE, under_pilot = FALSE)
