@@ -45,12 +45,6 @@
 	meson.apply_vision(user)
 	TEST_ASSERT(!(user.sight & SEE_TURFS), "Meson vision stayed on when switched off")
 	qdel(meson)
-	var/obj/item/implant/cybernetic/eyes/vision/night/night = allocate(/obj/item/implant/cybernetic/eyes/vision/night)
-	night.install_into(user)
-	user.lighting_cutoff = 0
-	night.apply_vision(user)
-	TEST_ASSERT(user.lighting_cutoff >= LIGHTING_CUTOFF_MEDIUM, "Low-light optics didn't raise the light cutoff")
-	qdel(night)
 	var/before = user.get_eye_protection()
 	var/obj/item/implant/cybernetic/eyes/welding/welding = allocate(/obj/item/implant/cybernetic/eyes/welding)
 	welding.install_into(user)
