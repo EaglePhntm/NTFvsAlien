@@ -217,11 +217,11 @@
 	var/zap_stamina_damage = 80
 	/// How long a zap knocks someone down.
 	var/knockdown_time = 6 SECONDS
-	/// The same for a xenomorph that's out of plasma. They only stay down for a fifth of it: 3 seconds.
+	/// The same for xenomorphs out of plasma. They only take a fifth of it, so this is 3 seconds.
 	var/xeno_knockdown_time = 15 SECONDS
-	/// Share of a xenomorph's plasma a zap drains. It's only knocked down once it hasn't got that much left.
+	/// Fraction of a xenomorph's max plasma drained per zap. They're stunned if they have less than that.
 	var/xeno_plasma_drain = 0.35
-	/// Slowdown per zap on a xenomorph. Doesn't add up.
+	/// Slowdown per zap on xenomorphs. Doesn't stack.
 	var/xeno_slowdown = 1
 
 /obj/item/mecha_parts/mecha_equipment/stun_baton/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
@@ -297,8 +297,7 @@
 	if(user)
 		log_combat(user, victim, "stunned", src, "(exosuit [chassis])")
 
-/// Batons don't stun xenomorphs, but this one is strong enough to slow them and burn off their plasma. One
-/// that can't cover the drain goes down. Castes whose plasma can't be drained are only slowed.
+/// Slows a xenomorph and drains its plasma, stunning it if it runs out. Castes immune to plasma drain are only slowed.
 /obj/item/mecha_parts/mecha_equipment/stun_baton/proc/zap_xeno(mob/living/carbon/xenomorph/victim)
 	victim.slowdown(xeno_slowdown)
 	var/drain = xeno_plasma_drain * victim.xeno_caste.plasma_max * victim.xeno_caste.plasma_regen_limit

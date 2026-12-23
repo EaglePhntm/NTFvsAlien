@@ -30,7 +30,7 @@
 	var/tow_traction = 1
 	/// Braced wide enough that being dragged by a towline doesn't knock the exosuit over.
 	var/tow_braced = FALSE
-	/// Can be locked in place from the settings menu, to hold firm against a towline.
+	/// Can be locked in place from the settings menu.
 	var/can_lock = FALSE
 	/// Heavy equipment doesn't slow these legs down (tracks).
 	var/ignores_load = FALSE
@@ -188,7 +188,7 @@
 	name = "wheels"
 	gender = PLURAL
 	exosuit_desc_string = "a wheeled truck base"
-	desc = "The bottom half of a truck, more or less. Quicker, nimbler and easier on the cell than tracks, and set wide enough to be hard to tip, but the tyres don't take much punishment or grip the ground as well. Takes up both sides of an exosuit."
+	desc = "The bottom half of a truck. Faster and uses less power than tracks, but has less grip and breaks more easily. Takes up both sides of an exosuit."
 	icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
 	icon_state = "wheels"
 	on_mech_icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'

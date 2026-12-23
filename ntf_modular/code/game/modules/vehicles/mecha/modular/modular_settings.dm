@@ -9,16 +9,16 @@
  * - Auto-reload: weapons reload from the ammo cache shortly after they run dry (needs power).
  * - Auto hatch: the hatch shuts shortly after a pilot climbs in, once there's power.
  * - Close hatch on entry, safe hands on exit, low-power alarm, and smashing through obstacles.
- * - Backup battery (only with one fitted): how low the main cell gets before it takes over.
+ * - Backup battery (if fitted): main cell charge where it takes over.
  * - Guns: full auto (default) or bursts.
- * - Legs (tracks, wheels and quadlegs only): free, or locked in place to hold firm against a towline.
- * - Rename: gives the exosuit a new name. Defaults don't undo it.
+ * - Legs (tracks, wheels and quadlegs only): free or locked in place.
+ * - Rename. Not undone by defaults.
  * - Spotlight: colour (colour picker), hue (turned in steps) and brightness (also sets reach).
  */
 
 /// Low-power alarm thresholds to cycle through, in percent. 0 is off.
 #define MECH_LOW_POWER_STEPS list(0, 10, 25, 50)
-/// Main cell levels for the backup batteries to take over at to cycle through, in percent. 0 is empty.
+/// Main cell charge steps for the backup batteries to take over at, in percent.
 #define MECH_BACKUP_TAKEOVER_STEPS list(0, 10, 25, 50, 75)
 /// Time from a weapon running empty to auto-reload loading it.
 #define MECH_AUTO_RELOAD_DELAY (1.5 SECONDS)
@@ -533,7 +533,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	for(var/obj/item/mecha_parts/mecha_equipment/weapon/gun in flat_equipment)
 		gun.set_full_auto(full_auto)
 
-/// Moves to the next level for the backup batteries to take over at, wrapping round.
+/// Moves to the next backup takeover step, wrapping round.
 /obj/vehicle/sealed/mecha/modular/proc/cycle_backup_takeover()
 	var/list/steps = MECH_BACKUP_TAKEOVER_STEPS
 	set_backup_takeover(steps[(steps.Find(backup_takeover) % length(steps)) + 1])

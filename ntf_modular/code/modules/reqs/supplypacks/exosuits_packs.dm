@@ -172,7 +172,7 @@
 
 /datum/supply_packs/modular_exosuit/backup_battery
 	name = "Exosuit Backup Battery"
-	notes = "Shoulder-mounted. Comes with a high-capacity power cell; takes any other."
+	notes = "Shoulder-mounted. Comes with a high-capacity power cell."
 	contains = list(/obj/item/mecha_parts/mecha_equipment/backup_battery)
 	cost = 40
 

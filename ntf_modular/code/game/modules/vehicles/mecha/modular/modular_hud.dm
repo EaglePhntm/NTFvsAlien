@@ -177,7 +177,7 @@
 /obj/vehicle/sealed/mecha/modular/proc/sensors_working()
 	return sensors_active && power == MECH_POWER_ON && head?.is_functional() && head.night_vision
 
-/// TRUE if `pilot` is seeing through the sensors' vision modes.
+/// TRUE if `pilot` is using the sensors' vision modes.
 /obj/vehicle/sealed/mecha/modular/proc/sees_through_sensors(mob/living/pilot)
 	return pilot.stat != DEAD && (pilot in occupants) && sensors_working()
 
@@ -304,8 +304,7 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 	var/armed = is_hand_hardpoint(hardpoint) && owner.armed_hands[hardpoint]
 	var/selected = armed || owner.selected_hardpoint == hardpoint
 	icon_state = selected ? "hardpoint_selected" : "hardpoint"
-	// Bright outline around the button: green for an armed hand or the backup battery in use, amber for
-	// the selected hardpoint.
+	// Green outline for an armed hand or the backup battery in use, amber for the selected hardpoint.
 	var/powering = equip && owner.power == MECH_POWER_ON && owner.get_battery_in_use() == equip
 	set_glow(armed || powering ? "#33ff33" : (selected ? "#ffb000" : null))
 	cut_overlays()
@@ -578,7 +577,6 @@ GLOBAL_LIST_EMPTY(modular_mech_doll_halves)
 	if(!length(cells))
 		set_label("NO CELL", "#ff0000")
 		return
-	// The cell in use.
 	var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery = owner.get_battery_in_use()
 	var/obj/item/cell/source = battery ? battery.cell : cells[1]
 	var/percent = round(source.percent())

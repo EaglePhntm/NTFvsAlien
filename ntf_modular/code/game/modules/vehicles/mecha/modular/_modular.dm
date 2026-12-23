@@ -325,7 +325,7 @@
 		mecha_flags &= ~IS_ENCLOSED
 
 	refresh_movement()
-	if(legs_locked && !can_lock_legs()) // Broken or taken off.
+	if(legs_locked && !can_lock_legs())
 		set_legs_locked(FALSE)
 
 	// Arms: the strongest working arm punches.
@@ -484,7 +484,7 @@
 		return TRUE
 	if(istype(thing, /obj/item/cell))
 		target = body
-		// Its own slot first, then an empty backup battery.
+		// Main slot first, then an empty backup battery.
 		if(!body || body.cell)
 			for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
 				if(battery.cell)
@@ -642,7 +642,7 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	// exosuits have neither: the exosuit fills them itself for the move only.
 	scanmod = src
 	capacitor = src
-	// Nor without a cell of its own, but a backup battery will do.
+	// The parent needs a cell to move, so use a backup if there's no main one.
 	if(!cell)
 		var/list/backups = get_power_cells()
 		if(length(backups))

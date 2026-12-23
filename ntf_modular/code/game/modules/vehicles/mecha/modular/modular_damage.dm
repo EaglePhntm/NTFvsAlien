@@ -442,7 +442,7 @@
 	. = ..()
 	pending_hit_zone = null
 
-/// TRUE if `user` can rename it: from the controls, or with a pen on its open maintenance panel.
+/// TRUE if `user` can rename it, from the controls or with a pen on the open maintenance panel.
 /obj/vehicle/sealed/mecha/modular/proc/can_rename(mob/living/user)
 	if(QDELETED(src) || QDELETED(user) || user.incapacitated(TRUE))
 		return FALSE
@@ -450,11 +450,11 @@
 		return user in return_controllers_with_flag(VEHICLE_CONTROL_SETTINGS)
 	return parts_accessible() && !LAZYLEN(occupants) && user.modular_mech_can_reach(src) && istype(user.get_active_held_item(), /obj/item/tool/pen)
 
-/// Asks `user` for a new name, in the text box they've picked in their preferences.
+/// Asks `user` for a new name.
 /obj/vehicle/sealed/mecha/modular/proc/rename_exosuit(mob/living/user)
 	if(!user.client || !can_rename(user))
 		return FALSE
-	// Not encoded here: clean_player_name() drops everything that isn't plain text.
+	// Not encoded, as clean_player_name() removes unsafe characters.
 	var/new_name = tgui_input_text(user, "Choose a new name for the exosuit (up to [MECH_MAX_PLAYER_NAME] characters).", "Rename exosuit", strip_improper(name), MECH_MAX_PLAYER_NAME, encode = FALSE)
 	// They may have climbed out or walked off while typing.
 	if(isnull(new_name) || !can_rename(user))
@@ -462,9 +462,8 @@
 	return set_player_name(new_name, user)
 
 /**
- * Makes a name typed by a player safe to show anywhere, keeping its upper and lower case (reject_bad_name()
- * would capitalise every word). Only letters, numbers, spaces and symbols that mean nothing to HTML are left,
- * starting with a letter. Null if what's left isn't a usable name.
+ * Like reject_bad_name(), but keeps the case as typed. Strips anything that isn't a letter, number, space or
+ * HTML-safe symbol, and anything before the first letter. Returns null if the result isn't a valid name.
  */
 /proc/clean_player_name(text, max_length = MAX_NAME_LEN)
 	var/static/regex/unsafe = regex(@"[^A-Za-z0-9 '.~|@:#$%*+-]", "g")
@@ -472,10 +471,10 @@
 	var/static/regex/spaces = regex(@" {2,}", "g")
 	text = lead_in.Replace(unsafe.Replace("[text]", ""), "")
 	text = trim(copytext(spaces.Replace(text, " "), 1, max_length + 1))
-	// Still turns down names that are too short or reserved.
+	// Rejects names that are too short or reserved.
 	return reject_bad_name(text, allow_numbers = TRUE, max_length = max_length) ? text : null
 
-/// Gives it a name typed by a player, cleaned up and checked against the word filter. Returns TRUE if it took.
+/// Renames it after cleaning and filtering `new_name`. Returns TRUE if it was renamed.
 /obj/vehicle/sealed/mecha/modular/proc/set_player_name(new_name, mob/living/user)
 	new_name = clean_player_name(new_name, MECH_MAX_PLAYER_NAME)
 	if(!new_name)

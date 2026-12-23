@@ -1,22 +1,16 @@
 /*
- * Flooding. An exosuit lying on its cockpit in open water takes water in: slowly past a shut hatch,
- * fast through an open one or a badly damaged chassis. The water drains again once the exosuit is
- * set upright or out of the water.
+ * Flooding. An exosuit lying on its cockpit in water fills up, faster with the hatch open or the chassis
+ * badly damaged. It drains once upright or out of the water.
  *
- * One with a roof hatch (MECH_HATCH_TOP) floods whichever way it's lying, but its pilots can always
- * climb out.
+ * - From MECH_FLOOD_ELECTRICS_LEVEL a powered exosuit loses charge and can short out.
+ * - From MECH_FLOOD_DROWN_LEVEL the pilots drown.
  *
- * - From MECH_FLOOD_ELECTRICS_LEVEL the electrics suffer: while the exosuit is on, its cell leaks
- *   charge and it can short out and shut down, worse the higher the water. It can be powered up
- *   again, or left off to save the cell.
- * - From MECH_FLOOD_DROWN_LEVEL the water is over the pilots' heads and they drown until they get
- *   out (see struggle_out() in modular_flip.dm) or someone gets the exosuit off its cockpit.
- *
- * Cockpits open all round (the power loader, the crawler) can't be pinned, so they never flood.
+ * Roof hatches (MECH_HATCH_TOP) flood whichever side the exosuit is on, but never trap the pilots. Open
+ * cockpits (power loader, crawler) never flood.
  */
 
 /obj/vehicle/sealed/mecha/modular
-	/// How full of water the cockpit is, 0-100.
+	/// Water in the cockpit, 0-100.
 	var/water_level = 0
 	COOLDOWN_DECLARE(flood_sound_cooldown)
 
@@ -25,23 +19,20 @@
 	if(!QDELETED(src))
 		process_flooding(delta_time)
 
-/**
- * TRUE if the way into the cockpit is under open water: a cockpit pinned by the fall, or a roof hatch
- * whichever way it fell. Water under a catwalk doesn't count.
- */
+/// TRUE if the cockpit is pinned, or has a roof hatch and is toppled, in water that isn't covered by a catwalk.
 /obj/vehicle/sealed/mecha/modular/proc/is_cockpit_underwater()
 	if(!iswater(loc) || !(cockpit_is_pinned() || (flipped && body?.cockpit_side == MECH_HATCH_TOP)))
 		return FALSE
 	var/turf/open/liquid/water/water = loc
 	return !water.is_covered()
 
-/// How much water gets into a cockpit pinned underwater, in percent per second.
+/// Water coming in per second.
 /obj/vehicle/sealed/mecha/modular/proc/get_flood_rate()
 	if(!is_hatch_closed() || body.damage_state >= MECH_PART_DAMAGED_BAD)
 		return MECH_FLOOD_RATE_OPEN
 	return MECH_FLOOD_RATE_SHUT
 
-/// Fills or drains the cockpit, and lets the water do its work on the pilots and the electrics.
+/// Fills or drains the cockpit and applies the effects.
 /obj/vehicle/sealed/mecha/modular/proc/process_flooding(delta_time)
 	if(is_cockpit_underwater())
 		set_water_level(water_level + get_flood_rate() * delta_time)
@@ -54,8 +45,7 @@
 		for(var/mob/living/pilot in occupants)
 			drown_pilot(pilot, delta_time)
 
-/// Water sloshing in, or bubbles once it's over the pilots' heads, for as long as the cockpit is underwater.
-/// Only heard inside the exosuit or right by it.
+/// Sloshing, or bubbles while the pilots are drowning.
 /obj/vehicle/sealed/mecha/modular/proc/play_flood_sound()
 	if(!COOLDOWN_FINISHED(src, flood_sound_cooldown))
 		return
@@ -65,7 +55,7 @@
 	else
 		playsound(src, 'sound/effects/slosh.ogg', 50, TRUE, MECH_FLOOD_SOUND_RANGE)
 
-/// Sets the water level, telling the pilots when it passes a point that matters.
+/// Sets the water level and warns the pilots when it crosses a threshold.
 /obj/vehicle/sealed/mecha/modular/proc/set_water_level(new_level)
 	new_level = clamp(new_level, 0, 100)
 	var/old_level = water_level
@@ -79,11 +69,11 @@
 		SEND_SOUND(occupants, sound('sound/machines/warning-buzzer.ogg', volume = 50))
 	if(old_level < MECH_FLOOD_DROWN_LEVEL && new_level >= MECH_FLOOD_DROWN_LEVEL)
 		to_chat(occupants, span_userdanger("The water closes over your head!"))
-		COOLDOWN_RESET(src, flood_sound_cooldown) // Bubbles at once.
+		COOLDOWN_RESET(src, flood_sound_cooldown)
 	else if(old_level >= MECH_FLOOD_DROWN_LEVEL && new_level < MECH_FLOOD_DROWN_LEVEL)
 		to_chat(occupants, span_notice("The water drops below your head."))
 
-/// A pilot with their head underwater. Those who don't breathe don't mind.
+/// Suffocates a pilot, unless they don't need to breathe.
 /obj/vehicle/sealed/mecha/modular/proc/drown_pilot(mob/living/pilot, delta_time)
 	if(pilot.stat == DEAD || HAS_TRAIT(pilot, TRAIT_IGNORE_SUFFOCATION))
 		return
@@ -91,12 +81,11 @@
 		var/mob/living/carbon/human/human_pilot = pilot
 		if(human_pilot.species.species_flags & NO_BREATHE)
 			return
-	// Stops them recovering between ticks; the damage itself is mostly ours, as the game's own
-	// suffocation takes minutes.
+	// Losebreath stops them recovering between ticks, but is too slow on its own.
 	pilot.Losebreath(3)
 	pilot.adjustOxyLoss(MECH_FLOOD_OXYLOSS * delta_time)
 
-/// Water in a running exosuit: the cell leaks charge, and now and then everything shorts out.
+/// Drains charge and may short out the exosuit.
 /obj/vehicle/sealed/mecha/modular/proc/flood_electrics(delta_time)
 	var/list/cells = get_power_cells()
 	if(power != MECH_POWER_ON || !length(cells))
@@ -107,7 +96,7 @@
 	if(prob(MECH_FLOOD_SHORT_CHANCE * flooded * delta_time))
 		short_out()
 
-/// Water shorts the electrics: sparks, and the exosuit shuts down. It can be powered up again.
+/// Shuts the exosuit down. It can be powered up again.
 /obj/vehicle/sealed/mecha/modular/proc/short_out()
 	spark_system?.start()
 	playsound(src, SFX_SPARKS, 50, TRUE)

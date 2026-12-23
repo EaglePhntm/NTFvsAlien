@@ -36,8 +36,7 @@
 	return
 
 /// TRUE if `hardpoint` (a hand) is on the side of the exosuit away from the viewer when it faces `facing`.
-/// The viewer looks from the south: an exosuit facing east has its right side to them. Most hand
-/// sprites are blank on the far side, so getting this backwards hides the near hand's equipment.
+/// Facing east, the right side is towards the viewer.
 /proc/mech_hand_is_far_side(hardpoint, facing)
 	switch(facing)
 		if(NORTH)
@@ -258,7 +257,6 @@
 	if(power != MECH_POWER_ON)
 		problem = "Power is off!"
 	else if(flipped && equip.equipment_slot != MECHA_WEAPON && !equip.usable_while_down)
-		// Lying down, only the weapons still bear (and the winch still reels).
 		problem = "Only weapons and winches can be used while the exosuit is down!"
 	else if(is_hand_hardpoint(equip.mounted_hardpoint))
 		var/obj/item/mech_part/arms/arm = get_arm_for_hand(equip.mounted_hardpoint)
@@ -266,7 +264,6 @@
 			problem = "[capitalize(equip.mounted_hardpoint == HARDPOINT_LEFT_HAND ? MECH_SIDE_LEFT : MECH_SIDE_RIGHT)] arm is not responding!"
 	else if(equip.mounted_hardpoint == HARDPOINT_HEAD && !head?.is_functional())
 		problem = "Sensors are not responding!"
-	// Checked wherever it's mounted, hands and head included.
 	if(!problem && equip.required_software && !(equip.required_software in get_software()))
 		problem = "Missing software: [equip.required_software]."
 	if(!problem)

@@ -176,13 +176,13 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 /obj/vehicle/sealed/mecha/modular/proc/get_part_image(obj/item/mech_part/part, state_suffix = "", painted = TRUE)
 	return part.get_mech_image(state_suffix, painted)
 
-/// The sensors as drawn on the exosuit, or null if they can't be seen.
+/// Returns the sensors' overlay, or null if they aren't visible.
 /obj/vehicle/sealed/mecha/modular/proc/get_sensor_image()
 	if(!head || body.hides_head)
 		return
 	if(!body.sensor_viewport)
 		return get_part_image(head)
-	// The viewport is on the front, and dark once the sensors behind it are wrecked.
+	// The viewport is only visible from the front.
 	if(dir != SOUTH || head.is_wrecked() || body.is_wrecked())
 		return
 	return get_modular_mech_image(replacetext(head.icon_state, "_head", "_overlay"), MECH_PARTS_EXTRA_ICON, body.color)
@@ -210,8 +210,7 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	// With the canopy shut, only the visor pass below should show the pilot.
 	if(side_profile && (!hatch_closed || body.is_wrecked()))
 		. += get_pilot_overlays(hatch_closed)
-	// A chassis with a roof hatch is drawn whole in its open sprite, so that goes in place of the shut
-	// one: over the top of everything it would hide the sensors, the spotlight and the legs.
+	// With a roof hatch, the open sprite is the whole body, so it replaces the shut one.
 	var/roof_open = body.roof_hatch && !hatch_closed && !body.is_wrecked()
 	// Facing away, the raised hatch is in front of the pilot.
 	var/pilot_behind_hatch = body.roof_hatch && dir == NORTH
@@ -370,7 +369,7 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 			if(!mask.Width() || !mask.Height())
 				return null
 			if(body.roof_hatch)
-				// Everything above the roof line, and only what's inside the opening below it.
+				// Show everything above the roof line, and only the opening below it.
 				var/list/opening = body.roof_hatch["[facing]"] || list(1, mask.Width())
 				mask.DrawBox(null, 1, 1, mask.Width(), mask.Height())
 				mask.DrawBox("#ffffff", 1, 38, mask.Width(), mask.Height())

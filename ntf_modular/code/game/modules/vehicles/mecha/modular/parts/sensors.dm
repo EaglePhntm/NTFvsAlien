@@ -7,12 +7,11 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	has_hardpoints = list(HARDPOINT_HEAD)
 	power_use = 0.75
-	/// How far night vision lifts the dark while the sensor mode is active, as list(red, green, blue) out of
-	/// 100. Null for none. Ordinary night vision goggles are list(10, 30, 10), and the best list(10, 50, 10).
+	/// Night vision strength, as list(red, green, blue) out of 100. Normal goggles are list(10, 30, 10).
 	var/list/night_vision
-	/// Sight flags given to pilots along with the night vision, such as SEE_MOBS for thermals.
+	/// Sight flags given along with the night vision.
 	var/vision_flags = NONE
-	/// The night vision picture has faint static.
+	/// Adds faint static to the night vision.
 	var/has_static = FALSE
 	/// Software boards installed when prebuilt.
 	var/list/prebuilt_software = list()
@@ -65,7 +64,7 @@
 	name = "exosuit sensors"
 	gender = PLURAL
 	exosuit_desc_string = "simple collision detection sensors"
-	desc = "A primitive set of sensors, good enough for a loading dock. Has a dim night vision mode for working late."
+	desc = "A primitive set of sensors, good enough for a loading dock. Has a dim night vision mode."
 	night_vision = list(4, 16, 4)
 	has_static = TRUE
 	max_damage = 100
@@ -77,7 +76,7 @@
 	name = "light sensors"
 	gender = PLURAL
 	exosuit_desc_string = "advanced sensor array"
-	desc = "High resolution optical sensors. They overlay several images to give the pilot a clear, blue-tinted view even in total darkness."
+	desc = "High resolution optical sensors with strong night vision."
 	night_vision = list(40, 45, 55)
 	icon_state = "light_head"
 	max_damage = 50
@@ -101,7 +100,7 @@
 	name = "combat sensors"
 	gender = PLURAL
 	exosuit_desc_string = "high-resolution thermal sensors"
-	desc = "Thermal and light-amplifying optics built for night fighting. They show the pilot a clear, blue-tinted view of the dark, better than any goggles, and body heat through walls."
+	desc = "Thermal sensors with strong night vision. They can see people through walls."
 	night_vision = list(40, 45, 55)
 	vision_flags = SEE_MOBS
 	icon_state = "combat_head"

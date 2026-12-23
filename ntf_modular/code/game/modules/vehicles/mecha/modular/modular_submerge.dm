@@ -1,21 +1,20 @@
 /*
- * How exosuits look standing or lying in water. As for anyone else in water, a mask cuts the sprite
- * off at the water line. Here the mask also has to follow an exosuit that has toppled: it's applied
- * before the sprite is turned, so it's turned the other way to keep the water level.
+ * Drawing exosuits in water. A mask cuts the sprite off at the water line, like on mobs. Filters are applied
+ * before the transform, so for a toppled exosuit the mask is turned the other way to stay level.
  */
 
 /// Half the height and width of an exosuit's sprite.
 #define MECH_SPRITE_HALF 24
-/// Pixels between the edge of the turned sprite and the lowest part of a toppled exosuit: seen from a side, and from the front.
+/// Empty pixels below a toppled exosuit's sprite, facing sideways and facing front or back.
 #define MECH_LYING_GAP_SIDE 13
 #define MECH_LYING_GAP_FRONT 8
 
 /obj/vehicle/sealed/mecha/modular
-	/// Degrees the sprite is turned clockwise by while toppled. See update_flip_transform().
+	/// Degrees the sprite is turned clockwise while toppled. See update_flip_transform().
 	var/lying_turn = 0
-	/// How far up the exosuit the water comes, in pixels.
+	/// Height of the water on the sprite, in pixels.
 	var/submerged_height = 0
-	/// The lying_turn the mask in use was made for.
+	/// lying_turn when the current mask was made.
 	var/submerge_mask_turn = 0
 
 /obj/vehicle/sealed/mecha/modular/set_submerge_level(turf/new_loc, turf/old_loc, submerge_icon, submerge_icon_state, duration = move_delay)
@@ -33,14 +32,14 @@
 	submerged_height = new_height
 	update_submerge_mask(duration)
 
-/// Moves the mask to the water line, over `duration`, for how the exosuit stands or lies now.
+/// Moves the mask to the water line over `duration`.
 /obj/vehicle/sealed/mecha/modular/proc/update_submerge_mask(duration = 0)
 	var/has_mask = !!get_filter(AM_SUBMERGE_MASK)
 	if(!submerged_height && !has_mask)
 		return
 	if(!has_mask || submerge_mask_turn != lying_turn)
 		submerge_mask_turn = lying_turn
-		// The parts have to be cut as one picture.
+		// So the mask cuts all the parts as one image.
 		appearance_flags |= KEEP_TOGETHER
 		var/list/dry = get_submerge_mask_offset(0)
 		add_filter(AM_SUBMERGE_MASK, 1, alpha_mask_filter(dry["x"], dry["y"], get_mech_submerge_mask(lying_turn), null, MASK_INVERSE))
@@ -48,27 +47,23 @@
 	if(!submerged_height)
 		addtimer(CALLBACK(src, PROC_REF(clear_submerge_mask)), duration, TIMER_UNIQUE|TIMER_OVERRIDE)
 
-/// Out of the water again.
 /obj/vehicle/sealed/mecha/modular/proc/clear_submerge_mask()
-	if(submerged_height) // Back in already.
+	if(submerged_height) // Back in the water.
 		return
 	remove_filter(AM_SUBMERGE_MASK)
 	appearance_flags &= ~KEEP_TOGETHER
 
-/// Where the mask goes for water `height` pixels up the exosuit, from the lowest part of it.
+/// Mask offset for water `height` pixels up from the lowest part of the exosuit.
 /obj/vehicle/sealed/mecha/modular/proc/get_submerge_mask_offset(height)
 	if(!lying_turn)
 		return list("x" = 0, "y" = height - MECH_SPRITE_HALF)
 	if(height)
 		height += (dir & (EAST|WEST)) ? MECH_LYING_GAP_SIDE : MECH_LYING_GAP_FRONT
-	// Turned clockwise, the sprite's right side is the one in the water.
+	// Turned clockwise, the sprite's right side is at the bottom.
 	var/offset = MECH_SPRITE_HALF - height
 	return list("x" = lying_turn > 0 ? offset : -offset, "y" = 0)
 
-/**
- * The mask for an exosuit turned by `lying_turn` degrees (0, 90 or -90): opaque on the side that's
- * down, up to the middle, where it fades out as the game's own does.
- */
+/// Returns the mask for a `lying_turn` of 0, 90 or -90. Opaque on the lower half, fading out at the middle.
 /proc/get_mech_submerge_mask(lying_turn)
 	var/static/list/masks = list()
 	var/key = "[lying_turn]"

@@ -39,27 +39,26 @@
 	var/visor_alpha = 0
 	/// The sensors aren't drawn: the chassis's own sprite has them built in (the pod).
 	var/hides_head = FALSE
-	/// The sensors look out of a viewport on the front (the cubical), so only their "_overlay" sprite is drawn, over that.
+	/// Draws the sensors' "_overlay" sprite on the front instead of the whole head.
 	var/sensor_viewport = FALSE
 	/// Pilots are drawn on the exosuit when they can be seen. Only for chassis whose sprites have
 	/// a "[icon_state]_pilot_mask" state to cut the pilot to the cockpit; other sprites don't fit a pilot.
 	var/show_pilot = FALSE
-	/// The pilot's head and shoulders stick out of a hatch in the roof while it's open. An assoc list
-	/// of "[dir]" = list(left, right): the opening's columns in the open sprite, which the pilot is
-	/// cut to below the roof line. Facing away there's no entry: the raised hatch covers them instead.
+	/// Set if the pilot sticks out of an open roof hatch. An assoc list of "[dir]" = list(left, right), the
+	/// opening's columns in the open sprite. There's no entry for north, where the hatch covers them.
 	var/list/roof_hatch
 	/// What to call the cockpit door in messages.
 	var/hatch_descriptor = "cockpit"
 	/// Which side the cockpit opens on (MECH_FLIP_*), or null for a cockpit open all round.
 	/// Pilots of an exosuit toppled onto this side have a hard time getting out.
-	/// MECH_HATCH_TOP can't be pinned, but lets water in whichever side the exosuit is lying on.
+	/// MECH_HATCH_TOP can't be pinned, but floods on any side.
 	var/cockpit_side = MECH_FLIP_FRONT
 	/// How wide and top-heavy the chassis is, 1-3. A chassis wider than its legs' footprint is unstable.
 	var/width = 2
 	/// Pixel offsets for each seat. A list of seats, each an assoc list of "[dir]" = list(x, y) (dir as a number string).
-	/// These are the seats that can be seen into; passenger_seats adds more.
+	/// Only for visible seats. passenger_seats adds more.
 	var/list/pilot_positions
-	/// Seats further inside, on top of pilot_positions. Whoever sits there is never drawn.
+	/// Extra seats where the passenger isn't drawn.
 	var/passenger_seats = 0
 	/// Time to climb into the cockpit.
 	var/climb_time = 2.5 SECONDS

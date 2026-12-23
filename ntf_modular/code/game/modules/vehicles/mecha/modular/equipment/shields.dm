@@ -132,8 +132,7 @@
 	return list(passed, rating)
 
 /**
- * The field an energy shield projects in front of the exosuit. An object of its own rather than one
- * of the exosuit's overlays, so its animations play through and don't restart when the exosuit is redrawn.
+ * The energy shield's visuals. A separate object so its animations don't restart when the exosuit's overlays update.
  */
 /obj/effect/abstract/mech_energy_field
 	name = "energy shield"
@@ -142,9 +141,8 @@
 	pixel_y = 4
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_PLANE
-	/// The exosuit it's drawn on.
 	var/obj/vehicle/sealed/mecha/modular/mech
-	/// Set once it's on its way out.
+	/// The drop animation is playing.
 	var/collapsing = FALSE
 
 /obj/effect/abstract/mech_energy_field/Initialize(mapload, obj/vehicle/sealed/mecha/modular/new_mech)
@@ -172,11 +170,11 @@
 	SIGNAL_HANDLER
 	qdel(src)
 
-/// It's projected in front of the exosuit, so facing away from the viewer it goes behind.
+/// Draws it behind the exosuit when facing north, in front otherwise.
 /obj/effect/abstract/mech_energy_field/proc/set_facing(facing)
 	layer = mech.layer + (facing == NORTH ? -0.01 : 0.01)
 
-/// Flashes where it was hit, then flickers for a moment.
+/// Plays the hit animations.
 /obj/effect/abstract/mech_energy_field/proc/take_hit()
 	if(collapsing)
 		return
@@ -184,12 +182,12 @@
 	flick("shield_impact", src)
 	addtimer(CALLBACK(src, PROC_REF(settle)), MECH_ENERGY_FIELD_DAMAGED_TIME, TIMER_UNIQUE|TIMER_OVERRIDE)
 
-/// Goes back to normal after being raised or hit.
+/// Back to the idle state.
 /obj/effect/abstract/mech_energy_field/proc/settle()
 	if(!collapsing)
 		icon_state = "shield"
 
-/// Plays the shutdown animation, then goes away.
+/// Plays the drop animation, then deletes it.
 /obj/effect/abstract/mech_energy_field/proc/collapse()
 	collapsing = TRUE
 	icon_state = "shield_drop"
@@ -210,7 +208,7 @@
 	var/energy_per_damage = 20
 	/// Energy drained per second while raised.
 	var/idle_drain = 10
-	/// The field in front of the exosuit, while raised.
+	/// Visuals, while raised.
 	var/obj/effect/abstract/mech_energy_field/field
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)

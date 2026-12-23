@@ -1,6 +1,6 @@
 /obj/item/mecha_parts/mecha_equipment/towing_winch
 	name = "exosuit towing winch"
-	desc = "A motorised drum of steel cable with a heavy hook on the end, for dragging wrecks, crates and anything else out of the way. Hooked onto a wall or something bolted down, its winch mode hauls the exosuit there instead. Back-mounted."
+	desc = "A back-mounted drum of steel cable with a heavy hook. Drags wrecks and crates, or pulls the exosuit towards a wall or anything bolted down."
 	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
 	icon_state = "mech_tow"
 	mech_overlay_state = "mech_tow"
@@ -10,44 +10,43 @@
 	required_software = MECH_SOFTWARE_UTILITY
 	modular_hardpoints = list(HARDPOINT_BACK)
 	usable_while_down = TRUE
-	/// What the hook is on, or null: something movable, or a wall.
+	/// What the hook is on, a movable or a wall.
 	var/atom/hooked
-	/// The chain drawn between the exosuit and the hook.
 	var/datum/beam/towline
 	/// Length of line paid out, in tiles.
 	var/line_length = 0
 	/// MECH_TOW_MODE_*.
 	var/mode = MECH_TOW_MODE_TOW
-	/// Tension on the line the last time it went taut, for the HUD.
+	/// Tension when the line last went taut, for the HUD.
 	var/last_tension = 0
-	/// TRUE while the winch itself is moving one of the ends, so the line doesn't fight its own pull.
+	/// TRUE while the winch is moving one of the ends, so the line doesn't block it.
 	var/hauling = FALSE
-	/// The exosuit just hauled the load along a step: its next step comes slower.
+	/// The exosuit hauled the load this step, so its next one is slower.
 	var/hauled_this_step = FALSE
-	/// The load is straight behind the exosuit's step: haul it on once the exosuit has moved.
+	/// Haul the load once the exosuit has moved out of its way.
 	var/haul_after_step = FALSE
-	/// The load is driving off with the exosuit in tow: drag it along once the load has moved.
+	/// Drag the exosuit once the load has moved out of its way.
 	var/drag_after_step = FALSE
-	/// What the hook's fixed to can take this much more before it tears off.
+	/// Damage the hook can take before it tears off.
 	var/attachment_health = 0
-	/// The hook was fixed on carefully by hand, not thrown.
+	/// The hook was attached by hand, not thrown.
 	var/hand_fixed = FALSE
-	/// The limb it's fixed to, on a person hooked by hand.
+	/// Limb the hook is on, if attached to a human by hand.
 	var/hooked_limb
-	/// Someone hooked is working the hook loose.
+	/// The hooked mob is resisting out of it.
 	var/unhooking = FALSE
 	/// A pilot is trying to winch the toppled exosuit upright.
 	var/righting = FALSE
 	/// Someone is cutting the line.
 	var/cutting = FALSE
-	/// Tension the motor has wound onto the line so far, a pulse at a time.
+	/// Tension built up by the winch's pulses.
 	var/winch_tension = 0
-	/// Someone outside set the motor going: it runs straight off the cell, whether or not the exosuit's on.
+	/// Started from outside, so it runs even with the exosuit powered off.
 	var/hand_started = FALSE
-	/// The hook, while someone on foot is carrying it, and who that is.
+	/// The hook item and the mob carrying it.
 	var/obj/item/mech_towing_hook/carried_hook
 	var/mob/living/carrier
-	/// The winch's own sound channel, so each pulse cuts off the last one's whirr.
+	/// Own channel, so each pulse's sound cuts off the last one.
 	var/sound_channel = 0
 	COOLDOWN_DECLARE(reel_cooldown)
 	COOLDOWN_DECLARE(heave_cooldown)
@@ -75,7 +74,6 @@
 	if(hooked)
 		. += span_notice("Its hook is on [hooked], with [line_length] tile\s of line out.")
 
-/// The modular exosuit this is mounted on, or null.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/get_mech()
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
 	return istype(mech) ? mech : null
@@ -112,7 +110,7 @@
 	hook(thing)
 	return ..()
 
-/// What clicking `target` would hook onto: a wall, or a thing standing on the floor. Null if nothing.
+/// Returns the wall or movable that clicking `target` would hook, or null.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/get_hook_target(atom/target)
 	if(istype(target, /obj/hitbox))
 		var/obj/hitbox/box = target
@@ -130,8 +128,7 @@
 			return null
 	return thing
 
-/// Throws the hook onto `thing`, with as much line out as it took to reach, or fixes it on by hand if
-/// `user` is carrying it.
+/// Hooks onto `thing`. `user` is set if it was attached by hand.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/hook(atom/thing, mob/living/user)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	stow_hook()
@@ -154,20 +151,20 @@
 		to_chat(thing, span_userdanger("A heavy hook from [mech] catches on you! Resist to work it loose."))
 	playsound(mech, 'sound/weapons/cablecuff.ogg', 50, TRUE)
 	if(user)
-		user.visible_message(span_warning("[user] fixes [mech]'s towing hook onto [thing]!"), span_notice("You fix the towing hook onto [thing]."))
+		user.visible_message(span_warning("[user] attaches [mech]'s towing hook to [thing]!"), span_notice("You attach the towing hook to [thing]."))
 	else
 		mech.visible_message(span_warning("[mech] throws its towing hook onto [thing]!"))
 	mech.log_message("Hooked its towline onto [thing][user ? " by [key_name(user)]" : ""].", LOG_MECHA)
 	START_PROCESSING(SSfastprocess, src)
 	mech.update_hud()
 
-/// Where `user` fixes the hook onto a person: where they're aiming, or the chest if that's gone.
+/// Returns the zone `user` is aiming at, or the chest if that limb is missing.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/pick_hooked_limb(mob/living/carbon/human/victim, mob/living/user)
 	var/zone = check_zone(user.zone_selected)
 	var/datum/limb/limb = victim.get_limb(zone)
 	return limb && !(limb.limb_status & LIMB_DESTROYED) ? zone : BODY_ZONE_CHEST
 
-/// Lays a slack line on the floor, under everything, or lifts a taut one back over it.
+/// Draws the line on the floor when slack, above everything when taut.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/lay_line(slack)
 	var/new_layer = slack ? LOW_ITEM_LAYER : ABOVE_ALL_MOB_LAYER
 	if(towline.beam_layer == new_layer)
@@ -176,7 +173,7 @@
 	for(var/obj/effect/ebeam/piece as anything in towline.elements)
 		piece.layer = new_layer
 
-/// Unhooks. `message` is shown around the exosuit.
+/// Lets go of whatever is hooked.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/release(message, silent = FALSE)
 	if(!hooked)
 		return
@@ -203,8 +200,7 @@
 	SIGNAL_HANDLER
 	release(silent = TRUE)
 
-/// Either end moved some way the line didn't allow for (teleported, thrown, carried off, picked up):
-/// the hook tears loose.
+/// Finishes hauling or dragging after a move, and releases the hook if the ends ended up too far apart.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_end_moved(atom/movable/mover, atom/old_loc, movement_dir, forced)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(!mech || !hooked)
@@ -212,12 +208,12 @@
 	if(!(isturf(hooked) || isturf(hooked.loc)) || !isturf(mech.loc) || hooked.z != mech.z || get_dist(mech, hooked) > MECH_TOW_HOOK_RANGE + 1)
 		release("[mech]'s towing hook is torn loose!")
 		return
-	// Armoured vehicles drive by forceMove(), which asks nobody first, and are too heavy to hold back anyway.
+	// Armoured vehicles use forceMove(), so on_load_pre_move() never sees them.
 	if(mover == hooked && !hauling && isarmoredvehicle(hooked) && get_dist(mech, hooked) > line_length && !pay_out(get_dist(mech, hooked)))
 		last_tension = min(get_tow_effort(hooked), mech.get_tow_footing())
 		drag_after_step = !lose_footing(get_dir(mech, hooked))
 		if(!hooked)
-			return // Snapped.
+			return
 		line_length = get_dist(mech, hooked)
 	if(mover == hooked && drag_after_step)
 		drag_after_step = FALSE
@@ -227,14 +223,13 @@
 		haul_after_step = FALSE
 		move_end(hooked, get_step_towards(hooked, mech))
 	if(mover == mech && hauled_this_step)
-		// Hauling a load is slow going: the heavier it is next to the pull, the slower.
+		// Slower the heavier the load is.
 		hauled_this_step = FALSE
 		var/pull = mech.get_tow_pull()
 		var/load = get_tow_load(hooked)
 		if(pull > 0)
 			COOLDOWN_START(mech, cooldown_vehicle_move, mech.move_delay * (1 + clamp(load / pull, 0, 1)))
 
-/// A hooked person works the hook loose.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_load_resist(mob/living/source)
 	SIGNAL_HANDLER
 	INVOKE_ASYNC(src, PROC_REF(work_hook_loose), source)
@@ -250,7 +245,7 @@
 		return
 	release("[victim] works [get_mech() || "the exosuit"]'s towing hook loose!")
 
-/// Wirecutters on whatever's hooked cut the line.
+/// Lets wirecutters cut the line.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_load_attacked(atom/source, obj/item/tool, mob/living/user, params)
 	SIGNAL_HANDLER
 	if(!iswirecutter(tool))
@@ -271,39 +266,38 @@
 	release("[user] cuts through [get_mech() || "the exosuit"]'s towline!")
 
 /*
- * Forces. All in move_resist units: an ordinary person or crate is 1000.
+ * Forces, in move_resist units. A person or crate is 1000.
  */
 
-/// TRUE for walls and things fixed to the floor (doors, barricades...): an exosuit can winch itself to them.
+/// TRUE for walls and anchored things, which an exosuit can winch itself to.
 /proc/is_tow_anchor(atom/movable/thing)
 	return isturf(thing) || (ismovable(thing) && thing.anchored)
 
-/// How hard `thing` is to drag along the floor. INFINITY for anything that won't move at all.
+/// How hard `thing` is to drag. INFINITY if it can't be moved.
 /proc/get_tow_load(atom/movable/thing)
 	if(is_tow_anchor(thing))
 		return INFINITY
-	// Vehicles go by their weight: tanks and the like count as impossible to push by hand.
+	// Vehicles go by mass, as their move_resist is often INFINITY.
 	if(isvehicle(thing))
 		var/obj/vehicle/vehicle = thing
 		return vehicle.get_towed_drag()
 	if(!thing || thing.get_move_resist() >= INFINITY)
 		return INFINITY
 	if(istype(thing, /obj/structure/mecha_wreckage))
-		// A dead machine dragging on its side: as heavy as what's left in it.
+		// Goes by the parts left in it.
 		var/mass = 0
 		for(var/obj/item/mech_part/part in thing)
 			mass += part.max_damage * MECH_TOW_MASS_PER_HEALTH * 1.5
 		return mass || MECH_TOW_WRECK_LOAD
 	if(isitem(thing))
 		var/obj/item/item = thing
-		// A small thing drags easily, a bulky one less so.
 		return thing.get_move_resist() * item.w_class / WEIGHT_CLASS_NORMAL
 	if(isobj(thing) && thing.density)
-		// Crates, lockers, machines: heavy and grinding along the floor.
+		// Crates, lockers and machines.
 		return thing.get_move_resist() * 2
 	return thing.get_move_resist()
 
-/// How hard `thing` pulls when it tries to move off under its own power.
+/// How hard `thing` pulls when it moves by itself.
 /proc/get_tow_effort(atom/movable/thing)
 	if(istype(thing, /obj/vehicle/sealed/mecha/modular))
 		var/obj/vehicle/sealed/mecha/modular/other = thing
@@ -313,7 +307,7 @@
 		return vehicle.get_tow_mass()
 	return thing.move_force
 
-/// A vehicle's mass, in move_resist units: the tougher and bigger it is, the heavier.
+/// Vehicle mass in move_resist units, based on its health and size.
 /obj/vehicle/proc/get_tow_mass()
 	return max_integrity * MECH_TOW_VEHICLE_MASS_PER_HEALTH
 
@@ -328,7 +322,7 @@
 	if(istype(hitbox))
 		. *= (hitbox.vehicle_length / ICON_SIZE_ALL) * (hitbox.vehicle_width / ICON_SIZE_ALL)
 
-/// How hard a vehicle is to tow. Anything on wheels or tracks rolls.
+/// How hard a vehicle is to tow.
 /obj/vehicle/proc/get_towed_drag()
 	return get_tow_mass() * MECH_TOW_ROLLING_DRAG
 
@@ -336,8 +330,8 @@
 	return get_tow_mass()
 
 /**
- * An armoured vehicle is pulled one step towards `destination`. They move by forceMove(), hitbox and all,
- * so this looks for anything in the way first. Returns TRUE if it moved.
+ * Pulls an armoured vehicle one step towards `destination`. They use forceMove(), so this checks for
+ * obstacles first. Returns TRUE if it moved.
  */
 /obj/vehicle/sealed/armored/proc/tow_to(turf/destination)
 	var/direction = get_dir(src, destination)
@@ -361,7 +355,7 @@
 	last_move_time = world.time
 	return TRUE
 
-/// The exosuit's mass: its parts (the heavier ones are the tougher ones) and its equipment.
+/// Mass of the exosuit's parts and equipment.
 /obj/vehicle/sealed/mecha/modular/get_tow_mass()
 	. = 0
 	for(var/obj/item/mech_part/part as anything in get_parts())
@@ -369,8 +363,7 @@
 	. += MECH_TOW_EQUIPMENT_MASS * length(flat_equipment)
 	. *= MECH_TOW_MASS_PER_HEALTH
 
-/// The legs' grip on the ground, per unit of mass: the best pair's traction, much less on one leg,
-/// none with no working legs.
+/// The best working leg's traction. Reduced on one leg, 0 with none.
 /obj/vehicle/sealed/mecha/modular/proc/get_leg_traction()
 	var/sides = get_working_leg_sides()
 	if(!sides)
@@ -382,25 +375,23 @@
 	if(sides < 2)
 		. *= 0.4
 
-/// How hard the exosuit can haul a load by walking away from it.
+/// How hard the exosuit pulls when walking.
 /obj/vehicle/sealed/mecha/modular/proc/get_tow_pull()
 	return flipped ? 0 : get_tow_mass() * get_leg_traction()
 
-/// How hard the exosuit is to drag: its mass, dug in by its legs. Without legs, or lying on its
-/// side, it sits on the ground and drags reasonably hard.
+/// How much force it takes to drag the exosuit.
 /obj/vehicle/sealed/mecha/modular/proc/get_tow_footing()
 	if(flipped)
 		return get_tow_mass() * MECH_TOW_FLIPPED_DRAG
 	return get_tow_mass() * max(get_leg_traction(), 0.8) * (legs_locked ? MECH_LEG_LOCK_FOOTING : 1)
 
-/// How hard the exosuit is to tow. On free tracks, wheels or quadlegs it goes along with the pull; on
-/// anything else, locked or lying down it's its footing that has to be overcome.
+// Unlocked tracks, wheels and quadlegs roll. Anything else has to be dragged against its footing.
 /obj/vehicle/sealed/mecha/modular/get_towed_drag()
 	if(can_lock_legs() && !legs_locked)
 		return min(get_tow_mass() * MECH_TOW_ROLLING_DRAG, get_tow_footing())
 	return get_tow_footing()
 
-/// TRUE if the legs are braced against being dragged: it slides instead of falling over.
+/// TRUE if it has tracks, wheels, quadlegs or no legs, which rarely trip while towed.
 /obj/vehicle/sealed/mecha/modular/proc/is_braced_for_towing()
 	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
 		if(leg.tow_braced && leg.is_functional())
@@ -413,27 +404,26 @@
 	if(!(pull_dir & dir))
 		. *= MECH_SELF_WINCH_TOPPLE_ASKEW
 
-/// TRUE if the winch is reeling `towed` in and has it right up against the exosuit, so it can't trip.
+/// TRUE if `towed` is being winched in and is already adjacent, so it can't trip.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/is_holding_up(obj/vehicle/sealed/mecha/modular/towed)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	return mech && towed == hooked && mode == MECH_TOW_MODE_WINCH && is_motor_running() && get_dist(mech, towed) <= 1
 
-/// Percent chance that, pulled harder than its footing holds, the exosuit goes over rather than sliding:
-/// the better it's planted, the likelier.
+/// Percent chance to topple instead of slide when pulled harder than its footing. Goes up with footing.
 /obj/vehicle/sealed/mecha/modular/proc/get_tow_tip_chance()
 	return MECH_TOW_TIP_CHANCE * clamp((get_tow_footing() - MECH_TOW_SLIDE_FOOTING) / (MECH_TOW_TIP_FOOTING - MECH_TOW_SLIDE_FOOTING), 0, 1)
 
-/// Walking along behind a towline takes as much power a tile as walking. Out of power, it shuts down.
+/// Being towed uses as much power per tile as walking.
 /obj/vehicle/sealed/mecha/modular/proc/walk_on_towline()
 	if(power != MECH_POWER_ON || flipped || !step_energy_drain)
 		return
 	if(!use_power(step_energy_drain))
 		power_down("Power failure!")
 
-/// Percent chance that being towed onto its tile topples it.
+/// Percent chance per tile that being towed topples it.
 /obj/vehicle/sealed/mecha/modular/proc/get_towed_topple_chance()
 	var/terrain = get_terrain_topple_chance(loc)
-	if(legs_locked) // Dragged along on wheels that won't turn.
+	if(legs_locked)
 		return MECH_TOWED_TOPPLE_CHANCE + terrain
 	if(is_braced_for_towing())
 		return (MECH_TOWED_TOPPLE_CHANCE_BRACED + terrain) * (100 - get_stability()) / 100
@@ -441,7 +431,7 @@
 	if(has_stiff_legs())
 		. = max(., MECH_TOWED_STIFF_TOPPLE_CHANCE)
 
-/// TRUE if it stands on ordinary legs with no power to move them.
+/// TRUE if it's on ordinary legs with the power off.
 /obj/vehicle/sealed/mecha/modular/proc/has_stiff_legs()
 	return power != MECH_POWER_ON && !is_braced_for_towing()
 
@@ -454,15 +444,14 @@
 	return (direction & turn(dir, 90)) ? MECH_FLIP_LEFT : MECH_FLIP_RIGHT
 
 /*
- * Locking the legs. Tracks, wheels and quadlegs can be locked from the settings menu: the exosuit can't move
- * or turn, but is much harder to drag, so its winch pulls things in instead of being pulled to them.
+ * Leg lock, for tracks, wheels and quadlegs. Set from the settings menu. The exosuit can't move or turn but is
+ * much harder to drag.
  */
 
 /obj/vehicle/sealed/mecha/modular
-	/// Tracks, wheels or quadlegs locked in place.
 	var/legs_locked = FALSE
 
-/// TRUE if it stands on legs that can be locked, in working order.
+/// TRUE if all its legs work and can be locked.
 /obj/vehicle/sealed/mecha/modular/proc/can_lock_legs()
 	var/list/leg_parts = get_leg_parts()
 	if(!length(leg_parts) || flipped)
@@ -483,17 +472,17 @@
 	legs_locked = locked
 	if(user)
 		balloon_alert(user, "legs [locked ? "locked" : "free"]")
-	visible_message(span_notice("[src]'s [get_leg_name()] [locked ? "lock in place with a heavy clunk" : "unlock"]."))
+	visible_message(span_notice("[src]'s [get_leg_name()] [locked ? "lock in place" : "unlock"]."))
 	playsound(src, 'sound/mecha/hydraulic.ogg', 50, TRUE)
 	log_message("Legs [locked ? "locked" : "unlocked"][user ? " by [key_name(user)]" : ""].", LOG_MECHA)
 	return TRUE
 
-/// What it stands on, for messages.
+/// Name of its legs, for messages.
 /obj/vehicle/sealed/mecha/modular/proc/get_leg_name()
 	var/obj/item/mech_part/legs/leg = left_leg || right_leg
 	return leg?.name || "legs"
 
-/// Tells the pilot why the exosuit isn't going anywhere. Returns TRUE if the legs are locked.
+/// Returns TRUE and tells `user` if the legs are locked.
 /obj/vehicle/sealed/mecha/modular/proc/check_legs_locked(mob/user)
 	if(!legs_locked)
 		return FALSE
@@ -507,16 +496,15 @@
 	if(legs_locked)
 		. += span_notice("Its [get_leg_name()] are locked in place.")
 	if(get_winch() && !(user in occupants))
-		. += span_notice("Alt-click it next to it to work its towing winch by hand.")
+		. += span_notice("Alt-click it while adjacent to use its towing winch.")
 
 /*
- * The line going taut.
+ * Taut line.
  */
 
-/// The exosuit tries to step to `new_loc`. If that would stretch the line, it has to haul the load
-/// along first; if it can't, it can't take the step.
+/// Blocks the exosuit's step if it would stretch the line and the load can't be hauled along.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_mech_pre_move(obj/vehicle/sealed/mecha/modular/mech, atom/new_loc, direction)
-	// A step that was blocked after all never got to haul its load.
+	// Left over if the last step was blocked.
 	haul_after_step = FALSE
 	hauled_this_step = FALSE
 	if(hauling || !hooked || !isturf(new_loc) || get_dist(new_loc, hooked) <= line_length)
@@ -534,24 +522,24 @@
 	strain_message("[mech] strains against its towline, but [hooked] won't budge.")
 	return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
-/// Brings the load along with the exosuit's step to `new_loc`. Returns TRUE if the exosuit can take it.
+/// Moves the load along with the exosuit's step to `new_loc`. Returns TRUE if the step can go ahead.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/haul_along(obj/vehicle/sealed/mecha/modular/mech, turf/new_loc)
 	var/turf/load_step = get_step_towards(hooked, new_loc)
 	if(load_step == mech.loc)
-		// Straight behind: it takes the exosuit's place once the exosuit's moved off it.
+		// The exosuit is in the way until it has moved.
 		haul_after_step = TRUE
 		hauled_this_step = TRUE
 		return TRUE
 	var/moved = move_end(hooked, load_step)
-	if(!hooked) // It came off: nothing's holding the exosuit back.
+	if(!hooked) // It came off.
 		return TRUE
 	if(moved && get_dist(new_loc, hooked) <= line_length)
 		hauled_this_step = TRUE
 		return TRUE
 	return FALSE
 
-/// The exosuit throws its weight against a load that's too heavy for it, or for the line. Now and then the
-/// load shifts; now and then the line or the exosuit's balance goes instead. Returns TRUE if it can step.
+/// Walking against a load that's too heavy. It may shift, the line may snap, or the exosuit may topple.
+/// Returns TRUE if the step can go ahead.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/heave(obj/vehicle/sealed/mecha/modular/mech, turf/new_loc, load, pull)
 	if(!COOLDOWN_FINISHED(src, heave_cooldown))
 		return FALSE
@@ -565,14 +553,13 @@
 		mech.try_topple(MECH_TOW_HEAVE_TOPPLE_CHANCE, "loses its footing hauling on its towline", MECH_FLIP_FRONT)
 	return FALSE
 
-/// Percent chance that `pull` shifts a `load` that's too heavy for it: small, and tiny for much heavier ones.
+/// Percent chance that `pull` shifts a `load` that's too heavy for it.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/get_luck_chance(pull, load)
 	if(load >= INFINITY || load <= 0)
 		return 0
 	return MECH_TOW_LUCK_CHANCE * min(pull / load, 1) ** MECH_TOW_LUCK_POWER
 
-/// Something hooked tries to move away. Stronger than the exosuit's footing, it drags the exosuit
-/// along or pulls it over; otherwise the line holds it back.
+/// The load moving by itself. It drags or topples the exosuit if it's strong enough, and is blocked if not.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_load_pre_move(atom/movable/load, atom/new_loc, direction)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	drag_after_step = FALSE
@@ -585,12 +572,12 @@
 	last_tension = min(effort, footing)
 	if(effort > footing)
 		if(!lose_footing(get_dir(mech, new_loc)))
-			drag_after_step = TRUE // The load may well be standing where the exosuit has to go.
+			drag_after_step = TRUE
 			return
 	else if(last_tension > MECH_TOW_LINE_STRENGTH)
 		INVOKE_ASYNC(src, PROC_REF(snap))
 	if(!hooked)
-		return // The line snapped: off it goes.
+		return // The line snapped.
 	if(ismob(load) && COOLDOWN_FINISHED(src, strain_message_cooldown))
 		to_chat(load, span_warning("The towline pulls taut and holds you back!"))
 		COOLDOWN_START(src, strain_message_cooldown, 2 SECONDS)
@@ -604,7 +591,7 @@
 	if(QDELETED(towline))
 		release("[mech]'s towline comes loose!")
 		return PROCESS_KILL
-	if(isturf(hooked) && !isclosedturf(hooked)) // The wall it was on is gone.
+	if(isturf(hooked) && !isclosedturf(hooked)) // The wall was destroyed.
 		release("[mech]'s towing hook comes loose from the rubble!")
 		return PROCESS_KILL
 	update_line_look()
@@ -615,10 +602,9 @@
 		winch_tension = 0
 		line_length = max(1, get_dist(mech, hooked))
 		if(can_winch_upright())
-			// Dragged right up to it: now the pull goes into getting the exosuit up.
 			INVOKE_ASYNC(src, PROC_REF(winch_upright))
 		return
-	// The motor needs power; without it the brake just holds the line.
+	// Without power it only holds the line.
 	if(!is_motor_running() || !mech.use_power(MECH_TOW_REEL_POWER))
 		return
 	if(!sound_channel)
@@ -627,12 +613,12 @@
 	winch_pulse()
 	mech.update_hud()
 
-/// TRUE while the winch motor can turn: the exosuit's on, or someone outside set it going and there's charge.
+/// TRUE if the exosuit is on, or the winch was started from outside and there's charge.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/is_motor_running()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	return mech && (mech.power == MECH_POWER_ON || (hand_started && mech.get_charge() > 0))
 
-/// TRUE once the two ends are right up against each other. A big vehicle's edge is further out than its middle.
+/// TRUE if the two ends are adjacent. Checks the whole hitbox of big vehicles.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/is_reeled_in()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(get_dist(mech, hooked) <= 1)
@@ -646,8 +632,8 @@
 	return FALSE
 
 /**
- * One pulse of the winch: takes in slack, then winds tension onto the taut line. Once there's enough to
- * shift the weaker end, or as much as the line takes, winch_pull() works out what gives.
+ * One pulse of the winch. Takes in slack, then builds up tension. Once there's enough to move the weaker end,
+ * or as much as the line can take, it pulls.
  */
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/winch_pulse()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
@@ -656,7 +642,7 @@
 		winch_tension = 0
 		return
 	var/needed = min(get_tow_load(hooked), mech.get_tow_footing(), MECH_TOW_LINE_STRENGTH)
-	if(is_tow_anchor(hooked)) // The exosuit goes along with it instead of digging in.
+	if(is_tow_anchor(hooked)) // Winching itself along never snaps the line.
 		needed = min(needed, MECH_TOW_LINE_STRENGTH * 0.8)
 	var/first_pulse = !winch_tension
 	winch_tension = min(winch_tension + MECH_TOW_PULSE_TENSION, needed)
@@ -669,20 +655,18 @@
 		line_length = max(1, get_dist(mech, hooked))
 
 /**
- * The winch pulls with all the tension it has wound on. A load lighter than the exosuit's footing comes a
- * step closer. A heavier one usually doesn't: with luck it shifts, but sooner or later the exosuit goes
- * over, slides towards it, or the line snaps. Returns TRUE if either end moved.
+ * Pulls the two ends a step closer. Loads heavier than the exosuit's footing rarely move, and can topple it,
+ * drag it or snap the line instead. Returns TRUE if either end moved.
  */
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/winch_pull()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(is_tow_anchor(hooked))
 		if(mech.legs_locked)
-			// Pulling a wall with its own legs dug in gets nowhere: the motor cuts out.
-			strain_message("[mech]'s winch stalls: its legs are locked, and [hooked] won't budge.")
+			strain_message("[mech]'s winch stalls. Its legs are locked and [hooked] won't budge.")
 			return FALSE
 		if(self_winch())
 			return TRUE
-		strain_message("[mech]'s winch stalls: something is in the way.")
+		strain_message("[mech]'s winch stalls. Something is in the way.")
 		return FALSE
 	var/load = get_tow_load(hooked)
 	var/footing = mech.get_tow_footing()
@@ -690,14 +674,14 @@
 	if(load <= limit)
 		if(move_end(hooked, get_step_towards(hooked, mech)))
 			return TRUE
-		// Stuck behind something. It's the load and the hook that suffer, not the exosuit's balance.
+		// Stuck on something. move_end() already damaged the load and hook.
 		if(hooked)
 			strain_message("[mech]'s winch whines, but [hooked] is stuck!")
 		return FALSE
 	if(prob(get_luck_chance(limit, load)) && move_end(hooked, get_step_towards(hooked, mech)))
 		mech.visible_message(span_warning("[hooked] lurches towards [mech]!"))
 		return TRUE
-	// Lying down there's nothing to hold it there. On its feet, it holds for a while.
+	// A toppled exosuit can't hold its ground.
 	if(!mech.flipped && !prob(MECH_TOW_GIVE_CHANCE))
 		strain_message("[mech]'s winch whines against the taut towline, but [hooked] won't budge.")
 		return FALSE
@@ -706,8 +690,7 @@
 		return FALSE
 	return drag_mech(get_step_towards(mech, hooked))
 
-/// The line pulls harder than the exosuit's footing holds: it goes over, or the line snaps if it took too
-/// much. Returns FALSE if neither did, and it just slides `pull_dir`.
+/// Pulled harder than its footing, the exosuit may topple or the line may snap. Returns FALSE if it only slides.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/lose_footing(pull_dir)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(!mech.flipped && prob(mech.get_tow_tip_chance()))
@@ -718,7 +701,7 @@
 		return TRUE
 	return FALSE
 
-/// Pulled against something it can't get past, the load is hurt, and what the hook's fixed to starts to give.
+/// Damages the load and the hook while the load is stuck on something.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/strain_attachment(atom/movable/load)
 	if(load != hooked || !COOLDOWN_FINISHED(src, jam_cooldown))
 		return
@@ -736,8 +719,10 @@
 		release("[get_mech()]'s towing hook tears loose from [load]!")
 
 /**
- * The hook wrenches at whoever it's on. Thrown, it slips off before it does any harm. Fixed by hand, an arm or leg holds it fast: only being `stuck` hurts, till the limb
- * is torn off. On a head or body, or a beast, every pull hurts and makes it likelier to slip off.
+ * Effects of the hook pulling on a mob.
+ * - Thrown hooks do no damage and slip off quickly.
+ * - On arms and legs, a hook attached by hand only does damage while the mob is `stuck`, until the limb tears off.
+ * - Anywhere else, every pull does damage and makes the hook more likely to slip off.
  */
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/wrench_mob(mob/living/victim, damage, stuck)
 	if(!hand_fixed)
@@ -747,7 +732,7 @@
 	if(ishuman(victim))
 		var/mob/living/carbon/human/person = victim
 		limb = person.get_limb(hooked_limb)
-		// Heads and bodies stay on: it slips off well before enough damage to sever them.
+		// Slips off before it does enough damage to sever the head or gib the body.
 		if(!limb || (limb.limb_status & LIMB_DESTROYED) || (limb.vital && limb.brute_dam + damage * 2 >= limb.max_damage * LIMB_MAX_DAMAGE_SEVER_RATIO))
 			release("[get_mech()]'s towing hook slips off [victim]!")
 			return
@@ -766,23 +751,21 @@
 		return
 	loosen_hook(victim, damage)
 
-/// The hook works looser on `victim`, and may slip off: likelier each time.
+/// Loosens the hook by `amount`. It's more likely to slip off each time.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/loosen_hook(mob/living/victim, amount)
 	attachment_health -= amount
 	if(prob(100 * (1 - attachment_health / MECH_TOW_ATTACH_HEALTH)))
 		release("[get_mech()]'s towing hook slips off [victim]!")
 
 /**
- * Hooked onto something fixed, the exosuit winches itself a step towards it. It goes along with the
- * pull instead of digging in, so even the heaviest won't snap the line, and it works lying down too.
- * Returns TRUE if it moved.
+ * Winches the exosuit a step towards the anchor it's hooked to. Works while toppled. Returns TRUE if it moved.
  */
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/self_winch()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	var/turf/straight = get_step_towards(mech, hooked)
 	var/pull_dir = get_dir(mech, straight)
 	var/list/steps = list(straight)
-	if(ISDIAGONALDIR(pull_dir)) // Round a corner, if the straight way is blocked.
+	if(ISDIAGONALDIR(pull_dir)) // To get round corners.
 		steps += get_step(mech, pull_dir & (NORTH|SOUTH))
 		steps += get_step(mech, pull_dir & (EAST|WEST))
 	var/strain = min(mech.get_tow_footing(), MECH_TOW_LINE_STRENGTH * 0.8)
@@ -793,16 +776,14 @@
 			return TRUE
 	return FALSE
 
-/// TRUE while the winch can work at pulling the toppled exosuit upright: only right next to what it's
-/// hooked to, with the cable leading up it.
+/// TRUE if the toppled exosuit is adjacent to its anchor and can winch itself upright.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/can_winch_upright()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	return mech?.flipped && hooked && is_tow_anchor(hooked) && get_dist(mech, hooked) <= 1 && mode == MECH_TOW_MODE_WINCH && is_motor_running() && !mech.is_currently_ejecting
 
 /**
- * A toppled exosuit hooked onto something fixed hauls itself upright, attempt after attempt, until one
- * works or it can't go on (the hook let go, the mode changed, no power, the pilot getting out). With
- * nobody fit to drive inside, it still works if someone outside set the winch going.
+ * Repeatedly tries to winch the toppled exosuit upright until it works or is interrupted. Doesn't need a
+ * pilot if the winch was started from outside.
  */
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/winch_upright()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
@@ -814,19 +795,19 @@
 	if(righting || (!pilot && !hand_started))
 		return
 	righting = TRUE
-	to_chat(mech.occupants, "[icon2html(mech, mech.occupants)][span_notice("The winch takes the strain and starts hauling the exosuit upright...")]")
+	to_chat(mech.occupants, "[icon2html(mech, mech.occupants)][span_notice("The winch starts hauling the exosuit upright...")]")
 	while(wait_righting_try(pilot))
 		if(prob(mech.get_winch_right_chance()))
 			mech.visible_message(span_warning("[mech] hauls itself upright by its towline!"))
 			mech.set_upright(pilot)
-			// Hold the line there, rather than yank it straight back over.
+			// So it isn't pulled straight back over.
 			set_mode(MECH_TOW_MODE_TOW, pilot)
 			break
-		to_chat(mech.occupants, "[icon2html(mech, mech.occupants)][span_warning("The exosuit lifts, then slams back down. The winch keeps pulling...")]")
+		to_chat(mech.occupants, "[icon2html(mech, mech.occupants)][span_warning("The exosuit lifts, then drops back down. The winch keeps pulling...")]")
 		playsound(mech, 'sound/effects/metal_creaking.ogg', 40, TRUE)
 	righting = FALSE
 
-/// Waits out one attempt at winching upright. Returns FALSE if it was interrupted.
+/// One attempt at winching upright. Returns FALSE if it was interrupted.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/wait_righting_try(mob/living/pilot)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(pilot)
@@ -839,11 +820,11 @@
 			return FALSE
 	return TRUE
 
-/// Percent chance each attempt to winch the toppled exosuit upright works: the heavier, the lower.
+/// Percent chance for each attempt to winch upright. Lower for heavier exosuits.
 /obj/vehicle/sealed/mecha/modular/proc/get_winch_right_chance()
 	return clamp(MECH_WINCH_RIGHT_CHANCE * MECH_WINCH_RIGHT_MASS / max(get_tow_mass(), 1), MECH_WINCH_RIGHT_CHANCE_MIN, MECH_WINCH_RIGHT_CHANCE_MAX)
 
-/// Free spool: lets out line to `wanted` tiles if there's that much on the drum. Returns TRUE if it did.
+/// In slack mode, lets out line up to `wanted` tiles. Returns TRUE if it did.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/pay_out(wanted)
 	if(mode != MECH_TOW_MODE_SLACK || wanted > MECH_TOW_HOOK_RANGE)
 		return FALSE
@@ -852,7 +833,7 @@
 	update_line_look()
 	return TRUE
 
-/// Colours the line by its strain: grey when slack, warming to red near its breaking point.
+/// Colours the line from grey to red by its tension.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/update_line_look()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(!towline?.visuals || !mech || !hooked)
@@ -864,8 +845,7 @@
 	var/strain = clamp(last_tension / MECH_TOW_LINE_STRENGTH, 0, 1)
 	towline.visuals.color = strain ? rgb(170 + 85 * strain, 170 - 120 * strain, 170 - 140 * strain) : "#9a9a9a"
 
-/// Moves `end` (the load) to `destination` on the line's account. Returns TRUE if it moved: going round a
-/// corner it may only get half of a diagonal step.
+/// Pulls `end` to `destination`. Returns TRUE if it moved at all, as diagonal steps may only get halfway.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/move_end(atom/movable/end, turf/destination)
 	if(!end || !destination || end.anchored)
 		return FALSE
@@ -877,7 +857,7 @@
 		moved = vehicle.tow_to(destination)
 	else
 		if(isvehicle(end))
-			end.setDir(pull_dir) // Some take a step just to turn.
+			end.setDir(pull_dir) // Some use up a step to turn.
 		var/turf/start = end.loc
 		end.Move(destination, pull_dir)
 		moved = end.loc != start
@@ -885,8 +865,6 @@
 	if(!moved)
 		strain_attachment(end)
 	if(moved && istype(end, /obj/vehicle/sealed/mecha/modular))
-		// Pulled along rather than picking its own steps, it's the one likely to trip, unless the
-		// winch has it reeled in close and holds it up.
 		var/obj/vehicle/sealed/mecha/modular/towed = end
 		towed.walk_on_towline()
 		if(!towed.flipped && !is_holding_up(towed) && prob(towed.get_towed_topple_chance()))
@@ -894,7 +872,6 @@
 	if(moved && isliving(end))
 		var/mob/living/dragged = end
 		to_chat(dragged, span_warning("You're dragged along by the towline!"))
-		// Yanked off your feet and hauled along the floor, unless you're big enough to stay up.
 		if(dragged.mob_size < MOB_SIZE_BIG)
 			dragged.Knockdown(1 SECONDS)
 		if(dragged == hooked && COOLDOWN_FINISHED(src, jam_cooldown))
@@ -902,8 +879,7 @@
 			wrench_mob(dragged, MECH_TOW_DRAG_DAMAGE, FALSE)
 	return moved
 
-/// The exosuit is dragged a step to `destination` by its own line. Winching itself along (`self_winched`)
-/// may topple it, mostly forwards. Returns TRUE if it moved.
+/// Drags the exosuit a step to `destination`. May topple it if it's `self_winched`. Returns TRUE if it moved.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/drag_mech(turf/destination, self_winched = FALSE)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(!mech || !destination || mech.anchored)
@@ -925,7 +901,7 @@
 	mech.visible_message(span_danger("[mech] is dragged along by its towline!"))
 	return TRUE
 
-/// Tells the pilots (and anyone hooked) about the strain, now and then.
+/// Tells the pilots about the strain, on a cooldown.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/strain_message(text)
 	if(!COOLDOWN_FINISHED(src, strain_message_cooldown))
 		return
@@ -935,18 +911,17 @@
 		to_chat(mech.occupants, "[icon2html(mech, mech.occupants)][span_warning(text)]")
 		playsound(mech, 'sound/effects/metal_creaking.ogg', 30, TRUE)
 
-/// The line parts under too much strain and whips cable fragments out from both ends.
+/// Snaps the line, hurting anyone along it and throwing fragments from both ends.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/snap()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(!hooked || !mech)
 		return
 	var/turf/mech_end = get_turf(mech)
 	var/turf/hook_end = get_turf(hooked)
-	mech.visible_message(span_userdanger("[mech]'s towline snaps with a deafening crack!"), blind_message = span_hear("You hear a cable snap like a gunshot!"))
+	mech.visible_message(span_userdanger("[mech]'s towline snaps!"), blind_message = span_hear("You hear a loud snap!"))
 	mech.log_message("Towline snapped at [last_tension] tension.", LOG_MECHA)
 	var/list/line_turfs = get_line(mech_end, hook_end)
 	release(silent = TRUE)
-	// The freed line whips across everyone standing along it.
 	for(var/turf/along as anything in line_turfs)
 		for(var/mob/living/victim in along)
 			if(victim.loc == mech)
@@ -963,7 +938,7 @@
 			fragment.fire_at(null, null, end, fragment.ammo.max_range, fragment.ammo.shell_speed, rand(0, 359))
 
 /*
- * Controls: the hardpoint button switches mode or lets go.
+ * Controls, on the hardpoint button.
  */
 
 /obj/item/mecha_parts/mecha_equipment/towing_winch/can_hud_toggle()
@@ -1007,15 +982,14 @@
 /obj/item/mecha_parts/mecha_equipment/towing_winch/get_hud_state_text()
 	return hooked ? "[uppertext(mode)] [line_length]" : uppertext(mode)
 
-/// With the hook on, how near the line is to its breaking strain.
+/// Strength left in the line at its current tension.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/get_hud_status_value()
 	if(!hooked)
 		return null
 	return 1 - clamp(last_tension / MECH_TOW_LINE_STRENGTH, 0, 1)
 
 /*
- * Working the winch from outside. Alt-click the exosuit next to it: its levers set the mode, and the hook
- * comes off for someone to walk over to whatever needs it, as far as the cable goes.
+ * Using the winch from outside, by alt-clicking the exosuit. The hook can be taken off and carried to a target.
  */
 
 /obj/vehicle/sealed/mecha/modular/proc/get_winch()
@@ -1027,12 +1001,12 @@
 		return ..()
 	INVOKE_ASYNC(winch, TYPE_PROC_REF(/obj/item/mecha_parts/mecha_equipment/towing_winch, work_by_hand), user)
 
-/// TRUE if `user` is outside the exosuit, next to it, and has hands for it.
+/// TRUE if `user` can use the winch from outside.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/can_work_by_hand(mob/living/user)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	return mech && ishuman(user) && !(user in mech.occupants) && !user.restrained() && user.modular_mech_can_reach(mech)
 
-/// Menu of what someone outside can do with the winch.
+/// Winch menu for someone outside.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/work_by_hand(mob/living/user)
 	var/list/choices = list()
 	if(hooked)
@@ -1059,7 +1033,7 @@
 			stow_hook()
 			return
 		if("release")
-			release("[user] works [mech]'s winch, and its towing hook lets go.")
+			release("[user] releases [mech]'s towing hook.")
 			return
 	set_mode(picked, user)
 	if(picked != MECH_TOW_MODE_WINCH)
@@ -1068,10 +1042,10 @@
 	if(!is_motor_running())
 		mech.balloon_alert(user, "no power!")
 		return
-	user.visible_message(span_notice("[user] sets [mech]'s winch going."), span_notice("You set the winch going."))
+	user.visible_message(span_notice("[user] starts [mech]'s winch."), span_notice("You start the winch."))
 	mech.log_message("Winch started from outside by [key_name(user)].", LOG_MECHA)
 
-/// Puts the hook in `user`'s hands, with the cable trailing back to the exosuit.
+/// Puts the hook in `user`'s hands.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/take_hook(mob/living/user)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(hooked || carrier || !mech)
@@ -1089,10 +1063,10 @@
 	RegisterSignals(user, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING), PROC_REF(check_carrier))
 	RegisterSignal(mech, COMSIG_MOVABLE_MOVED, PROC_REF(check_carrier))
 	playsound(mech, 'sound/weapons/cablecuff.ogg', 40, TRUE)
-	user.visible_message(span_notice("[user] unhooks the towing cable from [mech]."), span_notice("You take the towing hook. Click something next to you to fix it on, or [mech] to put it back."))
+	user.visible_message(span_notice("[user] unhooks the towing cable from [mech]."), span_notice("You take the towing hook. Click something adjacent to attach it, or [mech] to put it back."))
 	return TRUE
 
-/// Takes the hook back off whoever's carrying it and reels it in.
+/// Takes the hook back from its carrier.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/stow_hook()
 	if(!carrier)
 		return
@@ -1110,7 +1084,7 @@
 	if(!QDELETED(hook_item))
 		qdel(hook_item)
 
-/// The cable only goes so far.
+/// Stops the carrier walking past the end of the cable.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_carrier_pre_move(mob/living/source, atom/new_loc, direction)
 	SIGNAL_HANDLER
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
@@ -1121,7 +1095,7 @@
 		source.balloon_alert(source, "end of the cable!")
 	return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
-/// Either end got too far away some other way: the cable pulls the hook out of their hands.
+/// Takes the hook back if the carrier ended up too far away.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/check_carrier(datum/source)
 	SIGNAL_HANDLER
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
@@ -1132,17 +1106,15 @@
 	if(was_carrying)
 		to_chat(was_carrying, span_warning("The towing cable pulls the hook out of your hands!"))
 
-/// The hook, in someone's hands. Dropped, it reels back in.
+/// The hook while carried. Goes back to the winch when dropped.
 /obj/item/mech_towing_hook
 	name = "towing hook"
-	desc = "A heavy steel hook on the end of an exosuit's towing cable. Click something next to you to fix it on, or the exosuit to put it back. Let go of it and the winch reels it in."
+	desc = "The hook of an exosuit's towing cable. Click something adjacent to attach it, or the exosuit to put it back."
 	icon = 'icons/obj/items/fishing.dmi'
 	icon_state = "rescue_hook"
 	w_class = WEIGHT_CLASS_GIGANTIC
 	item_flags = DELONDROP|NOBLUDGEON
-	/// The winch this belongs to.
 	var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch
-	/// Busy fixing it onto something.
 	var/attaching = FALSE
 
 /obj/item/mech_towing_hook/Destroy()
@@ -1159,7 +1131,7 @@
 	. = ..()
 	qdel(src)
 
-/// Fixes the hook onto `target`, or puts it back if that's its own exosuit.
+/// Attaches the hook to `target`, or puts it back if that's its own exosuit.
 /obj/item/mech_towing_hook/proc/attach_to(atom/target, mob/living/user)
 	var/obj/vehicle/sealed/mecha/modular/mech = winch?.get_mech()
 	if(attaching || !mech)

@@ -11,13 +11,11 @@
  *
  * A toppled exosuit can't move or turn, and can only use its weapons. It can't get itself up:
  * someone outside has to lever it upright with a crowbar, or another exosuit pulls it up with a
- * clamp (much faster). The exception is a towing winch hooked onto something fixed (see
- * equipment/towing.dm).
+ * clamp (much faster). It can also winch itself upright (see equipment/towing.dm).
  *
  * Pilots: a locked cockpit keeps them in. Otherwise they might be fine, might fall out, or might
  * fall out and have the exosuit land on them. Getting out of an exosuit lying on its cockpit side
- * is a struggle: one attempt after another, each of which can fail. In water, a cockpit pinned
- * underneath floods as well (see modular_flooding.dm).
+ * takes repeated attempts that can fail. In water the cockpit also floods (see modular_flooding.dm).
  */
 
 /obj/vehicle/sealed/mecha/modular
@@ -30,7 +28,7 @@
 	var/facing_before_flip
 	/// Percent chance each attempt to squeeze out of a pinned cockpit works.
 	var/pinned_escape_chance = MECH_PINNED_ESCAPE_CHANCE
-	/// Everyone getting out of the toppled exosuit, each TRUE, or FALSE once they give up.
+	/// Mobs climbing out while toppled. Set to FALSE when they give up.
 	var/list/escaping
 
 /// Percent chance the exosuit stays upright when something tries to topple it.
@@ -234,8 +232,7 @@
 	if(loc != old_loc && isturf(loc))
 		check_step_topple(loc)
 
-// Trying to move gives up on squeezing out of a pinned cockpit, as it interrupts anything else.
-// Passengers can't steer, so this can't wait for vehicle_move().
+// Moving cancels climbing out. Passengers never reach vehicle_move(), so it's checked here.
 /obj/vehicle/sealed/mecha/modular/relaymove(mob/living/user, direction)
 	if(flipped && (user in escaping))
 		escaping[user] = FALSE
@@ -259,7 +256,7 @@
 		return FALSE
 	return ..()
 
-// Loading someone else in by dragging them needs a way in, too: an open hatch that isn't pinned.
+// Loading someone else in needs an open hatch that isn't pinned.
 /obj/vehicle/sealed/mecha/modular/MouseDrop_T(mob/living/passenger, mob/user)
 	if(ishuman(passenger) && passenger != user && (hatch_closed || cockpit_is_pinned()))
 		to_chat(user, span_warning("[src]'s [body?.hatch_descriptor || "hatch"] is [hatch_closed ? "closed" : "pinned against the ground"]."))
@@ -267,7 +264,7 @@
 	return ..()
 
 /obj/vehicle/sealed/mecha/modular/moved_inside(mob/living/newoccupant, is_passenger = FALSE)
-	if(is_passenger && (hatch_closed || cockpit_is_pinned())) // Shut while they were being loaded.
+	if(is_passenger && (hatch_closed || cockpit_is_pinned()))
 		return FALSE
 	return ..()
 
@@ -283,7 +280,7 @@
 	if(user in escaping)
 		return FALSE
 	LAZYSET(escaping, user, TRUE)
-	// Only the pilot has to stop using the exosuit to get out.
+	// Passengers climbing out don't stop the pilot from using the exosuit.
 	var/was_pilot = is_driver(user)
 	if(was_pilot)
 		is_currently_ejecting = TRUE
@@ -302,11 +299,11 @@
 	else if(flipped)
 		to_chat(user, span_notice("You stop trying to get out."))
 	else
-		to_chat(user, span_notice("[src] is lifted off its [body?.hatch_descriptor || "hatch"]: you can get out normally now."))
+		to_chat(user, span_notice("[src] is upright again. You can get out normally now."))
 
 /**
- * Tries to squeeze out of a pinned cockpit, over and over, until an attempt works, the pilot gives up
- * (by trying to move) or something stops them. Returns TRUE if they made it.
+ * Repeatedly tries to get out of a pinned cockpit until it works, the user moves or something stops them.
+ * Returns TRUE if they got out.
  */
 /obj/vehicle/sealed/mecha/modular/proc/struggle_out(mob/living/user)
 	to_chat(user, span_warning("The [body.hatch_descriptor] is pinned against the ground! You start trying to force it open and squeeze through the gap. Move to give up."))
@@ -314,14 +311,14 @@
 		if(prob(pinned_escape_chance))
 			return TRUE
 		to_chat(user, span_warning(pick(
-			"The [body.hatch_descriptor] gives a little, then slams shut again. You keep trying...",
-			"You get an arm through the gap, but can't fit the rest of you. You keep trying...",
+			"The [body.hatch_descriptor] opens a little, then slams shut. You keep trying...",
+			"You get an arm through the gap, but nothing else fits. You keep trying...",
 			"The [body.hatch_descriptor] won't budge under the weight of the exosuit. You keep trying...",
 		)))
 		playsound(src, 'sound/effects/metal_creaking.ogg', 30, TRUE)
 	return FALSE
 
-/// TRUE while it makes sense to go on struggling out of a pinned cockpit.
+/// TRUE while the user can keep trying.
 /obj/vehicle/sealed/mecha/modular/proc/can_struggle_out(mob/living/user)
 	return LAZYACCESS(escaping, user) && !hatch_locked && cockpit_is_pinned()
 

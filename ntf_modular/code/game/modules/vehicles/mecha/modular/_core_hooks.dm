@@ -17,7 +17,7 @@
 	var/mech_overlay_state
 	/// Icon holding the overlay states.
 	var/mech_overlay_icon = 'ntf_modular/icons/mecha/modular/mech_weapon_overlays.dmi'
-	/// Works on a toppled modular exosuit too, and in any direction (weapons only fire ahead).
+	/// Can be used while a modular exosuit is toppled, in any direction.
 	var/usable_while_down = FALSE
 	/// Hardpoint this is mounted on, when on a modular exosuit.
 	var/mounted_hardpoint
@@ -180,10 +180,10 @@
 		return
 	mech.head.apply_vision(src)
 
-/// Adds the sensors' vision to what `pilot` sees, on top of any night vision they're wearing.
+/// Adds the sensors' vision to `pilot`'s own.
 /obj/item/mech_part/sensors/proc/apply_vision(mob/living/pilot)
 	pilot.set_sight(pilot.sight | vision_flags)
-	// The lens: the edges of the view darken to a fifth of the picture's own brightness, in its tint.
+	// Darkens the edges to a fifth of the night vision colour.
 	var/atom/movable/screen/fullscreen/lens = pilot.overlay_fullscreen("modular_mech_lens", /atom/movable/screen/fullscreen/damage/brute/nvg/mech_lens, 4)
 	lens.color = list(0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, night_vision[1] / 500, night_vision[2] / 500, night_vision[3] / 500, 0)
 	if(has_static)
@@ -193,11 +193,11 @@
 	pilot.lighting_color_cutoffs = blend_cutoff_colors(pilot.lighting_color_cutoffs, night_vision)
 	pilot.sync_lighting_plane_cutoff()
 
-/// The rim of the sensors' lens while their night vision is on. Lower `alpha` for a fainter one.
+/// Dark rim around the view while sensor night vision is on.
 /atom/movable/screen/fullscreen/damage/brute/nvg/mech_lens
 	alpha = 190
 
-/// The static in basic sensors' night vision: fainter than the faintest goggles' (20).
+/// Static for basic sensors. Goggles start at 20.
 /atom/movable/screen/fullscreen/flash/noise/mech_static
 	alpha = 12
 
@@ -273,7 +273,6 @@
 		return
 	var/dir_to_target = get_dir(src, target)
 	if(!(mecha_flags & OMNIDIRECTIONAL_ATTACKS) && dir_to_target && !(dir_to_target & dir))//wrong direction
-		// Lying down it can't turn to face anything.
 		var/obj/item/mecha_parts/mecha_equipment/aimed = flipped && get_click_equipment(user, modifiers)
 		if(!aimed?.usable_while_down)
 			return
