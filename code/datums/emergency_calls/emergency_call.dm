@@ -130,6 +130,8 @@
 		to_chat(usr, span_warning("Something went wrong while adding you into the candidate list!"))
 
 /datum/emergency_call/proc/reset()
+	if(was_purchased && !purchase_refunded)
+		refund_purchase()
 	if(candidate_timer)
 		deltimer(candidate_timer)
 		candidate_timer = null
@@ -141,6 +143,14 @@
 	SSticker.mode.waiting_for_candidates = FALSE
 	SSticker.mode.on_distress_cooldown = FALSE
 	message_admins("Distress beacon: [name] has been reset.")
+
+/datum/emergency_call/proc/refund_purchase()
+	if(was_purchased && !purchase_refunded && purchasing_faction)
+		var/datum/money_account/fund = get_department_fund(purchasing_faction, purchase_fund_department)
+		if(fund)
+			deposit_to_account(fund, purchase_cost, "ERT REFUND", "Refund for failed ERT purchase: [name]", "COMMS")
+			message_admins("Distress beacon: [name] purchase of [purchase_cost]c refunded to [purchasing_faction] [purchase_fund_department].")
+		purchase_refunded = TRUE
 
 /datum/emergency_call/proc/activate(announce = TRUE)
 	if(!SSticker?.mode) //Something horribly wrong with the gamemode SSticker
@@ -194,6 +204,9 @@
 
 		if(announce)
 			priority_announce("The distress signal has not received a response, the launch tubes are now recalibrating.", "Distress Beacon")
+
+		if(was_purchased)
+			refund_purchase()
 
 		SSticker.mode.picked_call = null
 		SSticker.mode.on_distress_cooldown = TRUE
