@@ -283,10 +283,11 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 		var/datum/rnd_design/queued_design = registry.designs[id]
 		queued += queued_design ? capitalize(queued_design.name) : id
 	return list(
-		"name" = name,
+		"name" = rnd_plain_text(name),
+		"kind" = rnd_kind,
 		"anchored" = anchored,
-		"link_problem" = link_problem(),
-		"host" = linked_host ? linked_host.name : null,
+		"link_problem" = rnd_plain_text(link_problem()),
+		"host" = rnd_plain_text(linked_host?.name),
 		"available" = available,
 		"materials" = stored,
 		"stored" = total_stored(),

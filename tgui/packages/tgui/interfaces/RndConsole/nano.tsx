@@ -1,6 +1,6 @@
 import './eris.scss';
 
-import { ReactNode } from 'react';
+import { Fragment, ReactNode } from 'react';
 import { classes } from 'tgui-core/react';
 
 import { Window } from '../../layouts';
@@ -39,6 +39,41 @@ export const NanoLink = (props: {
       {!!icon && <div className={`uiIcon16 icon-${icon}`} />}
       {children}
     </div>
+  );
+};
+
+/**
+ * Game text with <b>, <i> or <br> in it (item descriptions). Only those become elements; anything else,
+ * other tags included, shows as text, so nothing in it can inject HTML.
+ */
+export const FormattedText = (props: { text?: string | null }) => {
+  let bold = false;
+  let italic = false;
+  return (
+    <>
+      {(props.text || '').split(/(<\/?[bi]>|<br ?\/?>)/i).map((part, index) => {
+        const tag = part.toLowerCase();
+        if (tag === '<b>' || tag === '</b>') {
+          bold = tag === '<b>';
+          return null;
+        }
+        if (tag === '<i>' || tag === '</i>') {
+          italic = tag === '<i>';
+          return null;
+        }
+        if (/^<br ?\/?>$/.test(tag)) {
+          return <br key={index} />;
+        }
+        let node: ReactNode = part;
+        if (italic) {
+          node = <i>{node}</i>;
+        }
+        if (bold) {
+          node = <b>{node}</b>;
+        }
+        return <Fragment key={index}>{node}</Fragment>;
+      })}
+    </>
   );
 };
 

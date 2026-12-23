@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { classes } from 'tgui-core/react';
 
-import { NanoLink } from './nano';
+import { FormattedText, NanoLink } from './nano';
+import { MachineKind } from './types';
 
 type Entry = {
   id: string;
@@ -16,6 +17,7 @@ type Entry = {
 
 export type LatheData = {
   name: string;
+  kind: MachineKind;
   anchored: boolean;
   link_problem: string | null;
   host: string | null;
@@ -288,6 +290,7 @@ const MenuHeader = (props: {
               <input
                 className="nanoInput"
                 autoFocus
+                maxLength={64}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 onKeyDown={(event) => {
@@ -351,24 +354,27 @@ const DesignRow = (props: {
             </NanoLink>
           )}
         </td>
-        <td style={{ textAlign: 'right' }}>
+        <td style={{ width: '185px', textAlign: 'right' }}>
           {Object.keys(entry.cost).map((material) => (
             <span
               key={material}
+              className="designCost"
               style={
                 (stored[material] || 0) >= entry.cost[material]
                   ? undefined
                   : { color: 'red' }
               }
             >
-              {round2(entry.cost[material] / units)} {material}{' '}
+              {round2(entry.cost[material] / units)} {material}
             </span>
           ))}
         </td>
       </tr>
       <tr>
         <td colSpan={3}>
-          <small>{entry.desc}</small>
+          <small>
+            <FormattedText text={entry.desc} />
+          </small>
         </td>
       </tr>
     </>

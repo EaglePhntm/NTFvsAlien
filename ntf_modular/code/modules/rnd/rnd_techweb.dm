@@ -62,8 +62,9 @@
 	points += amount
 	total_points_earned += amount
 
+/// Adds to the log the UIs show. `text` can hold names players typed.
 /datum/rnd_techweb/proc/log_event(text)
-	research_log.Insert(1, "[worldtime2text()]: [text]")
+	research_log.Insert(1, "[worldtime2text()]: [rnd_plain_text(text)]")
 	if(length(research_log) > 30)
 		research_log.Cut(31)
 
@@ -129,10 +130,11 @@
 
 /**
  * Scans something for every unfinished experiment it counts toward, and gives discovery points the
- * first time a kind of thing is scanned. Returns a list of what happened, as text.
+ * first time a kind of thing is scanned. Returns a list of what happened, as plain text: encode it for chat.
  */
 /datum/rnd_techweb/proc/scan_target(atom/target)
 	. = list()
+	var/target_name = rnd_plain_text(target.name)
 	var/datum/rnd_registry/registry = get_rnd_registry()
 	for(var/experiment_id in registry.experiments)
 		if(completed_experiments[experiment_id])
@@ -161,28 +163,29 @@
 		scanned_types[type_key] = TRUE
 		var/value = discovery_value(target)
 		add_points(value)
-		. += "New discovery: [target.name]. +[value] points."
+		. += "New discovery: [target_name]. +[value] points."
 	if(!length(.))
-		. += "Nothing new learned from [target.name]."
+		. += "Nothing new learned from [target_name]."
 
 /**
  * Takes an item apart for research: its points the first time its kind is deconstructed, and
  * insight toward this round's hidden techs if it's an artifact. Doesn't delete the item.
- * Returns what happened, as text.
+ * Returns what happened, as plain text: encode it for chat.
  */
 /datum/rnd_techweb/proc/deconstruct_item(obj/item/item)
 	. = list()
+	var/item_name = rnd_plain_text(item.name)
 	var/list/value = rnd_item_value(item)
 	if(!value)
-		. += "[item.name] has no research value."
+		. += "[item_name] has no research value."
 		return
 	var/type_key = "[item.type]"
 	if(!deconstructed_types[type_key])
 		deconstructed_types[type_key] = TRUE
 		add_points(value[1])
-		. += "New data from [item.name]: +[value[1]] points."
+		. += "New data from [item_name]: +[value[1]] points."
 	else
-		. += "Nothing new in [item.name]."
+		. += "Nothing new in [item_name]."
 	var/kind = value[2]
 	var/amount = value[3]
 	if(!kind || !amount)

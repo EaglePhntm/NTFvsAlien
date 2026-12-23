@@ -85,6 +85,13 @@
 		return default
 	return clamp(round(value), low, high)
 
+/**
+ * A name as plain text, for the UI. Names players typed (labels) are stored HTML-encoded, and the UI escapes
+ * text itself, so they'd show as "Bob&#39;s". Encode it again before putting it in chat.
+ */
+/proc/rnd_plain_text(text)
+	return istext(text) ? strip_improper(html_decode(text)) : null
+
 // --- Linking: consoles and servers are "hosts"; lathes link to one host within sight. ---
 
 /// TRUE for machines lathes can link to.
@@ -222,10 +229,10 @@
 /// A line about this machine for the console's dashboard and machine list.
 /obj/machinery/rnd/proc/link_summary()
 	return list(
-		"name" = name,
+		"name" = rnd_plain_text(name),
 		"ref" = REF(src),
 		"kind" = rnd_kind,
-		"problem" = link_problem(),
+		"problem" = rnd_plain_text(link_problem()),
 		"status" = status_text(),
 	)
 

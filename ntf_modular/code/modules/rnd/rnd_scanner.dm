@@ -44,7 +44,7 @@
 	if(busy)
 		return "working"
 	if(loaded)
-		return "holding [loaded.name]"
+		return "holding [rnd_plain_text(loaded.name)]"
 	return ..()
 
 /obj/machinery/rnd/scanner/RefreshParts()
@@ -153,6 +153,11 @@
 		if(user)
 			balloon_alert(user, problem || "nothing loaded")
 		return FALSE
+	// The UI greys the button out, but a client can send the action anyway: don't destroy worthless items for it.
+	if(destroy && !rnd_item_value(loaded))
+		if(user)
+			balloon_alert(user, "no research value")
+		return FALSE
 	busy = TRUE
 	update_appearance()
 	addtimer(CALLBACK(src, PROC_REF(finish_work), loaded, destroy, user), scan_time)
@@ -170,16 +175,23 @@
 	else
 		scan(item, user)
 
+/// The last results as HTML, one per line. They can hold names players typed.
+/obj/machinery/rnd/scanner/proc/results_for_chat()
+	var/list/lines = list()
+	for(var/line in last_results)
+		lines += html_encode(line)
+	return jointext(lines, "<br>")
+
 /// Scans something now, with no delay. Returns the results.
 /obj/machinery/rnd/scanner/proc/scan(atom/target, mob/user)
 	var/datum/rnd_techweb/web = get_techweb()
 	if(!web)
 		return list()
 	last_results = web.scan_target(target)
-	last_target_name = target.name
+	last_target_name = rnd_plain_text(target.name)
 	playsound(src, 'sound/machines/ping.ogg', 25, FALSE)
 	if(user)
-		to_chat(user, span_notice("<b>[src]: [target]</b><br>[jointext(last_results, "<br>")]"))
+		to_chat(user, span_notice("<b>[src]: [html_encode(last_target_name)]</b><br>[results_for_chat()]"))
 	SStgui.update_uis(src)
 	return last_results
 
@@ -190,7 +202,7 @@
 		return list()
 	var/obj/item/item = loaded
 	last_results = web.scan_target(item) + web.deconstruct_item(item)
-	last_target_name = item.name
+	last_target_name = rnd_plain_text(item.name)
 	if(user)
 		log_game("[key_name(user)] deconstructed [item] ([item.type]) for [faction] research at [AREACOORD(src)].")
 	loaded = null
@@ -198,7 +210,7 @@
 	flick("d_analyzer_la", src)
 	playsound(src, 'sound/machines/ping.ogg', 25, FALSE)
 	if(user)
-		to_chat(user, span_notice("<b>[src] took apart [last_target_name]:</b><br>[jointext(last_results, "<br>")]"))
+		to_chat(user, span_notice("<b>[src] took apart [html_encode(last_target_name)]:</b><br>[results_for_chat()]"))
 	update_appearance()
 	SStgui.update_uis(src)
 	return last_results
@@ -235,7 +247,7 @@
 	if(loaded)
 		var/list/value = rnd_item_value(loaded)
 		item_data = list(
-			"name" = loaded.name,
+			"name" = rnd_plain_text(loaded.name),
 			"points" = value ? value[1] : 0,
 			"new" = web ? !web.deconstructed_types["[loaded.type]"] : FALSE,
 			"artifact" = (value && value[2]) ? GLOB.rnd_artifact_kinds[value[2]] : null,

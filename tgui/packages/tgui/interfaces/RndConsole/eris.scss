@@ -8,19 +8,22 @@
   --color-text: #ffffff;
   --titlebar-background: #272727;
   --titlebar-text: #e9c183;
-  --titlebar-shadow-core: #161616;
-  --titlebar-shadow-color: #232323;
   --font-family: Verdana, Geneva, sans-serif;
 
-  .Layout__content {
+  // One background behind the whole window, title included, as on NanoUI's <body>.
+  .Window {
     background: #272727 var(--eris-background) 50% 0 repeat-x;
   }
 
+  .Layout__content {
+    background: none;
+  }
+
+  // NanoUI's title is bare text on that background: no bar, line or shadow.
   .TitleBar {
-    background:
-      var(--eris-title-fluff) no-repeat right 57px center,
-      #272727 var(--eris-header-pattern) 0 5% repeat;
-    box-shadow: 0px 6px 6px #232323;
+    background: var(--eris-title-fluff) no-repeat right 57px center;
+    border-bottom: 0;
+    box-shadow: none;
   }
 
   .TitleBar__title {
@@ -46,6 +49,13 @@
       background-position: 0 -48px;
     }
   }
+}
+
+// NanoUI's sizes leave out padding and borders. tgui's reset makes everything border-box, which cuts
+// the bottom off every link.
+.NanoUI,
+.NanoUI * {
+  box-sizing: content-box;
 }
 
 .NanoUI {
@@ -374,6 +384,13 @@
       transform: scale(0.75);
       transform-origin: 0 0;
     }
+  }
+
+  // One material's cost: wraps between materials, never inside one.
+  .designCost {
+    display: inline-block;
+    margin-left: 6px;
+    white-space: nowrap;
   }
 
   .nanoInput {

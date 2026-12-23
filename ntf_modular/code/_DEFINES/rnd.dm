@@ -1,4 +1,5 @@
-// Research and development: shared defines. This file sorts first in the folder, so the rest can use them.
+// Research and development: shared defines. Kept in _DEFINES so every module can use them: a list key whose
+// define comes later in the include order compiles without an error, as the define's own name.
 
 /// Machines that can print a design (a design can set several).
 #define RND_BUILD_PROTOLATHE (1<<0)

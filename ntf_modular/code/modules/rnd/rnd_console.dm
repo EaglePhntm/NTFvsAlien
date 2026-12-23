@@ -81,8 +81,8 @@
 	if(web)
 		for(var/obj/machinery/rnd/server/server AS in web.servers)
 			servers += list(list(
-				"name" = server.name,
-				"area" = get_area_name(server, TRUE),
+				"name" = rnd_plain_text(server.name),
+				"area" = rnd_plain_text(get_area_name(server, TRUE)),
 				"generating" = server.is_generating(),
 				"mains" = server.has_mains_power(),
 				"battery" = server.machine_max_charge ? round(100 * server.machine_current_charge / server.machine_max_charge) : 0,

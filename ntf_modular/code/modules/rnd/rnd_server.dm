@@ -159,7 +159,7 @@
 /obj/machinery/rnd/server/ui_data(mob/user)
 	var/datum/rnd_techweb/web = get_techweb()
 	return list(
-		"name" = name,
+		"name" = rnd_plain_text(name),
 		"faction" = faction,
 		"anchored" = anchored,
 		"research_enabled" = research_enabled,
@@ -178,7 +178,7 @@
 			"log" = web.research_log,
 		) : null,
 		"disk" = disk ? list(
-			"name" = disk.name,
+			"name" = rnd_plain_text(disk.name),
 			"nodes" = length(disk.stored_nodes),
 			"designs" = length(disk.stored_designs),
 			"source" = disk.source_faction,
