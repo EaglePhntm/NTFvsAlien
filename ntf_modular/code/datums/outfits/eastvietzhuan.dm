@@ -169,7 +169,7 @@
 		/obj/item/reagent_containers/food/snacks/soup/tomatosoup = 1,
 		/obj/item/reagent_containers/food/snacks/meatsteak = 1,
 		/obj/item/reagent_containers/food/snacks/meat/xeno = 1,
-		/obj/item/reagent_containers/food/snacks/pastries/xemeatpie = 1,
+		/obj/item/reagent_containers/food/snacks/sliceable/pastries/xemeatpie = 1,
 		/obj/item/reagent_containers/food/snacks/egg = 1,
 		/obj/item/tool/crowbar = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,

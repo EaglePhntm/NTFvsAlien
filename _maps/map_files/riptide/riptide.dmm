@@ -17316,7 +17316,7 @@
 "lYN" = (
 /obj/structure/table/black,
 /obj/effect/decal/cleanable/blood/writing,
-/obj/item/reagent_containers/food/snacks/pastries/applepie,
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/applepie
 /turf/open/floor/wood/fancy,
 /area/riptide/inside/luxurybar)
 "lYO" = (

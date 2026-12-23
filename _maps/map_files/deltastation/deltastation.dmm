@@ -64323,7 +64323,7 @@
 /obj/effect/turf_decal/tile/transparent/red,
 /obj/machinery/light/small,
 /obj/structure/table/wood,
-/obj/item/reagent_containers/food/snacks/pastries/applepie,
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/applepie
 /obj/item/paper/crumpled{
 	name = "note from mom"
 	},
@@ -67023,7 +67023,7 @@
 /turf/open/floor/iron,
 /area/deltastation/hallway/secondary/entry)
 "nKH" = (
-/obj/item/reagent_containers/food/snacks/pastries/applepie,
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/applepie
 /obj/structure/table,
 /turf/open/floor/iron/cafeteria,
 /area/deltastation/service/kitchen)

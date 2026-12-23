@@ -25,8 +25,7 @@
 	user.sexcon.perform_sex_action(user, 2, 0, TRUE)
 	if(user.sexcon.check_active_ejaculation())
 		user.visible_message(span_love("[user] cums into [target]'s ear!"))
-		to_chat(target, span_notice("I feel the magical potency of cum mending my ear and brain..."))
-		target.reagents.add_reagent(/datum/reagent/medicine/alkysine, 3, safety = TRUE) //guess cum heals your ear and brain
+		target.reagents.add_reagent(/datum/reagent/medicine/alkysine, 8, safety = TRUE) //guess cum heals your ear and brain
 		user.sexcon.cum_into(FALSE, target)
 		if(isxeno(user))
 			var/mob/living/carbon/xenomorph/X = user
@@ -44,11 +43,11 @@
 		if(ishuman(target))
 			if(flags & SEXPREF_ROUGH_SEX)
 				if(sc.force > SEX_FORCE_HIGH)
-					target.adjust_ear_damage(1)
+					target.adjust_ear_damage(0.2)
 				if(sc.force > SEX_FORCE_HIGH)
 					if(prob(15))
 						to_chat(user, span_warning("I feel something squish against my tip..."))
-			target.adjustBrainLoss(1)
+			target.adjustBrainLoss(0.2)
 	target.sexcon.handle_passive_ejaculation(user)
 
 /datum/sex_action/ear_sex/on_finish(mob/living/carbon/user, mob/living/carbon/target)
@@ -79,12 +78,12 @@
 
 /datum/sex_action/ear_sex/on_start(mob/living/carbon/user, mob/living/carbon/target)
 	target.visible_message(span_warning("[user] forces [target]'s cock into [user.p_their()] [user]'s ear!"))
-	playsound(user, pick(list('ntf_modular/sound/misc/mat/insert (1).ogg','ntf_modular/sound/misc/mat/insert (2).ogg')), 20, TRUE, 7, ignore_walls = FALSE)
+	playsound(user, pick(list('modular_ntf_nsfw/sound/misc/mat/insert (1).ogg','modular_ntf_nsfw/sound/misc/mat/insert (2).ogg')), 20, TRUE, 7, ignore_walls = FALSE)
 
 /datum/sex_action/ear_sex/on_perform(mob/living/carbon/user, mob/living/carbon/target)
 	if(target.sexcon.do_message_signature("[type]"))
 		target.visible_message(target.sexcon.spanify_force("[target] [target.sexcon.get_generic_force_adjective()] fucks [user]'s ear."))
-	playsound(user, 'ntf_modular/sound/misc/mat/segso.ogg', 50, TRUE, 5, ignore_walls = FALSE)
+	playsound(user, 'modular_ntf_nsfw/sound/misc/mat/segso.ogg', 50, TRUE, 5, ignore_walls = FALSE)
 
 	target.sexcon.perform_sex_action(target, 2, 0, TRUE)
 	if(target.sexcon.check_active_ejaculation())
