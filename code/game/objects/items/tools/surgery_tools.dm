@@ -213,7 +213,6 @@
 	force = 0
 	throwforce = 1
 	w_class = WEIGHT_CLASS_SMALL
-	var/usage_amount = 10
 
 /obj/item/tool/surgery/bonesetter/coe
 	name = "durasteel bone setter"
