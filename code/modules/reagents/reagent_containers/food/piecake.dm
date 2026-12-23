@@ -595,7 +595,7 @@
 	tastes = list("pie" = 1, "meat" = 1)
 	bitesize = 3
 
-/obj/item/reagent_containers/food/snacks/sliceable/pastries/meatpieslice
+/obj/item/reagent_containers/food/snacks/pastries/meatpieslice
 	name = "meat pie slice"
 	desc = "An old barber recipe, very delicious!"
 	icon_state = "meatpie_slice"

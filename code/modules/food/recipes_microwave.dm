@@ -304,7 +304,7 @@
 		/obj/item/reagent_containers/food/snacks/sliceable/flatdough,
 		/obj/item/reagent_containers/food/snacks/meat/xeno,
 	)
-	result = /obj/item/reagent_containers/food/snacks/pastries/xemeatpie
+	result = /obj/item/reagent_containers/food/snacks/sliceable/pastries/xemeatpie
 
 /datum/recipe/pie
 	reagents = list(/datum/reagent/consumable/sugar = 5)
@@ -320,7 +320,7 @@
 		/obj/item/reagent_containers/food/snacks/sliceable/flatdough,
 		/obj/item/reagent_containers/food/snacks/grown/cherries,
 	)
-	result = /obj/item/reagent_containers/food/snacks/pastries/cherrypie
+	result = /obj/item/reagent_containers/food/snacks/sliceable/pastries/cherrypie
 
 /datum/recipe/berryclafoutis
 	reagents = list(/datum/reagent/consumable/cream = 10)
@@ -843,7 +843,7 @@
 		/obj/item/reagent_containers/food/snacks/sliceable/flatdough,
 		/obj/item/reagent_containers/food/snacks/grown/apple,
 	)
-	result = /obj/item/reagent_containers/food/snacks/pastries/applepie
+	result = /obj/item/reagent_containers/food/snacks/sliceable/pastries/applepie
 
 /datum/recipe/applecake
 	reagents = list(/datum/reagent/consumable/milk = 5, /datum/reagent/consumable/sugar = 5)
