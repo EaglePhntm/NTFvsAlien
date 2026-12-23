@@ -486,11 +486,11 @@ const Loans = ({ act, data }: { act: ActionFn; data: CommData }) => (
         Repay {data.loanTerms?.principal_percent ?? 5}% of the original principal
         plus {data.loanTerms?.interest_percent ?? 2}% interest on the remaining
         balance every
-        in-game day, from the borrower&apos;s Command Fund to the lender&apos;s
-        Command Fund. One active loan per faction at a time.
+        in-game day, from the borrower&apos;s Command department fund to the
+        lender&apos;s Command department fund. One active loan per faction at a time.
       </Box>
       <LabeledList>
-        <LabeledList.Item label="Your Command Fund">
+        <LabeledList.Item label="Your Command department fund">
           ${data.commandBalance}
         </LabeledList.Item>
       </LabeledList>

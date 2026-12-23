@@ -119,7 +119,7 @@
 			"name" = GLOB.faction_to_acronym[other_faction] || other_faction,
 		))
 	data["loans"] = loan_ui_entries(faction)
-	var/datum/money_account/command_fund = GLOB.command_funds[faction]
+	var/datum/money_account/command_fund = get_department_fund(faction, "Command")
 	data["commandBalance"] = command_fund ? round(command_fund.money, 0.01) : 0
 	data["loanTerms"] = faction_loan_terms()
 
@@ -464,7 +464,7 @@
 			var/amount = round(text2num(params["amount"]), 0.01)
 			var/datum/faction_loan/loan = request_faction_loan(faction, target_faction, amount, user?.real_name)
 			if(!loan)
-				to_chat(user, span_warning("Loan request failed. Check the amount, active loans, and both factions' command funds."))
+				to_chat(user, span_warning("Loan request failed. Check the amount, active loans, and both factions' Command department funds."))
 			else
 				to_chat(user, span_info("Loan #[loan.id] requested from [target_faction]. Awaiting their approval."))
 			state = STATE_LOANS

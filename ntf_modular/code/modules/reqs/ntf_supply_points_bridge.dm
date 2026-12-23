@@ -19,13 +19,10 @@
 	if(!faction || (faction in GLOB.noncanon_factions))
 		return FALSE
 
-	var/cost = 0
-	for(var/i in O.pack)
-		var/datum/supply_packs/SP = i
-		cost += SP.cost
-
-	if(!can_afford_requisitions(faction, cost))
-		to_chat(user, span_warning("Insufficient requisitions funds."))
+	var/cost = supply_order_cost(O)
+	var/personal_mode = supply_personal_purchase_mode(user)
+	if(!personal_mode && !can_use_requisitions_budget(user))
+		to_chat(user, span_warning("Your ID lacks requisitions/command access to spend the requisitions budget."))
 		return TRUE
 
 	var/obj/docking_port/mobile/supply_shuttle = SSshuttle.getShuttle(SHUTTLE_SUPPLY)
@@ -44,13 +41,20 @@
 	if(length(SS.shoppinglist[O.faction]) >= supply_shuttle.return_number_of_turfs())
 		return TRUE
 
+	if(personal_mode)
+		if(!charge_supply_purchase(user, faction, cost, "Approved requisition order #[O.id]", "ASRS PERSONAL"))
+			return TRUE
+	else if(!can_afford_requisitions(faction, cost))
+		to_chat(user, span_warning("Insufficient requisitions funds."))
+		return TRUE
+
 	SS.requestlist -= "[O.id]"
 	SS.deniedrequests -= "[O.id]"
 	SS.approvedrequests["[O.id]"] = O
 	O.authorised_by = user.real_name
-	charge_supply_budget(faction, cost, "Approved requisition order #[O.id]", "ASRS")
-	SS.supply_points[faction] = round(get_requisitions_budget(faction), 0.01)
-	LAZYADDASSOCSIMPLE(SS.shoppinglist[O.faction], "[O.id]", O)
+	if(!personal_mode)
+		charge_supply_budget(faction, cost, "Approved requisition order #[O.id]", "ASRS")
+		SS.supply_points[faction] = round(get_requisitions_budget(faction), 0.01)
 
 	if(GLOB.directory[O.orderer])
 		to_chat(GLOB.directory[O.orderer], span_notice("Your request [O.id] has been approved!"))
@@ -70,14 +74,15 @@
 	if(!length(shopping_cart))
 		return TRUE
 
-	var/cost = 0
-	for(var/i in shopping_cart)
-		var/datum/supply_packs/SP = SS.supply_packs[i]
-		if(!SP)
-			continue
-		cost += SP.cost * shopping_cart[i]
-
-	if(!can_afford_requisitions(faction, cost))
+	var/cost = supply_cart_cost(shopping_cart, SS)
+	var/personal_mode = supply_personal_purchase_mode(user)
+	if(!personal_mode && !can_use_requisitions_budget(user))
+		to_chat(user, span_warning("Your ID lacks requisitions/command access to spend the requisitions budget. Enable personal purchase to buy with your own account."))
+		return TRUE
+	if(personal_mode)
+		if(!charge_supply_purchase(user, faction, cost, "ASRS purchase by [user.real_name]", "ASRS PERSONAL"))
+			return TRUE
+	else if(!can_afford_requisitions(faction, cost))
 		to_chat(user, span_warning("Insufficient requisitions funds."))
 		return TRUE
 
@@ -86,7 +91,8 @@
 		orders[i].authorised_by = user.real_name
 		LAZYADDASSOCSIMPLE(SS.shoppinglist[user.faction], "[orders[i].id]", orders[i])
 
-	charge_supply_budget(faction, cost, "ASRS purchase by [user.real_name]", "ASRS")
-	SS.supply_points[faction] = round(get_requisitions_budget(faction), 0.01)
+	if(!personal_mode)
+		charge_supply_budget(faction, cost, "ASRS purchase by [user.real_name]", "ASRS")
+		SS.supply_points[faction] = round(get_requisitions_budget(faction), 0.01)
 	shopping_cart.Cut()
 	return TRUE

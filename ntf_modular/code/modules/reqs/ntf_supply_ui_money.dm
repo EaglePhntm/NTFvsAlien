@@ -1,10 +1,16 @@
-// Modular ASRS UI hooks: show requisitions money and handle deposit/withdraw.
+// Modular ASRS UI hooks: show requisitions money, personal purchase toggle, and handle deposit/withdraw.
 // Hooked from core supply.dm through these uniquely named helpers.
 
 /proc/supply_ui_augment_data(datum/supply_ui/source, mob/living/user, list/data)
 	if(!source)
 		return
 	data["currentpoints"] = round(get_requisitions_budget(source.faction), 0.01)
+	data["personal_purchase"] = supply_personal_purchase_mode(user)
+	data["personal_purchase_tax"] = round(PERSONAL_PURCHASE_TAX * 100, 0.01)
+	data["cost_multiplier"] = REQUISITION_COST_MULTIPLIER
+	data["can_use_requisitions_budget"] = can_use_requisitions_budget(user)
+	var/datum/money_account/personal = supply_personal_account(user)
+	data["personal_balance"] = personal ? round(personal.money, 0.01) : 0
 
 /proc/supply_ui_handle_act(datum/supply_ui/source, action, list/params, datum/tgui/tgui_ui, datum/ui_state/state)
 	if(!source || !tgui_ui)
@@ -18,6 +24,12 @@
 
 	var/obj/item/card/id/id_card = H.get_idcard()
 	var/datum/money_account/personal = id_card ? get_account(id_card.associated_account_number) : null
+
+	if(action == "toggle_personal_purchase")
+		var/enabled = !supply_personal_purchase_mode(H)
+		set_supply_personal_purchase_mode(H, enabled)
+		to_chat(H, span_info(enabled ? "Personal purchase mode enabled: items are bought from your personal account with a [round(PERSONAL_PURCHASE_TAX * 100)]% tax to the [COMMAND_DEPARTMENT] department fund." : "Personal purchase mode disabled: purchases use the faction requisitions budget."))
+		return TRUE
 
 	if(action == "deposit_funds")
 		if(!personal)
@@ -38,7 +50,7 @@
 		if(!personal)
 			to_chat(tgui_ui.user, span_warning("No personal account found on your ID."))
 			return TRUE
-		if(!id_card || !(id_has_department_access(id_card, REQUISITIONS_FUND_KEY) || id_has_command_access(id_card)))
+		if(!can_use_requisitions_budget(H))
 			to_chat(tgui_ui.user, span_warning("Your ID lacks requisitions/command access for withdrawals."))
 			return TRUE
 		var/amount = round(text2num(params["amount"]), 0.01)
@@ -54,10 +66,24 @@
 
 	if(action == "cart" && params["mode"] == "addall")
 		var/datum/supply_packs/P = SSpoints.supply_packs[text2path(params["id"])]
-		if(!P || P.cost <= 0)
+		if(!P)
+			return FALSE
+		var/pack_cost = supply_pack_cost(P)
+		if(pack_cost <= 0)
 			return FALSE
 		if(P.faction_lock && !(faction in P.faction_lock))
 			to_chat(tgui_ui.user, span_warning("You cannot order this supply pack due to faction restrictions."))
+			return TRUE
+
+		var/personal_mode = supply_personal_purchase_mode(H)
+		var/available_funds = 0
+		if(personal_mode)
+			var/datum/money_account/account = supply_personal_account(H)
+			available_funds = account ? (account.money / (1 + PERSONAL_PURCHASE_TAX)) : 0
+		else if(can_use_requisitions_budget(H))
+			available_funds = get_requisitions_budget(faction)
+		else
+			to_chat(tgui_ui.user, span_warning("Enable personal purchase mode to buy items with your own account."))
 			return TRUE
 
 		var/list/shopping_cart = SSpoints.shopping_cart
@@ -66,10 +92,10 @@
 			var/datum/supply_packs/SP = SSpoints.supply_packs[i]
 			if(!SP)
 				continue
-			cart_cost += SP.cost * shopping_cart[i]
+			cart_cost += supply_pack_cost(SP) * shopping_cart[i]
 
-		var/excess_funds = get_requisitions_budget(faction) - cart_cost
-		var/number_to_buy = min(round(excess_funds / P.cost), 20)
+		var/excess_funds = available_funds - cart_cost
+		var/number_to_buy = min(round(excess_funds / pack_cost), 20)
 		if(number_to_buy <= 0)
 			return TRUE
 		if(shopping_cart[P.type])

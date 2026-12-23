@@ -6,8 +6,8 @@
 	var/owner_ckey
 	///currently occupied mob - if any
 	var/mob/living/carbon/current_mob
-	///Credits. You buy stuff with it
-	var/currency = 450
+	///Credits. Backed by the player's personal money account when available.
+	var/currency = 0
 	///List of job types based on faction
 	var/list/valid_jobs = list()
 	///Single list of unlocked perks for easy reference
@@ -24,6 +24,8 @@
 	var/selected_tab = TAB_LOADOUT
 	///Currently selected UI job tab
 	var/selected_job
+	///Whether this player's credits have been linked to their personal bank account
+	var/bank_linked = FALSE
 
 /datum/individual_stats/New(mob/living/carbon/new_mob, new_faction, new_currency)
 	. = ..()
@@ -31,7 +33,8 @@
 	owner_ckey = new_mob.ckey
 	current_mob = new_mob
 	faction = new_faction
-	currency += new_currency
+	give_funds(450, announce = FALSE) // inflated starting campaign credits
+	give_funds(new_currency, announce = FALSE)
 	for(var/datum/job/job_type AS in SSticker.mode.valid_job_types)
 		if(job_type::faction != faction)
 			continue
@@ -56,16 +59,56 @@
 	if(hvh_mode.wave_timer) //wave modes don't have missions to reset this, although this could be a flag
 		personal_statistics.reset_mission_stats()
 
-///Applies cash
-/datum/individual_stats/proc/give_funds(amount)
+///Inflat adjusted cost for campaign perks and loadouts, matching the requisition economy multiplier.
+/datum/individual_stats/proc/campaign_cost(amount)
+	return max(0, round(amount * requisition_cost_multiplier(), 0.01))
+
+///Personal money account backing these campaign credits, if the player is in a human mob.
+/datum/individual_stats/proc/personal_bank_account()
+	if(!ishuman(current_mob))
+		return null
+	var/mob/living/carbon/human/H = current_mob
+	var/datum/money_account/account = get_or_create_account(H)
+	if(!account)
+		return null
+	if(!bank_linked)
+		bank_linked = TRUE
+		// Carry over any credits earned while the player was a ghost or before linking.
+		if(currency > 0)
+			deposit_to_account(account, currency, "N-UI", "Campaign credit balance transfer", "N-UI")
+	currency = round(account.money, 0.01)
+	return account
+
+///Applies cash to the player's personal money account (with campaign credit inflation).
+/datum/individual_stats/proc/give_funds(amount, announce = TRUE)
+	amount = max(0, round(amount * requisition_cost_multiplier(), 0.01))
+	if(!amount)
+		return
+	// Link any previously earned credits before applying the new reward.
+	var/datum/money_account/account = personal_bank_account()
 	currency += amount
-	if(!current_mob)
+	if(account)
+		deposit_to_account(account, amount, "N-UI", "Campaign credit reward", "N-UI")
+		currency = round(account.money, 0.01)
+	if(!announce || !current_mob)
 		return
 	to_chat(current_mob, span_warning("(N-UI) Transaction: +[amount] credits."))
 	current_mob.playsound_local(current_mob, 'sound/effects/perk_unlock.ogg', 60)
 
-///uses some funtokens, returns the amount missing, if insufficient funds
+///Uses credits from the player's personal account, returns the amount missing if insufficient.
 /datum/individual_stats/proc/use_funds(amount)
+	amount = max(0, round(amount, 0.01))
+	if(!amount)
+		return 0
+	var/datum/money_account/account = personal_bank_account()
+	if(account)
+		if(account.money < amount)
+			currency = round(account.money, 0.01)
+			return amount - account.money
+		if(!withdraw_from_account(account, amount, "N-UI", "Campaign purchase", "N-UI"))
+			return amount
+		currency = round(account.money, 0.01)
+		return 0
 	if(amount > currency)
 		return amount - currency
 	currency -= amount
@@ -95,7 +138,7 @@
 				to_chat(user, span_warning("One or more prerequisites missing for this perk."))
 				return FALSE
 	if(!for_free)
-		if(use_funds(new_perk.unlock_cost))
+		if(use_funds(campaign_cost(new_perk.unlock_cost)))
 			to_chat(user, span_warning("Insufficient funds for this perk."))
 			return FALSE
 
@@ -121,7 +164,7 @@
 	var/datum/loadout_item/item = GLOB.campaign_loadout_item_type_list[item_type]
 	if(!istype(item))
 		return FALSE
-	var/insufficient_credits = use_funds(isnum(cost_override) ? cost_override : item.unlock_cost)
+	var/insufficient_credits = use_funds(campaign_cost(isnum(cost_override) ? cost_override : item.unlock_cost))
 	if(insufficient_credits)
 		to_chat(user, span_warning("Requires [insufficient_credits] more credits."))
 		return FALSE
@@ -186,7 +229,8 @@
 	var/list/data = list()
 	var/mob/living/living_user = user
 	data["current_job"] = istype(living_user) ? living_user.job.title : null
-	data["currency"] = currency
+	personal_bank_account()
+	data["currency"] = round(currency, 0.01)
 
 	if(selected_tab != TAB_LOADOUT)
 		return data
@@ -199,7 +243,7 @@
 
 	var/list/outfit_cost_list = list()
 	outfit_cost_list["job"] = selected_job
-	outfit_cost_list["outfit_cost"] = outfit.loadout_cost
+	outfit_cost_list["outfit_cost"] = campaign_cost(outfit.loadout_cost)
 	outfit_cost_data += list(outfit_cost_list)
 
 	for(var/slot in outfit.equipped_things)
@@ -213,8 +257,8 @@
 		current_loadout_item_data["slot"] = GLOB.inventory_slots_to_string["[loadout_item.item_slot]"]
 		current_loadout_item_data["type"] = loadout_item.type
 		current_loadout_item_data["desc"] = loadout_item.desc
-		current_loadout_item_data["purchase_cost"] = loadout_item.purchase_cost
-		current_loadout_item_data["unlock_cost"] = loadout_item.unlock_cost
+		current_loadout_item_data["purchase_cost"] = campaign_cost(loadout_item.purchase_cost)
+		current_loadout_item_data["unlock_cost"] = campaign_cost(loadout_item.unlock_cost)
 		current_loadout_item_data["valid_choice"] = loadout_item.item_checks(outfit)
 		current_loadout_item_data["icon"] = loadout_item.ui_icon
 		current_loadout_item_data["quantity"] = loadout_item.quantity
@@ -235,8 +279,8 @@
 			available_loadout_item_data["slot"] = GLOB.inventory_slots_to_string["[loadout_item.item_slot]"]
 			available_loadout_item_data["type"] = loadout_item.type
 			available_loadout_item_data["desc"] = loadout_item.desc
-			available_loadout_item_data["purchase_cost"] = loadout_item.purchase_cost
-			available_loadout_item_data["unlock_cost"] = loadout_item.unlock_cost
+			available_loadout_item_data["purchase_cost"] = campaign_cost(loadout_item.purchase_cost)
+			available_loadout_item_data["unlock_cost"] = campaign_cost(loadout_item.unlock_cost)
 			available_loadout_item_data["valid_choice"] = loadout_item.item_checks(outfit)
 			available_loadout_item_data["icon"] = loadout_item.ui_icon
 			available_loadout_item_data["quantity"] = loadout_item.quantity
@@ -252,8 +296,8 @@
 			purchasable_loadout_item_data["slot"] = GLOB.inventory_slots_to_string["[loadout_item.item_slot]"]
 			purchasable_loadout_item_data["type"] = loadout_item.type
 			purchasable_loadout_item_data["desc"] = loadout_item.desc
-			purchasable_loadout_item_data["purchase_cost"] = loadout_item.purchase_cost
-			purchasable_loadout_item_data["unlock_cost"] = loadout_item.unlock_cost
+			purchasable_loadout_item_data["purchase_cost"] = campaign_cost(loadout_item.purchase_cost)
+			purchasable_loadout_item_data["unlock_cost"] = campaign_cost(loadout_item.unlock_cost)
 			purchasable_loadout_item_data["valid_choice"] = loadout_item.item_checks(outfit)
 			purchasable_loadout_item_data["icon"] = loadout_item.ui_icon
 			purchasable_loadout_item_data["quantity"] = loadout_item.quantity
@@ -289,7 +333,7 @@
 			perk_data["type"] = perk.type
 			perk_data["desc"] = perk.desc
 			perk_data["requirements"] = perk.req_desc
-			perk_data["cost"] = perk.unlock_cost
+			perk_data["cost"] = campaign_cost(perk.unlock_cost)
 			perk_data["icon"] = perk.ui_icon
 			perk_data["currently_active"] = !!(perk in perks_by_job[job])
 			perks_data += list(perk_data)
@@ -386,7 +430,7 @@
 			if(!loadouts[job].check_full_loadout())
 				to_chat(user, span_warning("Invalid loadout."))
 				return
-			var/insufficient_credits = use_funds(loadouts[job].loadout_cost)
+			var/insufficient_credits = use_funds(campaign_cost(loadouts[job].loadout_cost))
 			if(insufficient_credits)
 				to_chat(user, span_warning("Requires [insufficient_credits] more credits."))
 				return

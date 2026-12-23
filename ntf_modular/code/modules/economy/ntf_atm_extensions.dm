@@ -3,14 +3,12 @@
 
 /obj/machinery/atm/proc/faction_select_options()
 	var/dat = ""
-	for(var/faction in GLOB.command_funds)
+	for(var/faction in GLOB.department_funds)
 		dat += "<option value='[faction]'>[faction]</option>"
 	return dat
 
-/obj/machinery/atm/proc/fund_select_options(include_command = TRUE)
+/obj/machinery/atm/proc/fund_select_options()
 	var/dat = ""
-	if(include_command)
-		dat += "<option value='[COMMAND_FUND_KEY]'>[COMMAND_FUND_KEY]</option>"
 	for(var/department in GLOB.department_names)
 		dat += "<option value='[department]'>[department]</option>"
 	return dat
@@ -31,7 +29,7 @@
 		return FALSE
 	if(istype(user) && user.faction && user.faction != faction)
 		return FALSE
-	if(fund_key == COMMAND_FUND_KEY)
+	if(fund_key == COMMAND_DEPARTMENT)
 		return id_has_command_access(id_card)
 	return id_has_department_access(id_card, fund_key)
 
@@ -58,7 +56,7 @@
 	dat += "<form name='fund_transfer' action='?src=[text_ref(src)]' method='get'>"
 	dat += "<input type='hidden' name='src' value='\ref[src]'><input type='hidden' name='choice' value='fund_transfer'>"
 	dat += "<div class='bank-row'><span class='bank-label'>Faction</span><select class='bank-select' name='faction'>[faction_select_options()]</select></div>"
-	dat += "<div class='bank-row'><span class='bank-label'>Fund</span><select class='bank-select' name='fund'>[fund_select_options(TRUE)]</select></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Fund</span><select class='bank-select' name='fund'>[fund_select_options()]</select></div>"
 	dat += "<div class='bank-row'><span class='bank-label'>Amount</span><input class='bank-input' type='text' name='funds_amount' value='' placeholder='0.00'></div>"
 	dat += "<div class='bank-row'><span class='bank-label'>Purpose</span><input class='bank-input' type='text' name='purpose' value='Funds transfer'></div>"
 	dat += "<div class='bank-row'><span class='bank-label'></span><input class='bank-btn bank-btn-good' type='submit' value='Transfer to fund'></div>"
@@ -74,7 +72,7 @@
 	dat += "<form name='fund_withdraw' action='?src=[text_ref(src)]' method='get'>"
 	dat += "<input type='hidden' name='src' value='\ref[src]'><input type='hidden' name='choice' value='fund_withdraw'>"
 	dat += "<div class='bank-row'><span class='bank-label'>Faction</span><select class='bank-select' name='faction'>[faction_select_options()]</select></div>"
-	dat += "<div class='bank-row'><span class='bank-label'>Fund</span><select class='bank-select' name='fund'>[fund_select_options(TRUE)]</select></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Fund</span><select class='bank-select' name='fund'>[fund_select_options()]</select></div>"
 	dat += "<div class='bank-row'><span class='bank-label'>Amount</span><input class='bank-input' type='text' name='funds_amount' value='' placeholder='0.00'></div>"
 	dat += "<div class='bank-row'><span class='bank-label'>Purpose</span><input class='bank-input' type='text' name='purpose' value='Department withdrawal'></div>"
 	dat += "<div class='bank-row'><span class='bank-label'></span><input class='bank-btn bank-btn-good' type='submit' value='Withdraw'></div>"
@@ -122,11 +120,7 @@
 	else if(!user_faction || user_faction != faction)
 		to_chat(user, "[icon2html(atm, user)][span_warning("You can only move your own faction's funds.")]")
 	else
-		var/datum/money_account/account
-		if(fund_key == COMMAND_FUND_KEY)
-			account = GLOB.command_funds[faction]
-		else
-			account = get_department_fund(faction, fund_key)
+		var/datum/money_account/account = get_department_fund(faction, fund_key)
 
 		if(choice == "fund_transfer")
 			if(transfer_between_accounts(atm.authenticated_account, account, amount, purpose, atm.machine_id))

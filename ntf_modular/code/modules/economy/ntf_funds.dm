@@ -1,4 +1,4 @@
-// Faction command funds, department funds, and automatic payroll.
+// Faction department funds and automatic payroll.
 // No funds are shared between factions.
 
 /proc/initialize_funds()
@@ -7,25 +7,16 @@
 		if(faction in GLOB.noncanon_factions)
 			continue
 
-		var/datum/money_account/command_fund = GLOB.command_funds[faction]
-		if(!command_fund)
-			command_fund = create_account("[faction] [COMMAND_FUND_KEY]", COMMAND_STARTING_FUNDS)
-			command_fund.security_level = 1
-			GLOB.command_funds[faction] = command_fund
-		register_faction_account(command_fund, faction, COMMAND_FUND_KEY)
-
 		var/list/datum/money_account/departments = GLOB.department_funds[faction]
 		if(!departments)
 			departments = list()
 			GLOB.department_funds[faction] = departments
 
 		for(var/department in GLOB.department_names)
-			if(department == "Command" || department == COMMAND_FUND_KEY)
-				departments[department] = command_fund
-				continue
 			var/datum/money_account/fund = departments[department]
 			if(!fund)
-				fund = create_account("[faction] [department] Fund", DEPARTMENT_STARTING_FUNDS)
+				var/start = department == COMMAND_DEPARTMENT ? COMMAND_STARTING_FUNDS : DEPARTMENT_STARTING_FUNDS
+				fund = create_account("[faction] [department] Fund", start)
 				fund.security_level = 1
 				departments[department] = fund
 			register_faction_account(fund, faction, department)
@@ -33,12 +24,9 @@
 	initialize_operational_budgets()
 
 
-/proc/get_command_fund(faction)
-	return GLOB.command_funds[faction]
-
 /proc/get_department_fund(faction, department)
-	if(!department || department == "Command" || department == COMMAND_FUND_KEY)
-		return get_command_fund(faction)
+	if(!department)
+		return null
 	var/list/datum/money_account/departments = GLOB.department_funds[faction]
 	if(!departments)
 		return null
@@ -143,7 +131,7 @@
 	if(!account || is_operational_budget_account(account))
 		return FALSE
 	var/faction = faction_of_account(account)
-	var/datum/money_account/treasury = get_command_fund(faction)
+	var/datum/money_account/treasury = get_department_fund(faction, COMMAND_DEPARTMENT)
 	if(!treasury || treasury == account)
 		return FALSE
 	amount = round(amount, 0.01)
@@ -195,10 +183,10 @@
 		set_department_head_role(roles, "/datum/job/terragov/medical/researcher", "Research")
 		set_department_head_role(roles, "/datum/job/terragov/requisitions/officer", "Requisitions")
 		set_department_head_role(roles, "/datum/job/som/requisitions/officer", "Requisitions")
-		set_department_head_role(roles, "/datum/job/terragov/command/staffofficer", "Command")
-		set_department_head_role(roles, "/datum/job/som/command/staffofficer", "Command")
-		set_department_head_role(roles, "/datum/job/icc/department_head", "Command")
-		set_department_head_role(roles, "/datum/job/clf/messiah", "Command")
+		set_department_head_role(roles, "/datum/job/terragov/command/staffofficer", COMMAND_DEPARTMENT)
+		set_department_head_role(roles, "/datum/job/som/command/staffofficer", COMMAND_DEPARTMENT)
+		set_department_head_role(roles, "/datum/job/icc/department_head", COMMAND_DEPARTMENT)
+		set_department_head_role(roles, "/datum/job/clf/messiah", COMMAND_DEPARTMENT)
 		set_department_head_role(roles, "/datum/job/clf/mo", "Medical")
 		set_department_head_role(roles, "/datum/job/som/command/chiefmp", "Security")
 		set_department_head_role(roles, "/datum/job/terragov/engineering/chief", "Requisitions")
@@ -308,7 +296,7 @@
 
 	// Command leadership and liaisons.
 	if(findtext(job_path, "/command/") || findtext(job_path, "/captain") || findtext(job_path, "/commander") || findtext(job_path, "/admiral") || findtext(job_path, "/executive") || findtext(job_path, "/fieldcommander") || findtext(job_path, "/staff_officer") || findtext(job_path, "/staffofficer") || findtext(job_path, "/liaison") || findtext(job_path, "corporate_liaison"))
-		return "Command"
+		return COMMAND_DEPARTMENT
 
 	// Medical
 	if(findtext(job_path, "/medical/") || findtext(job_path, "/medic") || findtext(job_path, "/corpsman") || findtext(job_path, "/researcher") || findtext(job_path, "chief_medical"))
@@ -410,7 +398,7 @@
 	var/department = department_for_job(J)
 	var/datum/money_account/source = get_department_fund(faction, department)
 	if(!source || source.money < wage)
-		source = get_command_fund(faction)
+		source = get_department_fund(faction, COMMAND_DEPARTMENT)
 	// No cross-faction/shared fallback. If the faction cannot pay, wage is not paid.
 	if(!source || source.money < wage)
 		return FALSE

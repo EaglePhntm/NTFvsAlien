@@ -40,6 +40,11 @@ export type ExportEntry = {
 export type CargoData = {
   is_xeno_only: BooleanLike;
   currentpoints: number;
+  personal_purchase?: BooleanLike;
+  personal_balance?: number;
+  personal_purchase_tax?: number;
+  cost_multiplier?: number;
+  can_use_requisitions_budget?: BooleanLike;
   requests: SupplyRequest[];
   deniedrequests: SupplyRequest[];
   approvedrequests: SupplyRequest[];

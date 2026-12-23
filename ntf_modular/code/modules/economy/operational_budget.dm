@@ -4,7 +4,10 @@
 /proc/is_liaison_job(datum/job/J)
 	if(!istype(J))
 		return FALSE
-	return findtext("[J.type]", "liaison")
+	if(findtext("[J.type]", "liaison") || findtext("[J.type]", "corporateliaison"))
+		return TRUE
+	var/title = lowertext("[J.title]")
+	return findtext(title, "liaison") || findtext(title, "operations officer")
 
 /proc/is_liaison_user(mob/user)
 	var/mob/living/carbon/human/H = user
@@ -136,14 +139,14 @@
 			paid_departments += payout
 
 	var/command_transfer = max(0, round(GLOB.operational_command_transfers[faction], 0.01))
-	var/datum/money_account/command_fund = get_command_fund(faction)
+	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
 	var/paid_command = 0
 	if(command_fund && command_transfer > 0 && budget.money > 0)
 		paid_command = min(command_transfer, budget.money)
-		if(!transfer_between_accounts(budget, command_fund, paid_command, "Scheduled operational transfer to [COMMAND_FUND_KEY]", "LIAISON"))
+		if(!transfer_between_accounts(budget, command_fund, paid_command, "Scheduled operational transfer to [COMMAND_DEPARTMENT] department fund", "LIAISON"))
 			paid_command = 0
 
-	announce_operational_budget_change(faction, "Operational budget review: gains [gains]c, spending [spends]c (recloning [reclones]c); budget [applied >= 0 ? "+" : ""][applied] to [round(budget.money, 0.01)]c. Distributed [paid_departments]c to departments and [paid_command]c to [COMMAND_FUND_KEY].")
+	announce_operational_budget_change(faction, "Operational budget review: gains [gains]c, spending [spends]c (recloning [reclones]c); budget [applied >= 0 ? "+" : ""][applied] to [round(budget.money, 0.01)]c. Distributed [paid_departments]c to departments and [paid_command]c to [COMMAND_DEPARTMENT].")
 	return TRUE
 
 /proc/set_operational_command_transfer(faction, amount, actor)
@@ -151,7 +154,7 @@
 		return FALSE
 	amount = max(0, min(round(amount, 0.01), OPERATIONAL_BUDGET_CAP))
 	GLOB.operational_command_transfers[faction] = amount
-	announce_operational_budget_change(faction, "[faction] per-cycle transfer to [COMMAND_FUND_KEY] set to [amount]c by [actor || "Liaison"].")
+	announce_operational_budget_change(faction, "[faction] per-cycle transfer to [COMMAND_DEPARTMENT] set to [amount]c by [actor || "Liaison"].")
 	return TRUE
 
 /proc/transfer_operational_budget(faction, datum/money_account/target, amount, reason, actor)
@@ -196,7 +199,7 @@
 	var/net = round(review_delta - baseline_out - command_transfer, 0.01)
 
 	var/text = "<div class='bank-muted'>Cycle projection (estimate): gains [gains]c, spending [spends]c, recloning [reclones]c, review adjustment [review_delta >= 0 ? "+" : ""][review_delta]c.</div>"
-	text += "<div class='bank-muted'>Automatic outflow per cycle: baseline [baseline_out]c + command transfer [command_transfer]c = [round(baseline_out + command_transfer, 0.01)]c. Net projected change: <span class='[net >= 0 ? "bank-ok" : "bank-warn"]'>[net >= 0 ? "+" : ""][net]c</span> per cycle.</div>"
+	text += "<div class='bank-muted'>Automatic outflow per cycle: baseline [baseline_out]c + [COMMAND_DEPARTMENT] transfer [command_transfer]c = [round(baseline_out + command_transfer, 0.01)]c. Net projected change: <span class='[net >= 0 ? "bank-ok" : "bank-warn"]'>[net >= 0 ? "+" : ""][net]c</span> per cycle.</div>"
 	text += "<div class='[net < 0 ? "bank-warn" : "bank-ok"]'>[fund_trend_text(budget.money, net, OPERATIONAL_BUDGET_CAP)]</div>"
 	return text
 
@@ -209,7 +212,7 @@
 	text += "Balance: [round(budget.money, 0.01)]c | Account #[budget.account_number], PIN [budget.remote_access_pin]<br>"
 	text += "Last cycle change: [ledger["last_delta"]]c<br>"
 	text += "This cycle: gains [round(ledger["gains"], 0.01)]c, requisitions/other spend [round(ledger["spends"], 0.01)]c, payroll [round(ledger["payroll"], 0.01)]c, recloning [round(ledger["reclones"], 0.01)]c<br>"
-	text += "Scheduled [COMMAND_FUND_KEY] transfer per cycle: [round(GLOB.operational_command_transfers[faction], 0.01)]c<br>"
+	text += "Scheduled [COMMAND_DEPARTMENT] transfer per cycle: [round(GLOB.operational_command_transfers[faction], 0.01)]c<br>"
 	text += "Baseline department payout per cycle: [OPERATIONAL_DEPARTMENT_PAYOUT]c per department<br>"
 	return text
 
@@ -226,8 +229,8 @@
 	var/obj/item/card/id/source_id = H.wear_id
 	var/list/id_access = istype(source_id) ? source_id.access : null
 	card.access = id_access ? id_access.Copy() : list()
-	card.registered_name = H.real_name
-	card.assignment = "[faction] Liaison"
+	card.registered_name = "[faction] Treasury"
+	card.assignment = "[faction] Liaison Budget"
 	card.rank = card.assignment
 	card.update_label()
 	card.name = "[faction] Operational Budget Card"

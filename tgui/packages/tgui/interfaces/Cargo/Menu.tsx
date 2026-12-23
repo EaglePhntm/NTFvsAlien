@@ -1,10 +1,19 @@
 import { Fragment, SetStateAction } from 'react';
-import { AnimatedNumber, Button, Section, Stack } from 'tgui-core/components';
+import {
+  AnimatedNumber,
+  Box,
+  Button,
+  Section,
+  Stack,
+} from 'tgui-core/components';
 import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
 import { category_icon, StaticMenus, useSupplyPacks } from './constants';
-import { getSupplyRequestCostFromTypepathMap } from './helpers';
+import {
+  getSupplyPurchaseTax,
+  getSupplyRequestCostFromTypepathMap,
+} from './helpers';
 import { CargoData } from './types';
 
 type MenuButtonProps = {
@@ -45,6 +54,10 @@ export const Menu = (props: MenuProps) => {
   const {
     requests,
     currentpoints,
+    personal_purchase,
+    personal_balance,
+    personal_purchase_tax,
+    can_use_requisitions_budget,
     shopping_list,
     elevator,
     elevator_dir,
@@ -64,14 +77,35 @@ export const Menu = (props: MenuProps) => {
     0,
   );
   const elev_status = elevator === 'Raised' || elevator === 'Lowered';
+  const tax = getSupplyPurchaseTax(data);
+  const displayedBalance = personal_purchase
+    ? personal_balance || 0
+    : currentpoints;
 
   const textcentermargin = 0.4;
 
   return (
     <Section height="100%" p="5px">
-      Budget: $<AnimatedNumber value={currentpoints} />
+      {personal_purchase ? 'Personal balance' : 'Requisitions budget'}: $
+      <AnimatedNumber value={displayedBalance} />
       <Button
         ml={1}
+        icon="user-tag"
+        color={personal_purchase ? 'good' : 'default'}
+        onClick={() => act('toggle_personal_purchase')}
+      >
+        Personal: {personal_purchase ? 'ON' : 'OFF'}
+      </Button>
+      {personal_purchase ? (
+        <Box color="average" fontSize="11px">
+          +{personal_purchase_tax || 20}% tax to Command department fund
+        </Box>
+      ) : !can_use_requisitions_budget ? (
+        <Box color="bad" fontSize="11px">
+          Requires requisitions/command access
+        </Box>
+      ) : null}
+      <Button
         icon="arrow-down"
         onClick={() =>
           act('deposit_funds', {
@@ -80,7 +114,7 @@ export const Menu = (props: MenuProps) => {
           })
         }
       >
-        Deposit
+        Req Deposit
       </Button>
       <Button
         icon="arrow-up"
@@ -91,7 +125,7 @@ export const Menu = (props: MenuProps) => {
           })
         }
       >
-        Withdraw
+        Req Withdraw
       </Button>
       <Stack fill vertical>
         {!readOnly && (
@@ -158,7 +192,7 @@ export const Menu = (props: MenuProps) => {
               <AnimatedNumber
                 value={
                   shopping_list
-                    ? getSupplyRequestCostFromTypepathMap(shopping_list)
+                    ? getSupplyRequestCostFromTypepathMap(shopping_list, tax)
                     : 0
                 }
               />

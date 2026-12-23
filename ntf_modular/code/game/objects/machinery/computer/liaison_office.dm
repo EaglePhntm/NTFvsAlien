@@ -18,7 +18,7 @@
 /datum/liaison_office_ui/New(new_owner)
 	owner = new_owner
 
-/datum/liaison_office_ui/proc/render(mob/user)
+/datum/liaison_office_ui/proc/render(mob/living/carbon/human/user)
 	var/faction = liaison_office_faction(user, owner)
 	if(!faction || !(faction in GLOB.operational_budgets))
 		to_chat(user, span_warning("Your faction has no operational budget."))
@@ -36,7 +36,7 @@
 	dat += "<div class='bank-row'><span class='bank-label'>Balance</span><span class='bank-balance'>[round(budget.money, 0.01)]c</span>"
 	dat += "<span class='bank-label'>Account</span><span>#[budget.account_number]</span><span class='bank-label'>PIN</span><span class='bank-accent'>[budget.remote_access_pin]</span></div>"
 	dat += "<div class='bank-row'><span class='bank-label'>Last cycle change</span><span class='[ledger["last_delta"] >= 0 ? "bank-ok" : "bank-warn"]'>[ledger["last_delta"] >= 0 ? "+" : ""][round(ledger["last_delta"], 0.01)]c</span>"
-	dat += "<span class='bank-label'>Cycle transfer to [COMMAND_FUND_KEY]</span><span>[round(GLOB.operational_command_transfers[faction], 0.01)]c</span></div>"
+	dat += "<span class='bank-label'>Cycle transfer to [COMMAND_DEPARTMENT] Fund</span><span>[round(GLOB.operational_command_transfers[faction], 0.01)]c</span></div>"
 	dat += "<div class='bank-muted'>This cycle so far: gains [round(ledger["gains"], 0.01)]c, spending [round(ledger["spends"], 0.01)]c, payroll [round(ledger["payroll"], 0.01)]c, recloning [round(ledger["reclones"], 0.01)]c. Baseline department payout: [OPERATIONAL_DEPARTMENT_PAYOUT]c per department/cycle.</div>"
 	dat += operational_budget_prediction(faction)
 	dat += "</div>"
@@ -44,26 +44,38 @@
 	dat += "<div class='bank-card'><h3>Cycle transfer</h3>"
 	dat += "<form name='liaison_transfer' action='?src=[text_ref(owner)]' method='get'>"
 	dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='liaison_action' value='set_transfer'>"
-	dat += "<div class='bank-row'><span class='bank-label'>Amount per cycle</span><input class='bank-input bank-input-sm' type='text' name='amount' value='[round(GLOB.operational_command_transfers[faction], 0.01)]c'>"
+	dat += "<div class='bank-row'><span class='bank-label'>Amount per cycle</span>$<input class='bank-input bank-input-sm' type='text' name='amount' value='[round(GLOB.operational_command_transfers[faction], 0.01)]'>"
 	dat += "<input class='bank-btn bank-btn-good' type='submit' value='Set transfer'></div>"
-	dat += "<div class='bank-muted'>This amount is moved from the operational budget to [COMMAND_FUND_KEY] after each wage-cycle review, if funds are available.</div>"
+	dat += "<div class='bank-muted'>This amount is moved from the operational budget to [COMMAND_DEPARTMENT] Fund after each wage-cycle review, if funds are available.</div>"
 	dat += "</form></div>"
 
-	dat += "<div class='bank-card'><h3>Allocate / pay bonus</h3>"
+	dat += "<div class='bank-card'><h3>Allocate / deposit / bonus</h3>"
 	dat += "<form name='liaison_allocate' action='?src=[text_ref(owner)]' method='get'>"
 	dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='liaison_action' value='allocate'>"
 	dat += "<div class='bank-row'><span class='bank-label'>Allocate to</span><select class='bank-select' name='target'>"
-	var/datum/money_account/command_fund = get_command_fund(faction)
-	if(command_fund)
-		dat += "<option value='[account_key(command_fund)]'>[COMMAND_FUND_KEY]</option>"
 	for(var/department in GLOB.department_names)
 		var/datum/money_account/fund = get_department_fund(faction, department)
 		if(fund)
 			dat += "<option value='[account_key(fund)]'>[department] Fund</option>"
 	dat += "</select>"
-	dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>c"
+	dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>"
 	dat += "<input class='bank-input' type='text' name='reason' value='Operational allocation'>"
-	dat += "<input class='bank-btn' type='submit' value='Transfer'></div></form>"
+	dat += "<input class='bank-btn' type='submit' value='Transfer out'></div></form>"
+
+	dat += "<form name='liaison_deposit' action='?src=[text_ref(owner)]' method='get'>"
+	dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='liaison_action' value='deposit'>"
+	dat += "<div class='bank-row'><span class='bank-label'>Deposit from</span><select class='bank-select' name='source'>"
+	var/datum/money_account/personal = user?.wear_id ? get_account(user.wear_id.associated_account_number) : null
+	if(istype(personal) && !is_operational_budget_account(personal))
+		dat += "<option value='[account_key(personal)]'>Personal account (#[personal.account_number])</option>"
+	for(var/department in GLOB.department_names)
+		var/datum/money_account/fund = get_department_fund(faction, department)
+		if(fund)
+			dat += "<option value='[account_key(fund)]'>[department] Fund</option>"
+	dat += "</select>"
+	dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>"
+	dat += "<input class='bank-input' type='text' name='reason' value='Operational budget deposit'>"
+	dat += "<input class='bank-btn bank-btn-good' type='submit' value='Deposit in'></div></form>"
 
 	dat += "<form name='liaison_bonus' action='?src=[text_ref(owner)]' method='get'>"
 	dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='liaison_action' value='bonus'>"
@@ -73,7 +85,7 @@
 			continue
 		dat += "<option value='[text_ref(H)]'>[html_encode(H.real_name)] ([job_display_name(H.job)])</option>"
 	dat += "</select>"
-	dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='500'>c"
+	dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='500'>"
 	dat += "<input class='bank-input' type='text' name='reason' value='Merit bonus'>"
 	dat += "<input class='bank-btn bank-btn-good' type='submit' value='Pay bonus'></div></form></div>"
 
@@ -88,14 +100,14 @@
 	var/start = max(1, total - 9)
 	for(var/i = start to total)
 		var/datum/transaction/T = budget.transaction_log[i]
-		dat += "<tr><td>[T.date]</td><td>[T.time]</td><td>[T.purpose]</td><td>[T.amount]c</td></tr>"
+		dat += "<tr><td>[T.date]</td><td>[T.time]</td><td>[T.purpose]</td><td>$[T.amount]</td></tr>"
 	dat += "</table></div></div>"
 
 	var/datum/browser/popup = new(user, "liaison_office", "<div align='center'>[faction] Liaison Office</div>", 980, 860)
 	popup.set_content(dat)
 	popup.open()
 
-/datum/liaison_office_ui/proc/handle_topic(mob/user, list/href_list)
+/datum/liaison_office_ui/proc/handle_topic(mob/living/carbon/human/user, list/href_list)
 	var/action = href_list["liaison_action"]
 	if(!action)
 		return FALSE
@@ -111,20 +123,34 @@
 		if("set_transfer")
 			if(!isnull(text2num(href_list["amount"])))
 				set_operational_command_transfer(faction, amount, actor)
-				to_chat(user, span_info("Wage-cycle [COMMAND_FUND_KEY] transfer set to [max(0, amount)]c."))
+				to_chat(user, span_info("Wage-cycle [COMMAND_DEPARTMENT] Fund transfer set to $[max(0, amount)]."))
 			else
 				to_chat(user, span_warning("Enter a valid transfer amount."))
 		if("allocate")
 			var/datum/money_account/target = get_account(text2num(url_decode(href_list["target"])))
 			var/reason = html_encode(trim(url_decode(href_list["reason"] || "Operational allocation")))
 			if(!target || faction_of_account(target) != faction || is_operational_budget_account(target))
-				to_chat(user, span_warning("Select one of your faction's department or command funds."))
+				to_chat(user, span_warning("Select one of your faction's department funds."))
 			else if(amount <= 0)
 				to_chat(user, span_warning("Enter a valid allocation amount."))
 			else if(transfer_operational_budget(faction, target, amount, reason || "Operational allocation", actor))
-				to_chat(user, span_info("Transferred [amount]c from the operational budget."))
+				to_chat(user, span_info("Transferred $[amount] from the operational budget."))
 			else
 				to_chat(user, span_warning("Transfer failed. Check the operational budget balance."))
+		if("deposit")
+			var/datum/money_account/source = get_account(text2num(url_decode(href_list["source"])))
+			var/reason = html_encode(trim(url_decode(href_list["reason"] || "Operational budget deposit")))
+			var/datum/money_account/budget = get_operational_budget(faction)
+			if(!budget || !source || source == budget || is_operational_budget_account(source))
+				to_chat(user, span_warning("Select a valid source account."))
+			else if(faction_of_account(source) != faction && source != (user?.wear_id ? get_account(user.wear_id.associated_account_number) : null))
+				to_chat(user, span_warning("You can only deposit from your personal account or your faction's funds."))
+			else if(amount <= 0)
+				to_chat(user, span_warning("Enter a valid deposit amount."))
+			else if(transfer_between_accounts(source, budget, amount, "[reason] (by [actor])", "LIAISON"))
+				to_chat(user, span_info("Deposited $[amount] into the operational budget."))
+			else
+				to_chat(user, span_warning("Deposit failed. Check the source account balance."))
 		if("bonus")
 			var/mob/living/carbon/human/recipient = locate(href_list["recipient"])
 			var/reason = html_encode(trim(url_decode(href_list["reason"] || "Merit bonus")))

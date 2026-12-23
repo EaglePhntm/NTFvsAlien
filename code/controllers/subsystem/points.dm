@@ -116,7 +116,7 @@ SUBSYSTEM_DEF(points)
 	var/cost = 0
 	for(var/i in O.pack)
 		var/datum/supply_packs/SP = i
-		cost += SP.cost
+		cost += supply_pack_cost(SP)
 	if(cost > supply_points[user.faction])
 		return
 	var/obj/docking_port/mobile/supply_shuttle = SSshuttle.getShuttle(SHUTTLE_SUPPLY)
@@ -205,7 +205,7 @@ SUBSYSTEM_DEF(points)
 	var/cost = 0
 	for(var/i in shopping_cart)
 		var/datum/supply_packs/SP = supply_packs[i]
-		cost += SP.cost * shopping_cart[i]
+		cost += supply_pack_cost(SP) * shopping_cart[i]
 	if(cost > supply_points[user.faction])
 		return
 	var/list/datum/supply_order/orders = process_cart(user, shopping_cart)

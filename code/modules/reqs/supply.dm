@@ -529,12 +529,13 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 						shopping_cart[P.type] = 1
 				if("addall")
 					var/mob/living/ui_user = ui.user
+					var/pack_cost = supply_pack_cost(P)
 					var/cart_cost = 0
 					for(var/i in shopping_cart)
 						var/datum/supply_packs/SP = SSpoints.supply_packs[i]
-						cart_cost += SP.cost * shopping_cart[SP.type]
+						cart_cost += supply_pack_cost(SP) * shopping_cart[SP.type]
 					var/excess_points = SSpoints.supply_points[ui_user.faction] - cart_cost
-					var/number_to_buy = min(round(excess_points / P.cost), 20) //hard cap at 20
+					var/number_to_buy = min(round(excess_points / pack_cost), 20) //hard cap at 20
 					if(P.faction_lock && !(ui.user.faction in P.faction_lock))
 						to_chat(ui.user, span_warning("You cannot order this supply pack due to faction restrictions."))
 						return

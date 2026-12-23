@@ -1,6 +1,6 @@
 // Inter-faction loans negotiated through the communications console.
-// Principal and interest are settled from the borrower's Command Fund to the lender's Command Fund
-// once per in-game day. Operational budgets are never touched by loan repayments.
+// Principal and interest are settled from the borrower's Command department fund to the lender's
+// Command department fund once per in-game day. Operational budgets are never touched by loan repayments.
 
 #define LOAN_STATUS_PENDING "pending"
 #define LOAN_STATUS_ACTIVE "active"
@@ -50,7 +50,7 @@
 		return FALSE
 	if(findtext(faction, "Hive"))
 		return FALSE
-	if(!GLOB.command_funds[faction])
+	if(!get_department_fund(faction, COMMAND_DEPARTMENT))
 		return FALSE
 	return TRUE
 
@@ -82,9 +82,9 @@
 		return null
 
 	initialize_funds()
-	// Both sides must have functional command funds; borrowers must also have room in their budget.
-	var/datum/money_account/borrower_fund = get_command_fund(borrower)
-	var/datum/money_account/lender_fund = get_command_fund(lender)
+	// Both sides must have functional Command department funds; borrowers must also have room in their budget.
+	var/datum/money_account/borrower_fund = get_department_fund(borrower, COMMAND_DEPARTMENT)
+	var/datum/money_account/lender_fund = get_department_fund(lender, COMMAND_DEPARTMENT)
 	if(!borrower_fund || !lender_fund || borrower_fund.suspended || lender_fund.suspended)
 		return null
 	if(lender_fund.money < amount)
@@ -98,7 +98,7 @@
 	GLOB.faction_loans[loan.id] = loan
 	// Reserve the lender's funds immediately so multiple pending requests cannot overdraw it.
 	lender_fund.money -= amount
-	log_transaction(lender_fund, "[borrower] [COMMAND_FUND_KEY]", "Loan [loan.id] reserved for [borrower]", -amount, "COMMS")
+	log_transaction(lender_fund, "[borrower] [COMMAND_DEPARTMENT] Fund", "Loan [loan.id] reserved for [borrower]", -amount, "COMMS")
 	faction_announce("[borrower] has requested a [amount]c loan from [lender]. Awaiting approval on the communications console.", "Loan Request", "Incoming loan request.", should_play_sound = TRUE, to_faction = lender)
 	faction_announce("[borrower] requested a [amount]c loan from [lender].", "Loan Request", "Loan request transmitted.", should_play_sound = TRUE, to_faction = borrower)
 	return loan
@@ -112,8 +112,8 @@
 		return FALSE
 
 	initialize_funds()
-	var/datum/money_account/borrower_fund = get_command_fund(loan.borrower)
-	var/datum/money_account/lender_fund = get_command_fund(loan.lender)
+	var/datum/money_account/borrower_fund = get_department_fund(loan.borrower, COMMAND_DEPARTMENT)
+	var/datum/money_account/lender_fund = get_department_fund(loan.lender, COMMAND_DEPARTMENT)
 	if(!borrower_fund || !lender_fund)
 		return FALSE
 	if(loan.borrower in GLOB.operational_budgets)
@@ -128,7 +128,7 @@
 	loan.status = LOAN_STATUS_ACTIVE
 	loan.decided_by = actor || "Command"
 	// The lender's funds were held at request time; record the disbursement to the borrower.
-	log_transaction(lender_fund, "[loan.borrower] [COMMAND_FUND_KEY]", "Loan #[loan.id] disbursed to [loan.borrower]", 0, "COMMS")
+	log_transaction(lender_fund, "[loan.borrower] [COMMAND_DEPARTMENT] Fund", "Loan #[loan.id] disbursed to [loan.borrower]", 0, "COMMS")
 	announce_loan_status(loan, "[loan.lender] accepted [loan.borrower]'s [loan.principal]c loan (ID #[loan.id]). Daily payment: [round(loan.principal * loan.principal_percent, 0.01)]c principal + interest.")
 	return TRUE
 
@@ -138,10 +138,10 @@
 
 	loan.status = LOAN_STATUS_DECLINED
 	loan.decided_by = actor || "Command"
-	var/datum/money_account/lender_fund = get_command_fund(loan.lender)
+	var/datum/money_account/lender_fund = get_department_fund(loan.lender, COMMAND_DEPARTMENT)
 	if(lender_fund)
 		lender_fund.money += loan.balance
-		log_transaction(lender_fund, "[loan.borrower] [COMMAND_FUND_KEY]", "Loan #[loan.id] declined; reserved funds returned", loan.balance, "COMMS")
+		log_transaction(lender_fund, "[loan.borrower] [COMMAND_DEPARTMENT] Fund", "Loan #[loan.id] declined; reserved funds returned", loan.balance, "COMMS")
 	announce_loan_status(loan, "[loan.lender] denied [loan.borrower]'s [loan.principal]c loan (ID #[loan.id]).")
 	return TRUE
 
@@ -157,8 +157,8 @@
 	for(var/datum/faction_loan/loan in GLOB.faction_loans)
 		if(loan.status != LOAN_STATUS_ACTIVE)
 			continue
-		var/datum/money_account/borrower_fund = get_command_fund(loan.borrower)
-		var/datum/money_account/lender_fund = get_command_fund(loan.lender)
+		var/datum/money_account/borrower_fund = get_department_fund(loan.borrower, COMMAND_DEPARTMENT)
+		var/datum/money_account/lender_fund = get_department_fund(loan.lender, COMMAND_DEPARTMENT)
 		if(!borrower_fund || !lender_fund)
 			continue
 

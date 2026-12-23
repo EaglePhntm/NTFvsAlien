@@ -1,16 +1,21 @@
 // NTF modular faction/department economy.
 // Each faction has isolated command/department funds; no cross-faction sharing.
 
-#define COMMAND_FUND_KEY "Command Fund"
+#define COMMAND_DEPARTMENT "Command"
 #define REQUISITIONS_FUND_KEY "Requisitions"
 #define OPERATIONAL_BUDGET_KEY "Operational Budget"
 
-#define COMMAND_STARTING_FUNDS 25000
-#define DEPARTMENT_STARTING_FUNDS 8000
-#define OPERATIONAL_BUDGET_START 50000
-#define OPERATIONAL_BUDGET_CAP 200000
-#define OPERATIONAL_DEPARTMENT_PAYOUT 200
-#define OPERATIONAL_COMMAND_TRANSFER_DEFAULT 1000
+// Requisition prices are inflated by this multiplier; faction budgets scale with it.
+#define REQUISITION_COST_MULTIPLIER 2
+// Tax on personal-account requisition purchases, deposited into the faction Command department fund.
+#define PERSONAL_PURCHASE_TAX 0.2
+
+#define COMMAND_STARTING_FUNDS (25000 * REQUISITION_COST_MULTIPLIER)
+#define DEPARTMENT_STARTING_FUNDS (8000 * REQUISITION_COST_MULTIPLIER)
+#define OPERATIONAL_BUDGET_START (50000 * REQUISITION_COST_MULTIPLIER)
+#define OPERATIONAL_BUDGET_CAP (200000 * REQUISITION_COST_MULTIPLIER)
+#define OPERATIONAL_DEPARTMENT_PAYOUT (200 * REQUISITION_COST_MULTIPLIER)
+#define OPERATIONAL_COMMAND_TRANSFER_DEFAULT (1000 * REQUISITION_COST_MULTIPLIER)
 #define OPERATIONAL_PROFIT_SHARE 0.5
 #define OPERATIONAL_RECLONE_WEIGHT 0.5
 #define LOAN_DAY_INTERVAL 1 DAYS
@@ -23,7 +28,6 @@
 #define FUND_TRANSFER 4
 #define FUND_WITHDRAW 5
 
-GLOBAL_LIST_EMPTY(command_funds)		// faction -> command funds money account
 GLOBAL_LIST_EMPTY(department_funds)		// faction -> list(department -> money account)
 GLOBAL_LIST_EMPTY(job_wages)			// job type -> wage override (0 revokes)
 GLOBAL_VAR_INIT(wages_enabled, TRUE)
@@ -32,7 +36,7 @@ GLOBAL_LIST_EMPTY(wage_faction_text_overrides)	// display-only text token -> rep
 GLOBAL_LIST_EMPTY(faction_account_ownership)	// account number (text) -> faction
 GLOBAL_LIST_EMPTY(faction_account_labels)		// account number (text) -> display label
 GLOBAL_LIST_EMPTY(operational_budgets)			// faction -> operational budget money account
-GLOBAL_LIST_EMPTY(operational_command_transfers)	// faction -> per-cycle transfer to command fund
+GLOBAL_LIST_EMPTY(operational_command_transfers)	// faction -> per-cycle transfer to Command department fund
 GLOBAL_LIST_EMPTY(operational_cycle_ledgers)	// faction -> cycle gains/spends/payroll/reclones/last_delta
 GLOBAL_LIST_EMPTY(faction_loans)			// unique id -> /datum/faction_loan
 GLOBAL_VAR_INIT(next_loan_id, 1)
@@ -53,7 +57,7 @@ GLOBAL_LIST_INIT(operational_liaison_roles, list(
 
 // Canonical departments per faction. No shared funds between factions.
 GLOBAL_LIST_INIT(department_names, list(
-	"Command",
+	COMMAND_DEPARTMENT,
 	"Medical",
 	"Research",
 	"Requisitions",

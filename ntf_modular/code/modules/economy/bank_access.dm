@@ -28,7 +28,7 @@
 	card.bank_label = label
 	card.recorded_pin = account.remote_access_pin
 	card.associated_account_number = account.account_number
-	if(department == COMMAND_FUND_KEY)
+	if(department == COMMAND_DEPARTMENT)
 		card.access = GLOB.command_access.Copy()
 	else
 		var/list/access_list = GLOB.department_access[department]
@@ -53,9 +53,6 @@
 /proc/faction_fund_credentials_text(faction)
 	initialize_funds()
 	var/list/lines = list()
-	var/datum/money_account/command_fund = get_command_fund(faction)
-	if(command_fund)
-		lines += "<b>[COMMAND_FUND_KEY]</b>: account #[command_fund.account_number], PIN [command_fund.remote_access_pin]"
 	for(var/department in GLOB.department_names)
 		var/datum/money_account/fund = get_department_fund(faction, department)
 		if(fund)
@@ -64,10 +61,6 @@
 
 /proc/collect_faction_accounts(faction)
 	var/list/accounts = list()
-	var/datum/money_account/command_fund = get_command_fund(faction)
-	if(command_fund)
-		accounts[account_key(command_fund)] = list(command_fund, COMMAND_FUND_KEY)
-
 	for(var/department in GLOB.department_names)
 		var/datum/money_account/fund = get_department_fund(faction, department)
 		if(fund)
@@ -110,6 +103,7 @@
 		register_faction_account(personal, faction, "Personal - [H.real_name]")
 
 	var/list/memory = list()
+	var/list/issued_funds = list()
 	var/department = department_head_department(J)
 	if(department)
 		var/datum/money_account/fund = get_department_fund(faction, department)
@@ -117,13 +111,14 @@
 			var/obj/item/card/id/fund/card = create_fund_card(faction, department, department, fund)
 			if(card)
 				give_bank_item(H, card)
+			issued_funds[department] = TRUE
 			memory += "<b>[department] fund bank card</b>: account #[fund.account_number], PIN [fund.remote_access_pin]"
 			memory += "The PIN recorded on the card is the one to use with EFTPOS and ATMs."
 
-	if(is_bank_command_job(J))
-		var/datum/money_account/command_fund = get_command_fund(faction)
+	if(is_bank_command_job(J) && !(COMMAND_DEPARTMENT in issued_funds))
+		var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
 		if(command_fund)
-			var/obj/item/card/id/fund/card = create_fund_card(faction, COMMAND_FUND_KEY, COMMAND_FUND_KEY, command_fund)
+			var/obj/item/card/id/fund/card = create_fund_card(faction, COMMAND_DEPARTMENT, COMMAND_DEPARTMENT, command_fund)
 			if(card)
 				give_bank_item(H, card)
 
@@ -143,7 +138,7 @@
 			if(budget_card)
 				give_bank_item(H, budget_card)
 			memory += "<b>[faction] [OPERATIONAL_BUDGET_KEY]</b>: account #[budget.account_number], PIN [budget.remote_access_pin]"
-			memory += "Use the liaison office terminal to manage the operational budget, wage-cycle transfers, and bonuses."
+			memory += "Use the liaison office terminal to manage the operational budget, wage-cycle transfers, bonuses, and deposits back into the budget."
 
 	if(length(memory) && mind)
 		mind.store_memory(memory.Join("<br>"))

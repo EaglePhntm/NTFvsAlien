@@ -13,7 +13,10 @@ import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
 import { category_icon, useSupplyPacks } from './constants';
-import { getSupplyRequestCostFromTypepathMap } from './helpers';
+import {
+  getSupplyPurchaseTax,
+  getSupplyRequestCostFromTypepathMap,
+} from './helpers';
 import { Pack } from './Pack';
 import { CargoData } from './types';
 
@@ -51,11 +54,20 @@ type CategoryProps = {
 export const Category = (props: CategoryProps) => {
   const { act, data } = useBackend<CargoData>();
 
-  const { shopping_list, currentpoints } = data;
+  const {
+    shopping_list,
+    currentpoints,
+    personal_purchase,
+    personal_balance,
+    can_use_requisitions_budget,
+  } = data;
+  const tax = getSupplyPurchaseTax(data);
   const shopping_list_cost = shopping_list
-    ? getSupplyRequestCostFromTypepathMap(shopping_list)
+    ? getSupplyRequestCostFromTypepathMap(shopping_list, tax)
     : 0;
-  const spare_points = currentpoints - shopping_list_cost;
+  const available = personal_purchase ? personal_balance || 0 : currentpoints;
+  const spare_points = available - shopping_list_cost;
+  const can_order = !!(personal_purchase || can_use_requisitions_budget);
   const supplypacks = useSupplyPacks();
   if (!supplypacks) return;
   const { selectedPackCat, should_filter, selectedMenu } = props;
@@ -111,10 +123,15 @@ export const Category = (props: CategoryProps) => {
                     <Box width="25px" inline textAlign="center">
                       {!!count && <AnimatedNumber value={count} />}
                     </Box>
-                    <CategoryButton icon="forward" id={entry} mode="addone" />
+                    <CategoryButton
+                      icon="forward"
+                      disabled={!can_order}
+                      id={entry}
+                      mode="addone"
+                    />
                     <CategoryButton
                       icon="fast-forward"
-                      disabled={cost > spare_points}
+                      disabled={!can_order || cost * (1 + tax) > spare_points}
                       id={entry}
                       mode="addall"
                     />

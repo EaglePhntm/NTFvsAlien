@@ -27,6 +27,12 @@
 /datum/wage_console_ui/New(new_owner)
 	owner = new_owner
 
+/proc/wage_console_inserted_id(obj/machinery/owner)
+	var/obj/machinery/computer/faction_wages/console = owner
+	if(!istype(console))
+		return null
+	return console.inserted_card
+
 /datum/wage_console_ui/proc/render(mob/user)
 	var/faction = wage_console_faction(user, owner)
 	if(!faction)
@@ -45,6 +51,12 @@
 	dat += "<div class='bank-header'><h2>Automatic Wage Configuration - [label]</h2>"
 	dat += "<div class='bank-sub'>Only your faction's roles in the current gamemode are shown. Faction funds remain separate.</div></div>"
 
+	var/obj/item/card/id/inserted = wage_console_inserted_id(owner)
+	dat += "<div class='bank-card'><h3>ID card</h3><div class='bank-row'><span class='bank-label'>Inserted card</span><span>[inserted ? (inserted.registered_name || inserted.name) : "None"]</span>"
+	if(inserted)
+		dat += "<a class='bank-btn bank-btn-bad' href='byond://?src=[text_ref(owner)];wage_action=eject'>Eject</a>"
+	dat += "</div></div>"
+
 	dat += "<div class='bank-card'><h3>Payroll controls</h3>"
 	dat += "<div class='bank-row'><span class='bank-label'>Payroll status</span><span class='bank-pill [status_class]'>[enabled ? "ENABLED" : "DISABLED"]</span></div>"
 	dat += "<div class='bank-row'><span class='bank-label'>Projected payroll / cycle</span><span class='bank-balance'>$[cycle_total]</span><span class='bank-muted'>(current live staffed roles)</span></div>"
@@ -62,10 +74,7 @@
 		var/burn = round(department_totals[department] || 0, 0.01)
 		var/balance = fund ? round(fund.money, 0.01) : 0
 		dat += "<tr><td>[department]</td><td>$[burn]</td><td>$[balance]</td><td>[fund_runway_text(balance, burn)]</td></tr>"
-	var/datum/money_account/command_fund = get_command_fund(faction)
-	var/command_balance = command_fund ? round(command_fund.money, 0.01) : 0
-	dat += "<tr><td>[COMMAND_FUND_KEY] (fallback)</td><td>-</td><td>$[command_balance]</td><td class='bank-muted'>Used only when a department fund cannot cover a wage.</td></tr>"
-	dat += "</table></div>"
+	dat += "</table><div class='bank-muted'>Command jobs are paid from the [COMMAND_DEPARTMENT] department fund; no separate command account exists.</div></div>"
 
 	dat += "<div class='bank-card'><h3>Role wages</h3>"
 	dat += "<form name='wages' action='?src=[text_ref(owner)]' method='get'>"
@@ -93,6 +102,14 @@
 	var/action = href_list["wage_action"]
 	if(!action)
 		return FALSE
+	if(action == "eject")
+		var/obj/machinery/computer/faction_wages/console = owner
+		if(!isliving(user) || user.incapacitated() || !Adjacent(user))
+			to_chat(user, span_warning("You must stand next to the terminal to eject a card."))
+			return TRUE
+		if(console)
+			console.eject_id(user)
+		return TRUE
 	if(!owner.allowed(user))
 		to_chat(user, span_warning("Access denied."))
 		return TRUE
@@ -143,6 +160,7 @@
 	req_one_access = list(ACCESS_MARINE_BRIDGE, ACCESS_MARINE_CAPTAIN, ACCESS_MARINE_COMMANDER, ACCESS_SOM_COMMAND, ACCESS_SOM_ADMIRAL, ACCESS_NT_CORPORATE)
 	circuit = /obj/item/circuitboard/computer/faction_wages
 	var/datum/wage_console_ui/wage_ui
+	var/obj/item/card/id/inserted_card
 
 /obj/item/circuitboard/computer/faction_wages
 	name = "Circuit board (Faction Wage Console)"
@@ -153,9 +171,46 @@
 	wage_ui = new(src)
 
 /obj/machinery/computer/faction_wages/Destroy()
+	if(inserted_card)
+		inserted_card.forceMove(drop_location())
+		inserted_card = null
 	qdel(wage_ui)
 	wage_ui = null
 	return ..()
+
+/obj/machinery/computer/faction_wages/attackby(obj/item/I, mob/user, params)
+	if(isidcard(I))
+		var/obj/item/card/id/id = I
+		if(inserted_card)
+			to_chat(user, span_warning("There is already a card in the slot."))
+			return
+		if(!user.transferItemToLoc(id, src))
+			return
+		inserted_card = id
+		to_chat(user, span_info("You insert [id] into [src]."))
+		interact(user)
+		return
+	return ..()
+
+/obj/machinery/computer/faction_wages/proc/eject_id(mob/user)
+	if(!inserted_card)
+		return FALSE
+	inserted_card.forceMove(drop_location())
+	if(user && !issilicon(user) && Adjacent(user))
+		user.put_in_hands(inserted_card)
+	to_chat(user, span_info("You remove [inserted_card] from [src]."))
+	inserted_card = null
+	interact(user)
+	return TRUE
+
+/obj/machinery/computer/faction_wages/verb/eject_card()
+	set category = "IC.Object"
+	set name = "Eject ID Card"
+	set src in oview(1)
+
+	if(usr.incapacitated() || !isliving(usr))
+		return
+	eject_id(usr)
 
 /obj/machinery/computer/faction_wages/interact(mob/user)
 	if(machine_stat & (BROKEN|DISABLED|NOPOWER))

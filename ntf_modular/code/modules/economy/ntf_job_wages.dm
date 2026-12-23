@@ -41,7 +41,7 @@
 
 		// Department tuning
 		switch(department_for_job(J))
-			if("Command")
+			if(COMMAND_DEPARTMENT)
 				wage = max(wage, 900)
 			if("Medical")
 				wage = max(wage, 660)

@@ -16,6 +16,7 @@ import {
   getSupplyRequestCost,
   getSupplyRequestCostFromTypepathMap,
 } from './helpers';
+import { getSupplyPurchaseTax } from './helpers';
 import { Pack } from './Pack';
 import { CargoData, SupplyRequest } from './types';
 
@@ -53,7 +54,10 @@ type OrderListProps = {
 
 export const OrderList = (props: OrderListProps) => {
   const { act, data } = useBackend<CargoData>();
-  const { currentpoints } = data;
+  const tax = getSupplyPurchaseTax(data);
+  const available = data.personal_purchase
+    ? data.personal_balance || 0
+    : data.currentpoints;
   const { type, buttons, readOnly, selectedMenu } = props;
   if (!type) return;
 
@@ -61,7 +65,7 @@ export const OrderList = (props: OrderListProps) => {
     <Section title={selectedMenu} buttons={buttons}>
       {type.map((request) => {
         const { id, orderer_rank, orderer, authed_by, reason, packs } = request;
-        const cost = getSupplyRequestCost(request);
+        const cost = getSupplyRequestCost(request, tax);
         const rank = orderer_rank || '';
 
         return (
@@ -75,7 +79,7 @@ export const OrderList = (props: OrderListProps) => {
                     <Button
                       onClick={() => act('approve', { id: id })}
                       icon="check"
-                      color={currentpoints > cost ? 'green' : 'red'}
+                      color={available > cost ? 'green' : 'red'}
                     >
                       Approve
                     </Button>
@@ -119,8 +123,12 @@ type RequestsProps = {
 export const Requests = (props: RequestsProps) => {
   const { act, data } = useBackend<CargoData>();
   const { readOnly, selectedMenu } = props;
-  const { currentpoints, requests } = data;
-  const totalrequestscosts = getSupplyRequestCost(requests);
+  const tax = getSupplyPurchaseTax(data);
+  const available = data.personal_purchase
+    ? data.personal_balance || 0
+    : data.currentpoints;
+  const { requests } = data;
+  const totalrequestscosts = getSupplyRequestCost(requests, tax);
 
   return (
     <OrderList
@@ -132,7 +140,7 @@ export const Requests = (props: RequestsProps) => {
           <>
             <Button
               icon="check-double"
-              color={currentpoints > totalrequestscosts ? 'good' : 'bad'}
+              color={available > totalrequestscosts ? 'good' : 'bad'}
               onClick={() => act('approveall')}
             >
               Approve All
@@ -156,12 +164,16 @@ type ShoppingCartProps = {
 export const ShoppingCart = (props: ShoppingCartProps) => {
   const { act, data } = useBackend<CargoData>();
 
-  const { shopping_list, currentpoints } = data;
+  const { shopping_list } = data;
   const { readOnly, selectedMenu, setSelectedMenu } = props;
   const shopping_list_array = Object.keys(shopping_list || {});
   const [reason, setReason] = useState('');
+  const tax = getSupplyPurchaseTax(data);
+  const available = data.personal_purchase
+    ? data.personal_balance || 0
+    : data.currentpoints;
   const shopping_list_cost = shopping_list
-    ? getSupplyRequestCostFromTypepathMap(shopping_list)
+    ? getSupplyRequestCostFromTypepathMap(shopping_list, tax)
     : 0;
 
   return (
@@ -170,7 +182,7 @@ export const ShoppingCart = (props: ShoppingCartProps) => {
         <Button
           p="5px"
           icon="dollar-sign"
-          color={shopping_list_cost > currentpoints ? 'bad' : 'good'}
+          color={shopping_list_cost > available ? 'bad' : 'good'}
           disabled={(readOnly && !reason) || !shopping_list}
           onClick={() => {
             act(readOnly ? 'submitrequest' : 'buycart', {

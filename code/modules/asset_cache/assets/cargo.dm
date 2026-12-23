@@ -17,7 +17,7 @@
 		var/list/pack_data = list()
 		pack_data["name"] = pack.name
 		pack_data["notes"] = pack.notes
-		pack_data["cost"] = pack.cost
+		pack_data["cost"] = supply_pack_cost(pack)
 		pack_data["group"] = pack.group
 		pack_data["container_name"] = initial(pack.containertype.name)
 		pack_data["available_against_xeno_only"] = pack.available_against_xeno_only

@@ -565,8 +565,8 @@ Make the CM proud!"}
 /datum/job/icc/department_head/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"Your job is to ensure the colony usually you will be assigned to a department in colony or for CM itself, by a CM commander, \
-	but if there isn't enough administrators you may need to oversee the entire colony departments..."}
+	. += {"Your job is to ensure the colony is working properly, usually you will be assigned to a department in colony or for CM itself, by a CM commander or self-picking, \
+	but if there isn't enough heads you may need to oversee the entire colony departments..."}
 
 /datum/job/icc/department_head/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()

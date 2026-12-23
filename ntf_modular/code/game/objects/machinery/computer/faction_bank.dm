@@ -28,7 +28,7 @@
 
 	var/dat = bank_ui_style()
 	dat += "<div class='bank-header'><h2>Faction Bank Control - [faction]</h2>"
-	dat += "<div class='bank-sub'>Only [faction] accounts are shown. Suspended accounts cannot be used at ATMs or EFTPOS. Fines transfer to the faction [COMMAND_FUND_KEY].</div></div>"
+	dat += "<div class='bank-sub'>Only [faction] accounts are shown. Suspended accounts cannot be used at ATMs or EFTPOS. Fines transfer to the faction [COMMAND_DEPARTMENT] department fund.</div></div>"
 
 	for(var/key in accounts)
 		var/list/info = accounts[key]
@@ -57,7 +57,7 @@
 		dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='[account.suspended ? "activate" : "suspend"]'><input type='hidden' name='target' value='[key]'>"
 		dat += "<input class='bank-btn [account.suspended ? "bank-btn-good" : "bank-btn-bad"]' type='submit' value='[account.suspended ? "Reactivate" : "Secure account"]'>"
 		dat += "</form>"
-		if(label == COMMAND_FUND_KEY || (label in GLOB.department_names))
+		if(label in GLOB.department_names)
 			dat += "<form name='bank_reissue' action='?src=[text_ref(owner)]' method='get'>"
 			dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='reissue'><input type='hidden' name='target' value='[key]'>"
 			dat += "<input class='bank-btn' type='submit' value='Rotate PIN and reissue card'>"
@@ -89,6 +89,16 @@
 	var/action = href_list["bank_action"]
 	if(!action)
 		return FALSE
+
+	if(action == "eject")
+		var/obj/machinery/computer/faction_bank/console = owner
+		if(!isliving(user) || user.incapacitated() || !Adjacent(user))
+			to_chat(user, span_warning("You must stand next to the terminal to eject a card."))
+			return TRUE
+		if(console)
+			console.eject_id(user)
+		return TRUE
+
 	if(!owner.allowed(user) && !is_faction_command_user(user))
 		to_chat(user, span_warning("Access denied."))
 		return TRUE
@@ -115,9 +125,9 @@
 			return TRUE
 
 		var/start = max(0, round(text2num(href_list["starting_amount"]), 0.01))
-		var/datum/money_account/command_fund = get_command_fund(faction)
+		var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
 		if(!command_fund || command_fund.money < start)
-			to_chat(user, span_warning("Insufficient funds in the [COMMAND_FUND_KEY] to create this account with a $[start] balance."))
+			to_chat(user, span_warning("Insufficient funds in the [COMMAND_DEPARTMENT] department fund to create this account with a $[start] balance."))
 			owner.interact(user)
 			return TRUE
 
@@ -130,13 +140,6 @@
 		inserted.associated_account_number = account.account_number
 		to_chat(user, span_info("Created account #[account.account_number] for [owner_name] with $[start]. PIN: [account.remote_access_pin]."))
 		log_account_action(account, user?.real_name, "Account created and linked to ID")
-		owner.interact(user)
-		return TRUE
-
-	if(action == "eject")
-		var/obj/machinery/computer/faction_bank/console = owner
-		if(console)
-			console.eject_id(user)
 		owner.interact(user)
 		return TRUE
 
@@ -167,7 +170,7 @@
 			var/mob/living/carbon/human/H = user
 			if(!istype(H))
 				to_chat(user, span_warning("Only a human command member can take a new card."))
-			else if(label != COMMAND_FUND_KEY && !(label in GLOB.department_names))
+			else if(!(label in GLOB.department_names))
 				to_chat(user, span_warning("A new card can only be issued for faction fund accounts."))
 			else
 				reissue_fund_card(H, faction, label, account)
@@ -179,7 +182,7 @@
 			else if(account.money < amount)
 				to_chat(user, span_warning("That account does not have enough money to pay the fine."))
 			else if(fine_faction_account(account, amount, reason, actor))
-				to_chat(user, span_info("A $[amount] fine was transferred from [label] to [COMMAND_FUND_KEY]."))
+				to_chat(user, span_info("A $[amount] fine was transferred from [label] to the [COMMAND_DEPARTMENT] department fund."))
 			else
 				to_chat(user, span_warning("The fine could not be processed."))
 
@@ -234,7 +237,7 @@
 		user.put_in_hands(inserted_card)
 	to_chat(user, span_info("You remove [inserted_card] from [src]."))
 	inserted_card = null
-	user.interact(user)
+	interact(user)
 	return TRUE
 
 /obj/machinery/computer/faction_bank/verb/eject_card()
