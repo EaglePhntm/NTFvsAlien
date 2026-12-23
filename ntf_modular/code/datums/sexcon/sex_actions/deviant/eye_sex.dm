@@ -56,6 +56,8 @@
 				else
 					to_chat(H, span_warning("Your eye hurts!"))
 		target.reagents.add_reagent(/datum/reagent/medicine/imidazoline, 8, safety = TRUE) //guess cum heals your eye
+		to_chat(target, span_warning("I feel something squish against my tip..."))
+		to_chat(user, span_warning("You feel your thoughts scramble with an impact to your brain..."))
 		user.sexcon.cum_into(FALSE, target)
 		if(isxeno(user))
 			var/mob/living/carbon/xenomorph/X = user
@@ -86,8 +88,9 @@
 									to_chat(H, span_warning("Your eye hurts!"))
 				if(sc.force > SEX_FORCE_HIGH)
 					if(prob(15))
-						to_chat(user, span_warning("I feel something squish against my tip..."))
-						target.adjustBrainLoss(0.2)
+						to_chat(target, span_warning("I feel something squish against my tip..."))
+						to_chat(user, span_warning("You feel your thoughts scramble with an impact to your brain..."))
+						user.adjustBrainLoss(1)
 	target.sexcon.handle_passive_ejaculation(user)
 
 /datum/sex_action/eye_sex/on_finish(mob/living/carbon/user, mob/living/carbon/target)

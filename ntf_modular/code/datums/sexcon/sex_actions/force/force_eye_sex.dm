@@ -14,7 +14,7 @@
 	return TRUE
 
 /datum/sex_action/force_eye_sex/on_start(mob/living/carbon/user, mob/living/carbon/target)
-	target.visible_message(span_warning("[target] slides [target.p_their()] cock into [user]'s eye!"))
+	target.visible_message(span_warning("[user] forces [target]'s cock into [user.p_their()] [user]'s eye!"))
 	var/flags = user.client?.prefs.sex_pref_flags
 	if(ishuman(user))
 		if(flags & SEXPREF_ROUGH_SEX)
@@ -56,6 +56,7 @@
 				else
 					to_chat(H, span_warning("Your eye hurts!"))
 		user.reagents.add_reagent(/datum/reagent/medicine/imidazoline, 8, safety = TRUE) //guess cum heals your eye
+		to_chat(user, span_notice("I feel the magical potency of cum mending my eyes..."))
 		target.sexcon.cum_into(FALSE, user)
 		if(isxeno(target))
 			var/mob/living/carbon/xenomorph/X = target
@@ -87,7 +88,8 @@
 				if(sc.force > SEX_FORCE_HIGH)
 					if(prob(15))
 						to_chat(target, span_warning("I feel something squish against my tip..."))
-						user.adjustBrainLoss(0.2)
+						to_chat(user, span_warning("You feel your thoughts scramble with an impact to your brain..."))
+						user.adjustBrainLoss(1)
 	user.sexcon.handle_passive_ejaculation(target)
 
 /datum/sex_action/force_eye_sex/on_finish(mob/living/carbon/user, mob/living/carbon/target)

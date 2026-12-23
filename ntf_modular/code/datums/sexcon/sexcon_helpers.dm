@@ -116,6 +116,10 @@
 	if(!istype(victim))
 		return
 	victim.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno/strong, 10)
+	if(isxenobaneling(src) || isxenoboiler(src) || isxenoqueen(src))
+		victim.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum/strong, 3)
+	else
+		victim.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum, 3)
 	if(damaging)
 		new /obj/effect/decal/cleanable/blood/splatter/xenocum(loc)
 		var/aciddamagetodeal = 5
