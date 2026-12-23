@@ -123,7 +123,7 @@
 				give_bank_item(H, card)
 
 		var/credentials = faction_fund_credentials_text(faction)
-		memory += "<b>[faction] faction fund credentials (in addition to your own card):</b><br>[credentials]"
+		memory += "<b>[faction] faction fund credentials:</b><br>[credentials]"
 
 		var/obj/item/paper/sheet = new()
 		sheet.name = "[faction] Bank Credentials"

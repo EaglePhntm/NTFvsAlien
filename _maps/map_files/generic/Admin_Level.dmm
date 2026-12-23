@@ -777,9 +777,7 @@
 /obj/structure/table/wood/fancy,
 /obj/structure/paper_bin,
 /obj/item/tool/pen/blue,
-/obj/machinery/computer/skills{
-	dir = 4
-	},
+/obj/item/eftpos,
 /turf/open/floor/wood,
 /area/mainship/newhorizon)
 "eLQ" = (
@@ -3908,15 +3906,6 @@
 	dir = 1
 	},
 /area/antag_ship/pmc_ntf/starboard/medbay)
-"vZo" = (
-/obj/item/storage/fancy/cigarettes/dromedaryco,
-/obj/item/ashtray/bronze,
-/obj/item/tool/lighter/zippo,
-/obj/structure/table/wood/fancy,
-/obj/structure/paper_bin,
-/obj/item/tool/pen/blue,
-/turf/open/floor/wood,
-/area/mainship/newhorizon)
 "wae" = (
 /obj/machinery/floodlight/landing,
 /obj/machinery/landinglight/alamo{
@@ -13266,13 +13255,13 @@ ptO
 xrI
 xrI
 fBT
-vZo
+eKe
 wyM
 aqQ
 uAB
 aqQ
 wyM
-vZo
+eKe
 fBT
 xrI
 xrI

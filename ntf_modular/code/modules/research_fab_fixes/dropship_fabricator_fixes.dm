@@ -67,6 +67,7 @@
 		return TRUE
 	return ..()
 
+/*
 /obj/machinery/dropship_part_fabricator/attackby(obj/item/I, mob/user, params)
 	if(!istype(I, /obj/item/dropship_points_voucher))
 		return ..()
@@ -80,3 +81,4 @@
 		to_chat(user, span_notice("You add [gained] dropship points to \the [src]."))
 	qdel(voucher)
 	return TRUE
+*/

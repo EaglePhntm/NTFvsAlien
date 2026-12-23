@@ -835,6 +835,7 @@
 "bcF" = (
 /obj/item/flashlight/lamp,
 /obj/structure/table,
+/obj/item/eftpos,
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
 "bcL" = (
@@ -1036,6 +1037,7 @@
 	req_role = /datum/job/terragov/civilian/liaison_som;
 	name = "\improper Novamed Automated Storage Briefcase"
 	},
+/obj/item/eftpos,
 /turf/open/floor/mainship/blue{
 	dir = 1
 	},
@@ -9967,6 +9969,7 @@
 /obj/structure/table/reinforced,
 /obj/structure/paper_bin,
 /obj/item/tool/pen,
+/obj/item/eftpos,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/requisition)
 "nVV" = (
@@ -11117,6 +11120,7 @@
 	req_role = /datum/job/vsd_squad/liaison_kurogane;
 	name = "\improper Novamed Automated Storage Briefcase"
 	},
+/obj/item/eftpos,
 /turf/open/floor/prison/redfloor,
 /area/antag_ship/vsd/bridge)
 "pMR" = (
@@ -14310,6 +14314,7 @@
 	dir = 8
 	},
 /obj/structure/rack,
+/obj/item/eftpos,
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 4
 	},
@@ -15487,6 +15492,7 @@
 "vIt" = (
 /obj/structure/table,
 /obj/item/flashlight/lamp,
+/obj/item/eftpos,
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
 "vIU" = (

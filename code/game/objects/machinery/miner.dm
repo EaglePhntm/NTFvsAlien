@@ -152,8 +152,8 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 			required_ticks = 35
 		if(MINER_AUTOMATED)
 			if(stored_mineral)
-				SSpoints.add_supply_points(faction, mineral_value * stored_mineral) //NTF edit. Forcibly caps req points.
-				SSpoints.add_dropship_points(faction, dropship_bonus * stored_mineral)
+				SSpoints.add_supply_points(faction, mineral_value * stored_mineral)
+				//SSpoints.add_dropship_points(faction, dropship_bonus * stored_mineral)
 				GLOB.round_statistics.points_from_mining += mineral_value * stored_mineral
 				do_sparks(5, TRUE, src)
 				playsound(loc,'sound/effects/phasein.ogg', 50, FALSE)
@@ -367,16 +367,14 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 		to_chat(user, span_warning("[src] is not ready to produce a shipment yet!"))
 		return
 
-	SSpoints.add_supply_points(faction, mineral_value * stored_mineral) //NTF edit. Forcibly caps req points.
-	SSpoints.add_dropship_points(faction, dropship_bonus * stored_mineral)
+	SSpoints.add_supply_points(faction, mineral_value * stored_mineral)
+
+	//SSpoints.add_dropship_points(faction, dropship_bonus * stored_mineral)
+
 	GLOB.round_statistics.points_from_mining += mineral_value * stored_mineral
 	do_sparks(5, TRUE, src)
 	playsound(loc,'sound/effects/phasein.ogg', 50, FALSE)
 	say("Ore shipment has been sold for [mineral_value * stored_mineral] points.")
-	var/datum/game_mode/infestation/secret_of_life/gaymode = SSticker.mode
-	if(gaymode)
-		var/datum/individual_stats/the_stats = gaymode.stat_list[user.faction].get_player_stats(user)
-		the_stats.give_funds(round((dropship_bonus * stored_mineral)/2))
 	stored_mineral = 0
 	start_processing()
 
@@ -400,8 +398,8 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 				if(isopenturf(get_step(loc, direction))) //Must be open on one side to operate
 					unblocked = TRUE
 			if(unblocked)
-				SSpoints.add_supply_points(faction, mineral_value)  //NTF edit. Forcibly caps req points.
-				SSpoints.add_dropship_points(faction, dropship_bonus)
+				SSpoints.add_supply_points(faction, mineral_value)
+				//SSpoints.add_dropship_points(faction, dropship_bonus)
 				GLOB.round_statistics.points_from_mining += mineral_value
 				do_sparks(5, TRUE, src)
 				playsound(loc,'sound/effects/phasein.ogg', 50, FALSE)

@@ -278,7 +278,7 @@
 	backpack_contents = list(
 		/obj/item/weapon/gun/pistol/holdout = 1,
 		/obj/item/ammo_magazine/pistol/holdout = 2,
-		/obj/item/card/credstick = 1,
+		/obj/item/spacecash/ewallet/c100 = 1,
 		/obj/item/tool/lighter/zippo = 1,
 		/obj/item/tool/crowbar = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
@@ -415,7 +415,7 @@
 		H.equip_to_slot_or_del(new /obj/item/weapon/gun/pistol/rt3, SLOT_R_HAND)
 		H.equip_to_slot_or_del(new /obj/item/clothing/underwear/shirt/tank_top, SLOT_SHIRT)
 	else
-		H.equip_to_slot_or_del(new /obj/item/card/credstick, SLOT_IN_BACKPACK)
+		H.equip_to_slot_or_del(new /obj/item/spacecash/ewallet/c100, SLOT_IN_BACKPACK)
 		H.equip_to_slot_or_del(new /obj/item/weapon/gun/pistol/highpower, SLOT_R_HAND)
 		H.equip_to_slot_or_del(new /obj/item/clothing/underwear/shirt/tank_top, SLOT_SHIRT)
 
@@ -445,7 +445,7 @@
 		H.equip_to_slot_or_del(new /obj/item/stack/sheet/mineral/diamond, SLOT_IN_BACKPACK)
 		H.equip_to_slot_or_del(new /obj/item/weapon/gun/smg/minib, SLOT_R_HAND)
 	else
-		H.equip_to_slot_or_del(new /obj/item/card/credstick, SLOT_IN_BACKPACK)
+		H.equip_to_slot_or_del(new /obj/item/spacecash/ewallet/c100, SLOT_IN_BACKPACK)
 		H.equip_to_slot_or_del(new /obj/item/spacecash/c500, SLOT_IN_BACKPACK)
 		H.equip_to_slot_or_del(new /obj/item/weapon/gun/pistol/highpower, SLOT_R_HAND)
 

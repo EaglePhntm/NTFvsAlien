@@ -473,8 +473,8 @@
 		victim.death()
 		CHECK_TICK
 
-#define DISK_CYCLE_REWARD_MIN 100
-#define DISK_CYCLE_REWARD_MAX 300
+#define DISK_CYCLE_REWARD_MIN 200
+#define DISK_CYCLE_REWARD_MAX 600
 
 /// Gives points when a segment is completed.
 /datum/game_mode/infestation/proc/on_disk_segment_completed(datum/source, obj/machinery/computer/code_generator/nuke/generating_computer)
@@ -483,7 +483,7 @@
 	disk_cycle_reward = ROUND_UP(clamp(disk_cycle_reward, DISK_CYCLE_REWARD_MIN, DISK_CYCLE_REWARD_MAX))
 
 	SSpoints.add_supply_points(FACTION_TERRAGOV, disk_cycle_reward)
-	SSpoints.add_dropship_points(FACTION_TERRAGOV, disk_cycle_reward/10)
+	// SSpoints.add_dropship_points(FACTION_TERRAGOV, disk_cycle_reward/10)
 	GLOB.round_statistics.points_from_objectives += disk_cycle_reward
 
 	generating_computer.say("Program has execution has rewarded [disk_cycle_reward] requisitions points!")

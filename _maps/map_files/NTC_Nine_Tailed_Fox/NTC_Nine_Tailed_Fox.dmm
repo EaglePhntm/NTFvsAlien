@@ -160,15 +160,26 @@
 /turf/open/floor/prison,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "ahJ" = (
-/obj/machinery/computer/emails,
+/obj/machinery/computer/liaison_office{
+	pixel_x = -10;
+	pixel_y = -10
+	},
+/obj/machinery/computer/communications/ntc{
+	pixel_x = 10;
+	pixel_y = -10
+	},
+/obj/machinery/computer/faction_wages{
+	pixel_x = -10;
+	pixel_y = 10
+	},
+/obj/machinery/computer/faction_bank{
+	pixel_x = 10;
+	pixel_y = 10
+	},
+/obj/structure/table/wood/fancy,
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/machinery/door_control/mainship/corporate{
-	id = "wyoffice3";
-	name = "Window Shutters"
-	},
-/obj/structure/table/wood/fancy,
 /turf/open/floor/wood,
 /area/sulaco/liaison/quarters{
 	outside = 0;
@@ -2479,12 +2490,21 @@
 /area/mainship/living/pilotbunks)
 "ceH" = (
 /obj/structure/table/mainship,
-/obj/machinery/computer/emails{
-	pixel_x = -6
+/obj/machinery/computer/liaison_office{
+	pixel_x = -10;
+	pixel_y = -10
 	},
 /obj/machinery/computer/communications/ntc{
 	pixel_x = 10;
-	pixel_y = -4
+	pixel_y = -10
+	},
+/obj/machinery/computer/faction_wages{
+	pixel_x = -10;
+	pixel_y = 10
+	},
+/obj/machinery/computer/faction_bank{
+	pixel_x = 10;
+	pixel_y = 10
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/corporateliaison)
@@ -2496,6 +2516,7 @@
 /area/mainship/engineering/port_atmos)
 "cfQ" = (
 /obj/structure/table/reinforced/fabric,
+/obj/item/eftpos,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "cgM" = (
@@ -6492,6 +6513,7 @@
 /obj/item/reagent_containers/food/condiment/enzyme,
 /obj/item/reagent_containers/food/condiment/saltshaker,
 /obj/item/reagent_containers/food/condiment/saltshaker,
+/obj/item/eftpos,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/clf/living/cafeteria)
 "fvh" = (
@@ -12008,6 +12030,7 @@
 /area/mainship/ntf/fcroom)
 "jGi" = (
 /obj/structure/filingcabinet/medical,
+/obj/item/eftpos,
 /turf/open/floor/carpet{
 	dir = 9;
 	icon_state = "carpetside"
@@ -12287,6 +12310,7 @@
 	dir = 8
 	},
 /obj/structure/table/urban/shiny_black,
+/obj/item/eftpos,
 /turf/open/floor/mainship/red{
 	dir = 8
 	},
@@ -18427,6 +18451,7 @@
 	pixel_x = 6;
 	pixel_y = 1
 	},
+/obj/item/eftpos,
 /turf/open/floor/tile/darkish,
 /area/mainship/groundhq/ntf/crimsonveil)
 "oyb" = (
@@ -18890,9 +18915,6 @@
 	pixel_x = -10
 	},
 /obj/structure/table/wood/fancy,
-/obj/machinery/computer/liaison_office{
-	pixel_x = 10
-	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/corporateliaison)
 "oRy" = (
@@ -19736,6 +19758,11 @@
 /obj/item/reagent_containers/cup/soda_cans/beer,
 /obj/item/reagent_containers/cup/soda_cans/beer,
 /obj/item/reagent_containers/cup/soda_cans/beer,
+/obj/machinery/door_control/mainship/corporate{
+	id = "wyoffice3";
+	name = "Window Shutters";
+	dir = 4
+	},
 /turf/open/floor/wood,
 /area/sulaco/liaison/quarters{
 	outside = 0;
@@ -24514,6 +24541,7 @@
 	phone_id = "CMO";
 	phone_category = "Medical"
 	},
+/obj/item/eftpos,
 /turf/open/floor/wood,
 /area/mainship/medical/cmo_office)
 "tmj" = (
@@ -27649,6 +27677,7 @@
 	phone_id = "Requisitions";
 	phone_category = "Logistics"
 	},
+/obj/item/eftpos,
 /turf/open/floor/mainship/green{
 	dir = 4
 	},

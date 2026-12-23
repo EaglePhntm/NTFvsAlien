@@ -90,7 +90,7 @@
 /proc/announce_operational_budget_change(faction, message)
 	if(!faction || !message)
 		return
-	faction_announce(message, title = "[faction] Operational Budget", should_play_sound = TRUE, to_faction = faction)
+	faction_announce(message, title = "[faction] Operational Budget", should_play_sound = FALSE, to_faction = faction)
 
 /proc/adjust_operational_budget(faction, amount, reason, actor = null, announce = TRUE)
 	var/datum/money_account/budget = get_operational_budget(faction)
@@ -208,7 +208,7 @@
 	if(!budget)
 		return "No operational budget."
 	var/list/ledger = get_operational_ledger(faction)
-	var/text = "<b>[faction] Operational Budget</b><br>"
+	var/text = "<b>[faction] Operational Budget</b><br><br>"
 	text += "Balance: [round(budget.money, 0.01)]c | Account #[budget.account_number], PIN [budget.remote_access_pin]<br>"
 	text += "Last cycle change: [ledger["last_delta"]]c<br>"
 	text += "This cycle: gains [round(ledger["gains"], 0.01)]c, requisitions/other spend [round(ledger["spends"], 0.01)]c, payroll [round(ledger["payroll"], 0.01)]c, recloning [round(ledger["reclones"], 0.01)]c<br>"

@@ -357,7 +357,7 @@
 	balance = round(balance, 0.01)
 	burn_per_cycle = round(burn_per_cycle, 0.01)
 	if(burn_per_cycle <= 0)
-		return "No automatic drain detected; balance should hold steady without manual spending."
+		return "No drain."
 	var/cycles = balance / burn_per_cycle
 	var/minutes = cycles * (WAGE_PAY_INTERVAL / (1 MINUTES))
 	if(minutes < 60)

@@ -76,8 +76,10 @@ SUBSYSTEM_DEF(points)
 				containsname[path]["count"]++
 
 /datum/controller/subsystem/points/fire(resumed = FALSE)
+	/*
 	for(var/key in dropship_points)
 		add_dropship_points(key, DROPSHIP_POINT_RATE / (1 MINUTES / wait))
+	*/
 
 	for(var/key in supply_points)
 		add_supply_points(key, SUPPLY_POINT_RATE / (1 MINUTES / wait))

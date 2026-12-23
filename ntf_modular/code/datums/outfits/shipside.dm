@@ -12,7 +12,7 @@
 	l_pocket = /obj/item/hud_tablet/leadership
 	back = /obj/item/storage/backpack/lightpack
 	backpack_contents = list(
-		/obj/item/card/credstick/executive,
+		/obj/item/spacecash/ewallet/c500,
 	)
 
 /datum/outfit/job/command/ceo/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
@@ -35,7 +35,7 @@
 	back = /obj/item/storage/backpack/lightpack
 	backpack_contents = list(
 		/obj/item/tweezers_advanced,
-		/obj/item/card/credstick/executive,
+		/obj/item/spacecash/ewallet/c500,
 	)
 
 /datum/outfit/job/command/corpseccommander

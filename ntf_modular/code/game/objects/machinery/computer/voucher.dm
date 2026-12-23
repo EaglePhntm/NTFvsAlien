@@ -63,14 +63,6 @@
 		I.supply_export(faction, user)
 		qdel(I)
 		return TRUE
-	if(istype(I, /obj/item/card/credstick))
-		var/obj/item/card/credstick/cstick = I
-		var/datum/game_mode/infestation/secret_of_life/gaymode = SSticker.mode
-		if(gaymode && cstick.worth)
-			var/datum/individual_stats/the_stats = gaymode.stat_list[user.faction].get_player_stats(user)
-			the_stats.give_funds(cstick.worth)
-		qdel(I)
-		return TRUE
 
 /obj/machinery/computer/voucher/ui_state(mob/user)
 	return GLOB.access_state
@@ -142,13 +134,13 @@
 	req_access = list(ACCESS_NT_PMC_COMMON)
 
 //id make this into voucher console at 1 to 5 ratio but idk how to work that shit -vide
-/obj/item/card/credstick
-	name = "credstick"
+/obj/item/spacecash/ewallet/c100
+	name = "100c credstick"
 	icon_state = "centcom"
-	desc = "A credstick which can be redeemed at a voucher console for credits used in skillsoft purchases or everyday needs."
-	var/worth = 100
+	desc = "A credstick worth 100c."
+	worth = 100
 
-/obj/item/card/credstick/executive
-	name = "executive credstick"
-	desc = "A credstick which can be redeemed at a voucher console for credits used in skillsoft purchases or everyday needs. This one is an executive version, holding 5000 credits."
+/obj/item/spacecash/ewallet/c500
+	name = "500c credstick"
+	desc = "A credstick worth 500c."
 	worth = 500

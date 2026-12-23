@@ -4,9 +4,10 @@
 	if(!islist(points) || ((!points[1]) && (!points[2])))
 		return FALSE
 
-	SSpoints.add_supply_points(faction_selling, points[1])
-	SSpoints.add_dropship_points(faction_selling, points[2])
-	return list(new /datum/export_report(points[1], name, faction_selling, points[2]))
+	SSpoints.add_supply_points(faction_selling, points[1]*REQUISITION_COST_MULTIPLIER)
+	/* we got money system now
+	SSpoints.add_dropship_points(faction_selling, points[2]*REQUISITION_COST_MULTIPLIER)*/
+	return list(new /datum/export_report(points[1]*REQUISITION_COST_MULTIPLIER, name, faction_selling, points[2]*REQUISITION_COST_MULTIPLIER))
 
 /mob/living/carbon/human/supply_export(faction_selling, mob/user)
 	if(!can_sell_human_body(src, faction_selling))
@@ -22,12 +23,12 @@
 		return FALSE
 
 	var/list/points = get_export_value()
-	GLOB.round_statistics.points_from_xenos += points[1]
+	GLOB.round_statistics.points_from_xenos += points[1]*REQUISITION_COST_MULTIPLIER
 
 /obj/structure/closet/supply_export(faction_selling, mob/user)
 	. = ..()
 	for(var/atom/movable/AM in contents)
-		. += AM.supply_export(faction_selling)
+		. += AM.supply_export(faction_selling*REQUISITION_COST_MULTIPLIER)
 		qdel(AM)
 
 /obj/item/stack/req_jelly/supply_export(faction_selling, mob/user)
@@ -37,10 +38,6 @@
 	. = ..()
 	var/datum/export_report/export_report = .[1]
 	GLOB.round_statistics.points_from_ambrosia += export_report.points
-	var/datum/game_mode/infestation/secret_of_life/gaymode = SSticker.mode
-	if(gaymode && user)
-		var/datum/individual_stats/the_stats = gaymode.stat_list[user.faction].get_player_stats(user)
-		the_stats?.give_funds(round(export_report.points*0.4))
 
 /**
  * Getter proc for the point value of this object
@@ -52,9 +49,9 @@
 	. = list(0,0)
 
 /mob/living/carbon/human/get_export_value()
-	var/modifier = 1
+	var/modifier = REQUISITION_COST_MULTIPLIER
 	if(stat != DEAD)
-		modifier = 2
+		modifier *= 2
 	switch(job.job_category)
 		if(JOB_CAT_ENGINEERING, JOB_CAT_MEDICAL, JOB_CAT_REQUISITIONS, JOB_CAT_ENGINEERINGSOM, JOB_CAT_MEDICALSOM, JOB_CAT_REQUISITIONSSOM, JOB_CAT_SURVIVOR)
 			. = list(200 * modifier, 100 * modifier)
@@ -67,9 +64,9 @@
 	return
 
 /mob/living/carbon/xenomorph/get_export_value()
-	var/modifier = 1
+	var/modifier = REQUISITION_COST_MULTIPLIER
 	if(stat != DEAD)
-		modifier = 2
+		modifier *= 2
 	switch(tier)
 		if(XENO_TIER_MINION)
 			. = list(10 * modifier, 1 * modifier)
@@ -87,9 +84,9 @@
 
 //I hate it but it's how it was so I'm not touching it further than this
 /mob/living/carbon/xenomorph/shrike/get_export_value()
-	var/modifier = 1
+	var/modifier = REQUISITION_COST_MULTIPLIER
 	if(stat != DEAD)
-		modifier = 2
+		modifier *= 2
 	. = list(300 * modifier, 30 * modifier)
 
 	return
@@ -113,4 +110,4 @@
 			return TRUE
 
 /obj/item/stack/req_jelly/get_export_value()
-	return list(75 * amount, 40 * amount)
+	return list(75 * amount * REQUISITION_COST_MULTIPLIER, 40 * amount * REQUISITION_COST_MULTIPLIER)

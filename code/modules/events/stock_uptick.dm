@@ -28,20 +28,20 @@
 	if(!istype(stock_control))
 		stock_control = new
 	var/faction = stock_control.faction
-	if(!(faction in SSpoints.supply_points) || (SSpoints.supply_points[faction] >= 3000))
+	if(!(faction in SSpoints.supply_points))
 		if(!stock_control.can_spawn_event(force = TRUE))
 			qdel(src)
 			return
 		faction = stock_control.faction
 	stock_control.faction = null
-	var/points_to_be_added = rand(1,30*length(GLOB.player_list))
-	if(points_to_be_added > 1250) //cap the max amount of points at 1250
-		points_to_be_added = 1250
+	var/points_to_be_added = rand(2,60*length(GLOB.player_list))
+	if(points_to_be_added > 2500) //cap the max amount of points at 1250
+		points_to_be_added = 2500
 	SSpoints.add_supply_points(faction, points_to_be_added)
-	SSpoints.add_dropship_points(faction, points_to_be_added)
+	//SSpoints.add_dropship_points(faction, points_to_be_added)
 	if(faction == FACTION_TERRAGOV || faction == FACTION_VSD || faction == FACTION_NANOTRASEN)
-		minor_announce("Due to an increase in [faction] quarterly revenues, their supply allotment has increased by [points_to_be_added] points.", should_play_sound = FALSE)
+		minor_announce("Due to an increase in [faction] quarterly revenues, their operational allotment has increased by [points_to_be_added] points.", should_play_sound = FALSE)
 	else
-		minor_announce("Due to an increase in anonymous donations to [faction], their supply allotment has increased by [points_to_be_added] points.", should_play_sound = FALSE)
+		minor_announce("Due to an increase in anonymous donations to [faction], their operational allotment has increased by [points_to_be_added] points.", should_play_sound = FALSE)
 
 	qdel(src)

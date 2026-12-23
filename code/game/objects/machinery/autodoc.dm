@@ -29,7 +29,7 @@
 #define SURGERY_PROCEDURE_EXTERNAL_DIALYSIS 15
 #define SURGERY_PROCEDURE_EXTERNAL_BLOOD 16
 
-#define UNNEEDED_DELAY 5 SECONDS // How long to waste if someone queues an unneeded surgery.
+#define UNNEEDED_DELAY 10 SECONDS // How long to waste if someone queues an unneeded surgery.
 
 //Autodoc
 /obj/machinery/autodoc
@@ -843,7 +843,7 @@
 						if(embyro)
 							for(embyro in occupant)
 								loop_in_time(HEMOSTAT_REMOVE_MAX_DURATION)
-								occupant.visible_message(span_warning("[src] defty extracts a wriggling parasite from [occupant]'s chest!"))
+								occupant.visible_message(span_warning("[src] defty extracts a wriggling parasite from [occupant]'s torso!"))
 								var/mob/living/carbon/xenomorph/larva/live_larva = locate() in occupant // The larva was fully grown, ready to burst.
 								if(live_larva)
 									live_larva.forceMove(get_turf(src))

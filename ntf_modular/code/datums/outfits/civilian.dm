@@ -89,7 +89,7 @@
 	ears = /obj/item/radio/headset/survivor
 	l_hand = /obj/item/flashlight/combat
 	l_pocket = /obj/item/tool/crowbar
-	r_pocket = /obj/item/card/credstick
+	r_pocket = /obj/item/spacecash/ewallet/c100
 
 /datum/outfit/job/civindep/liaison
 	name = "Liaison Colonist"

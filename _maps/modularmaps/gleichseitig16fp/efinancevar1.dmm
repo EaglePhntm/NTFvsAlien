@@ -139,8 +139,8 @@
 	name = "family will";
 	desc = "A letter printed on cardstock often filled with statements of who receives the belongings of the deceased."
 	},
-/obj/item/card/credstick,
-/obj/item/card/credstick,
+/obj/item/spacecash/ewallet/c100,
+/obj/item/spacecash/ewallet/c100,
 /turf/open/floor/iron/dark/textured_large,
 /area/gleichseitig16/indoors/southeast/charliescredit)
 "lU" = (
@@ -296,7 +296,7 @@
 	name = "family will";
 	desc = "A letter printed on cardstock often filled with statements of who receives the belongings of the deceased."
 	},
-/obj/item/card/credstick,
+/obj/item/spacecash/ewallet/c100,
 /turf/open/floor/iron/dark/textured_large,
 /area/gleichseitig16/indoors/southeast/charliescredit)
 "Br" = (
@@ -431,8 +431,8 @@
 /obj/item/stack/sheet/mineral/silver,
 /obj/item/stack/sheet/mineral/silver,
 /obj/item/stack/sheet/mineral/silver,
-/obj/item/card/credstick,
-/obj/item/card/credstick,
+/obj/item/spacecash/ewallet/c100,
+/obj/item/spacecash/ewallet/c100,
 /turf/open/floor/iron/dark/textured_large,
 /area/gleichseitig16/indoors/southeast/charliescredit)
 "Op" = (

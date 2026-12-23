@@ -286,15 +286,10 @@
 	. = ..()
 	if(!.)
 		return FALSE
-	var/datum/game_mode/infestation/secret_of_life/gaymode = SSticker.mode
-	var/datum/individual_stats/the_stats
-	if(gaymode && user)
-		the_stats = gaymode.stat_list[user.faction].get_player_stats(user)
-		the_stats?.give_funds(round(dropship_reward/2))
-	minor_announce("Classified data disk extracted by [faction_selling] from area of operations. [supply_reward] supply points[the_stats ? "," : " and"] [dropship_reward] dropship points[the_stats ? ", and [dropship_reward/2] credits" : ""] were acquired.  It was [max_chain ? "part of an intel chain of length [max_chain]" : "not part of an intel chain"].", title = "Intel Division")
+	minor_announce("Classified data disk extracted by [faction_selling] from area of operations. [supply_reward] credits were acquired.  It was [max_chain ? "part of an intel chain of length [max_chain]" : "not part of an intel chain"].", title = "Intel Division")
 	for(var/hivenumber in GLOB.hive_datums)
 		GLOB.hive_datums[hivenumber].xeno_message(
-			"The talls of [faction_selling] claimed a disk for [supply_reward] supply points[the_stats ? "," : " and"] [dropship_reward] dropship points[the_stats ? ", and [dropship_reward/2] credits" : ""].  It was [max_chain ? "part of an intel chain of length [max_chain]" : "not part of an intel chain"].",
+			"The talls of [faction_selling] claimed a disk for [supply_reward] credits. It was [max_chain ? "part of an intel chain of length [max_chain]" : "not part of an intel chain"].",
 			size = 3,
 			)
 	GLOB.round_statistics.points_from_intel += supply_reward
@@ -302,7 +297,7 @@
 		GLOB.round_statistics.intel_max_chain = max_chain
 	if(!("[max_chain]" in GLOB.round_statistics.intel_chain_sold_by_list))
 		GLOB.round_statistics.intel_chain_sold_by_list["[max_chain]"] = faction_selling
-		GLOB.round_statistics.intel_chain_sold_for_list["[max_chain]"] = "[supply_reward] supply points[the_stats ? "," : " and"] [dropship_reward] dropship points[the_stats ? ", and [dropship_reward/2] credits" : ""]"
+		GLOB.round_statistics.intel_chain_sold_for_list["[max_chain]"] = "[supply_reward] credits."
 
 /obj/item/disk/intel_disk/Destroy()
 	SSminimaps.remove_marker(src)
@@ -313,7 +308,7 @@
 	if(world.time > printed_at + duration)
 		. += span_userdanger("It has expired, is worthless, and will soon explode!")
 		return
-	. += span_notice("It is worth [supply_reward] supply points, [dropship_reward] dropship points, [round(dropship_reward/2)] credits, and is [max_chain ? "part of an intel chain of length [max_chain]":"not part of an intel chain"].")
+	. += span_notice("It is worth [supply_reward] credits, and is [max_chain ? "part of an intel chain of length [max_chain]":"not part of an intel chain"].")
 	if(isxeno(user))
 		var/datum/job/xeno_job = SSjob.GetJobType(GLOB.hivenumber_to_job_type[user.get_xeno_hivenumber()])
 		. += span_notice("You could redeem it at a silo for [floor(supply_reward * INTEL_AMBROSIA_PER_SUPPLY_POINT)] ambrosia, [round(supply_reward/2, 0.1)] psypoints and [round(floor(supply_reward/60)/xeno_job.job_points_needed, 0.01)] burrowed larvae.")
