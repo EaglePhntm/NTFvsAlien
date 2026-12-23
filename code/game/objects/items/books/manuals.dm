@@ -367,7 +367,7 @@
 				<body>
 				<center>
 				<br>
-				<b style='font-size: 12px;'>Ninetails - Building Better Worlds</b>
+				<b style='font-size: 12px;'>The Ninetails Corporation - Building Better Worlds</b>
 				<h1>Autonomous Power Loader Unit \"Ripley\"</h1>
 				</center>
 				<h2>Specifications:</h2>
@@ -401,10 +401,10 @@
 					<li>Secure the mainboard with a screwdriver.</li>
 					<li>Install the peripherals control module (Not included. Use supplied datadisk to create one).</li>
 					<li>Secure the peripherals control module with a screwdriver.</li>
-					<li>Install the internal armor plating (Not included due to Ninetails regulations. Can be made using 5 metal sheets).</li>
+					<li>Install the internal armor plating (Not included. Can be made using 5 metal sheets).</li>
 					<li>Secure the internal armor plating with a wrench.</li>
 					<li>Weld the internal armor plating to the chassis.</li>
-					<li>Install the external reinforced armor plating (Not included due to Ninetails regulations. Can be made using 5 reinforced metal sheets).</li>
+					<li>Install the external reinforced armor plating (Not included. Can be made using 5 reinforced metal sheets).</li>
 					<li>Secure the external reinforced armor plating with a wrench.</li>
 					<li>Weld the external reinforced armor plating to the chassis.</li>
 				</ol>
@@ -416,7 +416,7 @@
 					<li>Internal armor is plasteel for additional strength.</li>
 					<li>External armor must be installed in 2 parts, totalling 10 sheets.</li>
 					<li>Completed mech is more resilient against fire, and is a bit more durable overall.</li>
-					<li>Ninetails is determined to ensure the safety of its <s>investments</s> employees.</li>
+					<li>The Ninetails Corporation is determined to ensure the safety of its <s>investments</s> employees.</li>
 				</ul>
 				</body>
 			</html>
@@ -535,7 +535,7 @@
 				This useful piece of equipment will suck power out of the power systems to charge a cyborg's power cell back up to full charge.
 
 				<h3>Robotics Control Console</h3>
-				This useful piece of equipment can be used to immobilize or destroy a cyborg. A word of warning: Cyborgs are expensive pieces of equipment, do not destroy them without good reason, or Ninetails may see to it that it never happens again.
+				This useful piece of equipment can be used to immobilize or destroy a cyborg. A word of warning: Cyborgs are expensive pieces of equipment, do not destroy them without good reason, or The Ninetails Corporation may see to it that it never happens again.
 
 
 				<h2><a name="Modules">Cyborg Modules</h2>
@@ -682,7 +682,7 @@
 					<li>Expose the cyborg's internal wiring</li>
 					<li>Check to make sure the LawSync and AI Sync lights are lit</li>
 					<li>If they are not lit, pulse the LawSync wire using a multitool to enable the cyborg's LawSync</li>
-					<li>Proceed to a cyborg upload console. Ninetails usually places these in the same location as AI upload consoles.</li>
+					<li>Proceed to a cyborg upload console. The Ninetails Corporation usually places these in the same location as AI upload consoles.</li>
 					<li>Use a "Reset" upload moduleto reset the cyborg's laws</li>
 					<li>Proceed to a Robotics Control console</li>
 					<li>Remove the lockdown on the cyborg</li>
@@ -690,7 +690,7 @@
 
 				<h3>As a last resort</h3>
 				If all else fails in a case of cyborg-related emergency, there may be only one option. Using a Robotics Control console, you may have to remotely detonate the cyborg.
-				<h3>WARNING:</h3> Do not detonate a borg without an explicit reason for doing so. Cyborgs are expensive pieces of Ninetails equipment, and you may be punished for detonating them without reason.
+				<h3>WARNING:</h3> Do not detonate a borg without an explicit reason for doing so. Cyborgs are expensive pieces of NTC equipment, and you may be punished for detonating them without reason.
 
 				</body>
 			</html>
@@ -699,9 +699,9 @@
 
 /obj/item/book/manual/security_space_law
 	name = "Corporate Regulations"
-	desc = "A set of Ninetails guidelines for keeping law and order on their space stations."
+	desc = "A set of corporate guidelines for keeping law and order on their space stations."
 	icon_state = "bookSpaceLaw"
-	author = "Ninetails"
+	author = "The Ninetails Corporation"
 	title = "Corporate Regulations"
 
 	dat = {"
@@ -740,11 +740,11 @@
 
 
 /obj/item/book/manual/medical_diagnostics_manual
-	name = "NT Medical Diagnostics Manual"
+	name = "NM Medical Diagnostics Manual"
 	desc = "First, do no harm. A detailed medical practitioner's guide."
 	icon_state = "bookMedical"
-	author = "Ninetails Medicine Department"
-	title = "NT Medical Diagnostics Manual"
+	author = "NM Medicine Department"
+	title = "NM Medical Diagnostics Manual"
 
 	dat = {"<html>
 				<head>
@@ -761,7 +761,7 @@
 				<br>
 				<h1>The Oath</h1>
 
-				<i>The Medical Oath sworn by recognised medical practitioners in the employ of Ninetails</i><br>
+				<i>The Medical Oath sworn by recognised medical practitioners in the employ of The Ninetails Corporation</i><br>
 
 				<ol>
 					<li>Now, as a new doctor, I solemnly promise that I will, to the best of my ability, serve humanity-caring for the sick, promoting good health, and alleviating pain and suffering.</li>
@@ -863,6 +863,63 @@
 			"}
 
 
+/obj/item/book/manual/chef_recipesplus
+	name = "To Reach One's Heart: A Guide to Advanced Cooking"
+	icon_state = "cooked_bookplus"
+	desc = "A cookbook filled with recipes meant to pay homage to the saying 'The way to a man's heart is through his stomach.' The back of this dataslate is embossed with the design of a Xenomorph Larva, making it's origins quite obvious."
+	author = "Hivelord Seraph, Matron to the Church of Evolution"
+	title = "To Reach One's Heart: A Guide to Advanced Cooking"
+
+	dat = {"<html>
+				<head>
+				<style>
+				h1 {font-size: 18px; margin: 15px 0px 5px;}
+				h2 {font-size: 15px; margin: 15px 0px 5px;}
+				h3 {font-size: 13px; margin: 15px 0px 5px;}
+				li {margin: 2px 0px 2px 15px;}
+				ul {margin: 5px; padding: 0px;}
+				ol {margin: 5px; padding: 0px 15px;}
+				body {font-size: 13px; font-family: Verdana;}
+				</style>
+				</head>
+				<body>
+
+				<h1>Foreward:</h1>
+				Long have we gleaned through a myriad of Psydrains through many decades of service to The Hive tales of broken hearts and harrowing tales of forbidden love. Of note in many such memories we have bore witness to the prevalence of food unlocking the path to a lover's heart. We hope this cookbook finds you in troublesome times to act as a lifeline to fraying relationships, as a genuinely cooked meal made with the most endearing of love has a high chance of warming even the coldest of hearts.
+
+				<h2>Dense and Filling, the Poundcake:</h2>
+				Within a microwave, mix three pieces of dough alongside 5u of milk, 5u of sugar and 2u of salt.
+
+				<h2>Soft and Dreamy, Berry Pavlova:</h2>
+				Within a microwave, mix three eggs and two bunches of berries alongside 10u of sugar and 2u of salt.
+
+				<h2>Bursting with Flavor, Berry Clafoutis</h2>
+				Within a microwave, mix one flattened piece of dough and one bunch of berries alongside 10u of cream.
+
+				<h2>Creamy and Flavorful, Rice Pudding:</h2>
+				Within a reagent grinder, load with two bushels of rice. Load the resultant 10u of rice into a microwave alongside 5u of milk.
+
+				<h2>Perfect for a Date, Spaghetti and Meatballs:</h2>
+				Load one sack of flour and two pieces of meat into a Processor. Cook the meatballs (INDIVIDUALLY!) and load the uncooked spaghetti, cooked meatballs and 5u of water into a microwave. Cook and serve alongside a fine vintage and candles sourced from the nearest chapel. (For ravenous carnivores, add two more meatballs for a variation called 'spesslaw'!)
+
+				<h2>Contender for 'Fall Pie', Pumpkin Pie:</h2>
+				Within a microwave, mix one flattened piece of dough and a pumpkin alongside 5u of milk and 5u of sugar. Cut and top with whipped cream.
+
+				<h2>Contender for 'Fall Pie', Apple Pie:</h2>
+				Within a microwave, mix one flattened piece of dough and an apple alongside 5u of sugar. Cut and serve warm with a side of vanilla bean icecream.
+
+				<h2>A Hivelord's Special, the Angel Food Cake:</h2>
+				A personal favorite of compatriots and hostiles alike. Within a microwave, mix three pieces of dough alongside 5u of milk, 10u of sugar, and 5u of holy water.
+
+				<h2>Baked Perfection, the Golden Apple Tart:</h2>
+				Begin with growing and harvesting only the finest Golden Apples. Obtained through Mutagenic or Metaphysical means. Once you have your apples (only the fairest will suffice!), place one within the microwave alongside three sacks of flour, one egg, 5u of Milk and 5u of Sugar. Let cool and enjoy.
+
+
+				</body>
+			</html>
+			"}
+
+
 /obj/item/book/manual/barman_recipes
 	name = "Barman Recipes"
 	icon_state = "barbook"
@@ -921,7 +978,7 @@
 /obj/item/book/manual/detective
 	name = "The Film Noir: Proper Procedures for Investigations"
 	icon_state ="bookDetective"
-	author = "Ninetails"
+	author = "The Ninetails Corporation"
 	title = "The Film Noir: Proper Procedures for Investigations"
 
 	dat = {"<html>
@@ -980,7 +1037,7 @@
 				</head>
 				<body>
 				<h1>Nuclear Explosives 101</h1>
-				Hello and thank you for choosing the Syndicate for your nuclear information needs. Today's crash course will deal with the operation of a Fusion Class Ninetails made Nuclear Device.<br><br>
+				Hello and thank you for choosing the Syndicate for your nuclear information needs. Today's crash course will deal with the operation of a Fusion Class NTC made Nuclear Device.<br><br>
 
 				First and foremost, DO NOT TOUCH ANYTHING UNTIL THE BOMB IS IN PLACE. Pressing any button on the compacted bomb will cause it to extend and bolt itself into place. If this is done, to unbolt it, one must completely log in, which at this time may not be possible.<br>
 
@@ -1005,7 +1062,7 @@
 
 				Remember the order:<br>
 				<b>Disk, Code, Safety, Timer, Disk, RUN!</b><br><br>
-				Intelligence Analysts believe that normal Ninetails procedure is for the Captain to secure the nuclear authentication disk.<br><br>
+				Intelligence Analysts believe that normal NTC procedure is for the Captain to secure the nuclear authentication disk.<br><br>
 
 				Good luck!
 				</body>
