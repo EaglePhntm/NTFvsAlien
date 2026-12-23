@@ -22,6 +22,12 @@
 	var/spawn_type = /mob/living/carbon/human
 	///The base probability of that ERT spawning, it is changing with monitor state
 	var/base_probability = 0
+	///If purchased via communications console using faction funds
+	var/was_purchased = FALSE
+	var/purchasing_faction = null
+	var/purchase_cost = 0
+	var/purchase_fund_department = "Command"
+	var/purchase_refunded = FALSE
 	/**
 	 * How the current_weight change with the monitor state. A big positive number will make the current weight go down drasticly when marines are winning
 	 * A small negative number will make the current weight get smaller when xenos are winning.

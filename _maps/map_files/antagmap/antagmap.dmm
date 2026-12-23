@@ -835,7 +835,6 @@
 "bcF" = (
 /obj/item/flashlight/lamp,
 /obj/structure/table,
-/obj/item/eftpos,
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
 "bcL" = (
@@ -9969,7 +9968,6 @@
 /obj/structure/table/reinforced,
 /obj/structure/paper_bin,
 /obj/item/tool/pen,
-/obj/item/eftpos,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/requisition)
 "nVV" = (
@@ -14314,7 +14312,6 @@
 	dir = 8
 	},
 /obj/structure/rack,
-/obj/item/eftpos,
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 4
 	},
@@ -15492,7 +15489,6 @@
 "vIt" = (
 /obj/structure/table,
 /obj/item/flashlight/lamp,
-/obj/item/eftpos,
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
 "vIU" = (

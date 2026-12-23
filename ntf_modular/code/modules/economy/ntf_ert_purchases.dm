@@ -7,7 +7,7 @@
 	var/name = ""
 	var/desc = ""
 	var/call_type
-	var/cost = 30000
+	var/cost = 10000
 	var/team_size = "3-5 members"
 	var/list/allowed_factions = null // null means all canon human factions
 
@@ -24,7 +24,7 @@
 	P.name = "Trauma Response Team"
 	P.desc = "Rapid medical response team equipped with advanced trauma kits, defibrillators, and combat resuscitation supplies."
 	P.call_type = /datum/emergency_call/trauma_team
-	P.cost = 30000
+	P.cost = 2500
 	P.team_size = "1-4 medics"
 	ert_registry[P.id] = P
 
@@ -33,7 +33,7 @@
 	P.name = "Precision Marksman Team"
 	P.desc = "Elite long-range sniper unit equipped with precision scoped and anti-materiel rifles for overwatch."
 	P.call_type = /datum/emergency_call/sniper_team
-	P.cost = 35000
+	P.cost = 5000
 	P.team_size = "1-3 snipers"
 	ert_registry[P.id] = P
 
@@ -42,7 +42,7 @@
 	P.name = "Tactical Recon Fireteam"
 	P.desc = "Versatile combat squad equipped with breaching explosives, tactical carbines, and drone support."
 	P.call_type = /datum/emergency_call/recon_team
-	P.cost = 45000
+	P.cost = 5000
 	P.team_size = "2-5 operatives"
 	ert_registry[P.id] = P
 
@@ -51,37 +51,27 @@
 	P.name = "Freelancer Mercenary Squad"
 	P.desc = "Full mercenary squad providing heavy frontline weapons, medic, and veteran support."
 	P.call_type = /datum/emergency_call/freelancers
-	P.cost = 50000
+	P.cost = 10000
 	P.team_size = "5-15 mercenaries"
 	ert_registry[P.id] = P
 
 	P = new()
 	P.id = "specforce"
-	P.name = "System Special Forces Unit"
+	P.name = "CM CMB Special Forces Unit"
 	P.desc = "Well-trained local system response force with heavy breachers and drone support."
 	P.call_type = /datum/emergency_call/special_forces
-	P.cost = 60000
+	P.cost = 15000
 	P.team_size = "5-15 operatives"
 	ert_registry[P.id] = P
 
 	P = new()
 	P.id = "pmc"
 	P.name = "ArcherCorp Asset Protection Squad"
-	P.desc = "Heavy ArcherCorp contractor squad armed with smartguns and heavy tactical armor. (NTC / Archercorp only)"
+	P.desc = "Heavy ArcherCorp contractor squad armed with smartguns and heavy tactical armor. (NTC / ArcherCorp only)"
 	P.call_type = /datum/emergency_call/pmc
-	P.cost = 70000
+	P.cost = 15000
 	P.team_size = "5-15 contractors"
 	P.allowed_factions = list(FACTION_TERRAGOV, FACTION_NANOTRASEN)
-	ert_registry[P.id] = P
-
-	P = new()
-	P.id = "retired"
-	P.name = "Retired NTF Veteran Squad"
-	P.desc = "Augmented NTF veterans with extensive experience and heavy cybernetics. (NTC only)"
-	P.call_type = /datum/emergency_call/retired
-	P.cost = 40000
-	P.team_size = "5-15 veterans"
-	P.allowed_factions = list(FACTION_TERRAGOV)
 	ert_registry[P.id] = P
 
 	P = new()
@@ -89,7 +79,7 @@
 	P.name = "Sons of Mars Breacher Squad"
 	P.desc = "Elite 5th Special Assault Force breaching squad for aggressive ship boarding. (SOM / Colonial Militia only)"
 	P.call_type = /datum/emergency_call/som_breachers
-	P.cost = 65000
+	P.cost = 15000
 	P.team_size = "5-15 breachers"
 	P.allowed_factions = list(FACTION_SOM, FACTION_ICC)
 	ert_registry[P.id] = P
@@ -97,19 +87,18 @@
 	P = new()
 	P.id = "vsd"
 	P.name = "Kurogane Operative Team"
-	P.desc = "Kurogane Neuro-Kinetics heavy contractors with specialized ballistic armor. (Kurogane only)"
+	P.desc = "Kurogane Neuro-Kinetics heavy contractors with specialized ballistic armor. Contracted to whoever hires them."
 	P.call_type = /datum/emergency_call/vsd
-	P.cost = 70000
+	P.cost = 20000
 	P.team_size = "5-15 operatives"
-	P.allowed_factions = list(FACTION_VSD)
 	ert_registry[P.id] = P
 
 	P = new()
 	P.id = "clf"
 	P.name = "Cult Cell Resistance Squad"
-	P.desc = "Heavy Cult cell armed with anti-corporate specialist weaponry. (Cult of Evolution only)"
+	P.desc = "Heavy Cult cell armed with specialist weaponry. (CoE only)"
 	P.call_type = /datum/emergency_call/clf
-	P.cost = 50000
+	P.cost = 10000
 	P.team_size = "5-15 fighters"
 	P.allowed_factions = list(FACTION_CLF)
 	ert_registry[P.id] = P
@@ -155,7 +144,7 @@
 // New ERT Datums
 // ---------------------------------------------------------------------
 
-// 1. Trauma Response Team
+// Trauma Response Team
 /datum/emergency_call/trauma_team
 	name = "Trauma Response Team"
 	mob_min = 1
@@ -195,7 +184,7 @@
 	H.apply_assigned_role_to_spawn(J)
 	to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are a Trauma Response Paramedic! Treat casualties, stabilize critical patients, and keep your squad standing!")]</p>")
 
-// 2. Precision Marksman Team
+// Precision Marksman Team
 /datum/emergency_call/sniper_team
 	name = "Precision Marksman Team"
 	mob_min = 1
@@ -233,7 +222,7 @@
 	H.apply_assigned_role_to_spawn(J)
 	to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are a Precision Sniper! Provide long-range fire support and neutralize key targets from afar.")]</p>")
 
-// 3. Tactical Recon Fireteam
+// Tactical Recon Fireteam
 /datum/emergency_call/recon_team
 	name = "Tactical Recon Fireteam"
 	mob_min = 2
