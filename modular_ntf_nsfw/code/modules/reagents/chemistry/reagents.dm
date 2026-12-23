@@ -16,6 +16,12 @@
 	toxpwr = 0.5
 	meltprob = 0
 
+/datum/reagent/toxin/acid/xeno_cum/strong
+	name = "Strong Acidic Semen"
+	toxpwr = 1
+	meltprob = 5
+	description = "The acidic semen supposed to be nutrition source for xenomorph sperm, now burning pain inside people, this will fuck anyone up with its potency.."
+
 /datum/reagent/toxin/acid/xeno_cum/sfw
 	name = "Corrosive Secretion"
 	description = "Acidic xenomorphic liquid, corrosive."

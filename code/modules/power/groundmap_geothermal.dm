@@ -427,7 +427,6 @@ GLOBAL_VAR_INIT(corrupted_generators, 0)
 	name = "\improper Reinforced Reactor Turbine"
 	is_corruptible = FALSE
 
-
 #undef GEOTHERMAL_NO_DAMAGE
 #undef GEOTHERMAL_LIGHT_DAMAGE
 #undef GEOTHERMAL_MEDIUM_DAMAGE

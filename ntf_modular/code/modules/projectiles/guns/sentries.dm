@@ -389,3 +389,7 @@ GLOBAL_VAR_INIT(ads_intercept_range, 9)
 	layer = WALL_OBJ_LAYER
 	icon = 'ntf_modular/icons/effects/lases.dmi'
 	icon_state = "ads_grenade_range"
+
+/obj/item/weapon/gun/sentry/flamer_sentry/premade
+	faction = FACTION_TERRAGOV
+	deployment_flags = IS_DEPLOYABLE|DEPLOYED_NO_PICKUP|DEPLOY_ON_INITIALIZE

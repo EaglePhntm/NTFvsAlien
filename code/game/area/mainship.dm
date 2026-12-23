@@ -2308,3 +2308,29 @@
 /area/mainship/groundhq/clf/hallways/bathroom
 	name = "Bathroom"
 	icon_state = "port"
+
+// fuckwawawsa
+/area/mainship/newhorizon/hangar
+	name = "New Horizons Station Hangar"
+	icon_state = "hangar"
+	minimap_color = MINIMAP_AREA_LZ
+
+/area/mainship/newhorizon/hallways
+	name = "New Horizons Station Hallway"
+	icon_state = "aft"
+	minimap_color = MINIMAP_AREA_SHIP
+
+/area/mainship/newhorizon/research
+	name = "New Horizons Station Research"
+	icon_state = "science"
+	minimap_color = MINIMAP_AREA_RESEARCH
+
+/area/mainship/newhorizon/oxygenfarm
+	name = "New Horizons Station Oxygen Farms"
+	icon_state = "port"
+	minimap_color = MINIMAP_AREA_SHIP
+
+/area/mainship/newhorizon/cryo
+	name = "New Horizons Station Cryo"
+	icon_state = "port"
+	minimap_color = MINIMAP_AREA_LIVING
