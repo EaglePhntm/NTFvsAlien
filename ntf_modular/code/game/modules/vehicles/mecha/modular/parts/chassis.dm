@@ -259,7 +259,7 @@
 	max_damage = 150
 	power_use = POWER_USAGE_LOW
 	has_hardpoints = list(HARDPOINT_BACK)
-	passenger_seats = 2
+	passenger_seats = 3
 	width = 1
 	pilot_positions = list(
 		list("1" = list(8, 3), "2" = list(8, 2), "4" = list(4, 3), "8" = list(12, 3)),
@@ -279,7 +279,7 @@
 	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
 	has_hardpoints = list(HARDPOINT_BACK)
-	passenger_seats = 1
+	passenger_seats = 2
 	width = 3
 	pilot_positions = list(
 		list("1" = list(8, 8), "2" = list(9, 2), "4" = list(4, 8), "8" = list(12, 8)),
@@ -298,24 +298,12 @@
 	mech_health = 500
 	power_use = POWER_USAGE_MED
 	climb_time = 1.5 SECONDS
-	passenger_seats = 1
+	passenger_seats = 2
 	width = 2
 	pilot_positions = list(
 		list("1" = list(8, 8), "2" = list(8, 8), "4" = list(4, 8), "8" = list(12, 8)),
 	)
 
-
-/*
- * Chassis with sprites from mech_parts_extra.dmi. Unpainted sprites without paint masks of their
- * own get one made from their bare metal (see get_modular_mech_mask()).
- */
-
-/**
- * Crawler: CEV-Eris's "walker" chassis. A low, heavily armoured frame with its own pair of claws
- * built in, so it takes no arm parts, and no sensors either: the pilot sits out in the open and
- * looks around for themselves, fully covered from the front, a little from the sides and not at all
- * from behind. Its software comes from a control module fitted in the chassis itself.
- */
 /obj/item/mech_part/chassis/crawler
 	part_armor = list(MELEE = 90, BULLET = 75, LASER = 75, ENERGY = 15, BOMB = 50)
 	name = "crawler chassis"
@@ -332,7 +320,6 @@
 	integrated_arms_type = /obj/item/mech_part/arms/integrated/crawler
 	has_hardpoints = list()
 	pilot_coverage = 30
-	// Front 120, clamped to full cover; sides 45; behind nothing.
 	coverage_multipliers = list(4, 1.5, 0)
 	cockpit_side = null
 	max_damage = 400
@@ -359,7 +346,7 @@
  */
 /obj/item/mech_part/chassis/cubical
 	cockpit_armor = COCKPIT_ARMORED
-	part_armor = list(MELEE = 85, BULLET = 70, LASER = 60, ENERGY = 15, BOMB = 40)
+	part_armor = list(MELEE = 85, BULLET = 75, LASER = 60, ENERGY = 15, BOMB = 40)
 	name = "cubical exosuit chassis"
 	desc = "A boxy, sealed cockpit built like a strongbox: thick walls on every side and one cramped hatch. Slow to climb into, hard to crack."
 	icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
