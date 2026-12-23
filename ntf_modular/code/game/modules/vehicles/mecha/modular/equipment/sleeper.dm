@@ -11,7 +11,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper
 	name = "mounted sleeper"
-	desc = "A sleeper pod built to ride on an exosuit's back. It keeps a patient stable and can synthesise and inject medicine."
+	desc = "A sleeper tube, bolted to the exosuit's back. Contains a vast array of medicinal reagent generators and a miniaturised cryogenic freezer to stablilize a single patient en route to a medical center."
 	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
 	icon_state = "mech_sleeper"
 	mech_overlay_state = "mech_sleeper"

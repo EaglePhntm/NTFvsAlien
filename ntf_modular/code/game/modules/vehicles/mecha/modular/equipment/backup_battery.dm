@@ -7,7 +7,7 @@
  */
 /obj/item/mecha_parts/mecha_equipment/backup_battery
 	name = "exosuit backup battery"
-	desc = "A shoulder-mounted second power cell. Takes over when the exosuit's own cell runs low."
+	desc = "A bulky, user-replaceable battery pack inside a protective shell, bolted to a exosuit's shoulder."
 	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
 	icon_state = "mech_battery"
 	mech_overlay_state = "mech_battery"

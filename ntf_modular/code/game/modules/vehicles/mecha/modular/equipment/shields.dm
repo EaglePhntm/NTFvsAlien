@@ -195,7 +195,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator
 	name = "exosuit energy shield"
-	desc = "A back-mounted shield projector. Absorbs most incoming damage while raised, at the cost of a lot of power."
+	desc = "A back-mounted shield projector. Projects a curved shield to cover the entirety of a exosuit's front, absorbing most of a attack's impact before it impacts. Does not provide complete blocking and consumes a lot of energy."
 	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
 	icon_state = "shield_droid"
 	mech_overlay_state = "shield_droid"
