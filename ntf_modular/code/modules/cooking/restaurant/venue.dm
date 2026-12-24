@@ -249,7 +249,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 		qdel(old_seat)
 		balloon_alert(user, "seat removed")
 		return
-	if(!do_after(user, 1 SECONDS, NONE, spot, BUSY_ICON_BUILD) || (locate(/obj/effect/robot_seat) in spot))
+	if(!do_after(user, 1 SECONDS, TRUE, spot, BUSY_ICON_BUILD) || (locate(/obj/effect/robot_seat) in spot))
 		return
 	new seat_type(spot)
 	balloon_alert(user, "seat placed")

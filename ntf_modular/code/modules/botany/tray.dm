@@ -302,7 +302,7 @@
 		to_chat(user, span_warning("There is nothing to cut out of this plant."))
 		return
 	var/choice = tgui_input_list(user, "What do you want to cut out of [seed.display_name]?", "Botanogenetic shears", options)
-	if(!choice || QDELETED(src) || !user.Adjacent(src) || user.incapacitated() || !istype(user.get_active_held_item(), /obj/item/geneshears))
+	if(!options[choice] || QDELETED(src) || !user.Adjacent(src) || user.incapacitated() || !istype(user.get_active_held_item(), /obj/item/geneshears))
 		return
 	cut_gene(choice, user)
 
@@ -311,7 +311,9 @@
 	if(health <= GENE_SHEAR_MIN_HEALTH)
 		return FALSE
 	var/datum/seed/unique_seed = get_unique_seed()
-	for(var/datum/plant_gene/gene AS in unique_seed?.genes + unique_seed?.get_reagent_genes())
+	if(!unique_seed)
+		return FALSE
+	for(var/datum/plant_gene/gene AS in unique_seed.genes + unique_seed.get_reagent_genes())
 		if(gene.get_name() != gene_name || !(gene.mutability_flags & PLANT_GENE_REMOVABLE))
 			continue
 		gene.remove_from(unique_seed)
@@ -355,7 +357,7 @@
 		return
 	user.visible_message(span_notice("[user] starts digging out [seed.display_name]..."), span_notice("You start digging out [seed.display_name]..."))
 	playsound(src, 'sound/weapons/shovel.ogg', 25, TRUE)
-	if(!do_after(user, 5 SECONDS, NONE, src, BUSY_ICON_BUILD) || !seed)
+	if(!do_after(user, 5 SECONDS, TRUE, src, BUSY_ICON_BUILD) || !seed)
 		return
 	to_chat(user, span_notice("You dig out [seed.display_name]."))
 	clear_plant()

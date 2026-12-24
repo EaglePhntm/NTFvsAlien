@@ -307,7 +307,7 @@
 		balloon_alert(user, "no room!")
 		return
 	user.visible_message(span_notice("[user] begins to plant [src]..."), span_notice("You begin to plant [src]..."))
-	if(!do_after(user, 8 SECONDS, NONE, src, BUSY_ICON_BUILD) || (locate(/obj/structure/hedge) in spot))
+	if(!do_after(user, 8 SECONDS, TRUE, src, BUSY_ICON_BUILD) || QDELETED(src) || (locate(/obj/structure/hedge) in spot))
 		return
 	new /obj/structure/hedge(spot)
 	qdel(src)
@@ -331,7 +331,7 @@
 	if(!opacity || user.a_intent == INTENT_HARM || !I.sharp)
 		return ..()
 	balloon_alert(user, "trimming...")
-	if(!do_after(user, 3 SECONDS, NONE, src, BUSY_ICON_BUILD))
+	if(!do_after(user, 3 SECONDS, TRUE, src, BUSY_ICON_BUILD))
 		return TRUE
 	set_opacity(FALSE)
 	balloon_alert(user, "you can see over it now")

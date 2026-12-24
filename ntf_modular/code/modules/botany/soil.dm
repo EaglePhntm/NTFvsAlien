@@ -12,7 +12,7 @@
 		return ..()
 	balloon_alert(user, "digging up soil...")
 	playsound(src, 'sound/weapons/shovel.ogg', 25, TRUE)
-	if(do_after(user, 3 SECONDS, NONE, src, BUSY_ICON_BUILD) && !QDELETED(src))
+	if(do_after(user, 3 SECONDS, TRUE, src, BUSY_ICON_BUILD) && !QDELETED(src))
 		new sack_type(loc)
 		qdel(src)
 	return TRUE
@@ -75,7 +75,7 @@
 	if((locate(/obj/machinery/hydroponics) in spot) || is_blocked_turf(spot))
 		balloon_alert(user, "no room!")
 		return
-	if(!do_after(user, 1 SECONDS, NONE, spot, BUSY_ICON_BUILD) || (locate(/obj/machinery/hydroponics) in spot))
+	if(!do_after(user, 1 SECONDS, TRUE, spot, BUSY_ICON_BUILD) || QDELETED(src) || (locate(/obj/machinery/hydroponics) in spot))
 		return
 	new soil_type(spot)
 	playsound(spot, 'ntf_modular/sound/effects/soil_plop.ogg', 50, TRUE)

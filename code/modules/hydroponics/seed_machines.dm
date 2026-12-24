@@ -16,7 +16,7 @@
 /obj/item/disk/botany/attack_self(mob/user as mob)
 	if(length(genes))
 		var/choice = tgui_alert(user, "Are you sure you want to wipe the disk?", "Xenobotany Data", list("No", "Yes"))
-		if(src && user && genes && choice == "Yes")
+		if(choice == "Yes" && !QDELETED(src) && loc == user && !user.incapacitated())
 			to_chat(user, "You wipe the disk data.")
 			name = initial(name)
 			desc = initial(name)

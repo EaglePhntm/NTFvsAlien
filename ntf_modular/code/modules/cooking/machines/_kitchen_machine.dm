@@ -24,7 +24,7 @@
 /obj/machinery/kitchen_machine/wrench_act(mob/living/user, obj/item/tool)
 	balloon_alert(user, "[anchored ? "un" : ""]securing...")
 	tool.play_tool_sound(src, 50)
-	if(!do_after(user, 2 SECONDS, NONE, src, BUSY_ICON_BUILD))
+	if(!do_after(user, 2 SECONDS, TRUE, src, BUSY_ICON_BUILD) || QDELETED(src))
 		return TRUE
 	setAnchored(!anchored)
 	balloon_alert(user, "[anchored ? "" : "un"]secured")
@@ -34,7 +34,7 @@
 	if(atom_flags & NODECONSTRUCT)
 		return FALSE
 	balloon_alert(user, "taking apart...")
-	if(!do_after(user, 4 SECONDS, NONE, src, BUSY_ICON_BUILD))
+	if(!do_after(user, 4 SECONDS, TRUE, src, BUSY_ICON_BUILD) || QDELETED(src))
 		return TRUE
 	default_deconstruction_crowbar(tool, TRUE)
 	return TRUE

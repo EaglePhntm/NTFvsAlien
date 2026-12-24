@@ -193,7 +193,7 @@
 	var/picked = possible[1]
 	if(length(possible) > 1)
 		picked = show_radial_menu(user, src, choices, require_near = TRUE, tooltips = TRUE)
-		if(!picked || QDELETED(src) || QDELETED(tool) || user.get_active_held_item() != tool)
+		if(!picked || QDELETED(src) || QDELETED(tool) || user.get_active_held_item() != tool || !user.Adjacent(src) || user.incapacitated())
 			return TRUE
 	var/list/chosen = possible[picked]
 	if(chosen["table"] && !on_work_surface())
@@ -212,7 +212,7 @@
 		playsound(src, 'sound/weapons/slice.ogg', 15, TRUE)
 	var/action = lowertext(chosen["verb"])
 	user.visible_message(span_notice("[user] starts to [action] [src]."), span_notice("You start to [action] [src]."))
-	if(!do_after(user, chosen["time"], NONE, src, BUSY_ICON_GENERIC))
+	if(!do_after(user, chosen["time"], TRUE, src, BUSY_ICON_GENERIC) || QDELETED(src))
 		return TRUE
 	if(chosen["table"] && !on_work_surface())
 		return TRUE

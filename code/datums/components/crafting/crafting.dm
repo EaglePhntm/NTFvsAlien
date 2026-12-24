@@ -224,8 +224,7 @@
 	if(recipe.crafting_flags & CRAFT_CHECK_DENSITY)
 		for(var/obj/object in dest_turf)
 			if(object.density && !(object.obj_flags & IGNORE_DENSITY) || object.obj_flags & BLOCKS_CONSTRUCTION)
-				crafter.balloon_alert(crafter, "something is in the way!")
-				return FALSE
+				return ", something is in the way."
 
 	var/area/area = get_area(dest_turf)
 	if(area.area_flags & NO_CONSTRUCTION)
@@ -510,6 +509,8 @@
 		if("make")
 			var/mob/user = usr
 			var/datum/crafting_recipe/crafting_recipe = locate(params["recipe"]) in (mode ? GLOB.cooking_recipes : GLOB.crafting_recipes)
+			if(busy || !crafting_recipe || crafting_recipe.non_craftable || !is_recipe_available(crafting_recipe, user))
+				return
 			busy = TRUE
 			ui_interact(user)
 			var/atom/movable/result = construct_item(user, crafting_recipe)

@@ -100,7 +100,7 @@
 		scoop.color = flavour.color
 		choices[flavour_name] = scoop
 	var/choice = show_radial_menu(user, src, choices, require_near = TRUE, tooltips = TRUE)
-	if(!choice || QDELETED(src))
+	if(!choice || QDELETED(src) || !can_interact(user))
 		return TRUE
 	if(flavours[choice])
 		selected_flavour = flavours[choice]

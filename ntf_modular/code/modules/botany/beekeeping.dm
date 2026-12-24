@@ -133,7 +133,7 @@
 		balloon_alert(user, "empty!")
 		return TRUE
 	var/choice = tgui_input_list(user, "What do you want to take out?", "Apiary", options)
-	if(!choice || QDELETED(src) || !user.Adjacent(src) || user.incapacitated())
+	if(!choice || QDELETED(src) || !user.Adjacent(src) || user.incapacitated() || disturb(user))
 		return TRUE
 	if(choice == "Queen bee")
 		take_queen(user)

@@ -165,7 +165,7 @@
 		var/datum/biogenerator_product/product = products[product_name]
 		choices["[product_name] - [product.cost] biomass"] = product
 	var/choice = tgui_input_list(user, "What do you want to make? It holds [round(biomass)] biomass.", "Biogenerator", choices)
-	if(!choice || QDELETED(src) || !user.Adjacent(src) || user.incapacitated())
+	if(!choices[choice] || QDELETED(src) || !can_interact(user))
 		return TRUE
 	make_product(choices[choice], user)
 	return TRUE

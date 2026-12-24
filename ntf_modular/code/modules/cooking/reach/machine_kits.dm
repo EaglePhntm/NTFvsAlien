@@ -77,7 +77,7 @@
 			balloon_alert(user, "no room!")
 			return
 	balloon_alert(user, "setting up...")
-	if(!do_after(user, 4 SECONDS, NONE, target, BUSY_ICON_BUILD))
+	if(!do_after(user, 4 SECONDS, TRUE, target, BUSY_ICON_BUILD) || QDELETED(src))
 		return
 	for(var/obj/thing in target)
 		if(thing.density)

@@ -305,9 +305,11 @@
 		if(open)
 			return
 
-		var/t = stripped_input(user, "Enter what you want to add to the tag:", "Write", "", 30)
+		var/new_tag = ask_for_label(user, src, "What do you want to write on the tag?", boxtag, 30)
+		if(isnull(new_tag) || open)
+			return
 
-		boxtag = "[boxtag][t]"
+		boxtag = new_tag
 
 		update_icon()
 

@@ -8,7 +8,7 @@
 	if(stat != DEAD || !length(plant_drops) || !I.sharp || user.a_intent == INTENT_HARM)
 		return ..()
 	user.visible_message(span_notice("[user] starts cutting up [src]."), span_notice("You start cutting up [src]."))
-	if(!do_after(user, 3 SECONDS, NONE, src, BUSY_ICON_GENERIC) || QDELETED(src))
+	if(!do_after(user, 3 SECONDS, TRUE, src, BUSY_ICON_GENERIC) || QDELETED(src))
 		return TRUE
 	playsound(src, 'sound/weapons/slice.ogg', 25, TRUE)
 	for(var/drop in plant_drops)

@@ -216,6 +216,7 @@
 #include "code\modules\cooking\base\food_chemistry.dm"
 #include "code\modules\cooking\base\food_crafting.dm"
 #include "code\modules\cooking\base\ingredients_holder.dm"
+#include "code\modules\cooking\base\labels.dm"
 #include "code\modules\cooking\base\living_food.dm"
 #include "code\modules\cooking\base\rotting.dm"
 #include "code\modules\cooking\base\special_foods.dm"

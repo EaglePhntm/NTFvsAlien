@@ -193,37 +193,38 @@
 			thing.forceMove(drop_location())
 			usr.put_in_hands(thing)
 	else if(href_list["op"] && packet)
-		var/operation = href_list["op"]
-		if(operation in list("extract", "remove", "replace", "insert"))
-			if(operation == "insert" ? can_insert() : find_gene(href_list["gene"]))
-				pending = list(operation, href_list["gene"])
+		if(can_do(href_list["op"], href_list["gene"]))
+			pending = list(href_list["op"], href_list["gene"])
 	interact(usr)
 
-/obj/machinery/plantgenes/proc/finish_operation(operation, gene_name, mob/user)
+/obj/machinery/plantgenes/proc/can_do(operation, gene_name)
 	if(!packet)
+		return FALSE
+	if(operation == "insert")
+		return can_insert()
+	var/datum/plant_gene/gene = find_gene(gene_name)
+	if(!gene)
+		return FALSE
+	switch(operation)
+		if("extract")
+			return can_extract(gene)
+		if("replace")
+			return can_replace(gene)
+		if("remove")
+			return gene.mutability_flags & PLANT_GENE_REMOVABLE
+	return FALSE
+
+/obj/machinery/plantgenes/proc/finish_operation(operation, gene_name, mob/user)
+	if(!can_do(operation, gene_name))
 		return FALSE
 	var/datum/plant_gene/gene = find_gene(gene_name)
 	if(operation == "extract")
-		if(!gene || !can_extract(gene))
-			return FALSE
 		disk.gene = gene.copy()
 		disk.update_appearance()
 		var/obj/item/used_packet = packet
 		qdel(used_packet)
 		done(user)
 		return TRUE
-	switch(operation)
-		if("insert")
-			if(!can_insert())
-				return FALSE
-		if("replace")
-			if(!gene || !can_replace(gene))
-				return FALSE
-		if("remove")
-			if(!gene || !(gene.mutability_flags & PLANT_GENE_REMOVABLE))
-				return FALSE
-		else
-			return FALSE
 	packet.seed = packet.seed.make_unique(modified = TRUE)
 	if(operation == "remove")
 		gene = find_gene(gene_name) // The one on the copy
@@ -270,7 +271,7 @@
 	refresh_window(last_user?.resolve())
 
 /obj/machinery/botany/Topic(href, href_list)
-	if(active)
+	if(active || (href_list["get_gene"] && !GLOB.gene_tag_masks[href_list["get_gene"]]))
 		return TRUE
 	. = ..()
 	if(.)
