@@ -56,6 +56,8 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 
 	// sort mobs
 	for(var/datum/data/record/t in GLOB.datacore.general)
+		if(t.fields["suspect"]) // Not a person anybody knows, only a police file.
+			continue
 		var/name = t.fields["name"]
 		var/rank = t.fields["rank"]
 		var/squad_name = t.fields["squad"]

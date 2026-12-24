@@ -5,6 +5,18 @@ type PlayerPreferencesData = {
   tabIndex: number;
 };
 
+type AntagPreferencesData = {
+  antag_banned: boolean | number;
+  antag_roles: string[];
+  antagonists: {
+    name: string;
+    description: string;
+    who: string;
+    wanted: number;
+    banned: boolean | number;
+  }[];
+};
+
 type CharacterCustomizationData = {
   random_name: number;
   gender: string;
