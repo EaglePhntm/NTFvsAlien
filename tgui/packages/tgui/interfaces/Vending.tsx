@@ -148,7 +148,8 @@ const Buying = (props: BuyingModalProps) => {
   return (
     <Section title={'You have selected ' + vending.product_name}>
       <Box>
-        Please swipe your ID to pay for the article.
+        Please swipe your ID to pay{' '}
+        {vending.prod_price > 0 ? '$' + vending.prod_price : 'for the article'}.
         <Divider />
         <Button onClick={() => act('swipe')} icon="id-card" ml="6px">
           Swipe
@@ -167,6 +168,7 @@ type VendingProductEntryProps = {
   product_name: string;
   prod_desc: string;
   prod_ref: string;
+  prod_price?: number;
 };
 
 const ProductEntry = (props: VendingProductEntryProps) => {
@@ -174,7 +176,14 @@ const ProductEntry = (props: VendingProductEntryProps) => {
 
   const { currently_vending } = data;
 
-  const { stock, product_color, product_name, prod_desc, prod_ref } = props;
+  const {
+    stock,
+    product_color,
+    product_name,
+    prod_desc,
+    prod_ref,
+    prod_price,
+  } = props;
 
   const [showDesc, setShowDesc] = useLocalState<String | null>(
     'showDesc',
@@ -186,6 +195,11 @@ const ProductEntry = (props: VendingProductEntryProps) => {
       labelColor="white"
       buttons={
         <>
+          {!!prod_price && (
+            <Box inline mr={1}>
+              {'$' + prod_price}
+            </Box>
+          )}
           {stock >= 0 && (
             <Box inline>
               <ProgressBar
@@ -253,6 +267,7 @@ const Products = (props) => {
                     product_name={display_record.product_name}
                     prod_desc={display_record.prod_desc}
                     prod_ref={display_record.ref}
+                    prod_price={display_record.prod_price}
                   />
                 )
               );

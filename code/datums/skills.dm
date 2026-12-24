@@ -606,7 +606,7 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	name = "KN Squad Leader"
 	rifles = SKILL_RIFLES_TRAINED
 
-/datum/skills/sl/cult
+/datum/skills/sl/clf
 	name = "Cultist Sect Leader"
 	construction = SKILL_CONSTRUCTION_METAL
 	engineer = SKILL_ENGINEER_METAL
