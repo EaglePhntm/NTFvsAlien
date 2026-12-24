@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	text = trim(text, max_length + 1)
 	return passes_ic_filter(text, user) ? html_encode(text) : null
 
-/// Turns what a window sent into a number, or null. "nan" also counts as a number to text2num().
+/// Turns what a window sent into a number, or null. JSON can hold NaN, which isn't equal to itself. It can also hold infinity, so limit the result.
 /proc/clean_window_number(value)
 	if(istext(value))
 		value = text2num(value)
@@ -370,7 +370,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	var/datum/data/record/security_record = find_security_record(record)
 	if(!security_record || !isliving(user) || isnull(amount) || amount < 1)
 		return FALSE
-	amount = round(min(amount, MAX_FINE)) // Rounding an infinite number breaks it.
+	amount = round(min(amount, MAX_FINE))
 	reason = clean_window_text(reason || "", RECORDS_MAX_REASON, user)
 	if(isnull(reason))
 		return FALSE
