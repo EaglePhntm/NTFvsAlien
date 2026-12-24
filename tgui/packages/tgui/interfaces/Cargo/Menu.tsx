@@ -86,8 +86,8 @@ export const Menu = (props: MenuProps) => {
 
   return (
     <Section height="100%" p="5px">
-      {personal_purchase ? 'Personal balance' : 'Requisitions budget'}: $
-      <AnimatedNumber value={displayedBalance} />
+      {personal_purchase ? 'Personal balance' : 'Requisitions budget'}:
+      <AnimatedNumber value={displayedBalance} />c
       <Button
         fluid
         mt={0.5}
