@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Box,
   Button,
@@ -25,6 +26,7 @@ const SCREEN = {
   CONFIRM_LEVEL: 10,
   RELATIONS: 11,
   LOANS: 12,
+  ERT: 13,
 };
 
 type RelationEntry = {
@@ -61,6 +63,22 @@ type LoanEntry = {
 type LoanTarget = {
   faction: string;
   name: string;
+};
+
+type ErtEntry = {
+  id: string;
+  name: string;
+  desc: string;
+  cost: number;
+  teamSize: string;
+  factionLocked: boolean;
+};
+
+type ErtData = {
+  entries: ErtEntry[];
+  commandBalance: number;
+  securityBalance: number;
+  beaconBusy: boolean;
 };
 
 type CommData = {
@@ -106,6 +124,7 @@ type CommData = {
     principal_percent: number;
     interest_percent: number;
   };
+  erts?: ErtData;
 };
 
 type ActionFn = (action: string, params?: Record<string, unknown>) => void;
@@ -179,6 +198,16 @@ const MainMenu = ({ act, data }: { act: ActionFn; data: CommData }) => {
             disabled={!data.fullyAuthenticated}
           >
             Inter-faction loans and transfers
+          </MenuButton>
+          <MenuButton
+            act={act}
+            action="ert"
+            icon="people-arrows"
+            disabled={
+              !data.fullyAuthenticated || !(data.erts?.entries?.length ?? 0)
+            }
+          >
+            Purchase emergency response teams
           </MenuButton>
           {!!data.withdrawal?.allowed && (
             <Box mb={0.5}>
@@ -674,6 +703,134 @@ const Loans = ({ act, data }: { act: ActionFn; data: CommData }) => (
   </Stack>
 );
 
+const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
+  const erts = data.erts;
+  const entries = erts?.entries ?? [];
+  const [selected, setSelected] = useState(entries[0]?.id ?? '');
+  const [fund, setFund] = useState('Command');
+  const selectedErt =
+    entries.find((entry) => entry.id === selected) ?? entries[0];
+  const balance =
+    fund === 'Security'
+      ? (erts?.securityBalance ?? 0)
+      : (erts?.commandBalance ?? 0);
+
+  if (!entries.length) {
+    return (
+      <Section title="Emergency Response Teams">
+        <NoticeBox info>
+          No response teams can be contracted by {data.factionName}.
+        </NoticeBox>
+      </Section>
+    );
+  }
+
+  return (
+    <Stack vertical>
+      <Section title="Purchase Emergency Response Team">
+        <Box mb={1} italic>
+          Contract a response team using your Command or Security department
+          fund. Teams are equipped for their role and IFF-affiliated with{' '}
+          {data.factionName}. If High Command denies the request or no team
+          launches, the full cost is refunded.
+        </Box>
+        <LabeledList>
+          <LabeledList.Item label="Command fund">
+            ${erts?.commandBalance ?? 0}
+          </LabeledList.Item>
+          <LabeledList.Item label="Security fund">
+            ${erts?.securityBalance ?? 0}
+          </LabeledList.Item>
+        </LabeledList>
+        {!!erts?.beaconBusy && (
+          <Box mt={1}>
+            <NoticeBox>
+              The distress beacon is currently active or recalibrating.
+            </NoticeBox>
+          </Box>
+        )}
+        <Box mt={1} mb={0.5} bold>
+          Available teams
+        </Box>
+        <Stack vertical>
+          {entries.map((entry) => (
+            <Stack.Item key={entry.id}>
+              <Button
+                fluid
+                align="left"
+                selected={selectedErt?.id === entry.id}
+                onClick={() => setSelected(entry.id)}
+              >
+                {entry.name} — ${entry.cost} ({entry.teamSize})
+                {!!entry.factionLocked && ' [Exclusive]'}
+              </Button>
+            </Stack.Item>
+          ))}
+        </Stack>
+      </Section>
+      {!!selectedErt && (
+        <Section title={selectedErt.name}>
+          <Box mb={1}>{selectedErt.desc}</Box>
+          <LabeledList>
+            <LabeledList.Item label="Crew">
+              {selectedErt.teamSize}
+            </LabeledList.Item>
+            <LabeledList.Item label="Cost">${selectedErt.cost}</LabeledList.Item>
+            <LabeledList.Item label="Pay from">
+              <select
+                id="ert-fund"
+                value={fund}
+                onChange={(event) => setFund(event.target.value)}
+                style={{ backgroundColor: 'white', color: 'black' }}
+              >
+                <option value="Command">
+                  Command (${erts?.commandBalance ?? 0})
+                </option>
+                <option value="Security">
+                  Security (${erts?.securityBalance ?? 0})
+                </option>
+              </select>
+            </LabeledList.Item>
+            <LabeledList.Item label="Selected fund balance">
+              ${balance}
+            </LabeledList.Item>
+            <LabeledList.Item label="Custom Message">
+              <input
+                id="ert-message"
+                type="text"
+                defaultValue="Stand by for operational orders."
+                style={{ backgroundColor: 'white', color: 'black', width: '100%' }}
+              />
+            </LabeledList.Item>
+          </LabeledList>
+          <Box mt={1}>
+            <Button.Confirm
+              color="good"
+              icon="broadcast-tower"
+              disabled={
+                !data.fullyAuthenticated ||
+                !!erts?.beaconBusy ||
+                balance < selectedErt.cost
+              }
+              onClick={() =>
+                act('purchaseert', {
+                  ert: selectedErt.id,
+                  fund,
+                  message: (
+                    document.getElementById('ert-message') as HTMLInputElement
+                  )?.value,
+                })
+              }
+            >
+              Purchase for ${selectedErt.cost}
+            </Button.Confirm>
+          </Box>
+        </Section>
+      )}
+    </Stack>
+  );
+};
+
 export const Communications = (props) => {
   const { act, data } = useBackend<CommData>();
   const screen = data.screen ?? SCREEN.DEFAULT;
@@ -781,6 +938,7 @@ export const Communications = (props) => {
             )}
             {screen === SCREEN.RELATIONS && <Relations act={act} data={data} />}
             {screen === SCREEN.LOANS && <Loans act={act} data={data} />}
+            {screen === SCREEN.ERT && <ErtPurchases act={act} data={data} />}
           </Stack.Item>
         </Stack>
       </Window.Content>

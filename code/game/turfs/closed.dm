@@ -13,10 +13,14 @@
 	var/junctiontype = NONE
 	///used for plasmacutter deconstruction
 	var/open_turf_type = /turf/open/floor/plating
+	/// Whether the debris element has been added. It waits for the first hit, as adding it to every wall and rock slows down startup.
+	var/has_debris_element = FALSE
 
-/turf/closed/Initialize(mapload)
-	. = ..()
-	add_debris_element()
+/turf/closed/bullet_act(atom/movable/projectile/proj)
+	if(!has_debris_element)
+		has_debris_element = TRUE
+		add_debris_element()
+	return ..()
 
 /turf/closed/hitby(atom/movable/AM, speed = 5)
 	AM.set_throwing(FALSE)

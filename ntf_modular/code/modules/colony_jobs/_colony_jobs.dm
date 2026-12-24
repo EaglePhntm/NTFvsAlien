@@ -4,12 +4,15 @@
  * - Maintenance (maintenance.dm): potholes, broken lights, tripped APCs, leaks and frayed wiring that pay whoever fixes them.
  * - Mining (mineshaft.dm): a mine under the ground map, reached by digging down with a pickaxe.
  * - Mine work (mine_jobs.dm): sewer repairs, ceilings that need propping up, and lost cargo to haul out.
+ * - Civilian work (civilian_jobs.dm): people who want a meal, a drink, produce, medicine, a parcel or a talk, and chores.
  * - Rescue (crash_patient.dm): injured people crash-land and pay to be treated, or can be captured and sold.
  */
 
 /// The share of a sale that goes to the person who dug or chopped the goods up and sold them.
 #define SELLER_SHARE 0.3
 #define MAX_POTHOLES 4
+/// Maps with fewer road turfs than this get sinkholes in the open instead of potholes.
+#define MIN_ROAD_TURFS 40
 #define MAX_FAULTS 4
 #define MAX_JOB_LIGHTS 4
 #define FIRST_PATIENT_TIME (15 MINUTES)
@@ -26,7 +29,7 @@ SUBSYSTEM_DEF(colony_jobs)
 	var/ground_z
 	/// Z level of the mine, if one was generated.
 	var/mine_z
-	/// The ground map's open turfs, and the grass and road among them.
+	/// The ground map's open turfs, and the grass and road among them. Maps without roads have their open ground as road.
 	var/list/ground_turfs = list()
 	var/list/grass_turfs = list()
 	var/list/road_turfs = list()
@@ -39,8 +42,11 @@ SUBSYSTEM_DEF(colony_jobs)
 	/// Faults and lost cargo in the mine.
 	var/list/mine_faults = list()
 	var/list/lost_cargo = list()
-	var/mob/living/carbon/human/crash_patient/patient
+	/// Crashed pods that are still here, with their patients.
+	var/list/crash_landings = list()
 	var/next_patient = 0
+	/// Work that turned up since the last radio report: description -> where.
+	var/list/new_work = list()
 
 /datum/controller/subsystem/colony_jobs/stat_entry(msg)
 	msg = "Potholes:[length(potholes)] Faults:[length(faults)] Lights:[length(broken_lights)] Mine:[length(mine_faults)]"
@@ -61,9 +67,11 @@ SUBSYSTEM_DEF(colony_jobs)
 	grow_trees(1)
 	make_maintenance_work()
 	make_mine_work()
-	if(world.time >= next_patient && !patient)
+	make_civilian_work()
+	report_new_work()
+	if(world.time >= next_patient && !length(crash_landings))
 		next_patient = world.time + rand(PATIENT_INTERVAL_MIN, PATIENT_INTERVAL_MAX)
-		crash_land_patient()
+		crash_land_patients()
 
 /// Reads the map and sets up what's there from the start of the round.
 /datum/controller/subsystem/colony_jobs/proc/start_jobs()
@@ -79,16 +87,24 @@ SUBSYSTEM_DEF(colony_jobs)
 		ground_turfs += spot
 		if(istype(spot, /turf/open/ground/grass))
 			grass_turfs += spot
-		else if(istype(spot, /turf/open/urban/street) || istype(spot, /turf/open/floor/plating/ground/desertdam/asphalt))
+		else if(is_road_turf(spot))
 			road_turfs += spot
 		CHECK_TICK
+	if(length(road_turfs) < MIN_ROAD_TURFS) // Without proper roads, the open ground caves in instead.
+		road_turfs.Cut()
+		for(var/turf/open/spot AS in ground_turfs)
+			var/area/spot_area = spot.loc
+			if(spot_area.outside && spot_area.ceiling == CEILING_NONE && !istype(spot, /turf/open/liquid))
+				road_turfs += spot
+			CHECK_TICK
 	next_patient = world.time + FIRST_PATIENT_TIME
 	grow_trees(INITIAL_TREES)
 	if(mine_z)
 		open_mine()
+	colony_radio("Colony Works Dispatch", "Automated dispatch online. Repairs, deliveries and odd jobs are called in on this channel and marked on your map, and they pay straight into your account. Ore and logs sell on the export pads.")
 
-/// A random turf from one of the lists above that passes the check, or null.
-/datum/controller/subsystem/colony_jobs/proc/find_ground_turf(datum/callback/check, list/candidates = ground_turfs, attempts = 300)
+/// A random turf from one of the lists above that passes the check, or null. If thorough, it goes through all of them when guessing doesn't find one.
+/datum/controller/subsystem/colony_jobs/proc/find_ground_turf(datum/callback/check, list/candidates = ground_turfs, attempts = 300, thorough = FALSE)
 	if(!length(candidates))
 		return null
 	for(var/i in 1 to attempts)
@@ -96,16 +112,26 @@ SUBSYSTEM_DEF(colony_jobs)
 		if(is_free_job_turf(candidate) && check.Invoke(candidate))
 			return candidate
 		CHECK_TICK
+	if(!thorough)
+		return null
+	var/start = rand(1, length(candidates))
+	for(var/i in 0 to length(candidates) - 1)
+		var/turf/candidate = candidates[(start + i) % length(candidates) + 1]
+		if(is_free_job_turf(candidate) && check.Invoke(candidate))
+			return candidate
+		CHECK_TICK
 	return null
 
-/// TRUE for an open turf away from bases, landing zones and anything solid.
-/proc/is_free_job_turf(turf/candidate)
+/// TRUE for an open turf away from bases, landing zones and anything solid. With crush_plants, trees and bushes don't count.
+/proc/is_free_job_turf(turf/candidate, crush_plants = FALSE)
 	if(!isopenturf(candidate) || candidate.density || isspaceturf(candidate) || istype(candidate, /turf/open/liquid))
 		return FALSE
 	var/area/candidate_area = candidate.loc
 	if(istype(candidate_area, /area/shuttle) || (candidate_area.area_flags & (MARINE_BASE|NEAR_FOB|NO_CONSTRUCTION)))
 		return FALSE
 	for(var/obj/thing in candidate)
+		if(crush_plants && istype(thing, /obj/structure/flora))
+			continue
 		if(thing.density || istype(thing, /obj/structure/ladder))
 			return FALSE
 	for(var/obj/docking_port/stationary/dock AS in SSshuttle.stationary)
@@ -115,6 +141,22 @@ SUBSYSTEM_DEF(colony_jobs)
 		if(candidate.x >= min(corners[1], corners[3]) && candidate.x <= max(corners[1], corners[3]) && candidate.y >= min(corners[2], corners[4]) && candidate.y <= max(corners[2], corners[4]))
 			return FALSE
 	return TRUE
+
+/// Says something on the colony's radio channel.
+/proc/colony_radio(speaker_name, message, turf/from)
+	colony_disaster_radio(list(FACTION_NEUTRAL), speaker_name, message, from)
+
+/// Reads out the work that turned up since the last report, all in one message.
+/datum/controller/subsystem/colony_jobs/proc/report_new_work()
+	if(!length(new_work))
+		return
+	colony_radio("Colony Works Dispatch", "New jobs: [english_list(new_work)]. They're marked on your map.")
+	new_work.Cut()
+
+/// Puts a new job in the next radio report.
+/proc/report_colony_job(atom/job, description)
+	var/turf/where = get_turf(job)
+	SScolony_jobs.new_work += "[description] at [get_area_name(where)] ([where.x], [where.y])"
 
 /// Shows a job on everyone's map.
 /proc/mark_colony_job(atom/job, icon_state)
@@ -169,6 +211,14 @@ SUBSYSTEM_DEF(colony_jobs)
 			log_bundle = new(pad_turf)
 			log_bundle.name = "log bundle"
 		log.forceMove(log_bundle)
+
+	// Ore boxes stay, and only what's in them is sold.
+	for(var/obj/structure/ore_box/box in pad_turf)
+		if(!length(box.contents))
+			continue
+		var/obj/structure/closet/crate/ore_haul/ore_load = new(pad_turf)
+		for(var/obj/item/ore/ore in box)
+			ore.forceMove(ore_load)
 
 	var/list/goods = list()
 	for(var/atom/movable/thing AS in pad_turf)

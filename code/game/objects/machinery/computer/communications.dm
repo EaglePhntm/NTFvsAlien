@@ -124,6 +124,7 @@
 	data["commandBalance"] = command_fund ? round(command_fund.money, 0.01) : 0
 	data["loanTerms"] = faction_loan_terms()
 	data["withdrawal"] = withdrawal_ui_data(faction)
+	data["erts"] = purchasable_ert_ui_data(faction)
 
 	return data
 
@@ -361,6 +362,76 @@
 				return TRUE
 			SSticker.mode.activate_distress(E)
 			E.base_probability = 0
+			state = STATE_DEFAULT
+			return TRUE
+
+		if("ert")
+			state = STATE_ERT
+			return TRUE
+
+		if("purchaseert")
+			if(authenticated != 2)
+				return TRUE
+			if(state != STATE_ERT)
+				state = STATE_ERT
+				return TRUE
+
+			var/datum/purchasable_ert/ert = get_purchasable_ert_by_id(params["ert"])
+			if(!can_faction_buy_ert(faction, ert))
+				to_chat(user, span_warning("That response team is not available to [faction]."))
+				return TRUE
+			if(!SSticker?.mode || just_called || SSticker.mode.waiting_for_candidates || SSticker.mode.on_distress_cooldown)
+				to_chat(user, span_warning("The distress beacon is currently unavailable."))
+				return TRUE
+
+			var/fund_department = params["fund"]
+			if(fund_department != "Command" && fund_department != "Security")
+				to_chat(user, span_warning("Select a Command or Security department fund."))
+				return TRUE
+
+			var/dispatch_order = params["message"] ? trim(strip_html(params["message"])) : null
+			if(dispatch_order && ((!CAN_BYPASS_FILTER(user) && is_ic_filtered(dispatch_order)) || NON_ASCII_CHECK(dispatch_order)))
+				to_chat(user, span_warning("That dispatch order can't be sent. Please reword it."))
+				return TRUE
+
+			initialize_funds()
+			var/datum/money_account/fund = get_department_fund(faction, fund_department)
+			if(!withdraw_from_account(fund, ert.cost, "ERT Dispatch", "Purchase of [ert.name]", "COMMS"))
+				to_chat(user, span_warning("Your [fund_department] department fund cannot cover the [ert.cost]c fee."))
+				return TRUE
+
+			var/datum/emergency_call/E = new ert.call_type()
+			E.was_purchased = TRUE
+			E.purchasing_faction = faction
+			E.purchase_cost = ert.cost
+			E.purchase_fund_department = fund_department
+			if(dispatch_order)
+				E.dispatch_message = dispatch_order
+				log_game("[key_name(user)] set the dispatch order for [ert.name]: [dispatch_order]")
+
+			var/list/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
+			SSticker.mode.distress_cancelled = FALSE
+			just_called = TRUE
+			var/admin_response = admin_approval("<span color='prefix'>PURCHASED ERT:</span> [ADMIN_TPMONTY(user)] purchased [ert.name] for [faction] ([fund_department], [ert.cost]c). Humans: [All[1]], Xenos: [All[2]].",
+				user_message = span_boldnotice("Your purchased [ert.name] will launch in 60 seconds unless High Command responds otherwise."),
+				options = list("approve" = "approve", "deny" = "deny", "deny without annoncing" = "deny without annoncing"),
+				user = user, admin_sound = sound('sound/effects/sos-morse-code.ogg', channel = CHANNEL_ADMIN))
+			just_called = FALSE
+			cooldown_request = world.time
+			if(admin_response != "approve" || !SSticker?.mode || SSticker.mode.on_distress_cooldown || SSticker.mode.waiting_for_candidates)
+				E.refund_purchase()
+				if(admin_response == "deny")
+					priority_announce("The distress signal has been blocked, the launch tubes are now recalibrating.", "Distress Beacon")
+				state = STATE_ERT
+				return TRUE
+			if(!SSticker.mode.activate_distress(E))
+				E.refund_purchase()
+				state = STATE_ERT
+				return TRUE
+
+			faction_announce("[faction] has contracted [ert.name] for [ert.cost]c from the [fund_department] department fund.", "ERT Contract", "Emergency response team inbound.", should_play_sound = TRUE, to_faction = faction)
+			message_admins("[ADMIN_TPMONTY(user)] purchased [ert.name] for [faction] using [fund_department] funds ([ert.cost]c).")
+			log_game("[key_name(user)] purchased [ert.name] for [faction] using [fund_department] funds ([ert.cost]c).")
 			state = STATE_DEFAULT
 			return TRUE
 
@@ -612,3 +683,4 @@
 #undef STATE_CONFIRM_LEVEL
 #undef STATE_RELATIONS
 #undef STATE_LOANS
+#undef STATE_ERT

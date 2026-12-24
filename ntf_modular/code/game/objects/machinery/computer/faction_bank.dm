@@ -32,6 +32,9 @@
 
 	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
 	dat += "<div class='bank-card'><h3>Department funding</h3>"
+	var/current_tax = faction_sales_tax_rate(faction)
+	dat += "<form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='set_tax'>"
+	dat += "<div class='bank-row'><span class='bank-label'>Sales tax</span><input class='bank-input bank-input-sm' type='text' name='amount' value='[current_tax]'> <input class='bank-btn' type='submit' value='Update'></div></form>"
 	dat += "<div class='bank-row'><span class='bank-label'>[COMMAND_DEPARTMENT] fund</span><span class='bank-balance'>[get_account_balance(command_fund)]c</span></div>"
 	dat += "<table class='bank-table'><tr><th>Department</th><th>Balance</th><th>Send now</th><th>Every cycle</th></tr>"
 	for(var/department in GLOB.department_names)
@@ -40,10 +43,15 @@
 			continue
 		dat += "<tr><td>[department]</td><td>[get_account_balance(fund)]c</td>"
 		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='allocate'><input type='hidden' name='target' value='[account_key(fund)]'>"
-		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'> <input class='bank-btn bank-btn-good' type='submit' value='Send'></form></td>"
+		dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>c <input class='bank-btn bank-btn-good' type='submit' value='Send'></form></td>"
 		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='auto_transfer'><input type='hidden' name='target' value='[account_key(fund)]'>"
-		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='[get_department_auto_transfer(faction, department)]'> <input class='bank-btn' type='submit' value='Set'></form></td></tr>"
-	dat += "</table><div class='bank-muted'>Money is sent from the [COMMAND_DEPARTMENT] fund. A negative amount per cycle takes money back from the department instead. [economy_cycle_text()]</div></div>"
+		dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='[get_department_auto_transfer(faction, department)]'>c <input class='bank-btn' type='submit' value='Set'></form></td></tr>"
+	dat += "</table><div class='bank-muted'>Money is sent from the [COMMAND_DEPARTMENT] fund. A negative amount per cycle takes money back from the department instead. [economy_cycle_text()]</div>"
+	var/auto_pay = auto_pay_enabled(GLOB.payroll_auto_pay, faction)
+	dat += "<div class='bank-row'><span class='bank-label'>Automatic wage funding</span><span class='[auto_pay ? "bank-ok" : "bank-warn"]'>[auto_pay ? "ON" : "OFF"]</span>"
+	dat += "<a class='bank-btn' href='byond://?src=[text_ref(owner)];bank_action=toggle_auto_pay'>Turn [auto_pay ? "off" : "on"]</a>"
+	dat += "<a class='bank-btn bank-btn-good' href='byond://?src=[text_ref(owner)];bank_action=run_cycle'>Run cycle now</a></div>"
+	dat += "<div class='bank-muted'>When it's on, every department is sent exactly what its wages cost each cycle, and the amounts set above come on top as extra money. Running a cycle now sends the transfers and pays wages early.</div></div>"
 
 	for(var/key in accounts)
 		var/list/info = accounts[key]
@@ -59,7 +67,7 @@
 
 		dat += "<form name='bank_fine' action='?src=[text_ref(owner)]' method='get'>"
 		dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='fine'><input type='hidden' name='target' value='[key]'>"
-		dat += "<div class='bank-row'><span class='bank-label'>Issue fine</span>$<input class='bank-input bank-input-sm' type='text' name='amount' value='100'>"
+		dat += "<div class='bank-row'><span class='bank-label'>Issue fine</span><input class='bank-input bank-input-sm' type='text' name='amount' value='100'>c"
 		dat += "Reason: <input class='bank-input' type='text' name='reason' value='Infraction'>"
 		dat += "<input class='bank-btn bank-btn-bad' type='submit' value='Issue fine'></div></form>"
 
@@ -90,7 +98,7 @@
 		else
 			dat += "<form name='bank_create' action='?src=[text_ref(owner)]' method='get'>"
 			dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='create'>"
-			dat += "<div class='bank-row'><span class='bank-label'>Starting balance</span>$<input class='bank-input bank-input-sm' type='text' name='starting_amount' value='0'>"
+			dat += "<div class='bank-row'><span class='bank-label'>Starting balance</span><input class='bank-input bank-input-sm' type='text' name='starting_amount' value='0'>c"
 			dat += "<input class='bank-btn bank-btn-good' type='submit' value='Create and link account'></div></form>"
 	else
 		dat += "<div class='bank-muted'>Insert an ID card to create and link a new bank account.</div>"
@@ -121,6 +129,18 @@
 	var/faction = bank_console_faction(user, owner)
 	if(!faction)
 		to_chat(user, span_warning("You do not belong to a faction with managed bank accounts."))
+		return TRUE
+
+	if(action == "toggle_auto_pay")
+		var/enabled = toggle_auto_pay(GLOB.payroll_auto_pay, faction)
+		log_account_action(get_department_fund(faction, COMMAND_DEPARTMENT), user.real_name, "Automatic wage funding turned [enabled ? "on" : "off"]")
+		owner.interact(user)
+		return TRUE
+
+	if(action == "run_cycle")
+		if(run_manual_cycle(faction, user))
+			to_chat(user, span_info("Cycle complete. Transfers were sent and wages were paid."))
+		owner.interact(user)
 		return TRUE
 
 	if(action == "create")
@@ -168,6 +188,12 @@
 	var/actor = user ? user.real_name : "Faction Bank"
 
 	switch(action)
+		if("set_tax")
+			var/new_tax = clamp(text2num(href_list["amount"]), 0, 1)
+			GLOB.faction_sales_tax[faction] = new_tax
+			to_chat(user, span_info("Sales tax for [faction] set to [new_tax * 100]%."))
+			owner.interact(user)
+			return TRUE
 		if("rotate")
 			var/pin = rotate_account_pin(account, actor)
 			to_chat(user, span_info("[label] PIN changed to [pin]. Existing cards still show the old recorded PIN."))

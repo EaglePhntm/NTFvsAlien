@@ -2,6 +2,12 @@
 //There's also an admin commmand which lets you set one to your liking.
 
 
+/// How often a waiting shuttle checks that there's still someone on board.
+#define ERT_TIMEOUT (5 MINUTES)
+
+/// Bodies on response team shuttles that ghosts can claim: body -> its emergency call.
+GLOBAL_LIST_EMPTY(open_ert_bodies)
+
 //The distress call parent.
 /datum/emergency_call
 	var/name = ""
@@ -11,6 +17,8 @@
 	var/objectives = "" //Objectives to display to the members.
 	var/list/datum/mind/members = list() //Currently-joined members.
 	var/list/datum/mind/candidates = list() //Potential candidates for enlisting.
+	/// Bodies for the places nobody signed up for. Ghosts can claim one until the shuttle lands.
+	var/list/mob/living/carbon/human/spawned_mobs = list()
 	var/mob/living/carbon/leader = null
 	var/shuttle_id = SHUTTLE_DISTRESS
 	var/obj/docking_port/mobile/ert/shuttle
@@ -28,6 +36,7 @@
 	var/purchase_cost = 0
 	var/purchase_fund_department = "Command"
 	var/purchase_refunded = FALSE
+	var/purchase_completed = FALSE
 	/**
 	 * How the current_weight change with the monitor state. A big positive number will make the current weight go down drasticly when marines are winning
 	 * A small negative number will make the current weight get smaller when xenos are winning.
@@ -94,9 +103,11 @@
 	if(SSticker?.mode?.waiting_for_candidates) //It's already been activated
 		return FALSE
 
-	picked_call.mob_max = rand(5, 15)
+	// Purchased ERTs keep their configured crew sizes instead of being randomized.
+	if(!picked_call.was_purchased)
+		picked_call.mob_max = rand(5, 15)
 
-	picked_call.activate()
+	return picked_call.activate()
 
 
 /mob/dead/observer/verb/JoinResponseTeam()
@@ -130,7 +141,7 @@
 		to_chat(usr, span_warning("Something went wrong while adding you into the candidate list!"))
 
 /datum/emergency_call/proc/reset()
-	if(was_purchased && !purchase_refunded)
+	if(was_purchased && !purchase_refunded && !purchase_completed)
 		refund_purchase()
 	if(candidate_timer)
 		deltimer(candidate_timer)
@@ -145,20 +156,116 @@
 	message_admins("Distress beacon: [name] has been reset.")
 
 /datum/emergency_call/proc/refund_purchase()
-	if(was_purchased && !purchase_refunded && purchasing_faction)
+	if(was_purchased && !purchase_refunded && !purchase_completed && purchasing_faction)
 		var/datum/money_account/fund = get_department_fund(purchasing_faction, purchase_fund_department)
 		if(fund)
 			deposit_to_account(fund, purchase_cost, "ERT REFUND", "Refund for failed ERT purchase: [name]", "COMMS")
 			message_admins("Distress beacon: [name] purchase of [purchase_cost]c refunded to [purchasing_faction] [purchase_fund_department].")
 		purchase_refunded = TRUE
 
+/// Spawned members of a purchased ERT are dressed by their job outfit, then re-affiliated to the buyer.
+/datum/emergency_call/proc/apply_purchase_faction(mob/M)
+	var/mob/living/carbon/human/H = M
+	if(!was_purchased || !purchasing_faction || !istype(H) || H.faction == purchasing_faction)
+		return
+	if(H.faction)
+		LAZYREMOVE(GLOB.alive_human_list_faction[H.faction], H)
+		var/old_hud_type = GLOB.faction_to_squad_hud[H.faction]
+		var/new_hud_type = GLOB.faction_to_squad_hud[purchasing_faction]
+		if(old_hud_type && old_hud_type != new_hud_type && H.hud_list[old_hud_type])
+			var/image/old_holder = H.hud_list[old_hud_type]
+			old_holder.icon_state = ""
+			old_holder.overlays.Cut()
+	H.faction = purchasing_faction
+	LAZYADD(GLOB.alive_human_list_faction[purchasing_faction], H)
+	if(H.wear_id)
+		H.wear_id.iff_signal = GLOB.faction_to_iff[purchasing_faction]
+	H.hud_set_job(purchasing_faction)
+	to_chat(H, span_boldnotice("You have been contracted by [purchasing_faction] to respond to their distress call. You are affiliated with them and share their IFF."))
+
+/datum/emergency_call/proc/complete_purchase()
+	if(was_purchased && !purchase_refunded)
+		purchase_completed = TRUE
+
+/// Gives someone a body in the team, with a role picked by the team's own create_member().
+/datum/emergency_call/proc/enlist(datum/mind/recruit)
+	members += recruit
+	create_member(recruit)
+	apply_purchase_faction(recruit.current)
+	if(was_purchased && dispatch_message && recruit.current)
+		to_chat(recruit.current, span_notice("Dispatch order: [dispatch_message]"))
+
+/// Puts empty bodies on the shuttle for the places that are left, and lets ghosts claim them.
+/datum/emergency_call/proc/offer_open_places(amount)
+	if(!ispath(spawn_type, /mob/living/carbon/human)) // Xenomorph teams make their own bodies.
+		return
+	for(var/i in 1 to amount)
+		var/turf/spot = get_spawn_point()
+		if(!istype(spot))
+			break
+		var/mob/living/carbon/human/body = new spawn_type(spot)
+		body.real_name = "[name] - open place [i]"
+		body.name = body.real_name
+		spawned_mobs += body
+		GLOB.open_ert_bodies[body] = src
+		GLOB.offered_mob_list += body
+		RegisterSignal(body, COMSIG_QDELETING, PROC_REF(body_removed))
+	if(length(spawned_mobs))
+		notify_ghosts(span_boldnotice("[name] has [length(spawned_mobs)] open place\s! Use the Ghost > Take Offered Mob verb to claim one before the shuttle lands."), source = spawned_mobs[1], action = NOTIFY_ORBIT, flashwindow = TRUE)
+
+/datum/emergency_call/proc/body_removed(mob/living/body)
+	SIGNAL_HANDLER
+	spawned_mobs -= body
+	GLOB.open_ert_bodies -= body
+
+/// Swaps an empty body for a proper member of the team, played by whoever claimed it.
+/datum/emergency_call/proc/claim_ert_mob(mob/claimant, mob/living/carbon/human/target)
+	if(!(target in spawned_mobs))
+		return FALSE
+	if(is_banned_from(claimant.ckey, ROLE_ERT))
+		to_chat(claimant, span_danger("You are jobbanned from the emergency reponse team!"))
+		return FALSE
+	if(isliving(claimant.mind.current) && claimant.mind.current.stat != DEAD) // Joining a team deletes your last body.
+		to_chat(claimant, span_warning("You can't join a response team while your body is still alive."))
+		return FALSE
+	var/turf/spot = get_turf(target)
+	var/datum/mind/recruit = claimant.mind
+	log_game("[key_name(claimant)] has claimed an open place in [name].")
+	message_admins("[key_name_admin(claimant)] has claimed an open place in [name].")
+	qdel(target)
+	enlist(recruit)
+	recruit.current.forceMove(spot)
+	return TRUE
+
+/// Removes the bodies nobody claimed.
+/datum/emergency_call/proc/cleanup_unused_bodies()
+	for(var/mob/living/body AS in spawned_mobs.Copy())
+		qdel(body)
+
+/// Sends the shuttle away and refunds the team if there's nobody on board to fly it.
+/datum/emergency_call/proc/check_ert_timeout(obj/docking_port/mobile/ert/waiting_shuttle)
+	if(QDELETED(waiting_shuttle) || !is_reserved_level(waiting_shuttle.z))
+		return
+	for(var/turf/spot AS in waiting_shuttle.return_turfs())
+		for(var/mob/living/passenger in spot.GetAllContents())
+			if(passenger.client)
+				addtimer(CALLBACK(src, PROC_REF(check_ert_timeout), waiting_shuttle), ERT_TIMEOUT)
+				return
+	message_admins("Distress beacon: [name] has nobody on board, so its shuttle is leaving.")
+	cleanup_unused_bodies()
+	waiting_shuttle.intoTheSunset()
+	purchase_completed = FALSE
+	refund_purchase()
+
 /datum/emergency_call/proc/activate(announce = TRUE)
 	if(!SSticker?.mode) //Something horribly wrong with the gamemode SSticker
 		message_admins("Distress beacon: [name] attempted to activate but no gamemode exists")
+		refund_purchase()
 		return FALSE
 
 	if(SSticker.mode.on_distress_cooldown) //It's already been called.
 		message_admins("Distress beacon: [name] attempted to activate but distress is on cooldown")
+		refund_purchase()
 		return FALSE
 
 	if(mob_max > 0)
@@ -173,6 +280,7 @@
 	SSticker.mode.on_distress_cooldown = TRUE
 
 	candidate_timer = addtimer(CALLBACK(src, PROC_REF(do_activate), announce), 1 MINUTES, TIMER_STOPPABLE)
+	return TRUE
 
 /datum/emergency_call/proc/do_activate(announce = TRUE)
 	candidate_timer = null
@@ -249,16 +357,17 @@
 			refund_purchase()
 		reset()
 		return
+	shuttle.team = src
 
 	spawn_items()
 
 	if(mob_min > 0)
 		if(length(picked_candidates))
 			max_medics = max(round(length(picked_candidates) * 0.25), 1)
-			for(var/i in picked_candidates)
-				var/datum/mind/candidate_mind = i
-				members += candidate_mind
-				create_member(candidate_mind)
+			for(var/datum/mind/recruit AS in picked_candidates)
+				enlist(recruit)
+			offer_open_places(mob_max - length(picked_candidates))
+			addtimer(CALLBACK(src, PROC_REF(check_ert_timeout), shuttle), ERT_TIMEOUT)
 		else
 			message_admins("ERROR: No picked candidates, aborting.")
 			if(was_purchased)
@@ -276,6 +385,7 @@
 
 	message_admins("Distress beacon: [name] finished spawning.")
 
+	complete_purchase()
 	candidates.Cut() //Blank out the candidates list for next time.
 
 	cooldown_timer = addtimer(CALLBACK(src, PROC_REF(reset)), COOLDOWN_COMM_REQUEST, TIMER_STOPPABLE)
@@ -322,3 +432,5 @@
 
 /datum/emergency_call/proc/print_backstory(mob/living/carbon/human/M)
 	return
+
+#undef ERT_TIMEOUT
