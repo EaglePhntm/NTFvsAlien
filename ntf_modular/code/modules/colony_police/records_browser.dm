@@ -4,7 +4,7 @@
 #define RECORDS_MAX_REASON 200
 #define RECORDS_MAX_LINE 80
 #define RECORDS_MAX_COMMENTS 100
-#define MAX_FINE 200
+#define MAX_FINE 100
 #define FINE_COOLDOWN "police_fine"
 
 /// What each field of a record can be set to: "text", "long", "name", "number", or a list of choices.
