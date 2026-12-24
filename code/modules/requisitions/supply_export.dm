@@ -26,9 +26,11 @@
 	GLOB.round_statistics.points_from_xenos += points[1]*REQUISITION_COST_MULTIPLIER
 
 /obj/structure/closet/supply_export(faction_selling, mob/user)
-	. = ..()
+	. = ..() || list()
 	for(var/atom/movable/AM in contents)
-		. += AM.supply_export(faction_selling*REQUISITION_COST_MULTIPLIER)
+		var/list/reports = AM.supply_export(faction_selling, user)
+		if(islist(reports))
+			. += reports
 		qdel(AM)
 
 /obj/item/stack/req_jelly/supply_export(faction_selling, mob/user)
