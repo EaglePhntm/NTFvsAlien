@@ -455,10 +455,8 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 	clothes_set = pick(src.customer_info.clothing_sets)
 	add_atom_colour(rgb(rand(80, 255), rand(80, 255), rand(80, 255)), FIXED_COLOR_PRIORITY)
 	update_appearance(UPDATE_OVERLAYS)
-	START_PROCESSING(SSobj, src)
 
 /mob/living/simple_animal/robot_customer/Destroy()
-	STOP_PROCESSING(SSobj, src)
 	walk(src, 0)
 	venue.current_visitors -= src
 	if(seat && venue.linked_seats[seat] == src)
@@ -511,8 +509,9 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 	if(customer_info)
 		playsound(src, customer_info.speech_sound, 30, FALSE)
 
-/mob/living/simple_animal/robot_customer/process()
-	if(stat == DEAD || !isturf(loc))
+/mob/living/simple_animal/robot_customer/Life(seconds_per_tick, times_fired)
+	. = ..()
+	if(QDELETED(src) || stat == DEAD || !isturf(loc))
 		return
 	var/mob/living/enemy = target_ref?.resolve()
 	if(enemy)
