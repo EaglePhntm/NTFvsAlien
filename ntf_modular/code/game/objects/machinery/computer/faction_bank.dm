@@ -32,13 +32,13 @@
 
 	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
 	dat += "<div class='bank-card'><h3>Department funding</h3>"
-	dat += "<div class='bank-row'><span class='bank-label'>[COMMAND_DEPARTMENT] fund</span><span class='bank-balance'>$[get_account_balance(command_fund)]</span></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>[COMMAND_DEPARTMENT] fund</span><span class='bank-balance'>[get_account_balance(command_fund)]c</span></div>"
 	dat += "<table class='bank-table'><tr><th>Department</th><th>Balance</th><th>Send now</th><th>Every cycle</th></tr>"
 	for(var/department in GLOB.department_names)
 		var/datum/money_account/fund = get_department_fund(faction, department)
 		if(!fund || department == COMMAND_DEPARTMENT)
 			continue
-		dat += "<tr><td>[department]</td><td>$[get_account_balance(fund)]</td>"
+		dat += "<tr><td>[department]</td><td>[get_account_balance(fund)]c</td>"
 		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='allocate'><input type='hidden' name='target' value='[account_key(fund)]'>"
 		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'> <input class='bank-btn bank-btn-good' type='submit' value='Send'></form></td>"
 		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='auto_transfer'><input type='hidden' name='target' value='[account_key(fund)]'>"
@@ -55,7 +55,7 @@
 		dat += "<div class='bank-row'><span class='bank-label'>Account number</span><span>#[account.account_number]</span>"
 		dat += "<span class='bank-label'>PIN</span><span class='bank-accent'>[account.remote_access_pin]</span>"
 		dat += "<span class='bank-label'>Status</span>[status]</div>"
-		dat += "<div class='bank-row'><span class='bank-label'>Balance</span><span class='bank-balance'>$[round(account.money, 0.01)]</span></div>"
+		dat += "<div class='bank-row'><span class='bank-label'>Balance</span><span class='bank-balance'>[round(account.money, 0.01)]c</span></div>"
 
 		dat += "<form name='bank_fine' action='?src=[text_ref(owner)]' method='get'>"
 		dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='fine'><input type='hidden' name='target' value='[key]'>"
@@ -142,7 +142,7 @@
 		var/start = max(0, round(text2num(href_list["starting_amount"]), 0.01))
 		var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
 		if(!command_fund || command_fund.money < start)
-			to_chat(user, span_warning("Insufficient funds in the [COMMAND_DEPARTMENT] department fund to create this account with a $[start] balance."))
+			to_chat(user, span_warning("Insufficient funds in the [COMMAND_DEPARTMENT] department fund to create this account with a [start]c balance."))
 			owner.interact(user)
 			return TRUE
 
@@ -153,7 +153,7 @@
 		log_transaction(command_fund, owner_name, "Account creation [account.account_number]", -start, "BANK CONTROL")
 		register_faction_account(account, faction, "Personal - [owner_name]")
 		inserted.associated_account_number = account.account_number
-		to_chat(user, span_info("Created account #[account.account_number] for [owner_name] with $[start]. PIN: [account.remote_access_pin]."))
+		to_chat(user, span_info("Created account #[account.account_number] for [owner_name] with [start]c. PIN: [account.remote_access_pin]."))
 		log_account_action(account, user?.real_name, "Account created and linked to ID")
 		owner.interact(user)
 		return TRUE
@@ -194,13 +194,13 @@
 			if(!(label in GLOB.department_names) || label == COMMAND_DEPARTMENT)
 				to_chat(user, span_warning("Money can only be sent to a department fund."))
 			else if(transfer_between_accounts(get_department_fund(faction, COMMAND_DEPARTMENT), account, amount, "[COMMAND_DEPARTMENT] allocation to [label] (by [actor])", "BANK CONTROL"))
-				to_chat(user, span_info("Sent $[amount] to the [label] fund."))
+				to_chat(user, span_info("Sent [amount]c to the [label] fund."))
 			else
 				to_chat(user, span_warning("Transfer failed. Check the amount and the [COMMAND_DEPARTMENT] fund's balance."))
 		if("auto_transfer")
 			var/amount = text2num(href_list["amount"])
 			if((label in GLOB.department_names) && set_department_auto_transfer(faction, label, amount, actor))
-				to_chat(user, span_info("[label] now [amount < 0 ? "returns" : "receives"] $[abs(amount)] every cycle."))
+				to_chat(user, span_info("[label] now [amount < 0 ? "returns" : "receives"] [abs(amount)]c every cycle."))
 			else
 				to_chat(user, span_warning("Enter a valid amount."))
 		if("fine")
@@ -211,7 +211,7 @@
 			else if(account.money < amount)
 				to_chat(user, span_warning("That account does not have enough money to pay the fine."))
 			else if(fine_faction_account(account, amount, reason, actor))
-				to_chat(user, span_info("A $[amount] fine was transferred from [label] to the [COMMAND_DEPARTMENT] department fund."))
+				to_chat(user, span_info("A [amount]c fine was transferred from [label] to the [COMMAND_DEPARTMENT] department fund."))
 			else
 				to_chat(user, span_warning("The fine could not be processed."))
 

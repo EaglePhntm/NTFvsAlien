@@ -89,7 +89,7 @@ GLOBAL_LIST_EMPTY(personal_supply_purchases)	// ckey -> personal-purchase toggle
 		to_chat(user, span_warning("Personal purchasing is unavailable right now."))
 		return FALSE
 	if(personal.money < total)
-		to_chat(user, span_warning("Insufficient personal funds: $[total] required (including $[tax] tax)."))
+		to_chat(user, span_warning("Insufficient personal funds: [total]c required (including [tax]c tax)."))
 		return FALSE
 
 	// Personal purchases never touch the requisitions fund or the operational budget ledger.

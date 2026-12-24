@@ -74,6 +74,7 @@ GLOBAL_LIST_EMPTY(department_auto_transfers)	// faction -> list(department -> pe
 		if(shortfall > 0)
 			transfer_between_accounts(command_fund, fund, shortfall, "Payroll cover for [department]", "BANK AUTO")
 
+/* Unused
 /// What the N-UI stipend used to pay every STIPEND_INTERVAL.
 #define STIPEND_AMOUNT 250
 #define STIPEND_INTERVAL (20 MINUTES)
@@ -92,6 +93,7 @@ GLOBAL_LIST_EMPTY(department_auto_transfers)	// faction -> list(department -> pe
 
 #undef STIPEND_AMOUNT
 #undef STIPEND_INTERVAL
+*/
 
 /// What Command is left with each cycle, before wages: its operational transfer, less what it passes on to the departments.
 /proc/command_cycle_income(faction)
@@ -111,5 +113,5 @@ GLOBAL_LIST_EMPTY(department_auto_transfers)	// faction -> list(department -> pe
 		var/burn = round(department_totals[department] || 0, 0.01)
 		var/balance = fund ? round(fund.money, 0.01) : 0
 		var/income = department == COMMAND_DEPARTMENT ? command_cycle_income(faction) : get_department_auto_transfer(faction, department)
-		. += "<tr><td>[department]</td><td>$[burn]</td><td>$[balance]</td><td>[fund_trend_text(balance, income - burn)]</td></tr>"
+		. += "<tr><td>[department]</td><td>[burn]c</td><td>[balance]c</td><td>[fund_trend_text(balance, income - burn)]</td></tr>"
 	. += "</table><div class='bank-muted'>Each role is paid by its own department. [COMMAND_DEPARTMENT] covers a department that comes up short. [economy_cycle_text()]</div>"

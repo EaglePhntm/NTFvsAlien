@@ -58,7 +58,7 @@
 
 	dat += "<div class='bank-card'><h3>Payroll controls</h3>"
 	dat += "<div class='bank-row'><span class='bank-label'>Payroll status</span><span class='bank-pill [status_class]'>[enabled ? "ENABLED" : "DISABLED"]</span></div>"
-	dat += "<div class='bank-row'><span class='bank-label'>Projected payroll / cycle</span><span class='bank-balance'>$[cycle_total]</span><span class='bank-muted'>(current live staffed roles)</span></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Projected payroll / cycle</span><span class='bank-balance'>[cycle_total]c</span><span class='bank-muted'>(current live staffed roles)</span></div>"
 	dat += "<div class='bank-nav'>"
 	dat += "<a class='bank-btn [enabled ? "bank-btn-bad" : "bank-btn-good"]' href='byond://?src=[text_ref(owner)];wage_action=toggle'>[enabled ? "Disable" : "Enable"] [label] wages</a>"
 	dat += "<a class='bank-btn bank-btn-bad' href='byond://?src=[text_ref(owner)];wage_action=revoke_all'>Revoke all wages</a>"

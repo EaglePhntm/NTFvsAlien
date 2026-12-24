@@ -45,7 +45,7 @@
 
 /obj/machinery/dropship_part_fabricator/proc/generate_content()
 	var/dat
-	dat += "<h4>Auxiliary funds: $[get_account_balance(get_department_fund(faction, "Auxiliary"))]</h4>"
+	dat += "<h4>Auxiliary funds: [get_account_balance(get_department_fund(faction, "Auxiliary"))]c</h4>"
 	dat += "<a href='byond://?src=[text_ref(src)];choice=clear'>CLEAR PRINT QUEUE</a><br>"
 
 	dat += find_equipment()
@@ -68,7 +68,7 @@
 		var/build_name = initial(DEC.name)
 		var/build_cost = get_price(build_type)
 		if(build_cost)
-			. += "<a href='byond://?src=[text_ref(src)];choice=[build_type]'>[build_name] ($[build_cost])</a><br>"
+			. += "<a href='byond://?src=[text_ref(src)];choice=[build_type]'>[build_name] ([build_cost]c)</a><br>"
 
 	. += "<h3>Condor Ammo:</h3>"
 	for(var/build_type in typesof(/obj/structure/ship_ammo/cas))
@@ -76,7 +76,7 @@
 		var/build_name = initial(SAC.name)
 		var/build_cost = get_price(build_type)
 		if(build_cost)
-			. += "<a href='byond://?src=[text_ref(src)];choice=[build_type]'>[build_name] ($[build_cost])</a><br>"
+			. += "<a href='byond://?src=[text_ref(src)];choice=[build_type]'>[build_name] ([build_cost]c)</a><br>"
 
 /// Starts the printing process, does point calculations
 /obj/machinery/dropship_part_fabricator/proc/build_dropship_part(part_type, mob/user)
@@ -199,7 +199,7 @@
 		var/build_name = initial(DES.name)
 		var/build_cost = get_price(build_type)
 		if(build_cost)
-			. += "<a href='byond://?src=\ref[src];choice=[build_type]'>[build_name] ($[build_cost])</a><br>"
+			. += "<a href='byond://?src=\ref[src];choice=[build_type]'>[build_name] ([build_cost]c)</a><br>"
 
 //ntf addition from rutgmc
 /obj/machinery/dropship_part_fabricator/attackby(obj/item/H, mob/user, params)
@@ -211,5 +211,5 @@
 	if(!deposit_to_account(get_department_fund(faction, "Auxiliary"), value, name, "Fabricator voucher redeemed", "FABRICATOR"))
 		to_chat(user, span_warning("[src] rejects the voucher."))
 		return
-	to_chat(user, span_notice("You add $[value] to [faction]'s Auxiliary fund."))
+	to_chat(user, span_notice("You add [value]c to [faction]'s Auxiliary fund."))
 	qdel(H)
