@@ -25,7 +25,8 @@
 #define FUND_WITHDRAW 5
 
 GLOBAL_LIST_EMPTY(department_funds)		// faction -> list(department -> money account)
-GLOBAL_LIST_EMPTY(faction_sales_tax) // faction -> tax percentage (0-1)evokes)
+GLOBAL_LIST_EMPTY(job_wages)			// job type -> wage override (0 revokes)
+GLOBAL_LIST_EMPTY(faction_sales_tax)	// faction -> tax percentage (0-1)
 GLOBAL_VAR_INIT(wages_enabled, TRUE)
 GLOBAL_LIST_EMPTY(faction_wages_enabled)	// faction -> optional payroll override
 GLOBAL_LIST_EMPTY(wage_faction_text_overrides)	// display-only text token -> replacement; empty by default
@@ -82,5 +83,3 @@ GLOBAL_LIST_INIT(command_access, list(
 	ACCESS_SOM_ADMIRAL,
 	ACCESS_NT_CORPORATE,
 ))
-
-GLOBAL_LIST_EMPTY(faction_sales_tax)	// faction -> tax on personal purchases, from 0 to 1. 20% if not set.
