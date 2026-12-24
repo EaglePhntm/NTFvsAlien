@@ -1253,6 +1253,7 @@
 	crafting_complexity = FOOD_COMPLEXITY_3
 
 /obj/item/reagent_containers/food/snacks/pastries/applepieslice
+	icon = 'ntf_modular/icons/obj/food/piecake.dmi'
 	foodtypes = GRAIN|DAIRY|FRUIT|SUGAR
 	crafting_complexity = FOOD_COMPLEXITY_3
 
@@ -1261,6 +1262,7 @@
 	crafting_complexity = FOOD_COMPLEXITY_3
 
 /obj/item/reagent_containers/food/snacks/pastries/cherrypieslice
+	icon = 'ntf_modular/icons/obj/food/piecake.dmi'
 	foodtypes = GRAIN|DAIRY|FRUIT|SUGAR
 	crafting_complexity = FOOD_COMPLEXITY_3
 
@@ -1325,6 +1327,7 @@
 	crafting_complexity = FOOD_COMPLEXITY_3
 
 /obj/item/reagent_containers/food/snacks/pastries/frostypieslice
+	icon = 'ntf_modular/icons/obj/food/piecake.dmi'
 	foodtypes = GRAIN | FRUIT | SUGAR
 	crafting_complexity = FOOD_COMPLEXITY_3
 
@@ -1808,6 +1811,7 @@
 	foodtypes = VEGETABLES
 
 /obj/item/reagent_containers/food/snacks/grown/peanut
+	icon = 'ntf_modular/icons/obj/service/hydroponics/harvest.dmi'
 	foodtypes = NUTS
 
 /obj/item/reagent_containers/food/snacks/grown/peanut/grind_results()
@@ -1887,3 +1891,9 @@
 
 /obj/item/reagent_containers/food/snacks/grown/killertomato/grind_results()
 	return list(/datum/reagent/consumable/ketchup = 0)
+
+/obj/item/reagent_containers/food/snacks/pastries/meatpieslice
+	icon = 'ntf_modular/icons/obj/food/piecake.dmi'
+
+/obj/item/reagent_containers/food/snacks/pastries/xemeatpieslice
+	icon = 'ntf_modular/icons/obj/food/piecake.dmi'

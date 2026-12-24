@@ -410,3 +410,14 @@
 /datum/chemical_reaction/drink/bitters_soda
 	results = list(/datum/reagent/consumable/ethanol/bitters_soda = 15)
 	required_reagents = list(/datum/reagent/consumable/sodawater = 10, /datum/reagent/consumable/ice = 5, /datum/reagent/consumable/ethanol/bitters = 1)
+
+/datum/chemical_reaction/drink/flip_cocktail
+	results = list(/datum/reagent/consumable/ethanol/flip_cocktail = 25)
+	required_reagents = list(/datum/reagent/consumable/ethanol/cognac = 15, /datum/reagent/consumable/sugar = 5, /datum/reagent/consumable/eggwhite = 4, /datum/reagent/consumable/eggyolk = 2)
+	mix_message = "The egg emulsifies into a smooth mixture."
+
+/datum/chemical_reaction/drink/blue_blazer
+	results = list(/datum/reagent/consumable/ethanol/blue_blazer = 9)
+	required_reagents = list(/datum/reagent/consumable/ethanol/whiskey = 4, /datum/reagent/water = 4, /datum/reagent/consumable/sugar = 1)
+	mix_message = "The whiskey ignites in a brilliant blue flame!"
+	required_temp = 365 // Autoignition temperature of ethanol

@@ -145,3 +145,43 @@
 	reqs = list(/obj/item/reagent_containers/food/snacks/grown/banana = 4)
 	result = /obj/item/food/grown/banana/bunch
 	category = CAT_MISCFOOD
+
+// ---- Bungo pits ----
+
+/obj/item/food/grown/bungofruit
+	trash = /obj/item/food/grown/bungopit
+
+/obj/item/food/grown/bungopit
+	name = "bungo pit"
+	desc = "A large seed, it is said to be potent enough to be able to stop a mans heart."
+	plantname = "bungofruit"
+	icon = 'ntf_modular/icons/obj/service/hydroponics/harvest.dmi'
+	icon_state = "bungopit"
+	bitesize = 5
+	w_class = WEIGHT_CLASS_TINY
+	throwforce = 5
+	foodtypes = TOXIC
+	tastes = list("acrid bitterness" = 1)
+
+/obj/item/food/grown/bungopit/LateInitialize()
+	. = ..()
+	reagents.clear_reagents()
+	var/datum/seed/line = get_plant_seed()
+	reagents.add_reagent(/datum/reagent/toxin/bungotoxin, max(1, line?.potency * 0.1))
+	reagents.add_reagent(/datum/reagent/consumable/nutriment, max(1, line?.potency * 0.04))
+
+/datum/reagent/toxin/bungotoxin
+	name = "Bungotoxin"
+	description = "A horrible cardiotoxin that protects the humble bungo pit."
+	color = "#EBFF8E"
+	toxpwr = 0
+	taste_description = "tannin"
+
+/datum/reagent/toxin/bungotoxin/on_mob_life(mob/living/L, metabolism)
+	if(ishuman(L))
+		var/mob/living/carbon/human/victim = L
+		var/datum/internal_organ/heart = victim.get_organ_slot(ORGAN_SLOT_HEART)
+		heart?.take_damage(0.5, TRUE)
+		if(current_cycle >= 13 && prob(8))
+			to_chat(victim, span_notice(pick("You feel your heart spasm in your chest.", "You feel faint.", "You feel you need to catch your breath.", "You feel a prickle of pain in your chest.")))
+	return ..()
