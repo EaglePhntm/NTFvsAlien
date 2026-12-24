@@ -37,7 +37,7 @@
 /datum/reagent/consumable/ethanol/on_mob_life(mob/living/L, metabolism)
 	if(iscarbon(L))
 		var/mob/living/carbon/C = L
-		if(C.amount_drunkenness() < volume * boozepwr * ALCOHOL_THRESHOLD_MODIFIER)
+		if(boozepwr < 0 || C.amount_drunkenness() < volume * boozepwr * ALCOHOL_THRESHOLD_MODIFIER)
 			C.adjust_drunkenness(sqrt(volume) * boozepwr * ALCOHOL_RATE) //Volume, power, and server alcohol rate effect how quickly one gets drunk.
 		if(ishuman(C))
 			var/mob/living/carbon/human/H = C
