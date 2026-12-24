@@ -2,6 +2,9 @@
 
 #define CMB_ACCESS list(ACCESS_ICC_PREP, ACCESS_ICC_SECURITY, ACCESS_ICC_CARGO, ACCESS_ICC_TADPOLE, ACCESS_MARINE_BRIG, ACCESS_MARINE_MEDBAY, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_SECURITY, ACCESS_CIVILIAN_MEDICAL, ACCESS_CIVILIAN_RESEARCH, ACCESS_CIVILIAN_ENGINEERING, ACCESS_CIVILIAN_LOGISTICS)
 
+/// How many tiles police have to be able to reach from where they start.
+#define MIN_STATION_SIZE 200
+
 /datum/skills/cmb
 	name = "CMB Deputy"
 	unarmed = SKILL_UNARMED_MP
@@ -86,9 +89,43 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		return null
 	for(var/i in 1 to 100)
 		var/turf/candidate = pick(turfs)
-		if(is_free_job_turf(candidate) && !(locate(/mob/living) in candidate))
+		if(is_free_job_turf(candidate) && !(locate(/mob/living) in candidate) && can_police_leave(candidate))
 			return candidate
 	return null
+
+/// Whether police can walk out of here. FALSE in cells, behind shutters and in corners that are blocked off.
+/proc/can_police_leave(turf/start)
+	var/list/reached = list()
+	reached[start] = TRUE
+	var/index = 0
+	while(index < length(reached))
+		var/turf/here = reached[++index]
+		for(var/direction in GLOB.cardinals)
+			var/turf/next = get_step(here, direction)
+			if(!next || next.density || reached[next] || is_blocked_for_police(here, next, direction))
+				continue
+			reached[next] = TRUE
+			if(length(reached) >= MIN_STATION_SIZE)
+				return TRUE
+	return FALSE
+
+/proc/is_blocked_for_police(turf/here, turf/next, direction)
+	var/static/list/access = CMB_ACCESS
+	for(var/obj/thing in here)
+		if(thing.density && (thing.atom_flags & ON_BORDER) && thing.dir == direction && !istype(thing, /obj/machinery/door))
+			return TRUE
+	for(var/obj/thing in next)
+		if(!thing.density || !thing.anchored || (thing.allow_pass_flags & PASS_LOW_STRUCTURE) || istype(thing, /obj/machinery/door/firedoor))
+			continue
+		if(istype(thing, /obj/machinery/door) && !istype(thing, /obj/machinery/door/poddoor))
+			var/obj/machinery/door/airlock/airlock = thing
+			if(istype(airlock) && (airlock.locked || airlock.welded))
+				return TRUE
+			if(length(thing.req_access) && length(thing.req_access - access) || length(thing.req_one_access) && !length(thing.req_one_access & access))
+				return TRUE
+		else if(!(thing.atom_flags & ON_BORDER) || thing.dir == REVERSE_DIR(direction))
+			return TRUE
+	return FALSE
 
 /// Every floor in the map's marshal or police offices. The security offices if there aren't any.
 /proc/find_police_offices()
@@ -308,3 +345,4 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	keyslot = /obj/item/encryptionkey/cmb
 
 #undef CMB_ACCESS
+#undef MIN_STATION_SIZE

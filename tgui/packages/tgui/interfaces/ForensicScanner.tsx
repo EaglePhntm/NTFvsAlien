@@ -108,7 +108,7 @@ export const ForensicScanner = () => {
             ) : (
               <Section fill title="Forensic scanner">
                 <Box color="label">
-                  Use the scanner on something to look for fingerprints, fibres
+                  Use the scanner on something to look for fingerprints, fibers
                   and blood.
                 </Box>
               </Section>
@@ -181,7 +181,7 @@ const ScanView = (props: { scan: Scan }) => {
           />
         ))}
       </Findings>
-      <Findings title="Fibres" icon="shirt" empty="No fibres">
+      <Findings title="Fibers" icon="shirt" empty="No fibers">
         {scan.fibers.map((fiber) => (
           <Box key={fiber}>{fiber}</Box>
         ))}
