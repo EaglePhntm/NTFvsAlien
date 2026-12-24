@@ -389,6 +389,11 @@
 				to_chat(user, span_warning("Select a Command or Security department fund."))
 				return TRUE
 
+			var/dispatch_order = params["message"] ? trim(strip_html(params["message"])) : null
+			if(dispatch_order && ((!CAN_BYPASS_FILTER(user) && is_ic_filtered(dispatch_order)) || NON_ASCII_CHECK(dispatch_order)))
+				to_chat(user, span_warning("That dispatch order can't be sent. Please reword it."))
+				return TRUE
+
 			initialize_funds()
 			var/datum/money_account/fund = get_department_fund(faction, fund_department)
 			if(!withdraw_from_account(fund, ert.cost, "ERT Dispatch", "Purchase of [ert.name]", "COMMS"))
@@ -400,8 +405,9 @@
 			E.purchasing_faction = faction
 			E.purchase_cost = ert.cost
 			E.purchase_fund_department = fund_department
-			if(params["message"])
-				E.dispatch_message = params["message"]
+			if(dispatch_order)
+				E.dispatch_message = dispatch_order
+				log_game("[key_name(user)] set the dispatch order for [ert.name]: [dispatch_order]")
 
 			var/list/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
 			SSticker.mode.distress_cancelled = FALSE

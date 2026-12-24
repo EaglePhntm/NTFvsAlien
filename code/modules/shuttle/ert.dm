@@ -20,6 +20,8 @@
 	var/list/item_spawns = list()
 	var/list/shutters = list()
 	var/departing = FALSE
+	/// The response team this shuttle was sent for.
+	var/datum/emergency_call/team
 	ignitionTime = 10 SECONDS
 	prearrivalTime = 10 SECONDS
 	rechargeTime = 3 MINUTES
@@ -62,10 +64,14 @@
 	. = ..()
 	if(istype(get_docked(), /obj/docking_port/stationary/ert/target))
 		open_shutters()
+		team?.cleanup_unused_bodies()
 	else
 		close_shutters()
 
 /obj/docking_port/mobile/ert/Destroy(force)
+	if(team?.shuttle == src)
+		team.shuttle = null
+	team = null
 	. = ..()
 	if(force)
 		SSshuttle.ert_shuttles -= src
