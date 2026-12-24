@@ -6,7 +6,7 @@
 	ears = /obj/item/radio/headset/survivor/clf
 	w_uniform = /obj/item/clothing/under/colonist
 	shoes = /obj/item/clothing/shoes/marine/clf
-	back = /obj/item/storage/backpack/satchel/norm
+	back = /obj/item/storage/backpack
 	l_pocket = /obj/item/flashlight
 	/// Work clothes to pick from, so a cell doesn't dress alike.
 	var/list/uniforms = list(
@@ -81,11 +81,11 @@
 	jobtype = /datum/job/clf/medic
 	belt = /obj/item/storage/belt/medical_small
 	r_pocket = /obj/item/storage/pouch/firstaid/basic
+	l_hand = /obj/item/storage/firstaid/adv
 	uniforms = list(/obj/item/clothing/under/rank/medical/blue, /obj/item/clothing/under/rank/medical/green, /obj/item/clothing/under/rank/chemist)
 
 /datum/outfit/job/clf/medic/New()
 	. = ..()
-	backpack_contents[/obj/item/storage/firstaid/adv] = 1
 	backpack_contents[/obj/item/weapon/gun/pistol/holdout] = 1
 	backpack_contents[/obj/item/ammo_magazine/pistol/holdout] = 2
 

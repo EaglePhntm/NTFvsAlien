@@ -37,11 +37,12 @@
 	var/list/facts = list()
 	facts += suspect.h_style && suspect.h_style != "Bald" ? "[hair_shade(suspect)] hair" : "a bald head"
 	facts += "a [suspect.gender == FEMALE ? "woman's" : suspect.gender == MALE ? "man's" : "strange"] voice"
-	facts += "blood type [suspect.blood_type] at the scene"
+	if(suspect.blood_type)
+		facts += "blood type [suspect.blood_type] at the scene"
 	var/decade = FLOOR(suspect.age, 10)
 	facts += "an age between [decade] and [decade + 9]"
 	if(suspect.shoes)
-		facts += "prints from [suspect.shoes.name]"
+		facts += "prints from [strip_improper(suspect.shoes.name)]"
 	var/list/told = list()
 	for(var/i in 1 to 3)
 		told += pick_n_take(facts)

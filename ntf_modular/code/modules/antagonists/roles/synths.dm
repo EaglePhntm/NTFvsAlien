@@ -210,8 +210,14 @@
 		if(HAS_TRAIT(unit, TRAIT_UNDEFIBBABLE))
 			balloon_alert(user, "core is gone")
 			return TRUE
-		unit.heal_overall_damage(60, 60, TRUE)
-		unit.revive_to_crit()
+		unit.heal_overall_damage(60, 60, TRUE, TRUE)
+		if(unit.health <= unit.get_death_threshold())
+			unit.revive_to_crit()
+		else
+			var/mob/dead/observer/ghost = unit.get_ghost()
+			if(istype(ghost))
+				notify_ghost(ghost, "<font size=3>Your core was restarted. Return to your body if you want to run again!</font>", ghost_sound = 'sound/effects/gladosmarinerevive.ogg', enter_text = "Enter", enter_link = "reentercorpse=1", source = unit, action = NOTIFY_JUMP)
+			unit.resuscitate()
 		unit.visible_message(span_notice("[unit]'s eyes flicker as its core restarts."))
 		return TRUE
 	unit.visible_message(span_notice("[unit] jerks upright, then goes calm."))

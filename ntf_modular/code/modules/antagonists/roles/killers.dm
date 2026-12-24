@@ -249,7 +249,7 @@
 /datum/objective/colony/justice
 	name = "justice"
 	target_amount = 2
-	explanation_text = "Identify the colony's criminals with your case file and see them dead or in prison: two of them, or all if there are fewer."
+	explanation_text = "Identify the colony's criminals with your case file and see them dead or in prison: two of them, or all if there are fewer. Those wanted by name need no identifying."
 	/// The antagonists they found out, as minds.
 	var/list/identified = list()
 
@@ -257,13 +257,15 @@
 	if(completed)
 		return TRUE
 	var/others = 0
-	for(var/datum/antagonist/colony/antag in GLOB.antagonists)
-		if(antag.owner && antag.owner != owner)
-			others++
 	var/punished = 0
-	for(var/datum/mind/criminal AS in identified)
-		var/datum/antagonist/colony/antag = criminal.has_antag_datum(/datum/antagonist/colony)
-		if(!criminal.current || criminal.current.stat == DEAD || antag?.is_arrested())
+	for(var/datum/antagonist/colony/antag in GLOB.antagonists)
+		if(!antag.owner || antag.owner == owner)
+			continue
+		others++
+		// Those wanted by name need no identifying.
+		if(!(antag.owner in identified) && antag.wanted != ANTAG_WANTED_NAMED)
+			continue
+		if(!antag.owner.current || antag.owner.current.stat == DEAD || antag.is_arrested())
 			punished++
 	return punished >= max(1, min(target_amount, others))
 

@@ -42,7 +42,8 @@
 		return FALSE
 	if(!(candidate.job.faction in list(FACTION_TERRAGOV, FACTION_ICC)))
 		return FALSE
-	return !istype(candidate.job, /datum/job/survivor/prisoner)
+	// Prisoners are watched too closely, and synthetics have roles of their own.
+	return !istype(candidate.job, /datum/job/survivor/prisoner) && !istype(candidate.job, /datum/job/survivor/synth) && !istype(candidate.job, /datum/job/terragov/silicon)
 
 /datum/antagonist/colony/enabled_in_preferences(datum/mind/M)
 	return antag_opted_in(ckey(M.key), name)
@@ -93,16 +94,32 @@
 	return objective
 
 /datum/antagonist/colony/proc/give_gear()
+	var/list/obj/item/leftovers = list()
 	for(var/item_type in gear)
 		for(var/i in 1 to (gear[item_type] || 1))
-			give_item(new item_type(get_turf(owner.current)))
+			var/obj/item/thing = new item_type(get_turf(owner.current))
+			if(!owner.current.equip_to_slot_if_possible(thing, SLOT_IN_BACKPACK, TRUE, FALSE, FALSE, TRUE, TRUE))
+				leftovers += thing
+	if(!length(leftovers))
+		return
+	// A full bag must not leave a pile of evidence on the floor.
+	var/obj/item/storage/backpack/satchel/norm/spare_bag = new(get_turf(owner.current))
+	for(var/obj/item/thing AS in leftovers)
+		if(spare_bag.storage_datum.can_be_inserted(thing, null, FALSE))
+			spare_bag.storage_datum.handle_item_insertion(thing, TRUE)
+		else
+			give_item(thing)
+	if(!length(spare_bag.contents))
+		qdel(spare_bag)
+	else if(!owner.current.equip_to_slot_if_possible(spare_bag, SLOT_BACK, TRUE, FALSE, FALSE))
+		give_item(spare_bag)
 
 /// Hands them something: into the bag, a hand, or at their feet.
 /datum/antagonist/colony/proc/give_item(obj/item/thing)
 	var/mob/living/carbon/human/holder = owner.current
 	if(!istype(holder))
 		return
-	if(holder.equip_to_slot_if_possible(thing, SLOT_IN_BACKPACK, TRUE, FALSE, TRUE, TRUE, TRUE))
+	if(holder.equip_to_slot_if_possible(thing, SLOT_IN_BACKPACK, TRUE, FALSE, FALSE, TRUE, TRUE))
 		return
 	if(holder.put_in_hands(thing))
 		return

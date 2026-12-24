@@ -109,6 +109,8 @@ GLOBAL_VAR(clf_code_phrase)
 	if(awake || !owner?.current || owner.current.stat == DEAD)
 		return
 	broadcast_anonymously("[rand(10, 99)]. [rand(10, 99)]. [rand(10, 99)]. [capitalize(get_clf_code_phrase())]. [rand(10, 99)]. End.", "Numbers Station")
+	// They may have been out of range, or without a radio.
+	addtimer(CALLBACK(src, PROC_REF(numbers_station)), 5 MINUTES)
 
 /datum/antagonist/colony/clf/sleeper/antag_panel_data()
 	return "[..()]<br>[awake ? "Awake" : "Asleep"]. The phrase is \"[get_clf_code_phrase()]\"."
@@ -137,8 +139,10 @@ GLOBAL_VAR(clf_code_phrase)
 	var/atom/movable/virtualspeaker/speaker = new(null, talking_movable, src)
 	var/datum/signal/subspace/vocal/signal = new(src, frequency, speaker, language, message, spans)
 	signal.data["compression"] = 0
-	signal.transmission_method = TRANSMISSION_SUPERSPACE
-	signal.levels = list(0)
+	signal.transmission_method = TRANSMISSION_SUBSPACE // Received by every radio, not just independent ones.
+	signal.levels = list()
+	for(var/z in 1 to world.maxz)
+		signal.levels += z
 	signal.broadcast()
 
 /obj/item/sleeper_box
