@@ -71,7 +71,8 @@
 	upper_traits[ZTRAIT_BASETURF] = "/turf/open/openspace"
 	ground_level.traits[ZTRAIT_UP] = TRUE
 	generate_linkages_for_z_level(ground_z)
-	upper_level_z = add_new_zlevel("[ground_level.name] Upper Level", upper_traits, contain_turfs = FALSE).z_value
+	var/datum/space_level/new_z_datum = add_new_zlevel("[ground_level.name] Upper Level", upper_traits, contain_turfs = FALSE)
+	upper_level_z = new_z_datum.z_value
 	var/area/upper_level/roof_area = new(null)
 	var/area/upper_level/rock/rock_area = new(null)
 	var/list/roof_turfs = list()
