@@ -22,6 +22,8 @@
 	if(QDELETED(subject) || QDELETED(general_record))
 		return
 	general_record.photo_appearance = new(subject)
+	// getFlatIcon() only uses the direction it's given if this one is south. Otherwise both photos show whichever way they were facing.
+	general_record.photo_appearance.dir = SOUTH
 
 /// Sends a record's photo to the user and returns the file name to use as an img source, or null if there is none.
 /// field is "photo_front" or "photo_side".

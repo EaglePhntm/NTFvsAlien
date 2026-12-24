@@ -130,6 +130,32 @@
 	reg_in_areas_in_z(list(mine_area))
 	SScolony_jobs.mine_z = mine_z
 
+/// Modular pieces of the ground map load after the mine is made, so the parts under them were left out as space.
+/datum/controller/subsystem/mapping/proc/refresh_mineshaft()
+	var/mine_z = SScolony_jobs.mine_z
+	if(!mine_z)
+		return
+	var/ground_z = levels_by_trait(ZTRAIT_GROUND)[1]
+	var/area/mine_area = GLOB.areas_by_type[/area/ground_mineshaft]
+	for(var/turf/mine_turf AS in Z_TURFS(mine_z))
+		CHECK_TICK
+		var/turf/closed/mineral/smooth/indestructible/old_edge = mine_turf
+		if(!isspaceturf(mine_turf) && !istype(old_edge))
+			continue
+		if(isspaceturf(locate(mine_turf.x, mine_turf.y, ground_z)))
+			continue
+		var/at_edge = FALSE
+		for(var/direction in GLOB.cardinals)
+			var/turf/beside = get_step(locate(mine_turf.x, mine_turf.y, ground_z), direction)
+			if(!beside || isspaceturf(beside))
+				at_edge = TRUE
+				break
+		if(at_edge && !isspaceturf(mine_turf))
+			continue
+		if(mine_turf.loc != mine_area)
+			mine_turf.change_area(mine_turf.loc, mine_area)
+		mine_turf.ChangeTurf(at_edge ? /turf/closed/mineral/smooth/indestructible : /turf/closed/mineral/smooth/mineshaft)
+
 /// A flat list of MINE_* values, row by row: two sewer lines, with tunnels wandering off from them and each other.
 /proc/mineshaft_layout(width, height, ground_size)
 	var/list/layout = new(width * height)
@@ -227,7 +253,7 @@
 /obj/item/tool/pickaxe/examine(mob/user)
 	. = ..()
 	if(!isplasmacutter(src))
-		. += span_notice("Use it in hand to dig a shaft down to the mine, or back up from it.")
+		. += span_notice("Use it in hand to dig a shaft down to the mine, or up through the rock or roof above you.")
 
 /obj/item/tool/pickaxe/attack_self(mob/user)
 	. = ..()
@@ -235,9 +261,19 @@
 		dig_shaft(user)
 
 /obj/item/tool/pickaxe/proc/dig_shaft(mob/living/user)
-	if(!SScolony_jobs.running || !SScolony_jobs.mine_z || user.do_actions)
-		return
 	var/turf/start = get_turf(user)
+	if(user.do_actions)
+		return
+	if(can_dig_up(start))
+		var/can_go_down = SScolony_jobs.running && can_dig_shaft(start)
+		var/choice = can_go_down ? tgui_alert(user, "Which way do you want to dig?", "Dig a shaft", list("Up", "Down")) : "Up"
+		if(!choice || user.incapacitated() || get_turf(user) != start || user.get_active_held_item() != src)
+			return
+		if(choice == "Up")
+			dig_up(user, start)
+			return
+	if(!SScolony_jobs.running || !SScolony_jobs.mine_z)
+		return
 	var/turf/ground_turf = start.z == SScolony_jobs.mine_z ? locate(start.x, start.y, SScolony_jobs.ground_z) : start
 	if(!can_dig_shaft(ground_turf))
 		balloon_alert(user, "can't dig here")

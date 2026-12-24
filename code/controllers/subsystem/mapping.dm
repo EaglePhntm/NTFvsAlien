@@ -9,6 +9,8 @@ SUBSYSTEM_DEF(mapping)
 
 	var/list/shuttle_templates = list()
 	var/list/minidropship_templates = list()
+	/// Every shuttle template by its type. shuttle_templates only keeps one for each shuttle_id, and all tadpole designs share theirs.
+	var/list/shuttle_templates_by_type = list()
 
 	var/list/capsule_templates = list()
 
@@ -225,6 +227,7 @@ SUBSYSTEM_DEF(mapping)
 	map_templates = SSmapping.map_templates
 	minidropship_templates = SSmapping.minidropship_templates
 	shuttle_templates = SSmapping.shuttle_templates
+	shuttle_templates_by_type = SSmapping.shuttle_templates_by_type
 	capsule_templates = SSmapping.capsule_templates
 	modular_templates = SSmapping.modular_templates
 	unused_turfs = SSmapping.unused_turfs
@@ -429,6 +432,7 @@ GLOBAL_VAR_INIT(maps_loaded_data, "")
 			S.can_be_bought = FALSE
 
 		shuttle_templates[S.shuttle_id] = S
+		shuttle_templates_by_type[shuttle_type] = S
 		map_templates[S.shuttle_id] = S
 
 	for(var/drop_path in typesof(/datum/map_template/shuttle/minidropship))

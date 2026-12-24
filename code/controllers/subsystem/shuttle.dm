@@ -7,6 +7,7 @@ SUBSYSTEM_DEF(shuttle)
 	dependencies = list(
 		/datum/controller/subsystem/mapping,
 		/datum/controller/subsystem/atoms,
+		/datum/controller/subsystem/modularmapping, // Some modular maps have docks on them.
 	)
 	flags = SS_KEEP_TIMING
 	runlevels = RUNLEVEL_SETUP | RUNLEVEL_GAME

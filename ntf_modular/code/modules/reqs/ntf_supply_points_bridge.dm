@@ -8,8 +8,8 @@
 		return FALSE
 
 	initialize_funds()
-	var/tax_rate = GLOB.faction_sales_tax[faction] || 0.20
-	var/tax = round(amount * tax_rate, 0.01)
+	var/tax_rate = faction_sales_tax_rate(faction)
+	var/tax = max(0, round(amount * tax_rate, 0.01))
 	var/net_amount = round(amount - tax, 0.01)
 	add_requisitions_budget(faction, net_amount, "Requisitions income (after [tax_rate * 100]% export sales tax)", "ASRS")
 	if(tax > 0)
