@@ -92,7 +92,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 /// Every floor in the map's marshal or police offices. The security offices if there aren't any.
 /proc/find_police_offices()
 	var/static/regex/not_offices = regex("cell|prison|maint|armou?ry|vault|maximum|restroom|shower|garage|bridge", "i")
-	var/static/regex/not_a_station = regex("/ruins/|/(asteroid)?caves/|/recreation/", "i")
+	var/static/regex/not_a_station = regex("/ruins/|/(asteroid)?caves/|/recreation/|nuclear", "i")
 	var/static/regex/police_names = regex("marshal|police", "i")
 	var/static/regex/security_names = regex("security|brig", "i")
 	var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
