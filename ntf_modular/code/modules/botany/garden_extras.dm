@@ -163,7 +163,7 @@
 	foodtypes = TOXIC
 	tastes = list("acrid bitterness" = 1)
 
-/obj/item/food/grown/bungopit/LateInitialize()
+/obj/item/food/grown/bungopit/Initialize(mapload)
 	. = ..()
 	reagents.clear_reagents()
 	var/datum/seed/line = get_plant_seed()
