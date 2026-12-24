@@ -1,18 +1,23 @@
 /*
- * Someone injured crash-lands in a small pod.
- * Treat them until they're fully healthy and everyone who worked on them is paid. They then walk off, and the pod leaves.
+ * One or more injured people crash-land in a small pod and call for help on the colony radio.
+ * Treat them until they're fully healthy and everyone who worked on them is paid. They then walk off.
  * Or, if they're a hostile faction's, put them on an export pad alive to sell them. Their faction is fined for it.
+ * The pod leaves after a while, and takes along anyone nobody came for.
  */
 
 #define PATIENT_PAY 400
+/// Added to PATIENT_PAY for each extra condition they have.
+#define COMPLICATION_PAY 100
 #define PATIENT_DEPARTMENT_PAY 400
 #define CAPTIVE_PRICE 800
 #define CAPTIVE_FINE 300
-#define PATIENT_GIVES_UP (20 MINUTES)
+/// How long the pod stays, and how long they wait for help.
+#define POD_STAY (20 MINUTES)
 /// They wait at least this long after someone last worked on them, so they never walk out on an operation.
 #define PATIENT_PATIENCE (10 MINUTES)
 /// The clear space the pod needs, out from its middle.
 #define POD_CLEARANCE 3
+#define MAX_POD_PATIENTS 3
 
 /datum/map_template/shuttle/crash_pod
 	shuttle_id = SHUTTLE_CRASH_POD
@@ -47,8 +52,8 @@
 			return FALSE
 	return TRUE
 
-/// Lands a pod with an injured person in it. Returns them, or null if there was nowhere to land.
-/proc/crash_land_patient()
+/// Lands a pod with injured people in it. Returns the landing, or null if there was nowhere to land.
+/proc/crash_land_patients(amount = pickweight(list("1" = 70, "2" = 22, "3" = 8)))
 	var/turf/site = SScolony_jobs.find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_crash_pod)), attempts = 3000)
 	if(!site)
 		return null
@@ -60,47 +65,99 @@
 		pod.jumpToNullSpace()
 		qdel(dock, TRUE)
 		return null
-	var/turf/floor = site
-	for(var/turf/open/inside in pod.return_turfs())
-		if(!locate(/obj/machinery/door) in inside)
-			floor = inside
-			break
 	playsound(site, 'sound/effects/escape_pod_launch.ogg', 50, TRUE, 20)
 	playsound(site, 'sound/effects/meteorimpact.ogg', 60, TRUE, 20)
-	var/mob/living/carbon/human/crash_patient/patient = new(floor)
-	patient.set_up(pod, dock)
-	return patient
+	return new /datum/crash_landing(pod, dock, clamp(text2num("[amount]"), 1, MAX_POD_PATIENTS))
 
-/mob/living/carbon/human/crash_patient
+/// A crashed pod and the people who came down in it.
+/datum/crash_landing
 	var/obj/docking_port/mobile/pod
 	var/obj/docking_port/stationary/dock
-	/// Who has worked on them: human -> number of times.
-	var/list/helpers = list()
-	var/leaving = FALSE
-	var/gives_up_at
-	var/check_timer
+	var/list/mob/living/carbon/human/crash_patient/patients = list()
+	var/leaves_at
 
-/mob/living/carbon/human/crash_patient/proc/set_up(new_pod, new_dock)
+/datum/crash_landing/New(new_pod, new_dock, amount)
 	pod = new_pod
 	dock = new_dock
-	gives_up_at = world.time + PATIENT_GIVES_UP
-	SScolony_jobs.patient = src
+	leaves_at = world.time + POD_STAY
+	SScolony_jobs.crash_landings += src
+	var/list/floors = list()
+	for(var/turf/open/inside in pod.return_turfs())
+		if(!locate(/obj/machinery/door) in inside)
+			floors += inside
+	var/faction = pickweight(list(FACTION_NEUTRAL = 2, FACTION_TERRAGOV = 1, FACTION_SOM = 1))
+	for(var/i in 1 to amount)
+		var/mob/living/carbon/human/crash_patient/patient = new(length(floors) ? pick_n_take(floors) : dock.loc)
+		patients += patient
+		patient.set_up(src, faction)
+	mark_colony_job(dock, "medical")
+	call_for_help()
+	addtimer(CALLBACK(src, PROC_REF(call_for_help)), POD_STAY / 2)
+	addtimer(CALLBACK(src, PROC_REF(check_pod)), 30 SECONDS)
+
+/datum/crash_landing/Destroy()
+	SScolony_jobs.crash_landings -= src
+	for(var/mob/living/carbon/human/crash_patient/patient AS in patients)
+		patient.landing = null
+	patients = null
+	pod = null
+	dock = null
+	return ..()
+
+/// Whoever is still waiting for help calls for it on the colony radio.
+/datum/crash_landing/proc/call_for_help()
+	var/list/waiting = list()
+	for(var/mob/living/carbon/human/crash_patient/patient AS in patients)
+		if(!length(patient.helpers) && patient.stat != DEAD)
+			waiting += patient
+	if(!length(waiting) || QDELETED(dock))
+		return
+	var/mob/living/carbon/human/crash_patient/speaker = waiting[1]
+	var/who = speaker.faction == FACTION_NEUTRAL ? "a civilian" : "with [speaker.faction]"
+	var/others = length(waiting) > 1 ? " There are [length(waiting)] of us and we're all" : " I'm"
+	colony_radio(speaker.real_name, "Mayday, mayday! This is [speaker.real_name], [who]. My pod's gone down at [get_area_name(dock)] ([dock.x], [dock.y]).[others] badly hurt. Anyone who can treat us gets paid. The autopilot's trying to lift off again, so please hurry!", dock.loc)
+	log_game("[length(waiting)] crash patient\s ([speaker.faction]) called for help from [AREACOORD(dock)].")
+
+/// Leaves once the time is up and nobody but patients who gave up is aboard.
+/datum/crash_landing/proc/check_pod()
+	if(QDELETED(pod))
+		qdel(src)
+		return
+	if(world.time >= leaves_at)
+		var/list/passengers = list()
+		for(var/mob/living/carbon/human/crash_patient/patient AS in patients)
+			if(!patient.leaving && patient.can_give_up() && pod.shuttle_areas[get_area(patient)])
+				passengers += patient
+		if(shuttle_leaves_for_good(pod, passengers))
+			qdel(src)
+			return
+	addtimer(CALLBACK(src, PROC_REF(check_pod)), 30 SECONDS)
+
+/mob/living/carbon/human/crash_patient
+	parent_type = /mob/living/carbon/human/colony_npc
+	var/datum/crash_landing/landing
+	/// Who has worked on them: human -> number of times.
+	var/list/helpers = list()
+	var/gives_up_at
+	var/check_timer
+	/// What treating them is worth.
+	var/pay = PATIENT_PAY
+
+/mob/living/carbon/human/crash_patient/proc/set_up(datum/crash_landing/new_landing, new_faction)
+	landing = new_landing
+	gives_up_at = world.time + POD_STAY
 	randomize_appearance()
 	var/list/outfits = list(
 		FACTION_NEUTRAL = /datum/outfit/job/civindep/civilian,
 		FACTION_TERRAGOV = /datum/outfit/job/marine/standard,
 		FACTION_SOM = /datum/outfit/job/som/militia/standard,
 	)
-	faction = pickweight(list(FACTION_NEUTRAL = 2, FACTION_TERRAGOV = 1, FACTION_SOM = 1))
+	faction = new_faction
 	equipOutfit(outfits[faction])
 	injure()
 	check_timer = addtimer(CALLBACK(src, PROC_REF(check_up)), 10 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
-	var/who = faction == FACTION_NEUTRAL ? "a civilian" : "one of [faction]'s people"
-	priority_announce("Mayday, mayday! This is [real_name], [who]. My pod's gone down at [get_area_name(dock)] ([dock.x], [dock.y]). I'm badly hurt and need surgery. Whoever gets me back on my feet will be paid.", "Distress Call", "Emergency channel", sound = 'sound/misc/notice1.ogg')
-	mark_colony_job(dock, "medical")
-	log_game("[real_name] ([faction]) crash-landed at [AREACOORD(dock)].")
 
-/mob/living/carbon/human/crash_patient/proc/injure()
+/mob/living/carbon/human/crash_patient/proc/injure(complicated = prob(40))
 	var/list/zones = list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG, BODY_ZONE_CHEST)
 	for(var/i in 1 to 2)
 		var/datum/limb/broken = get_limb(pick_n_take(zones))
@@ -112,18 +169,46 @@
 	adjustBruteLoss(35)
 	adjustFireLoss(15)
 	set_resting(TRUE)
+	if(complicated)
+		add_complication(pickweight(list("shrapnel" = 30, "infection" = 25, "head injury" = 20, "poisoning" = 20, "embryo" = 5)))
+
+/// Gives them something else to deal with, and makes treating them pay more.
+/mob/living/carbon/human/crash_patient/proc/add_complication(complication)
+	pay += COMPLICATION_PAY
+	switch(complication)
+		if("shrapnel")
+			for(var/i in 1 to 3)
+				var/obj/item/shard/shrapnel/shrapnel = new(loc)
+				shrapnel.embed_into(src, pick(BODY_ZONE_CHEST, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG), TRUE)
+		if("infection")
+			var/datum/limb/infected = get_limb(pick(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG))
+			infected.germ_level = INFECTION_LEVEL_TWO
+		if("head injury")
+			var/datum/limb/head = get_limb(BODY_ZONE_HEAD)
+			head.fracture()
+			var/datum/internal_organ/eyes = get_organ_slot(ORGAN_SLOT_EYES)
+			eyes?.take_damage(15, TRUE)
+			adjustBrainLoss(30)
+		if("poisoning")
+			adjustToxLoss(25)
+			reagents.add_reagent(/datum/reagent/toxin, 15)
+		if("embryo")
+			new /obj/item/alien_embryo(src)
+	log_game("Crash patient [real_name] has a complication: [complication].")
 
 /mob/living/carbon/human/crash_patient/Destroy()
 	deltimer(check_timer)
-	if(SScolony_jobs.patient == src)
-		SScolony_jobs.patient = null
-	if(pod)
-		// The pod outlives them, until nobody is in it.
-		new /datum/pod_departure(pod, dock)
-		pod = null
-		dock = null
+	for(var/obj/item/alien_embryo/embryo in src) // It updates their HUD on its way out, so it has to go first.
+		qdel(embryo)
+	if(landing)
+		landing.patients -= src
+		landing = null
 	helpers = null
 	return ..()
+
+/// TRUE if nobody has worked on them lately and they've waited long enough.
+/mob/living/carbon/human/crash_patient/proc/can_give_up()
+	return world.time >= gives_up_at
 
 /mob/living/carbon/human/crash_patient/attackby(obj/item/I, mob/living/user, params)
 	if(user.ckey && user.a_intent != INTENT_HARM && !leaving)
@@ -136,8 +221,10 @@
 	if(stat != CONSCIOUS || getBruteLoss() + getFireLoss() + getToxLoss() + getOxyLoss() > 10)
 		return FALSE
 	for(var/datum/limb/limb AS in limbs)
-		if((limb.limb_status & LIMB_BROKEN) || limb.surgery_open_stage || (locate(/datum/wound/internal_bleeding) in limb.wounds))
+		if((limb.limb_status & (LIMB_BROKEN|LIMB_NECROTIZED)) || limb.germ_level >= INFECTION_LEVEL_ONE || limb.surgery_open_stage || (locate(/datum/wound/internal_bleeding) in limb.wounds))
 			return FALSE
+	if(length(embedded_objects) || (locate(/obj/item/alien_embryo) in src))
+		return FALSE
 	for(var/datum/internal_organ/organ AS in internal_organs)
 		if(organ.damage >= organ.min_bruised_damage)
 			return FALSE
@@ -147,12 +234,9 @@
 	if(leaving)
 		return
 	if(stat == DEAD)
-		if(SScolony_jobs.patient == src)
-			SScolony_jobs.patient = null
-		if(pod)
-			new /datum/pod_departure(pod, dock)
-			pod = null
-			dock = null
+		if(landing)
+			landing.patients -= src
+			landing = null
 		deltimer(check_timer)
 		return
 	// They hold on until someone gets to them, but don't get better on their own.
@@ -164,9 +248,9 @@
 		set_blood_volume(BLOOD_VOLUME_OKAY)
 	if(fully_healthy())
 		pay_helpers()
-		INVOKE_ASYNC(src, PROC_REF(walk_off), "Good as new. Thank you, I'll find my own way from here.")
-	else if(world.time > gives_up_at)
-		INVOKE_ASYNC(src, PROC_REF(walk_off), "Nobody's coming... I'll have to manage on my own.")
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living/carbon/human/colony_npc, walk_off), "Good as new. Thank you, I'll find my own way from here.", landing?.dock)
+	else if(can_give_up() && !landing?.pod?.shuttle_areas[get_area(src)]) // The pod takes them if they're still in it.
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living/carbon/human/colony_npc, walk_off), "Nobody's coming... I'll have to manage on my own.", landing?.dock)
 
 /mob/living/carbon/human/crash_patient/proc/pay_helpers()
 	var/total = 0
@@ -185,24 +269,10 @@
 	for(var/mob/living/carbon/human/helper in helpers)
 		if(QDELETED(helper))
 			continue
-		pay_colony_job(helper, round(PATIENT_PAY * helpers[helper] / total), "treating [real_name]")
+		pay_colony_job(helper, round(pay * helpers[helper] / total), "treating [real_name]")
 		paid_factions |= helper.faction
 	for(var/helper_faction in paid_factions)
 		deposit_to_account(get_department_fund(helper_faction, "Medical"), round(PATIENT_DEPARTMENT_PAY / length(paid_factions)), "Colony Administration", "Treatment of [real_name]", "Colony Works")
-
-/// Gets up, walks away and disappears.
-/mob/living/carbon/human/crash_patient/proc/walk_off(line)
-	leaving = TRUE
-	buckled?.unbuckle_mob(src, TRUE)
-	set_resting(FALSE)
-	say(line)
-	for(var/i in 1 to 12)
-		sleep(0.6 SECONDS)
-		if(QDELETED(src) || stat == DEAD)
-			return
-		step(src, get_dir(dock || src, src) || pick(GLOB.cardinals))
-	animate(src, alpha = 0, time = 2 SECONDS)
-	QDEL_IN(src, 2 SECONDS)
 
 /mob/living/carbon/human/crash_patient/get_export_value()
 	return list(50, 0) // As a corpse. sell_captive() handles selling them alive.
@@ -223,38 +293,18 @@
 	var/datum/money_account/fined = get_department_fund(faction, COMMAND_DEPARTMENT)
 	if(fined)
 		withdraw_from_account(fined, min(CAPTIVE_FINE, fined.money), "Insurance", "Fine for the capture of [real_name]", "[faction] High Command")
-	priority_announce("[real_name] of [faction] has been captured and sold by [user.faction].", "Distress Call Lost", "Emergency channel")
+	colony_radio("Emergency Dispatch", "[real_name] of [faction] has been captured and sold by [user.faction].[fined ? " [faction] has been fined for failing to protect them." : ""]")
 	log_game("[key_name(user)] sold the crash patient [real_name] ([faction]).")
 	qdel(src)
 	return TRUE
 
-/// Waits until a pod is empty, then has it leave.
-/datum/pod_departure
-	var/obj/docking_port/mobile/pod
-	var/obj/docking_port/stationary/dock
-
-/datum/pod_departure/New(new_pod, new_dock)
-	pod = new_pod
-	dock = new_dock
-	addtimer(CALLBACK(src, PROC_REF(try_leave)), 30 SECONDS)
-
-/datum/pod_departure/proc/try_leave()
-	if(!QDELETED(pod))
-		for(var/turf/inside AS in pod.return_turfs())
-			for(var/mob/living/occupant in inside.GetAllContents())
-				addtimer(CALLBACK(src, PROC_REF(try_leave)), 30 SECONDS)
-				return
-		playsound(pod.loc, 'sound/effects/escape_pod_launch.ogg', 50, TRUE, 20)
-		pod.jumpToNullSpace()
-	if(!QDELETED(dock))
-		qdel(dock, TRUE)
-	qdel(src)
-
 #undef PATIENT_PAY
+#undef COMPLICATION_PAY
 #undef PATIENT_DEPARTMENT_PAY
 #undef CAPTIVE_PRICE
 #undef CAPTIVE_FINE
-#undef PATIENT_GIVES_UP
+#undef POD_STAY
+#undef MAX_POD_PATIENTS
 #undef PATIENT_PATIENCE
 #undef POD_CLEARANCE
 #undef SELLER_SHARE

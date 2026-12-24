@@ -227,7 +227,7 @@
 /obj/item/tool/pickaxe/examine(mob/user)
 	. = ..()
 	if(!isplasmacutter(src))
-		. += span_notice("Use it in hand to dig a shaft down to the mine, or back up from it.")
+		. += span_notice("Use it in hand to dig a shaft down to the mine, or up through the rock or roof above you.")
 
 /obj/item/tool/pickaxe/attack_self(mob/user)
 	. = ..()
@@ -235,9 +235,19 @@
 		dig_shaft(user)
 
 /obj/item/tool/pickaxe/proc/dig_shaft(mob/living/user)
-	if(!SScolony_jobs.running || !SScolony_jobs.mine_z || user.do_actions)
-		return
 	var/turf/start = get_turf(user)
+	if(user.do_actions)
+		return
+	if(can_dig_up(start))
+		var/can_go_down = SScolony_jobs.running && can_dig_shaft(start)
+		var/choice = can_go_down ? tgui_alert(user, "Which way do you want to dig?", "Dig a shaft", list("Up", "Down")) : "Up"
+		if(!choice || user.incapacitated() || get_turf(user) != start || user.get_active_held_item() != src)
+			return
+		if(choice == "Up")
+			dig_up(user, start)
+			return
+	if(!SScolony_jobs.running || !SScolony_jobs.mine_z)
+		return
 	var/turf/ground_turf = start.z == SScolony_jobs.mine_z ? locate(start.x, start.y, SScolony_jobs.ground_z) : start
 	if(!can_dig_shaft(ground_turf))
 		balloon_alert(user, "can't dig here")

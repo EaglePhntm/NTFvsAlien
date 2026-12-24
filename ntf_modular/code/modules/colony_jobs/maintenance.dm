@@ -56,6 +56,7 @@
 	var/static/list/connections = list(COMSIG_ATOM_ENTERED = PROC_REF(on_entered))
 	AddElement(/datum/element/connect_loc, connections)
 	mark_colony_job(src, "locator")
+	report_colony_job(src, "a pothole")
 
 /obj/structure/pothole/Destroy()
 	SScolony_jobs.potholes -= src
@@ -154,9 +155,10 @@
 	. = ..()
 	if(z == SScolony_jobs.mine_z)
 		SScolony_jobs.mine_faults += src
-		return
-	SScolony_jobs.faults += src
+	else
+		SScolony_jobs.faults += src
 	mark_colony_job(src, "engi")
+	report_colony_job(src, "a [name]")
 
 /obj/structure/maintenance_fault/Destroy()
 	SScolony_jobs.faults -= src
@@ -290,6 +292,8 @@
 	var/obj/machinery/light/chosen = pick(candidates)
 	chosen.broken(TRUE)
 	broken_lights += chosen
+	mark_colony_job(chosen, "engi")
+	report_colony_job(chosen, "a broken light")
 
 /obj/machinery/light/Destroy()
 	SScolony_jobs?.broken_lights -= src
@@ -299,6 +303,7 @@
 	. = ..()
 	if(status == LIGHT_OK && (src in SScolony_jobs.broken_lights))
 		SScolony_jobs.broken_lights -= src
+		SSminimaps.remove_marker(src)
 		pay_repair(user, LIGHT_PAY, "replacing a broken light")
 
 #undef POTHOLE_PAY

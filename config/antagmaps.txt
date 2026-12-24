@@ -12,8 +12,11 @@ Format:
 	disabled (disables the map)
 endmap
 
-map antagmap
+map outerlands
 	default
+endmap
+
+map antagmap
 endmap
 
 map antagmapnospawn

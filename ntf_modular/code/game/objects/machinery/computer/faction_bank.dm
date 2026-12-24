@@ -43,7 +43,12 @@
 		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'> <input class='bank-btn bank-btn-good' type='submit' value='Send'></form></td>"
 		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='auto_transfer'><input type='hidden' name='target' value='[account_key(fund)]'>"
 		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='[get_department_auto_transfer(faction, department)]'> <input class='bank-btn' type='submit' value='Set'></form></td></tr>"
-	dat += "</table><div class='bank-muted'>Money is sent from the [COMMAND_DEPARTMENT] fund. A negative amount per cycle takes money back from the department instead. [economy_cycle_text()]</div></div>"
+	dat += "</table><div class='bank-muted'>Money is sent from the [COMMAND_DEPARTMENT] fund. A negative amount per cycle takes money back from the department instead. [economy_cycle_text()]</div>"
+	var/auto_pay = auto_pay_enabled(GLOB.payroll_auto_pay, faction)
+	dat += "<div class='bank-row'><span class='bank-label'>Automatic wage funding</span><span class='[auto_pay ? "bank-ok" : "bank-warn"]'>[auto_pay ? "ON" : "OFF"]</span>"
+	dat += "<a class='bank-btn' href='byond://?src=[text_ref(owner)];bank_action=toggle_auto_pay'>Turn [auto_pay ? "off" : "on"]</a>"
+	dat += "<a class='bank-btn bank-btn-good' href='byond://?src=[text_ref(owner)];bank_action=run_cycle'>Run cycle now</a></div>"
+	dat += "<div class='bank-muted'>When it's on, every department is sent exactly what its wages cost each cycle, and the amounts set above come on top as extra money. Running a cycle now sends the transfers and pays wages early.</div></div>"
 
 	for(var/key in accounts)
 		var/list/info = accounts[key]
@@ -121,6 +126,18 @@
 	var/faction = bank_console_faction(user, owner)
 	if(!faction)
 		to_chat(user, span_warning("You do not belong to a faction with managed bank accounts."))
+		return TRUE
+
+	if(action == "toggle_auto_pay")
+		var/enabled = toggle_auto_pay(GLOB.payroll_auto_pay, faction)
+		log_account_action(get_department_fund(faction, COMMAND_DEPARTMENT), user.real_name, "Automatic wage funding turned [enabled ? "on" : "off"]")
+		owner.interact(user)
+		return TRUE
+
+	if(action == "run_cycle")
+		if(run_manual_cycle(faction, user))
+			to_chat(user, span_info("Cycle complete. Transfers were sent and wages were paid."))
+		owner.interact(user)
 		return TRUE
 
 	if(action == "create")

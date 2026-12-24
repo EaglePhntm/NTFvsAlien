@@ -25,17 +25,32 @@ SUBSYSTEM_DEF(economy)
 	for(var/faction in GLOB.department_funds)
 		if(faction in GLOB.operational_budgets)
 			process_operational_budget_cycle(faction)
-		process_department_auto_transfers(faction)
-		top_up_department_payroll(faction)
-		CHECK_TICK
-	for(var/mob/living/carbon/human/worker AS in GLOB.alive_human_list.Copy())
-		if(QDELETED(worker) || worker.stat == DEAD || !job_in_active_gamemode(worker.job))
-			continue
-		if(wages_enabled_for_faction(human_wage_faction(worker)))
-			pay_wage(worker)
+		pay_faction(faction)
 		CHECK_TICK
 	process_daily_faction_loans()
 	// pay_daily_stipend()
 	cycles_run++
 	cycle_running = FALSE
 	return TRUE
+
+/// One faction's cycle, run early from its bank console.
+/datum/controller/subsystem/economy/proc/run_faction_cycle(faction)
+	if(cycle_running)
+		return FALSE
+	cycle_running = TRUE
+	if(faction in GLOB.operational_budgets)
+		send_operational_transfer(faction)
+	pay_faction(faction)
+	cycle_running = FALSE
+	return TRUE
+
+/// Funds a faction's departments from Command, then has them pay their staff.
+/datum/controller/subsystem/economy/proc/pay_faction(faction)
+	send_department_payroll(faction)
+	process_department_auto_transfers(faction)
+	if(!wages_enabled_for_faction(faction))
+		return
+	for(var/mob/living/carbon/human/worker AS in GLOB.alive_human_list.Copy())
+		if(QDELETED(worker) || worker.stat == DEAD || human_wage_faction(worker) != faction || !job_in_active_gamemode(worker.job))
+			continue
+		pay_wage(worker)

@@ -87,6 +87,8 @@
 	. = ..()
 	value = rand(40, 90)
 	SScolony_jobs.lost_cargo += src
+	mark_colony_job(src, "supply")
+	report_colony_job(src, "lost cargo to recover")
 
 /obj/structure/closet/crate/lost_cargo/Destroy()
 	SScolony_jobs.lost_cargo -= src
