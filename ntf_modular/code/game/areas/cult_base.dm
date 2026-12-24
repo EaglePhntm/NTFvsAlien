@@ -99,5 +99,3 @@
 
 /area/antag_ship/cult_base/
 	name = ""
-
-
