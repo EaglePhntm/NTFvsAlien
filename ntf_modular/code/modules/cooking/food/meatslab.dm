@@ -103,7 +103,7 @@
 /obj/item/food/meat/slab/goliath
 	icon = 'ntf_modular/icons/obj/food/meat.dmi'
 	name = "goliath meat"
-	desc = "A slab of goliath meat. It's not very edible now, but it cooks great in lava."
+	desc = "A slab of goliath meat. It's not very edible now, but it grills well."
 	list_reagents = list(
 		/datum/reagent/consumable/nutriment/protein = 5,
 		/datum/reagent/toxin = 5,
@@ -112,6 +112,9 @@
 	icon_state = "goliathmeat"
 	tastes = list("meat" = 1)
 	foodtypes = RAW | MEAT | TOXIC
+
+/obj/item/food/meat/slab/goliath/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/meat/steak/goliath, rand(30 SECONDS, 90 SECONDS), TRUE, TRUE)
 
 /obj/item/food/meat/slab/meatwheat
 	icon = 'ntf_modular/icons/obj/food/meat.dmi'
@@ -307,7 +310,7 @@
 /obj/item/food/meat/steak/goliath
 	icon = 'ntf_modular/icons/obj/food/meat.dmi'
 	name = "goliath steak"
-	desc = "A delicious, lava cooked steak."
+	desc = "A delicious steak from something that lives next to lava."
 	icon_state = "goliathsteak"
 	trash = null
 	tastes = list("meat" = 1, "rock" = 1)

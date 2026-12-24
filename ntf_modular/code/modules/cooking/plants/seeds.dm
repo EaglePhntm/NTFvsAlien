@@ -914,7 +914,7 @@
 	plant_harvest_state = "odiouspuffball-harvest"
 	plant_dead_state = "odiouspuffball-dead"
 	products = list(/obj/item/food/grown/mushroom/odious_puffball)
-	chems = list(/datum/reagent/consumable/nutriment = list(1, 25))
+	chems = list(/datum/reagent/toxin/spore = list(1, 5), /datum/reagent/consumable/nutriment = list(1, 25))
 	growth_stages = 3
 	lifespan = 25
 	maturation = 3

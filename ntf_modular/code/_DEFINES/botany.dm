@@ -59,6 +59,8 @@
 
 /// Does something when it is used in hand
 #define ATTACK_SELF_ID (1<<6)
+/// Returned by such a plant, so that it doesn't get eaten as well
+#define COMPONENT_PLANT_USED (1<<0)
 
 // Plants that don't simply drop their products
 /// Drops organs and limbs

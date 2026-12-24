@@ -282,7 +282,7 @@
 /obj/item/reagent_containers/cup/glass/bottle/pruno
 	name = "pruno mix"
 	desc = "A trash bag filled with fruit, sugar, yeast, and water, pulped together into a pungent slurry to be fermented in an enclosed space, traditionally the toilet."
-	icon = 'icons/obj/janitor.dmi'
+	icon = 'icons/obj/items/storage/bag.dmi'
 	icon_state = "trashbag3"
 	list_reagents = list(/datum/reagent/consumable/prunomix = 50)
 	can_shatter = FALSE

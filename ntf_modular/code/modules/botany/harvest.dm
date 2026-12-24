@@ -10,6 +10,12 @@
 /obj/item/grown/get_plant_seed()
 	return GLOB.seed_types[plantname]
 
+/// Food is eaten when it is used in hand, unless the plant does something else with that
+/obj/item/reagent_containers/food/snacks/grown/attack_self(mob/user)
+	if(SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_SELF, user) & COMPONENT_PLANT_USED)
+		return
+	return ..()
+
 /// Called for everything that is harvested, see /datum/seed/proc/harvest()
 /datum/seed/proc/prepare_product(obj/item/product)
 	if(istype(product, /obj/item/seeds))

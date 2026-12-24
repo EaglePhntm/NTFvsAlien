@@ -166,7 +166,7 @@
 	products = list(/obj/item/food/grown/gatfruit)
 	chems = list(/datum/reagent/sulfur = list(1, 10), /datum/reagent/carbon = list(1, 10), /datum/reagent/nitrogen = list(1, 14), /datum/reagent/potassium = list(1, 20), /datum/reagent/toxin = list(1, 3))
 	growth_stages = 2
-	lifespan = 20
+	lifespan = 60 // Has to live long enough to bear fruit
 	maturation = 40
 	production = 10
 	yield = 2
@@ -268,7 +268,7 @@
 	plant_dead_state = "organ-dead"
 	products = list(/obj/item/organ/heart)
 	growth_stages = 3
-	lifespan = 10 
+	lifespan = 25
 	maturation = 5
 	production = 15 
 	yield = 1

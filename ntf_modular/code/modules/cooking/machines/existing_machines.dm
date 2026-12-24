@@ -282,7 +282,7 @@
 	. = ..()
 	holdingitems += cannot_juice
 
-/// Churns milk into butter and beats egg yolk into mayonnaise
+/// Churns milk into butter, beats egg yolk into mayonnaise and whips cream
 /obj/machinery/reagentgrinder/proc/mix()
 	power_change()
 	if((machine_stat & (NOPOWER|BROKEN)) || !beaker || operating)
@@ -297,6 +297,10 @@
 	if(yolk)
 		beaker.reagents.remove_reagent(/datum/reagent/consumable/eggyolk, yolk)
 		beaker.reagents.add_reagent(/datum/reagent/consumable/mayonnaise, yolk)
+	var/cream = beaker.reagents.get_reagent_amount(/datum/reagent/consumable/cream)
+	if(cream)
+		beaker.reagents.remove_reagent(/datum/reagent/consumable/cream, cream)
+		beaker.reagents.add_reagent(/datum/reagent/consumable/whipped_cream, cream)
 
 /obj/item/reagent_containers/food/snacks/grown/wheat/grind_results()
 	return list(/datum/reagent/consumable/flour = 10)

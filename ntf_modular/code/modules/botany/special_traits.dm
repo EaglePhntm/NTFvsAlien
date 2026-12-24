@@ -177,10 +177,11 @@
 /datum/plant_gene/trait/mob_transformation/proc/shaken(obj/item/plant, mob/user)
 	SIGNAL_HANDLER
 	if(TIMER_COOLDOWN_RUNNING(plant, "awakening"))
-		return
+		return COMPONENT_PLANT_USED
 	to_chat(user, span_notice("You begin to awaken [plant]..."))
 	begin_awakening(plant, 3 SECONDS)
 	log_game("[key_name(user)] woke up [plant] at [AREACOORD(user)].")
+	return COMPONENT_PLANT_USED
 
 /datum/plant_gene/trait/mob_transformation/proc/early_awakening(obj/item/plant, mob/living/carbon/human/user)
 	SIGNAL_HANDLER
@@ -238,7 +239,7 @@
 /datum/plant_gene/trait/bomb_plant/proc/prime(obj/item/plant, mob/living/user)
 	SIGNAL_HANDLER
 	if(TIMER_COOLDOWN_RUNNING(plant, "primed"))
-		return
+		return COMPONENT_PLANT_USED
 	TIMER_COOLDOWN_START(plant, "primed", 1 MINUTES)
 	var/obj/item/food/grown/fruit = plant
 	if(istype(fruit) && fruit.alt_icon)
@@ -249,6 +250,7 @@
 	user.visible_message(span_warning("[user] plucks the stem from [plant]!"), span_userdanger("You pluck the stem from [plant], which begins to hiss loudly!"))
 	log_bomber(user, "primed", plant, message_admins = TRUE)
 	addtimer(CALLBACK(src, PROC_REF(detonate), plant), rand(3 SECONDS, 5 SECONDS))
+	return COMPONENT_PLANT_USED
 
 /datum/plant_gene/trait/bomb_plant/proc/detonate(obj/item/plant)
 	if(QDELETED(plant))

@@ -487,6 +487,11 @@
 	result = /datum/reagent/consumable/mayonnaise
 	steps = list("Put into grinder and mix")
 
+/datum/crafting_recipe/food/grinder/whipped_cream
+	reqs = list(/datum/reagent/consumable/cream = 1)
+	result = /datum/reagent/consumable/whipped_cream
+	steps = list("Put into grinder and mix")
+
 /datum/crafting_recipe/food/grinder/sugar
 	reqs = list(/obj/item/reagent_containers/food/snacks/grown/sugarcane = 1)
 	result = /datum/reagent/consumable/sugar

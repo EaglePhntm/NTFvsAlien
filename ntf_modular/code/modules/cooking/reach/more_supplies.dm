@@ -111,6 +111,7 @@
 		/obj/item/reagent_containers/cup/soda_cans/sol_dry = 10,
 		/obj/item/reagent_containers/cup/soda_cans/melon_soda = 10,
 		/obj/item/reagent_containers/cup/glass/drinkingglass/shotglass = 20,
+		/obj/item/reagent_containers/cup/glass/colocup = 20,
 		/obj/item/reagent_containers/food/drinks/shaker = 3,
 	)
 	return ..()
@@ -140,6 +141,8 @@
 /obj/machinery/vending/dinnerware/Initialize(mapload)
 	products = products + list(
 		/obj/item/reagent_containers/cup/soup_ladle = 3,
+		/obj/item/reagent_containers/cup/glass/sillycup = 20,
+		/obj/item/reagent_containers/food/condiment/packaged/grounding_solution = 5,
 		/obj/item/tool/kitchen/tongs = 3,
 		/obj/item/reagent_containers/food/condiment/coffee_pack/astrotame = 10,
 		/obj/item/reagent_containers/food/condiment/coffee_pack/sugar = 10,
@@ -271,6 +274,21 @@
 		/obj/item/tool/kitchen/tongs,
 		/obj/item/reagent_containers/cup/soda_cans/monkey_energy,
 		/obj/item/reagent_containers/cup/soda_cans/monkey_energy,
+	)
+	cost = 8
+
+/datum/supply_packs/imports/theatre_props
+	name = "Theatre props (clown, mime and wizard costumes)"
+	contains = list(
+		/obj/item/clothing/mask/gas/clown_hat,
+		/obj/item/clothing/shoes/clown_shoes,
+		/obj/item/clothing/mask/gas/mime,
+		/obj/item/toy/crayon/mime,
+		/obj/item/toy/crayon/mime,
+		/obj/item/clothing/mask/fakemoustache,
+		/obj/item/clothing/head/wizard/fake,
+		/obj/item/ectoplasm,
+		/obj/item/ectoplasm,
 	)
 	cost = 8
 
