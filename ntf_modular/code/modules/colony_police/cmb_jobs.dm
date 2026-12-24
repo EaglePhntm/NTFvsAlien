@@ -58,10 +58,19 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	var/static/list/offices
 	if(!offices)
 		offices = find_police_offices()
+		// Some maps bolt the station's doors, which would shut in whoever starts there.
+		for(var/turf/floor as anything in offices)
+			for(var/obj/machinery/door/airlock/door in floor)
+				door.unlock(TRUE)
 	var/turf/spot = pick_police_spawn(offices)
 	if(spot)
 		return spot
-	for(var/list/spots in list(GLOB.spawns_by_job[/datum/job/survivor], GLOB.latejoinsurvivor, GLOB.spawns_by_job[/datum/job/icc_squad/standard]))
+	// No station. Start with the other colonists, or with the militia if there aren't any on the ground.
+	var/list/colonist_spots = list()
+	for(var/turf/colonist_spot as anything in GLOB.spawns_by_job[/datum/job/survivor] + GLOB.latejoinsurvivor)
+		if(colonist_spot && is_ground_level(colonist_spot.z))
+			colonist_spots += colonist_spot
+	for(var/list/spots in list(colonist_spots, GLOB.spawns_by_job[/datum/job/icc_squad/standard], GLOB.spawns_by_job[/datum/job/survivor], GLOB.latejoinsurvivor))
 		if(length(spots))
 			return pick(spots)
 	for(var/z in SSmapping.levels_by_trait(ZTRAIT_GROUND))
@@ -80,31 +89,35 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 			return candidate
 	return null
 
-/// Every floor in the map's marshal or police offices, or its security offices if it has neither.
+/// Every floor in the map's marshal or police offices. Without any, the security offices, preferably not next to a landing zone.
 /proc/find_police_offices()
 	var/static/regex/not_offices = regex("cell|prison|maint|armou?ry|vault|maximum|restroom|shower|garage", "i")
-	var/static/regex/outside_town = regex("/ruins/|/(asteroid)?caves/", "i")
+	var/static/regex/not_a_station = regex("/ruins/|/(asteroid)?caves/|/recreation/", "i")
+	var/static/regex/police_names = regex("marshal|police", "i")
+	var/static/regex/security_names = regex("security|brig(?!e)", "i")
 	var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
 	var/list/police = list()
 	var/list/security = list()
+	var/list/near_landing_zone = list()
 	for(var/area/office as anything in GLOB.areas)
-		if((office.area_flags & (MARINE_BASE|NEAR_FOB)) || istype(office, /area/shuttle) || not_offices.Find(office.name))
+		var/description = "[office.type] [office.name]"
+		if((office.area_flags & MARINE_BASE) || istype(office, /area/shuttle) || not_offices.Find(office.name) || not_a_station.Find(description))
 			continue
 		var/list/found
-		var/description = "[office.type] [office.name]"
-		if(outside_town.Find(description))
+		if(!police_names.Find(description) && !security_names.Find(description))
 			continue
-		if(findtext(description, "marshal") || findtext(description, "police"))
-			found = police
-		else if(findtext(description, "security") || findtext(description, "brig"))
-			found = security
+		if(office.area_flags & NEAR_FOB)
+			found = near_landing_zone
 		else
-			continue
+			found = police_names.Find(description) ? police : security
 		for(var/z in ground_levels)
 			for(var/turf/open/floor in office.get_turfs_by_zlevel(z))
 				if(!floor.density && !isspaceturf(floor))
 					found += floor
-	return length(police) ? police : security
+	for(var/list/offices in list(police, security, near_landing_zone))
+		if(length(offices))
+			return offices
+	return list()
 
 /datum/job/icc/security/marshal
 	title = CMB_MARSHAL
@@ -136,8 +149,23 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		<b>You answer to the</b> CMB Marshal<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Secret of Life<br /><br /><br />
-		<b>Duty</b>: Search crime scenes for fingerprints, fibers and blood, match them to the colony's records, and work out who did it.
+		<b>Duty</b>: Search crime scenes for fingerprints, fibers and blood, match them to the colony's records, and work out who did it. Your trained tongue also tells you exactly what's in a drink.
 	"}
+
+/datum/job/icc/security/investigator/after_spawn(mob/living/new_mob, mob/M, latejoin = FALSE)
+	. = ..()
+	ADD_TRAIT(new_mob, TRAIT_DETECTIVES_TASTE, INNATE_TRAIT)
+
+/mob/living/taste(datum/reagents/from)
+	var/can_taste = !TIMER_COOLDOWN_RUNNING(src, COOLDOWN_TASTE)
+	. = ..()
+	if(!can_taste || !HAS_TRAIT(src, TRAIT_DETECTIVES_TASTE))
+		return
+	var/list/tasted = list()
+	for(var/datum/reagent/reagent as anything in from.reagent_list)
+		tasted += "[round(reagent.volume, 0.1)] units of [reagent.name]"
+	if(length(tasted))
+		to_chat(src, span_notice("Your trained tongue makes out [english_list(tasted)]."))
 
 /datum/job/icc/security/deputy
 	title = CMB_DEPUTY
@@ -262,8 +290,12 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 
 	backpack_contents = list(
 		/obj/item/storage/box/forensics = 1,
+		/obj/item/evidence_board = 1,
 		/obj/item/ammo_magazine/pistol/m1911 = 2,
 		/obj/item/camera = 1,
+	)
+
+	suit_contents = list(
 		/obj/item/taperecorder = 1,
 		/obj/item/tool/crowbar = 1,
 	)

@@ -79,6 +79,7 @@
 	else if (hasfeet)//Or feet
 		perp.feet_blood_color = basecolor
 		perp.track_blood = max(amount,perp.track_blood)
+		perp.add_blood_DNA(forensics?.blood)
 
 	perp.update_inv_shoes(1)
 	amount--

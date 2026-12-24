@@ -440,6 +440,7 @@
 	if(!tracks)
 		tracks = new typepath(src)
 	tracks.AddTracks(bloodDNA,comingdir,goingdir,bloodcolor)
+	tracks.add_blood_DNA(bloodDNA)
 
 //Cables laying helpers
 /turf/proc/can_have_cabling()

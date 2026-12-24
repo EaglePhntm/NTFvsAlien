@@ -1,6 +1,7 @@
 // The scan log shared by the handheld forensic scanner and the forensic computer.
 
 #define MAX_FORENSIC_SCANS 30
+#define FORENSIC_SCAN_RANGE 8
 
 /datum/forensic_scan
 	var/id
@@ -15,11 +16,17 @@
 	var/list/fibers = list()
 	/// DNA hash => blood type
 	var/list/blood = list()
+	/// Reagent name => units
+	var/list/reagents = list()
+	/// What an ID card opens.
+	var/list/access = list()
 
 /datum/forensic_log
 	/// The scanner or computer this belongs to.
 	var/obj/holder
 	var/list/datum/forensic_scan/scans = list()
+	/// How many reports it has printed.
+	var/reports = 0
 	COOLDOWN_DECLARE(print_cooldown)
 
 /datum/forensic_log/New(obj/holder)
@@ -60,11 +67,20 @@
 			scan.fibers |= source.forensics.fibers
 		for(var/dna in source.forensics.blood)
 			scan.blood[dna] = source.forensics.blood[dna]
-	for(var/datum/reagent/blood/sample in target.reagents?.reagent_list)
-		if(sample.data?["blood_DNA"])
-			scan.blood[sample.data["blood_DNA"]] = sample.data["blood_type"] || "unknown"
-	if(scan.is_person) // Their own traces are listed separately.
-		scan.prints -= scan.own_print
+	if(!ismob(target))
+		for(var/datum/reagent/contained as anything in target.reagents?.reagent_list)
+			scan.reagents[contained.name] += round(contained.volume, 0.1)
+			if(istype(contained, /datum/reagent/blood) && contained.data?["blood_DNA"])
+				scan.blood[contained.data["blood_DNA"]] = contained.data["blood_type"] || "unknown"
+	if(istype(target, /obj/item/card/id))
+		var/obj/item/card/id/card = target
+		for(var/access in card.access)
+			var/description = get_access_desc(access)
+			if(description)
+				scan.access |= description
+	if(scan.is_person) // Their own traces are listed separately. The insides of their gloves can't be seen while they're worn.
+		var/mob/living/carbon/human/person = target
+		scan.prints -= person.get_fingerprint()
 		scan.blood -= scan.own_dna
 	scans.Insert(1, scan)
 	if(length(scans) > MAX_FORENSIC_SCANS)
@@ -81,7 +97,7 @@
 			return record.fields["name"]
 
 /datum/forensic_log/proc/get_data()
-	. = list("scans" = list())
+	. = list("scans" = list(), "reports" = reports)
 	for(var/datum/forensic_scan/scan in scans)
 		var/list/prints = list()
 		for(var/print in scan.prints)
@@ -102,6 +118,8 @@
 			"prints" = prints,
 			"fibers" = scan.fibers,
 			"blood" = blood,
+			"reagents" = scan.reagents,
+			"access" = scan.access,
 		))
 
 /datum/forensic_log/proc/handle_action(action, list/params, mob/user)
@@ -114,7 +132,13 @@
 			if(!scan || !COOLDOWN_FINISHED(src, print_cooldown))
 				return FALSE
 			COOLDOWN_START(src, print_cooldown, 3 SECONDS)
-			print_report(scan, user)
+			print_report(list(scan), user)
+			return TRUE
+		if("print_all")
+			if(!length(scans) || !COOLDOWN_FINISHED(src, print_cooldown))
+				return FALSE
+			COOLDOWN_START(src, print_cooldown, 3 SECONDS)
+			print_report(scans, user)
 			return TRUE
 		if("delete")
 			scans -= scan
@@ -127,8 +151,24 @@
 	var/match = find_name_by_evidence(field, hash)
 	return "<li>[hash][extra]<br><i>[match ? "Matches the records of [match]." : "No match in the records."]</i></li>"
 
-/datum/forensic_log/proc/print_report(datum/forensic_scan/scan, mob/user)
-	var/list/text = list("<center><b>Forensic Report</b></center><br><b>Subject:</b> [scan.name]<br><b>Location:</b> [scan.area_name]<br><b>Time:</b> [scan.time]<br>")
+/datum/forensic_log/proc/print_report(list/datum/forensic_scan/included, mob/user)
+	reports++
+	var/list/text = list("<center><b>Forensic Report FR-[reports]</b></center>")
+	for(var/datum/forensic_scan/scan as anything in included)
+		text += "<hr>[describe_scan(scan)]"
+	text += "<hr><h3>Notes</h3><span class=\"paper_field\"></span><br>"
+	var/obj/item/paper/report = new(get_turf(holder))
+	report.name = "forensic report FR-[reports][length(included) == 1 ? " - [included[1].name]" : ""]"
+	report.info = text.Join()
+	report.fields = 1
+	report.updateinfolinks()
+	report.update_icon()
+	playsound(holder, 'sound/machines/twobeep.ogg', 25, TRUE)
+	if(holder.loc == user)
+		user.put_in_hands(report)
+
+/datum/forensic_log/proc/describe_scan(datum/forensic_scan/scan)
+	var/list/text = list("<b>Subject:</b> [scan.name]<br><b>Location:</b> [scan.area_name]<br><b>Time:</b> [scan.time]<br>")
 	if(scan.is_person)
 		text += "<h3>The subject's own</h3><ul>"
 		text += scan.own_print ? evidence_line("fingerprint", scan.own_print, " (fingerprint)") : "<li>Fingerprint could not be read.</li>"
@@ -152,17 +192,18 @@
 		text += "None.<br>"
 	text += "<h3>Fibres found</h3>"
 	text += length(scan.fibers) ? "<ul><li>[scan.fibers.Join("</li><li>")]</li></ul>" : "None.<br>"
-	var/obj/item/paper/report = new(get_turf(holder))
-	report.name = "forensic report - [scan.name]"
-	report.info = text.Join()
-	report.update_icon()
-	playsound(holder, 'sound/machines/twobeep.ogg', 25, TRUE)
-	if(holder.loc == user)
-		user.put_in_hands(report)
+	if(length(scan.reagents))
+		text += "<h3>Contents</h3><ul>"
+		for(var/reagent in scan.reagents)
+			text += "<li>[reagent]: [scan.reagents[reagent]] units</li>"
+		text += "</ul>"
+	if(length(scan.access))
+		text += "<h3>ID access</h3>[english_list(scan.access)]<br>"
+	return text.Join()
 
 /obj/item/detective_scanner
 	name = "forensic scanner"
-	desc = "Finds fingerprints, fibres and blood on things and people, and compares them to the records. Click something to scan it, or use it in hand to see the results."
+	desc = "Finds fingerprints, fibres and blood on things and people, and compares them to the records. Click something up to 8 tiles away to scan it, or use it in hand to see the results."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "forensic1"
 	w_class = WEIGHT_CLASS_SMALL
@@ -192,11 +233,36 @@
 	INVOKE_ASYNC(src, PROC_REF(scan), target, user)
 	return TRUE
 
+/// Also works from a distance, so nobody has to walk through a crime scene.
+/obj/item/detective_scanner/afterattack(atom/target, mob/user, has_proximity, click_parameters)
+	. = ..()
+	if(has_proximity || !can_scan(target, user))
+		return
+	INVOKE_ASYNC(src, PROC_REF(scan), target, user)
+
+/obj/item/detective_scanner/proc/can_scan(atom/target, mob/user)
+	return get_dist(user, target) <= FORENSIC_SCAN_RANGE && ((target in view(FORENSIC_SCAN_RANGE, user)) || (target in user.GetAllContents()))
+
+/obj/item/detective_scanner/examine(mob/user)
+	. = ..()
+	if(length(log.scans))
+		. += span_notice("Alt-click it to clear its [length(log.scans)] scan\s.")
+
+/obj/item/detective_scanner/AltClick(mob/user)
+	if(!user.is_holding(src))
+		return ..()
+	if(!length(log.scans))
+		balloon_alert(user, "no scans")
+		return
+	log.scans.Cut()
+	SStgui.update_uis(src)
+	balloon_alert(user, "scans cleared")
+
 /obj/item/detective_scanner/proc/scan(atom/target, mob/user)
 	if(LAZYACCESS(user.do_actions, target))
 		return
 	user.visible_message(span_notice("[user] scans [target] with [src]."), span_notice("You start scanning [target]..."))
-	if(!do_after(user, 2 SECONDS, TRUE, target, BUSY_ICON_GENERIC))
+	if(!do_after(user, 2 SECONDS, TRUE, target, BUSY_ICON_GENERIC) || !can_scan(target, user))
 		return
 	var/datum/forensic_scan/result = log.scan(target, user)
 	flick("forensic2", src)
@@ -260,3 +326,4 @@
 		new /obj/item/evidencebag(src)
 
 #undef MAX_FORENSIC_SCANS
+#undef FORENSIC_SCAN_RANGE

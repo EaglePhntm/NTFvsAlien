@@ -237,6 +237,7 @@
 	else
 		new_obj = new recipe.result_type(build_loc, user)
 	if(new_obj)
+		new_obj.add_fingerprint(user, "crafted", src)
 		new_obj.setDir(build_dir ? build_dir : user.dir)
 		new_obj.color = color
 	use(recipe.req_amount * multiplier)
@@ -400,6 +401,7 @@
 		stack_trace("[src] tried to change_stack() by [new_amount] amount for [user] user, while having [amount] amount itself.")
 		return
 	var/obj/item/stack/S = new type(user, new_amount)
+	transfer_evidence_to(S)
 	use(new_amount)
 	user.put_in_hands(S)
 

@@ -44,6 +44,7 @@
 		return FALSE
 
 	user.visible_message(span_notice("[user] puts [evidence] into [src]."), span_notice("You put [evidence] inside [src]."), "You hear a rustle as someone puts something into a plastic bag.")
+	playsound(src, 'ntf_modular/sound/items/evidence_bag/evidence_bag_zip.ogg', 50, TRUE, SHORT_SOUND_RANGE)
 	stored_item = evidence
 	evidence.forceMove(src)
 	w_class = max(evidence.w_class, WEIGHT_CLASS_SMALL)
@@ -81,6 +82,7 @@
 		to_chat(user, span_notice("[src] is empty."))
 		return
 	var/obj/item/evidence = stored_item
+	playsound(src, 'ntf_modular/sound/items/evidence_bag/evidence_bag_unzip.ogg', 50, TRUE, SHORT_SOUND_RANGE)
 	user.visible_message(span_notice("[user] takes [evidence] out of [src]."), span_notice("You take [evidence] out of [src]."), "You hear someone rustle around in a plastic bag, and remove something.")
 	user.put_in_hands(evidence)
 

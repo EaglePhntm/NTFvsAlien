@@ -58,9 +58,9 @@
 
 		GLOB.job_wages[J.type] = round(wage, 1)
 
-	set_job_wage_if_exists(/datum/job/icc/security/marshal, 300, faction, jobs)
-	set_job_wage_if_exists(/datum/job/icc/security/investigator, 200, faction, jobs)
-	set_job_wage_if_exists(/datum/job/icc/security/deputy, 175, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/marshal, 150, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/investigator, 100, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/deputy, 90, faction, jobs)
 
 /proc/set_job_wage_if_exists(job_type, amount, faction = null, list/jobs = null)
 	if(!ispath(job_type, /datum/job))

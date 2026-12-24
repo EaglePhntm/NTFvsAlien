@@ -90,6 +90,9 @@ GLOBAL_VAR_INIT(forensics_salt, rand(1, 1000000))
 	switch(type)
 		if("attack_tk", "attack_tk_grab")
 			return
+		if("bumpopen") // Vehicles do this for whoever is inside.
+			if(!isturf(M.loc))
+				return
 		if("topic") // A button in a window, or a link in the chat.
 			if(ismob(src) || !M.Adjacent(src))
 				return
@@ -114,10 +117,16 @@ GLOBAL_VAR_INIT(forensics_salt, rand(1, 1000000))
 	forensics.add_fibers(toucher, isitem(src) ? 1.2 : 1)
 	if(!ismob(src))
 		smear_blood(toucher)
+	var/print = toucher.get_fingerprint()
+	if(!print)
+		return
 	if(!toucher.hides_fingerprints())
-		var/print = toucher.get_fingerprint()
-		if(print)
-			LAZYOR(forensics.prints, print)
+		LAZYOR(forensics.prints, print)
+		return
+	// Ends up on the inside of the gloves instead, so gloves that get thrown away still point to their owner.
+	var/obj/item/worn = toucher.gloves
+	worn.forensics ||= new
+	LAZYOR(worn.forensics.prints, print)
 
 /// Transfers blood from someone's hands or gloves.
 /atom/proc/smear_blood(mob/living/carbon/human/toucher)
@@ -141,7 +150,21 @@ GLOBAL_VAR_INIT(forensics_salt, rand(1, 1000000))
 		if(prob(10 * multiplier))
 			LAZYOR(fibers, "Material from \a [toucher.wear_suit].")
 		covered = toucher.wear_suit.armor_protection_flags
-	if(toucher.w_uniform && (toucher.w_uniform.armor_protection_flags & ~covered) && prob(15 * multiplier))
+	// Wearing a suit means less of the uniform is exposed, even if it doesn't cover the chest.
+	if(toucher.w_uniform && !(covered & CHEST) && prob((toucher.wear_suit ? 12 : 15) * multiplier))
 		LAZYOR(fibers, "Fibers from \a [toucher.w_uniform].")
-	if(toucher.gloves && (toucher.gloves.armor_protection_flags & ~covered) && prob(20 * multiplier))
+	if(toucher.gloves && !(covered & HANDS) && prob(20 * multiplier))
 		LAZYOR(fibers, "Material from a pair of [toucher.gloves.name].")
+
+/// Copies the evidence on this to something made out of it.
+/atom/proc/transfer_evidence_to(atom/other)
+	if(!forensics || QDELETED(other))
+		return
+	other.forensics ||= new
+	if(forensics.prints)
+		LAZYOR(other.forensics.prints, forensics.prints)
+	if(forensics.fibers)
+		LAZYOR(other.forensics.fibers, forensics.fibers)
+	if(forensics.blood)
+		other.add_blood_DNA(forensics.blood)
+

@@ -7,6 +7,8 @@
 
 /// Being electrocuted by taser prongs right now.
 #define TRAIT_TASED "tased"
+/// Can tell exactly which reagents are in something by tasting it.
+#define TRAIT_DETECTIVES_TASTE "detectives_taste"
 
 #define CRIMINAL_STATUS_NONE "None"
 #define CRIMINAL_STATUS_WANTED "*Arrest*"

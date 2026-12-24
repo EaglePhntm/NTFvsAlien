@@ -482,15 +482,13 @@ const RecordView = (props: RecordViewProps) => {
       }
       buttons={
         <>
-          {!portable && (
-            <Button
-              icon="print"
-              disabled={printing}
-              onClick={() => act('print', { ref: record.ref })}
-            >
-              {printing ? 'Printing...' : 'Print'}
-            </Button>
-          )}
+          <Button
+            icon="print"
+            disabled={printing}
+            onClick={() => act('print', { ref: record.ref })}
+          >
+            {printing ? 'Printing...' : 'Print'}
+          </Button>
           {!portable && mode === 'security' && (
             <Button.Confirm
               icon="trash"
@@ -633,7 +631,7 @@ const EmploymentView = (props: SubViewProps) => {
 
 const SecurityView = (props: SubViewProps) => {
   const { act, data } = useBackend<Data>();
-  const { statuses, wanted_status } = data;
+  const { printing, statuses, wanted_status } = data;
   const { record, edit } = props;
   const { security } = record;
   const [reason, setReason] = useState('');
@@ -707,9 +705,22 @@ const SecurityView = (props: SubViewProps) => {
           </Stack.Item>
         </Stack>
         {security.criminal === wanted_status && (
-          <NoticeBox danger mt={1} mb={0}>
-            Wanted: {security.wanted_reason || 'no reason given'}
-          </NoticeBox>
+          <Stack mt={1} align="center">
+            <Stack.Item grow>
+              <NoticeBox danger m={0}>
+                Wanted: {security.wanted_reason || 'no reason given'}
+              </NoticeBox>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="print"
+                disabled={printing}
+                onClick={() => act('print_poster', { ref: record.ref })}
+              >
+                Wanted poster
+              </Button>
+            </Stack.Item>
+          </Stack>
         )}
         <Stack mt={1}>
           <Stack.Item grow basis={0}>

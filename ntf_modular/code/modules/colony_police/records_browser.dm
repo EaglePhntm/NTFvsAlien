@@ -28,7 +28,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	var/obj/holder
 	/// RECORDS_SECURITY or RECORDS_EMPLOYMENT.
 	var/mode
-	/// Tablets open on the wanted list, and can't print or delete everything.
+	/// Tablets open on the wanted list, and can't delete everything.
 	var/portable = FALSE
 	/// The general record each user has open, by ref of the user.
 	var/list/selected = list()
@@ -274,6 +274,11 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 		return FALSE
 	var/datum/data/record/security_record = find_security_record(record)
 	switch(action)
+		if("print_poster")
+			if(security_record?.fields["criminal"] != CRIMINAL_STATUS_WANTED)
+				return FALSE
+			INVOKE_ASYNC(src, PROC_REF(print_poster), record)
+			return TRUE
 		if("status")
 			return set_status(record, params["status"], params["reason"], user)
 		if("add_comment")
@@ -326,16 +331,26 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	record.fields[field] = new /obj/item/photo(null, photo.picture)
 	return TRUE
 
-/datum/records_browser/proc/print_record(datum/data/record/record)
-	if(printing || portable)
-		return
+/// Makes printing noises for a bit. Returns TRUE if there's still something to print afterwards.
+/datum/records_browser/proc/wait_for_printer(datum/data/record/record)
+	if(printing)
+		return FALSE
 	printing = TRUE
 	playsound(holder, 'sound/machines/twobeep.ogg', 25, TRUE)
 	sleep(3 SECONDS)
 	if(QDELETED(src))
-		return
+		return FALSE
 	printing = FALSE
-	if(QDELETED(record))
+	return !QDELETED(record)
+
+/datum/records_browser/proc/print_poster(datum/data/record/record)
+	if(!wait_for_printer(record))
+		return
+	var/obj/item/photo/photo = get_record_photo(record, "photo_front")
+	new /obj/item/contraband/poster/wanted(get_turf(holder), 1, record.fields["name"], find_security_record(record)?.fields["wanted_reason"], photo?.picture?.picture_image)
+
+/datum/records_browser/proc/print_record(datum/data/record/record)
+	if(!wait_for_printer(record))
 		return
 	var/obj/item/paper/paper = new(get_turf(holder))
 	paper.name = "[mode == RECORDS_SECURITY ? "Security" : "Employment"] Record ([record.fields["name"]])"

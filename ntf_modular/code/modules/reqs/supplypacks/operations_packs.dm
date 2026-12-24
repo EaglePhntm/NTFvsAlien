@@ -90,5 +90,6 @@
 		/obj/item/storage/box/forensics,
 		/obj/item/wanted_tablet,
 		/obj/item/tool/taperoll/police,
+		/obj/item/evidence_board,
 	)
 	cost = 100

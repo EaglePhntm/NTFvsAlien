@@ -34,6 +34,8 @@ type Scan = {
   prints: Print[];
   fibers: string[];
   blood: Blood[];
+  reagents: Record<string, number>;
+  access: string[];
 };
 
 type Data = {
@@ -63,13 +65,23 @@ export const ForensicScanner = () => {
               scrollable
               title="Scans"
               buttons={
-                <Button.Confirm
-                  icon="trash"
-                  disabled={!scans.length}
-                  onClick={() => act('clear')}
-                >
-                  Clear
-                </Button.Confirm>
+                <>
+                  <Button
+                    icon="print"
+                    disabled={!scans.length}
+                    tooltip="Print every scan in one report"
+                    onClick={() => act('print_all')}
+                  >
+                    All
+                  </Button>
+                  <Button.Confirm
+                    icon="trash"
+                    disabled={!scans.length}
+                    onClick={() => act('clear')}
+                  >
+                    Clear
+                  </Button.Confirm>
+                </>
               }
             >
               {scans.map((scan) => (
@@ -174,6 +186,20 @@ const ScanView = (props: { scan: Scan }) => {
           <Box key={fiber}>{fiber}</Box>
         ))}
       </Findings>
+      {Object.keys(scan.reagents).length > 0 && (
+        <Findings title="Contents" icon="flask" empty="Nothing">
+          {Object.entries(scan.reagents).map(([name, volume]) => (
+            <Box key={name}>
+              {name}: {volume} units
+            </Box>
+          ))}
+        </Findings>
+      )}
+      {scan.access.length > 0 && (
+        <Findings title="ID access" icon="id-card" empty="None">
+          {[<Box key="access">{scan.access.join(', ')}</Box>]}
+        </Findings>
+      )}
     </Section>
   );
 };
