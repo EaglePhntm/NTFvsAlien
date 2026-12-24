@@ -217,7 +217,9 @@
 	var/size = tgui_input_number(user, "Units in each pill", "Pill press", 5, 15, 1)
 	if(!size || !container?.reagents.total_volume || user.incapacitated() || !user.Adjacent(src))
 		return
-	var/label = stripped_input(user, "What do you call them?", "Pill press", "pill", MAX_NAME_LEN) || "pill"
+	var/label = tgui_input_text(user, "What do you call them?", "Pill press", "pill", MAX_NAME_LEN) || "pill"
+	if(!container?.reagents.total_volume || user.incapacitated() || !user.Adjacent(src))
+		return
 	var/amount = clamp(CEILING(container.reagents.total_volume / size, 1), 1, MAX_PILLS_PER_RUN)
 	playsound(src, 'sound/machines/click.ogg', 25, TRUE)
 	if(!do_after(user, 1 SECONDS * amount, NONE, src, BUSY_ICON_GENERIC) || !container)
@@ -322,9 +324,11 @@
 	page += "<h2>Where it grows</h2>"
 	var/list/places = list()
 	for(var/obj/structure/drug_plant/plant AS in GLOB.drug_plants)
-		LAZYOR(places[initial(plant.name)], get_area_name(plant, TRUE))
+		var/obj/item/drug_ingredient/crop = plant.harvest
+		var/datum/reagent/juice = initial(crop.ground_reagent)
+		LAZYOR(places["<b>[capitalize(initial(plant.name))]</b>, ground into [initial(juice.name)]"], get_area_name(plant, TRUE))
 	for(var/plant_name in places)
-		page += "<p><b>[capitalize(plant_name)]</b>: [english_list(places[plant_name])]. Grows back a few minutes after picking.</p>"
+		page += "<p>[plant_name]: [english_list(places[plant_name])]. Grows back a few minutes after picking.</p>"
 	if(!length(places))
 		page += "<p>Nothing grows around here.</p>"
 	return page.Join()

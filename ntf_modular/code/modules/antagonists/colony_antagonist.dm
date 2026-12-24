@@ -64,7 +64,7 @@
 		make_records()
 
 /datum/antagonist/colony/greet()
-	var/list/lines = list("<b>[span_danger("You are \the [name].")]</b>")
+	var/list/lines = list("<b>[span_danger("You are the [name].")]</b>")
 	for(var/line in briefing)
 		lines += line
 	to_chat(owner.current, "<div class='boxed_message'>[lines.Join("<br>")]</div>")
@@ -75,7 +75,7 @@
 	to_chat(owner.current, span_notice("You can read this again with <b>Notes</b> in the IC tab."))
 
 /datum/antagonist/colony/farewell()
-	to_chat(owner.current, span_userdanger("You are no longer \the [name]."))
+	to_chat(owner.current, span_userdanger("You are no longer the [name]."))
 
 /datum/antagonist/colony/on_removal()
 	clear_records()
