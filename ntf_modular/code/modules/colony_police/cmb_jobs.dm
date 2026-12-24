@@ -89,35 +89,31 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 			return candidate
 	return null
 
-/// Every floor in the map's marshal or police offices. Without any, the security offices, preferably not next to a landing zone.
+/// Every floor in the map's marshal or police offices. The security offices if there aren't any.
 /proc/find_police_offices()
-	var/static/regex/not_offices = regex("cell|prison|maint|armou?ry|vault|maximum|restroom|shower|garage", "i")
+	var/static/regex/not_offices = regex("cell|prison|maint|armou?ry|vault|maximum|restroom|shower|garage|bridge", "i")
 	var/static/regex/not_a_station = regex("/ruins/|/(asteroid)?caves/|/recreation/", "i")
 	var/static/regex/police_names = regex("marshal|police", "i")
-	var/static/regex/security_names = regex("security|brig(?!e)", "i")
+	var/static/regex/security_names = regex("security|brig", "i")
 	var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
 	var/list/police = list()
 	var/list/security = list()
-	var/list/near_landing_zone = list()
 	for(var/area/office as anything in GLOB.areas)
 		var/description = "[office.type] [office.name]"
-		if((office.area_flags & MARINE_BASE) || istype(office, /area/shuttle) || not_offices.Find(office.name) || not_a_station.Find(description))
+		if((office.area_flags & (MARINE_BASE|NEAR_FOB)) || istype(office, /area/shuttle) || not_offices.Find(office.name) || not_a_station.Find(description))
 			continue
 		var/list/found
-		if(!police_names.Find(description) && !security_names.Find(description))
-			continue
-		if(office.area_flags & NEAR_FOB)
-			found = near_landing_zone
+		if(police_names.Find(description))
+			found = police
+		else if(security_names.Find(description))
+			found = security
 		else
-			found = police_names.Find(description) ? police : security
+			continue
 		for(var/z in ground_levels)
 			for(var/turf/open/floor in office.get_turfs_by_zlevel(z))
 				if(!floor.density && !isspaceturf(floor))
 					found += floor
-	for(var/list/offices in list(police, security, near_landing_zone))
-		if(length(offices))
-			return offices
-	return list()
+	return length(police) ? police : security
 
 /datum/job/icc/security/marshal
 	title = CMB_MARSHAL
