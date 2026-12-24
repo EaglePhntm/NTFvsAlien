@@ -72,6 +72,16 @@
 			GLOB.boiler_glob_image_list[BOILER_GLOB_APHRO_FAST] = image('ntf_modular/icons/Xeno/actions/boiler.dmi', icon_state = BOILER_GLOB_APHRO_FAST)
 	if(GLOB.acid_well_type_images_list)
 		GLOB.acid_well_type_images_list[/obj/structure/xeno/acidwell/aphro] = image('ntf_modular/icons/Xeno/aphro_well.dmi', icon_state = "5")
+	// The defiler, baneling and panther reagent wheels list Aphrotoxin, but resolve the
+	// choice through these globals, so restore the entries the base no longer carries.
+	if(GLOB.defiler_toxin_type_list && !(/datum/reagent/toxin/xeno_aphrotoxin in GLOB.defiler_toxin_type_list))
+		GLOB.defiler_toxin_type_list.Insert(4, /datum/reagent/toxin/xeno_aphrotoxin) //Preserve the original order, before Ozelomelyn
+	if(GLOB.defiler_toxins_typecache_list && !(/datum/reagent/toxin/xeno_aphrotoxin in GLOB.defiler_toxins_typecache_list))
+		GLOB.defiler_toxins_typecache_list[/datum/reagent/toxin/xeno_aphrotoxin] = TRUE
+	if(GLOB.baneling_chem_type_list && !(/datum/reagent/toxin/xeno_aphrotoxin in GLOB.baneling_chem_type_list))
+		GLOB.baneling_chem_type_list.Insert(5, /datum/reagent/toxin/xeno_aphrotoxin) //Preserve the original order, before Sulphuric acid
+	if(GLOB.panther_toxin_type_list && !(/datum/reagent/toxin/xeno_aphrotoxin in GLOB.panther_toxin_type_list))
+		GLOB.panther_toxin_type_list += /datum/reagent/toxin/xeno_aphrotoxin
 	// The base chem_booster file undefs its keys and owns a static list; append the adult entry to that list.
 	var/datum/component/chem_booster/chem_booster_type = /datum/component/chem_booster
 	var/list/booster_stats = chem_booster_type.reagent_stats

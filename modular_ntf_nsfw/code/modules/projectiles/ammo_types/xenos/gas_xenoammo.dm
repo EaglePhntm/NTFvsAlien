@@ -50,5 +50,5 @@
 	fixed_spread_range = 2
 	shell_speed = 2
 
-/datum/ammo/xeno/boiler_gas/fast/set_smoke()
+/datum/ammo/xeno/boiler_gas/aphro/fast/set_smoke()
 	smoke_system = new /datum/effect_system/smoke_spread/xeno/aphrotoxin/light/fast()
