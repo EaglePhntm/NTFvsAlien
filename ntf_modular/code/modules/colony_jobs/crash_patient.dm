@@ -4,11 +4,11 @@
  * Or, if they're a hostile faction's, put them on an export pad alive to sell them. Their faction is fined for it.
  */
 
-#define PATIENT_PAY 600
+#define PATIENT_PAY 400
 #define PATIENT_DEPARTMENT_PAY 400
-#define CAPTIVE_PRICE 800
+#define CAPTIVE_PRICE 600
 #define CAPTIVE_FINE 300
-#define PATIENT_GIVES_UP (40 MINUTES)
+#define PATIENT_GIVES_UP (20 MINUTES)
 /// They wait at least this long after someone last worked on them, so they never walk out on an operation.
 #define PATIENT_PATIENCE (10 MINUTES)
 /// The clear space the pod needs, out from its middle.

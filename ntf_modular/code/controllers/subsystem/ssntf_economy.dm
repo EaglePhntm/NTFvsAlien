@@ -35,7 +35,7 @@ SUBSYSTEM_DEF(economy)
 			pay_wage(worker)
 		CHECK_TICK
 	process_daily_faction_loans()
-	pay_daily_stipend()
+	// pay_daily_stipend()
 	cycles_run++
 	cycle_running = FALSE
 	return TRUE

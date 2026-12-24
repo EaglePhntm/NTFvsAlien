@@ -74,6 +74,7 @@ GLOBAL_LIST_EMPTY(department_auto_transfers)	// faction -> list(department -> pe
 		if(shortfall > 0)
 			transfer_between_accounts(command_fund, fund, shortfall, "Payroll cover for [department]", "BANK AUTO")
 
+/* Unused
 /// What the N-UI stipend used to pay every STIPEND_INTERVAL.
 #define STIPEND_AMOUNT 250
 #define STIPEND_INTERVAL (20 MINUTES)
@@ -92,6 +93,7 @@ GLOBAL_LIST_EMPTY(department_auto_transfers)	// faction -> list(department -> pe
 
 #undef STIPEND_AMOUNT
 #undef STIPEND_INTERVAL
+*/
 
 /// What Command is left with each cycle, before wages: its operational transfer, less what it passes on to the departments.
 /proc/command_cycle_income(faction)
