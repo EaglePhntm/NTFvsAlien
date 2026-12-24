@@ -130,6 +130,7 @@
 #include "code\game\objects\items\loot_box.dm"
 #include "code\game\objects\items\misc_things.dm"
 #include "code\game\objects\items\plantable_flags.dm"
+#include "code\game\objects\items\power_cells.dm"
 #include "code\game\objects\items\radio\ntc_listener.dm"
 #include "code\game\objects\items\Skillbook.dm"
 #include "code\game\objects\items\skillsoft.dm"

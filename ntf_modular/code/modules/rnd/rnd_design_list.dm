@@ -229,6 +229,12 @@
 	build_path = /obj/item/cell/hyper
 	materials = list(RND_MAT_METAL = 80, RND_MAT_GLASS = 80, RND_MAT_GOLD = 50, RND_MAT_PHORON = 50)
 
+/datum/rnd_design/power/cell_nuclear
+	id = "cell_nuclear"
+	build_path = /obj/item/cell/nuclear
+	materials = list(RND_MAT_METAL = 200, RND_MAT_PLASTEEL = 200, RND_MAT_GOLD = 100, RND_MAT_URANIUM = 500)
+	build_time = 10 SECONDS
+
 /datum/rnd_design/power/handheld_charger
 	id = "handheld_charger"
 	build_path = /obj/item/tool/handheld_charger

@@ -69,6 +69,16 @@
 	prereq_ids = list("power_1", "phoron_1")
 	design_ids = list("cell_hyper")
 
+/datum/rnd_node/power_3
+	id = "power_3"
+	ui_icon = "rignuclearreactor"
+	name = "Nuclear Power Cells"
+	desc = "Large power cells that recharge themselves."
+	group = "Power"
+	cost = 8000
+	prereq_ids = list("power_2")
+	design_ids = list("cell_nuclear")
+
 // Materials
 
 /datum/rnd_node/phoron_1
