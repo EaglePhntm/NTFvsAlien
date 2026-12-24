@@ -541,8 +541,12 @@
 	result = /obj/item/reagent_containers/food/snacks/rawmeatball
 	category = CAT_MEAT
 
-/datum/crafting_recipe/food/processor/tatortot
+/datum/crafting_recipe/food/processor/rawsticks
 	reqs = list(/obj/item/reagent_containers/food/snacks/grown/potato = 1)
+	result = /obj/item/reagent_containers/food/snacks/rawsticks
+
+/datum/crafting_recipe/food/processor/tatortot
+	reqs = list(/obj/item/reagent_containers/food/snacks/rawsticks = 1)
 	result = /obj/item/food/tatortot
 
 /datum/crafting_recipe/food/processor/fries
@@ -593,6 +597,10 @@
 	reqs = list(/obj/item/reagent_containers/food/snacks/egg = 1)
 	result = /obj/item/reagent_containers/food/snacks/boiledegg
 	category = CAT_EGG
+
+/datum/crafting_recipe/food/microwave/fries
+	reqs = list(/obj/item/reagent_containers/food/snacks/rawsticks = 1)
+	result = /obj/item/reagent_containers/food/snacks/fries
 
 /datum/crafting_recipe/food/microwave/boiledrice
 	reqs = list(/obj/item/food/uncooked_rice = 1)
@@ -658,10 +666,6 @@
 	reqs = list(/obj/item/food/pizza/margherita/raw = 1)
 	result = /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/margherita
 	category = CAT_PIZZA
-
-/datum/crafting_recipe/food/oven/rootflatbread
-	reqs = list(/obj/item/food/flatrootdough = 1)
-	result = /obj/item/food/root_flatbread
 
 /datum/crafting_recipe/food/oven/pie
 	reqs = list(/obj/item/food/piedough = 1)

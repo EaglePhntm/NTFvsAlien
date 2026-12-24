@@ -302,6 +302,9 @@
 	foodtypes = GRAIN | DAIRY | JUNKFOOD | SUGAR
 	crafting_complexity = FOOD_COMPLEXITY_4
 
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/birthdaycake/energy/make_microwaveable()
+	microwave_result = /obj/item/clothing/head/cakehat/energycake
+
 /obj/item/reagent_containers/food/snacks/pastries/energycakeslice
 	foodtypes = GRAIN | DAIRY | JUNKFOOD | SUGAR
 	crafting_complexity = FOOD_COMPLEXITY_4
@@ -732,6 +735,9 @@
 /obj/item/reagent_containers/food/snacks/doughslice
 	foodtypes = GRAIN
 	crafting_complexity = FOOD_COMPLEXITY_0
+
+/obj/item/reagent_containers/food/snacks/doughslice/make_processable()
+	add_processing(TOOL_KNIFE, /obj/item/food/bait/doughball, 5, 3 SECONDS, action_verb = "Slice")
 
 /obj/item/reagent_containers/food/snacks/doughslice/make_bakeable()
 	AddComponent(/datum/component/bakeable, /obj/item/reagent_containers/food/snacks/burger/bun, rand(20 SECONDS, 25 SECONDS), TRUE, TRUE)
@@ -1355,6 +1361,9 @@
 	foodtypes = GRAIN | VEGETABLES | DAIRY
 	crafting_complexity = FOOD_COMPLEXITY_3
 
+/obj/item/reagent_containers/food/snacks/pizzapasta/margheritaslice/make_processable()
+	add_processing(TOOL_ROLLINGPIN, /obj/item/stack/sheet/pizza, 1, 1 SECONDS, table_required = TRUE, action_verb = "Flatten")
+
 /obj/item/reagent_containers/food/snacks/pizzapasta/margheritaslice/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/ingredients_holder, null, CUSTOM_INGREDIENT_ICON_FILL, max_ingredients = 12)
@@ -1367,6 +1376,9 @@
 	foodtypes = GRAIN | VEGETABLES | DAIRY | MEAT
 	crafting_complexity = FOOD_COMPLEXITY_3
 
+/obj/item/reagent_containers/food/snacks/pizzapasta/meatpizzaslice/make_processable()
+	add_processing(TOOL_ROLLINGPIN, /obj/item/stack/sheet/pizza, 1, 1 SECONDS, table_required = TRUE, action_verb = "Flatten")
+
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/mushroompizza
 	foodtypes = GRAIN | VEGETABLES | DAIRY
 	crafting_complexity = FOOD_COMPLEXITY_2
@@ -1375,6 +1387,9 @@
 	foodtypes = GRAIN | VEGETABLES | DAIRY
 	crafting_complexity = FOOD_COMPLEXITY_2
 
+/obj/item/reagent_containers/food/snacks/pizzapasta/mushroompizzaslice/make_processable()
+	add_processing(TOOL_ROLLINGPIN, /obj/item/stack/sheet/pizza, 1, 1 SECONDS, table_required = TRUE, action_verb = "Flatten")
+
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/vegetablepizza
 	foodtypes = GRAIN | VEGETABLES | DAIRY
 	crafting_complexity = FOOD_COMPLEXITY_2
@@ -1382,6 +1397,9 @@
 /obj/item/reagent_containers/food/snacks/pizzapasta/vegetablepizzaslice
 	foodtypes = GRAIN | VEGETABLES | DAIRY
 	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/reagent_containers/food/snacks/pizzapasta/vegetablepizzaslice/make_processable()
+	add_processing(TOOL_ROLLINGPIN, /obj/item/stack/sheet/pizza, 1, 1 SECONDS, table_required = TRUE, action_verb = "Flatten")
 
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket
 	foodtypes = GRAIN|VEGETABLES|DAIRY|JUNKFOOD
@@ -1545,14 +1563,18 @@
 	foodtypes = VEGETABLES | TOXIC
 	crafting_complexity = FOOD_COMPLEXITY_2
 
-/obj/item/reagent_containers/food/snacks/pizzapasta/raw
+/obj/item/reagent_containers/food/snacks/pizzapasta/spagetti
 	foodtypes = GRAIN
 	crafting_complexity = FOOD_COMPLEXITY_1
 
-/obj/item/reagent_containers/food/snacks/pizzapasta/raw/make_bakeable()
+/// Also works in the older microwave recipes, which ask for the parent
+/obj/item/reagent_containers/food/snacks/pizzapasta/raw
+	parent_type = /obj/item/reagent_containers/food/snacks/pizzapasta/spagetti
+
+/obj/item/reagent_containers/food/snacks/pizzapasta/spagetti/make_bakeable()
 	AddComponent(/datum/component/bakeable, /obj/item/reagent_containers/food/snacks/pizzapasta/boiledspaghetti, rand(15 SECONDS, 20 SECONDS), TRUE, TRUE)
 
-/obj/item/reagent_containers/food/snacks/pizzapasta/raw/make_microwaveable()
+/obj/item/reagent_containers/food/snacks/pizzapasta/spagetti/make_microwaveable()
 	microwave_result = /obj/item/reagent_containers/food/snacks/pizzapasta/boiledspaghetti
 
 /obj/item/reagent_containers/food/snacks/pizzapasta/boiledspaghetti

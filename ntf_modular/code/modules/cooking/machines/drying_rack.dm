@@ -42,24 +42,23 @@
 		return ..()
 	if(istype(I, /obj/item/storage/bag/plants) || istype(I, /obj/item/storage/kitchen_tray))
 		var/added = 0
-		for(var/obj/item/reagent_containers/food/snacks/thing in I)
+		for(var/obj/item/thing in I)
 			if(!thing.get_dry_result() || length(drying) >= max_items || !I.storage_datum.remove_from_storage(thing, src, user))
 				continue
 			hang(thing)
 			added++
 		balloon_alert(user, "[added] item\s hung up")
 		return TRUE
-	var/obj/item/reagent_containers/food/snacks/food = I
-	if(!istype(food))
-		return ..()
-	if(!food.get_dry_result())
+	if(!I.get_dry_result())
+		if(!istype(I, /obj/item/reagent_containers/food/snacks))
+			return ..()
 		balloon_alert(user, "can't be dried!")
 		return TRUE
 	if(length(drying) >= max_items)
 		balloon_alert(user, "full!")
 		return TRUE
-	if(user.transferItemToLoc(food, src))
-		hang(food)
+	if(user.transferItemToLoc(I, src))
+		hang(I)
 		balloon_alert(user, "hung up")
 	return TRUE
 
@@ -84,7 +83,7 @@
 	if(!length(drying))
 		return PROCESS_KILL
 	var/finished = 0
-	for(var/obj/item/reagent_containers/food/snacks/thing AS in drying)
+	for(var/obj/item/thing AS in drying)
 		drying[thing] += 2 SECONDS
 		if(drying[thing] < drying_time)
 			continue
@@ -95,13 +94,15 @@
 			finished++
 			continue
 		var/result = thing.get_dry_result()
+		var/obj/item/reagent_containers/food/snacks/food = thing
 		if(result == thing.type)
 			thing.forceMove(drop_location())
-			thing.become_dried()
+			food.become_dried()
 			finished++
 			continue
 		var/obj/item/dried = new result(drop_location())
-		thing.become_cooked(dried)
+		if(istype(food))
+			food.become_cooked(dried)
 		dried.pixel_x = rand(-8, 8)
 		dried.pixel_y = rand(-8, 8)
 		qdel(thing)
@@ -110,7 +111,13 @@
 		balloon_alert_to_viewers("finished drying")
 
 /// What this turns into on a drying rack. Its own type means it stays what it is, but dry.
-/obj/item/reagent_containers/food/snacks/proc/get_dry_result()
+/obj/item/proc/get_dry_result()
+	return
+
+/obj/item/grown/sunflower/get_dry_result()
+	return /obj/item/food/semki/healthy
+
+/obj/item/reagent_containers/food/snacks/get_dry_result()
 	return dry_result
 
 /obj/item/reagent_containers/food/snacks/grown

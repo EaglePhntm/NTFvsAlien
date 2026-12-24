@@ -147,7 +147,7 @@
 	return best || 0
 
 /datum/food_processor_process/cutlet
-	input = /obj/item/reagent_containers/food/snacks/rawcutlet
+	input = /obj/item/reagent_containers/food/snacks/cutlet
 	output = /obj/item/reagent_containers/food/snacks/rawmeatball
 
 /datum/food_processor_process/meat
@@ -159,7 +159,7 @@
 
 /datum/food_processor_process/doughslice
 	input = /obj/item/reagent_containers/food/snacks/doughslice
-	output = /obj/item/reagent_containers/food/snacks/pizzapasta/spagetti
+	output = /obj/item/reagent_containers/food/snacks/pizzapasta/raw
 
 /datum/food_processor_process/potatowedges
 	input = /obj/item/food/grown/potato/wedges
@@ -198,6 +198,10 @@
 	input = /obj/item/food/meat/rawcutlet
 	output = /obj/item/food/meat/rawbacon
 
+/datum/food_processor_process/rawcutlet
+	input = /obj/item/reagent_containers/food/snacks/rawcutlet
+	output = /obj/item/food/meat/rawbacon
+
 /datum/food_processor_process/towercap
 	input = /obj/item/grown/log
 	output = /obj/item/popsicle_stick
@@ -222,19 +226,19 @@
 	output = /obj/item/food/raw_meatball/bear
 
 /datum/food_processor_process/cutlet/human
-	input = /obj/item/food/meat/rawcutlet/plain/human
+	input = /obj/item/food/meat/cutlet/plain/human
 	output = /obj/item/food/raw_meatball/human
 
 /datum/food_processor_process/cutlet/xeno
-	input = /obj/item/food/meat/rawcutlet/xeno
+	input = /obj/item/food/meat/cutlet/xeno
 	output = /obj/item/food/raw_meatball/xeno
 
 /datum/food_processor_process/cutlet/bear
-	input = /obj/item/food/meat/rawcutlet/bear
+	input = /obj/item/food/meat/cutlet/bear
 	output = /obj/item/food/raw_meatball/bear
 
 /datum/food_processor_process/cutlet/chicken
-	input = /obj/item/food/meat/rawcutlet/chicken
+	input = /obj/item/food/meat/cutlet/chicken
 	output = /obj/item/food/raw_meatball/chicken
 
 /datum/food_processor_process/fishmeat
