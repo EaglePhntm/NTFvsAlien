@@ -26,7 +26,7 @@
 	for(var/obj/structure/sign/other in src)
 		balloon_alert(user, "no room here")
 		return
-	if(!do_after(user, 2 SECONDS, NONE, src, BUSY_ICON_GENERIC) || QDELETED(poster) || (locate(/obj/structure/sign) in src))
+	if(!do_after(user, 2 SECONDS, NONE, src, BUSY_ICON_GENERIC) || QDELETED(poster) || !user.is_holding(poster) || (locate(/obj/structure/sign) in src))
 		return
 	var/obj/structure/sign/poster/wanted/placed = new(src, 1, poster.wanted_name, poster.reason, poster.photo)
 	placed.add_fingerprint(user, "put up")

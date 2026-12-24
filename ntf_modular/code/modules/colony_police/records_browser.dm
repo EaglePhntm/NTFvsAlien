@@ -1,6 +1,9 @@
 // The records window: the security and employment consoles and the wanted list tablet all use this.
 
 #define RECORDS_MAX_TEXT 2000
+#define RECORDS_MAX_REASON 200
+#define RECORDS_MAX_LINE 80
+#define RECORDS_MAX_COMMENTS 100
 #define MAX_FINE 200
 #define FINE_COOLDOWN "police_fine"
 
@@ -35,6 +38,31 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	/// The general record each user has open, by ref of the user.
 	var/list/selected = list()
 	var/printing = FALSE
+	COOLDOWN_DECLARE(new_record_cooldown)
+
+/// Whether the chat filter lets other players read this. Tells the user if it doesn't.
+/proc/passes_ic_filter(text, mob/user)
+	var/filter_result = is_ic_filtered(text)
+	if(!filter_result)
+		return TRUE
+	to_chat(user, span_warning("That contains a word prohibited in IC chat! Consider reviewing the server rules."))
+	SSblackbox.record_feedback(FEEDBACK_TALLY, "ic_blocked_words", 1, lowertext(config.ic_filter_regex.match))
+	REPORT_CHAT_FILTER_TO_USER(user, filter_result)
+	log_filter("IC", text, filter_result)
+	return FALSE
+
+/// Cleans up text a window sent, so it's safe to show to others. Returns null if it can't be used.
+/proc/clean_window_text(text, max_length, mob/user)
+	if(!istext(text))
+		return null
+	text = trim(text, max_length + 1)
+	return passes_ic_filter(text, user) ? html_encode(text) : null
+
+/// Turns what a window sent into a number, or null. "nan" also counts as a number to text2num().
+/proc/clean_window_number(value)
+	if(istext(value))
+		value = text2num(value)
+	return isnum(value) && value == value ? value : null
 
 /datum/records_browser/New(obj/holder, mode, portable = FALSE)
 	src.holder = holder
@@ -104,17 +132,17 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	var/list/rows = list()
 	for(var/datum/data/record/record in GLOB.datacore.general)
 		var/datum/data/record/security_record = security_records["[record.fields["id"]]|[record.fields["name"]]"]
-		var/status = security_record?.fields["criminal"]
+		var/status = mode == RECORDS_SECURITY ? security_record?.fields["criminal"] : null
 		var/list/row = list(
 			"ref" = REF(record),
 			"name" = plain(record.fields["name"]),
-			"id" = record.fields["id"],
+			"id" = plain(record.fields["id"]),
 			"rank" = plain(record.fields["rank"]),
 			"fingerprint" = plain(record.fields["fingerprint"]),
 			"dna" = plain(record.fields["dna"]),
 			"status" = status,
 		)
-		if(status == CRIMINAL_STATUS_WANTED && mode == RECORDS_SECURITY)
+		if(status == CRIMINAL_STATUS_WANTED)
 			row["photo"] = get_record_photo_base64(record, "photo_front")
 			row["reason"] = plain(security_record.fields["wanted_reason"])
 			row["crimes"] = plain(security_record.fields["ma_crim"])
@@ -168,11 +196,15 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 		return "[id.registered_name] ([id.assignment])"
 	return user.name
 
-/// Adds a note to the end of a security record's log.
+/// Adds a note to the end of a security record's log. The oldest one goes if the log is full.
 /proc/add_record_comment(datum/data/record/security_record, author, text)
 	var/counter = 1
 	while(security_record.fields["com_[counter]"])
 		counter++
+	if(counter > RECORDS_MAX_COMMENTS)
+		for(var/i in 2 to RECORDS_MAX_COMMENTS)
+			security_record.fields["com_[i - 1]"] = security_record.fields["com_[i]"]
+		counter = RECORDS_MAX_COMMENTS
 	security_record.fields["com_[counter]"] = "Made by [author] on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GAME_YEAR]<BR>[text]"
 
 /proc/update_wanted_huds()
@@ -180,23 +212,23 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 		person.sec_hud_set_security_status()
 
 /// Cleans up text typed into the window. Returns null if it isn't acceptable for this field.
-/datum/records_browser/proc/clean_value(kind, value)
+/datum/records_browser/proc/clean_value(kind, value, mob/user)
 	if(islist(kind))
 		return (value in kind) ? value : null
 	switch(kind)
 		if("number")
-			value = text2num("[value]")
-			return isnum(value) ? clamp(round(value), 0, 999) : null
-		if("name")
-			return reject_bad_name(value, TRUE)
-	if(!istext(value))
-		return null
-	value = trim(html_encode(value), kind == "long" ? RECORDS_MAX_TEXT : MAX_NAME_LEN * 3)
-	return length(value) ? value : "None"
+			value = clean_window_number(value)
+			return isnull(value) ? null : clamp(round(value), 0, 999)
+		if("name") // reject_bad_name() would also take a list, and not clean what's in it.
+			return istext(value) && passes_ic_filter(value, user) ? reject_bad_name(value, TRUE) : null
+	value = clean_window_text(value, kind == "long" ? RECORDS_MAX_TEXT : RECORDS_MAX_LINE, user)
+	return value == "" ? "None" : value
 
 /datum/records_browser/proc/edit_field(datum/data/record/record, section, field, value, mob/user)
 	var/datum/data/record/target = section == "security" ? find_security_record(record) : record
 	if(!target || section == "security" && mode != RECORDS_SECURITY)
+		return FALSE
+	if(!istext(field)) // A number would pick a field by its place in the list.
 		return FALSE
 	if(section != "security" && field == "rank")
 		if(!can_change_rank(user) || !(value in SSjob.name_occupations))
@@ -205,7 +237,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 		var/kind = (section == "security" ? GLOB.security_record_fields : GLOB.general_record_fields)[field]
 		if(!kind)
 			return FALSE
-		value = clean_value(kind, value)
+		value = clean_value(kind, value, user)
 		if(isnull(value))
 			to_chat(user, span_warning("[holder] doesn't accept that."))
 			return TRUE
@@ -224,7 +256,9 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	var/datum/data/record/security_record = find_security_record(record)
 	if(!security_record || !(status in GLOB.criminal_statuses))
 		return FALSE
-	reason = istext(reason) ? trim(html_encode(reason), RECORDS_MAX_TEXT) : null
+	reason = clean_window_text(reason || "", RECORDS_MAX_REASON, user)
+	if(isnull(reason))
+		return FALSE
 	security_record.fields["criminal"] = status
 	security_record.fields["wanted_reason"] = status == CRIMINAL_STATUS_WANTED ? reason : null
 	add_record_comment(security_record, signature(user), "Status set to [status == CRIMINAL_STATUS_WANTED ? "Wanted" : status].[reason ? " Reason: [reason]" : ""]")
@@ -246,8 +280,12 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 			selected -= REF(user)
 			return TRUE
 		if("new_record")
+			if(!COOLDOWN_FINISHED(src, new_record_cooldown))
+				return FALSE
+			COOLDOWN_START(src, new_record_cooldown, 5 SECONDS)
 			var/datum/data/record/created = CreateGeneralRecord()
 			CreateSecurityRecord(created.fields["name"], created.fields["id"])
+			log_game("[key_name(user)] made a new record.")
 			selected[REF(user)] = created
 			return TRUE
 		if("purge_security")
@@ -285,17 +323,19 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 		if("status")
 			return set_status(record, params["status"], params["reason"], user)
 		if("fine")
-			return fine_person(record, text2num("[params["amount"]]"), params["reason"], user)
+			return fine_person(record, clean_window_number(params["amount"]), params["reason"], user)
 		if("add_comment")
-			var/text = istext(params["text"]) ? trim(html_encode(params["text"]), RECORDS_MAX_TEXT) : null
+			var/text = clean_window_text(params["text"], RECORDS_MAX_TEXT, user)
 			if(!security_record || !text)
 				return FALSE
 			add_record_comment(security_record, signature(user), text)
+			log_game("[key_name(user)] noted on [record.fields["name"]]'s security record: [text]")
 			return TRUE
 		if("delete_comment")
 			var/key = "com_[text2num("[params["index"]]")]"
 			if(!security_record?.fields[key])
 				return FALSE
+			log_game("[key_name(user)] deleted a note from [record.fields["name"]]'s security record: [security_record.fields[key]]")
 			security_record.fields[key] = "<B>Deleted</B>"
 			return TRUE
 		if("new_security")
@@ -328,12 +368,15 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 /// Takes a fine out of the bank account of someone nearby, and pays it into the security fund of the user's faction.
 /datum/records_browser/proc/fine_person(datum/data/record/record, amount, reason, mob/living/user)
 	var/datum/data/record/security_record = find_security_record(record)
-	if(!security_record || !isnum(amount) || !isliving(user))
+	if(!security_record || !isliving(user) || isnull(amount) || amount < 1)
 		return FALSE
-	amount = clamp(round(amount), 1, MAX_FINE)
+	amount = min(round(amount), MAX_FINE)
+	reason = clean_window_text(reason || "", RECORDS_MAX_REASON, user)
+	if(isnull(reason))
+		return FALSE
 	var/mob/living/carbon/human/offender
 	for(var/mob/living/carbon/human/person in cheap_get_humans_near(holder, 7))
-		if(person != user && person.stat != DEAD && person.real_name == record.fields["name"])
+		if(person != user && person.stat != DEAD && person.real_name == record.fields["name"] && line_of_sight(user, person))
 			offender = person
 			break
 	if(!offender)
@@ -342,7 +385,6 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	if(TIMER_COOLDOWN_RUNNING(offender, FINE_COOLDOWN))
 		to_chat(user, span_warning("[offender] was fined less than a minute ago."))
 		return FALSE
-	reason = istext(reason) ? trim(html_encode(reason), RECORDS_MAX_TEXT) : null
 	if(!transfer_between_accounts(get_or_create_account(offender), get_department_fund(user.faction, "Security"), amount, "Fine[reason ? ": [reason]" : ""]", holder.name))
 		to_chat(user, span_warning("The payment didn't go through. [offender] may not have [amount]c."))
 		return FALSE
@@ -380,8 +422,12 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 /datum/records_browser/proc/print_poster(datum/data/record/record)
 	if(!wait_for_printer(record))
 		return
+	var/datum/data/record/security_record = find_security_record(record)
+	if(security_record?.fields["criminal"] != CRIMINAL_STATUS_WANTED) // Changed while it was printing.
+		SStgui.update_uis(holder)
+		return
 	var/obj/item/photo/photo = get_record_photo(record, "photo_front")
-	new /obj/item/contraband/poster/wanted(get_turf(holder), 1, record.fields["name"], find_security_record(record)?.fields["wanted_reason"], photo?.picture?.picture_image)
+	new /obj/item/contraband/poster/wanted(get_turf(holder), 1, record.fields["name"], security_record.fields["wanted_reason"], photo?.picture?.picture_image)
 
 /datum/records_browser/proc/print_record(datum/data/record/record)
 	if(!wait_for_printer(record))
@@ -486,5 +532,8 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	return browser.handle_action(action, params, ui.user)
 
 #undef RECORDS_MAX_TEXT
+#undef RECORDS_MAX_REASON
+#undef RECORDS_MAX_LINE
+#undef RECORDS_MAX_COMMENTS
 #undef MAX_FINE
 #undef FINE_COOLDOWN

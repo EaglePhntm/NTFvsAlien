@@ -120,6 +120,8 @@
 			silent_mode = !silent_mode
 			return TRUE
 		if("choose")
+			if(!istext(chosen))
+				return FALSE
 			chosen_fiber = (chosen in fibers) ? chosen : null
 			chosen_fingerprint = (chosen in stored_prints) ? chosen : null
 			return TRUE

@@ -413,6 +413,7 @@ const Notes = (props: NotesProps) => {
       <TextArea
         fluid
         height={`${rows * 1.5 + 0.5}em`}
+        maxLength={2000}
         value={draft ?? value}
         onChange={setDraft}
       />
@@ -702,6 +703,7 @@ const SecurityView = (props: SubViewProps) => {
             <Input
               fluid
               placeholder="Reason, then pick a status or fine"
+              maxLength={200}
               value={reason}
               onChange={setReason}
             />
@@ -816,6 +818,7 @@ const SecurityView = (props: SubViewProps) => {
             <TextArea
               fluid
               height="3.5em"
+              maxLength={2000}
               placeholder="Add to the log"
               value={comment}
               onChange={setComment}

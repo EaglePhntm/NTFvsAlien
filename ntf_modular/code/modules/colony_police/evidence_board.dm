@@ -1,6 +1,7 @@
 // The detective's evidence board, ported from tgstation: pin photos and papers to cases, and connect them with string.
 
 #define MAX_BOARD_CASES 8
+#define MAX_CASE_EVIDENCE 20
 #define MAX_BOARD_ICON_NOTICES 5
 #define BOARD_WIDTH 1180
 #define BOARD_HEIGHT 3500
@@ -77,6 +78,10 @@
 /obj/structure/evidence_board/proc/get_current_case()
 	return (current_case in 1 to length(cases)) ? cases[current_case] : null
 
+/// Checked again after every prompt, since the user may have been away or down for a while.
+/obj/structure/evidence_board/proc/can_change(mob/user)
+	return !QDELETED(src) && !QDELETED(user) && user.Adjacent(src) && !user.incapacitated()
+
 /obj/structure/evidence_board/update_icon_state()
 	. = ..()
 	var/datum/board_case/shown = get_current_case()
@@ -91,12 +96,17 @@
 	if(!get_current_case())
 		balloon_alert(user, "no cases yet")
 		return TRUE
+	if(length(get_current_case().evidence) >= MAX_CASE_EVIDENCE)
+		balloon_alert(user, "no room")
+		return TRUE
 	var/new_name = tgui_input_text(user, "What is this evidence called?", name, html_decode(I.name), MAX_NAME_LEN)
 	if(isnull(new_name))
 		return TRUE
 	var/new_desc = tgui_input_text(user, "Describe the evidence, or leave this empty.", name, max_length = 200)
 	var/datum/board_case/shown = get_current_case()
-	if(QDELETED(src) || !shown || !user.is_holding(I) || !user.Adjacent(src) || user.incapacitated())
+	if(!can_change(user) || !user.is_holding(I) || !shown || length(shown.evidence) >= MAX_CASE_EVIDENCE)
+		return TRUE
+	if(!passes_ic_filter(html_decode("[new_name] [new_desc]"), user))
 		return TRUE
 	if(!user.transferItemToLoc(I, src))
 		return TRUE
@@ -171,7 +181,7 @@
 		INVOKE_ASYNC(src, PROC_REF(add_case), user)
 		return TRUE
 	if(action == "set_case")
-		current_case = clamp(round(text2num("[params["case"]]")), 1, max(length(cases), 1))
+		current_case = clamp(round(clean_window_number(params["case"])), 1, max(length(cases), 1))
 		update_appearance(UPDATE_ICON)
 		return TRUE
 
@@ -215,10 +225,12 @@
 			update_appearance(UPDATE_ICON)
 			return TRUE
 		if("set_evidence_cords")
-			if(!isnum(params["rel_x"]) || !isnum(params["rel_y"]))
+			var/new_x = clean_window_number(params["rel_x"])
+			var/new_y = clean_window_number(params["rel_y"])
+			if(isnull(new_x) || isnull(new_y))
 				return FALSE
-			pinned.x = clamp(params["rel_x"], 0, BOARD_WIDTH)
-			pinned.y = clamp(params["rel_y"], 0, BOARD_HEIGHT)
+			pinned.x = clamp(new_x, 0, BOARD_WIDTH)
+			pinned.y = clamp(new_y, 0, BOARD_HEIGHT)
 			return TRUE
 
 /obj/structure/evidence_board/proc/unpin(datum/board_case/case, datum/board_evidence/pinned, mob/user)
@@ -235,10 +247,10 @@
 		balloon_alert(user, "no room")
 		return
 	var/new_name = tgui_input_text(user, "What is the case called?", name, max_length = MAX_NAME_LEN)
-	if(!new_name)
+	if(!new_name || !passes_ic_filter(html_decode(new_name), user))
 		return
 	var/color = tgui_input_list(user, "What color is its tab?", name, list("red", "orange", "yellow", "green", "blue", "violet"))
-	if(!color || QDELETED(src) || length(cases) >= MAX_BOARD_CASES || !user.Adjacent(src))
+	if(!color || !can_change(user) || length(cases) >= MAX_BOARD_CASES)
 		return
 	cases += new /datum/board_case(new_name, color)
 	current_case = length(cases)
@@ -247,7 +259,7 @@
 
 /obj/structure/evidence_board/proc/rename_case(datum/board_case/case, mob/user)
 	var/new_name = tgui_input_text(user, "What is the case called?", name, html_decode(case.name), MAX_NAME_LEN)
-	if(!new_name || QDELETED(case) || !user.Adjacent(src))
+	if(!new_name || QDELETED(case) || !can_change(user) || !passes_ic_filter(html_decode(new_name), user))
 		return
 	case.name = new_name
 	SStgui.update_uis(src)
@@ -278,6 +290,8 @@
 /obj/item/evidence_board/proc/hang_up(turf/spot, direction, turf/wall, mob/user)
 	if(!do_after(user, 3 SECONDS, NONE, wall, BUSY_ICON_BUILD) || (locate(/obj/structure/evidence_board) in spot))
 		return
+	if(QDELETED(src) || !user.is_holding(src) || !iswallturf(wall)) // Could have been hung up somewhere else by now.
+		return
 	var/obj/structure/evidence_board/board = new(spot)
 	board.pixel_x = (direction & EAST) ? 28 : (direction & WEST) ? -28 : 0
 	board.pixel_y = (direction & NORTH) ? 28 : (direction & SOUTH) ? -28 : 0
@@ -286,6 +300,7 @@
 	qdel(src)
 
 #undef MAX_BOARD_CASES
+#undef MAX_CASE_EVIDENCE
 #undef MAX_BOARD_ICON_NOTICES
 #undef BOARD_WIDTH
 #undef BOARD_HEIGHT

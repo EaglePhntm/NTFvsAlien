@@ -102,12 +102,15 @@
 		var/list/prints = list()
 		for(var/print in scan.prints)
 			prints += list(list("hash" = print, "match" = find_name_by_evidence("fingerprint", print)))
+		var/list/fibers = list()
+		for(var/fiber in scan.fibers)
+			fibers += html_decode(fiber)
 		var/list/blood = list()
 		for(var/dna in scan.blood)
 			blood += list(list("hash" = dna, "type" = scan.blood[dna], "match" = find_name_by_evidence("dna", dna)))
 		.["scans"] += list(list(
 			"id" = scan.id,
-			"name" = scan.name,
+			"name" = html_decode(format_text(scan.name)),
 			"area" = scan.area_name,
 			"time" = scan.time,
 			"is_person" = scan.is_person,
@@ -116,7 +119,7 @@
 			"own_dna" = scan.own_dna,
 			"own_dna_match" = find_name_by_evidence("dna", scan.own_dna),
 			"prints" = prints,
-			"fibers" = scan.fibers,
+			"fibers" = fibers,
 			"blood" = blood,
 			"reagents" = scan.reagents,
 			"access" = scan.access,
