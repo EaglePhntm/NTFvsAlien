@@ -80,6 +80,11 @@
 
 /obj/machinery/coffeemaker/update_overlays()
 	. = ..()
+	. += get_part_overlays()
+
+/// Everything that can be seen on the machine
+/obj/machinery/coffeemaker/proc/get_part_overlays()
+	. = list()
 	if(coffeepot)
 		if(istype(coffeepot, /obj/item/reagent_containers/cup/coffeepot/bluespace))
 			. += "coffeemaker_pot_bluespace"
@@ -263,7 +268,7 @@
 /obj/machinery/coffeemaker/impressa/examine_coffee()
 	return span_notice("The grinder holds [length(beans)] of [COFFEE_BEAN_CAPACITY] scoops of coffee beans.")
 
-/obj/machinery/coffeemaker/impressa/update_overlays()
+/obj/machinery/coffeemaker/impressa/get_part_overlays()
 	. = list()
 	if(coffeepot)
 		if(istype(coffeepot, /obj/item/reagent_containers/cup/coffeepot/bluespace))
@@ -410,7 +415,10 @@
 	storage_slots = 5
 	max_w_class = WEIGHT_CLASS_NORMAL
 	max_storage_space = 20
-	can_hold = list(/obj/item/food/grown/coffee)
+
+/datum/storage/box/coffee/New(atom/parent)
+	. = ..()
+	set_holdable(list(/obj/item/food/grown/coffee))
 
 /obj/item/storage/box/coffeepack/PopulateContents()
 	for(var/i in 1 to 5)
@@ -435,7 +443,10 @@
 	storage_slots = 4
 	max_w_class = WEIGHT_CLASS_SMALL
 	max_storage_space = 12
-	can_hold = list(/obj/item/coffee_cartridge, /obj/item/blank_coffee_cartridge)
+
+/datum/storage/box/coffee_cart_rack/New(atom/parent)
+	. = ..()
+	set_holdable(list(/obj/item/coffee_cartridge, /obj/item/blank_coffee_cartridge))
 
 /obj/item/storage/box/coffee_cart_rack/PopulateContents()
 	new /obj/item/coffee_cartridge(src)

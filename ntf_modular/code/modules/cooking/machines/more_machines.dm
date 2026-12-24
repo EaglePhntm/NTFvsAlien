@@ -87,7 +87,8 @@
 	icon_state = has_power() ? "smartfridge" : "smartfridge-off"
 
 /obj/machinery/drying_rack/dehydrator/update_overlays()
-	return list()
+	. = ..()
+	. -= "drying-rack-filled"
 
 /obj/machinery/drying_rack/dehydrator/process()
 	if(!has_power())
