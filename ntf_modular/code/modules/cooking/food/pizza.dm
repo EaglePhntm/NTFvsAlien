@@ -323,3 +323,54 @@
 	foodtypes = GRAIN | VEGETABLES
 	w_class = WEIGHT_CLASS_SMALL
 	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/pizzaslice/make_processable()
+	add_processing(TOOL_ROLLINGPIN, /obj/item/stack/sheet/pizza, 1, 1 SECONDS, table_required = TRUE, action_verb = "Flatten")
+
+/obj/item/food/pizza/arnold
+	icon = 'ntf_modular/icons/obj/food/pizza.dmi'
+	name = "\improper Arnold pizza"
+	desc = "Hello, you've reached Arnold's pizza shop. I'm not here now, I'm out killing pepperoni."
+	icon_state = "arnoldpizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 25,
+		/datum/reagent/consumable/nutriment/protein = 9,
+		/datum/reagent/consumable/nutriment/vitamin = 6,
+		/datum/reagent/iron = 10,
+		/datum/reagent/medicine/tricordrazine = 30,
+	)
+	tastes = list(
+		"crust" = 1,
+		"tomato" = 1,
+		"cheese" = 1,
+		"pepperoni" = 2,
+		"9 millimeter bullets" = 2,
+	)
+	slice_type = /obj/item/food/pizzaslice/arnold
+	foodtypes = MEAT|GRAIN|DAIRY|VEGETABLES
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/pizza/arnold/raw
+	icon = 'ntf_modular/icons/obj/food/pizza.dmi'
+	name = "raw Arnold pizza"
+	icon_state = "arnoldpizza_raw"
+	foodtypes = MEAT|GRAIN|DAIRY|VEGETABLES|RAW
+	slice_type = null
+
+/obj/item/food/pizza/arnold/raw/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/pizza/arnold, rand(70 SECONDS, 80 SECONDS), TRUE, TRUE)
+
+/obj/item/food/pizzaslice/arnold
+	icon = 'ntf_modular/icons/obj/food/pizza.dmi'
+	name = "\improper Arnold pizza slice"
+	desc = "I come over, maybe I give you a pizza, maybe I break off your arm."
+	icon_state = "arnoldpizzaslice"
+	tastes = list(
+		"crust" = 1,
+		"tomato" = 1,
+		"cheese" = 1,
+		"pepperoni" = 2,
+		"9 millimeter bullets" = 2,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY | MEAT
+	crafting_complexity = FOOD_COMPLEXITY_4

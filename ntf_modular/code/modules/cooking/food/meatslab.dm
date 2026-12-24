@@ -499,3 +499,122 @@
 /obj/item/food/meat/cutlet/chicken
 	name = "chicken cutlet"
 	tastes = list("chicken" = 1)
+
+/obj/item/food/meat/slab/human
+	parent_type = /obj/item/reagent_containers/food/snacks/meat/human
+	slice_path = null
+	slices_num = 0
+	name = "meat"
+	tastes = list("tender meat" = 1)
+	foodtypes = MEAT | RAW | GORE
+
+/obj/item/food/meat/slab/human/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/meat/steak/plain/human, rand(30 SECONDS, 90 SECONDS), TRUE, TRUE)
+
+/obj/item/food/meat/slab/human/make_processable()
+	add_processing(TOOL_KNIFE,  /obj/item/food/meat/rawcutlet/plain/human, 3, 3 SECONDS, table_required = TRUE, action_verb = "Cut")
+
+/obj/item/food/meat/slab/human/mutant/slime
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	icon_state = "slimemeat"
+	desc = "Because jello wasn't offensive enough to vegans."
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 4, /datum/reagent/toxin/slimejelly = 3)
+	tastes = list("slime" = 1, "jelly" = 1)
+	foodtypes = MEAT | RAW | TOXIC
+
+/obj/item/food/meat/slab/human/mutant/golem
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	icon_state = "golemmeat"
+	desc = "Edible rocks, welcome to the future."
+	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/iron = 3)
+	tastes = list("rock" = 1)
+	foodtypes = MEAT | RAW | GROSS
+
+/obj/item/food/meat/slab/human/mutant/golem/adamantine
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	icon_state = "agolemmeat"
+	desc = "From the slime pen to the rune to the kitchen, science."
+	foodtypes = MEAT | RAW | GROSS
+
+/obj/item/food/meat/slab/human/mutant/lizard
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	icon_state = "lizardmeat"
+	desc = "Delicious dino damage."
+	tastes = list("meat" = 4, "scales" = 1)
+	foodtypes = MEAT | RAW | GORE
+
+/obj/item/food/meat/slab/human/mutant/lizard/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/meat/steak/plain/human/lizard, rand(30 SECONDS, 90 SECONDS), TRUE, TRUE)
+
+/obj/item/food/meat/slab/human/mutant/shadow
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	icon_state = "shadowmeat"
+	desc = "Ow, the edge."
+	tastes = list("darkness" = 1, "meat" = 1)
+	foodtypes = MEAT | RAW | GORE
+
+/obj/item/food/meat/slab/human/mutant/fly
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	icon_state = "flymeat"
+	desc = "Nothing says tasty like maggot filled radioactive mutant flesh."
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 4, /datum/reagent/uranium = 3)
+	tastes = list("maggots" = 1, "the inside of a reactor" = 1)
+	foodtypes = MEAT | RAW | GROSS | BUGS | GORE
+
+/obj/item/food/meat/slab/human/mutant/moth
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	icon_state = "mothmeat"
+	desc = "Unpleasantly powdery and dry. Kind of pretty, though."
+	tastes = list(
+		"dust" = 1,
+		"powder" = 1,
+		"meat" = 2,
+	)
+	foodtypes = MEAT | RAW | BUGS | GORE
+
+/obj/item/food/meat/slab/human/mutant/skeleton
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	name = "bone"
+	icon_state = "skeletonmeat"
+	desc = "There's a point where this needs to stop, and clearly we have passed it."
+	tastes = list("bone" = 1)
+	foodtypes = GROSS | GORE
+
+/obj/item/food/meat/slab/human/mutant/skeleton/make_processable()
+	return
+
+/obj/item/food/meat/slab/human/mutant/skeleton/make_grillable()
+	return
+
+/obj/item/food/meat/slab/human/mutant/zombie
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	name = "meat (rotten)"
+	icon_state = "rottenmeat"
+	desc = "Halfway to becoming fertilizer for your garden."
+	tastes = list("brains" = 1, "meat" = 1)
+	foodtypes = RAW | MEAT | TOXIC | GORE | GROSS
+
+/obj/item/food/meat/slab/human/mutant/ethereal
+	icon = 'ntf_modular/icons/obj/food/meat.dmi'
+	icon_state = "etherealmeat"
+	desc = "So shiny you feel like ingesting it might make you shine too"
+	list_reagents = list(/datum/reagent/consumable/liquidelectricity/enriched = 10)
+	tastes = list("pure electricity" = 2, "meat" = 1)
+	foodtypes = RAW | MEAT | TOXIC | GORE
+
+/obj/item/food/meat/slab/gondola
+	name = "gondola meat"
+	desc = "According to legends of old, consuming raw gondola flesh grants one inner peace."
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 4,
+		/datum/reagent/space_drugs = 5,
+		/datum/reagent/consumable/nutriment/fat = 3,
+	)
+	tastes = list("meat" = 4, "tranquility" = 1)
+	foodtypes = RAW | MEAT | GORE
+
+/obj/item/food/meat/slab/gondola/make_processable()
+	add_processing(TOOL_KNIFE, /obj/item/food/meat/rawcutlet/gondola, 3, 3 SECONDS, table_required = TRUE, action_verb = "Cut")
+
+/obj/item/food/meat/slab/gondola/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/meat/steak/gondola, rand(30 SECONDS, 90 SECONDS), TRUE, TRUE)

@@ -481,3 +481,104 @@
 	)
 	result = /obj/item/food/cookie/macaron
 	category = CAT_PASTRY
+
+/datum/crafting_recipe/food/donut/slimejelly
+	name = "Slime jelly donut"
+	reqs = list(/datum/reagent/toxin/slimejelly = 5, /obj/item/food/pastrybase = 1)
+	added_foodtypes = parent_type::added_foodtypes|TOXIC
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain
+
+/datum/crafting_recipe/food/donut/trumpet
+	name = "Spaceman's Donut"
+	reqs = list(/datum/reagent/medicine/polypyr = 3, /obj/item/reagent_containers/food/snacks/donut/normal = 1)
+	result = /obj/item/reagent_containers/food/snacks/donut/trumpet
+
+/datum/crafting_recipe/food/donut/jelly/trumpet
+	name = "Spaceman's Jelly Donut"
+	reqs = list(/datum/reagent/medicine/polypyr = 3, /obj/item/reagent_containers/food/snacks/donut/jelly = 1)
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/trumpet
+
+/datum/crafting_recipe/food/donut/slimejelly/berry
+	name = "Berry Slime Donut"
+	reqs = list(/datum/reagent/consumable/berryjuice = 3, /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1)
+	added_foodtypes = parent_type::added_foodtypes|FRUIT
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/berry
+
+/datum/crafting_recipe/food/donut/slimejelly/trumpet
+	name = "Spaceman's Slime Donut"
+	reqs = list(/datum/reagent/medicine/polypyr = 3, /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1)
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/trumpet
+
+/datum/crafting_recipe/food/donut/slimejelly/apple
+	name = "Apple Slime Donut"
+	reqs = list(/datum/reagent/consumable/applejuice = 3, /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1)
+	added_foodtypes = parent_type::added_foodtypes|FRUIT
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/apple
+
+/datum/crafting_recipe/food/donut/slimejelly/caramel
+	name = "Caramel Slime Donut"
+	reqs = list(/datum/reagent/consumable/caramel = 3, /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1)
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/caramel
+
+/datum/crafting_recipe/food/donut/slimejelly/choco
+	name = "Chocolate Slime Donut"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/chocolatebar = 1,
+		/obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/choco
+
+/datum/crafting_recipe/food/donut/slimejelly/blumpkin
+	name = "Blumpkin Slime Donut"
+	reqs = list(/datum/reagent/consumable/blumpkinjuice = 3, /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1)
+	added_foodtypes = parent_type::added_foodtypes|VEGETABLES
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/blumpkin
+
+/datum/crafting_recipe/food/donut/slimejelly/bungo
+	name = "Bungo Slime Donut"
+	reqs = list(/datum/reagent/consumable/bungojuice = 3, /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1)
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/bungo
+
+/datum/crafting_recipe/food/donut/slimejelly/matcha
+	name = "Matcha Slime Donut"
+	reqs = list(/datum/reagent/consumable/tea = 3, /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1)
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/matcha
+
+/datum/crafting_recipe/food/donut/slimejelly/laugh
+	name = "Sweet Pea Jelly Donut"
+	reqs = list(/datum/reagent/consumable/laughsyrup = 3, /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/plain = 1)
+	result = /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/laugh
+
+/datum/crafting_recipe/food/donkpocket/gondola
+	time = 1.5 SECONDS
+	name = "Gondola-pocket"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/doughslice = 1,
+		/obj/item/food/meat/slab/gondola = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/donkpocket/gondola
+	category = CAT_PASTRY
+
+/datum/crafting_recipe/food/spookyskull
+	time = 1.5 SECONDS
+	name = "Skull cookie"
+	reqs = list(
+		/obj/item/food/pastrybase = 1,
+		/datum/reagent/consumable/sugar = 5,
+		/datum/reagent/consumable/milk = 5,
+	)
+	result = /obj/item/food/cookie/sugar/spookyskull
+	added_foodtypes = JUNKFOOD|SUGAR
+	category = CAT_PASTRY
+
+/datum/crafting_recipe/food/spookycoffin
+	time = 1.5 SECONDS
+	name = "Coffin cookie"
+	reqs = list(
+		/obj/item/food/pastrybase = 1,
+		/datum/reagent/consumable/sugar = 5,
+		/datum/reagent/consumable/coffee = 5,
+	)
+	result = /obj/item/food/cookie/sugar/spookycoffin
+	added_foodtypes = JUNKFOOD|SUGAR
+	category = CAT_PASTRY

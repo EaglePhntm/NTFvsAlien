@@ -217,3 +217,17 @@
 	result = /obj/item/food/pie/bacid_pie
 	added_foodtypes = TOXIC
 	category = CAT_PIE
+
+/datum/crafting_recipe/food/cocolavatart
+	name = "Chocolate Lava tart"
+	reqs = list(
+		/datum/reagent/consumable/milk = 5,
+		/datum/reagent/consumable/sugar = 5,
+		/obj/item/food/pie/plain = 1,
+		/obj/item/reagent_containers/food/snacks/chocolatebar = 3,
+		/datum/reagent/toxin/slimejelly = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/pastries/cocolavatart
+	category = CAT_PIE
+	added_foodtypes = SUGAR
+	removed_foodtypes = JUNKFOOD

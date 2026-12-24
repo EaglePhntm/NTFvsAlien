@@ -353,3 +353,48 @@
 	)
 	result = /obj/item/food/burger/sloppyroot
 	category = CAT_BURGER
+
+/datum/crafting_recipe/food/slimeburger
+	name = "Jelly burger"
+	reqs = list(/datum/reagent/toxin/slimejelly = 5, /obj/item/reagent_containers/food/snacks/burger/bun = 1)
+	result = /obj/item/food/burger/jelly/slime
+	added_foodtypes = TOXIC
+	category = CAT_BURGER
+
+/datum/crafting_recipe/food/ratburger
+	name = "Rat burger"
+	reqs = list(/obj/item/food/deadmouse = 1, /obj/item/reagent_containers/food/snacks/burger/bun = 1)
+	result = /obj/item/reagent_containers/food/snacks/burger/rat
+	category = CAT_BURGER
+
+/datum/crafting_recipe/food/catburger
+	name = "Cat burger"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/burger/bun = 1,
+		/obj/item/food/patty/plain = 1,
+		/obj/item/clothing/head/cat = 2,
+	)
+	result = /obj/item/reagent_containers/food/snacks/burger/catburger
+	added_foodtypes = GORE
+	category = CAT_BURGER
+
+/datum/crafting_recipe/food/crazyhamburger
+	name = "Crazy hamburger"
+	reqs = list(
+		/obj/item/food/patty/plain = 2,
+		/obj/item/reagent_containers/food/snacks/burger/bun = 1,
+		/obj/item/reagent_containers/food/snacks/cheesewedge = 2,
+		/obj/item/reagent_containers/food/snacks/grown/chili = 1,
+		/obj/item/reagent_containers/food/snacks/grown/cabbage = 1,
+		/obj/item/toy/crayon/green = 1,
+		/obj/item/explosive/grenade/flare/civilian = 1,
+		/datum/reagent/consumable/nutriment/fat/oil = 15,
+	)
+	result = /obj/item/reagent_containers/food/snacks/burger/crazy
+	category = CAT_BURGER
+
+/datum/crafting_recipe/food/ratkorta
+	name = "Rat Rootburger"
+	reqs = list(/obj/item/food/deadmouse = 1, /obj/item/food/rootroll = 1)
+	result = /obj/item/food/burger/rat/korta
+	category = CAT_BURGER

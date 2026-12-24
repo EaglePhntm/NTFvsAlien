@@ -19,6 +19,8 @@
 	name = "fresh produce"
 	icon = 'ntf_modular/icons/obj/service/hydroponics/harvest.dmi'
 	w_class = WEIGHT_CLASS_SMALL
+	/// What this looks like once it has been primed, for plants that explode
+	var/alt_icon
 
 /obj/item/reagent_containers/food/snacks
 	/// What kind of food this is (MEAT, DAIRY...), decides who likes it

@@ -203,6 +203,44 @@
 	output = /obj/item/popsicle_stick
 	multiplier = 3
 
+// Every kind of meat makes its own meatballs
+
+/datum/food_processor_process/meat/human
+	input = /obj/item/reagent_containers/food/snacks/meat/human
+	output = /obj/item/food/raw_meatball/human
+
+/datum/food_processor_process/meat/corgi
+	input = /obj/item/reagent_containers/food/snacks/meat/corgi
+	output = /obj/item/food/raw_meatball/corgi
+
+/datum/food_processor_process/meat/xeno
+	input = /obj/item/reagent_containers/food/snacks/meat/xeno
+	output = /obj/item/food/raw_meatball/xeno
+
+/datum/food_processor_process/meat/bear
+	input = /obj/item/reagent_containers/food/snacks/bearmeat
+	output = /obj/item/food/raw_meatball/bear
+
+/datum/food_processor_process/cutlet/human
+	input = /obj/item/food/meat/rawcutlet/plain/human
+	output = /obj/item/food/raw_meatball/human
+
+/datum/food_processor_process/cutlet/xeno
+	input = /obj/item/food/meat/rawcutlet/xeno
+	output = /obj/item/food/raw_meatball/xeno
+
+/datum/food_processor_process/cutlet/bear
+	input = /obj/item/food/meat/rawcutlet/bear
+	output = /obj/item/food/raw_meatball/bear
+
+/datum/food_processor_process/cutlet/chicken
+	input = /obj/item/food/meat/rawcutlet/chicken
+	output = /obj/item/food/raw_meatball/chicken
+
+/datum/food_processor_process/fishmeat
+	input = /obj/item/reagent_containers/food/snacks/carpmeat
+	output = /obj/item/food/fishmeat
+
 // ---- Grinder ----
 
 /// Can the grinder handle food by itself right now?

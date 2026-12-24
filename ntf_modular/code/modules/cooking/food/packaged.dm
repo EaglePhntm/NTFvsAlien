@@ -235,3 +235,24 @@
 	icon_state = "ready_donk_chicken_warm"
 	tastes = list("country-fried chicken" = 2, "laziness" = 1)
 	foodtypes = MEAT | DAIRY | VEGETABLES | JUNKFOOD
+
+/obj/item/food/canned/envirochow
+	icon = 'ntf_modular/icons/obj/food/canned.dmi'
+	name = "dog eat dog envirochow"
+	desc = "The first pet food product that is made fully sustainable by employing ancient British animal husbandry techniques."
+	icon_state = "envirochow"
+	trash = /obj/item/trash/can
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 9, /datum/reagent/consumable/nutriment/vitamin = 4)
+	tastes = list("dog food" = 5, "狗肉" = 3)
+	foodtypes = MEAT | GROSS
+	crafting_complexity = FOOD_COMPLEXITY_1
+
+/obj/item/food/rationpack
+	icon = 'ntf_modular/icons/obj/food/food.dmi'
+	name = "ration pack"
+	desc = "A square bar that sadly <i>looks</i> like chocolate, packaged in a nondescript grey wrapper. Has saved soldiers' lives before - usually by stopping bullets."
+	icon_state = "rationpack"
+	bitesize = 3
+	tastes = list("cardboard" = 3, "sadness" = 3)
+	foodtypes = null
+	list_reagents = list(/datum/reagent/consumable/nutriment/stabilized = 10, /datum/reagent/consumable/nutriment = 2)

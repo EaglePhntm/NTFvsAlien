@@ -693,3 +693,44 @@
 	resulting_food_path = /obj/item/food/volt_fish
 	ingredient_reagent_multiplier = 0
 	mix_message = "The air fills with a hellish mix of fish and artificial flavouring."
+
+/datum/chemical_reaction/food/soup/clownstears
+	required_reagents = list(/datum/reagent/lube = 30)
+	required_ingredients = list(/obj/item/reagent_containers/food/snacks/grown/banana = 1, /obj/item/stack/sheet/mineral/gold = 1)
+	results = list(
+		/datum/reagent/consumable/nutriment/soup/clown_tears = 30,
+		/datum/reagent/consumable/banana = 8,
+		/datum/reagent/consumable/nutriment/vitamin = 12,
+		/datum/reagent/lube = 5,
+	)
+	percentage_of_nutriment_converted = 0
+
+/datum/chemical_reaction/food/soup/seed
+	required_reagents = list(/datum/reagent/water = 40, /datum/reagent/consumable/vinegar = 10)
+	required_ingredients = list(
+		/obj/item/seeds/sunflowerseed = 1,
+		/obj/item/seeds/lily = 1,
+		/obj/item/seeds/ambrosiavulgarisseed = 1,
+	)
+	results = list(
+		/datum/reagent/consumable/nutriment/soup/seed = 30,
+		/datum/reagent/consumable/nutriment/vitamin = 13,
+		/datum/reagent/consumable/nutriment = 12,
+		/datum/reagent/consumable/vinegar = 8,
+		/datum/reagent/water = 7,
+	)
+
+/datum/chemical_reaction/food/soup/slimesoup
+	required_reagents = list(/datum/reagent/water = 40)
+	required_ingredients = list(/obj/item/food/meat/slab/human/mutant/slime = 1)
+	results = list(
+		/datum/reagent/consumable/nutriment/soup/slime = 30,
+		/datum/reagent/toxin/slimejelly = 20,
+		/datum/reagent/consumable/nutriment = 7,
+		/datum/reagent/consumable/nutriment/vitamin = 7,
+		/datum/reagent/water = 6,
+	)
+
+/datum/chemical_reaction/food/soup/slimesoup/alt
+	required_reagents = list(/datum/reagent/water = 40, /datum/reagent/toxin/slimejelly = 20)
+	required_ingredients = null

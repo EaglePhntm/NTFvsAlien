@@ -166,3 +166,16 @@
 	)
 	result = /obj/item/food/salad/antipasto_salad
 	category = CAT_SALAD
+
+/datum/crafting_recipe/food/melonfruitbowl
+	name ="Melon fruit bowl"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/grown/watermelon = 1,
+		/obj/item/reagent_containers/food/snacks/grown/apple = 1,
+		/obj/item/reagent_containers/food/snacks/grown/orange = 1,
+		/obj/item/reagent_containers/food/snacks/grown/lemon = 1,
+		/obj/item/reagent_containers/food/snacks/grown/banana = 1,
+		/obj/item/reagent_containers/food/snacks/grown/ambrosiavulgaris = 1,
+	)
+	result = /obj/item/food/melonfruitbowl
+	category = CAT_SALAD

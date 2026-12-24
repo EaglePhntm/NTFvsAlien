@@ -571,3 +571,93 @@
 	name = "Budae-Jjigae"
 	description = "A dish born of the American presence in South Korea, made with ingredients typical to the 1960s American army base- hot dogs, chap, and baked beans, as well as a number of native Korean ingredients such as gochujang and kimchi."
 	color = "#C8400E"
+
+/datum/reagent/consumable/nutriment/organ_tissue
+	name = "Organ Tissue"
+	description = "Natural tissues that make up the bulk of organs, providing many vitamins and minerals."
+	taste_description = "rich earthy pungent"
+
+/datum/reagent/consumable/nutriment/organ_tissue/stomach_lining
+	name = "Stomach Lining"
+	description = "Natural tissue that keeps your stomach safe."
+
+/datum/reagent/consumable/nutriment/cloth_fibers
+	name = "Cloth Fibers"
+	description = "It's not actually a form of nutriment but it does keep Mothpeople going for a short while..."
+	taste_description = "cloth"
+	nutriment_factor = 15
+
+/datum/reagent/consumable/nutriment/mineral
+	name = "Mineral Slurry"
+	description = "Minerals pounded into a paste, nutritious only if you too are made of rocks."
+	taste_description = "minerals"
+	color = "#666666"
+
+/datum/reagent/consumable/moltobeso
+	name = "Molt'Obeso"
+	description = "Concentrated gluttony."
+	color = "#f8fc36"
+	taste_description = "gluttony"
+	taste_multi = 0.3
+	nutriment_factor = 0
+
+/datum/reagent/consumable/eggrot
+	name = "Rotten Eggyolk"
+	description = "It smells absolutely dreadful."
+	color ="#708a88"
+	taste_description = "rotten eggs"
+
+/datum/reagent/consumable/nutriment/stabilized
+	name = "Stabilized Nutriment"
+	description = "A bioengineered protein-nutrient structure designed to decompose in high saturation. In layman's terms, it won't get you fat."
+	nutriment_factor = 7.5
+	color = "#664330"
+
+/datum/reagent/consumable/entpoly
+	name = "Entropic Polypnium"
+	description = "An ichor, derived from a certain mushroom, makes for a bad time."
+	color = "#1d043d"
+	taste_description = "bitter mushroom"
+
+/datum/reagent/consumable/tinlux
+	name = "Tinea Luxor"
+	description = "A stimulating ichor which causes luminescent fungi to grow on the skin. "
+	color = "#b5a213"
+	taste_description = "tingling mushroom"
+
+/datum/reagent/consumable/vitfro
+	name = "Vitrium Froth"
+	description = "A bubbly paste that heals wounds of the skin."
+	color = "#d3a308"
+	nutriment_factor = 1.5
+	taste_description = "fruity mushroom"
+
+/datum/reagent/consumable/astrotame
+	name = "Astrotame"
+	description = "A space age artificial sweetener."
+	nutriment_factor = 0
+	color = COLOR_WHITE
+	taste_multi = 8
+	taste_description = "sweetness"
+
+/datum/reagent/consumable/secretsauce
+	name = "Secret Sauce"
+	description = "What could it be?"
+	nutriment_factor = 1
+	color = "#792300"
+	taste_description = "indescribable"
+	taste_multi = 100
+
+/datum/reagent/consumable/char
+	name = "Char"
+	description = "Essence of the grill. Has strange properties when overdosed."
+	nutriment_factor = 2.5
+	color = "#C8C8C8"
+	taste_multi = 6
+	taste_description = "smoke"
+
+/datum/reagent/consumable/mintextract
+	name = "Mint Extract"
+	description = "Useful for dealing with undesirable customers."
+	color = "#CF3600"
+	taste_description = "mint"

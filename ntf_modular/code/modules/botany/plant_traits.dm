@@ -15,7 +15,7 @@
 	weed_chance = 30
 
 /datum/seed/apple
-	genes = null
+	genes = list(/datum/plant_gene/trait/one_bite)
 
 /datum/seed/banana
 	genes = list(/datum/plant_gene/trait/slip)
@@ -28,7 +28,7 @@
 	graft_gene = /datum/plant_gene/trait/slip
 
 /datum/seed/barrelmelon
-	genes = null
+	genes = list(/datum/plant_gene/trait/brewing)
 	instability = 15
 	graft_gene = /datum/plant_gene/trait/brewing
 
@@ -59,7 +59,7 @@
 	instability = 10
 
 /datum/seed/cahnroot
-	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy)
+	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy, /datum/plant_gene/trait/soil_lover)
 	instability = 10
 	graft_gene = /datum/plant_gene/trait/plant_type/weed_hardy
 
@@ -76,7 +76,7 @@
 	instability = 15
 
 /datum/seed/carrots
-	genes = null
+	genes = list(/datum/plant_gene/trait/soil_lover)
 	instability = 15
 
 /datum/seed/cherries
@@ -119,23 +119,24 @@
 	genes = null
 
 /datum/seed/flower
-	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy)
+	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy, /datum/plant_gene/trait/preserved)
 	instability = 1
 	graft_gene = /datum/plant_gene/trait/plant_type/weed_hardy
 
 /datum/seed/fraxinella
 	genes = null
 	instability = 1
+	graft_gene = /datum/plant_gene/trait/preserved
 
 /datum/seed/garlic
 	genes = null
 
 /datum/seed/geranium
-	genes = null
+	genes = list(/datum/plant_gene/trait/preserved)
 	instability = 1
 
 /datum/seed/ghost_chili
-	genes = null
+	genes = list(/datum/plant_gene/trait/chem_heating, /datum/plant_gene/trait/backfire/chili_heat)
 	instability = 15
 	graft_gene = /datum/plant_gene/trait/chem_heating
 
@@ -160,7 +161,7 @@
 	genes = null
 
 /datum/seed/holymelon
-	genes = list(/datum/plant_gene/trait/glow/yellow)
+	genes = list(/datum/plant_gene/trait/glow/yellow, /datum/plant_gene/trait/anti_magic)
 	instability = 15
 	graft_gene = /datum/plant_gene/trait/glow/yellow
 
@@ -170,18 +171,19 @@
 	graft_gene = /datum/plant_gene/trait/stable_stats
 
 /datum/seed/jupitercup
-	genes = list(/datum/plant_gene/trait/plant_type/fungal_metabolism, /datum/plant_gene/trait/carnivory)
+	genes = list(/datum/plant_gene/trait/plant_type/fungal_metabolism, /datum/plant_gene/trait/carnivory/jupitercup)
 	instability = 15
 	graft_gene = /datum/plant_gene/trait/carnivory
+	chems = list(/datum/reagent/consumable/nutriment = list(1, 10), /datum/reagent/consumable/liquidelectricity = list(1, 10))
 
 /datum/seed/koibeans
 	genes = null
 
 /datum/seed/korta_nut
-	genes = null
+	genes = list(/datum/plant_gene/trait/one_bite)
 
 /datum/seed/korta_nut_sweet
-	genes = null
+	genes = list(/datum/plant_gene/trait/one_bite)
 
 /datum/seed/kudzu
 	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy)
@@ -202,7 +204,7 @@
 	genes = null
 
 /datum/seed/lily
-	genes = null
+	genes = list(/datum/plant_gene/trait/preserved)
 	instability = 1
 
 /datum/seed/lime
@@ -213,7 +215,7 @@
 	instability = 15
 
 /datum/seed/moonflower
-	genes = list(/datum/plant_gene/trait/glow/purple)
+	genes = list(/datum/plant_gene/trait/glow/purple, /datum/plant_gene/trait/preserved)
 	instability = 1
 	graft_gene = /datum/plant_gene/trait/glow/purple
 
@@ -223,7 +225,7 @@
 	graft_gene = /datum/plant_gene/trait/plant_type/fungal_metabolism
 
 /datum/seed/nettle
-	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy)
+	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy, /datum/plant_gene/trait/attack/nettle_attack, /datum/plant_gene/trait/backfire/nettle_burn)
 	instability = 15
 	graft_gene = /datum/plant_gene/trait/plant_type/weed_hardy
 
@@ -237,7 +239,7 @@
 	graft_gene = /datum/plant_gene/trait/smoke
 
 /datum/seed/olive
-	genes = null
+	genes = list(/datum/plant_gene/trait/one_bite)
 
 /datum/seed/onion
 	genes = null
@@ -253,7 +255,7 @@
 	genes = null
 
 /datum/seed/parsnip
-	genes = null
+	genes = list(/datum/plant_gene/trait/soil_lover)
 	instability = 15
 
 /datum/seed/peace
@@ -262,7 +264,7 @@
 	graft_gene = /datum/plant_gene/trait/glow/blue
 
 /datum/seed/peanuts
-	genes = null
+	genes = list(/datum/plant_gene/trait/one_bite)
 
 /datum/seed/peas
 	genes = null
@@ -273,14 +275,14 @@
 	instability = 15
 
 /datum/seed/pineapple
-	genes = null
+	genes = list(/datum/plant_gene/trait/juicing)
 	graft_gene = /datum/plant_gene/trait/juicing
 
 /datum/seed/plum
-	genes = null
+	genes = list(/datum/plant_gene/trait/one_bite)
 
 /datum/seed/potato
-	genes = list(/datum/plant_gene/trait/battery)
+	genes = list(/datum/plant_gene/trait/battery, /datum/plant_gene/trait/one_bite, /datum/plant_gene/trait/soil_lover)
 	graft_gene = /datum/plant_gene/trait/battery
 
 /datum/seed/potato_sweet
@@ -291,16 +293,17 @@
 	genes = null
 
 /datum/seed/rainbow_flower
-	genes = null
+	genes = list(/datum/plant_gene/trait/preserved)
 	instability = 15
+	graft_gene = /datum/plant_gene/trait/preserved
 
 /datum/seed/redbeet
-	genes = null
+	genes = list(/datum/plant_gene/trait/soil_lover, /datum/plant_gene/trait/maxchem)
 	instability = 15
 	graft_gene = /datum/plant_gene/trait/maxchem
 
 /datum/seed/rice
-	genes = null
+	genes = list(/datum/plant_gene/trait/semiaquatic)
 	instability = 1
 
 /datum/seed/robusta
@@ -308,7 +311,7 @@
 	instability = 15
 
 /datum/seed/rose
-	genes = null
+	genes = list(/datum/plant_gene/trait/backfire/rose_thorns, /datum/plant_gene/trait/preserved)
 	instability = 15
 
 /datum/seed/saltcane
@@ -349,10 +352,11 @@
 	graft_gene = /datum/plant_gene/trait/squash
 
 /datum/seed/trumpet
-	genes = null
+	genes = list(/datum/plant_gene/trait/preserved)
 	instability = 1
 	weed_rate = 2
 	weed_chance = 10
+	graft_gene = /datum/plant_gene/reagent/preset/polypyr
 
 /datum/seed/vanillapod
 	genes = null
@@ -367,7 +371,7 @@
 	instability = 15
 
 /datum/seed/whitebeets
-	genes = null
+	genes = list(/datum/plant_gene/trait/soil_lover)
 	instability = 10
 
 /datum/seed/ambrosia/deus
@@ -399,7 +403,7 @@
 	graft_gene = /datum/plant_gene/trait/repeated_harvest
 
 /datum/seed/chili/ice
-	genes = null
+	genes = list(/datum/plant_gene/trait/chem_heating/cooling)
 	instability = 15
 	weed_rate = 1
 	weed_chance = 5
@@ -413,14 +417,14 @@
 	graft_gene = /datum/plant_gene/trait/repeated_harvest
 
 /datum/seed/flower/poppy
-	genes = null
+	genes = list(/datum/plant_gene/trait/preserved, /datum/plant_gene/trait/opium_production)
 	instability = 1
 	weed_rate = 1
 	weed_chance = 5
 	graft_gene = /datum/plant_gene/trait/repeated_harvest
 
 /datum/seed/flower/sunflower
-	genes = null
+	genes = list(/datum/plant_gene/trait/attack/sunflower_attack, /datum/plant_gene/trait/preserved)
 	instability = 1
 	weed_rate = 1
 	weed_chance = 5
@@ -469,14 +473,14 @@
 	graft_gene = /datum/plant_gene/trait/plant_type/fungal_metabolism
 
 /datum/seed/mushroom/walking
-	genes = list(/datum/plant_gene/trait/plant_type/fungal_metabolism)
+	genes = list(/datum/plant_gene/trait/plant_type/fungal_metabolism, /datum/plant_gene/trait/mob_transformation/shroom)
 	instability = 5
 	weed_rate = 1
 	weed_chance = 5
 	graft_gene = /datum/plant_gene/trait/eyes
 
 /datum/seed/nettle/death
-	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy, /datum/plant_gene/trait/stinging)
+	genes = list(/datum/plant_gene/trait/plant_type/weed_hardy, /datum/plant_gene/trait/stinging, /datum/plant_gene/trait/attack/nettle_attack/death, /datum/plant_gene/trait/backfire/nettle_burn/death)
 	instability = 15
 	weed_rate = 1
 	weed_chance = 5
@@ -497,7 +501,7 @@
 	graft_gene = /datum/plant_gene/trait/slip
 
 /datum/seed/tomato/killer
-	genes = null
+	genes = list(/datum/plant_gene/trait/mob_transformation/tomato)
 	instability = 15
 	weed_rate = 1
 	weed_chance = 5
@@ -525,7 +529,7 @@
 	graft_gene = /datum/plant_gene/trait/plant_type/fungal_metabolism
 
 /datum/seed/tomato/blue/teleport
-	genes = list(/datum/plant_gene/trait/squash, /datum/plant_gene/trait/slip, /datum/plant_gene/trait/teleport)
+	genes = list(/datum/plant_gene/trait/squash, /datum/plant_gene/trait/slip, /datum/plant_gene/trait/teleport, /datum/plant_gene/trait/backfire/bluespace)
 	instability = 15
 	weed_rate = 1
 	weed_chance = 5

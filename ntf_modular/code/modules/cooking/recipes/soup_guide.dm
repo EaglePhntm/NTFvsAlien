@@ -97,3 +97,12 @@
 	reqs = list(/datum/reagent/water = 20, /obj/item/reagent_containers/cup/bowl = 1)
 	result= /obj/item/reagent_containers/food/snacks/soup/wishsoup
 	category = CAT_SOUP
+
+/datum/crafting_recipe/food/reaction/soup/slimesoup
+	reaction = /datum/chemical_reaction/food/soup/slimesoup
+
+/datum/crafting_recipe/food/reaction/soup/slimesoup_alt
+	reaction = /datum/chemical_reaction/food/soup/slimesoup/alt
+
+/datum/crafting_recipe/food/reaction/soup/clownstears
+	reaction = /datum/chemical_reaction/food/soup/clownstears

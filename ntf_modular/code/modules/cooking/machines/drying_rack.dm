@@ -32,7 +32,7 @@
 	if(length(drying))
 		. += "drying-rack-filled"
 
-/obj/machinery/drying_rack/proc/hang(obj/item/reagent_containers/food/snacks/thing)
+/obj/machinery/drying_rack/proc/hang(obj/item/thing)
 	drying[thing] = 0
 	start_processing()
 	update_appearance(UPDATE_OVERLAYS)
@@ -87,6 +87,12 @@
 	for(var/obj/item/reagent_containers/food/snacks/thing AS in drying)
 		drying[thing] += 2 SECONDS
 		if(drying[thing] < drying_time)
+			continue
+		if(istype(thing, /obj/item/stack/tile/grass))
+			var/obj/item/stack/tile/grass/grass = thing
+			new /obj/item/stack/tile/hay(drop_location(), grass.amount)
+			qdel(grass)
+			finished++
 			continue
 		var/result = thing.get_dry_result()
 		if(result == thing.type)

@@ -103,3 +103,18 @@
 		/obj/item/food/grown/onion = 1,
 	)
 	result = /obj/item/food/raw_vegetarian_calzone
+
+/datum/crafting_recipe/food/pizza/arnold
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/sliceable/flatdough = 1,
+		/obj/item/reagent_containers/food/snacks/rawcutlet = 3,
+		/obj/item/ammo_magazine/handful = 8,
+		/obj/item/reagent_containers/food/snacks/cheesewedge = 1,
+		/obj/item/reagent_containers/food/snacks/grown/tomato = 1,
+	)
+	result = /obj/item/food/pizza/arnold/raw
+
+/datum/crafting_recipe/food/pizza/ants
+	reqs = list(/obj/item/reagent_containers/food/snacks/pizzapasta/margheritaslice = 1, /datum/reagent/ants = 4)
+	result = /obj/item/reagent_containers/food/snacks/pizzapasta/ants
+	added_foodtypes = BUGS

@@ -423,3 +423,8 @@
 	name = "Chili Sin Carne (Vegetarian Chili)"
 	reaction = /datum/chemical_reaction/food/soup/chili_sin_carne
 	category = CAT_MOTH
+
+/datum/crafting_recipe/food/reaction/soup/seed
+	name = "Misklmæsch (seed soup)"
+	reaction = /datum/chemical_reaction/food/soup/seed
+	category = CAT_MOTH

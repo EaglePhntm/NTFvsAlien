@@ -43,7 +43,7 @@
 			var/mob/living/carbon/human/H = C
 			var/datum/internal_organ/liver/O = H.get_organ_slot(ORGAN_SLOT_LIVER)
 			if (istype(O))
-				O.take_damage(((max(sqrt(volume) * (boozepwr ** ALCOHOL_EXPONENT) * O.alcohol_tolerance, 0)) * 0.002), TRUE)
+				O.take_damage(((max(sqrt(volume) * (max(boozepwr, 0) ** ALCOHOL_EXPONENT) * O.alcohol_tolerance, 0)) * 0.002), TRUE)
 
 	if(druggy != 0)
 		L.druggy(druggy)

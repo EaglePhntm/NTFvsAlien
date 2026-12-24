@@ -473,3 +473,16 @@
 /datum/crafting_recipe/food/reaction/soup/rootbread_soup
 	reaction = /datum/chemical_reaction/food/soup/rootbread_soup
 	category = CAT_LIZARD
+
+/datum/crafting_recipe/food/tsatsikh
+	name = "Tsatsikh"
+	reqs = list(
+		/obj/item/organ/heart = 1,
+		/obj/item/organ/liver = 1,
+		/obj/item/organ/lungs = 1,
+		/obj/item/organ/kidneys = 1,
+		/datum/reagent/consumable/sodiumchloride = 2,
+		/datum/reagent/consumable/blackpepper = 2,
+	)
+	result = /obj/item/food/tsatsikh
+	category = CAT_LIZARD

@@ -12,6 +12,8 @@
 
 /// Called for everything that is harvested, see /datum/seed/proc/harvest()
 /datum/seed/proc/prepare_product(obj/item/product)
+	if(istype(product, /obj/item/seeds))
+		return
 	if(!istype(product, /obj/item/grown) && !istype(product, /obj/item/reagent_containers/food/snacks/grown))
 		// Things like cloth can't be put in a seed extractor, so there have to be some seeds between them
 		if(prob(40))
@@ -21,6 +23,10 @@
 		return
 	if(!roundstart)
 		fill_product(product)
+	else if(get_gene_datum(/datum/plant_gene/trait/maxchem) || get_gene_datum(/datum/plant_gene/trait/juicing) || get_gene_datum(/datum/plant_gene/trait/brewing))
+		fill_product(product)
+	if(needs_soil(harvest_tray)) // Not a happy plant
+		product.reagents?.remove_all(product.reagents.total_volume * rand(20, 50) * 0.01)
 	if(!length(genes))
 		return
 	for(var/datum/plant_gene/trait/gene AS in genes)
@@ -37,7 +43,7 @@
 	var/datum/plant_gene/trait/maxchem/densified = get_gene_datum(/datum/plant_gene/trait/maxchem)
 	var/multiplier = densified ? densified.rate : 1
 	contents.clear_reagents()
-	contents.maximum_volume = PLANT_REAGENT_VOLUME * multiplier
+	contents.maximum_volume = get_capacity() * multiplier
 	for(var/chemical in chems)
 		var/list/amounts = chems[chemical]
 		var/amount = amounts[1]

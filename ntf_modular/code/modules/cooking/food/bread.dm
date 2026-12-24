@@ -280,3 +280,17 @@
 		/datum/reagent/consumable/nutriment/vitamin = 2,
 		/datum/reagent/iron = 1,
 	)
+
+/obj/item/food/breadslice/moldy
+	icon = 'ntf_modular/icons/obj/food/burgerbread.dmi'
+	name = "moldy 'bread' slice"
+	desc = "Entire stations have been ripped apart arguing whether this is still good to eat."
+	icon_state = "moldybreadslice"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/mold = 10)
+	tastes = list("decaying fungus" = 1)
+	foodtypes = GROSS
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/breadslice/moldy/bacteria
+	name = "bacteria-rich moldy 'bread' slice"
+	desc = "Something (possibly necroyeast) has caused this bread to rise in a macabre state of unlife. It lurchs about when unattended. You might want to locate a priest if you see this. Or maybe a flamethrower."

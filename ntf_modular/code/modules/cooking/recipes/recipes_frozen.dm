@@ -288,3 +288,12 @@
 	result = /obj/item/food/popsicle/meatsicle
 	added_foodtypes = SUGAR
 	category = CAT_ICE
+
+/datum/crafting_recipe/food/snowcone/rainbow
+	name = "Rainbow snowcone"
+	reqs = list(
+		/obj/item/reagent_containers/cup/glass/sillycup = 1,
+		/datum/reagent/consumable/ice = 15,
+		/datum/reagent/colorful_reagent = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/frozen/snowcones/rainbow

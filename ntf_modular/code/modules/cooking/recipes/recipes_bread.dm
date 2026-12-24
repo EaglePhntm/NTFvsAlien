@@ -172,3 +172,47 @@
 	result = /obj/item/food/raw_frenchtoast
 	added_foodtypes = BREAKFAST
 	category = CAT_BREAD
+
+/datum/crafting_recipe/food/breaddog
+	name = "Living dog/bread hybrid"
+	reqs = list(
+		/obj/item/organ/brain = 1,
+		/obj/item/organ/heart = 1,
+		/obj/item/reagent_containers/food/snacks/sandwiches/bread = 2,
+		/obj/item/reagent_containers/food/snacks/meat = 3,
+		/datum/reagent/blood = 30,
+		/datum/reagent/consumable/liquidelectricity/enriched = 1,
+	)
+	parts = list(/obj/item/organ/brain, /obj/item/organ/heart)
+	result = /mob/living/simple_animal/pet_food/breaddog
+	category = CAT_BREAD
+
+/datum/crafting_recipe/food/slimetoast
+	name = "Slime toast"
+	reqs = list(/datum/reagent/toxin/slimejelly = 5, /obj/item/reagent_containers/food/snacks/sandwiches/breadslice = 1)
+	result = /obj/item/food/jelliedtoast/slime
+	added_foodtypes = TOXIC | BREAKFAST
+	category = CAT_BREAD
+
+/datum/crafting_recipe/food/moldybread
+	name = "Moldy Bread"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/sandwiches/breadslice = 1,
+		/obj/item/reagent_containers/food/snacks/grown/mushroom/amanita = 1,
+	)
+	result = /obj/item/food/breadslice/moldy
+	removed_foodtypes = VEGETABLES|GRAIN
+	added_foodtypes = GROSS
+	category = CAT_BREAD
+
+/datum/crafting_recipe/food/breadcat
+	name = "Bread cat/bread hybrid"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/sandwiches/bread = 1,
+		/obj/item/clothing/head/cat = 2,
+		/obj/item/reagent_containers/food/snacks/meat = 3,
+		/datum/reagent/blood = 50,
+		/datum/reagent/medicine/tricordrazine = 5,
+	)
+	result = /mob/living/simple_animal/pet_food/breadcat
+	category = CAT_BREAD

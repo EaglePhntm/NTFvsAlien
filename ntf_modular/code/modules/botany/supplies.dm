@@ -35,7 +35,7 @@
 
 /obj/item/storage/box/beekeeping
 	name = "beekeeping kit"
-	desc = "Everything but the apiary. Bio suits are in medical."
+	desc = "Everything but the apiary. The suits come in crates of their own."
 	storage_type = /datum/storage/box/cooking_kit
 
 /obj/item/storage/box/beekeeping/PopulateContents()
@@ -53,6 +53,8 @@
 		/obj/item/tool/analyzer/plant_analyzer = 3,
 		/obj/item/tool/minihoe/cultivator = 3,
 		/obj/item/tool/shovel = 2,
+		/obj/item/tool/minihoe/rake = 2,
+		/obj/item/storage/bag/plants/portaseeder = 2,
 		/obj/item/storage/box/plantgene_disks = 2,
 		/obj/item/soil_sack = 5,
 		/obj/item/soil_sack/rich = 5,
@@ -99,8 +101,8 @@
 	contains = list(
 		/obj/item/machine_kit/beebox,
 		/obj/item/storage/box/beekeeping,
-		/obj/item/clothing/suit/bio_suit,
-		/obj/item/clothing/head/bio_hood,
+		/obj/item/clothing/suit/beekeeper_suit,
+		/obj/item/clothing/head/beekeeper_head,
 		/obj/item/machine_kit/fermenting_barrel,
 	)
 	cost = 15

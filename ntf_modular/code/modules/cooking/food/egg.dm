@@ -146,3 +146,73 @@
 	foodtypes = MEAT|VEGETABLES|FRIED
 	w_class = WEIGHT_CLASS_TINY
 	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/egg/gland
+	desc = "An egg! It looks weird..."
+
+/obj/item/food/egg/fertile
+	name = "fertile-looking egg"
+	desc = "An egg! It looks fertilized.\nQuite how you can tell this just by looking at it is a mystery."
+
+/obj/item/food/friedegg
+	parent_type = /obj/item/reagent_containers/food/snacks/friedegg
+	slice_path = null
+	slices_num = 0
+	name = "fried egg"
+	desc = "A fried egg. Would go well with a touch of salt and pepper."
+	icon = 'ntf_modular/icons/obj/food/egg.dmi'
+	icon_state = "friedegg"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 3,
+		/datum/reagent/consumable/eggyolk = 1,
+		/datum/reagent/consumable/nutriment/vitamin = 1,
+	)
+	bitesize = 1
+	tastes = list("egg" = 4)
+	foodtypes = MEAT | FRIED | BREAKFAST
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_1
+
+/obj/item/food/spore_sack
+	name = "spore sack"
+	desc = "A spore sack. blobby and gooey!"
+	icon = 'ntf_modular/icons/obj/food/egg.dmi'
+	icon_state = "spore_sack"
+	base_icon_state = "spore_sack"
+	list_reagents = list(
+		/datum/reagent/consumable/eggyolk = 4,
+		/datum/reagent/toxin/spore = 4,
+		/datum/reagent/consumable/eggwhite = 1,
+		/datum/reagent/consumable/nutriment/vitamin = 1,
+	)
+	tastes = list("sliminess" = 4, "blob" = 2)
+	foodtypes = MEAT | RAW | TOXIC
+	w_class = WEIGHT_CLASS_TINY
+
+/obj/item/food/spore_sack/Initialize(mapload)
+	. = ..()
+	if(prob(50))
+		icon_state = "[base_icon_state]2"
+
+/obj/item/food/spore_sack/independent
+	icon = 'ntf_modular/icons/obj/food/egg.dmi'
+	icon_state = "spore_sack_independent"
+	base_icon_state = "spore_sack_independent"
+
+/obj/item/food/friedegg/spore
+	icon = 'ntf_modular/icons/obj/food/egg.dmi'
+	name = "fried spore"
+	desc = "A fried blob spore. Would go well with a dab of cold sauce."
+	icon_state = "friedspore"
+	list_reagents = list(/datum/reagent/consumable/nutriment/peptides = 2, /datum/reagent/consumable/nutriment/vitamin = 1)
+	tastes = list("blob" = 4, "level 5 biohazard" = 2)
+
+/obj/item/food/rawegg/spore
+	icon = 'ntf_modular/icons/obj/food/egg.dmi'
+	name = "burst spore"
+	desc = "Is this the ant egg everyone is always talking about? Better fried."
+	icon_state = "burstspore"
+	tastes = list("sliminess" = 4, "blob" = 2)
+
+/obj/item/food/rawegg/spore/make_grillable()
+	AddComponent(/datum/component/grillable, /obj/item/food/friedegg/spore, rand(15 SECONDS, 25 SECONDS), TRUE, FALSE)

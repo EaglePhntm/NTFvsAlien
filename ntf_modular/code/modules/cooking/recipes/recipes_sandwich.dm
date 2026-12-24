@@ -109,3 +109,21 @@
 	result = /obj/item/food/sandwich/toast_sandwich
 	removed_foodtypes = BREAKFAST
 	category = CAT_SANDWICH
+
+/datum/crafting_recipe/food/slimesandwich
+	name = "Jelly sandwich"
+	reqs = list(/datum/reagent/toxin/slimejelly = 5, /obj/item/reagent_containers/food/snacks/sandwiches/breadslice = 2)
+	added_foodtypes = TOXIC
+	result = /obj/item/food/sandwich/jelly/slime
+	category = CAT_SANDWICH
+
+/datum/crafting_recipe/food/death_sandwich
+	name = "Death Sandwich"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/sandwiches/breadslice = 2,
+		/obj/item/food/salami = 4,
+		/obj/item/reagent_containers/food/snacks/meatball = 4,
+		/obj/item/reagent_containers/food/snacks/grown/tomato = 1,
+	)
+	result = /obj/item/food/sandwich/death
+	category = CAT_SANDWICH

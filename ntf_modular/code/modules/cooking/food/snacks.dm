@@ -453,3 +453,70 @@
 	icon_state = "shok_roks_lanternfruit"
 	trash = /obj/item/trash/candy
 	tastes = list("sour pear" = 1, "lightning" = 1)
+
+/obj/item/food/candy
+	parent_type = /obj/item/reagent_containers/food/snacks/candy
+	slice_path = null
+	slices_num = 0
+	icon = 'ntf_modular/icons/obj/food/food.dmi'
+	name = "candy"
+	desc = "It's nougat, love it or hate it."
+	icon_state = "candy"
+	trash = /obj/item/trash/candy
+	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/sugar = 3)
+	tastes = list("candy" = 1)
+	foodtypes = JUNKFOOD | SUGAR
+	w_class = WEIGHT_CLASS_TINY
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/candy/bronx
+	icon = 'ntf_modular/icons/obj/food/food.dmi'
+	name = "\improper South Bronx Paradise bar"
+	desc = "Lose weight, guaranteed! Caramel Mocha Flavor. Something about product consumption..."
+	icon_state = "bronx"
+	trash = /obj/item/trash/candy
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 4,
+		/datum/reagent/consumable/sugar = 2,
+		/datum/reagent/consumable/mold = 1,
+	)
+	bitesize = 10
+	tastes = list(
+		"candy" = 5,
+		"weight loss" = 4,
+		"insect larva" = 1,
+	)
+	foodtypes = JUNKFOOD | RAW | BUGS
+	w_class = WEIGHT_CLASS_TINY
+
+/obj/item/food/peanuts/ban_appeal
+	name = "\improper Gallery's peanuts Ban Appel mix"
+	desc = "An ill-fated attempt at trail mix, banned in 6 sectors. Yearly lobbying to overturn is denied not because the apples are toxic, but because they keep evading the ban."
+	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/toxin/cyanide = 1)
+	tastes = list(
+		"peanuts" = 3,
+		"apples" = 1,
+		"regret" = 1,
+	)
+
+/obj/item/food/peanuts/random
+	icon = 'ntf_modular/icons/obj/food/food.dmi'
+	name = "\improper Gallery's every-flavour peanuts"
+	desc = "What flavour will you get?"
+	icon_state = "peanuts"
+
+/obj/item/food/cnds/random
+	name = "mystery filled C&Ds"
+	desc = "Filled with one of four delicious flavours!"
+
+/obj/item/food/cornchips/random
+	name = "\improper Boritos cornchips"
+	desc = "Filled with one of four delicious flavours!"
+
+/obj/item/food/sticko/random
+	name = "\improper Sticko Mystery"
+	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got an obscuring paper sheath, to hide the true flavour..."
+
+/obj/item/food/shok_roks/random
+	name = "\improper Shok-Roks - Hidden Hurricane flavour"
+	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, any of which could be in this bag!"

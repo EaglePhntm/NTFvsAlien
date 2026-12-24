@@ -228,7 +228,6 @@
 	plant_dead_state = "cannabis-dead"
 	products = list(/obj/item/food/grown/cannabis)
 	chems = list(/datum/reagent/space_drugs = list(1, 7))
-	mutants = list("cannabis_rainbow", "cannabis_white")
 	growth_stages = 1
 	lifespan = 25
 	maturation = 8

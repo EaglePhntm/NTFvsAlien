@@ -303,7 +303,7 @@
 			if(toxic_reagents[R.type])
 				toxins += toxic_reagents[R.type]         * reagent_total
 			if(weedkiller_reagents[R.type])
-				weedlevel -= weedkiller_reagents[R.type] * reagent_total
+				weedlevel += weedkiller_reagents[R.type] * reagent_total
 			if(pestkiller_reagents[R.type])
 				pestlevel += pestkiller_reagents[R.type] * reagent_total
 

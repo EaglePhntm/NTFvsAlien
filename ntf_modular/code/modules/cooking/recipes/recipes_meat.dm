@@ -336,3 +336,29 @@
 	)
 	result = /obj/item/food/kebab/pineapple_skewer
 	category = CAT_MEAT
+
+/datum/crafting_recipe/food/tailkebab
+	name = "Lizard tail kebab"
+	reqs = list(/obj/item/stack/rods = 1, /obj/item/food/meat/slab/human/mutant/lizard = 1)
+	result = /obj/item/food/kebab/tail
+	category = CAT_MEAT
+
+/datum/crafting_recipe/food/ratkebab
+	name = "Rat Kebab"
+	reqs = list(/obj/item/stack/rods = 1, /obj/item/food/deadmouse = 1)
+	result = /obj/item/food/kebab/rat
+	category = CAT_MEAT
+
+/datum/crafting_recipe/food/doubleratkebab
+	name = "Double Rat Kebab"
+	reqs = list(/obj/item/stack/rods = 1, /obj/item/food/deadmouse = 2)
+	result = /obj/item/food/kebab/rat/double
+	category = CAT_MEAT
+
+/datum/crafting_recipe/food/envirochow
+	name = "Envirochow"
+	reqs = list(/obj/item/reagent_containers/food/snacks/meat/corgi = 2, /datum/reagent/consumable/nutriment/vitamin = 5)
+	result = /obj/item/food/canned/envirochow
+	removed_foodtypes = RAW|GORE
+	added_foodtypes = GROSS
+	category = CAT_MEAT

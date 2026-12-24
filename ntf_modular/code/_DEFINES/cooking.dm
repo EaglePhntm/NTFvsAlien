@@ -48,3 +48,7 @@
 #define TRAIT_FOOD_FRIED "food_fried"
 /// More ingredients can be put on this dish
 #define TRAIT_INGREDIENTS_HOLDER "ingredients_holder"
+
+/// Kinds of places that robot tourists visit
+#define VENUE_RESTAURANT "restaurant"
+#define VENUE_BAR "bar"

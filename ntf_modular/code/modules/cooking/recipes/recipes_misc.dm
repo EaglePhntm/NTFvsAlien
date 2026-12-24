@@ -463,3 +463,53 @@
 	)
 	result = /obj/item/food/raw_pita_bread
 	category = CAT_MISCFOOD
+
+/datum/crafting_recipe/food/powercrepe
+	name = "Powercrepe"
+	time = 4 SECONDS
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/sliceable/flatdough = 1,
+		/datum/reagent/consumable/milk = 1,
+		/datum/reagent/consumable/cherryjelly = 5,
+		/obj/item/cell/super =1,
+		/obj/item/weapon/sword = 1,
+	)
+	result = /obj/item/food/powercrepe
+	added_foodtypes = FRUIT|SUGAR
+	category = CAT_MISCFOOD
+
+/datum/crafting_recipe/food/butterbear
+	name = "Living bear/butter hybrid"
+	reqs = list(
+		/obj/item/organ/brain = 1,
+		/obj/item/organ/heart = 1,
+		/obj/item/food/butter = 4,
+		/obj/item/reagent_containers/food/snacks/meat = 5,
+		/datum/reagent/blood = 50,
+		/datum/reagent/consumable/liquidelectricity/enriched = 1,
+	)
+	parts = list(/obj/item/organ/brain, /obj/item/organ/heart)
+	result = /mob/living/simple_animal/hostile/butterbear
+	category = CAT_MISCFOOD
+
+/datum/crafting_recipe/food/royalcheese
+	name = "Royal Cheese"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/sliceable/cheesewheel = 1,
+		/obj/item/clothing/head/costume/crown = 1,
+		/datum/reagent/medicine/tricordrazine = 5,
+		/datum/reagent/toxin/mutagen = 5,
+	)
+	result = /obj/item/food/cheese/royal
+	category = CAT_MISCFOOD
+
+/datum/crafting_recipe/food/ant_candy
+	name = "Ant Candy"
+	reqs = list(
+		/obj/item/stack/rods = 1,
+		/datum/reagent/consumable/sugar = 5,
+		/datum/reagent/water = 5,
+		/datum/reagent/ants = 10,
+	)
+	result = /obj/item/food/ant_candy
+	category = CAT_MISCFOOD

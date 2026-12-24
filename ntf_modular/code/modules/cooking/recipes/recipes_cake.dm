@@ -194,3 +194,31 @@
 	)
 	result = /obj/item/food/cake/pineapple_cream_cake
 	category = CAT_CAKE
+
+/datum/crafting_recipe/food/energycake
+	name = "Energy cake"
+	reqs = list(/obj/item/reagent_containers/food/snacks/sliceable/pastries/birthdaycake = 1, /obj/item/weapon/energy/sword = 1)
+	blacklist = list(/obj/item/reagent_containers/food/snacks/sliceable/pastries/birthdaycake/energy)
+	result = /obj/item/reagent_containers/food/snacks/sliceable/pastries/birthdaycake/energy
+	category = CAT_CAKE
+
+/datum/crafting_recipe/food/slimecake
+	name = "Slime cake"
+	reqs = list(/datum/reagent/toxin/slimejelly = 1, /obj/item/food/cake/plain = 1)
+	result = /obj/item/reagent_containers/food/snacks/pastries/sliceableslimecake
+	category = CAT_CAKE
+
+/datum/crafting_recipe/food/cak
+	name = "Living cat/cake hybrid"
+	reqs = list(
+		/obj/item/organ/brain = 1,
+		/obj/item/organ/heart = 1,
+		/obj/item/reagent_containers/food/snacks/sliceable/pastries/birthdaycake = 1,
+		/obj/item/reagent_containers/food/snacks/meat = 3,
+		/datum/reagent/blood = 30,
+		/datum/reagent/consumable/sprinkles = 5,
+		/datum/reagent/consumable/liquidelectricity/enriched = 1,
+	)
+	parts = list(/obj/item/organ/brain, /obj/item/organ/heart)
+	result = /mob/living/simple_animal/pet_food/cak
+	category = CAT_CAKE

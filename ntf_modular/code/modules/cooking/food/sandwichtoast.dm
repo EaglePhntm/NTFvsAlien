@@ -201,3 +201,21 @@
 	)
 	foodtypes = GRAIN|DAIRY
 	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/sandwich/death
+	icon = 'ntf_modular/icons/obj/food/burgerbread.dmi'
+	name = "death sandwich"
+	desc = "Eat it right, or you die!"
+	icon_state = "death_sandwich"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 8,
+		/datum/reagent/consumable/nutriment/protein = 14,
+		/datum/reagent/consumable/nutriment/vitamin = 6,
+	)
+	tastes = list(
+		"bread" = 1,
+		"meat" = 1,
+		"tomato sauce" = 1,
+		"death" = 1,
+	)
+	foodtypes = MEAT|VEGETABLES|GRAIN

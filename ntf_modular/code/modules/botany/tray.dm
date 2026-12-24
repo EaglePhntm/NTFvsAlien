@@ -17,6 +17,7 @@
 	lastproduce = 0
 	sampled = FALSE
 	grafts_taken = 0
+	sap_taken = FALSE
 	yield_mod = 0
 	mutation_mod = 0
 	health = seed.endurance
@@ -67,6 +68,9 @@
 	// Every plant already gets some weeds, this is only about the ones that attract more
 	if(!self_sustaining && prob(seed.weed_chance - initial(seed.weed_chance)))
 		weedlevel += seed.weed_rate
+
+	if(!self_sustaining && !istype(src, /obj/machinery/hydroponics/soil) && prob(10) && seed.get_gene_datum(/datum/plant_gene/trait/semiaquatic))
+		weedlevel += seed.weed_rate * SEMIAQUATIC_WEED_MULTIPLIER
 
 	pollinate()
 
@@ -155,6 +159,7 @@
 		var/instability = 0
 		var/potency = 0
 		var/yield = 0
+		var/list/other_stats
 		switch(chemical) // Per unit
 			if(/datum/reagent/toxin/fertilizer/eznutrient)
 				potency = 0.3
@@ -166,6 +171,12 @@
 				potency = 0.1
 				yield = 0.1
 				instability = -0.5
+			if(/datum/reagent/toxin/fertilizer/endurogrow)
+				potency = -0.1
+				yield = -0.075
+				other_stats = list(PLANT_STAT_ENDURANCE = 0.35)
+			if(/datum/reagent/toxin/fertilizer/liquidearthquake)
+				other_stats = list(PLANT_STAT_WEED_RATE = 0.1, PLANT_STAT_WEED_CHANCE = 0.3, PLANT_STAT_PRODUCTION = -0.075)
 			if(/datum/reagent/toxin/mutagen)
 				instability = 2
 			if(/datum/reagent/radium)
@@ -175,12 +186,14 @@
 		instability = random_round(instability * used)
 		potency = random_round(potency * used)
 		yield = random_round(yield * used)
-		if(!instability && !potency && !yield)
+		if(!instability && !potency && !yield && !length(other_stats))
 			continue
 		var/datum/seed/unique_seed = get_unique_seed()
 		unique_seed?.adjust_stat(PLANT_STAT_INSTABILITY, instability)
 		unique_seed?.adjust_stat(PLANT_STAT_POTENCY, potency)
 		unique_seed?.adjust_stat(PLANT_STAT_YIELD, yield)
+		for(var/stat in other_stats)
+			unique_seed?.adjust_stat(stat, random_round(other_stats[stat] * used))
 
 /// Rounds 1.3 to 1 most of the time, and to 2 the rest of it
 /proc/random_round(value)
@@ -231,6 +244,9 @@
 
 /// Returns TRUE if that was one of our tools
 /obj/machinery/hydroponics/proc/use_botany_tool(obj/item/tool, mob/user)
+	if(tool.sharp && !istype(tool, /obj/item/tool/shovel) && seed?.get_gene_datum(/datum/plant_gene/trait/opium_production))
+		extract_sap(tool, user)
+		return TRUE
 	if(istype(tool, /obj/item/secateurs))
 		take_graft(user)
 		return TRUE

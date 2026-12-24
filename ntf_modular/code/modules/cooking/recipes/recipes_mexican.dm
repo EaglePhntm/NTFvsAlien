@@ -188,3 +188,15 @@
 	)
 	result = /obj/item/food/pineapple_salsa
 	category = CAT_MEXICAN
+
+/datum/crafting_recipe/food/stuffedlegion
+	name = "Stuffed legion"
+	time = 4 SECONDS
+	reqs = list(
+		/obj/item/food/meat/steak/goliath = 1,
+		/obj/item/organ/heart = 1,
+		/datum/reagent/consumable/ketchup = 2,
+		/datum/reagent/consumable/capsaicin = 2,
+	)
+	result = /obj/item/food/stuffedlegion
+	category = CAT_MEXICAN

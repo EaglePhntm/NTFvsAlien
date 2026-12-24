@@ -764,3 +764,22 @@
 	reqs = list(/obj/item/food/surimi = 1)
 	result = /obj/item/food/kamaboko
 	category = CAT_MARTIAN
+
+/datum/crafting_recipe/food/rollingpin/pizza_sheet
+	reqs = list(/obj/item/reagent_containers/food/snacks/pizzapasta/margheritaslice = 1)
+	result = /obj/item/stack/sheet/pizza
+	category = CAT_PIZZA
+
+/datum/crafting_recipe/food/knife/doughball
+	reqs = list(/obj/item/reagent_containers/food/snacks/doughslice = 1)
+	result = /obj/item/food/bait/doughball
+	category = CAT_BREAD
+
+/datum/crafting_recipe/food/grinder/mushroom_powder
+	reqs = list(/obj/item/reagent_containers/food/snacks/grown/mushroom/chanterelle = 1)
+	result = /datum/reagent/toxin/mushroom_powder
+
+/datum/crafting_recipe/food/microwave/cakehat/energycake
+	reqs = list(/obj/item/reagent_containers/food/snacks/sliceable/pastries/birthdaycake/energy = 1)
+	result = /obj/item/clothing/head/cakehat/energycake
+	category = CAT_CAKE

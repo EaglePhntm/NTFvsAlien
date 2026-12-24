@@ -56,3 +56,31 @@
 #define TRAY_KEEPS_NUTRIENTS (1<<3)
 /// Slowly makes its own nutrients
 #define TRAY_SELF_FEEDING (1<<4)
+
+/// Does something when it is used in hand
+#define ATTACK_SELF_ID (1<<6)
+
+// Plants that don't simply drop their products
+/// Drops organs and limbs
+#define HARVEST_ORGANS "organs"
+/// Nothing but more seeds
+#define HARVEST_SEEDS "seeds"
+/// A walking plant that helps whoever grew it
+#define HARVEST_SEEDLING "seedling"
+/// A new body for whoever's blood is in the seeds
+#define HARVEST_POD_PERSON "pod person"
+
+/// How much more weeds semiaquatic plants attract in a tray
+#define SEMIAQUATIC_WEED_MULTIPLIER 1.5
+/// What a tray does to the yield of plants that need soil
+#define SOIL_LOVER_YIELD_MULTIPLIER 0.7
+
+/// The seed of the gatfruit shoots these
+#define CALIBER_PEA "peas"
+
+/// Flowers can be worn in your hair
+#define FLOWER_WORN_ICONS list( \
+	slot_head_str = 'ntf_modular/icons/mob/clothing/flowers.dmi', \
+	slot_l_hand_str = 'ntf_modular/icons/mob/inhands/flowers_left.dmi', \
+	slot_r_hand_str = 'ntf_modular/icons/mob/inhands/flowers_right.dmi', \
+)
