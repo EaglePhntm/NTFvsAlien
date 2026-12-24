@@ -1,3 +1,7 @@
+/// Chance for a shove to push this human over, before unarmed skill.
+/mob/living/carbon/human/proc/shove_knockdown_chance()
+	return 25
+
 /mob/living/carbon/human/attack_hand(mob/living/user)
 	. = ..()
 	if(.)
@@ -167,7 +171,7 @@
 
 			var/randn = rand(1, 100) + skills.getRating(SKILL_UNARMED) * UNARMED_SKILL_DISARM_MOD - human_user.skills.getRating(SKILL_UNARMED) * UNARMED_SKILL_DISARM_MOD
 
-			if (randn <= 25)
+			if (randn <= shove_knockdown_chance())
 				apply_effect(3 SECONDS, EFFECT_PARALYZE)
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, SHORT_SOUND_RANGE)
 				visible_message(span_danger("[human_user] pushes [src] over!"), null, null, 5)

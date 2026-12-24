@@ -5,8 +5,12 @@
  * Jaeger Mk.II family) carries a /datum/power_frame. The frame:
  * - needs a power cell (one comes fitted) and drains it while worn,
  * - gives a little armor of its own on top of whatever plating is fitted,
- * - keeps its wearer upright against knockdowns from the front and stops aggressive grabs while
- *   powered (power_frame_effects.dm, power_frame_hooks.dm),
+ * - keeps its wearer upright against knockdowns from the front (sometimes from the side, never from
+ *   behind, nor against big, leaping or charging xenos) and stops aggressive grabs while powered,
+ *   except by big xenos, or any xeno once the wearer is down,
+ * - is very hard to get up in while a xeno is dragging it, and can't get up with one standing on top
+ *   (power_frame_effects.dm, power_frame_hooks.dm),
+ * - can't be handcuffed while its wearer stands, but without power it's easy to shove over and cuff,
  * - has a standard independent shoulder lamp, alarms, a HUD integrity doll, and trips on bad footing
  *   when its legs are damaged.
  *
@@ -38,8 +42,11 @@
 	var/last_wearer_move = 0
 	var/step_count = 0
 	/// What last hit the wearer, for working out where knockdowns come from.
-	var/hit_big_xeno = FALSE
-	var/hit_dir = 0
+	var/hit_unstoppable = FALSE
+	/// Which side it came from. Worked out on impact: being knocked back turns the wearer round.
+	var/hit_side
+	/// ref() of the attacker, only to tell attackers in the same tick apart.
+	var/hit_ref
 	var/hit_kind
 	var/hit_time = -1
 	/// Last movement penalty applied to this wearer.
@@ -53,6 +60,14 @@
 	var/falling = FALSE
 	/// Whether the wearer is face down in water.
 	var/drowning = FALSE
+	/// Whether a xeno's grip is keeping the wearer down.
+	var/dragged_down = FALSE
+	/// Whether a xeno standing on the wearer is keeping them down.
+	var/stood_on = FALSE
+	/// The turf being watched for xenos stepping on and off a downed wearer.
+	var/turf/watched_turf
+	/// Tries made at breaking a grip.
+	var/drag_struggles = 0
 #ifdef UNIT_TESTS
 	var/last_alarm
 	var/last_trip_cause
@@ -111,10 +126,24 @@
 	return max(0, suit.slowdown)
 
 /datum/power_frame/proc/side_knockdown_chance()
+	return clamp(round(75 - 25 * get_weight()), 50, 75)
+
+/// From behind, the gyros never catch it.
+/datum/power_frame/proc/back_knockdown_chance()
+	return 100
+
+/// For blasts, which come from no particular side.
+/datum/power_frame/proc/blast_knockdown_chance()
 	return clamp(round(25 - 25 * get_weight()), 5, 25)
 
-/datum/power_frame/proc/back_knockdown_chance()
-	return clamp(round(50 - 40 * get_weight()), 15, 50)
+/// Tries it takes to break a xeno's grip while down.
+/datum/power_frame/proc/drag_resists_needed()
+	. = POWER_ARMOR_DRAG_RESISTS + 4 * get_weight()
+	if(wearer?.pulledby)
+		. += 2 * wearer.pulledby.grab_state
+	if(!gyros_work())
+		. *= 1.5
+	return round(., 1)
 
 /// How much longer knockdowns that land last: it's slow to get up in a frame.
 /datum/power_frame/proc/getup_multiplier()
@@ -157,6 +186,7 @@
 	if(is_emped())
 		user.overlay_fullscreen("power_armor_emp", /atom/movable/screen/fullscreen/flash/noise)
 	update_effects()
+	update_held_down()
 	START_PROCESSING(SSobj, src)
 	if(alarm_enabled(WIRE_PA_POWER))
 		playsound(user, was_powered ? 'sound/mecha/nominal.ogg' : 'sound/mecha/lowpower.ogg', 20, FALSE)
@@ -171,6 +201,10 @@
 		var/datum/power_section/section = sections[name]
 		section.remove_penalty()
 	hide_hud(user)
+	watch_turf(null)
+	dragged_down = FALSE
+	stood_on = FALSE
+	REMOVE_TRAIT(user, TRAIT_FLOORED, POWER_ARMOR_HELD_TRAIT)
 	user.remove_movespeed_modifier(MOVESPEED_ID_POWER_ARMOR)
 	user.clear_fullscreen("power_armor_emp", 0)
 	wearer = null
@@ -186,6 +220,10 @@
 /datum/power_frame/proc/is_emped()
 	return world.time < emp_until
 
+/// Whether the servos and gyros have power and aren't scrambled.
+/datum/power_frame/proc/gyros_work()
+	return is_powered() && !is_emped()
+
 /datum/power_frame/proc/use_power(amount)
 	if(!cell || amount <= 0)
 		return
@@ -198,6 +236,7 @@
 	// Damaged torso plating leaks power.
 	use_power(idle_drain() * (2 - torso.integrity_fraction()) * seconds_per_tick)
 	check_power_state()
+	update_held_down() // In case the xeno on top fell over or died there.
 	hud_doll?.refresh(FALSE)
 	process_section_effects(seconds_per_tick)
 	check_drowning()

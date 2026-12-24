@@ -20,7 +20,7 @@
 	// bullet_act already resolved both layers before choosing impact feedback.
 	if(frame.pending_projectile && isnum(blocked) && def_zone == frame.pending_projectile.def_zone && damagetype == frame.pending_projectile.ammo.damage_type)
 		return ..()
-	if(attacker && frame.hit_time != world.time)
+	if(attacker && !frame.pending_projectile)
 		frame.record_hit(attacker, "melee", 0)
 	// Use the same random target as species.apply_damage, including for the unplated head.
 	if(!def_zone)
@@ -44,7 +44,7 @@
 		armor_type = damagetype == BURN ? FIRE : MELEE
 	else
 		armored = modify_by_armor(damage, blocked, penetration, organ)
-	var/leaked = section.absorb(armored, armor_type)
+	var/leaked = section.absorb(armored, armor_type, damage)
 	if(leaked <= 0)
 		return 0
 	return ..(leaked, damagetype, organ, 0, sharp, edge, updating_health, 0, attacker)
@@ -85,7 +85,7 @@
 	var/datum/limb/target = isorgan(def_zone) ? def_zone : get_limb(def_zone)
 	var/datum/power_section/section = target && frame.section_for_limb(target)
 	if(section?.has_plating())
-		return section.absorb(., armor_type)
+		return section.absorb(., armor_type, damage_amount)
 
 /mob/living/carbon/human/ex_act(severity)
 	var/datum/power_frame/frame = get_power_frame()
@@ -148,14 +148,45 @@
 
 /*
  * Grabs: you can pull someone in a powered frame around (and they break a pull instantly, as anyone
- * does), but its servos won't let you get an aggressive grip. Without power, they're fair game.
+ * does), but its servos won't let you get an aggressive grip. Without power, they're fair game, and
+ * so they are to big xenos, or to any xeno once they're down.
  */
 /mob/living/proc/power_frame_resists_grab(mob/living/victim)
 	if(!ishuman(victim))
 		return FALSE
 	var/mob/living/carbon/human/human_victim = victim
 	var/datum/power_frame/frame = human_victim.get_power_frame()
-	return frame?.is_powered() && !frame.is_emped()
+	if(!frame?.gyros_work())
+		return FALSE
+	return !isxeno(src) || (mob_size < MOB_SIZE_BIG && !human_victim.lying_angle)
+
+/mob/living/carbon/xenomorph/start_pulling(atom/movable/AM, force = move_force, suppress_message = TRUE, bypass_crit_delay = FALSE)
+	. = ..()
+	if(ishuman(pulling))
+		var/mob/living/carbon/human/victim = pulling
+		victim.get_power_frame()?.update_held_down()
+
+/mob/living/carbon/xenomorph/stop_pulling()
+	var/mob/living/carbon/human/victim = pulling
+	. = ..()
+	if(ishuman(victim))
+		victim.get_power_frame()?.update_held_down()
+
+/mob/living/carbon/human/resist_grab()
+	var/datum/power_frame/frame = get_power_frame()
+	return frame?.dragged_down ? frame.struggle_free() : ..()
+
+/// Trying to stand up counts as struggling, instead of ending with the wearer still on the floor.
+/mob/living/carbon/human/get_up()
+	var/datum/power_frame/frame = get_power_frame()
+	if(frame?.dragged_down)
+		if(!incapacitated(TRUE))
+			do_resist_grab()
+		return
+	if(frame?.stood_on)
+		balloon_alert(src, "pinned under a xeno!")
+		return
+	return ..()
 
 /mob/living/advance_grab_state()
 	if(isliving(pulling) && power_frame_resists_grab(pulling))
@@ -168,6 +199,35 @@
 		newstate = GRAB_PASSIVE
 	return ..(newstate)
 
+/// A dead or scrambled frame is a heavy statue: easy to topple.
+/mob/living/carbon/human/shove_knockdown_chance()
+	. = ..()
+	var/datum/power_frame/frame = get_power_frame()
+	if(frame && !frame.gyros_work())
+		. += POWER_ARMOR_DEAD_SHOVE_BONUS
+
+/// Working servos keep the wearer's wrists apart while they're on their feet.
+/mob/living/carbon/human/proc/power_frame_resists_cuffs()
+	var/datum/power_frame/frame = get_power_frame()
+	return frame?.gyros_work() && !lying_angle
+
+/obj/item/restraints/handcuffs/place_handcuffs(mob/living/carbon/target, mob/user)
+	var/mob/living/carbon/human/victim = target
+	if(ishuman(victim) && victim.power_frame_resists_cuffs())
+		to_chat(user, span_warning("You can't force [victim]'s powered arms together! Get them on the ground first."))
+		return FALSE
+	. = ..()
+	if(. && ishuman(victim) && victim.handcuffed != src)
+		return FALSE // They stood up halfway through.
+
+/// Checked again as the cuffs go on.
+/obj/item/restraints/handcuffs/mob_can_equip(mob/user, slot, warning = TRUE, override_nodrop = FALSE, bitslot = FALSE)
+	if(slot == SLOT_HANDCUFFED && ishuman(user))
+		var/mob/living/carbon/human/victim = user
+		if(victim.power_frame_resists_cuffs())
+			return FALSE
+	return ..()
+
 /// Lunge disarms and paralyzes even if setGrabState refuses the neck grab.
 /// Finish the lunge before those effects. Ordinary pulling is still available.
 /datum/action/ability/activable/xeno/warrior/lunge/lunge_grab(atom/A)
@@ -179,6 +239,12 @@
 /// Toxic clouds normally apply intoxication even when contact damage was fully blocked.
 /// Require both complete skin coverage and breathing protection. Acid mist is separate.
 /mob/living/carbon/human/smoke_contact(obj/effect/particle_effect/smoke/cloud)
+	// Acid clouds burn the whole body without going through apply_damage(), so wear the plating here.
+	if(cloud.smoke_traits & SMOKE_XENO_ACID)
+		var/datum/power_frame/frame = get_power_frame()
+		for(var/name in frame?.sections)
+			var/datum/power_section/section = frame.sections[name]
+			section.take_damage(cloud.strength * 20 * POWER_ARMOR_WEAR_RATE / length(frame.sections))
 	if(istype(cloud, /obj/effect/particle_effect/smoke/xeno/toxic) && get_power_frame() && (internal || has_smoke_protection()) && get_permeability_protection() * cloud.bio_protection >= 1)
 		if(cloud.smoke_traits & SMOKE_EXTINGUISH)
 			extinguish_mob()

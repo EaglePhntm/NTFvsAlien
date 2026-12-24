@@ -66,6 +66,8 @@
 
 /datum/power_frame/proc/on_wearer_moved(datum/source, atom/old_loc, movement_dir, forced, list/old_locs)
 	SIGNAL_HANDLER
+	if(wearer.lying_angle)
+		update_held_down()
 	if(forced)
 		return
 	last_wearer_move = world.time
@@ -81,6 +83,7 @@
 
 /datum/power_frame/proc/on_lying_changed(datum/source, new_angle)
 	SIGNAL_HANDLER
+	update_held_down()
 	if(new_angle)
 		INVOKE_ASYNC(src, PROC_REF(check_drowning))
 		INVOKE_ASYNC(src, PROC_REF(check_alarms))
@@ -99,17 +102,19 @@
 /// Notes what hit the wearer this tick, so a knockdown that follows knows where it came from.
 /datum/power_frame/proc/record_hit(atom/source, kind, direction)
 	// Snapshot the hit, never retain the attacker beyond its lifetime.
-	hit_big_xeno = is_large_melee_source(source, kind)
+	hit_unstoppable = is_unstoppable_source(source, kind)
+	hit_ref = source ? ref(source) : null
 	hit_kind = kind
-	hit_dir = direction
 	if(!direction && source && wearer)
-		hit_dir = get_dir(wearer, source)
+		direction = get_dir(wearer, source)
+	hit_side = facing_side(direction)
 	hit_time = world.time
 
 /// Front, side or back, for an attack coming from `direction` (from the wearer towards the attacker).
 /datum/power_frame/proc/facing_side(direction)
+	// Someone on the wearer's own tile is right up against them, not in front.
 	if(!direction || !wearer)
-		return POWER_ARMOR_FROM_FRONT
+		return POWER_ARMOR_FROM_SIDE
 	var/difference = abs(dir2angle(wearer.dir) - dir2angle(direction))
 	if(difference > 180)
 		difference = 360 - difference
@@ -119,18 +124,24 @@
 		return POWER_ARMOR_FROM_BACK
 	return POWER_ARMOR_FROM_SIDE
 
-/datum/power_frame/proc/is_large_melee_source(atom/source, kind)
-	if(kind == "projectile" || !isxeno(source))
+/// Whether `source` hits too hard for the gyros: a big xeno, or anyone leaping or charging into the wearer.
+/datum/power_frame/proc/is_unstoppable_source(atom/source, kind)
+	if(kind == "projectile" || !isliving(source))
 		return FALSE
-	var/mob/living/carbon/xenomorph/xeno = source
-	return xeno.mob_size >= MOB_SIZE_BIG
-
-/datum/power_frame/proc/knockdown_lands(big_xeno, kind, direction)
-	if(!is_powered() || is_emped() || big_xeno)
+	var/mob/living/attacker = source
+	if(attacker.throwing)
 		return TRUE
-	if(kind == "explosion" && !direction)
-		return prob(side_knockdown_chance())
-	switch(facing_side(direction))
+	if(!isxeno(attacker))
+		return FALSE
+	var/mob/living/carbon/xenomorph/xeno = attacker
+	return xeno.mob_size >= MOB_SIZE_BIG || (xeno.xeno_flags & XENO_LEAPING) || xeno.is_charging >= CHARGE_ON
+
+/datum/power_frame/proc/knockdown_lands(unstoppable, kind, side)
+	if(!gyros_work() || unstoppable)
+		return TRUE
+	if(kind == "explosion")
+		return prob(blast_knockdown_chance())
+	switch(side)
 		if(POWER_ARMOR_FROM_FRONT)
 			return FALSE
 		if(POWER_ARMOR_FROM_SIDE)
@@ -143,15 +154,69 @@
 /datum/power_frame/proc/status_duration(amount)
 	if(!falling)
 		var/resisted = FALSE
-		if(hit_time == world.time)
-			resisted = !knockdown_lands(hit_big_xeno, hit_kind, hit_dir)
-		else if(ismob(usr) && usr != wearer && get_dist(usr, wearer) <= 8)
-			resisted = !knockdown_lands(is_large_melee_source(usr, "melee"), "melee", get_dir(wearer, usr))
+		var/usr_attacking = ismob(usr) && usr != wearer && get_dist(usr, wearer) <= 8
+		// Someone else's slash this tick doesn't decide whether this attacker knocks the wearer down.
+		if(hit_time == world.time && !(usr_attacking && hit_kind == "melee" && hit_ref != ref(usr)))
+			resisted = !knockdown_lands(hit_unstoppable, hit_kind, hit_side)
+		else if(usr_attacking)
+			resisted = !knockdown_lands(is_unstoppable_source(usr, "melee"), "melee", facing_side(get_dir(wearer, usr)))
 		if(resisted)
 			to_chat(wearer, span_notice("[suit]'s gyros catch you and keep you upright."))
 			playsound(wearer, 'sound/mecha/hydraulic.ogg', 20, TRUE)
 			return 0
 	return amount * getup_multiplier()
+
+// Being held down. The frame is too clumsy to get up in with a xeno hauling on it or standing on it, powered or not.
+
+/// Keeps a downed wearer down for as long as a xeno has hold of them or is on top of them.
+/datum/power_frame/proc/update_held_down()
+	SIGNAL_HANDLER
+	if(!wearer)
+		return
+	watch_turf(wearer.lying_angle && isturf(wearer.loc) ? wearer.loc : null)
+	var/was_dragged = dragged_down
+	var/was_stood_on = stood_on
+	dragged_down = (wearer.lying_angle && isxeno(wearer.pulledby)) ? TRUE : FALSE
+	var/mob/living/carbon/xenomorph/topper = watched_turf && find_xeno_on_top()
+	stood_on = topper ? TRUE : FALSE
+	if(was_dragged != dragged_down)
+		drag_struggles = 0
+	if(dragged_down && !was_dragged)
+		to_chat(wearer, span_userdanger("[wearer.pulledby] drags you by [suit]! You can't get up until you break free."))
+	if(stood_on && !was_stood_on)
+		to_chat(wearer, span_userdanger("[topper] is on top of you! You can't get up in [suit] until they move or you crawl out."))
+	if(dragged_down || stood_on)
+		ADD_TRAIT(wearer, TRAIT_FLOORED, POWER_ARMOR_HELD_TRAIT)
+	else if(was_dragged || was_stood_on)
+		REMOVE_TRAIT(wearer, TRAIT_FLOORED, POWER_ARMOR_HELD_TRAIT)
+
+/datum/power_frame/proc/watch_turf(turf/new_turf)
+	if(watched_turf == new_turf)
+		return
+	if(watched_turf)
+		UnregisterSignal(watched_turf, list(COMSIG_ATOM_ENTERED, COMSIG_ATOM_EXITED))
+	watched_turf = new_turf
+	if(watched_turf)
+		RegisterSignals(watched_turf, list(COMSIG_ATOM_ENTERED, COMSIG_ATOM_EXITED), PROC_REF(update_held_down))
+
+/// A xeno on its feet on the wearer's tile. Larvae and huggers are too small to hold a frame down.
+/datum/power_frame/proc/find_xeno_on_top()
+	for(var/mob/living/carbon/xenomorph/xeno in watched_turf)
+		if(xeno.mob_size > MOB_SIZE_SMALL && !xeno.lying_angle && !xeno.incapacitated(TRUE) && !(xeno.status_flags & INCORPOREAL))
+			return xeno
+
+/// One try at breaking the grip. Returns TRUE once the wearer is free.
+/datum/power_frame/proc/struggle_free()
+	var/atom/movable/dragger = wearer.pulledby
+	var/needed = drag_resists_needed()
+	drag_struggles++
+	playsound(wearer, 'sound/mecha/hydraulic.ogg', 20, TRUE)
+	if(drag_struggles < needed)
+		wearer.balloon_alert(wearer, "struggling ([drag_struggles]/[needed])")
+		return FALSE
+	wearer.visible_message(span_danger("[wearer] wrenches free of [dragger]'s grip!"), null, null, 5)
+	dragger.stop_pulling()
+	return TRUE
 
 // EMPs.
 

@@ -10,6 +10,10 @@
 // Wear is half the post-armor hit, even if the flat reduction stops it completely.
 #define POWER_ARMOR_FRAME_RATING 5
 #define POWER_ARMOR_BALLISTIC_CAP 80
+/// Share of the suit's fire and acid armor that counts while powered armor: it's plate carriers strapped together, full of gaps.
+#define POWER_ARMOR_GAP_FACTOR 0.7
+/// Most acid armor a powered suit gives with a Mimir, which seals those gaps against acid.
+#define POWER_ARMOR_SEALED_ACID_CAP 90
 #define POWER_ARMOR_FLAT_FACTOR 0.4
 #define POWER_ARMOR_MAX_REDUCTION 20
 #define POWER_ARMOR_WEAR_RATE 0.5
@@ -26,6 +30,13 @@
 #define POWER_ARMOR_FROM_FRONT "front"
 #define POWER_ARMOR_FROM_SIDE "side"
 #define POWER_ARMOR_FROM_BACK "back"
+
+/// Added to the chance for a shove to topple someone when their frame has no working gyros.
+#define POWER_ARMOR_DEAD_SHOVE_BONUS 25
+/// Trait source: held on the floor by a xeno's grip, or by one standing on top.
+#define POWER_ARMOR_HELD_TRAIT "power_armor_held"
+/// Tries to break a xeno's drag while down, before weight and grip. Anyone else needs one.
+#define POWER_ARMOR_DRAG_RESISTS 6
 
 /// Below this share of its integrity a section's plating starts misbehaving.
 #define POWER_ARMOR_MODULE_DAMAGED 0.5

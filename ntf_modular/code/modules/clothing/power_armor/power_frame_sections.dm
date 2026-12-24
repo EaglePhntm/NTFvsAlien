@@ -4,6 +4,7 @@
  * A section's plating is the jaeger plate in its slot (chest, shoulder or knee), or built in on the
  * Jaeger Mk.II. Plating:
  * - soaks hits up to a damage threshold, after armor, and loses integrity for it,
+ * - soaks no fire or acid, which wear it by the whole hit rather than what gets past its armor,
  * - keeps its normal rating until broken, then loses half the plating on that section,
  * - misbehaves when badly damaged (power_frame_effects.dm, power_frame_terrain.dm).
  * A bare section (no plate fitted) has nothing to soak or wear out.
@@ -136,14 +137,13 @@
 	return clamp(plating.getRating(armor_type) * POWER_ARMOR_FLAT_FACTOR, 0, POWER_ARMOR_MAX_REDUCTION)
 
 /// Armor and penetration have already been resolved. Never apply the percentage twice.
-/datum/power_section/proc/absorb(damage, armor_type)
-	if(damage <= 0)
-		return 0
+/// `raw_damage` is the hit before armor: fire and acid eat at the plates themselves.
+/datum/power_section/proc/absorb(damage, armor_type, raw_damage = damage)
+	. = max(0, damage)
 	if(!has_plating() || is_broken())
-		return damage
-	var/leaked = max(0, damage - get_threshold(armor_type))
-	take_damage(damage * POWER_ARMOR_WEAR_RATE)
-	return leaked
+		return
+	. = max(0, damage - get_threshold(armor_type))
+	take_damage((armor_type == FIRE || armor_type == ACID ? raw_damage : damage) * POWER_ARMOR_WEAR_RATE)
 
 /datum/power_section/proc/take_damage(amount)
 	if(amount <= 0 || !has_plating() || is_broken())
@@ -164,15 +164,13 @@
 		apply_penalty()
 	frame.update_effects()
 
-/// Limit stacked bullet and laser protection. A broken section
-/// also loses half the combined Jaeger plating. Other clothing is unaffected.
+/// Limit stacked bullet and laser protection, and lower fire and acid protection for the gaps
+/// between plates (a Mimir seals them against acid). A broken section also loses half the combined Jaeger plating. Other clothing is unaffected.
 /datum/power_section/proc/apply_penalty()
 	remove_penalty()
 	var/datum/armor/ratings = frame.suit.soft_armor
 	var/bullet = min(0, POWER_ARMOR_BALLISTIC_CAP - ratings.getRating(BULLET))
 	var/laser = min(0, POWER_ARMOR_BALLISTIC_CAP - ratings.getRating(LASER))
-	if(!bullet && !laser && !is_broken())
-		return
 	applied_penalty = getArmor(bullet = bullet, laser = laser)
 	if(is_broken())
 		var/datum/armor/basis = built_in_armor
@@ -183,6 +181,13 @@
 				if(other.plate)
 					basis = basis.attachArmor(other.plate.soft_armor)
 		applied_penalty = applied_penalty.attachArmor(basis.scaleAllRatings(POWER_ARMOR_BROKEN_FRACTION - 1))
+	// Of whatever fire and acid armor is left.
+	var/fire = ratings.getRating(FIRE) + applied_penalty.getRating(FIRE)
+	var/acid = ratings.getRating(ACID) + applied_penalty.getRating(ACID)
+	var/sealed_acid = acid * POWER_ARMOR_GAP_FACTOR
+	if(istype(frame.suit.attachments_by_slot[ATTACHMENT_SLOT_MODULE], /obj/item/armor_module/module/mimir_environment_protection))
+		sealed_acid = min(acid - POWER_ARMOR_FRAME_RATING, POWER_ARMOR_SEALED_ACID_CAP) // As if it weren't powered.
+	applied_penalty = applied_penalty.modifyRating(fire = round(fire * (POWER_ARMOR_GAP_FACTOR - 1), 1), acid = round(sealed_acid - acid, 1))
 	for(var/datum/limb/limb AS in frame.wearer.limbs)
 		if(limb.body_part & covered_parts)
 			limb.add_limb_soft_armor(applied_penalty)
