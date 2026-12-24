@@ -1,4 +1,5 @@
-# Only for outerlands.dmm, and before ntf_clf_to_cult.txt. The base in its south-east belongs to the CLF, not to the cult.
+# Turns the base in the south-east of outerlands from the cult's into the CLF's. Run it only on a map file that holds
+# nothing but that base, and before ntf_clf_to_cult.txt: the resin and weed rules would strip the xenomorphs' hive elsewhere.
 /obj/effect/landmark/start/latejoinclf : /obj/effect/landmark/start/latejoinclfcell{@OLD}
 /obj/effect/landmark/start/job/clf/standard : /obj/effect/landmark/start/job/clf_cell{@OLD}
 /obj/effect/landmark/start/job/clf/breeder : /obj/effect/landmark/start/job/clf_cell{@OLD}
@@ -6,7 +7,6 @@
 /obj/effect/landmark/start/job/clf/specialist : /obj/effect/landmark/start/job/clf_cell/tech{@OLD}
 /obj/effect/landmark/start/job/clf/leader : /obj/effect/landmark/start/job/clf_cell/leader{@OLD}
 /obj/effect/landmark/start/job/synthetic/clf : @DELETE
-/obj/effect/landmark/start/job/prisonerclf : @DELETE
 /obj/item/xeno_iff_tag/clf : @DELETE
 /obj/item/storage/box/crate/loot/telecomm_tower_pack/clf : @DELETE
 /obj/item/storage/backpack/marine/radiopack/clf_net : /obj/item/storage/backpack
@@ -14,10 +14,32 @@
 /obj/machinery/faxmachine/clf : /obj/machinery/faxmachine{@OLD}
 /obj/machinery/vending/engivend/clf : /obj/machinery/vending/engivend{@OLD}
 /obj/machinery/vending/weapon/clf : /obj/structure/closet/crate/clf_cache
-/obj/machinery/vending/armor_supply/icc/clf : @DELETE
-/obj/machinery/loadout_vendor/clf : @DELETE
 /obj/structure/closet/secure_closet/engineering_personal/clf : /obj/structure/closet/toolcloset
-/obj/machinery/cic_maptable/clf : @DELETE
-/obj/machinery/computer/supplycomp/clf : @DELETE
-/obj/machinery/computer/voucher/clf : @DELETE
-/obj/docking_port/stationary/supplyclf : @DELETE
+/obj/effect/landmark/start/job/prisonerclf : @DELETE
+/obj/machinery/loadout_vendor/clf : /obj/structure/closet/wardrobe/mixed
+/obj/machinery/vending/armor_supply/icc/clf : /obj/structure/closet/wardrobe/grey
+/obj/machinery/marine_selector/clothes/synth{vendor_role = /datum/job/clf/silicon/synthetic/clf} : /obj/structure/closet/toolcloset
+/obj/machinery/cic_maptable/clf : /obj/structure/table/reinforced/prison
+/obj/machinery/computer/supplycomp/clf : /obj/machinery/vending/clf_market
+/obj/machinery/computer/voucher/clf : /obj/item/clf_map
+/obj/docking_port/stationary/supplyclf : /obj/structure/closet/crate/clf_stolen_freight
+/obj/machinery/computer/communications/coe : /obj/machinery/computer/communications/clf_cell{@OLD}
+/obj/machinery/door/airlock/mainship/security/glass{req_access = list(253)} : /obj/machinery/door/airlock/mainship/security/glass{@OLD;req_access = list(255)}
+/obj/machinery/door/poddoor/shutters/mainship/open{id = "mesdorm"} : /obj/machinery/door/poddoor/shutters/mainship/open{@OLD;name = "\improper Privacy Shutters"}
+/turf/open/floor/mainship/empty : /turf/open/floor/plating/asteroidfloor
+/turf/closed/wall/cult : /turf/closed/wall/brick
+/turf/open/floor/cult/clock : /turf/open/floor/wood
+/turf/open/floor/cult : /turf/open/floor/wood
+/obj/item/storage/backpack/cultpack : /obj/item/storage/backpack
+/obj/item/tool/kitchen/knife/ritual : /obj/item/tool/kitchen/knife/butcher
+/obj/structure/bed/nest : /obj/structure/bed/bedroll
+/obj/structure/bed/alien : /obj/structure/bed
+/obj/structure/xeno/lighttower : /obj/structure/prop/urban/misc/fire/firebarrel
+/obj/alien/egg/hugger : @DELETE
+/obj/effect/landmark/resin_jelly_pod : @DELETE
+/obj/effect/landmark/xeno_resin_wall : @DELETE
+/obj/effect/landmark/xeno_resin_door : @DELETE
+/obj/effect/landmark/weed_node : @DELETE
+/obj/effect/landmark/corpsespawner/colonist/burst : @DELETE
+/obj/effect/map_spawner/tentacle_nest : @DELETE
+/obj/effect/map_spawner/xeno_fluid : @DELETE

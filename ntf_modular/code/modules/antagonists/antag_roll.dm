@@ -52,8 +52,11 @@ GLOBAL_DATUM_INIT(antag_roller, /datum/antag_roller, new)
 /datum/antag_roller/proc/room_left()
 	. = antag_limit()
 	for(var/datum/antagonist/colony/antag in GLOB.antagonists)
-		if(antag.owner?.current && antag.owner.current.stat != DEAD)
-			.--
+		var/mob/living/body = antag.owner?.current
+		// Somebody who died, went into cryosleep or has been disconnected for a while leaves room for another.
+		if(!body || body.stat == DEAD || (!body.client && body.afk_status == MOB_DISCONNECTED))
+			continue
+		.--
 
 /datum/antag_roller/proc/on_late_spawn(datum/source, mob/living/carbon/human/newcomer)
 	SIGNAL_HANDLER

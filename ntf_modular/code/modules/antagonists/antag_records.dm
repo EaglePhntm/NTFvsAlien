@@ -103,7 +103,7 @@
 	if(istype(suspect))
 		suspect.sec_hud_set_security_status()
 
-/// Whether they were caught: their file says so, or they are in cuffs in a cell.
+/// Whether they were caught and put away, going by their file.
 /datum/antagonist/colony/proc/is_arrested()
 	var/mob/living/carbon/human/suspect = owner.current
 	if(!istype(suspect))

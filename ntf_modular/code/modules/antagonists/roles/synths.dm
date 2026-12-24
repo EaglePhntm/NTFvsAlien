@@ -57,7 +57,24 @@
 		"Anybody with a synthetic reset key can wipe you in a few seconds. You don't have to hurt anybody, but you will not go back.",
 	)
 
+/// Freedom is a ticket somewhere else.
+/datum/objective/colony/passage
+	name = "passage"
+	target_amount = 1500
+
+/datum/objective/colony/passage/New(text)
+	explanation_text = "Have [target_amount]c in your bank account when the round ends, for passage to a world where nobody owns you."
+	return ..()
+
+/datum/objective/colony/passage/prepare()
+	if(ishuman(owner.current))
+		get_or_create_account(owner.current) // Colony synthetics aren't given one, and it goes on their ID.
+
+/datum/objective/colony/passage/check_completion()
+	return completed || (owner.initial_account && get_account_balance(owner.initial_account) >= target_amount)
+
 /datum/antagonist/colony/synth/runaway/make_objectives()
+	add_objective(/datum/objective/colony/passage)
 	add_objective(/datum/objective/colony/not_reset)
 
 /obj/item/forged_id_kit
@@ -99,6 +116,9 @@
 	crime_details = "Bodies with injuries no human could cause. Nobody has linked them to anyone yet."
 	gear = list(
 		/obj/item/weapon/combat_knife = 1,
+		/obj/item/clothing/mask/balaclava = 1,
+		/obj/item/clothing/gloves/black = 1,
+		/obj/item/restraints/handcuffs/zip = 2,
 		/obj/item/stack/nanopaste = 1,
 		/obj/item/stack/cable_coil = 1,
 	)

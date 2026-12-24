@@ -100,6 +100,9 @@ GLOBAL_LIST_EMPTY(all_req_one_access)
 #define ACCESS_CULT_ENGINEERING 252
 #define ACCESS_CULT_PRISON 253
 
+//CLF access define, for the locks in their own base
+#define ACCESS_CLF 255
+
 //=================================================
 
 #define PAYGRADES_MARINE list("C","CMN","E1","E2","E3","E3E","E4","E5","E6","E7","E8","E8E","E9","E9E","O1","O2","O3","O4","O5","O6","WO","CWO","PO3","PO2","PO1","CPO")

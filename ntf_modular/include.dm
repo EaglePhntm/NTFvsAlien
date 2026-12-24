@@ -189,6 +189,7 @@
 #include "code\modules\antagonists\roles\gun_smuggler.dm"
 #include "code\modules\antagonists\roles\killers.dm"
 #include "code\modules\antagonists\roles\synths.dm"
+#include "code\modules\clf\clf_base.dm"
 #include "code\modules\clf\clf_cache.dm"
 #include "code\modules\clf\clf_emergency_call.dm"
 #include "code\modules\clf\clf_jobs.dm"

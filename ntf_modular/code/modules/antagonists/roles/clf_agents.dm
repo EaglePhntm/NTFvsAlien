@@ -88,6 +88,7 @@ GLOBAL_VAR(clf_code_phrase)
 	if(awake || !owner?.current)
 		return
 	awake = TRUE
+	GLOB.clf_cell.sleepers_woken++
 	knows_cell = TRUE
 	var/mob/living/carbon/human/agent = owner.current
 	UnregisterSignal(agent, COMSIG_MOVABLE_HEAR)
@@ -299,6 +300,8 @@ GLOBAL_LIST_INIT(sabotage_targets, typecacheof(list(
 		machine.machine_stat |= BROKEN
 		machine.update_appearance()
 	goal?.add_progress()
+	if(planter_mind?.current && HAS_TRAIT(planter_mind.current, TRAIT_CLF))
+		GLOB.clf_cell.machine_wrecked()
 	if(!QDELETED(src))
 		qdel(src)
 

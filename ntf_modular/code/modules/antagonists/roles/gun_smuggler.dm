@@ -8,7 +8,12 @@
 	suspect_name = "Unidentified Gun Smuggler"
 	crime = "Arms trafficking"
 	crime_details = "Militia rifles with filed-off serial numbers keep turning up in the colony. Somebody here brings them in."
-	gear = list(/obj/item/stash_radio = 1)
+	gear = list(
+		/obj/item/stash_radio = 1,
+		/obj/item/clothing/mask/balaclava = 1,
+		/obj/item/clothing/gloves/black = 1,
+		/obj/item/storage/backpack/satchel/norm = 1,
+	)
 
 /datum/antagonist/colony/gun_smuggler/New()
 	. = ..()

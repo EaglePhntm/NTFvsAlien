@@ -4,8 +4,8 @@
  * Their guns are old and few. One crate of extra weapons is hidden somewhere on the ground (clf_cache.dm).
  */
 /datum/job/clf
-	access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS)
-	minimal_access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS)
+	access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS)
+	minimal_access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS)
 	paygrade = "CLNST"
 	comm_title = "CLF"
 	faction = FACTION_CLF
@@ -45,6 +45,8 @@
 	hud.add_hud_to(member)
 	if(!M.mind)
 		return
+	GLOB.clf_cell.members |= M.mind
+	M.mind.store_memory("<b>What the cell wants done:</b> [GLOB.clf_cell.goals_text()]")
 	M.mind.store_memory("<b>Sleeper agents</b> among the colonists wake up when they hear the words \"[get_clf_code_phrase()]\", near them or over the radio.")
 	var/obj/structure/closet/crate/clf_cache/cache = get_clf_cache()
 	if(cache)
@@ -56,6 +58,7 @@
 	. += {"You are with the Colonial Liberation Force, a cell of ordinary colonists who want every corporation, government and militia off their home.
 You have a forged colony ID and look like anybody else. Keep it that way until it is time to strike: you have old guns, little ammunition and no armor.
 Your headset has a private channel, <b>[RADIO_TOKEN_CLF]</b>. You recognise other members when you look at them. A crate of weapons is hidden outside, and your scrap of map leads to it.
+<b>What the cell wants done:</b> [GLOB.clf_cell.goals_text()]
 Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolution, the xenomorphs or the militia."}
 
 /datum/job/clf/standard
@@ -77,8 +80,8 @@ Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolut
 	outfit = /datum/outfit/job/clf/medic
 	skills_type = /datum/skills/civilian/survivor/clf/medic
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
-	access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_CIVILIAN_MEDICAL)
-	minimal_access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_CIVILIAN_MEDICAL)
+	access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_CIVILIAN_MEDICAL)
+	minimal_access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_CIVILIAN_MEDICAL)
 	cover_titles = list("Doctor Colonist", "Pharmacy Technician Colonist")
 
 /datum/job/clf/tech
@@ -86,8 +89,8 @@ Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolut
 	outfit = /datum/outfit/job/clf/tech
 	skills_type = /datum/skills/civilian/survivor/clf/tech
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
-	access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_CIVILIAN_ENGINEERING)
-	minimal_access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_CIVILIAN_ENGINEERING)
+	access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_CIVILIAN_ENGINEERING)
+	minimal_access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_CIVILIAN_ENGINEERING)
 	cover_titles = list("Technician Colonist", "Miner Colonist")
 
 /datum/job/clf/leader

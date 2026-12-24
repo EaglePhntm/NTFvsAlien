@@ -98,7 +98,8 @@
 
 /datum/outfit/job/clf/tech/New()
 	. = ..()
-	backpack_contents[/obj/item/explosive/grenade/pipe_bomb] = 3
+	backpack_contents[/obj/item/sabotage_charge] = 3
+	backpack_contents[/obj/item/explosive/grenade/pipe_bomb] = 2
 	backpack_contents[/obj/item/explosive/plastique] = 1
 	backpack_contents[/obj/item/explosive/grenade/incendiary/molotov] = 1
 

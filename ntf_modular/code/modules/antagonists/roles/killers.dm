@@ -113,7 +113,7 @@
 	var/mob/living/carbon/human/victim = antag?.pick_victim()
 	if(!victim)
 		return
-	target = victim.mind
+	watch(victim)
 	explanation_text = "Hold [victim.real_name], the [victim.job.title], tied up and alive at your hideout for 5 minutes."
 
 /datum/objective/colony/ransom
@@ -242,6 +242,15 @@
 		"Once you have identified somebody, make sure they end up in a cell or a coffin. The police will only take them with proof, and you can't be the one to explain it.",
 	)
 
+/// There has to be somebody to hunt, so the roll never makes them the first.
+/datum/antagonist/colony/vigilante/can_be_picked(mob/living/carbon/human/candidate)
+	if(!..())
+		return FALSE
+	for(var/datum/antagonist/colony/antag in GLOB.antagonists)
+		if(antag.owner?.current)
+			return TRUE
+	return FALSE
+
 /datum/antagonist/colony/vigilante/make_objectives()
 	add_objective(/datum/objective/colony/justice)
 	add_objective(/datum/objective/colony/survive)
@@ -261,9 +270,13 @@
 	for(var/datum/antagonist/colony/antag in GLOB.antagonists)
 		if(!antag.owner || antag.owner == owner)
 			continue
-		others++
 		// Those wanted by name need no identifying.
-		if(!(antag.owner in identified) && antag.wanted != ANTAG_WANTED_NAMED)
+		var/known = (antag.owner in identified) || antag.wanted == ANTAG_WANTED_NAMED
+		// Whoever left before being found out can't be brought to justice.
+		if(!known && !antag.owner.current)
+			continue
+		others++
+		if(!known)
 			continue
 		if(!antag.owner.current || antag.owner.current.stat == DEAD || antag.is_arrested())
 			punished++

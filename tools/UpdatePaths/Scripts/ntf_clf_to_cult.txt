@@ -51,3 +51,4 @@
 /obj/structure/closet/secure_closet/engineering_personal/clf : /obj/structure/closet/secure_closet/engineering_personal/cult{@OLD}
 /obj/structure/transmitter/clf_net : /obj/structure/transmitter/cult_net{@OLD}
 /obj/structure/transmitter/clf_net/desk : /obj/structure/transmitter/cult_net/desk{@OLD}
+/obj/machinery/marine_selector/clothes/synth{vendor_role = /datum/job/clf/silicon/synthetic/clf} : /obj/machinery/marine_selector/clothes/synth{@OLD;vendor_role = /datum/job/cult/silicon/synthetic/cult}
