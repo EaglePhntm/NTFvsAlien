@@ -6,7 +6,7 @@
 /datum/emergency_call/clf/print_backstory(mob/living/carbon/human/H)
 	to_chat(H, "<B>You grew up on [pick("a mining outpost", "a farm in the jungle", "a freight station", "an icy colony")], in a family that never had enough.</B>")
 	to_chat(H, "<B>You joined the Colonial Liberation Force after [pick("the company sold your home", "the militia beat your brother half to death", "they closed the mine with people still in it")].</B>")
-	to_chat(H, "<B>You heard a distress signal, and that means somebody important is in trouble. Make it worse for them, and take whatever you can carry.</B>")
+	to_chat(H, "<B>You heard a distress signal. Make things worse for whoever sent it, and take whatever you can carry.</B>")
 
 /datum/emergency_call/clf/create_member(datum/mind/M)
 	. = ..()

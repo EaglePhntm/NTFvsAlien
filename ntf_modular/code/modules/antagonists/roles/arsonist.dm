@@ -1,6 +1,6 @@
 /datum/antagonist/colony/arsonist
 	name = "Arsonist"
-	description = "You love fire. Pour accelerant around the colony, set it off from a safe distance and watch it burn without being caught."
+	description = "Pour accelerant around the colony, set it on fire and don't get caught."
 	show_in_antagpanel = TRUE
 	max_count = 2
 	suspect_name = "Unidentified Arsonist"
@@ -14,7 +14,7 @@
 		/obj/item/clothing/gloves/black = 1,
 	)
 	briefing = list(
-		"The world looks better on fire, and the police know somebody thinks so. They don't know it is you.",
+		"You are here to burn the place down. The police are looking for an arsonist, but don't know it is you.",
 		"Pour accelerant from your cans onto the floor, tile by tile. Anything burning sets it off, and the fire runs along the trail.",
 		"A fire timer lights what it lies on after a delay, so you can be somewhere else. Only fires fed by your accelerant count.",
 	)

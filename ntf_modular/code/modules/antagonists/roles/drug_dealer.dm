@@ -1,13 +1,13 @@
 /datum/antagonist/colony/drug_dealer
 	name = "Drug Dealer"
-	description = "You cook, press and sell your own drugs. Gather strange plants outside the colony, follow the recipes in your notebook, and find customers before the police find you."
+	description = "Gather plants outside the colony, cook them into drugs with the recipes in your notebook, and sell the pills."
 	show_in_antagpanel = TRUE
 	suspect_name = "Unidentified Drug Dealer"
 	crime = "Drug trafficking"
 	crime_details = "Somebody is cooking illegal drugs in the colony out of local plants, and selling them as pills in unmarked boxes."
 	gear = list(/obj/item/storage/box/field_lab = 1)
 	briefing = list(
-		"There is money in giving bored colonists something to do. The police know there is a new cook in the colony, and nothing else.",
+		"The police know there is a new cook in the colony, but not who it is.",
 		"Your whole lab fits in one kit bag: grinder, still, burner, pill press, beakers and pill boxes. Read the notebook in it for the recipes and where the ingredients grow.",
 		"Sell however you like. What counts is how many different people try what you make.",
 	)

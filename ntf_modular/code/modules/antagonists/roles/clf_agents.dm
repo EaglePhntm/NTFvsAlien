@@ -36,7 +36,7 @@ GLOBAL_VAR(clf_code_phrase)
 
 /datum/antagonist/colony/clf/sleeper
 	name = "CLF Sleeper"
-	description = "The Liberation Force got into your head years ago. You live a normal life until you hear a certain phrase, spoken near you or over the radio. Then you remember everything."
+	description = "You live a normal life until you hear a code phrase, near you or over the radio. Then you remember that you work for the Liberation Force."
 	who_can = "Any colony or NTC job outside command"
 	show_in_antagpanel = TRUE
 	max_count = 2
@@ -44,10 +44,10 @@ GLOBAL_VAR(clf_code_phrase)
 	knows_cell = FALSE
 	suspect_name = "Unidentified CLF Sleeper"
 	crime = "Terrorism"
-	crime_details = "An intercepted CLF message mentions an agent who does not know they are one, and who will act on hearing a code phrase."
+	crime_details = "An intercepted CLF message mentions an agent who will act on hearing a code phrase. They may not know it themselves."
 	gear = list(/obj/item/sleeper_box = 1)
 	briefing = list(
-		"You have had headaches for years, and a locked tin box you can't remember buying. You are sure it means nothing.",
+		"You own a locked tin box, and can't remember where you got it.",
 		"Until you hear the right words, near you or over the radio, live your life as normal. You don't know what the words are.",
 	)
 	var/awake = FALSE
@@ -96,8 +96,8 @@ GLOBAL_VAR(clf_code_phrase)
 	agent.flash_act(1, TRUE)
 	SEND_SOUND(agent, sound('sound/effects/alert.ogg', volume = 60))
 	briefing = list(
-		"<b>\"[capitalize(get_clf_code_phrase())].\"</b> The words fall into place, and so does everything else.",
-		"You are an agent of the Colonial Liberation Force and always have been. The combination of the tin box comes back to you: open it.",
+		"<b>\"[capitalize(get_clf_code_phrase())].\"</b> You remember.",
+		"You are an agent of the Colonial Liberation Force. You know the combination of the tin box now: open it.",
 		"You recognise other members when you look at them. The key in the box fits any headset and reaches the cell on [RADIO_TOKEN_CLF].",
 	)
 	add_objective(/datum/objective/colony/kill_target/authority)
@@ -157,9 +157,9 @@ GLOBAL_VAR(clf_code_phrase)
 	. = ..()
 	var/datum/antagonist/colony/clf/sleeper/agent = user.mind?.has_antag_datum(/datum/antagonist/colony/clf/sleeper)
 	if(!agent?.awake)
-		to_chat(user, span_notice("You turn the dials for a while. You have no idea what the combination is."))
+		to_chat(user, span_notice("You don't know the combination."))
 		return
-	to_chat(user, span_notice("Your fingers know the combination. The box springs open."))
+	to_chat(user, span_notice("You open the box."))
 	playsound(src, 'sound/items/zip.ogg', 25, TRUE)
 	var/turf/here = get_turf(src)
 	for(var/item_type in list(/obj/item/weapon/gun/pistol/m1911, /obj/item/ammo_magazine/pistol/m1911, /obj/item/ammo_magazine/pistol/m1911, /obj/item/explosive/grenade/pipe_bomb, /obj/item/sabotage_charge, /obj/item/sabotage_charge, /obj/item/encryptionkey/clf, /obj/item/clf_map))
@@ -170,7 +170,7 @@ GLOBAL_VAR(clf_code_phrase)
 
 /datum/antagonist/colony/clf/saboteur
 	name = "CLF Saboteur"
-	description = "You work for the Liberation Force from the inside. Break the machines that keep the occupation running, and leave no trace."
+	description = "You have a job here, but work for the Liberation Force. Wreck the machines the colony depends on without being found out."
 	who_can = "Colonists and NTC jobs outside command, but no Colonial Militia soldiers"
 	show_in_antagpanel = TRUE
 	weight = 8
@@ -189,7 +189,7 @@ GLOBAL_VAR(clf_code_phrase)
 /datum/antagonist/colony/clf/saboteur/New()
 	. = ..()
 	briefing = list(
-		"You were with the Colonial Liberation Force long before you got this job. The police know there is a saboteur, but not that it is you.",
+		"You work for the Colonial Liberation Force. The police know there is a saboteur, but not that it is you.",
 		"Fix a sabotage charge to a power controller, generator, telecomms machine, console or vendor. A minute later the machine is wrecked.",
 		"The encryption key fits any headset and reaches the cell on [RADIO_TOKEN_CLF]. Members recognise each other on sight.",
 	)
@@ -309,7 +309,7 @@ GLOBAL_LIST_INIT(sabotage_targets, typecacheof(list(
 
 /datum/antagonist/colony/clf/veteran
 	name = "CLF Veteran"
-	description = "You fought for the Liberation Force and never stopped. Your name is on every wanted list, but you still have your old gun and your old friends."
+	description = "You fought for the Liberation Force, and the police know your name. You still have your gun, and a way to reach the cell."
 	who_can = "Colonists only"
 	show_in_antagpanel = TRUE
 	weight = 8
@@ -329,8 +329,8 @@ GLOBAL_LIST_INIT(sabotage_targets, typecacheof(list(
 /datum/antagonist/colony/clf/veteran/New()
 	. = ..()
 	briefing = list(
-		"You bled for the Colonial Liberation Force, and the authorities know your name and your face. Stay out of sight, or under a mask.",
-		"The encryption key fits any headset and reaches the cell on [RADIO_TOKEN_CLF]. Your scrap of map leads to its weapons. If there is no cell left, be one.",
+		"You fought for the Colonial Liberation Force, and the police know your name and face. Stay out of sight, or wear a mask.",
+		"The encryption key fits any headset and reaches the cell on [RADIO_TOKEN_CLF]. Your scrap of map leads to its weapons.",
 	)
 
 /datum/antagonist/colony/clf/veteran/can_be_picked(mob/living/carbon/human/candidate)

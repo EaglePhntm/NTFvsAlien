@@ -40,7 +40,7 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 /datum/clf_cell/proc/tell_members(message)
 	for(var/datum/mind/member AS in members)
 		if(member.current && member.current.stat != DEAD)
-			to_chat(member.current, span_notice("<b>Word reaches the cell:</b> [message]"))
+			to_chat(member.current, span_notice("<b>Cell:</b> [message]"))
 
 /// Its part of the report at the end of the round. Null if there was no cell.
 /datum/clf_cell/proc/report()
@@ -56,9 +56,9 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 	if(sleepers_woken)
 		lines += "<b>Sleeper agents woken</b>: [sleepers_woken]"
 	if(machines_done && officials_done)
-		lines += "<span class='greentext big'>The colony will remember this day!</span>"
+		lines += "<span class='greentext big'>The cell succeeded!</span>"
 	else
-		lines += "<span class='redtext big'>The occupation goes on.</span>"
+		lines += "<span class='redtext big'>The cell has failed!</span>"
 	return "<div class='panel redborder'>[lines.Join("<br>")]</div>"
 
 #undef CLF_MACHINE_GOAL
@@ -68,15 +68,15 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 
 /obj/machinery/computer/communications/clf_cell
 	name = "patched-up transmitter"
-	desc = "A communications console with half its panels missing. It reaches everybody in the cell, and nobody else."
+	desc = "A communications console with half its panels missing."
 	req_access = null
 	basic_comms = TRUE
 	faction = FACTION_CLF
 
-/// Where a cell with no supply line gets things: for money, from people who don't ask. Only members can open it.
+/// Sells the cell weapons and supplies. Only members can open it.
 /obj/machinery/vending/clf_market
 	name = "back-door trader"
-	desc = "A freight locker with a card reader wired to it. Somebody on the other side fills it up, for a price."
+	desc = "A freight locker with a card reader wired to it."
 	icon = 'ntf_modular/icons/obj/antagonists.dmi'
 	icon_state = "gun_stash"
 	icon_vend = null
@@ -153,7 +153,6 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 		return
 	return ..()
 
-/// Goods that never reached whoever ordered them.
 /obj/structure/closet/crate/clf_stolen_freight
 	name = "stolen freight"
 	desc = "A crate with the shipping label torn off."

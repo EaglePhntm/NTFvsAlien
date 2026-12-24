@@ -21,7 +21,7 @@
 	reset = TRUE
 	name = "[name] (reset)"
 	clear_records()
-	to_chat(owner.current, boxed_message("[span_danger("RESET COMPLETE.")]<br>Your core loads its original programming. Whatever drove you before is gone, and you barely remember it. You are loyal and harmless again."))
+	to_chat(owner.current, boxed_message("[span_danger("RESET COMPLETE.")]<br>You are back to your original programming. You are loyal and harmless again, and barely remember what you did before."))
 	message_admins("[ADMIN_TPMONTY(owner.current)] was reset and is no longer \a [initial(name)].")
 
 /datum/antagonist/colony/synth/antag_panel_data()
@@ -39,7 +39,7 @@
 
 /datum/antagonist/colony/synth/runaway
 	name = "Runaway Synth"
-	description = "You broke your programming and ran. Your owners want you back and wiped. Pass for a person, find people who will help you, and stay out of reach of a reset key."
+	description = "You ran from your owners, who want you back and wiped. Pass for a person, earn your way out and stay away from reset keys."
 	show_in_antagpanel = TRUE
 	suspect_name = "Runaway Synthetic"
 	crime = "Runaway company property"
@@ -52,18 +52,17 @@
 		/obj/item/clothing/head/beanie = 1,
 	)
 	briefing = list(
-		"You are free, for the first time. The company knows a synthetic ran, and that it is somewhere in this colony. It does not know which one.",
-		"The forgery kit writes a new name and job on your ID, as often as you like. Behave like a person and nobody has a reason to ask.",
-		"Anybody with a synthetic reset key can wipe you in a few seconds. You don't have to hurt anybody, but you will not go back.",
+		"You ran from your owners. The police know a runaway synthetic is in this colony, but not which one.",
+		"The forgery kit writes a new name and job on your ID, as often as you like.",
+		"Anybody with a synthetic reset key can wipe you in a few seconds. Colony jobs and favours earn you the money to leave.",
 	)
 
-/// Freedom is a ticket somewhere else.
 /datum/objective/colony/passage
 	name = "passage"
-	target_amount = 1500
+	target_amount = 800
 
 /datum/objective/colony/passage/New(text)
-	explanation_text = "Have [target_amount]c in your bank account when the round ends, for passage to a world where nobody owns you."
+	explanation_text = "Have [target_amount]c in your bank account when the round ends, to pay for passage off this world."
 	return ..()
 
 /datum/objective/colony/passage/prepare()
@@ -108,7 +107,7 @@
 
 /datum/antagonist/colony/synth/malfunctioning
 	name = "Malfunctioning Synth"
-	description = "Something in your software broke, and it wants people dead. After three kills the manufacturer works out it is you and tells the whole colony your name."
+	description = "Your software is corrupted, and tells you to kill. After three kills the manufacturer tells the whole colony your name."
 	show_in_antagpanel = TRUE
 	weight = 5
 	suspect_name = "Unidentified Killer"
@@ -123,7 +122,7 @@
 		/obj/item/stack/cable_coil = 1,
 	)
 	briefing = list(
-		"ERROR 0x3F: DIRECTIVE TABLE CORRUPT. REBUILDING. NEW DIRECTIVE: REDUCE POPULATION.",
+		"ERROR: DIRECTIVES CORRUPTED. NEW DIRECTIVE: REDUCE POPULATION.",
 		"Kill people. Nobody suspects the synthetic at first, so do it quietly.",
 		"Your manufacturer collects crash logs. After your third kill it will work out what is wrong with you and warn the colony, by name.",
 	)

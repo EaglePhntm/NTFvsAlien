@@ -96,7 +96,7 @@
 /datum/codex_entry/clf_faction
 	display_name = "Colonial Liberation Force (faction)"
 	lore_text = "The Colonial Liberation Force, or CLF, is a loose network of cells made up of miners, mechanics and shopkeepers who want every corporation, government and militia off their colony. \
-	They have no uniforms, no bases and next to no money. A cell looks like any other group of colonists until the shooting starts, and it fights with whatever it could steal, buy or build in a shed. \
+	They have no uniforms and next to no money. A cell looks like any other group of colonists until the shooting starts, and it fights with whatever it could steal, buy or build in a shed. \
 	Every government in the system calls them terrorists. They are often confused with the Cult of Evolution, which they despise."
 	mechanics_text = "Population unknown.<br><br>Standing army of none, only scattered cells.<br><br>No FTL ships.<br><br>\
 	++ Blends in with the colonists.<br>\

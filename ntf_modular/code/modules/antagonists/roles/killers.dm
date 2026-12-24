@@ -2,7 +2,7 @@
 
 /datum/antagonist/colony/serial_killer
 	name = "Serial Killer"
-	description = "You kill for its own sake and sign your work. Leave a calling card on each victim, and don't let anybody see your face."
+	description = "Kill people one at a time and leave a calling card on each body, without being recognised."
 	who_can = "Any colony or NTC job outside command"
 	show_in_antagpanel = TRUE
 	weight = 6
@@ -17,9 +17,9 @@
 		/obj/item/reagent_containers/hypospray/autoinjector/sleeptoxin = 1,
 	)
 	briefing = list(
-		"You have done this before, on other worlds. The police here have read about you, but they are looking for a stranger.",
+		"You have done this before, on other colonies. The police know of you, but not who you are.",
 		"Kill people yourself, one at a time, then press a calling card on the body. Only victims who carry your card count.",
-		"This is a slow hunt, not a rampage: get to know people, get them alone.",
+		"Take your time. Get to know people, and get them alone.",
 	)
 
 /datum/antagonist/colony/serial_killer/can_be_picked(mob/living/carbon/human/candidate)
@@ -77,7 +77,7 @@
 
 /datum/antagonist/colony/kidnapper
 	name = "Kidnapper"
-	description = "Somebody here is worth a lot of money to somebody else. Take them alive, hide them and let the colony know what you want."
+	description = "Take one person alive, hold them at your hideout and make your demands over the radio."
 	show_in_antagpanel = TRUE
 	weight = 8
 	suspect_name = "Unidentified Kidnapper"
@@ -92,9 +92,9 @@
 		/obj/item/clothing/mask/balaclava = 1,
 	)
 	briefing = list(
-		"You make a living out of other people's freedom. Your clients want one particular person held here for a while.",
+		"You were paid to hold one particular person here for a while. If they die, you are given somebody else.",
 		"Lay out your hideout kit somewhere nobody goes. While your victim is alive and tied up next to it, the clock runs.",
-		"The voice changer reaches every civilian radio without giving you away. Use it to make your demands. A dead hostage is worth nothing.",
+		"The voice changer reaches every civilian radio without giving you away. Use it to make your demands.",
 	)
 
 /datum/antagonist/colony/kidnapper/make_objectives()
@@ -115,6 +115,25 @@
 		return
 	watch(victim)
 	explanation_text = "Hold [victim.real_name], the [victim.job.title], tied up and alive at your hideout for 5 minutes."
+
+/datum/objective/colony/hold_hostage/watch(mob/living/carbon/human/person)
+	if(watched)
+		UnregisterSignal(watched, COMSIG_MOB_DEATH)
+	. = ..()
+	if(watched)
+		RegisterSignal(watched, COMSIG_MOB_DEATH, PROC_REF(on_victim_death))
+
+/datum/objective/colony/hold_hostage/proc/on_victim_death(datum/source)
+	SIGNAL_HANDLER
+	addtimer(CALLBACK(src, PROC_REF(replace_victim)), 5 MINUTES, TIMER_UNIQUE|TIMER_OVERRIDE)
+
+/// Picks somebody else if the victim wasn't revived.
+/datum/objective/colony/hold_hostage/proc/replace_victim()
+	if(watched?.stat != DEAD || check_completion())
+		return
+	var/dead_name = watched.real_name
+	watch(null)
+	retarget(dead_name)
 
 /datum/objective/colony/ransom
 	name = "ransom"
@@ -142,7 +161,7 @@
 /// Where a kidnapper keeps people. Counts the time a hostage spends here.
 /obj/structure/hideout
 	name = "blanket and chain"
-	desc = "A dirty blanket on the floor, and a chain with a padlock. Somebody expects company."
+	desc = "A dirty blanket on the floor, and a chain with a padlock."
 	icon = 'ntf_modular/icons/obj/antagonists.dmi'
 	icon_state = "hideout"
 	anchored = TRUE
@@ -196,7 +215,7 @@
 
 /obj/item/ransom_radio
 	name = "voice changer"
-	desc = "A radio handset with a toy voice changer glued to it. Whatever you say into it reaches every civilian radio in a voice that isn't yours."
+	desc = "A radio handset with a toy voice changer glued to it. Use it in your hand to speak on every civilian radio in a distorted voice."
 	icon = 'ntf_modular/icons/obj/antagonists.dmi'
 	icon_state = "voice_changer"
 	w_class = WEIGHT_CLASS_SMALL
@@ -223,7 +242,7 @@
 
 /datum/antagonist/colony/vigilante
 	name = "Vigilante"
-	description = "The police are too slow. Work out who the colony's criminals are and put an end to them yourself, one way or another."
+	description = "Work out who the colony's other antagonists are, and see them dead or in prison."
 	show_in_antagpanel = TRUE
 	weight = 8
 	suspect_name = "Unidentified Vigilante"
@@ -237,9 +256,9 @@
 		/obj/item/synth_reset_key = 1,
 	)
 	briefing = list(
-		"There are criminals in this colony, and you are going to find them. The police want you for that too.",
+		"There are criminals in this colony, and you are going to find them. The police are looking for you too.",
 		"Your case file holds everything the police know about their unknown suspects. Use it on somebody to compare them with it.",
-		"Once you have identified somebody, make sure they end up in a cell or a coffin. The police will only take them with proof, and you can't be the one to explain it.",
+		"Once you have identified somebody, make sure they end up in a cell or a coffin.",
 	)
 
 /// There has to be somebody to hunt, so the roll never makes them the first.

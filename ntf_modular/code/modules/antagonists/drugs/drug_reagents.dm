@@ -4,7 +4,7 @@
  */
 /datum/reagent/street
 	name = "Street Ingredient"
-	description = "Something somebody scraped off a rock."
+	description = "Ground-up plant or mineral."
 	taste_description = "dirt"
 	custom_metabolism = REAGENTS_METABOLISM
 	can_synth = FALSE
@@ -155,7 +155,7 @@
 
 /datum/reagent/street/product/comet
 	name = "Comet"
-	description = "A white-hot street drug. Few people know how to make it, and fewer should take it."
+	description = "A white-hot street drug that is hard to make and dangerous to take."
 	color = "#ffffff"
 	taste_description = "falling, upwards"
 	notes = "Everything at once: speed, strength and no pain at all. Two pills are one too many."

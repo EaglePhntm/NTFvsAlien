@@ -23,7 +23,7 @@ GLOBAL_DATUM(clf_cache, /obj/structure/closet/crate/clf_cache)
 
 /obj/structure/closet/crate/clf_cache
 	name = "old crate"
-	desc = "A battered crate, half buried and covered with a dirty tarp. Somebody painted a star on the inside of the lid."
+	desc = "A battered crate, half buried and covered with a dirty tarp."
 
 /obj/structure/closet/crate/clf_cache/PopulateContents()
 	new /obj/item/weapon/gun/shotgun/pump/bolt(src)
@@ -84,7 +84,7 @@ GLOBAL_DATUM(clf_cache, /obj/structure/closet/crate/clf_cache)
 
 /obj/item/explosive/grenade/pipe_bomb
 	name = "pipe bomb"
-	desc = "A capped length of pipe with a fuse. Weaker than a real grenade, and the fuse burns as long as it feels like."
+	desc = "A capped length of pipe with a fuse. Weaker than a real grenade."
 	icon_state = "grenade_stick"
 	det_time = 4 SECONDS
 	light_impact_range = 2

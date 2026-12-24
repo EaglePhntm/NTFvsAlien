@@ -3,7 +3,7 @@
 
 /datum/antagonist/colony/gun_smuggler
 	name = "Gun Smuggler"
-	description = "You know people who sell guns, and people who want them. Call in your stash with a little radio, buy stock with your own money and get it into the right hands at your own price."
+	description = "Call in a stash of guns with a small radio, buy them with your own money and sell them on at your own price."
 	show_in_antagpanel = TRUE
 	suspect_name = "Unidentified Gun Smuggler"
 	crime = "Arms trafficking"
@@ -18,8 +18,8 @@
 /datum/antagonist/colony/gun_smuggler/New()
 	. = ..()
 	briefing = list(
-		"Guns come in through you. The police found a few, but not where they come from.",
-		"Your small radio isn't one. Use it somewhere quiet to call in your gun stash, and use it again next to the stash to pack it up.",
+		"You bring guns into the colony. The police have found a few, but don't know who sells them.",
+		"Use your shortwave radio somewhere quiet to call in your gun stash, and again next to the stash to pack it up.",
 		"The stash takes money from your bank account, which is on your ID. Your last deal left you [SMUGGLER_SEED_MONEY]c. What you charge your customers is up to you.",
 	)
 

@@ -115,7 +115,7 @@ GLOBAL_LIST_EMPTY(drug_plants)
 
 /obj/item/drug_ingredient/blue_grit
 	name = "lump of blue crust"
-	desc = "It crumbles if you look at it too hard."
+	desc = "A brittle lump of blue mineral."
 	icon_state = "ingredient_blue_grit"
 	ground_reagent = /datum/reagent/street/grit
 

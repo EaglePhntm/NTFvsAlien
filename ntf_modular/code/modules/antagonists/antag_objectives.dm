@@ -23,7 +23,7 @@
 	if(watched)
 		RegisterSignal(watched, COMSIG_QDELETING, PROC_REF(on_target_gone))
 
-/// The target's body is gone, into cryosleep or for worse. Unless that settles it, somebody else has to do.
+/// The target's body is gone, for example into cryosleep. Picks somebody else unless the objective is done.
 /datum/objective/colony/proc/on_target_gone(mob/living/source)
 	SIGNAL_HANDLER
 	var/done = check_completion() // Before letting go: it may want to know whether they are dead.
@@ -39,7 +39,7 @@
 	explanation_text = initial(explanation_text)
 	progress = 0
 	prepare()
-	to_chat(owner.current, span_danger("[gone_name] is gone from the colony. New orders: [explanation_text]"))
+	to_chat(owner.current, span_danger("[gone_name] is out of reach. New objective: [explanation_text]"))
 
 /// Whether this person works for whoever runs things here, and so is worth going after.
 /proc/is_colony_authority(mob/living/carbon/human/person)
@@ -81,7 +81,7 @@
 	. = ..()
 	RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_death))
 
-/// Without anybody in particular to kill, somebody has to do.
+/// Without a target, any suitable kill counts.
 /datum/objective/colony/kill_target/proc/on_death(datum/source, mob/living/carbon/human/dead)
 	SIGNAL_HANDLER
 	if(completed || !ishuman(dead) || !owner?.current || dead == owner.current)

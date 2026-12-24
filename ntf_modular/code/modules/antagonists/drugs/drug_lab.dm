@@ -85,7 +85,7 @@
 
 /obj/item/drug_tool/grinder
 	name = "hand grinder"
-	desc = "A coffee grinder that will never grind coffee again. Put plants in and turn the handle: what comes out runs into the beaker."
+	desc = "A coffee grinder for plants. What it grinds runs into the beaker."
 	icon_state = "grinder"
 
 /obj/item/drug_tool/grinder/attackby(obj/item/I, mob/user, params)
@@ -133,7 +133,7 @@
 
 /obj/item/drug_tool/cooker/still
 	name = "pocket still"
-	desc = "Two flasks and a coil that fold up into a tin. It separates things that belong together, and the other way round."
+	desc = "Two flasks and a coil that fold up into a tin."
 	icon_state = "still"
 	tool_kind = DRUG_TOOL_STILL
 
@@ -177,7 +177,7 @@
 
 /obj/item/drug_tool/pill_press
 	name = "pill press"
-	desc = "A lever, a die and a lot of pressure. Turns whatever is in the beaker into pills. Put a pill box on it and they go straight in."
+	desc = "Turns whatever is in the beaker into pills. Put a pill box on it and they go straight in."
 	icon_state = "pill_press"
 	var/obj/item/storage/pill_bottle/box
 
