@@ -498,7 +498,9 @@
 		walk(src, 0)
 		forceMove(beehome)
 
+/// Never goes idle, there is always a plant to look for
 /mob/living/simple_animal/hostile/bee/AIShouldSleep(list/possible_targets)
+	FindTarget(possible_targets, 1)
 	return FALSE
 
 /mob/living/simple_animal/hostile/bee/proc/move_in(obj/structure/beebox/hive)

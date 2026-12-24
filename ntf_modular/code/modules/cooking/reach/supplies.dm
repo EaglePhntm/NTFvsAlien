@@ -197,6 +197,7 @@
 		/obj/item/food/meat/slab/chicken,
 		/obj/item/reagent_containers/food/snacks/carpmeat,
 		/obj/item/reagent_containers/food/snacks/carpmeat,
+		/obj/item/food/ink_sac,
 	)
 	cost = 5
 
