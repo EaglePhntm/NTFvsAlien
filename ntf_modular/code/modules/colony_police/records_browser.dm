@@ -218,7 +218,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	switch(kind)
 		if("number")
 			value = clean_window_number(value)
-			return isnull(value) ? null : clamp(round(value), 0, 999)
+			return isnull(value) ? null : round(clamp(value, 0, 999))
 		if("name") // reject_bad_name() would also take a list, and not clean what's in it.
 			return istext(value) && passes_ic_filter(value, user) ? reject_bad_name(value, TRUE) : null
 	value = clean_window_text(value, kind == "long" ? RECORDS_MAX_TEXT : RECORDS_MAX_LINE, user)
@@ -370,7 +370,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	var/datum/data/record/security_record = find_security_record(record)
 	if(!security_record || !isliving(user) || isnull(amount) || amount < 1)
 		return FALSE
-	amount = min(round(amount), MAX_FINE)
+	amount = round(min(amount, MAX_FINE)) // Rounding an infinite number breaks it.
 	reason = clean_window_text(reason || "", RECORDS_MAX_REASON, user)
 	if(isnull(reason))
 		return FALSE

@@ -181,7 +181,7 @@
 		INVOKE_ASYNC(src, PROC_REF(add_case), user)
 		return TRUE
 	if(action == "set_case")
-		current_case = clamp(round(clean_window_number(params["case"])), 1, max(length(cases), 1))
+		current_case = round(clamp(clean_window_number(params["case"]) || 1, 1, max(length(cases), 1)))
 		update_appearance(UPDATE_ICON)
 		return TRUE
 
