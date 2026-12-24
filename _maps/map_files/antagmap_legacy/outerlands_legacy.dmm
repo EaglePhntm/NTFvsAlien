@@ -2670,7 +2670,7 @@
 /obj/structure/prop/mainship/railing{
 	dir = 4
 	},
-/obj/machinery/vending/clf_market,
+/obj/machinery/vending/black_market/clf_market,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/requisition)
 "pB" = (

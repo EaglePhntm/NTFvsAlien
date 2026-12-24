@@ -50,7 +50,7 @@
 	icon_state = "walkietalkie"
 	w_class = WEIGHT_CLASS_SMALL
 	/// The stash it called in.
-	var/obj/machinery/vending/gun_stash/stash
+	var/obj/machinery/vending/black_market/gun_stash/stash
 	/// How much was left of each thing when the stash was packed up.
 	var/list/leftover_stock
 
@@ -76,7 +76,7 @@
 			balloon_alert(user, "stash is in [get_area_name(stash, TRUE)]")
 			return
 		balloon_alert(user, "packing up...")
-		if(do_after(user, 4 SECONDS, NONE, stash, BUSY_ICON_BUILD) && stash)
+		if(do_after(user, 4 SECONDS, NONE, stash, BUSY_ICON_BUILD) && stash && user.is_holding(src))
 			stash.pack_up()
 		return
 	var/turf/spot = get_step(user, user.dir)
@@ -84,7 +84,7 @@
 		balloon_alert(user, "no room in front!")
 		return
 	balloon_alert(user, "calling it in...")
-	if(!do_after(user, 6 SECONDS, NONE, spot, BUSY_ICON_BUILD) || stash || !is_stash_turf(spot))
+	if(!do_after(user, 6 SECONDS, NONE, spot, BUSY_ICON_BUILD) || stash || !user.is_holding(src) || !is_stash_turf(spot))
 		return
 	stash = new(spot)
 	stash.remote = src
@@ -102,8 +102,8 @@
 			return FALSE
 	return TRUE
 
-/// The smuggler's stock: old militia guns, and a few military ones at a price.
-/obj/machinery/vending/gun_stash
+/// A shop for people the rest of the colony shouldn't know about. Nobody else can open it, pay at it or take it apart.
+/obj/machinery/vending/black_market
 	name = "suspicious crate"
 	desc = "A freight crate with no markings. There is a card reader hidden under the lid."
 	icon = 'ntf_modular/icons/obj/antagonists.dmi'
@@ -115,9 +115,34 @@
 	use_power = NO_POWER_USE
 	hacking_safety = TRUE
 	shut_up = TRUE
+	isshared = TRUE
+
+/// It has its own battery.
+/obj/machinery/vending/black_market/powered(chan)
+	return TRUE
+
+/obj/machinery/vending/black_market/proc/is_customer(mob/user)
+	return FALSE
+
+/obj/machinery/vending/black_market/attack_hand(mob/living/user)
+	if(!is_customer(user))
+		to_chat(user, span_notice("It is locked, and there is no obvious way in."))
+		return
+	return ..()
+
+/obj/machinery/vending/black_market/ui_status(mob/user, datum/ui_state/state)
+	return is_customer(user) ? ..() : UI_CLOSE
+
+/obj/machinery/vending/black_market/attackby(obj/item/I, mob/user, params)
+	if(isscrewdriver(I) || ((istype(I, /obj/item/card) || istype(I, /obj/item/spacecash)) && !is_customer(user)))
+		balloon_alert(user, "sealed shut!")
+		return TRUE
+	return ..()
+
+/// The smuggler's stock: old militia guns, and a few military ones at a price.
+/obj/machinery/vending/black_market/gun_stash
 	resistance_flags = XENO_DAMAGEABLE
 	max_integrity = 200
-	isshared = TRUE
 	/// The radio that called it in.
 	var/obj/item/stash_radio/remote
 	products = list(
@@ -189,33 +214,23 @@
 		/obj/item/ammo_magazine/rifle/m41a = 150,
 	)
 
-/obj/machinery/vending/gun_stash/Destroy()
+/obj/machinery/vending/black_market/gun_stash/Destroy()
 	if(remote)
 		remote.stash = null
 		remote = null
 	return ..()
 
-/// It has its own battery.
-/obj/machinery/vending/gun_stash/powered(chan)
-	return TRUE
-
-/obj/machinery/vending/gun_stash/attack_hand(mob/living/user)
-	if(!is_smuggler(user))
-		to_chat(user, span_notice("It is locked, and there is no obvious way in."))
-		return
-	return ..()
-
-/obj/machinery/vending/gun_stash/proc/is_smuggler(mob/user)
+/obj/machinery/vending/black_market/gun_stash/is_customer(mob/user)
 	return !!user.mind?.has_antag_datum(/datum/antagonist/colony/gun_smuggler)
 
-/obj/machinery/vending/gun_stash/release_item(datum/vending_product/product, mob/user)
+/obj/machinery/vending/black_market/gun_stash/release_item(datum/vending_product/product, mob/user)
 	. = ..()
 	if(isgun(.))
 		var/obj/item/weapon/gun/gun = .
 		gun.AddComponent(/datum/component/smuggled_gun, user?.mind)
 
 /// Takes the crate away. It comes back with what was left in it.
-/obj/machinery/vending/gun_stash/proc/pack_up()
+/obj/machinery/vending/black_market/gun_stash/proc/pack_up()
 	playsound(src, 'sound/effects/thud.ogg', 30, TRUE)
 	visible_message(span_notice("[src] is hauled off."))
 	remote?.leftover_stock = list()

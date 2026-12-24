@@ -218,7 +218,7 @@
 	if(!size || !container?.reagents.total_volume || user.incapacitated() || !user.Adjacent(src))
 		return
 	var/label = tgui_input_text(user, "What do you call them?", "Pill press", "pill", MAX_NAME_LEN) || "pill"
-	if(!container?.reagents.total_volume || user.incapacitated() || !user.Adjacent(src))
+	if(!container?.reagents.total_volume || user.incapacitated() || !user.Adjacent(src) || is_typed_text_refused(user, label))
 		return
 	var/amount = clamp(CEILING(container.reagents.total_volume / size, 1), 1, MAX_PILLS_PER_RUN)
 	playsound(src, 'sound/machines/click.ogg', 25, TRUE)

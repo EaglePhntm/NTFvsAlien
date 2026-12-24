@@ -144,7 +144,7 @@
 		balloon_alert(user, "already ticking!")
 		return
 	var/seconds = tgui_input_number(user, "Seconds until it strikes", "Kitchen timer", 60, 300, 10)
-	if(!seconds || armed || QDELETED(src) || !user.is_holding(src))
+	if(!seconds || armed || QDELETED(src) || !user.is_holding(src) || user.incapacitated())
 		return
 	armed = TRUE
 	desc = "It is ticking."

@@ -250,7 +250,7 @@ GLOBAL_LIST_INIT(sabotage_targets, typecacheof(list(
 		balloon_alert(user, "already rigged!")
 		return
 	balloon_alert(user, "planting...")
-	if(!do_after(user, 6 SECONDS, NONE, machine, BUSY_ICON_HOSTILE) || machine.GetComponent(/datum/component/sabotaged))
+	if(!do_after(user, 6 SECONDS, NONE, machine, BUSY_ICON_HOSTILE) || !user.is_holding(src) || machine.GetComponent(/datum/component/sabotaged))
 		return
 	balloon_alert(user, "planted, [fuse / 10] seconds")
 	log_combat(user, machine, "planted a sabotage charge on")

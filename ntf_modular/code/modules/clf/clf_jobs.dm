@@ -60,6 +60,8 @@ You have a forged colony ID and look like anybody else. Keep it that way until i
 Your headset has a private channel, <b>[RADIO_TOKEN_CLF]</b>. You recognise other members when you look at them. A crate of weapons is hidden outside, and your scrap of map leads to it.
 <b>What the cell wants done:</b> [GLOB.clf_cell.goals_text()]
 Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolution, the xenomorphs or the militia."}
+	if(length(GLOB.latejoinclfcell) && length(GLOB.outerlands_exits))
+		. += "\nYour base is out in the outerlands. The trail markers on your map lead to the colony, and walking off the edge of the colony takes you back."
 
 /datum/job/clf/standard
 	title = "CLF Fighter"

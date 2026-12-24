@@ -60,7 +60,7 @@
 	if(body.get_killer() != user || (body.mind && (body.mind in goal?.victims)))
 		balloon_alert(user, "not your work!")
 		return TRUE
-	if(!do_after(user, 3 SECONDS, NONE, body, BUSY_ICON_HOSTILE))
+	if(!do_after(user, 3 SECONDS, NONE, body, BUSY_ICON_HOSTILE) || !user.is_holding(src) || (body.mind && (body.mind in goal?.victims)))
 		return TRUE
 	if(body.mind)
 		goal?.victims += body.mind
@@ -152,7 +152,7 @@
 	if(!isopenturf(here) || (locate(/obj/structure/hideout) in here))
 		balloon_alert(user, "no room!")
 		return
-	if(!do_after(user, 4 SECONDS, NONE, here, BUSY_ICON_BUILD))
+	if(!do_after(user, 4 SECONDS, NONE, here, BUSY_ICON_BUILD) || !user.is_holding(src) || (locate(/obj/structure/hideout) in here))
 		return
 	var/obj/structure/hideout/hideout = new(here)
 	hideout.keeper = WEAKREF(user.mind)
@@ -181,7 +181,7 @@
 	. = ..()
 	if(.)
 		return
-	if(!do_after(user, 4 SECONDS, NONE, src, BUSY_ICON_GENERIC))
+	if(!do_after(user, 4 SECONDS, NONE, src, BUSY_ICON_GENERIC) || QDELETED(src))
 		return
 	var/obj/item/hideout_kit/kit = new(get_turf(src))
 	user.put_in_hands(kit)
@@ -228,6 +228,9 @@
 		return
 	var/message = tgui_input_text(user, "What do you say?", "Voice changer", max_length = 200)
 	if(!message || QDELETED(src) || !user.is_holding(src) || user.incapacitated() || !COOLDOWN_FINISHED(src, next_message))
+		return
+	var/mob/living/speaker = user
+	if(!istype(speaker) || !speaker.can_speak_basic(message) || is_typed_text_refused(user, message))
 		return
 	COOLDOWN_START(src, next_message, 30 SECONDS)
 	broadcast_anonymously(message, "Distorted Voice")
@@ -336,7 +339,7 @@
 		balloon_alert(user, "swab still drying!")
 		return TRUE
 	user.visible_message(span_notice("[user] dabs at [person]'s sleeve with a swab."), span_notice("You take a swab from [person]'s sleeve..."))
-	if(!do_after(user, 5 SECONDS, NONE, person, BUSY_ICON_GENERIC))
+	if(!do_after(user, 5 SECONDS, NONE, person, BUSY_ICON_GENERIC) || !user.is_holding(src) || !COOLDOWN_FINISHED(src, next_swab))
 		return TRUE
 	COOLDOWN_START(src, next_swab, 45 SECONDS)
 	for(var/datum/antagonist/colony/antag AS in open_cases())

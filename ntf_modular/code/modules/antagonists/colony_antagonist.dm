@@ -56,6 +56,23 @@
 	var/datum/preferences/prefs = player?.prefs || GLOB.preferences_datums[player_ckey]
 	return prefs && (role_name in prefs.antag_roles)
 
+/// The roles in a saved list that exist, each once.
+/proc/sanitize_antag_roles(list/saved_roles)
+	. = list()
+	if(!islist(saved_roles))
+		return
+	for(var/role_name in get_colony_roles())
+		if(role_name in saved_roles)
+			. += role_name
+
+/// Whether the word filter refuses something a player typed for others to read. Tells them if so.
+/proc/is_typed_text_refused(mob/user, text)
+	text = html_decode(text)
+	if((CAN_BYPASS_FILTER(user) || !is_ic_filtered(text)) && !NON_ASCII_CHECK(text))
+		return FALSE
+	to_chat(user, span_warning("You can't write that. Please reword it."))
+	return TRUE
+
 /datum/antagonist/colony/on_gain()
 	make_objectives()
 	. = ..()

@@ -92,9 +92,11 @@
 	if(!new_name)
 		return
 	var/new_job = tgui_input_text(user, "The job on the card", "Forgery kit", card.assignment, MAX_NAME_LEN)
-	if(!new_job || QDELETED(card) || !user.Adjacent(card) || !user.is_holding(src))
+	if(!new_job || QDELETED(card) || !user.Adjacent(card) || !user.is_holding(src) || user.incapacitated())
 		return
-	if(!do_after(user, 5 SECONDS, NONE, card, BUSY_ICON_GENERIC))
+	if(is_typed_text_refused(user, "[new_name] [new_job]"))
+		return
+	if(!do_after(user, 5 SECONDS, NONE, card, BUSY_ICON_GENERIC) || QDELETED(card) || !user.is_holding(src))
 		return
 	card.registered_name = new_name
 	card.assignment = new_job

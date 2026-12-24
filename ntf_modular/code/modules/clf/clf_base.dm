@@ -69,25 +69,15 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 /obj/machinery/computer/communications/clf_cell
 	name = "patched-up transmitter"
 	desc = "A communications console with half its panels missing."
-	req_access = null
+	req_access = list(ACCESS_CLF)
 	basic_comms = TRUE
 	faction = FACTION_CLF
 
 /// Sells the cell weapons and supplies. Only members can open it.
-/obj/machinery/vending/clf_market
+/obj/machinery/vending/black_market/clf_market
 	name = "back-door trader"
 	desc = "A freight locker with a card reader wired to it."
-	icon = 'ntf_modular/icons/obj/antagonists.dmi'
-	icon_state = "gun_stash"
-	icon_vend = null
-	icon_deny = null
-	density = TRUE
-	anchored = TRUE
 	wrenchable = FALSE
-	use_power = NO_POWER_USE
-	hacking_safety = TRUE
-	shut_up = TRUE
-	isshared = TRUE
 	products = list(
 		"Weapons" = list(
 			/obj/item/weapon/gun/pistol/holdout = 4,
@@ -143,15 +133,8 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 		/obj/item/encryptionkey/clf = 40,
 	)
 
-/// It has its own battery.
-/obj/machinery/vending/clf_market/powered(chan)
-	return TRUE
-
-/obj/machinery/vending/clf_market/attack_hand(mob/living/user)
-	if(!HAS_TRAIT(user, TRAIT_CLF))
-		to_chat(user, span_notice("It is locked, and there is no obvious way in."))
-		return
-	return ..()
+/obj/machinery/vending/black_market/clf_market/is_customer(mob/user)
+	return HAS_TRAIT(user, TRAIT_CLF)
 
 /obj/structure/closet/crate/clf_stolen_freight
 	name = "stolen freight"
