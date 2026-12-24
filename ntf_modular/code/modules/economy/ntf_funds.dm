@@ -186,6 +186,7 @@
 		set_department_head_role(roles, "/datum/job/terragov/command/staffofficer", COMMAND_DEPARTMENT)
 		set_department_head_role(roles, "/datum/job/som/command/staffofficer", COMMAND_DEPARTMENT)
 		set_department_head_role(roles, "/datum/job/icc/department_head", COMMAND_DEPARTMENT)
+		set_department_head_role(roles, "/datum/job/icc/security/marshal", "Security")
 		set_department_head_role(roles, "/datum/job/clf/messiah", COMMAND_DEPARTMENT)
 		set_department_head_role(roles, "/datum/job/clf/mo", "Medical")
 		set_department_head_role(roles, "/datum/job/som/command/chiefmp", "Security")

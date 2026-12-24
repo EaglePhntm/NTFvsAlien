@@ -48,15 +48,15 @@
 
 /obj/item/weapon/gun/energy/taser
 	name = "taser gun"
-	desc = "An advanced stun device capable of firing balls of ionized electricity. Used to aid nonlethal takedowns.."
+	desc = "Fires a pair of prongs on wires. Hold down fire while they're stuck in someone to wear them out with an electric shock. Alt-click it to pull the prongs back."
 	icon_state = "taser"
 	worn_icon_state = "taser"
 	muzzle_flash = null //TO DO.
 	fire_sound = 'sound/weapons/guns/fire/taser.ogg'
-	ammo_datum_type = /datum/ammo/energy/taser
+	ammo_datum_type = /datum/ammo/energy/taser_prongs
 	default_ammo_type = /obj/item/cell/lasgun/taser
 	allowed_ammo_types = list(/obj/item/cell/lasgun/taser)
-	rounds_per_shot = 250
+	rounds_per_shot = 50
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_ALLOW_SYNTHETIC|GUN_NO_PITCH_SHIFT_NEAR_EMPTY|GUN_AMMO_COUNT_BY_SHOTS_REMAINING
 	gun_skill_category = SKILL_PISTOLS
 	movement_acc_penalty_mult = 0

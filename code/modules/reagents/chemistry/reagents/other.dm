@@ -12,7 +12,8 @@
 	var/list/L = list()
 	if(data["blood_DNA"])
 		L = list(data["blood_DNA"] = data["blood_type"])
-	T.add_blood(L , color)
+	T.add_blood(color)
+	T.add_blood_DNA(L)
 
 /datum/reagent/blood/synth_blood
 	name = "Synthetic Blood"

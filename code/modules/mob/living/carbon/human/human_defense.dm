@@ -347,6 +347,7 @@ Contains most of the procs that are called when a mob is attacked by something
 		if(b_color)
 			blood_color = b_color
 		bloody_hands = amount
+		add_blood_DNA(source.get_blood_dna())
 
 	update_inv_gloves()		//updates on-mob overlays for bloody hands and/or bloody gloves
 

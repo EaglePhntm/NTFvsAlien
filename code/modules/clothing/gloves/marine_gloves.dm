@@ -26,6 +26,7 @@
 	name = "fingerless operative combat gloves"
 	desc = "Standard issue marine tactical gloves but fingerless! It reads: 'knit by Marine Widows Association'."
 	icon_state = "gloves_marine_fingerless"
+	transfer_prints = TRUE
 	worn_icon_state = "fingerless"
 
 /obj/item/clothing/gloves/marine/hyperscale

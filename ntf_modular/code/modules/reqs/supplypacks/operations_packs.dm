@@ -79,3 +79,16 @@
 	name = "ID job title change documents."
 	contains = list(/obj/item/paper/jobnamer)
 	cost = 5
+
+/datum/supply_packs/operations/police
+	name = "police equipment"
+	contains = list(
+		/obj/item/weapon/gun/energy/taser,
+		/obj/item/weapon/gun/energy/taser,
+		/obj/item/cell/lasgun/taser,
+		/obj/item/cell/lasgun/taser,
+		/obj/item/storage/box/forensics,
+		/obj/item/wanted_tablet,
+		/obj/item/tool/taperoll/police,
+	)
+	cost = 100

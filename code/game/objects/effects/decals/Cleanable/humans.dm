@@ -73,6 +73,7 @@
 		var/obj/item/clothing/shoes/S = perp.shoes
 		if(istype(S))
 			S.add_blood(basecolor)
+			S.add_blood_DNA(forensics?.blood)
 			S.track_blood = max(amount,S.track_blood)
 
 	else if (hasfeet)//Or feet
@@ -105,6 +106,7 @@
 	to_chat(H, span_notice("You get some of \the [src] on your hands."))
 
 	H.add_blood(basecolor)
+	H.add_blood_DNA(forensics?.blood)
 	H.bloody_hands += taken
 	H.update_inv_gloves()
 

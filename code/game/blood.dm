@@ -4,7 +4,9 @@
 /atom/proc/add_mob_blood(mob/living/M)
 	var/b_color = M.get_blood_color()
 
-	return add_blood(b_color)
+	. = add_blood(b_color)
+	if(.)
+		add_blood_DNA(M.get_blood_dna())
 
 
 

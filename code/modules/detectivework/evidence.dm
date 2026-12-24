@@ -9,93 +9,85 @@
 	w_class = WEIGHT_CLASS_SMALL
 	var/obj/item/stored_item = null
 
-/obj/item/evidencebag/MouseDrop(obj/item/I as obj)
-	if (!ishuman(usr))
+/obj/item/evidencebag/MouseDrop(obj/item/evidence)
+	if(!ishuman(usr) || !usr.is_holding(src) || usr.incapacitated())
 		return
+	bag_evidence(evidence, usr)
 
-	var/mob/living/carbon/human/user = usr
+/// Clicking something with the bag puts it inside. Doesn't leave any fingerprints on it.
+/obj/item/evidencebag/preattack(atom/target, mob/user, params)
+	if(!isitem(target) || istype(target, /obj/item/storage) || istype(target, /obj/item/evidencebag))
+		return ..()
+	bag_evidence(target, user)
+	return TRUE
 
-	if (!(user.l_hand == src || user.r_hand == src))
-		return //bag must be in your hands to use
-
-	if (isturf(I.loc))
-		if (!user.Adjacent(I))
-			return
-	else
-		//If it isn't on the floor. Do some checks to see if it's in our hands or a box. Otherwise give up.
-		if(I.item_flags & IN_STORAGE) //in a container.
-			var/sdepth = I.storage_datum.storage_depth(user)
-			if (sdepth == -1 || sdepth > 1)
-				return	//too deeply nested to access
-
-			var/obj/item/storage/U = I.loc
-			user.client.screen -= I
-			U.contents.Remove(I)
-		else if(user.l_hand == I)					//in a hand
-			user.drop_l_hand()
-		else if(user.r_hand == I)					//in a hand
-			user.drop_r_hand()
-		else
-			return
-
-	if(!istype(I) || I.anchored)
-		return
-
-	if(istype(I, /obj/item/evidencebag))
+/// Puts something in the bag, off the floor, out of someone's hands or out of storage.
+/obj/item/evidencebag/proc/bag_evidence(obj/item/evidence, mob/living/user)
+	if(!istype(evidence) || evidence == src || evidence.anchored)
+		return FALSE
+	if(istype(evidence, /obj/item/evidencebag))
 		to_chat(user, span_notice("You find putting an evidence bag in another evidence bag to be slightly absurd."))
-		return
-
-	if(I.w_class > 3)
-		to_chat(user, span_notice("[I] won't fit in [src]."))
-		return
-
-	if(length(contents))
+		return FALSE
+	if(stored_item)
 		to_chat(user, span_notice("[src] already has something inside it."))
-		return
+		return FALSE
+	if(evidence.w_class > WEIGHT_CLASS_NORMAL || length(evidence.contents) && istype(evidence, /obj/item/storage))
+		to_chat(user, span_notice("[evidence] won't fit in [src]."))
+		return FALSE
+	if(evidence.item_flags & IN_STORAGE)
+		if(!evidence.Adjacent(user) || !evidence.loc.storage_datum?.remove_from_storage(evidence, get_turf(user), user))
+			return FALSE
+	else if(evidence.loc == user)
+		if(!user.temporarilyRemoveItemFromInventory(evidence))
+			return FALSE
+	else if(!isturf(evidence.loc) || !user.Adjacent(evidence))
+		return FALSE
 
-	user.visible_message("[user] puts [I] into [src]", "You put [I] inside [src].",\
-	"You hear a rustle as someone puts something into a plastic bag.")
-
+	user.visible_message(span_notice("[user] puts [evidence] into [src]."), span_notice("You put [evidence] inside [src]."), "You hear a rustle as someone puts something into a plastic bag.")
+	stored_item = evidence
+	evidence.forceMove(src)
+	w_class = max(evidence.w_class, WEIGHT_CLASS_SMALL)
 	icon_state = "evidence"
+	desc = "An evidence bag containing [evidence]."
+	update_appearance(UPDATE_OVERLAYS)
+	return TRUE
 
-	var/xx = I.pixel_x	//save the offset of the item
-	var/yy = I.pixel_y
-	I.pixel_x = 0		//then remove it so it'll stay within the evidence bag
-	I.pixel_y = 0
-	var/image/img = image("icon"=I, "layer"=FLOAT_LAYER)	//take a snapshot. (necessary to stop the underlays appearing under our inventory-HUD slots ~Carn
-	I.pixel_x = xx		//and then return it
-	I.pixel_y = yy
-	overlays += img
-	overlays += "evidence"	//should look nicer for transparent stuff. not really that important, but hey.
+/obj/item/evidencebag/update_overlays()
+	. = ..()
+	if(!stored_item)
+		return
+	var/mutable_appearance/contents_overlay = new(stored_item)
+	contents_overlay.pixel_x = 0
+	contents_overlay.pixel_y = 0
+	contents_overlay.layer = FLOAT_LAYER
+	contents_overlay.plane = FLOAT_PLANE
+	. += contents_overlay
+	. += "evidence"
 
-	desc = "An evidence bag containing [I]."
-	I.loc = src
-	stored_item = I
-	w_class = I.w_class
+/// Keeps the bag from looking full after its contents left some other way.
+/obj/item/evidencebag/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(gone != stored_item)
+		return
+	stored_item = null
+	w_class = initial(w_class)
+	icon_state = initial(icon_state)
+	desc = initial(desc)
+	update_appearance(UPDATE_OVERLAYS)
 
-
-
-/obj/item/evidencebag/attack_self(mob/user as mob)
-	if(length(contents))
-		var/obj/item/I = contents[1]
-		user.visible_message("[user] takes [I] out of [src]", "You take [I] out of [src].",\
-		"You hear someone rustle around in a plastic bag, and remove something.")
-		overlays.Cut()	//remove the overlays
-
-		user.put_in_hands(I)
-		stored_item = null
-
-		w_class = initial(w_class)
-		icon_state = "evidenceobj"
-		desc = "An empty evidence bag."
-	else
-		to_chat(user, "[src] is empty.")
-		icon_state = "evidenceobj"
-
+/obj/item/evidencebag/attack_self(mob/user)
+	. = ..()
+	if(!stored_item)
+		to_chat(user, span_notice("[src] is empty."))
+		return
+	var/obj/item/evidence = stored_item
+	user.visible_message(span_notice("[user] takes [evidence] out of [src]."), span_notice("You take [evidence] out of [src]."), "You hear someone rustle around in a plastic bag, and remove something.")
+	user.put_in_hands(evidence)
 
 /obj/item/evidencebag/examine(mob/user)
 	. = ..()
-	. += stored_item?.examine(user)
+	if(stored_item)
+		. += stored_item.examine(user)
 
 /obj/item/storage/box/evidence
 	name = "evidence bag box"

@@ -792,6 +792,11 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/vending/nanoammo, (-26))
 		/obj/item/clothing/under/marine/mp = 2,
 		/obj/item/tool/taperoll/police = 2,
 		/obj/item/clothing/suit/armor/patrol = 2,
+		/obj/item/weapon/gun/energy/taser = 2,
+		/obj/item/storage/box/forensics = 2,
+		/obj/item/detective_scanner = 2,
+		/obj/item/clothing/gloves/latex = 4,
+		/obj/item/wanted_tablet = 3,
 		/obj/item/cell/lasgun/taser = 2,
 		/obj/item/reagent_containers/hypospray/autoinjector/combat = 8,
 	)
