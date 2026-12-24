@@ -26,9 +26,10 @@
 
 // ---- Potholes ----
 
+/proc/is_road_turf(turf/checked)
+	return istype(checked, /turf/open/urban/street) || istype(checked, /turf/open/floor/plating/ground/desertdam/asphalt)
+
 /proc/can_have_pothole(turf/candidate)
-	if(!istype(candidate, /turf/open/urban/street) && !istype(candidate, /turf/open/floor/plating/ground/desertdam/asphalt))
-		return FALSE
 	if((locate(/mob/living) in candidate) || (locate(/obj/structure) in candidate))
 		return FALSE
 	return can_open_mine(get_mine_turf(candidate))
@@ -36,8 +37,8 @@
 /// A hole in the road. Anyone who runs over it falls into the mine. Fill it with a shovel.
 /obj/structure/pothole
 	name = "pothole"
-	desc = "The road has caved in here, and it's a long way down. Walk, don't run. It can be filled in with a shovel."
-	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
+	desc = "The road has caved in here. Walk, don't run. It can be filled in with a shovel."
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "pothole"
 	anchored = TRUE
 	density = FALSE
@@ -48,6 +49,9 @@
 
 /obj/structure/pothole/Initialize(mapload)
 	. = ..()
+	if(!is_road_turf(loc))
+		name = "sinkhole"
+		desc = "The ground has caved in here. Walk, don't run. It can be filled in with a shovel."
 	SScolony_jobs.potholes += src
 	var/turf/below = get_mine_turf(loc)
 	if(can_open_mine(below))
@@ -56,6 +60,8 @@
 	var/static/list/connections = list(COMSIG_ATOM_ENTERED = PROC_REF(on_entered))
 	AddElement(/datum/element/connect_loc, connections)
 	mark_colony_job(src, "locator")
+	report_colony_job(src, "a [name]")
+	addtimer(CALLBACK(SScolony_jobs, TYPE_PROC_REF(/datum/controller/subsystem/colony_jobs, send_drone), src), 2 SECONDS)
 
 /obj/structure/pothole/Destroy()
 	SScolony_jobs.potholes -= src
@@ -74,7 +80,7 @@
 /obj/structure/pothole/proc/drop_mob(mob/living/faller)
 	if(QDELETED(src) || QDELETED(faller) || faller.loc != loc)
 		return
-	faller.visible_message(span_danger("[faller] falls into [src]!"), span_userdanger("The road gives way and you fall into the dark!"))
+	faller.visible_message(span_danger("[faller] falls into [src]!"), span_userdanger("The ground gives way and you fall into the dark!"))
 	faller.forceMove(rubble.loc)
 	faller.Paralyze(3 SECONDS)
 	faller.apply_damage(15, BRUTE, blocked = 0, updating_health = TRUE)
@@ -91,14 +97,14 @@
 	if(!do_after(user, repair_time(user, 8 SECONDS), NONE, src, BUSY_ICON_BUILD) || QDELETED(src))
 		return TRUE
 	user.visible_message(span_notice("[user] fills in [src]."))
-	pay_repair(user, POTHOLE_PAY, "filling in a pothole")
+	pay_repair(user, POTHOLE_PAY, "filling in a [name]")
 	qdel(src)
 	return TRUE
 
 /obj/structure/pothole_rubble
 	name = "collapsed road"
 	desc = "A slope of broken asphalt under a hole in the ceiling. You could climb out."
-	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "rubble"
 	anchored = TRUE
 	density = FALSE
@@ -125,10 +131,8 @@
 	user.forceMove(exit)
 	user.visible_message(span_notice("[user] climbs out of [hole]."))
 
-/obj/structure/pothole_rubble/attack_hand(mob/living/user)
-	. = ..()
-	if(!.)
-		climb_out(user)
+/obj/structure/pothole_rubble/interact(mob/living/user)
+	climb_out(user)
 
 /obj/structure/pothole_rubble/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount, damage_type, armor_type, effects, armor_penetration, isrightclick)
 	climb_out(xeno_attacker)
@@ -147,6 +151,10 @@
 	var/fix_tool
 	var/obj/item/stack/fix_material
 	var/material_needed = 0
+	/// What to call that much of it.
+	var/material_name
+	/// Whether Colony Works sends a drone to wait here.
+	var/sends_drone = TRUE
 	var/pay = FAULT_PAY
 	var/repair_name = "a repair"
 
@@ -154,9 +162,12 @@
 	. = ..()
 	if(z == SScolony_jobs.mine_z)
 		SScolony_jobs.mine_faults += src
-		return
-	SScolony_jobs.faults += src
+	else
+		SScolony_jobs.faults += src
 	mark_colony_job(src, "engi")
+	report_colony_job(src, "a [name]")
+	if(sends_drone)
+		addtimer(CALLBACK(SScolony_jobs, TYPE_PROC_REF(/datum/controller/subsystem/colony_jobs, send_drone), src), 2 SECONDS)
 
 /obj/structure/maintenance_fault/Destroy()
 	SScolony_jobs.faults -= src
@@ -202,6 +213,7 @@
 	icon_state = "electricity"
 	fix_material = /obj/item/stack/cable_coil
 	material_needed = 5
+	material_name = "lengths of cable"
 	repair_name = "replacing frayed wiring"
 
 /obj/structure/maintenance_fault/apc
@@ -290,6 +302,8 @@
 	var/obj/machinery/light/chosen = pick(candidates)
 	chosen.broken(TRUE)
 	broken_lights += chosen
+	mark_colony_job(chosen, "engi")
+	report_colony_job(chosen, "a broken light")
 
 /obj/machinery/light/Destroy()
 	SScolony_jobs?.broken_lights -= src
@@ -299,6 +313,7 @@
 	. = ..()
 	if(status == LIGHT_OK && (src in SScolony_jobs.broken_lights))
 		SScolony_jobs.broken_lights -= src
+		SSminimaps.remove_marker(src)
 		pay_repair(user, LIGHT_PAY, "replacing a broken light")
 
 #undef POTHOLE_PAY

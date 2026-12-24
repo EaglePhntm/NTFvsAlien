@@ -126,21 +126,28 @@
 	ledger["last_delta"] = applied
 	ledger["notes"] = list()
 
-	// The departments' baseline goes through Command, which passes it on in process_department_auto_transfers().
-	var/command_transfer = operational_cycle_transfer(faction)
-	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
-	var/paid_command = 0
-	if(command_fund && command_transfer > 0 && budget.money > 0)
-		paid_command = min(command_transfer, budget.money)
-		if(!transfer_between_accounts(budget, command_fund, paid_command, "Scheduled operational transfer to [COMMAND_DEPARTMENT] department fund", "LIAISON"))
-			paid_command = 0
-
+	var/paid_command = send_operational_transfer(faction)
 	announce_operational_budget_change(faction, "Operational budget review: gains [gains]c, spending [spends]c (recloning [reclones]c); budget [applied >= 0 ? "+" : ""][applied] to [round(budget.money, 0.01)]c. Sent [paid_command]c to [COMMAND_DEPARTMENT] for itself and the departments.")
 	return TRUE
 
-/// What the budget sends Command each cycle: the liaison's transfer plus the departments' baseline funding.
+/// Sends Command its transfer for the cycle and returns the amount. Command passes the departments' part on.
+/proc/send_operational_transfer(faction)
+	var/datum/money_account/budget = get_operational_budget(faction)
+	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
+	var/amount = min(operational_cycle_transfer(faction), budget?.money)
+	if(!command_fund || amount <= 0)
+		return 0
+	return transfer_between_accounts(budget, command_fund, amount, "Scheduled operational transfer to [COMMAND_DEPARTMENT] department fund", "LIAISON") ? amount : 0
+
+/// The wage bill the budget covers each cycle, or 0 if the liaison has switched that off.
+/proc/budget_payroll_cover(faction)
+	if(!auto_pay_enabled(GLOB.budget_auto_pay, faction) || !wages_enabled_for_faction(faction))
+		return 0
+	return faction_staffed_wage_cycle_total(faction)
+
+/// What the budget sends Command each cycle: the wage bill, the liaison's transfer and the departments' baseline funding.
 /proc/operational_cycle_transfer(faction)
-	return max(0, round((GLOB.operational_command_transfers[faction] || 0) + OPERATIONAL_DEPARTMENT_PAYOUT * (length(GLOB.department_names) - 1), 0.01))
+	return max(0, round(budget_payroll_cover(faction) + (GLOB.operational_command_transfers[faction] || 0) + OPERATIONAL_DEPARTMENT_PAYOUT * (length(GLOB.department_names) - 1), 0.01))
 
 /proc/set_operational_command_transfer(faction, amount, actor)
 	if(!(faction in GLOB.operational_budgets))
@@ -189,10 +196,11 @@
 	var/review_delta = round((gains - spends) * OPERATIONAL_PROFIT_SHARE - reclones * OPERATIONAL_RECLONE_WEIGHT, 0.01)
 	var/baseline_out = round(OPERATIONAL_DEPARTMENT_PAYOUT * (length(GLOB.department_names) - 1), 0.01)
 	var/command_transfer = round(GLOB.operational_command_transfers[faction] || 0, 0.01)
-	var/net = round(review_delta - baseline_out - command_transfer, 0.01)
+	var/payroll_cover = budget_payroll_cover(faction)
+	var/net = round(review_delta - baseline_out - command_transfer - payroll_cover, 0.01)
 
 	var/text = "<div class='bank-muted'>Cycle projection (estimate): gains [gains]c, spending [spends]c, recloning [reclones]c, review adjustment [review_delta >= 0 ? "+" : ""][review_delta]c.</div>"
-	text += "<div class='bank-muted'>Automatic outflow per cycle: baseline [baseline_out]c + [COMMAND_DEPARTMENT] transfer [command_transfer]c = [round(baseline_out + command_transfer, 0.01)]c. Net projected change: <span class='[net >= 0 ? "bank-ok" : "bank-warn"]'>[net >= 0 ? "+" : ""][net]c</span> per cycle.</div>"
+	text += "<div class='bank-muted'>Automatic outflow per cycle: baseline [baseline_out]c + [COMMAND_DEPARTMENT] transfer [command_transfer]c + wages [payroll_cover]c = [round(baseline_out + command_transfer + payroll_cover, 0.01)]c. Net projected change: <span class='[net >= 0 ? "bank-ok" : "bank-warn"]'>[net >= 0 ? "+" : ""][net]c</span> per cycle.</div>"
 	text += "<div class='[net < 0 ? "bank-warn" : "bank-ok"]'>[fund_trend_text(budget.money, net, OPERATIONAL_BUDGET_CAP)]</div>"
 	return text
 

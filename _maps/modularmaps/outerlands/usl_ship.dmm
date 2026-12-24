@@ -1,0 +1,635 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"ap" = (
+/turf/template_noop,
+/area/template_noop)
+"cD" = (
+/obj/structure/drop_pod_launcher,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/turf/open/floor/plating/ground/dirt,
+/area/shuttle/transport)
+"dK" = (
+/turf/closed/shuttle/dropship_regular/top_corner/alt,
+/area/shuttle/transport)
+"em" = (
+/turf/closed/shuttle/dropship_dark/backhatch,
+/area/shuttle/transport)
+"eq" = (
+/obj/structure/prop/mainship/doorblocker/patrol_base/som,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"eC" = (
+/turf/open/shuttle/dropship/eight,
+/area/shuttle/transport)
+"fd" = (
+/turf/open/shuttle/dropship/four,
+/area/shuttle/transport)
+"gm" = (
+/turf/closed/shuttle/dropship_dark/interior_corner{
+	dir = 1
+	},
+/area/shuttle/transport)
+"hR" = (
+/turf/closed/shuttle/dropship_dark/backhatch{
+	dir = 1
+	},
+/area/shuttle/transport)
+"hX" = (
+/turf/closed/shuttle/dropship_dark/top_corner,
+/area/shuttle/transport)
+"im" = (
+/turf/closed/shuttle/ert/engines/right/three{
+	dir = 1
+	},
+/area/shuttle/transport)
+"ir" = (
+/obj/structure/bed/chair/dropship/passenger,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"jA" = (
+/turf/closed/shuttle/dropship_dark/top_corner{
+	dir = 1
+	},
+/area/shuttle/transport)
+"jM" = (
+/obj/structure/rack,
+/obj/item/storage/toolbox/mechanical,
+/obj/item/tool/multitool,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"jV" = (
+/obj/structure/rack,
+/obj/item/storage/firstaid/regular,
+/obj/item/storage/belt/lifesaver/full,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"kk" = (
+/obj/structure/bed/chair/dropship/passenger,
+/obj/effect/landmark/start/latejoinmoff,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"mM" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/obj/effect/landmark/start/latejoinmoff,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"rn" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"rG" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"sf" = (
+/turf/closed/shuttle/dropship_dark/interior_corner,
+/area/shuttle/transport)
+"sn" = (
+/turf/open/shuttle/dropship/five,
+/area/shuttle/transport)
+"tc" = (
+/obj/structure/rack,
+/obj/item/storage/firstaid/adv,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"tg" = (
+/obj/structure/drop_pod_launcher,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/shuttle/transport)
+"tS" = (
+/turf/closed/shuttle/ert/engines/left/three{
+	dir = 1
+	},
+/area/shuttle/transport)
+"uB" = (
+/obj/structure/rack,
+/obj/item/storage/toolbox/mechanical,
+/obj/item/tool/multitool,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"wr" = (
+/obj/effect/step_trigger/teleporter/random,
+/turf/template_noop,
+/area/template_noop)
+"wx" = (
+/turf/closed/shuttle/dropship_dark/interior_wall{
+	dir = 1
+	},
+/area/shuttle/transport)
+"wV" = (
+/turf/closed/shuttle/dropship_dark/logo_wall,
+/area/shuttle/transport)
+"xw" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/shuttle/dropship/seven,
+/area/shuttle/transport)
+"yA" = (
+/obj/structure/prop/mainship/doorblocker/patrol_base/som{
+	dir = 4
+	},
+/turf/open/shuttle/dropship/three,
+/area/shuttle/transport)
+"yE" = (
+/turf/closed/shuttle/ert/engines/left/two{
+	dir = 1
+	},
+/area/shuttle/transport)
+"yF" = (
+/turf/closed/shuttle/ert/engines/left{
+	dir = 1
+	},
+/area/shuttle/transport)
+"yM" = (
+/turf/closed/shuttle/dropship_dark/interior_wall,
+/area/shuttle/transport)
+"zd" = (
+/obj/item/fulton_extraction_pack,
+/obj/item/fulton_extraction_pack,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"zI" = (
+/turf/closed/shuttle/dropship_dark/engine_corner{
+	dir = 1
+	},
+/area/shuttle/transport)
+"zL" = (
+/obj/effect/step_trigger/teleporter/random,
+/obj/effect/step_trigger/teleporter/random,
+/turf/template_noop,
+/area/template_noop)
+"Bf" = (
+/turf/closed/shuttle/dropship_dark/top_corner/alt,
+/area/shuttle/transport)
+"By" = (
+/turf/closed/shuttle/dropship_regular/cockpit_window,
+/area/shuttle/transport)
+"BX" = (
+/obj/machinery/computer,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"Dk" = (
+/obj/structure/dropship_equipment/shuttle/rappel_system,
+/turf/open/shuttle/dropship/three,
+/area/shuttle/transport)
+"Em" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/shuttle/dropship/six,
+/area/shuttle/transport)
+"FR" = (
+/turf/closed/shuttle/dropship_dark/engine_corner,
+/area/shuttle/transport)
+"Gu" = (
+/turf/closed/shuttle/ert/engines/right{
+	dir = 1
+	},
+/area/shuttle/transport)
+"Hs" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/door/airlock/mainship/generic/glass{
+	dir = 1
+	},
+/turf/open/shuttle/dropship/three,
+/area/shuttle/transport)
+"Jp" = (
+/turf/closed/shuttle/ert/engines/right/two{
+	dir = 1
+	},
+/area/shuttle/transport)
+"Jt" = (
+/obj/structure/rack,
+/obj/item/storage/firstaid/adv,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"KB" = (
+/obj/structure/drop_pod_launcher,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/shuttle/transport)
+"KX" = (
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"Qx" = (
+/obj/machinery/door/airlock/mainship/generic/glass{
+	dir = 1
+	},
+/turf/open/shuttle/dropship/three,
+/area/shuttle/transport)
+"QQ" = (
+/turf/closed/shuttle/dropship_regular/backhatch{
+	dir = 1
+	},
+/area/shuttle/transport)
+"Sz" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"SR" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"Ua" = (
+/turf/closed/shuttle/dropship_regular/top_corner/alt{
+	dir = 1
+	},
+/area/shuttle/transport)
+"UU" = (
+/turf/open/shuttle/dropship/three,
+/area/shuttle/transport)
+"Wg" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/obj/effect/landmark/start/latejoinmoff,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/transport)
+"WH" = (
+/turf/closed/shuttle/dropship_dark/backhatch{
+	dir = 4
+	},
+/area/shuttle/transport)
+"WO" = (
+/turf/closed/shuttle/dropship_regular/backwall,
+/area/shuttle/transport)
+"XL" = (
+/turf/closed/shuttle/dropship_dark/top_corner/alt{
+	dir = 8
+	},
+/area/shuttle/transport)
+
+(1,1,1) = {"
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+zL
+"}
+(2,1,1) = {"
+wr
+zL
+XL
+wV
+yA
+wV
+wV
+wV
+yA
+wV
+FR
+tS
+yE
+yF
+wr
+zL
+XL
+wV
+yA
+wV
+yM
+yM
+yA
+yM
+FR
+tS
+yE
+yF
+wr
+"}
+(3,1,1) = {"
+wr
+wr
+WO
+uB
+zd
+SR
+SR
+SR
+zd
+jV
+hX
+wV
+wV
+wV
+wV
+wV
+sf
+jM
+zd
+mM
+mM
+mM
+zd
+jV
+hX
+yM
+yM
+em
+wr
+"}
+(4,1,1) = {"
+wr
+Ua
+sf
+Em
+UU
+UU
+UU
+UU
+UU
+fd
+KX
+rG
+KX
+QQ
+tg
+cD
+QQ
+UU
+UU
+UU
+UU
+UU
+UU
+fd
+KX
+rG
+KX
+eq
+wr
+"}
+(5,1,1) = {"
+wr
+By
+BX
+sn
+ir
+ir
+ir
+ir
+ir
+sn
+Dk
+UU
+Dk
+Qx
+UU
+UU
+Hs
+sn
+kk
+kk
+kk
+kk
+kk
+sn
+Dk
+UU
+Dk
+hR
+wr
+"}
+(6,1,1) = {"
+wr
+dK
+gm
+xw
+UU
+UU
+UU
+UU
+UU
+eC
+KX
+Sz
+KX
+QQ
+KB
+cD
+QQ
+UU
+UU
+UU
+UU
+UU
+UU
+eC
+KX
+Sz
+KX
+eq
+wr
+"}
+(7,1,1) = {"
+wr
+zL
+WO
+tc
+zd
+rn
+rn
+rn
+zd
+jV
+jA
+wx
+wx
+wx
+wx
+wx
+gm
+Jt
+zd
+Wg
+Wg
+Wg
+KX
+jV
+jA
+wx
+wx
+WH
+wr
+"}
+(8,1,1) = {"
+zL
+wr
+Bf
+wx
+yA
+wx
+wx
+wx
+yA
+wx
+zI
+im
+Jp
+Gu
+wr
+wr
+Bf
+wx
+yA
+wx
+wx
+wx
+yA
+wx
+zI
+im
+Jp
+Gu
+wr
+"}
+(9,1,1) = {"
+ap
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+wr
+"}

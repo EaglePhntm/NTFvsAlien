@@ -58,6 +58,9 @@
 
 	inherent_actions = list(/datum/action/ability/last_stand)
 
+/datum/species/proc/handle_appearance(mob/living/carbon/human/H)
+	return
+
 /datum/species/resurgentis/handle_appearance(mob/living/carbon/human/H)
 	. = ..()
 	if(H.body_color == "#FFFFFF" || H.body_color == null)

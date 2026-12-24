@@ -3,6 +3,7 @@
 	icon = 'icons/effects/landmarks_static.dmi'
 	icon_state = "random_map"
 	dir = NORTH
+	anchored = TRUE // Or it would fall when placed on open space.
 	///The ID of the types we would like to be choosing from
 	var/mapid
 	///How high our spawner area is, used to catch mistakes in mapping

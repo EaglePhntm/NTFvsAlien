@@ -603,6 +603,10 @@
 			GLOB.offered_mob_list -= src
 			return FALSE
 
+		var/datum/emergency_call/team = GLOB.open_ert_bodies[src]
+		if(team)
+			return team.claim_ert_mob(M, src)
+
 		log_game("[key_name(M)] has taken over [key_name_admin(src)].")
 		message_admins("[key_name_admin(M)] has taken over [ADMIN_TPMONTY(src)].")
 
