@@ -91,10 +91,19 @@
 // ***************************************
 // *********** Death
 // ***************************************
-/mob/living/carbon/xenomorph/larva/on_death()
-	log_game("[key_name(src)] died as a Larva at [AREACOORD(src)].")
-	message_admins("[ADMIN_TPMONTY(src)] died as a Larva.")
-	return ..()
+/mob/living/carbon/xenomorph/larva/Life()
+	..()
+	if(!mind && !stat && loc)
+		var/obj/effect/alien/weeds/W = locate(/obj/effect/alien/weeds) in view(7, src)
+		if(W)
+			walk_to(src, W, 1, 1)
+			if(get_dist(src, W) <= 1)
+				burrow()
+				
+/mob/living/carbon/xenomorph/larva/proc/burrow()
+	// Logic to burrow
+	qdel(src)
+
 
 /mob/living/carbon/xenomorph/larva/spec_evolution_boost()
 	if(!loc_weeds_type)

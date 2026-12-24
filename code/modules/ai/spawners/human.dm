@@ -12,6 +12,7 @@
 
 	for(var/i = 1 to length(role_list))
 		var/mob/living/carbon/human/new_human = new()
+		new_human.randomize_species_and_appearance()
 		mob_list += new_human
 		var/datum/job/new_job = SSjob.GetJobType(role_list[i])
 		new_human.apply_assigned_role_to_spawn(new_job, new_human.client, squad_to_insert_into, TRUE)

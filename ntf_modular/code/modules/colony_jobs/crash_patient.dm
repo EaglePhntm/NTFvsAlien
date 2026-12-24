@@ -85,7 +85,7 @@
 	dock = new_dock
 	gives_up_at = world.time + PATIENT_GIVES_UP
 	SScolony_jobs.patient = src
-	randomize_appearance()
+	randomize_species_and_appearance()
 	var/list/outfits = list(
 		FACTION_NEUTRAL = /datum/outfit/job/civindep/civilian,
 		FACTION_TERRAGOV = /datum/outfit/job/marine/standard,

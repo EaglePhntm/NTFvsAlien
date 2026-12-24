@@ -28,6 +28,7 @@
 	var/purchase_cost = 0
 	var/purchase_fund_department = "Command"
 	var/purchase_refunded = FALSE
+	var/purchase_completed = FALSE
 	/**
 	 * How the current_weight change with the monitor state. A big positive number will make the current weight go down drasticly when marines are winning
 	 * A small negative number will make the current weight get smaller when xenos are winning.
@@ -94,9 +95,11 @@
 	if(SSticker?.mode?.waiting_for_candidates) //It's already been activated
 		return FALSE
 
-	picked_call.mob_max = rand(5, 15)
+	// Purchased ERTs keep their configured crew sizes instead of being randomized.
+	if(!picked_call.was_purchased)
+		picked_call.mob_max = rand(5, 15)
 
-	picked_call.activate()
+	return picked_call.activate()
 
 
 /mob/dead/observer/verb/JoinResponseTeam()
@@ -130,7 +133,7 @@
 		to_chat(usr, span_warning("Something went wrong while adding you into the candidate list!"))
 
 /datum/emergency_call/proc/reset()
-	if(was_purchased && !purchase_refunded)
+	if(was_purchased && !purchase_refunded && !purchase_completed)
 		refund_purchase()
 	if(candidate_timer)
 		deltimer(candidate_timer)
@@ -145,20 +148,46 @@
 	message_admins("Distress beacon: [name] has been reset.")
 
 /datum/emergency_call/proc/refund_purchase()
-	if(was_purchased && !purchase_refunded && purchasing_faction)
+	if(was_purchased && !purchase_refunded && !purchase_completed && purchasing_faction)
 		var/datum/money_account/fund = get_department_fund(purchasing_faction, purchase_fund_department)
 		if(fund)
 			deposit_to_account(fund, purchase_cost, "ERT REFUND", "Refund for failed ERT purchase: [name]", "COMMS")
 			message_admins("Distress beacon: [name] purchase of [purchase_cost]c refunded to [purchasing_faction] [purchase_fund_department].")
 		purchase_refunded = TRUE
 
+/// Spawned members of a purchased ERT are dressed by their job outfit, then re-affiliated to the buyer.
+/datum/emergency_call/proc/apply_purchase_faction(mob/M)
+	var/mob/living/carbon/human/H = M
+	if(!was_purchased || !purchasing_faction || !istype(H) || H.faction == purchasing_faction)
+		return
+	if(H.faction)
+		LAZYREMOVE(GLOB.alive_human_list_faction[H.faction], H)
+		var/old_hud_type = GLOB.faction_to_squad_hud[H.faction]
+		var/new_hud_type = GLOB.faction_to_squad_hud[purchasing_faction]
+		if(old_hud_type && old_hud_type != new_hud_type && H.hud_list[old_hud_type])
+			var/image/old_holder = H.hud_list[old_hud_type]
+			old_holder.icon_state = ""
+			old_holder.overlays.Cut()
+	H.faction = purchasing_faction
+	LAZYADD(GLOB.alive_human_list_faction[purchasing_faction], H)
+	if(H.wear_id)
+		H.wear_id.iff_signal = GLOB.faction_to_iff[purchasing_faction]
+	H.hud_set_job(purchasing_faction)
+	to_chat(H, span_boldnotice("You have been contracted by [purchasing_faction] to respond to their distress call. You are affiliated with them and share their IFF."))
+
+/datum/emergency_call/proc/complete_purchase()
+	if(was_purchased && !purchase_refunded)
+		purchase_completed = TRUE
+
 /datum/emergency_call/proc/activate(announce = TRUE)
 	if(!SSticker?.mode) //Something horribly wrong with the gamemode SSticker
 		message_admins("Distress beacon: [name] attempted to activate but no gamemode exists")
+		refund_purchase()
 		return FALSE
 
 	if(SSticker.mode.on_distress_cooldown) //It's already been called.
 		message_admins("Distress beacon: [name] attempted to activate but distress is on cooldown")
+		refund_purchase()
 		return FALSE
 
 	if(mob_max > 0)
@@ -259,6 +288,7 @@
 				var/datum/mind/candidate_mind = i
 				members += candidate_mind
 				create_member(candidate_mind)
+				apply_purchase_faction(candidate_mind.current)
 		else
 			message_admins("ERROR: No picked candidates, aborting.")
 			if(was_purchased)
@@ -276,6 +306,7 @@
 
 	message_admins("Distress beacon: [name] finished spawning.")
 
+	complete_purchase()
 	candidates.Cut() //Blank out the candidates list for next time.
 
 	cooldown_timer = addtimer(CALLBACK(src, PROC_REF(reset)), COOLDOWN_COMM_REQUEST, TIMER_STOPPABLE)
