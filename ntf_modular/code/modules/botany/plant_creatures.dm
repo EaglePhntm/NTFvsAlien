@@ -273,7 +273,7 @@
 		return
 	var/mob/living/master = master_ref?.resolve()
 	if(!staying && master && master.z == z && get_dist(src, master) > 2 && get_dist(src, master) < 12)
-		walk_to(src, master, 2, move_to_delay)
+		glide_to(master, 2, move_to_delay)
 	else
 		walk(src, 0)
 
@@ -287,7 +287,7 @@
 		if(!needs_care(tray))
 			continue
 		if(!Adjacent(tray))
-			walk_to(src, tray, 1, move_to_delay)
+			glide_to(tray, 1, move_to_delay)
 			return TRUE
 		walk(src, 0)
 		setDir(get_dir(src, tray))
@@ -493,7 +493,7 @@
 				break
 		return
 	if(z != beehome.z || get_dist(src, beehome) > 7)
-		walk_to(src, beehome, 0, move_to_delay)
+		glide_to(beehome, 0, move_to_delay)
 	else if(prob(10) && Adjacent(beehome))
 		walk(src, 0)
 		forceMove(beehome)
@@ -515,7 +515,7 @@
 
 /mob/living/simple_animal/hostile/bee/queen/move_in(obj/structure/beebox/hive)
 	if(!Adjacent(hive))
-		walk_to(src, hive, 1, move_to_delay)
+		glide_to(hive, 1, move_to_delay)
 		return
 	var/obj/item/queen_bee/queen = new(hive)
 	queen.set_reagent(beegent)

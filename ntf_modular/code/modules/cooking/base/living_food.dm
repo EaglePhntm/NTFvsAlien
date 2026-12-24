@@ -11,6 +11,11 @@
 	soul.transfer_to(src, TRUE)
 	to_chat(src, span_notice(greeting))
 
+/// Walks to something. Every step slides for as long as it takes, so there are no stops in between.
+/mob/living/simple_animal/proc/glide_to(atom/destination, distance, step_delay)
+	set_glide_size(DELAY_TO_GLIDE_SIZE(step_delay))
+	walk_to(src, destination, distance, step_delay)
+
 /mob/living/simple_animal/pet_food
 	name = "living food"
 	icon = 'ntf_modular/icons/mob/plant_mobs.dmi'

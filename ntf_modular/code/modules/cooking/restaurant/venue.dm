@@ -439,6 +439,10 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 	/// Somebody who went too far
 	var/datum/weakref/target_ref
 	var/clothes_set
+	/// Ref of what they are walking to
+	var/walking_to
+	/// Where they were when we last looked
+	var/turf/last_spot
 	var/robot_color
 
 /mob/living/simple_animal/robot_customer/Initialize(mapload, datum/customer_data/customer_info, datum/venue/venue, obj/machinery/restaurant_portal/home)
@@ -463,6 +467,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 		venue.linked_seats[seat] = null
 	seat = null
 	home = null
+	last_spot = null
 	if(istype(order, /datum/custom_order))
 		qdel(order)
 	order = null
@@ -520,7 +525,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 			leave()
 			return
 		if(!Adjacent(enemy))
-			walk_to(src, enemy, 1, 4)
+			head_for(enemy, 1, 4)
 			return
 		face_atom(enemy)
 		enemy.attack_animal(src)
@@ -531,13 +536,13 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 			return
 		// Stuck customers disappear after a while
 		patience = min(patience, 0) - 2 SECONDS
-		walk_to(src, home, 0, 5)
+		head_for(home)
 		return
 	if(!seat || QDELETED(seat))
 		find_seat()
 		return
 	if(loc != seat.loc)
-		walk_to(src, seat, 0, 5)
+		head_for(seat)
 		patience -= 2 SECONDS
 		if(patience <= 0)
 			leave(pick(customer_info.leave_mad_lines))
@@ -563,6 +568,16 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 			take_order(thing)
 			return
 
+/// Starting the same walk over makes them stumble, so only do that if they got stuck
+/mob/living/simple_animal/robot_customer/proc/head_for(atom/destination, distance = 0, step_delay = 5)
+	var/destination_ref = REF(destination)
+	var/stuck = loc == last_spot
+	last_spot = loc
+	if(walking_to == destination_ref && !stuck)
+		return
+	walking_to = destination_ref
+	glide_to(destination, distance, step_delay)
+
 /mob/living/simple_animal/robot_customer/proc/find_seat()
 	seat = null
 	for(var/obj/effect/robot_seat/option in range(SEAT_RANGE, home || src))
@@ -574,7 +589,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 		seat = option
 		venue.linked_seats[option] = src
 		say(pick(customer_info.found_seat_lines))
-		walk_to(src, seat, 0, 5)
+		head_for(seat)
 		return
 	patience -= 2 SECONDS
 	if(patience <= 0)
