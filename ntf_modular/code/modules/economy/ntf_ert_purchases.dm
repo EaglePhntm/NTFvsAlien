@@ -24,7 +24,7 @@
 	P.name = "Trauma Response Team"
 	P.desc = "Rapid medical response team equipped with advanced trauma kits, defibrillators, and combat resuscitation supplies."
 	P.call_type = /datum/emergency_call/trauma_team
-	P.cost = 5000
+	P.cost = 8000
 	P.team_size = "1-4 medics"
 	ert_registry[P.id] = P
 
@@ -33,7 +33,7 @@
 	P.name = "Precision Marksman Team"
 	P.desc = "Elite long-range sniper unit equipped with precision scoped and anti-materiel rifles for overwatch."
 	P.call_type = /datum/emergency_call/sniper_team
-	P.cost = 5000
+	P.cost = 10000
 	P.team_size = "1-3 snipers"
 	ert_registry[P.id] = P
 
@@ -42,7 +42,7 @@
 	P.name = "Tactical Recon Fireteam"
 	P.desc = "Versatile combat squad equipped with breaching explosives, tactical carbines, and drone support."
 	P.call_type = /datum/emergency_call/recon_team
-	P.cost = 5000
+	P.cost = 12000
 	P.team_size = "2-5 operatives"
 	ert_registry[P.id] = P
 
@@ -51,37 +51,37 @@
 	P.name = "Freelancer Mercenary Squad"
 	P.desc = "Full mercenary squad providing heavy frontline weapons, medic, and veteran support."
 	P.call_type = /datum/emergency_call/freelancers
-	P.cost = 10000
+	P.cost = 15000
 	P.team_size = "5-15 mercenaries"
 	ert_registry[P.id] = P
 
 	P = new()
 	P.id = "specforce"
-	P.name = "CM CMB Special Forces Unit"
+	P.name = "Local System Special Forces Unit"
 	P.desc = "Well-trained local system response force with heavy breachers and drone support."
 	P.call_type = /datum/emergency_call/special_forces
-	P.cost = 15000
+	P.cost = 18000
 	P.team_size = "5-15 operatives"
 	ert_registry[P.id] = P
 
 	P = new()
 	P.id = "pmc"
 	P.name = "ArcherCorp Asset Protection Squad"
-	P.desc = "Heavy ArcherCorp contractor squad armed with smartguns and heavy tactical armor. (NTC / ArcherCorp only)"
+	P.desc = "Heavy ArcherCorp contractor squad armed with smartguns and heavy tactical armor. (NTC only)"
 	P.call_type = /datum/emergency_call/pmc
-	P.cost = 15000
+	P.cost = 25000
 	P.team_size = "5-15 contractors"
-	P.allowed_factions = list(FACTION_TERRAGOV, FACTION_NANOTRASEN)
+	P.allowed_factions = list(FACTION_TERRAGOV)
 	ert_registry[P.id] = P
 
 	P = new()
 	P.id = "som_breachers"
 	P.name = "Sons of Mars Breacher Squad"
-	P.desc = "Elite 5th Special Assault Force breaching squad for aggressive ship boarding. (SOM / Colonial Militia only)"
+	P.desc = "Elite 5th Special Assault Force breaching squad for aggressive ship boarding. (SOM only)"
 	P.call_type = /datum/emergency_call/som_breachers
-	P.cost = 15000
+	P.cost = 25000
 	P.team_size = "5-15 breachers"
-	P.allowed_factions = list(FACTION_SOM, FACTION_ICC)
+	P.allowed_factions = list(FACTION_SOM)
 	ert_registry[P.id] = P
 
 	P = new()
@@ -89,7 +89,7 @@
 	P.name = "Kurogane Operative Team"
 	P.desc = "Kurogane Neuro-Kinetics heavy contractors with specialized ballistic armor. Contracted to whoever hires them."
 	P.call_type = /datum/emergency_call/vsd
-	P.cost = 20000
+	P.cost = 22000
 	P.team_size = "5-15 operatives"
 	ert_registry[P.id] = P
 
@@ -98,7 +98,7 @@
 	P.name = "Cult Cell Resistance Squad"
 	P.desc = "Heavy Cult cell armed with specialist weaponry. (CoE only)"
 	P.call_type = /datum/emergency_call/clf
-	P.cost = 10000
+	P.cost = 15000
 	P.team_size = "5-15 fighters"
 	P.allowed_factions = list(FACTION_CLF)
 	ert_registry[P.id] = P
@@ -140,6 +140,24 @@
 	var/list/registry = initialize_purchasable_erts()
 	return registry[id]
 
+/proc/purchasable_ert_ui_data(faction)
+	var/list/entries = list()
+	for(var/datum/purchasable_ert/P in get_purchasable_erts_for_faction(faction))
+		entries += list(list(
+			"id" = P.id,
+			"name" = P.name,
+			"desc" = P.desc,
+			"cost" = P.cost,
+			"teamSize" = P.team_size,
+			"factionLocked" = islist(P.allowed_factions),
+		))
+	return list(
+		"entries" = entries,
+		"commandBalance" = get_account_balance(get_department_fund(faction, COMMAND_DEPARTMENT)),
+		"securityBalance" = get_account_balance(get_department_fund(faction, "Security")),
+		"beaconBusy" = !!(SSticker?.mode && (SSticker.mode.waiting_for_candidates || SSticker.mode.on_distress_cooldown)),
+	)
+
 // ---------------------------------------------------------------------
 // New ERT Datums
 // ---------------------------------------------------------------------
@@ -155,6 +173,9 @@
 	medics = 0
 	max_medics = 4
 
+/datum/emergency_call/trauma_team/print_backstory(mob/living/carbon/human/H)
+	to_chat(H, "<B>You are a contracted trauma specialist deployed aboard an orbital rapid response shuttle. [purchasing_faction || "A faction in the system"] has purchased your team's services to stabilize their casualties and keep their personnel alive.</B>")
+
 /datum/emergency_call/trauma_team/create_member(datum/mind/M)
 	. = ..()
 	if(!.)
@@ -168,6 +189,8 @@
 
 	if(original)
 		qdel(original)
+
+	print_backstory(H)
 
 	if(!leader)
 		leader = H
@@ -189,6 +212,9 @@
 	shuttle_id = SHUTTLE_DISTRESS
 	base_probability = 0
 
+/datum/emergency_call/sniper_team/print_backstory(mob/living/carbon/human/H)
+	to_chat(H, "<B>You are a contracted precision marksman operating from an orbital marksman transport. [purchasing_faction || "A faction in the system"] has hired your team to provide overwatch and eliminate high-value threats.</B>")
+
 /datum/emergency_call/sniper_team/create_member(datum/mind/M)
 	. = ..()
 	if(!.)
@@ -202,6 +228,8 @@
 
 	if(original)
 		qdel(original)
+
+	print_backstory(H)
 
 	if(!leader)
 		leader = H
@@ -224,6 +252,9 @@
 	base_probability = 0
 	var/max_specialists = 1
 
+/datum/emergency_call/recon_team/print_backstory(mob/living/carbon/human/H)
+	to_chat(H, "<B>You are a contracted recon operative deployed from a tactical response shuttle. [purchasing_faction || "A faction in the system"] has hired your fireteam for scouting, breaching, and direct action.</B>")
+
 /datum/emergency_call/recon_team/create_member(datum/mind/M)
 	. = ..()
 	if(!.)
@@ -237,6 +268,8 @@
 
 	if(original)
 		qdel(original)
+
+	print_backstory(H)
 
 	if(!leader)
 		leader = H

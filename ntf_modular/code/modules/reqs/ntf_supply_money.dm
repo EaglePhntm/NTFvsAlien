@@ -31,8 +31,9 @@ GLOBAL_LIST_EMPTY(personal_supply_purchases)	// ckey -> personal-purchase toggle
 		cost += supply_pack_cost(SP) * cart[i]
 	return round(cost, 0.01)
 
-/proc/supply_personal_purchase_tax(base_cost)
-	return max(0, round(base_cost * PERSONAL_PURCHASE_TAX, 0.01))
+/proc/supply_personal_purchase_tax(base_cost, faction)
+	var/tax_rate = GLOB.faction_sales_tax[faction] || 0.20
+	return max(0, round(base_cost * tax_rate, 0.01))
 
 /proc/supply_personal_purchase_mode(mob/living/user)
 	if(!user?.ckey)
@@ -83,7 +84,7 @@ GLOBAL_LIST_EMPTY(personal_supply_purchases)	// ckey -> personal-purchase toggle
 	var/mob/living/carbon/human/H = user
 	var/datum/money_account/personal = get_or_create_account(H)
 	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
-	var/tax = supply_personal_purchase_tax(amount)
+	var/tax = supply_personal_purchase_tax(amount, faction)
 	var/total = round(amount + tax, 0.01)
 	if(!personal || personal.suspended || !command_fund || command_fund.suspended)
 		to_chat(user, span_warning("Personal purchasing is unavailable right now."))

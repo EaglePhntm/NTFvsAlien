@@ -23,6 +23,7 @@ SUBSYSTEM_DEF(economy)
 		return FALSE
 	cycle_running = TRUE
 	for(var/faction in GLOB.department_funds)
+		process_passive_income(faction) // Item 5
 		if(faction in GLOB.operational_budgets)
 			process_operational_budget_cycle(faction)
 		process_department_auto_transfers(faction)
@@ -39,3 +40,16 @@ SUBSYSTEM_DEF(economy)
 	cycles_run++
 	cycle_running = FALSE
 	return TRUE
+
+/datum/controller/subsystem/economy/proc/process_passive_income(faction)
+	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
+	if(!command_fund)
+		return
+	var/list/bills = faction_staffed_wage_department_totals(faction)
+	var/total_wages = 0
+	for(var/dept in bills)
+		total_wages += bills[dept]
+	// Item 5: Passive income covers 60% of wages
+	var/passive_income = total_wages * 0.6
+	deposit_to_account(command_fund, passive_income, "Command Budget", "Passive cycle income", "BANK AUTO")
+

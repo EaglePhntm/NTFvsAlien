@@ -58,6 +58,11 @@
 
 	inherent_actions = list(/datum/action/ability/last_stand)
 
+/datum/species/resurgentis/handle_appearance(mob/living/carbon/human/H)
+	. = ..()
+	if(H.body_color == "#FFFFFF" || H.body_color == null)
+		H.body_color = flesh_color
+
 /datum/species/resurgentis/apply_damage(damage, damagetype, def_zone, blocked, sharp, edge, updating_health, penetration, mob/living/attacker, mob/living/carbon/human/victim)
 	. = ..()
 	var/health = (victim.status_flags & GODMODE) ? victim.maxHealth : (victim.maxHealth - victim.getFireLoss() - victim.getBruteLoss())
