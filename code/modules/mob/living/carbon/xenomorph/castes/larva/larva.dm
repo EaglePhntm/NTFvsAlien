@@ -94,16 +94,11 @@
 /mob/living/carbon/xenomorph/larva/Life()
 	..()
 	if(!mind && !stat && loc)
-		var/obj/effect/alien/weeds/W = locate(/obj/effect/alien/weeds) in view(7, src)
+		var/obj/alien/weeds/W = locate(/obj/alien/weeds) in view(7, src)
 		if(W)
 			walk_to(src, W, 1, 1)
 			if(get_dist(src, W) <= 1)
 				burrow()
-				
-/mob/living/carbon/xenomorph/larva/proc/burrow()
-	// Logic to burrow
-	qdel(src)
-
 
 /mob/living/carbon/xenomorph/larva/spec_evolution_boost()
 	if(!loc_weeds_type)
