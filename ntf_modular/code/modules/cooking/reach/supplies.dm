@@ -60,6 +60,12 @@
 	l_hand = /obj/item/storage/box/cooking_kit
 	r_hand = /obj/item/machine_kit/range
 
+/datum/job/survivor/chef/get_spawn_message_information(mob/new_player)
+	. = ..()
+	. += separator_hr("[span_role_header("<b>Cooking</b>")]")
+	. += span_role_body("Use the flat-packed range in your hand to set up a kitchen. The <b>Cooking</b> tab of the crafting menu shows what you can make and what it takes. \
+		Food can also be examined to see how to cut, bake, fry or dry it. Dinnerware vendors have tools and flour, and more machines come in supply crates.")
+
 // ---- Vendors ----
 
 /obj/machinery/vending/dinnerware/Initialize(mapload)

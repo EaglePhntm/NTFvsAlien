@@ -7,6 +7,7 @@
 	density = TRUE
 	anchored = FALSE
 	max_integrity = 300
+	resistance_flags = XENO_DAMAGEABLE
 	var/open = FALSE
 
 /obj/structure/fermenting_barrel/Initialize(mapload)

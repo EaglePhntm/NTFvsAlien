@@ -22,6 +22,7 @@
 	density = TRUE
 	anchored = TRUE
 	max_integrity = 100
+	resistance_flags = XENO_DAMAGEABLE
 	/// Is there a queen in here, and what does her honey have in it?
 	var/obj/item/queen_bee/queen
 	/// The bees that live here, whether they are home or not

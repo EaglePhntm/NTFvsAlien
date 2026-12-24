@@ -72,6 +72,12 @@
 /datum/outfit/job/survivor/botanist
 	r_hand = /obj/item/storage/box/botany_tools
 
+/datum/job/survivor/botanist/get_spawn_message_information(mob/new_player)
+	. = ..()
+	. += separator_hr("[span_role_header("<b>Botany</b>")]")
+	. += span_role_body("Get seeds from a MegaSeed Servitor, plant them in a hydroponics tray, and keep them watered and fed. Scan a plant with your analyzer to see its traits and what it can mutate into. \
+		Chefs need what you grow. Soil sacks from the NutriMax let you garden anywhere.")
+
 /datum/supply_packs/imports/botany_genetics
 	name = "Plant genetics lab (DNA manipulator, somatoray, tools)"
 	contains = list(
