@@ -1,4 +1,4 @@
-// Work bags from tgstation. Each one only takes the things of one trade, but takes a lot of them.
+// Work bags from tgstation.
 
 /obj/item/storage/bag/chemistry
 	name = "chemistry bag"
@@ -29,7 +29,7 @@
 
 /obj/item/storage/bag/bio
 	name = "bio bag"
-	desc = "A bag for the safe transportation and disposal of biowaste, organs and blood."
+	desc = "A bag for organs, blood and other biowaste."
 	icon = 'ntf_modular/icons/obj/bags.dmi'
 	icon_state = "biobag"
 	worn_icon_list = list(slot_belt_str = 'ntf_modular/icons/mob/bags_worn.dmi')
@@ -59,7 +59,7 @@
 
 /obj/item/storage/bag/science
 	name = "science bag"
-	desc = "A bag for the storage and transport of research samples."
+	desc = "A bag for research samples."
 	icon = 'ntf_modular/icons/obj/bags.dmi'
 	icon_state = "xenobag"
 	worn_icon_list = list(slot_belt_str = 'ntf_modular/icons/mob/bags_worn.dmi')
@@ -88,7 +88,7 @@
 
 /obj/item/storage/bag/construction
 	name = "construction bag"
-	desc = "A bag for storing small construction components."
+	desc = "A bag for small construction components."
 	icon = 'ntf_modular/icons/obj/bags.dmi'
 	icon_state = "construction_bag"
 	worn_icon_list = list(slot_belt_str = 'ntf_modular/icons/mob/bags_worn.dmi')
@@ -141,7 +141,7 @@
 
 /obj/item/storage/bag/ore/holding
 	name = "mining satchel of holding"
-	desc = "A revolution in convenience, this satchel allows for huge amounts of ore storage."
+	desc = "Holds a huge amount of ore, and scoops up any you walk over."
 	icon = 'ntf_modular/icons/obj/bags.dmi'
 	icon_state = "satchel_bspace"
 	storage_type = /datum/storage/bag/ore/holding
@@ -152,7 +152,7 @@
 
 /obj/item/storage/bag/trash/holding
 	name = "trash bag of holding"
-	desc = "The latest and greatest in custodial convenience, a trash bag that can hold vast quantities of garbage."
+	desc = "A trash bag that holds far more than it should."
 	icon = 'ntf_modular/icons/obj/bags.dmi'
 	icon_state = "bluetrashbag"
 	worn_icon_state = "bluetrashbag"
@@ -241,7 +241,6 @@
 	. = ..()
 	new /obj/item/storage/bag/science(src)
 
-// Miners all start with a pickaxe and a satchel. The heavy hammer moves to the other hand.
 /datum/outfit/job/survivor/miner
 	l_hand = /obj/item/tool/pickaxe
 	r_hand = /obj/item/weapon/twohanded/sledgehammer

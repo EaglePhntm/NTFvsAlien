@@ -26,9 +26,10 @@
 
 // ---- Potholes ----
 
+/proc/is_road_turf(turf/checked)
+	return istype(checked, /turf/open/urban/street) || istype(checked, /turf/open/floor/plating/ground/desertdam/asphalt)
+
 /proc/can_have_pothole(turf/candidate)
-	if(!istype(candidate, /turf/open/urban/street) && !istype(candidate, /turf/open/floor/plating/ground/desertdam/asphalt))
-		return FALSE
 	if((locate(/mob/living) in candidate) || (locate(/obj/structure) in candidate))
 		return FALSE
 	return can_open_mine(get_mine_turf(candidate))
@@ -36,7 +37,7 @@
 /// A hole in the road. Anyone who runs over it falls into the mine. Fill it with a shovel.
 /obj/structure/pothole
 	name = "pothole"
-	desc = "The road has caved in here, and it's a long way down. Walk, don't run. It can be filled in with a shovel."
+	desc = "The road has caved in here. Walk, don't run. It can be filled in with a shovel."
 	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
 	icon_state = "pothole"
 	anchored = TRUE
@@ -48,6 +49,9 @@
 
 /obj/structure/pothole/Initialize(mapload)
 	. = ..()
+	if(!is_road_turf(loc))
+		name = "sinkhole"
+		desc = "The ground has caved in here. Walk, don't run. It can be filled in with a shovel."
 	SScolony_jobs.potholes += src
 	var/turf/below = get_mine_turf(loc)
 	if(can_open_mine(below))
@@ -56,7 +60,7 @@
 	var/static/list/connections = list(COMSIG_ATOM_ENTERED = PROC_REF(on_entered))
 	AddElement(/datum/element/connect_loc, connections)
 	mark_colony_job(src, "locator")
-	report_colony_job(src, "a pothole")
+	report_colony_job(src, "a [name]")
 
 /obj/structure/pothole/Destroy()
 	SScolony_jobs.potholes -= src
@@ -75,7 +79,7 @@
 /obj/structure/pothole/proc/drop_mob(mob/living/faller)
 	if(QDELETED(src) || QDELETED(faller) || faller.loc != loc)
 		return
-	faller.visible_message(span_danger("[faller] falls into [src]!"), span_userdanger("The road gives way and you fall into the dark!"))
+	faller.visible_message(span_danger("[faller] falls into [src]!"), span_userdanger("The ground gives way and you fall into the dark!"))
 	faller.forceMove(rubble.loc)
 	faller.Paralyze(3 SECONDS)
 	faller.apply_damage(15, BRUTE, blocked = 0, updating_health = TRUE)
@@ -92,7 +96,7 @@
 	if(!do_after(user, repair_time(user, 8 SECONDS), NONE, src, BUSY_ICON_BUILD) || QDELETED(src))
 		return TRUE
 	user.visible_message(span_notice("[user] fills in [src]."))
-	pay_repair(user, POTHOLE_PAY, "filling in a pothole")
+	pay_repair(user, POTHOLE_PAY, "filling in a [name]")
 	qdel(src)
 	return TRUE
 

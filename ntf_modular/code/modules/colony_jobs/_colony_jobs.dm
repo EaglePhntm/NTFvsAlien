@@ -11,6 +11,8 @@
 /// The share of a sale that goes to the person who dug or chopped the goods up and sold them.
 #define SELLER_SHARE 0.3
 #define MAX_POTHOLES 4
+/// Maps with fewer road turfs than this get sinkholes in the open instead of potholes.
+#define MIN_ROAD_TURFS 40
 #define MAX_FAULTS 4
 #define MAX_JOB_LIGHTS 4
 #define FIRST_PATIENT_TIME (15 MINUTES)
@@ -27,7 +29,7 @@ SUBSYSTEM_DEF(colony_jobs)
 	var/ground_z
 	/// Z level of the mine, if one was generated.
 	var/mine_z
-	/// The ground map's open turfs, and the grass and road among them.
+	/// The ground map's open turfs, and the grass and road among them. Maps without roads have their open ground as road.
 	var/list/ground_turfs = list()
 	var/list/grass_turfs = list()
 	var/list/road_turfs = list()
@@ -85,20 +87,36 @@ SUBSYSTEM_DEF(colony_jobs)
 		ground_turfs += spot
 		if(istype(spot, /turf/open/ground/grass))
 			grass_turfs += spot
-		else if(istype(spot, /turf/open/urban/street) || istype(spot, /turf/open/floor/plating/ground/desertdam/asphalt))
+		else if(is_road_turf(spot))
 			road_turfs += spot
 		CHECK_TICK
+	if(length(road_turfs) < MIN_ROAD_TURFS) // Without proper roads, the open ground caves in instead.
+		road_turfs.Cut()
+		for(var/turf/open/spot AS in ground_turfs)
+			var/area/spot_area = spot.loc
+			if(spot_area.outside && spot_area.ceiling == CEILING_NONE && !istype(spot, /turf/open/liquid))
+				road_turfs += spot
+			CHECK_TICK
 	next_patient = world.time + FIRST_PATIENT_TIME
 	grow_trees(INITIAL_TREES)
 	if(mine_z)
 		open_mine()
+	colony_radio("Colony Works", "Good morning. Repairs, deliveries and odd jobs are called in on this channel and marked on your map, and they pay straight into your account. Ore and logs sell on the export pads.")
 
-/// A random turf from one of the lists above that passes the check, or null.
-/datum/controller/subsystem/colony_jobs/proc/find_ground_turf(datum/callback/check, list/candidates = ground_turfs, attempts = 300)
+/// A random turf from one of the lists above that passes the check, or null. If thorough, it goes through all of them when guessing doesn't find one.
+/datum/controller/subsystem/colony_jobs/proc/find_ground_turf(datum/callback/check, list/candidates = ground_turfs, attempts = 300, thorough = FALSE)
 	if(!length(candidates))
 		return null
 	for(var/i in 1 to attempts)
 		var/turf/candidate = pick(candidates)
+		if(is_free_job_turf(candidate) && check.Invoke(candidate))
+			return candidate
+		CHECK_TICK
+	if(!thorough)
+		return null
+	var/start = rand(1, length(candidates))
+	for(var/i in 0 to length(candidates) - 1)
+		var/turf/candidate = candidates[(start + i) % length(candidates) + 1]
 		if(is_free_job_turf(candidate) && check.Invoke(candidate))
 			return candidate
 		CHECK_TICK
@@ -130,7 +148,7 @@ SUBSYSTEM_DEF(colony_jobs)
 /datum/controller/subsystem/colony_jobs/proc/report_new_work()
 	if(!length(new_work))
 		return
-	colony_radio("Colony Works", "New jobs: [english_list(new_work)]. They're on your map, and they pay whoever gets there first.")
+	colony_radio("Colony Works", "New jobs: [english_list(new_work)]. They're marked on your map.")
 	new_work.Cut()
 
 /// Puts a new job in the next radio report.

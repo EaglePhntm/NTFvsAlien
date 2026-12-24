@@ -174,6 +174,8 @@ ADMIN_VERB(land_temporary_shuttle, R_FUN, "Land Temporary Shuttle", "Lands a shu
 /// Brings a shuttle of this design down near the beacon. The beacon is only used up if it lands.
 /obj/item/shuttle_charter/proc/call_shuttle(mob/living/user, design)
 	var/turf/center = get_turf(src)
+	if(!center)
+		return FALSE
 	calling = TRUE
 	var/obj/docking_port/mobile/shuttle = SSshuttle.load_template_to_transit(SSmapping.shuttle_templates_by_type[design])
 	var/turf/site = shuttle && find_charter_site(shuttle, center)

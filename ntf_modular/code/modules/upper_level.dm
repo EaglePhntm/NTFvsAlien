@@ -20,12 +20,12 @@
 
 /turf/open/floor/roof/upper_level
 	name = "roof"
-	desc = "It should hold your weight. A pickaxe would get through it from below."
+	desc = "It should hold your weight."
 	baseturfs = /turf/open/openspace
 
 /turf/open/floor/glass/reinforced/upper_level
 	name = "glass roof"
-	desc = "Skylight panes. You can see the room below."
+	desc = "You can see the room below."
 	baseturfs = /turf/open/openspace
 
 /turf/open/floor/plating/ground/desertdam/cave/inner_cave_floor/upper_level
@@ -116,6 +116,7 @@
 /// Modular pieces of the map load later, so whatever is above them has to be brought up to date.
 /datum/controller/subsystem/modularmapping/load_modular_maps()
 	. = ..()
+	SSmapping.refresh_mineshaft()
 	SSmapping.refresh_upper_level()
 
 /datum/controller/subsystem/mapping/proc/refresh_upper_level()
@@ -239,7 +240,7 @@
 		if(WEST)
 			pixel_x = -14
 
-// The top end sits on a roof over a wall, so there's no hole to see through.
+// The top end sits on a roof, so there's no hole to see through.
 /obj/structure/ladder/dug_shaft/leaning/make_base_transparent()
 	return
 

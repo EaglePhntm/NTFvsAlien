@@ -30,7 +30,7 @@
 /// A ceiling about to come down. Prop it up with planks before it falls on somebody.
 /obj/structure/maintenance_fault/weak_ceiling
 	name = "weak ceiling"
-	desc = "The rock overhead is cracked and shedding dust. Someone should prop it up with wooden planks. Don't run under it."
+	desc = "The rock overhead is cracked. It needs propping up with wooden planks. Don't run under it."
 	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
 	icon_state = "weak_ceiling"
 	layer = LOW_OBJ_LAYER
@@ -76,7 +76,7 @@
 /// Cargo that went missing down here. It has to be dragged up a shaft and onto an export pad.
 /obj/structure/closet/crate/lost_cargo
 	name = "lost cargo crate"
-	desc = "A sealed crate, half buried and covered in dust. The colony's insurers would still pay for it. Drag it to an export pad."
+	desc = "A sealed crate, covered in dust. It would still sell on an export pad."
 	icon_state = "closed_supply"
 	icon_opened = "open_supply"
 	icon_closed = "closed_supply"

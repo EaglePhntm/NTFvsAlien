@@ -29,7 +29,7 @@
 #define DIG_PAY 80
 /// How much a letter of reference has to say, in characters.
 #define LETTER_LENGTH 60
-/// How long a music lover wants to listen, in all.
+/// How long a music lover listens before they pay.
 #define MUSIC_TIME (60 SECONDS)
 #define DRINK_ORDER 10
 #define MEDICINE_ORDER 10
@@ -114,7 +114,7 @@
 	equipOutfit(/datum/outfit/job/civindep/civilian)
 	set_request(other_spot)
 	mark_colony_job(src, "private")
-	colony_radio(real_name, "This is [real_name] at [get_area_name(src)] ([x], [y]). [request]", loc)
+	colony_radio(real_name, "This is [real_name] at [get_area_name(src)] ([x], [y]). [request] I'll pay [pay]c.", loc)
 	leave_timer = addtimer(CALLBACK(src, PROC_REF(give_up)), CUSTOMER_PATIENCE, TIMER_STOPPABLE)
 
 /mob/living/carbon/human/colony_npc/customer/Destroy()
@@ -131,7 +131,7 @@
 /mob/living/carbon/human/colony_npc/customer/examine(mob/user)
 	. = ..()
 	if(!leaving && stat != DEAD)
-		. += span_notice("[p_they(TRUE)] [p_are()] waiting for something. \"[request]\"")
+		. += span_notice("[p_they(TRUE)] [p_are()] waiting: \"[request]\" It pays [pay]c.")
 
 /// Picks what they want, and what it pays. other_spot is another free indoor turf, for jobs that need one.
 /mob/living/carbon/human/colony_npc/customer/proc/set_request(turf/other_spot)
@@ -172,7 +172,7 @@
 	satisfied(user, "Just what I needed. Thank you!")
 
 /mob/living/carbon/human/colony_npc/customer/hungry/set_request()
-	request = "I haven't eaten all day. Could someone cook me a proper meal? I'll pay. Nothing out of a packet, please."
+	request = "Could someone cook me a proper meal? Nothing out of a packet, please."
 	pay = MEAL_PAY
 	pay_reason = "a cooked meal"
 
@@ -196,7 +196,7 @@
 		/datum/reagent/consumable/ethanol/martini,
 		/datum/reagent/consumable/ethanol/cuba_libre,
 	)
-	request = "It's been a long shift. I'd pay well for at least [DRINK_ORDER] units of [initial(wanted.name)]."
+	request = "Long shift. Could someone mix me at least [DRINK_ORDER] units of [initial(wanted.name)]?"
 	pay = DRINK_PAY
 	pay_reason = "mixing a drink"
 
@@ -218,7 +218,7 @@
 		/obj/item/reagent_containers/food/snacks/grown/apple,
 		/obj/item/reagent_containers/food/snacks/grown/wheat,
 	)
-	request = "I'm stocking my shop and I need [still_needed] fresh [initial(wanted.name)]s. A plant bag full of them would do."
+	request = "I need [still_needed] fresh [initial(wanted.name)]s for my shop. A plant bag is fine."
 	pay = PRODUCE_PAY
 	pay_reason = "a delivery of fresh produce"
 
@@ -257,7 +257,7 @@
 		/datum/reagent/medicine/tramadol,
 		/datum/reagent/medicine/dylovene,
 	)
-	request = "I've run out of my prescription. I need [MEDICINE_ORDER] units of [initial(wanted.name)], in a pill or a bottle."
+	request = "I've run out of my medicine. I need [MEDICINE_ORDER] units of [initial(wanted.name)], in a pill or a bottle."
 	pay = MEDICINE_PAY
 	pay_reason = "filling a prescription"
 
@@ -272,7 +272,7 @@
 	COOLDOWN_DECLARE(next_reply)
 
 /mob/living/carbon/human/colony_npc/customer/troubled/set_request()
-	request = "I'm having a rough time, and I could do with somebody to talk to. Could someone come and sit with me?"
+	request = "Rough day. Could someone come and talk to me for a bit?"
 	pay = TALK_PAY
 	pay_reason = "keeping someone company"
 
@@ -294,11 +294,10 @@
 	if(talks[friend] >= TALKS_NEEDED)
 		satisfied(friend, "I feel a lot better. Thank you for listening.")
 		return
-	say(pick("I hadn't thought of it like that.", "It's just hard out here, you know?", "Some days I hear the hive in my sleep.", "My family's a long way from here.", "Go on, I'm listening.", "That helps, it really does."))
+	say(pick("I hadn't thought of it like that.", "It's hard out here, you know?", "My family's a long way away.", "Go on, I'm listening.", "That helps."))
 
-/// Needs a letter with their name on it.
 /mob/living/carbon/human/colony_npc/customer/applicant/set_request()
-	request = "I need a letter of reference to get a new job. Could someone write one? It has to have my name on it, [real_name], and a few good lines about me."
+	request = "Could someone write me a letter of reference? It needs my name, [real_name], and a few good lines about me."
 	pay = LETTER_PAY
 	pay_reason = "writing a letter of reference"
 
@@ -313,13 +312,12 @@
 		return "Could you say a bit more about me than that?"
 	return null
 
-/// Wants to hear somebody play an instrument.
 /mob/living/carbon/human/colony_npc/customer/music_lover
 	var/heard = 0
 	var/listen_timer
 
 /mob/living/carbon/human/colony_npc/customer/music_lover/set_request()
-	request = "It's far too quiet out here. Can anyone play an instrument? I'll pay for a minute of live music."
+	request = "It's too quiet here. Can anyone play an instrument for a minute?"
 	pay = MUSIC_PAY
 	pay_reason = "playing music"
 	listen_timer = addtimer(CALLBACK(src, PROC_REF(listen)), 5 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
@@ -356,7 +354,7 @@
 	parcel = new(drop_point, src)
 	pay = round(PARCEL_PAY + get_dist(src, drop_point) * PARCEL_PAY_PER_TILE)
 	pay_reason = "delivering a parcel"
-	request = "My parcel was dropped off at [get_area_name(drop_point)] ([drop_point.x], [drop_point.y]) by mistake. [pay]c to whoever brings it to me."
+	request = "My parcel was dropped off at [get_area_name(drop_point)] ([drop_point.x], [drop_point.y]) by mistake. Could someone bring it to me?"
 
 /mob/living/carbon/human/colony_npc/customer/addressee/Destroy()
 	QDEL_NULL(parcel)
@@ -421,7 +419,7 @@
 
 /obj/structure/maintenance_fault/chore/mess
 	name = "filthy mess"
-	desc = "Nobody wants to know what this was. A mop, soap, a rag or space cleaner would shift it."
+	desc = "A mop, soap, a rag or space cleaner would shift it."
 	icon = 'icons/effects/blood.dmi'
 	icon_state = "vomit_1"
 	layer = LOW_OBJ_LAYER
@@ -435,7 +433,7 @@
 
 /obj/structure/maintenance_fault/chore/robot
 	name = "broken service robot"
-	desc = "It twitches, beeps sadly and goes nowhere."
+	desc = "It twitches and beeps, but goes nowhere."
 	icon = 'icons/obj/aibots.dmi'
 	icon_state = "cleanbot0"
 	pay = ROBOT_PAY
@@ -473,7 +471,7 @@
 
 /obj/structure/maintenance_fault/chore/reading
 	name = "strange reading"
-	desc = "The air shimmers here, and electronics act up. The colony's scientists would pay for a study. Hold a multitool, a health analyzer or a motion detector to it for a while."
+	desc = "The air shimmers here. A multitool, a health analyzer or a motion detector could record it."
 	icon_state = "shieldsparkles"
 	alpha = 160
 	pay = READING_PAY
@@ -492,7 +490,7 @@
 
 /obj/structure/maintenance_fault/chore/checkpoint
 	name = "patrol checkpoint"
-	desc = "A tag for guards to scan on their rounds. Only people with police training can check in."
+	desc = "Guards check in here on their rounds. It takes police training."
 	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
 	icon_state = "checkpoint"
 	pay = PATROL_PAY
@@ -509,10 +507,9 @@
 		finish(user)
 	return TRUE
 
-/// Something old under the ground. Dug up with a shovel, slowly.
 /obj/structure/maintenance_fault/chore/dig_site
 	name = "dig site"
-	desc = "Stakes and string mark out a patch of ground. Something old is buried here, and the museum pays for it. Dig it up with a shovel, carefully."
+	desc = "Something old is buried here. It can be dug up with a shovel."
 	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
 	icon_state = "dig_site"
 	layer = LOW_OBJ_LAYER

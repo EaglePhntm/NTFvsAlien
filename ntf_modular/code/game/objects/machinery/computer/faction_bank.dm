@@ -40,9 +40,9 @@
 			continue
 		dat += "<tr><td>[department]</td><td>[get_account_balance(fund)]c</td>"
 		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='allocate'><input type='hidden' name='target' value='[account_key(fund)]'>"
-		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'> <input class='bank-btn bank-btn-good' type='submit' value='Send'></form></td>"
+		dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>c <input class='bank-btn bank-btn-good' type='submit' value='Send'></form></td>"
 		dat += "<td><form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='auto_transfer'><input type='hidden' name='target' value='[account_key(fund)]'>"
-		dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='[get_department_auto_transfer(faction, department)]'> <input class='bank-btn' type='submit' value='Set'></form></td></tr>"
+		dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='[get_department_auto_transfer(faction, department)]'>c <input class='bank-btn' type='submit' value='Set'></form></td></tr>"
 	dat += "</table><div class='bank-muted'>Money is sent from the [COMMAND_DEPARTMENT] fund. A negative amount per cycle takes money back from the department instead. [economy_cycle_text()]</div>"
 	var/auto_pay = auto_pay_enabled(GLOB.payroll_auto_pay, faction)
 	dat += "<div class='bank-row'><span class='bank-label'>Automatic wage funding</span><span class='[auto_pay ? "bank-ok" : "bank-warn"]'>[auto_pay ? "ON" : "OFF"]</span>"
@@ -64,7 +64,7 @@
 
 		dat += "<form name='bank_fine' action='?src=[text_ref(owner)]' method='get'>"
 		dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='fine'><input type='hidden' name='target' value='[key]'>"
-		dat += "<div class='bank-row'><span class='bank-label'>Issue fine</span>$<input class='bank-input bank-input-sm' type='text' name='amount' value='100'>"
+		dat += "<div class='bank-row'><span class='bank-label'>Issue fine</span><input class='bank-input bank-input-sm' type='text' name='amount' value='100'>c"
 		dat += "Reason: <input class='bank-input' type='text' name='reason' value='Infraction'>"
 		dat += "<input class='bank-btn bank-btn-bad' type='submit' value='Issue fine'></div></form>"
 
@@ -95,7 +95,7 @@
 		else
 			dat += "<form name='bank_create' action='?src=[text_ref(owner)]' method='get'>"
 			dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='create'>"
-			dat += "<div class='bank-row'><span class='bank-label'>Starting balance</span>$<input class='bank-input bank-input-sm' type='text' name='starting_amount' value='0'>"
+			dat += "<div class='bank-row'><span class='bank-label'>Starting balance</span><input class='bank-input bank-input-sm' type='text' name='starting_amount' value='0'>c"
 			dat += "<input class='bank-btn bank-btn-good' type='submit' value='Create and link account'></div></form>"
 	else
 		dat += "<div class='bank-muted'>Insert an ID card to create and link a new bank account.</div>"

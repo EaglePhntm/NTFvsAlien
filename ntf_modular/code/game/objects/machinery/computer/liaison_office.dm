@@ -49,7 +49,7 @@
 	dat += "<div class='bank-card'><h3>Cycle transfer</h3>"
 	dat += "<form name='liaison_transfer' action='?src=[text_ref(owner)]' method='get'>"
 	dat += "<input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='liaison_action' value='set_transfer'>"
-	dat += "<div class='bank-row'><span class='bank-label'>Amount per cycle</span>$<input class='bank-input bank-input-sm' type='text' name='amount' value='[round(GLOB.operational_command_transfers[faction], 0.01)]'>"
+	dat += "<div class='bank-row'><span class='bank-label'>Amount per cycle</span><input class='bank-input bank-input-sm' type='text' name='amount' value='[round(GLOB.operational_command_transfers[faction], 0.01)]'>c"
 	dat += "<input class='bank-btn bank-btn-good' type='submit' value='Set transfer'></div>"
 	dat += "<div class='bank-muted'>This amount is moved from the operational budget to [COMMAND_DEPARTMENT] Fund at the start of each day, on top of the departments' baseline funding, if funds are available.</div>"
 	dat += "</form>"
@@ -67,7 +67,7 @@
 		if(fund)
 			dat += "<option value='[account_key(fund)]'>[department] Fund</option>"
 	dat += "</select>"
-	dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>"
+	dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>c"
 	dat += "<input class='bank-input' type='text' name='reason' value='Operational allocation'>"
 	dat += "<input class='bank-btn' type='submit' value='Transfer out'></div></form>"
 
@@ -82,7 +82,7 @@
 		if(fund)
 			dat += "<option value='[account_key(fund)]'>[department] Fund</option>"
 	dat += "</select>"
-	dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>"
+	dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='1000'>c"
 	dat += "<input class='bank-input' type='text' name='reason' value='Operational budget deposit'>"
 	dat += "<input class='bank-btn bank-btn-good' type='submit' value='Deposit in'></div></form>"
 
@@ -94,7 +94,7 @@
 			continue
 		dat += "<option value='[text_ref(H)]'>[html_encode(H.real_name)] ([job_display_name(H.job)])</option>"
 	dat += "</select>"
-	dat += "$<input class='bank-input bank-input-sm' type='text' name='amount' value='500'>"
+	dat += "<input class='bank-input bank-input-sm' type='text' name='amount' value='500'>c"
 	dat += "<input class='bank-input' type='text' name='reason' value='Merit bonus'>"
 	dat += "<input class='bank-btn bank-btn-good' type='submit' value='Pay bonus'></div></form></div>"
 

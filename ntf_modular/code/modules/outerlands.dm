@@ -271,7 +271,7 @@ SUBSYSTEM_DEF(outerlands)
 
 /obj/structure/outerlands_exit
 	name = "trail marker"
-	desc = "Ropes and a signpost. From here you can head back towards the colony, on whichever side you like."
+	desc = "Ropes and a signpost. You can head back towards the colony from here."
 	icon = 'ntf_modular/icons/obj/outerlands.dmi'
 	icon_state = "exit"
 	anchored = TRUE

@@ -54,7 +54,7 @@
 
 /// Lands a pod with injured people in it. Returns the landing, or null if there was nowhere to land.
 /proc/crash_land_patients(amount = pickweight(list("1" = 70, "2" = 22, "3" = 8)))
-	var/turf/site = SScolony_jobs.find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_crash_pod)), attempts = 3000)
+	var/turf/site = SScolony_jobs.find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_crash_pod)), attempts = 3000, thorough = TRUE)
 	if(!site)
 		return null
 	var/obj/docking_port/mobile/pod = SSshuttle.load_template_to_transit(SSmapping.shuttle_templates[SHUTTLE_CRASH_POD])
@@ -119,7 +119,7 @@
 	var/mob/living/carbon/human/crash_patient/speaker = waiting[1]
 	var/who = speaker.faction == FACTION_NEUTRAL ? "a civilian" : "with [speaker.faction]"
 	var/others = length(waiting) > 1 ? " There are [length(waiting)] of us and we're all" : " I'm"
-	colony_radio(speaker.real_name, "Mayday, mayday! This is [speaker.real_name], [who]. My pod's gone down at [place] ([dock.x], [dock.y]).[others] badly hurt. Anyone who can treat us gets paid. The autopilot's trying to lift off again, so please hurry!", dock.loc)
+	colony_radio(speaker.real_name, "Mayday, mayday! This is [speaker.real_name], [who]. My pod's gone down at [place] ([dock.x], [dock.y]).[others] badly hurt. We'll pay for treatment. The autopilot takes off again in [DisplayTimeText(leaves_at - world.time)], so please hurry!", dock.loc)
 	log_game("[length(waiting)] crash patient\s ([speaker.faction]) called for help from [AREACOORD(dock)].")
 
 /// Leaves once the time is up and nobody but patients who gave up is aboard.
