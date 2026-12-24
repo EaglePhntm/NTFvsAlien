@@ -357,7 +357,10 @@ SUBSYSTEM_DEF(job)
 			if(length(GLOB.latejoinsom))
 				SendToAtom(M, pick(GLOB.latejoinsom))
 				return
-		if(FACTION_CLF) // They pass for colonists, so they arrive like colonists.
+		if(FACTION_CLF) // They pass for colonists, so without a base of their own they arrive like colonists.
+			if(length(GLOB.latejoinclfcell))
+				SendToAtom(M, pick(GLOB.latejoinclfcell))
+				return
 			if(length(GLOB.latejoinsurvivor))
 				SendToAtom(M, pick(GLOB.latejoinsurvivor))
 				return

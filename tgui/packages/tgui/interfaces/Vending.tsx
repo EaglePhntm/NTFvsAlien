@@ -149,7 +149,7 @@ const Buying = (props: BuyingModalProps) => {
     <Section title={'You have selected ' + vending.product_name}>
       <Box>
         Please swipe your ID to pay{' '}
-        {vending.prod_price > 0 ? '$' + vending.prod_price : 'for the article'}.
+        {vending.prod_price > 0 ? vending.prod_price + 'c' : 'for the article'}.
         <Divider />
         <Button onClick={() => act('swipe')} icon="id-card" ml="6px">
           Swipe
@@ -197,7 +197,7 @@ const ProductEntry = (props: VendingProductEntryProps) => {
         <>
           {!!prod_price && (
             <Box inline mr={1}>
-              {'$' + prod_price}
+              {prod_price}c
             </Box>
           )}
           {stock >= 0 && (

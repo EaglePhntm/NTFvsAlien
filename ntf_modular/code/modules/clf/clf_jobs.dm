@@ -1,6 +1,6 @@
 /*
  * Colonial Liberation Force: a poorly equipped cell of terrorists that looks like any other group of colonists.
- * They arrive where colonists arrive, carry a forged colony ID, and show up in the records under a made-up job.
+ * They arrive at their base if the map has one and where colonists arrive if not, carry a forged colony ID, and show up in the records under a made-up job.
  * Their guns are old and few. One crate of extra weapons is hidden somewhere on the ground (clf_cache.dm).
  */
 /datum/job/clf
@@ -27,7 +27,9 @@
 	var/list/cover_titles = list("Civilian Colonist", "Assistant Colonist", "Miner Colonist", "Technician Colonist", "Salesman Colonist")
 
 /datum/job/clf/return_spawn_turf()
-	var/list/spots = GLOB.spawns_by_job[type] || GLOB.latejoinsurvivor
+	var/list/spots = GLOB.spawns_by_job[type]
+	if(!length(spots))
+		spots = length(GLOB.latejoinclfcell) ? GLOB.latejoinclfcell : GLOB.latejoinsurvivor
 	return length(spots) ? pick(spots) : null
 
 /datum/job/clf/after_spawn(mob/living/L, mob/M, latejoin = FALSE)
@@ -113,6 +115,12 @@ Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolut
 /datum/skills/civilian/survivor/clf/leader
 	name = "CLF Cell Leader"
 	leadership = SKILL_LEAD_TRAINED
+
+// Rooms of the CLF's base are defined with the map that has them.
+/area/antag_ship/clf_base
+	name = "CLF Base"
+	requires_power = TRUE
+	always_unpowered = FALSE
 
 /obj/effect/landmark/start/job/clf_cell
 	icon_state = "Shaft Miner"

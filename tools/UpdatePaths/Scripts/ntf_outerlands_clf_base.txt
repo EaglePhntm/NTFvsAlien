@@ -1,0 +1,23 @@
+# Only for outerlands.dmm, and before ntf_clf_to_cult.txt. The base in its south-east belongs to the CLF, not to the cult.
+/obj/effect/landmark/start/latejoinclf : /obj/effect/landmark/start/latejoinclfcell{@OLD}
+/obj/effect/landmark/start/job/clf/standard : /obj/effect/landmark/start/job/clf_cell{@OLD}
+/obj/effect/landmark/start/job/clf/breeder : /obj/effect/landmark/start/job/clf_cell{@OLD}
+/obj/effect/landmark/start/job/clf/medic : /obj/effect/landmark/start/job/clf_cell/medic{@OLD}
+/obj/effect/landmark/start/job/clf/specialist : /obj/effect/landmark/start/job/clf_cell/tech{@OLD}
+/obj/effect/landmark/start/job/clf/leader : /obj/effect/landmark/start/job/clf_cell/leader{@OLD}
+/obj/effect/landmark/start/job/synthetic/clf : @DELETE
+/obj/effect/landmark/start/job/prisonerclf : @DELETE
+/obj/item/xeno_iff_tag/clf : @DELETE
+/obj/item/storage/box/crate/loot/telecomm_tower_pack/clf : @DELETE
+/obj/item/storage/backpack/marine/radiopack/clf_net : /obj/item/storage/backpack
+/obj/structure/transmitter/clf_net/desk : /obj/structure/transmitter/colony_net/desk{@OLD}
+/obj/machinery/faxmachine/clf : /obj/machinery/faxmachine{@OLD}
+/obj/machinery/vending/engivend/clf : /obj/machinery/vending/engivend{@OLD}
+/obj/machinery/vending/weapon/clf : /obj/structure/closet/crate/clf_cache
+/obj/machinery/vending/armor_supply/icc/clf : @DELETE
+/obj/machinery/loadout_vendor/clf : @DELETE
+/obj/structure/closet/secure_closet/engineering_personal/clf : /obj/structure/closet/toolcloset
+/obj/machinery/cic_maptable/clf : @DELETE
+/obj/machinery/computer/supplycomp/clf : @DELETE
+/obj/machinery/computer/voucher/clf : @DELETE
+/obj/docking_port/stationary/supplyclf : @DELETE

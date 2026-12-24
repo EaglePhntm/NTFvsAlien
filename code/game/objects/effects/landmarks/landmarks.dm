@@ -73,6 +73,11 @@
 	GLOB.latejoincult += loc
 	return INITIALIZE_HINT_QDEL
 
+/obj/effect/landmark/start/latejoinclfcell/Initialize(mapload)
+	. = ..()
+	GLOB.latejoinclfcell += loc
+	return INITIALIZE_HINT_QDEL
+
 /obj/effect/landmark/start/latejoinsurvivor/Initialize(mapload)
 	. = ..()
 	GLOB.latejoinsurvivor += loc

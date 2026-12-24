@@ -15,7 +15,7 @@
 	briefing = list(
 		"Guns come in through you. The police found a few, but not where they come from.",
 		"Your small radio isn't one. Use it somewhere quiet to call in your gun stash, and use it again next to the stash to pack it up.",
-		"The stash takes money from your bank account, which is on your ID. Your last deal left you $[SMUGGLER_SEED_MONEY]. What you charge your customers is up to you.",
+		"The stash takes money from your bank account, which is on your ID. Your last deal left you [SMUGGLER_SEED_MONEY]c. What you charge your customers is up to you.",
 	)
 
 /datum/antagonist/colony/gun_smuggler/give_gear()
