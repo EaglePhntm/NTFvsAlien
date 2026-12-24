@@ -3,7 +3,7 @@
 
 /obj/item/food/herby_cheese
 	name = "herby cheese"
-	desc = "As a staple of mothic cuisine, cheese is often augmented with various flavours to keep variety in their diet. Herbs are one such addition, and are particularly beloved."
+	desc = "As a staple of mothic cuisine, cheese is often augmented with various flavours to keep variety in their diet."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "herby_cheese"
 	trash = /obj/item/reagent_containers/cup/bowl
@@ -15,7 +15,7 @@
 
 /obj/item/food/grilled_cheese
 	name = "grilled cheese"
-	desc = "As prescribed by Lord Alton, blessed be his name, 99.997% of the world's recipes for grilled cheese flat out lie: never once is the cheese grilled, it is merely a griddled sandwich containing melted cheese. This, on the other hand, is truly grilled cheese, grillmarks and all."
+	desc = "A cheese sandwich that was actually grilled, as prescribed by Lord Alton."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "grilled_cheese"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 8, /datum/reagent/carbon = 1)
@@ -37,7 +37,7 @@
 
 /obj/item/food/toasted_seeds
 	name = "toasted seeds"
-	desc = "While they're far from filling, toasted seeds are a popular snack amongst the moths. Salt, sugar, or even some more exotic flavours may be added for some extra pep."
+	desc = "While they're far from filling, toasted seeds are a popular snack amongst the moths."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "toasted_seeds"
 	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 5)
@@ -48,7 +48,7 @@
 
 /obj/item/food/engine_fodder
 	name = "engine fodder"
-	desc = "A common snack for engineers on the mothic fleet, made of seeds, nuts, chocolate, popcorn, and potato chips- designed to be dense with calories and easy to snack on when an extra boost is needed."
+	desc = "Seeds, nuts, chocolate, popcorn, and potato chips. A common snack for engineers on the mothic fleet."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "engine_fodder"
 	list_reagents = list(
@@ -82,7 +82,7 @@
 
 /obj/item/food/squeaking_stir_fry
 	name = "skeklitmischtpoppl" //skeklit = squeaking, mischt = stir, poppl = fry
-	desc = "A mothic classic made with cheese curds and tofu (amongst other things). Translated literally the name means 'squeaking stir fry', a name given due to the distinctive squeak of the proteins."
+	desc = "A mothic classic made with cheese curds and tofu (amongst other things)."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "squeaking_stir_fry"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 8, /datum/reagent/consumable/nutriment/vitamin = 6)
@@ -116,7 +116,7 @@
 
 /obj/item/food/loaded_curds
 	name = "ozlsettitæloskekllön ede pommes" //ozlsettit = overflowing (ozl = over, sett = flow, it = ing), ælo = cheese, skekllön = curds (skeklit = squeaking, llön = pieces/bits), ede = and, pommes = fries (hey, France!)
-	desc = "What's better than cheese curds? Deep fried cheese curds! What's better than deep fried cheese curds? Deep fried cheese curds with chili (and more cheese) on top! And what's better than that? Putting it on fries!"
+	desc = "What's better than cheese curds? Deep fried cheese curds!"
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "loaded_curds"
 	list_reagents = list(
@@ -137,7 +137,7 @@
 
 /obj/item/food/baked_cheese_platter
 	name = "stanntkraktælo" //stannt = oven, krakt = baked, ælo = cheese
-	desc = "A baked cheese wheel: a mothic favourite for sharing. Usually served with crispy bread slices for dipping, because the only thing better than good cheese is good cheese on bread."
+	desc = "A baked cheese wheel: a mothic favourite for sharing."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "baked_cheese_platter"
 	list_reagents = list(
@@ -221,7 +221,7 @@
 
 /obj/item/food/big_baked_rice
 	name = "big baked rice"
-	desc = "A mothic favourite, baked rice can be filled with a variety of vegetable fillings to make a delicious meal to share. Potatoes are also often layered on the bottom of the cooking vessel to create a flavourful crust which is hotly contested amongst diners."
+	desc = "A mothic favourite, baked rice can be filled with a variety of vegetable fillings to make a delicious meal to share."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "big_baked_rice"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 18, /datum/reagent/consumable/nutriment/vitamin = 42)
@@ -254,7 +254,7 @@
 
 /obj/item/food/oven_baked_corn
 	name = "oven-baked corn"
-	desc = "A cob of corn, baked in the roasting heat of an oven until it blisters and blackens. Beloved as a quick yet flavourful and filling component for dishes on the Fleet."
+	desc = "A cob of corn, baked in the roasting heat of an oven until it blisters and blackens."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "oven_baked_corn"
 	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 6, /datum/reagent/carbon = 1)
@@ -386,7 +386,7 @@
 
 /obj/item/food/fueljacks_lunch
 	name = "\improper Fueljack's lunch"
-	desc = "A dish made from fried vegetables, popular amongst fueljacks- the brave moths who operate the fuel skimmers to keep the fleet running. Given the constant need for fuel, and the limited windows in which the stars align for harvesting (literally), they'll often take packed meals to save on trips to the mess, which they heat using the fresh canisters."
+	desc = "A dish made from fried vegetables, popular amongst fueljacks- the brave moths who operate the fuel skimmers to keep the fleet running."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "fueljacks_lunch"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 8, /datum/reagent/consumable/nutriment/protein = 8)
@@ -403,7 +403,7 @@
 
 /obj/item/food/mac_balls
 	name = "macheronirölen"
-	desc = "Fried balls of macaroni cheese dipped in corn batter, served with tomato sauce. A popular snack across the galaxy, and especially on the Mothic Fleet- where they tend to use Ready-Donk as the base."
+	desc = "Fried balls of macaroni cheese dipped in corn batter, served with tomato sauce."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "mac_balls"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/protein = 10)
@@ -418,7 +418,7 @@
 
 /obj/item/food/sustenance_bar
 	name = "surplus fleet PSB"
-	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is, like most artificially-flavoured moth food, mixed-herb flavoured."
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "sustenance_bar"
 	trash = /obj/item/trash/candy
@@ -429,7 +429,7 @@
 
 /obj/item/food/sustenance_bar/neapolitan
 	name = "surplus fleet PSB- neapolitan flavour"
-	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is neapolitan flavoured- strawberry, vanilla, and chocolate."
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage."
 	tastes = list(
 		"strawberry" = 1,
 		"vanilla" = 1,
@@ -438,7 +438,7 @@
 
 /obj/item/food/sustenance_bar/cheese
 	name = "surplus fleet PSB- three-cheese flavour"
-	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is three-cheese flavoured- parmesan, mozzarella, and cheddar."
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage."
 	tastes = list(
 		"parmesan" = 1,
 		"mozzarella" = 1,
@@ -447,7 +447,7 @@
 
 /obj/item/food/sustenance_bar/mint
 	name = "surplus fleet PSB- mint choc chip flavour"
-	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is mint choc chip flavoured- peppermint, dark chocolate, and potato chips, showing that mothkind has no idea what mint choc chip is."
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage."
 	tastes = list(
 		"peppermint" = 1,
 		"potato chips(?)" = 1,
@@ -501,7 +501,7 @@
 
 /obj/item/food/salad/fleet_salad
 	name = "lörtonknusksolt" //lörton = fleet, knusksolt = salad (knusk = crisp, solt = bowl)
-	desc = "Lörtonknusksolt, or Fleet Salad in GalCom, is commonly seen at the snack bars and canteens aboard the Fleet. The grilled cheese makes it particularly filling, while the croutons provide a crunchy kick."
+	desc = "Lörtonknusksolt, or Fleet Salad in GalCom, is commonly seen at the snack bars and canteens aboard the Fleet."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "fleet_salad"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 10, /datum/reagent/consumable/nutriment/vitamin = 12)
@@ -531,7 +531,7 @@
 
 /obj/item/food/salad/moth_kachumbari
 	name = "\improper Kæniatknusksolt" //Kæniat = Kenyan, knusksolt = salad
-	desc = "Originally a Kenyan recipe, kachumbari is yet another cross-cultural favourite from humanity that has been adopted by the moths- though some ingredients have been necessarily changed."
+	desc = "A salad from Kenya that the moths have made their own."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "moth_kachumbari"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 18)
@@ -548,7 +548,7 @@
 
 /obj/item/food/raw_mothic_margherita
 	name = "raw mothic margherita pizza"
-	desc = "Another human classic adopted by the moths, mothic pizza is characterised by the use of fresh ingredients, particularly fresh mozzarella, and the use of strong flour to produce a glutenous dough."
+	desc = "Mothic pizza, made with fresh ingredients and a glutenous dough."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "raw_margherita_pizza"
 	list_reagents = list(
@@ -905,7 +905,7 @@
 
 /obj/item/food/moth_cheese_cakes
 	name = "\improper ælorölen" //ælo = cheese, rölen = balls
-	desc = "Ælorölen (cheese balls) are a traditional mothic dessert, made of soft cheese, powdered sugar and flour, rolled into balls, battered and then deep fried. They're often served with either chocolate sauce or honey, or sometimes both!"
+	desc = "Ælorölen (cheese balls) are a traditional mothic dessert, made of soft cheese, powdered sugar and flour, rolled into balls, battered and then deep fried."
 	icon = 'ntf_modular/icons/obj/food/moth.dmi'
 	icon_state = "moth_cheese_cakes"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 8, /datum/reagent/consumable/sugar = 12)

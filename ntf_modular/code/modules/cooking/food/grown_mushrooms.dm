@@ -46,7 +46,7 @@
 	plantname = "odious_puffball"
 	icon = 'ntf_modular/icons/obj/service/hydroponics/harvest.dmi'
 	name = "odious puffball"
-	desc = "<I>Lycoperdon Faetidus</I>: This puffball is considered a great nuisance not only because of the highly irritating nature of its spores, but also because of its considerable size and unsightly appearance."
+	desc = "<I>Lycoperdon Faetidus</I>: An unsightly puffball with highly irritating spores."
 	icon_state = "odious_puffball"
 	tastes = list(
 		"rotten garlic" = 2,

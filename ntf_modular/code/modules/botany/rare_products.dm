@@ -85,7 +85,7 @@
 /obj/item/food/grown/kronkus
 	plantname = "kronkus"
 	name = "kronkus vine segment"
-	desc = "A piece of mature kronkus vine. It exudes a sharp and noxious odor. It can be fermented to create a crude extract used by space-barge hobos to keep awake when the engine fumes creep into their shacks."
+	desc = "A piece of mature kronkus vine. It exudes a sharp and noxious odor."
 	icon_state = "kronkus"
 	filling_color = "#37946e"
 	foodtypes = VEGETABLES | TOXIC
@@ -431,7 +431,7 @@ GLOBAL_LIST_INIT(durathread_recipes, list(
 
 /obj/item/food/drug/opium
 	name = "opium"
-	desc = "A little of it, taken as much as a grain of ervum is a pain-easer, and a sleep-causer, and a digester... but being drank too much it hurts, making spacemen lethargical, and it kills."
+	desc = "A little of it eases pain and brings sleep. Too much of it kills."
 	tastes = list("amber" = 1, "a bitter vanilla" = 1)
 	list_reagents = list(/datum/reagent/medicine/oxycodone = 10, /datum/reagent/consumable/sugar = 1)
 

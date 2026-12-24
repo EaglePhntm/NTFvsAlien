@@ -233,7 +233,7 @@
 /// Makes coffee out of whole dried beans
 /obj/machinery/coffeemaker/impressa
 	name = "impressa coffeemaker"
-	desc = "An industry-grade Impressa Modello 5 Coffeemaker of the Piccionaia Home Appliances premium coffeemakers product line. Makes coffee from fresh dried whole beans."
+	desc = "An industry-grade Impressa Modello 5 Coffeemaker of the Piccionaia Home Appliances premium coffeemakers product line."
 	icon_state = "coffeemaker_impressa"
 	density = TRUE
 	brew_time = 15 SECONDS

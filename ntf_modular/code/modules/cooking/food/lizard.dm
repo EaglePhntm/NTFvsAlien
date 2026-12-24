@@ -3,7 +3,7 @@
 
 /obj/item/food/raw_headcheese
 	name = "raw headcheese block"
-	desc = "A common food on Tizira, headcheese is traditionally made of an animal's head, with the organs removed, boiled until it falls apart, at which point it is collected, strained of moisture, salted heavily, packed into blocks, and left to dry and age for several months. The resulting hard block tastes similar to cheese."
+	desc = "A common food on Tizira, made of an animal's head that is boiled, salted heavily, and left to dry for months."
 	icon = 'ntf_modular/icons/obj/food/lizard.dmi'
 	icon_state = "raw_lizard_cheese"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 15, /datum/reagent/consumable/sodiumchloride = 5)
@@ -63,7 +63,7 @@
 /obj/item/food/moonfish_eggs
 	name = "moonfish eggs"
 	gender = PLURAL
-	desc = "The moonfish lays large, translucent blue eggs which are prized in lizard cooking. Their flavour is similar to caviar, but generally is described as deeper and more complex."
+	desc = "The moonfish lays large, translucent blue eggs which are prized in lizard cooking."
 	icon = 'ntf_modular/icons/obj/food/lizard.dmi'
 	icon_state = "moonfish_eggs"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 5, /datum/reagent/consumable/nutriment/vitamin = 3)
@@ -105,7 +105,7 @@
 
 /obj/item/food/lizard_fries
 	name = "loaded poms-franzisks"
-	desc = "One of the many human foods to make its way to the lizards was french fries, which are called poms-franzisks in Draconic. When topped with barbecued meat and sauce, they make a hearty meal."
+	desc = "One of the many human foods to make its way to the lizards was french fries, which are called poms-franzisks in Draconic."
 	icon = 'ntf_modular/icons/obj/food/lizard.dmi'
 	icon_state = "lizard_fries"
 	trash = /obj/item/plate
@@ -233,7 +233,7 @@
 
 /obj/item/food/lizard_surf_n_turf
 	name = "\improper Zagosk surf 'n' turf smorgasbord"
-	desc = "A massive platter of Tizira's finest meat and seafood, typically shared by groups at the beach. Of course, nothing's stopping you eating it on your own... fatass."
+	desc = "A massive platter of Tizira's finest meat and seafood, typically shared by groups at the beach."
 	icon = 'ntf_modular/icons/obj/food/lizard.dmi'
 	icon_state = "surf_n_turf"
 	list_reagents = list(
@@ -261,7 +261,7 @@
 
 /obj/item/food/spaghetti/snail_nizaya
 	name = "desert snail nizaya"
-	desc = "A high class pasta dish from Tizira's vineyard region of Valyngia. Traditionally made with only the finest Tiziran wine... but the human swill will do, in a pinch."
+	desc = "A high class pasta dish from Tizira's vineyard region of Valyngia."
 	icon = 'ntf_modular/icons/obj/food/lizard.dmi'
 	icon_state = "snail_nizaya"
 	list_reagents = list(
@@ -481,7 +481,7 @@
 /obj/item/food/pizza/flatbread/italic
 	icon = 'ntf_modular/icons/obj/food/lizard.dmi'
 	name = "\improper Italic flatbread"
-	desc = "The introduction of human foods to Tizira led to an advancement in lizard cooking- the Italic flatbread is now a common sight on the menus of takeout stores on the planet."
+	desc = "An Italic flatbread, now a common sight on the menus of takeout stores on Tizira."
 	icon_state = "italic_flatbread"
 	list_reagents = list(
 		/datum/reagent/consumable/nutriment = 15,

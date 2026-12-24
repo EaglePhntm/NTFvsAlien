@@ -78,7 +78,7 @@
 /obj/item/food/spaghetti/kitsune_udon
 	icon = 'ntf_modular/icons/obj/food/spaghetti.dmi'
 	name = "kitsune udon"
-	desc = "A vegetarian udon made of fried tofu and onions, made sweet and savory with sugar and soy sauce. The name comes from an old folktale about a fox enjoying fried tofu."
+	desc = "A vegetarian udon made of fried tofu and onions, made sweet and savory with sugar and soy sauce."
 	icon_state = "kitsune_udon"
 	trash = /obj/item/reagent_containers/cup/bowl
 	list_reagents = list(

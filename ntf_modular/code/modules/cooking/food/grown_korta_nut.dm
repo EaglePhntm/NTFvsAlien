@@ -5,7 +5,7 @@
 	plantname = "korta_nut"
 	icon = 'ntf_modular/icons/obj/service/hydroponics/harvest.dmi'
 	name = "korta nut"
-	desc = "A little nut of great importance. Has a peppery shell which can be ground into flour and a soft, pulpy interior that produces a milky fluid when juiced. Or you can eat them whole, as a quick snack."
+	desc = "A little nut of great importance."
 	icon_state = "korta_nut"
 	foodtypes = NUTS
 	tastes = list("peppery heat" = 1)

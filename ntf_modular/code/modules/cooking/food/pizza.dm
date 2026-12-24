@@ -201,7 +201,7 @@
 /obj/item/food/pizzaslice/moldy
 	icon = 'ntf_modular/icons/obj/food/pizza.dmi'
 	name = "moldy pizza slice"
-	desc = "This was once a perfectly good slice of pizza pie, but now it lies here, rancid and bursting with spores. What a bummer! But we should not dwell on the past, only look towards the future."
+	desc = "This was once a perfectly good slice of pizza pie, but now it lies here, rancid and bursting with spores. What a bummer!"
 	icon_state = "moldy_slice"
 	list_reagents = list(
 		/datum/reagent/consumable/nutriment = 4,

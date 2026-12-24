@@ -146,7 +146,7 @@
 
 /obj/item/food/bread/reispan
 	name = "reispan"
-	desc = "Though the concept of rice bread has been common in Asia for centuries, the reispan as we know it today is most commonly associated with Mars- where limited arable land has forced ingenuity."
+	desc = "A bread made of rice, invented on Mars, where there is little land to grow wheat on."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "reispan"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 15)
@@ -168,7 +168,7 @@
 
 /obj/item/food/salad/hurricane_rice
 	name = "hurricane fried rice"
-	desc = "Inspired by nasi goreng, this piquant rice dish comes straight from Prospect, on Mars, and its night markets. It's named for its distinctive cooking style, where the frying rice is given lots of airtime while being flipped, mostly because it looks really cool for the customers."
+	desc = "Inspired by nasi goreng, this piquant rice dish comes straight from Prospect, on Mars, and its night markets."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "hurricane_rice"
 	list_reagents = list(
@@ -210,7 +210,7 @@
 
 /obj/item/food/salad/hawaiian_fried_rice
 	name = "\improper Hawaiian fried rice"
-	desc = "Not a traditional Hawaiian dish, Hawaiian fried rice instead utilises a pastiche of Hawaiian ingredients- including diced Chap and, controversially, pineapple. Purists are split on whether pineapple belongs in rice."
+	desc = "Not a traditional Hawaiian dish, Hawaiian fried rice instead utilises a pastiche of Hawaiian ingredients- including diced Chap and, controversially, pineapple."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "hawaiian_fried_rice"
 	list_reagents = list(
@@ -357,7 +357,7 @@
 
 /obj/item/food/salad/martian_fried_noodles
 	name = "\improper Martian fried noodles"
-	desc = "Fried noodles from the red planet. Martian cooking draws from many cultures, and these noodles are no exception- there's elements of Malay, Thai, Chinese, Korean and Japanese cuisine in here."
+	desc = "Fried noodles from the red planet."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "martian_fried_noodles"
 	list_reagents = list(
@@ -397,7 +397,7 @@
 
 /obj/item/food/salad/setagaya_curry
 	name = "\improper Setagaya curry"
-	desc = "Made famous by a cafe in Setagaya, this curry's extensive recipe has gone on to be a closely-guarded secret amongst cafe owners across human space. The taste is said to replenish the diner's soul, whatever that means."
+	desc = "Made famous by a cafe in Setagaya, this curry's extensive recipe has gone on to be a closely-guarded secret amongst cafe owners across human space."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "setagaya_curry"
 	list_reagents = list(
@@ -435,7 +435,7 @@
 
 /obj/item/food/burger/chappy
 	name = "\improper Chappy patty"
-	desc = "Originally born of a night of drinking in a Big Blue Burger's kitchen, the Chappy patty has since become a staple of both Big Blue's menu and Hawaiian (or at least, faux-Hawaiian) cuisine galaxy-wide. Given Big Kahuna operates most of its stores on Mars, it's perhaps no wonder this dish is popular there."
+	desc = "Born of a night of drinking in a Big Blue Burger's kitchen, now a staple of the menu."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "chappy_patty"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/protein = 6)
@@ -494,7 +494,7 @@
 
 /obj/item/food/little_shiro_sandwich
 	name = "\improper Little Shiro sandwich"
-	desc = "A classic Martian sandwich, named for the first president of TerraGov to come from Mars. It features fried eggs, bulgogi beef, a kimchi salad, and a healthy topping of mozzarella cheese."
+	desc = "A classic Martian sandwich, named for the first president of TerraGov to come from Mars."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "marte_cubano_sandwich"
 	list_reagents = list(
@@ -536,7 +536,7 @@
 
 /obj/item/food/prospect_sunrise
 	name = "\improper Prospect Sunrise"
-	desc = "The second-most quintessential Martian breakfast sandwich. The most beautiful combination of omelette, bacon, pickles and cheese. Available in every cafe across Prospect."
+	desc = "The second-most quintessential Martian breakfast sandwich. The most beautiful combination of omelette, bacon, pickles and cheese."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "prospect_sunrise"
 	list_reagents = list(
@@ -617,7 +617,7 @@
 
 /obj/item/food/okonomiyaki
 	name = "okonomiyaki"
-	desc = "A Kansai classic, okonomiyaki consists of a savoury pancake filled with... well, whatever you want- although cabbage, nagaimo and dashi are pretty much required, as is the eponymous okonomiyaki sauce."
+	desc = "A savoury pancake from Kansai, filled with whatever you want, as long as there's cabbage in it."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "okonomiyaki"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 6)
@@ -672,7 +672,7 @@
 
 /obj/item/food/kebab/ti_hoeh_koe
 	name = "ti hoeh koe skewer"
-	desc = "Pig blood, mixed with rice, fried, and topped with peanut and coriander. It's an... acquired taste for sure, but it's popular at Prospect's night markets, brought by Taiwanese settlers."
+	desc = "Pig blood, mixed with rice, fried, and topped with peanut and coriander."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "ti_hoeh_koe"
 	list_reagents = list(
@@ -691,7 +691,7 @@
 
 /obj/item/food/kitzushi
 	name = "kitzushi"
-	desc = "A variant on inarizushi popular on Mars amongst vulpinids (and the wider animalid community), kitzushi integrates a spicy cheese and chilli mix inside the pocket for extra flavour."
+	desc = "A Martian take on inarizushi, with a spicy cheese and chilli mix inside."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "kitzushi"
 	list_reagents = list(
@@ -710,7 +710,7 @@
 
 /obj/item/food/epok_epok
 	name = "epok-epok"
-	desc = "A fried pastry snack from Malaysia, which migrated via Singapore into the Martian diet. Stuffed with curried chicken and potatoes, alongside a slice of hard boiled egg, it's a popular street food on the Red Planet."
+	desc = "A fried pastry snack from Malaysia, which migrated via Singapore into the Martian diet."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "epok_epok"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/protein = 4)
@@ -725,7 +725,7 @@
 
 /obj/item/food/roti_john
 	name = "roti john"
-	desc = "A classic Malaysian snack, the roti john consists of bread fried in a mixture of meat, egg and onion, yielding a result that's somewhere between French toast and an omelette."
+	desc = "Bread fried in a mixture of meat, egg and onion, somewhere between French toast and an omelette."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "roti_john"
 	list_reagents = list(
@@ -798,7 +798,7 @@
 
 /obj/item/food/wild_duck_fries
 	name = "wild duck fries"
-	desc = "Fries with shredded duck, ketchup, mayo, and Red Bay. A classic street food on Mars, although they're most often associated with Kwik-Kwak, Mars' favourite (and indeed, only) duck themed fast food chain."
+	desc = "Fries with shredded duck, ketchup, mayo, and Red Bay."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "wild_duck_fries"
 	list_reagents = list(
@@ -840,7 +840,7 @@
 
 /obj/item/food/salt_chilli_fries
 	name = "salt n' chilli fries"
-	desc = "The simple name of this dish doesn't tell the full story of its deliciousness- sure, salt and chilli are big components, but the onion, ginger and garlic are the real flavour heroes here."
+	desc = "There's more to it than salt and chilli: the onion, ginger and garlic are the real flavour heroes here."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "salt_chilli_fries"
 	list_reagents = list(
@@ -908,7 +908,7 @@
 
 /obj/item/food/chap_hash
 	name = "chap hash"
-	desc = "What do you get when you combine chap, onions, peppers and potatoes? The chap hash, of course! Add some red bay, and you've got yourself a tasty breakfast."
+	desc = "What do you get when you combine chap, onions, peppers and potatoes? The chap hash, of course!"
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "chap_hash"
 	list_reagents = list(
@@ -943,7 +943,7 @@
 
 /obj/item/food/salad/po_kok_gai
 	name = "po kok gai"
-	desc = "Also known as galinha à portuguesa, or Portuguese chicken, this dish is a Macanese classic born of Portuguese colonialism, though the dish itself is not a Portuguese dish. It consists of chicken in \"Portuguese Sauce\", a mild coconut-based curry."
+	desc = "Also known as Portuguese chicken, although it comes from Macau."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "po_kok_gai"
 	list_reagents = list(
@@ -982,7 +982,7 @@
 
 /obj/item/food/feizhou_ji
 	name = "fēizhōu jī"
-	desc = "Considered a Macanese variant on piri-piri, fēizhōu jī, or galinha à africana, or African chicken (if you're feeling like speaking Common), is a popular dish in the TID, and subsequently also on Mars due to its influx of Macanese settlers."
+	desc = "Also known as African chicken, a Macanese variant on piri-piri."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "feizhou_ji"
 	list_reagents = list(
@@ -1001,7 +1001,7 @@
 
 /obj/item/food/salad/galinha_de_cabidela
 	name = "galinha de cabidela"
-	desc = "Originally a Portuguese dish, cabidela rice is traditionally made with chicken in Portugal, and duck in Macau- ultimately, the chicken version won out on Mars due to European influence."
+	desc = "A Portuguese rice dish, made with duck in Macau and with chicken on Mars."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "galinha_de_cabidela"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/protein = 12)
@@ -1115,7 +1115,7 @@
 
 /obj/item/food/cilbir
 	name = "çilbir"
-	desc = "Eggs, served on a savoury yoghurt base with a spicy oil topping. Originally a Turkish dish, it came to Mars with German-Turkish settlers and has become a breakfast mainstay since."
+	desc = "Eggs, served on a savoury yoghurt base with a spicy oil topping."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "cilbir"
 	list_reagents = list(
@@ -1158,7 +1158,7 @@
 
 /obj/item/food/cake/spekkoek
 	name = "vulgaris spekkoek"
-	desc = "Brought to Mars by both Dutch and Indonesian settlers, spekkoek is a common holiday cake on the Red Planet, often being served as part of a traditional rijsttafel. Use of ambrosia vulgaris as a flavouring is one of necessity in deep space, as pandan leaf is rare this far from Earth."
+	desc = "Brought to Mars by both Dutch and Indonesian settlers, spekkoek is a common holiday cake on the Red Planet, often being served as part of a traditional rijsttafel."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "spekkoek"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 30, /datum/reagent/consumable/nutriment/vitamin = 15)
@@ -1210,7 +1210,7 @@
 
 /obj/item/food/pastel_de_nata
 	name = "pastel de nata"
-	desc = "Originally created by Portuguese monks, pastéis de nata went worldwide under the Portuguese colonial empire- including Macau, from which it came to Mars with settlers from the TID of Hong Kong and Macau."
+	desc = "Custard tarts, created by Portuguese monks and brought to Mars by settlers from Macau."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "pastel_de_nata"
 	list_reagents = list(
@@ -1286,7 +1286,7 @@
 
 /obj/item/food/pb_ice_cream_mochi
 	name = "peanut butter ice cream mochi"
-	desc = "A classic dessert at the Arabia Street Night Market in Prospect, peanut butter ice cream mochi is made with a peanut-butter flavoured ice cream as the main filling, and coated in crushed peanuts in the Taiwanese tradition."
+	desc = "Mochi filled with peanut butter ice cream and coated in crushed peanuts."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "pb_ice_cream_mochi"
 	list_reagents = list(
@@ -1362,7 +1362,7 @@
 
 /obj/item/food/plasma_dog_supreme
 	name = "\improper Plasma Dog Supreme"
-	desc = "The signature snack of Cybersun Park, home of the New Osaka Woodpeckers: a ballpark hot-dog with sambal, dashi-grilled onions and pineapple-lime salsa. You know, the sort of bold flavours they enjoy on Mars."
+	desc = "The signature snack of Cybersun Park, home of the New Osaka Woodpeckers: a ballpark hot-dog with sambal, dashi-grilled onions and pineapple-lime salsa."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "plasma_dog_supreme"
 	list_reagents = list(
@@ -1382,7 +1382,7 @@
 
 /obj/item/food/frickles
 	name = "frickles"
-	desc = "Spicy fried pickle spears? Such a bold combination can surely come only from one place- Martian ballparks? Well, not really, but they are a popular snack there."
+	desc = "Spicy fried pickle spears? Such a bold combination can surely come only from one place- Martian ballparks?"
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "frickles"
 	list_reagents = list(
@@ -1414,7 +1414,7 @@
 
 /obj/item/food/ballpark_pretzel
 	name = "ballpark pretzel"
-	desc = "A classic German bread, transformed by the hand of American imperialism into a game-day snack, and then carried to the Red Planet on the backs of Japanese settlers. How multicultural."
+	desc = "A classic German bread, transformed by the hand of American imperialism into a game-day snack, and then carried to the Red Planet on the backs of Japanese settlers."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "ballpark_pretzel"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/sodiumchloride = 1)
@@ -1450,7 +1450,7 @@
 
 /obj/item/food/pickled_voltvine
 	name = "pickled voltvine"
-	desc = "A traditional dish from Sprout (where it is known as hinu'sashuruhk), pickled voltvine has taken on a new identity amongst the pickle masters of Mars, earning a seat at the holy pickle pantheon alongside pickled ginger and kimchi (once appropriately discharged, at least)."
+	desc = "A traditional dish from Sprout, popular amongst the pickle masters of Mars. Discharge it before eating."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "pickled_voltvine"
 	list_reagents = list(/datum/reagent/consumable/liquidelectricity/enriched = 4, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -1472,7 +1472,7 @@
 
 /obj/item/food/salad/sprout_bowl
 	name = "\improper Sprout bowl"
-	desc = "Named for the Ethereal homeworld, this rice-based bowl draws on the donburi tradition, but rejects typical donburi toppings, instead using sashimi grade fish and pickled voltvine."
+	desc = "A rice bowl with sashimi grade fish and pickled voltvine, named for the Ethereal homeworld."
 	icon = 'ntf_modular/icons/obj/food/martian.dmi'
 	icon_state = "sprout_bowl"
 	list_reagents = list(

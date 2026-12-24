@@ -82,7 +82,7 @@
 /obj/item/food/canned/chap
 	icon = 'ntf_modular/icons/obj/food/canned.dmi'
 	name = "can of CHAP"
-	desc = "CHAP: Chopped Ham And Pork. The classic American canned meat product that won a world war, then sent millions of servicemen home with heart congestion."
+	desc = "CHAP: Chopped Ham And Pork."
 	icon_state = "chapcan"
 	trash = /obj/item/trash/can
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/sodiumchloride = 5)
@@ -175,7 +175,7 @@
 /obj/item/food/ready_donk/nachos_grandes
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Ready-Donk: Donk Sol Series Boritos Nachos Grandes"
-	desc = "Get ready for game day with Donk's classic Nachos Grandes, sponsors of the Donk Sol Series! Boritos chips loaded with cheese, spicy meat and beans, alongside separate guac, pico and donk sauce. Batter up!"
+	desc = "Get ready for game day with Donk's classic Nachos Grandes, sponsors of the Donk Sol Series!"
 	icon_state = "ready_donk_nachos"
 	tastes = list("nachos" = 2, "laziness" = 1)
 	foodtypes = GRAIN | DAIRY | MEAT | VEGETABLES | JUNKFOOD
@@ -183,7 +183,7 @@
 /obj/item/food/ready_donk/warm/nachos_grandes
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "warm Ready-Donk: Donk Sol Series Boritos Nachos Grandes"
-	desc = "Get ready for game day with Donk's classic Nachos Grandes, sponsors of the Donk Sol Series! Boritos chips loaded with cheese, spicy meat and beans, alongside separate guac, pico and donk sauce. Served hotter than Sakamoto's fastball!"
+	desc = "Get ready for game day with Donk's classic Nachos Grandes, sponsors of the Donk Sol Series!"
 	icon_state = "ready_donk_nachos_warm"
 	tastes = list("nachos" = 2, "laziness" = 1)
 	foodtypes = GRAIN | DAIRY | MEAT | VEGETABLES | JUNKFOOD
@@ -250,7 +250,7 @@
 /obj/item/food/rationpack
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "ration pack"
-	desc = "A square bar that sadly <i>looks</i> like chocolate, packaged in a nondescript grey wrapper. Has saved soldiers' lives before - usually by stopping bullets."
+	desc = "A square bar that sadly <i>looks</i> like chocolate, packaged in a nondescript grey wrapper."
 	icon_state = "rationpack"
 	bitesize = 3
 	tastes = list("cardboard" = 3, "sadness" = 3)

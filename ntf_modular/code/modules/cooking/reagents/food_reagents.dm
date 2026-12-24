@@ -429,7 +429,7 @@
 
 /datum/reagent/consumable/nutriment/soup/atrakor_dumplings
 	name = "\improper Atrakor dumpling soup"
-	description = "A bowl of rich, meaty dumpling soup, traditionally served during the festival of Atrakor's Might on Tizira. The dumplings are shaped like the Night Sky Lord himself."
+	description = "A bowl of rich, meaty dumpling soup, traditionally served during the festival of Atrakor's Might on Tizira."
 	color = "#7B453B"
 
 /datum/reagent/consumable/nutriment/soup/meatball_noodles
@@ -459,12 +459,12 @@
 
 /datum/reagent/consumable/nutriment/soup/cheese
 	name = "Ælosterrmæsch"
-	description = "A simple and filling soup made from homemade cheese and sweet potato. The curds provide texture while the whey provides volume- and they both provide deliciousness!"
+	description = "A simple and filling soup made from homemade cheese and sweet potato."
 	color = "#F3CE3A"
 
 /datum/reagent/consumable/nutriment/soup/seed
 	name = "Misklmæsch"
-	description = "A seed based soup, made by germinating seeds and then boiling them. Produces a particularly bitter broth which is usually balanced by the addition of vinegar."
+	description = "A seed based soup, made by germinating seeds and then boiling them."
 	color = "#4F6F31"
 
 /datum/reagent/consumable/nutriment/soup/beans
@@ -479,7 +479,7 @@
 
 /datum/reagent/consumable/nutriment/soup/fire_soup
 	name = "Tömpröttkrakklmæsch"
-	description = "Tömpröttkrakklmæsch, or heartburn soup, is a cold soup dish that originated amongst the jungle moths, and is named for two things- its rosy pink colour, and its scorchingly hot chili heat."
+	description = "Heartburn soup, a cold soup of the jungle moths. It has a rosy pink colour and a scorching chili heat."
 	color = "#FBA8F3"
 
 /datum/reagent/consumable/nutriment/soup/rice_porridge
@@ -504,7 +504,7 @@
 
 /datum/reagent/consumable/nutriment/soup/red_porridge
 	name = "Eltsløsk ül a priktæolk"
-	description = "Red porridge with yoghurt. The name and vegetable ingredients obscure the sweet nature of the dish, which is commonly served as a dessert aboard the fleet."
+	description = "Red porridge with yoghurt."
 	color = "#FF858B"
 
 /datum/reagent/consumable/nutriment/soup/dashi
@@ -544,22 +544,22 @@
 
 /datum/reagent/consumable/nutriment/soup/dragon_ramen
 	name = "Dragon Style Ramen"
-	description = "For the ramen fan who hates their tastebuds and digestive tract. Traditionally made with seven different chilis, although after two or so the point sorta gets lost."
+	description = "For the ramen fan who hates their tastebuds and digestive tract."
 	color = "#980F00"
 
 /datum/reagent/consumable/nutriment/soup/hong_kong_borscht
 	name = "Hong Kong Borscht"
-	description = "Also known as luo song tang or Russian soup, this dish bears little to no resemblance to Eastern European borscht; indeed, it's a tomato-based soup with no beets in sight."
+	description = "Also known as Russian soup. It's a tomato-based soup with no beets in sight."
 	color = "#CA4810"
 
 /datum/reagent/consumable/nutriment/soup/hong_kong_macaroni
 	name = "Hong Kong Macaroni Soup"
-	description = "A favourite from Hong Kong's Cha Chaan Tengs, this macaroni soup came to Mars with Cantonese settlers under Cybersun Industries, and has become as much of a breakfast staple there as it is in its homeland."
+	description = "A macaroni soup from Hong Kong that has become a breakfast staple on Mars."
 	color = "#FFFAB5"
 
 /datum/reagent/consumable/nutriment/soup/foxs_prize_soup
 	name = "Fox's Prize Soup"
-	description = "Originally based on the Chinese classic of egg-drop soup, fox's prize soup iterated on the concept via the addition of aburaage and dashi, making a dish that would truly appeal to any hungry fox."
+	description = "Egg-drop soup with fried tofu and dashi, for any hungry fox."
 	color = "#E9B200"
 
 /datum/reagent/consumable/nutriment/soup/secret_noodle_soup
@@ -569,7 +569,7 @@
 
 /datum/reagent/consumable/nutriment/soup/budae_jjigae
 	name = "Budae-Jjigae"
-	description = "A dish born of the American presence in South Korea, made with ingredients typical to the 1960s American army base- hot dogs, chap, and baked beans, as well as a number of native Korean ingredients such as gochujang and kimchi."
+	description = "A stew of hot dogs, chap, baked beans, gochujang and kimchi, born around an army base in South Korea."
 	color = "#C8400E"
 
 /datum/reagent/consumable/nutriment/organ_tissue

@@ -45,7 +45,7 @@
 
 /datum/reagent/consumable/ethanol/ramos_gin_fizz
 	name = "Ramos Gin Fizz"
-	description = "A complex twist on the concept of a gin fizz, adding cream and egg white along side lemon juice for an incomparable textural experience. In this version, the drink's signature usage of orange blossom water is replaced with a drop of orange liqueur."
+	description = "A complex twist on the concept of a gin fizz, adding cream and egg white along side lemon juice for an incomparable textural experience."
 	boozepwr = 35
 	color = "#f9e7c2"
 	taste_description = "creamy fluffy citrusy gin"
@@ -73,7 +73,7 @@
 
 /datum/reagent/consumable/ethanol/blue_blazer
 	name = "Blue Blazer"
-	description = "The signature drink of a legendary bartender from the 19th century. While remembered for how he innovated the art of bartending, at the end of the day this drink is really just warmed and sweetened whiskey."
+	description = "The signature drink of a legendary bartender from the 19th century."
 	boozepwr = 25
 	color = "#b5949b"
 	taste_description = "scorched sweet whiskey"
@@ -101,7 +101,7 @@
 
 /datum/reagent/consumable/ethanol/flip_cocktail
 	name = "Flip Cocktail"
-	description = "A simplified and modernized adaptation of a much older drink that predates the Cocktail. While the older version used ale and was heated before it was drunk, this version is chilled. Really, the main similarity is the use of a whole egg."
+	description = "A simplified and modernized adaptation of a much older drink that predates the Cocktail."
 	boozepwr = 30
 	color = "#dddfca"
 	taste_description = "creamy brandy and nutmeg"
@@ -129,7 +129,7 @@
 /datum/glass_style/drinking_glass/boston_sour
 	required_drink_type = /datum/reagent/consumable/ethanol/boston_sour
 	name = "Boston Sour"
-	desc = "A classic twist upon a whiskey sour that uses an egg white to provide texture and structure. Despite what some say, the egg white is not sterilized by the alcohol of the whiskey, but if the eggs are handled properly it's probably fine..."
+	desc = "A classic twist upon a whiskey sour that uses an egg white to provide texture and structure."
 	icon = 'ntf_modular/icons/obj/cocktails.dmi'
 	icon_state = "boston_sour"
 
@@ -157,21 +157,21 @@
 /datum/glass_style/drinking_glass/amaretto_sour
 	required_drink_type = /datum/reagent/consumable/ethanol/amaretto_sour
 	name = "Amaretto Sour"
-	desc = "This sweet play on the sour formula has gained popularity among tizirian audiences due to it's nutty-eggy nature. It's still perfectly suited to most anyone's palette, as long as they're not vegan."
+	desc = "This sweet play on the sour formula has gained popularity among tizirian audiences due to it's nutty-eggy nature."
 	icon = 'ntf_modular/icons/obj/cocktails.dmi'
 	icon_state = "amaretto_sour"
 
 /datum/glass_style/drinking_glass/ramos_gin_fizz
 	required_drink_type = /datum/reagent/consumable/ethanol/ramos_gin_fizz
 	name = "Ramos Gin Fizz"
-	desc = "This cocktail commits the heresy of combining citrus and cream, but with proper technique avoids curdling and creates a beautifully textural head of foam. Famously delicious, famously innovative, famously annoying to make."
+	desc = "This cocktail commits the heresy of combining citrus and cream, but with proper technique avoids curdling and creates a beautifully textural head of foam."
 	icon = 'ntf_modular/icons/obj/cocktails.dmi'
 	icon_state = "ramos_gin_fizz"
 
 /datum/glass_style/drinking_glass/french_75
 	required_drink_type = /datum/reagent/consumable/ethanol/french_75
 	name = "French 75"
-	desc = "Named after a field artillery piece used by french forces in the early 20th century, this classy champagne cocktail has changed many times throughout history, although it's ability to evoke victory has remained constant."
+	desc = "A classy champagne cocktail, named after a French field artillery piece."
 	icon = 'ntf_modular/icons/obj/cocktails.dmi'
 	icon_state = "french_75"
 
@@ -185,14 +185,14 @@
 /datum/glass_style/drinking_glass/suffering_bastard
 	required_drink_type = /datum/reagent/consumable/ethanol/suffering_bastard
 	name = "Suffering Bastard"
-	desc = "Originally meant as a hangover cure for soldiers away from home, then later adapted into tiki aesthetics, this drink has an uncanny ability to cure headaches and settle stomachs."
+	desc = "A hangover cure for soldiers away from home. It helps against headaches and upset stomachs."
 	icon = 'ntf_modular/icons/obj/cocktails.dmi'
 	icon_state = "suffering_bastard"
 
 /datum/glass_style/drinking_glass/blue_blazer
 	required_drink_type = /datum/reagent/consumable/ethanol/blue_blazer
 	name = "Blue Blazer"
-	desc = "A visually stunning drink created by one of the fathers of cocktail bartending, made by tossing flaming whiskey between two glasses. Not to be served if it's above fifty degrees farenheit outside, although that's not much of a concern on a space station."
+	desc = "A visually stunning drink created by one of the fathers of cocktail bartending, made by tossing flaming whiskey between two glasses."
 	icon = 'ntf_modular/icons/obj/cocktails.dmi'
 	icon_state = "blue_blazer"
 
@@ -227,7 +227,7 @@
 /datum/glass_style/drinking_glass/bitters_soda
 	required_drink_type = /datum/reagent/consumable/ethanol/bitters_soda
 	name = "Bitters and Soda"
-	desc = "A milder, dryer alternative to ginger beer for the task of settling rumbling tummies. Technically contains alcohol, but in low enough concentrations that children or the pregnant can enjoy without worrying."
+	desc = "A milder, dryer alternative to ginger beer for the task of settling rumbling tummies."
 	icon = 'ntf_modular/icons/obj/cocktails.dmi'
 	icon_state = "bitters_soda"
 

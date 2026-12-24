@@ -185,7 +185,7 @@
 	slices_num = 0
 	icon = 'ntf_modular/icons/obj/food/piecake.dmi'
 	name = "pavlova slice"
-	desc = "A cracked slice of pavlova stacked with berries. You even got it sliced in such a way that more berries ended up on your slice, how delightfully devilish."
+	desc = "A cracked slice of pavlova stacked with berries."
 	icon_state = "pavlova_slice"
 	tastes = list(
 		"meringue" = 5,

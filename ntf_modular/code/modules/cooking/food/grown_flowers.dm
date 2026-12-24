@@ -22,7 +22,7 @@
 	plantname = "trumpet"
 	icon = 'ntf_modular/icons/obj/service/hydroponics/harvest.dmi'
 	name = "spaceman's trumpet"
-	desc = "A vivid flower that smells faintly of freshly cut grass. Touching the flower seems to stain the skin some time after contact, yet most other surfaces seem to be unaffected by this phenomenon."
+	desc = "A vivid flower that smells faintly of freshly cut grass."
 	icon_state = "spacemanstrumpet"
 	foodtypes = VEGETABLES
 

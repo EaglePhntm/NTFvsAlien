@@ -370,7 +370,7 @@
 /obj/item/food/pierogi
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "pierogi"
-	desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and onion mixture."
+	desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water."
 	icon_state = "pierogi"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 2)
 	tastes = list("potato" = 1, "onions" = 1)
@@ -518,7 +518,7 @@
 /obj/item/food/cheese_pierogi
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "cheese pierogi"
-	desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and cheese mixture."
+	desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water."
 	icon_state = "cheese_pierogi"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 4)
 	tastes = list("potato" = 1, "cheese" = 1)
@@ -529,7 +529,7 @@
 /obj/item/food/meat_pierogi
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "meat pierogi"
-	desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and meat mixture."
+	desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water."
 	icon_state = "meat_pierogi"
 	list_reagents = list(
 		/datum/reagent/consumable/nutriment = 4,

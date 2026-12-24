@@ -1069,7 +1069,7 @@
 
 /obj/item/food/meatloaf
 	name = "meatloaf"
-	desc = "A mixture of meat, onions, and garlic formed into a loaf and baked in an oven. It's covered in a generous slathering of ketchup. Use a knife to cut it into slices!"
+	desc = "A mixture of meat, onions, and garlic formed into a loaf and baked in an oven. It's covered in a generous slathering of ketchup."
 	icon = 'ntf_modular/icons/obj/food/meat.dmi'
 	icon_state = "meatloaf"
 	list_reagents = list(

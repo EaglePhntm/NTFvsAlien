@@ -351,7 +351,7 @@
 /obj/item/food/sticko
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Sticko Classic"
-	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's the original (and as some would say, best) flavour: biscuit and milk chocolate."
+	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick!"
 	icon_state = "sticko_classic"
 	trash = /obj/item/trash/candy
 	list_reagents = list(/datum/reagent/consumable/sugar = 3, /datum/reagent/consumable/coco = 1)
@@ -362,7 +362,7 @@
 /obj/item/food/sticko/matcha
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Sticko Matcha"
-	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got matcha flavoured white chocolate as its coating, to evoke feelings of tradition."
+	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick!"
 	icon_state = "sticko_matcha"
 	trash = /obj/item/trash/candy
 	list_reagents = list(
@@ -375,7 +375,7 @@
 /obj/item/food/sticko/nutty
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Sticko Nutty"
-	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got peanut-butter flavoured chocolate as its coating, for a nutty twist."
+	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick!"
 	icon_state = "sticko_nutty"
 	trash = /obj/item/trash/candy
 	list_reagents = list(
@@ -389,7 +389,7 @@
 /obj/item/food/sticko/pineapple
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Sticko Pineapple"
-	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got pineapple flavoured white chocolate as its coating, for those ananas fan-as."
+	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick!"
 	icon_state = "sticko_pineapple"
 	trash = /obj/item/trash/candy
 	list_reagents = list(
@@ -403,7 +403,7 @@
 /obj/item/food/sticko/yuyake
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Sticko Yūyake"
-	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got Yūyake flavoured white chocolate as its coating, for a refreshing melony treat."
+	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick!"
 	icon_state = "sticko_yuyake"
 	trash = /obj/item/trash/candy
 	list_reagents = list(
@@ -416,7 +416,7 @@
 /obj/item/food/shok_roks
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Shok-Roks - Stormcloud Candy flavour"
-	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Stormcloud Candy- like cotton candy, but electric!"
+	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals!"
 	icon_state = "shok_roks_candy"
 	trash = /obj/item/trash/candy
 	list_reagents = list(/datum/reagent/consumable/liquidelectricity/enriched = 2, /datum/reagent/consumable/sugar = 3)
@@ -425,7 +425,7 @@
 /obj/item/food/shok_roks/citrus
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Shok-Roks - Cirrus Citrus flavour"
-	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Cirrus Citrus- all the citrus flavour, none of the real citrus extract."
+	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals!"
 	icon_state = "shok_roks_citrus"
 	trash = /obj/item/trash/candy
 	tastes = list("citrus" = 1, "lightning" = 1)
@@ -433,7 +433,7 @@
 /obj/item/food/shok_roks/berry
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Shok-Roks - Berry Storm flavour"
-	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Berry Storm- filled with nondescript sour berry flavour!"
+	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals!"
 	icon_state = "shok_roks_berry"
 	trash = /obj/item/trash/candy
 	tastes = list("sour berry" = 1, "lightning" = 1)
@@ -441,7 +441,7 @@
 /obj/item/food/shok_roks/tropical
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Shok-Roks - Tropical Thunder flavour"
-	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Tropical Thunder- all the tropical fruits! ALL OF THEM!"
+	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals!"
 	icon_state = "shok_roks_tropical"
 	trash = /obj/item/trash/candy
 	tastes = list("tropical fruits" = 1, "lightning" = 1)
@@ -449,7 +449,7 @@
 /obj/item/food/shok_roks/lanternfruit
 	icon = 'ntf_modular/icons/obj/food/food.dmi'
 	name = "\improper Shok-Roks - Lightning Lanternfruit flavour"
-	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Lightning Lanternfruit- the only Sprout-native fruit in any Shok-Rok flavour."
+	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals!"
 	icon_state = "shok_roks_lanternfruit"
 	trash = /obj/item/trash/candy
 	tastes = list("sour pear" = 1, "lightning" = 1)
@@ -491,7 +491,7 @@
 
 /obj/item/food/peanuts/ban_appeal
 	name = "\improper Gallery's peanuts Ban Appel mix"
-	desc = "An ill-fated attempt at trail mix, banned in 6 sectors. Yearly lobbying to overturn is denied not because the apples are toxic, but because they keep evading the ban."
+	desc = "An ill-fated attempt at trail mix, banned in 6 sectors."
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/toxin/cyanide = 1)
 	tastes = list(
 		"peanuts" = 3,
@@ -515,8 +515,8 @@
 
 /obj/item/food/sticko/random
 	name = "\improper Sticko Mystery"
-	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got an obscuring paper sheath, to hide the true flavour..."
+	desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick!"
 
 /obj/item/food/shok_roks/random
 	name = "\improper Shok-Roks - Hidden Hurricane flavour"
-	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, any of which could be in this bag!"
+	desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals!"
