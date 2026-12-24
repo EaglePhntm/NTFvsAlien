@@ -275,9 +275,7 @@
 				qdel(thing)
 	var/datum/reagents/holder = locate() in parts
 	if(holder) //transfer reagents from ingredients to result
-		if(!ispath(recipe.result,  /obj/item/reagent_containers) && result.reagents)
-			result.reagents.clear_reagents()
-			holder.trans_to(result.reagents, holder.total_volume, no_react = TRUE)
+		recipe.transfer_ingredients(result, holder)
 		parts -= holder
 		qdel(holder)
 	result.CheckParts(parts, recipe)
@@ -336,25 +334,25 @@
 					var/obj/item/reagent_containers/RC = locate() in surroundings
 					if(isnull(RC)) //not found
 						break
-					if(QDELING(RC)) //deleting so is unusable
+					if(QDELING(RC) || !RC.is_drainable()) //deleting or not something you can pour out of (food...) so is unusable
 						surroundings -= RC
 						continue
 
-					var/reagent_volume = RC.reagents.get_reagent_amount(path_key)
-					if(reagent_volume)
+					surroundings -= RC
+					for(var/datum/reagent/found AS in RC.reagents.reagent_list.Copy())
+						if(amt <= 0)
+							break
+						if(!istype(found, path_key))
+							continue
 						if(!holder)
 							holder = new(INFINITY, NO_REACT) //an infinite volume holder than can store reagents without reacting
 							. += holder
-						if(reagent_volume >= amt)
-							RC.reagents.trans_to(holder, amt, no_react = TRUE)
-							continue main_loop
-						else
-							RC.reagents.trans_to(holder, reagent_volume, no_react = TRUE)
-							surroundings -= RC
-							amt -= reagent_volume
+						//only take what the recipe asks for, not a bit of everything else that is in there
+						var/taken = min(found.volume, amt)
+						amt -= taken
+						holder.add_reagent(found.type, taken, found.data, no_react = TRUE)
+						RC.reagents.remove_reagent(found.type, taken)
 						SEND_SIGNAL(RC.reagents, COMSIG_REAGENTS_CRAFTING_PING) // - [] TODO: Make this entire thing less spaghetti
-					else
-						surroundings -= RC
 					RC.update_appearance(UPDATE_ICON)
 			else if(ispath(path_key, /obj/item/stack))
 				var/obj/item/stack/S
@@ -409,6 +407,7 @@
 				. += AM
 				Deletion -= AM
 				partlist[part] -= 1
+	R.gather_ingredients(Deletion, .)
 	while(Deletion.len)
 		var/DL = Deletion[Deletion.len]
 		Deletion.Cut(Deletion.len)
