@@ -400,6 +400,8 @@
 			E.purchasing_faction = faction
 			E.purchase_cost = ert.cost
 			E.purchase_fund_department = fund_department
+			if(params["message"])
+				E.dispatch_message = params["message"]
 
 			var/list/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
 			SSticker.mode.distress_cancelled = FALSE
