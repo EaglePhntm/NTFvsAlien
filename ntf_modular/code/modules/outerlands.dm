@@ -338,7 +338,7 @@ SUBSYSTEM_DEF(outerlands)
 
 OUTERLANDS_BASE(som_ship, 75, 36)
 OUTERLANDS_BASE(vsd_ship, 22, 43)
-OUTERLANDS_BASE(icc_base, 70, 53)
+OUTERLANDS_BASE(icc_base, 57, 51)
 OUTERLANDS_BASE(clf_base, 48, 39)
 OUTERLANDS_BASE(usl_ship, 9, 29)
 

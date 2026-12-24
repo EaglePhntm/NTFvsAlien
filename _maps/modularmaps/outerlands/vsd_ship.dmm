@@ -542,15 +542,6 @@
 "nP" = (
 /turf/open/floor/iron/dark,
 /area/antag_ship/vsd/armory)
-"nS" = (
-/obj/effect/step_trigger/teleporter/random,
-/obj/docking_port/stationary/crashmode{
-	name = "KN Crashland point";
-	dir = 1;
-	id = "kzcrashland"
-	},
-/turf/template_noop,
-/area/template_noop)
 "nT" = (
 /obj/structure/window/framed/prison/reinforced,
 /turf/open/floor/grayscale/black,
@@ -865,10 +856,6 @@
 /obj/structure/table/black,
 /turf/open/floor/prison/redfloor,
 /area/antag_ship/vsd/bridge)
-"xy" = (
-/obj/effect/step_trigger/teleporter/random,
-/turf/template_noop,
-/area/template_noop)
 "xI" = (
 /obj/structure/window/framed/prison/reinforced,
 /turf/open/floor/grayscale/black,
@@ -2046,7 +2033,6 @@
 /area/antag_ship/vsd/port)
 
 (1,1,1) = {"
-xy
 IB
 IB
 IB
@@ -2054,15 +2040,16 @@ IB
 IB
 IB
 IB
-xy
-xy
-xy
-xy
-xy
-xy
-xy
-xy
-xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
 IB
 IB
 IB
@@ -2091,7 +2078,6 @@ IB
 IB
 "}
 (2,1,1) = {"
-xy
 IB
 IB
 IB
@@ -2099,7 +2085,6 @@ IB
 IB
 IB
 IB
-nS
 IB
 IB
 IB
@@ -2107,7 +2092,9 @@ IB
 IB
 IB
 IB
-xy
+IB
+IB
+IB
 IB
 IB
 IB
@@ -2136,7 +2123,6 @@ IB
 IB
 "}
 (3,1,1) = {"
-xy
 IB
 IB
 IB
@@ -2144,7 +2130,8 @@ IB
 IB
 IB
 IB
-xy
+IB
+IB
 IB
 IB
 IB
@@ -2181,7 +2168,7 @@ IB
 IB
 "}
 (4,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2226,7 +2213,7 @@ AC
 IB
 "}
 (5,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2271,7 +2258,7 @@ AC
 AC
 "}
 (6,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2316,7 +2303,7 @@ YH
 Wd
 "}
 (7,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2361,7 +2348,7 @@ Go
 Lv
 "}
 (8,1,1) = {"
-xy
+IB
 IB
 uk
 ec
@@ -2406,7 +2393,7 @@ AC
 AC
 "}
 (9,1,1) = {"
-xy
+IB
 uk
 Bh
 xs
@@ -2451,7 +2438,7 @@ IB
 IB
 "}
 (10,1,1) = {"
-xy
+IB
 ec
 iL
 DI
@@ -2496,7 +2483,7 @@ IB
 IB
 "}
 (11,1,1) = {"
-xy
+IB
 ec
 kS
 DI
@@ -2541,7 +2528,7 @@ AC
 Wd
 "}
 (12,1,1) = {"
-xy
+IB
 ec
 sA
 aP
@@ -2586,7 +2573,7 @@ YH
 Wd
 "}
 (13,1,1) = {"
-xy
+IB
 ec
 pv
 DI
@@ -2631,7 +2618,7 @@ AC
 Wd
 "}
 (14,1,1) = {"
-xy
+IB
 ec
 km
 DI
@@ -2676,7 +2663,7 @@ IB
 IB
 "}
 (15,1,1) = {"
-xy
+IB
 uk
 ND
 SI
@@ -2721,7 +2708,7 @@ IB
 IB
 "}
 (16,1,1) = {"
-xy
+IB
 IB
 uk
 ec
@@ -2766,7 +2753,7 @@ AC
 AC
 "}
 (17,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2811,7 +2798,7 @@ YH
 Wd
 "}
 (18,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2856,7 +2843,7 @@ Go
 Wd
 "}
 (19,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2901,7 +2888,7 @@ AC
 AC
 "}
 (20,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2946,7 +2933,7 @@ AC
 IB
 "}
 (21,1,1) = {"
-xy
+IB
 IB
 IB
 IB
@@ -2991,7 +2978,7 @@ IB
 IB
 "}
 (22,1,1) = {"
-xy
+IB
 IB
 IB
 IB
