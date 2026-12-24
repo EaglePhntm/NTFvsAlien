@@ -42,7 +42,7 @@
 	dat += "</div>"
 
 	dat += "<div class='bank-card'><h3>Expected wages</h3>"
-	dat += "<div class='bank-row'><span class='bank-label'>Projected payroll / cycle</span><span class='bank-balance'>$[faction_staffed_wage_cycle_total(faction)]</span></div>"
+	dat += "<div class='bank-row'><span class='bank-label'>Projected payroll / cycle</span><span class='bank-balance'>[faction_staffed_wage_cycle_total(faction)]c</span></div>"
 	dat += payroll_forecast_html(faction)
 	dat += "</div>"
 
@@ -105,7 +105,7 @@
 	var/start = max(1, total - 9)
 	for(var/i = start to total)
 		var/datum/transaction/T = budget.transaction_log[i]
-		dat += "<tr><td>[T.date]</td><td>[T.time]</td><td>[T.purpose]</td><td>$[T.amount]</td></tr>"
+		dat += "<tr><td>[T.date]</td><td>[T.time]</td><td>[T.purpose]</td><td>[T.amount]c</td></tr>"
 	dat += "</table></div></div>"
 
 	var/datum/browser/popup = new(user, "liaison_office", "<div align='center'>[faction] Liaison Office</div>", 980, 860)
@@ -128,7 +128,7 @@
 		if("set_transfer")
 			if(!isnull(text2num(href_list["amount"])))
 				set_operational_command_transfer(faction, amount, actor)
-				to_chat(user, span_info("Wage-cycle [COMMAND_DEPARTMENT] Fund transfer set to $[max(0, amount)]."))
+				to_chat(user, span_info("Wage-cycle [COMMAND_DEPARTMENT] Fund transfer set to [max(0, amount)]c."))
 			else
 				to_chat(user, span_warning("Enter a valid transfer amount."))
 		if("allocate")
@@ -139,7 +139,7 @@
 			else if(amount <= 0)
 				to_chat(user, span_warning("Enter a valid allocation amount."))
 			else if(transfer_operational_budget(faction, target, amount, reason || "Operational allocation", actor))
-				to_chat(user, span_info("Transferred $[amount] from the operational budget."))
+				to_chat(user, span_info("Transferred [amount]c from the operational budget."))
 			else
 				to_chat(user, span_warning("Transfer failed. Check the operational budget balance."))
 		if("deposit")
@@ -153,7 +153,7 @@
 			else if(amount <= 0)
 				to_chat(user, span_warning("Enter a valid deposit amount."))
 			else if(transfer_between_accounts(source, budget, amount, "[reason] (by [actor])", "LIAISON"))
-				to_chat(user, span_info("Deposited $[amount] into the operational budget."))
+				to_chat(user, span_info("Deposited [amount]c into the operational budget."))
 			else
 				to_chat(user, span_warning("Deposit failed. Check the source account balance."))
 		if("bonus")

@@ -54,7 +54,7 @@
 
 /obj/item/dropship_points_voucher/examine(mob/user)
 	. = ..()
-	. += "It is worth $[extra_points * requisition_cost_multiplier()] of Auxiliary funds."
+	. += "It is worth [extra_points * requisition_cost_multiplier()]c of Auxiliary funds."
 
 /obj/item/dropship_points_voucher/get_export_value()
 	return list(0, extra_points)

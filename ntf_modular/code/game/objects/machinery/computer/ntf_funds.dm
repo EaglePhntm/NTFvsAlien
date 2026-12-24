@@ -30,7 +30,7 @@
 
 	var/dat = "<b>Faction Fund Overview - [faction]</b><br>"
 	if(command_fund)
-		dat += "[COMMAND_DEPARTMENT] department fund: <b>$[round(command_fund.money, 0.01)]</b> (account #[command_fund.account_number])<br>"
+		dat += "[COMMAND_DEPARTMENT] department fund: <b>[round(command_fund.money, 0.01)]c</b> (account #[command_fund.account_number])<br>"
 	dat += "<table border='1' style='width:100%'>"
 	dat += "<tr><th>Department</th><th>Balance</th><th>Account</th><th>Allocate from [COMMAND_DEPARTMENT]</th></tr>"
 
@@ -40,7 +40,7 @@
 		var/datum/money_account/department_fund = departments[department]
 		dat += "<tr>"
 		dat += "<td>[department]</td>"
-		dat += "<td>$[round(department_fund.money, 0.01)]</td>"
+		dat += "<td>[round(department_fund.money, 0.01)]c</td>"
 		dat += "<td>#[department_fund.account_number]</td>"
 		dat += "<td>"
 		dat += "<form name='allocate' action='?src=[text_ref(src)]' method='get'>"
@@ -78,7 +78,7 @@
 		var/datum/money_account/department_fund = get_department_fund(faction, department)
 
 		if(transfer_between_accounts(command_fund, department_fund, amount, "[COMMAND_DEPARTMENT] allocation to [department]", name))
-			to_chat(usr, span_info("Allocated $[amount] to [faction] [department]."))
+			to_chat(usr, span_info("Allocated [amount]c to [faction] [department]."))
 		else
 			to_chat(usr, span_warning("Allocation failed. Check the amount and available [COMMAND_DEPARTMENT] department funds."))
 

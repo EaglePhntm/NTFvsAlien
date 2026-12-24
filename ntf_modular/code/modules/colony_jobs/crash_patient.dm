@@ -6,7 +6,7 @@
 
 #define PATIENT_PAY 400
 #define PATIENT_DEPARTMENT_PAY 400
-#define CAPTIVE_PRICE 600
+#define CAPTIVE_PRICE 800
 #define CAPTIVE_FINE 300
 #define PATIENT_GIVES_UP (20 MINUTES)
 /// They wait at least this long after someone last worked on them, so they never walk out on an operation.
@@ -217,10 +217,13 @@
 	SSpoints.add_supply_points(user.faction, CAPTIVE_PRICE)
 	SSpoints.export_history += new /datum/export_report(CAPTIVE_PRICE, "[real_name] (captive)", user.faction, 0)
 	transfer_between_accounts(get_requisitions_fund(user.faction), get_or_create_account(user), CAPTIVE_PRICE * SELLER_SHARE, "Seller's share for [real_name]", "Export Pad")
+	to_chat(user, span_notice("(N-UI) Transaction: You've been paid [CAPTIVE_PRICE * SELLER_SHARE]c: Seller share."))
+	user.playsound_local(user, 'sound/effects/perk_unlock.ogg', 60)
+
 	var/datum/money_account/fined = get_department_fund(faction, COMMAND_DEPARTMENT)
 	if(fined)
-		withdraw_from_account(fined, min(CAPTIVE_FINE, fined.money), "Insurance", "Compensation for the capture of [real_name]", "Colony Administration")
-	priority_announce("[real_name] has been captured and sold by [user.faction].[fined ? " [faction] has been fined for failing to protect them." : ""]", "Distress Call Lost", "Emergency channel")
+		withdraw_from_account(fined, min(CAPTIVE_FINE, fined.money), "Insurance", "Fine for the capture of [real_name]", "[faction] High Command")
+	priority_announce("[real_name] of [faction] has been captured and sold by [user.faction].", "Distress Call Lost", "Emergency channel")
 	log_game("[key_name(user)] sold the crash patient [real_name] ([faction]).")
 	qdel(src)
 	return TRUE

@@ -8,7 +8,7 @@
  */
 
 /// The share of a sale that goes to the person who dug or chopped the goods up and sold them.
-#define SELLER_SHARE 0.5
+#define SELLER_SHARE 0.3
 #define MAX_POTHOLES 4
 #define MAX_FAULTS 4
 #define MAX_JOB_LIGHTS 4
@@ -127,7 +127,8 @@ SUBSYSTEM_DEF(colony_jobs)
 	var/datum/money_account/account = get_or_create_account(worker)
 	if(!deposit_to_account(account, amount, "Colony Administration", purpose, "Colony Works"))
 		return FALSE
-	to_chat(worker, span_notice("You've been paid $[amount]: [purpose]."))
+	to_chat(worker, span_notice("(N-UI) Transaction: You've been paid [amount]c: [purpose]."))
+	worker.playsound_local(worker, 'sound/effects/perk_unlock.ogg', 60)
 	return TRUE
 
 // ---- Selling ----
@@ -184,4 +185,5 @@ SUBSYSTEM_DEF(colony_jobs)
 		return
 	// The faction got the full price, so the seller's share comes out of that.
 	if(transfer_between_accounts(get_requisitions_fund(user.faction), get_or_create_account(user), share, "Seller's share of colony goods", "Export Pad"))
-		to_chat(user, span_notice("Your share of the sale is $[share]."))
+		to_chat(user, span_notice("(N-UI) Transaction: You've been paid [share]c: Seller share."))
+		user.playsound_local(user, 'sound/effects/perk_unlock.ogg', 60)

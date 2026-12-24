@@ -93,7 +93,7 @@
 		dat += "<a href='byond://?src=[text_ref(src)];choice=toggle_lock'>Back[transaction_paid ? "" : " (authentication required)"]</a><br><br>"
 
 		dat += "Transaction purpose: <b>[transaction_purpose]</b><br>"
-		dat += "Value: <b>$[transaction_amount]</b><br>"
+		dat += "Value: <b>[transaction_amount]c</b><br>"
 		dat += "Linked account: <b>[linked_account ? linked_account.owner_name : "None"]</b><hr>"
 		if(transaction_paid)
 			dat += "<i>This transaction has been processed successfully.</i><hr>"
@@ -104,7 +104,7 @@
 		dat += "<a href='byond://?src=[text_ref(src)];choice=toggle_lock'>Lock in new transaction</a><br><br>"
 
 		dat += "Transaction purpose: <a href='byond://?src=[text_ref(src)];choice=trans_purpose'>[transaction_purpose]</a><br>"
-		dat += "Value: <a href='byond://?src=[text_ref(src)];choice=trans_value'>$[transaction_amount]</a><br>"
+		dat += "Value: <a href='byond://?src=[text_ref(src)];choice=trans_value'>[transaction_amount]c</a><br>"
 		dat += "Linked account: <a href='byond://?src=[text_ref(src)];choice=link_account'>[linked_account ? linked_account.owner_name : "None"]</a><hr>"
 		dat += "<a href='byond://?src=[text_ref(src)];choice=change_code'>Change access code</a><br>"
 		dat += "<a href='byond://?src=[text_ref(src)];choice=change_id'>Change EFTPOS ID</a><br>"
