@@ -60,6 +60,9 @@
 	popup.open()
 
 /obj/machinery/computer/funds/Topic(href, href_list)
+	. = ..()
+	if(.)
+		return
 	if(href_list["choice"] == "funds_allocate")
 		if(!allowed(usr))
 			return TRUE
@@ -84,5 +87,3 @@
 
 		attack_hand(usr)
 		return TRUE
-
-	return ..()

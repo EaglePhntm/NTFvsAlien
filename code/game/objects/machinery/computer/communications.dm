@@ -389,7 +389,7 @@
 				to_chat(user, span_warning("Select a Command or Security department fund."))
 				return TRUE
 
-			var/dispatch_order = params["message"] ? trim(strip_html(params["message"])) : null
+			var/dispatch_order = istext(params["message"]) ? trim(strip_html(params["message"])) : null
 			if(dispatch_order && ((!CAN_BYPASS_FILTER(user) && is_ic_filtered(dispatch_order)) || NON_ASCII_CHECK(dispatch_order)))
 				to_chat(user, span_warning("That dispatch order can't be sent. Please reword it."))
 				return TRUE

@@ -143,6 +143,18 @@
 		owner.interact(user)
 		return TRUE
 
+	if(action == "set_tax")
+		var/new_tax = text2num(href_list["amount"])
+		if(isnull(new_tax))
+			to_chat(user, span_warning("Enter a number from 0 to 1."))
+			return TRUE
+		new_tax = clamp(round(new_tax, 0.01), 0, 1)
+		GLOB.faction_sales_tax[faction] = new_tax
+		to_chat(user, span_info("Sales tax for [faction] set to [new_tax * 100]%."))
+		log_account_action(get_department_fund(faction, COMMAND_DEPARTMENT), user.real_name, "Sales tax set to [new_tax * 100]%")
+		owner.interact(user)
+		return TRUE
+
 	if(action == "create")
 		var/obj/item/card/id/inserted = bank_console_inserted_id(owner)
 		if(!inserted)
@@ -188,12 +200,6 @@
 	var/actor = user ? user.real_name : "Faction Bank"
 
 	switch(action)
-		if("set_tax")
-			var/new_tax = clamp(text2num(href_list["amount"]), 0, 1)
-			GLOB.faction_sales_tax[faction] = new_tax
-			to_chat(user, span_info("Sales tax for [faction] set to [new_tax * 100]%."))
-			owner.interact(user)
-			return TRUE
 		if("rotate")
 			var/pin = rotate_account_pin(account, actor)
 			to_chat(user, span_info("[label] PIN changed to [pin]. Existing cards still show the old recorded PIN."))
@@ -231,7 +237,7 @@
 				to_chat(user, span_warning("Enter a valid amount."))
 		if("fine")
 			var/amount = round(text2num(href_list["amount"]), 0.01)
-			var/reason = html_encode(url_decode(href_list["reason"] || "Infraction"))
+			var/reason = bank_note(url_decode(href_list["reason"]), "Infraction")
 			if(amount <= 0)
 				to_chat(user, span_warning("That is not a valid fine amount."))
 			else if(account.money < amount)
@@ -319,6 +325,7 @@
 	bank_ui.render(user)
 
 /obj/machinery/computer/faction_bank/Topic(href, href_list)
-	if(bank_ui?.handle_topic(usr, href_list))
-		return TRUE
-	return ..()
+	. = ..()
+	if(.)
+		return
+	return bank_ui?.handle_topic(usr, href_list)

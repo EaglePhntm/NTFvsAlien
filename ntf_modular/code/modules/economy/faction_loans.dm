@@ -86,6 +86,9 @@
 		return null
 	if(faction_has_active_loans(borrower) || faction_has_active_loans(lender))
 		return null
+	for(var/datum/faction_loan/other AS in all_faction_loans())
+		if(other.status == LOAN_STATUS_PENDING && other.borrower == borrower && other.lender == lender)
+			return null
 
 	initialize_funds()
 	// Both sides must have functional Command department funds; borrowers must also have room in their budget.
@@ -98,9 +101,6 @@
 
 	var/datum/faction_loan/loan = new /datum/faction_loan(borrower, lender, amount, requester)
 	GLOB.faction_loans[loan.id] = loan
-	// Reserve the lender's funds immediately so multiple pending requests cannot overdraw it.
-	lender_fund.money -= amount
-	log_transaction(lender_fund, "[borrower] [COMMAND_DEPARTMENT] Fund", "Loan [loan.id] reserved for [borrower]", -amount, "COMMS")
 	faction_announce("[borrower] has requested a [amount]c loan from [lender]. Awaiting approval on the communications console.", "Loan Request", "Incoming loan request.", should_play_sound = TRUE, to_faction = lender)
 	faction_announce("[borrower] requested a [amount]c loan from [lender].", "Loan Request", "Loan request transmitted.", should_play_sound = TRUE, to_faction = borrower)
 	return loan
@@ -116,16 +116,12 @@
 	initialize_funds()
 	var/datum/money_account/borrower_fund = get_department_fund(loan.borrower, COMMAND_DEPARTMENT)
 	var/datum/money_account/lender_fund = get_department_fund(loan.lender, COMMAND_DEPARTMENT)
-	if(!borrower_fund || !lender_fund)
-		return FALSE
-	// The lender's money was already set aside when the loan was requested.
-	if(!deposit_to_account(borrower_fund, loan.principal, lender_fund.owner_name, "Loan #[loan.id] disbursement from [loan.lender]", "COMMS"))
+	// The money only leaves the lender once they agree, so a request can't lock it away.
+	if(!transfer_between_accounts(lender_fund, borrower_fund, loan.principal, "Loan #[loan.id] from [loan.lender] to [loan.borrower]", "COMMS"))
 		return FALSE
 
 	loan.status = LOAN_STATUS_ACTIVE
 	loan.decided_by = actor || "Command"
-	// The lender's funds were held at request time; record the disbursement to the borrower.
-	log_transaction(lender_fund, "[loan.borrower] [COMMAND_DEPARTMENT] Fund", "Loan #[loan.id] disbursed to [loan.borrower]", 0, "COMMS")
 	announce_loan_status(loan, "[loan.lender] accepted [loan.borrower]'s [loan.principal]c loan (ID #[loan.id]). Daily payment: [round(loan.principal * loan.principal_percent, 0.01)]c principal + interest.")
 	return TRUE
 
@@ -135,24 +131,25 @@
 
 	loan.status = LOAN_STATUS_DECLINED
 	loan.decided_by = actor || "Command"
-	var/datum/money_account/lender_fund = get_department_fund(loan.lender, COMMAND_DEPARTMENT)
-	if(lender_fund)
-		lender_fund.money += loan.balance
-		log_transaction(lender_fund, "[loan.borrower] [COMMAND_DEPARTMENT] Fund", "Loan #[loan.id] declined; reserved funds returned", loan.balance, "COMMS")
 	announce_loan_status(loan, "[loan.lender] denied [loan.borrower]'s [loan.principal]c loan (ID #[loan.id]).")
 	return TRUE
+
+/// The least that can be sent, as both factions hear about every transfer.
+#define MIN_FACTION_TRANSFER 10
 
 /// Sends money from one faction's Command fund to another's, with nothing owed back.
 /proc/send_faction_funds(sender, receiver, amount, actor)
 	if(!isnum(amount) || !is_loan_eligible_faction(sender) || !(receiver in loanable_factions(sender)))
 		return FALSE
 	amount = round(amount, 0.01)
-	if(amount <= 0 || !transfer_between_accounts(get_department_fund(sender, COMMAND_DEPARTMENT), get_department_fund(receiver, COMMAND_DEPARTMENT), amount, "Funds sent from [sender] to [receiver] by [actor || "Command"]", "COMMS"))
+	if(amount < MIN_FACTION_TRANSFER || !transfer_between_accounts(get_department_fund(sender, COMMAND_DEPARTMENT), get_department_fund(receiver, COMMAND_DEPARTMENT), amount, "Funds sent from [sender] to [receiver] by [actor || "Command"]", "COMMS"))
 		return FALSE
 	for(var/faction in list(sender, receiver))
 		faction_announce("[sender] sent [amount]c to [receiver].", "Faction Transfer", "Funds transferred.", should_play_sound = TRUE, to_faction = faction)
 	log_game("[actor || "Command"] sent [amount]c from [sender] to [receiver].")
 	return TRUE
+
+#undef MIN_FACTION_TRANSFER
 
 /proc/announce_loan_status(datum/faction_loan/loan, message)
 	if(!loan || !message)

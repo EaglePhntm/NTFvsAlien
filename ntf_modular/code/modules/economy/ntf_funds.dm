@@ -35,6 +35,10 @@
 /proc/get_requisitions_fund(faction)
 	return get_department_fund(faction, REQUISITIONS_FUND_KEY)
 
+/// A note typed into a bank window, made safe to show in other people's windows and on paper.
+/proc/bank_note(text, fallback)
+	return (istext(text) && trim(strip_html(text, 64))) || fallback
+
 /proc/log_transaction(datum/money_account/account, target_name, purpose, amount, source_terminal)
 	if(!account)
 		return
