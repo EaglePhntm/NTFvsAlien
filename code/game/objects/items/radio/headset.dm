@@ -204,8 +204,8 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 		camera = new /obj/machinery/camera/headset/som(src)
 	else if(faction == FACTION_VSD)
 		camera = new /obj/machinery/camera/headset/kn(src)
-	else if(faction == FACTION_CLF)
-		camera = new /obj/machinery/camera/headset/clf(src)
+	else if(faction == FACTION_CULT)
+		camera = new /obj/machinery/camera/headset/cult(src)
 	else
 		camera = new(src)
 

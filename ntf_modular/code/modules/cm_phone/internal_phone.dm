@@ -135,8 +135,8 @@ GLOBAL_LIST_EMPTY(radio_packs)
 				internal_transmitter.phone_category = PHONE_SOM
 			if(FACTION_VSD)
 				internal_transmitter.phone_category = PHONE_KZ
-			if(FACTION_CLF)
-				internal_transmitter.phone_category = PHONE_CLF
+			if(FACTION_CULT)
+				internal_transmitter.phone_category = PHONE_CULT
 			if(FACTION_ICC)
 				internal_transmitter.phone_category = PHONE_CM
 			else
@@ -187,12 +187,12 @@ GLOBAL_LIST_EMPTY(radio_packs)
 	networks_transmit = list(FACTION_VSD)
 	phone_category = PHONE_KZ
 
-/obj/item/storage/backpack/marine/radiopack/clf_net
+/obj/item/storage/backpack/marine/radiopack/cult_net
 	name = "\improper Cult radio operator Pack"
 	color = COLOR_PURPLE
-	networks_receive = list(FACTION_CLF)
-	networks_transmit = list(FACTION_CLF)
-	phone_category = PHONE_CLF
+	networks_receive = list(FACTION_CULT)
+	networks_transmit = list(FACTION_CULT)
+	phone_category = PHONE_CULT
 
 /obj/item/storage/backpack/marine/radiopack/cm_net
 	name = "\improper CM radio operator Pack"
@@ -355,8 +355,8 @@ GLOBAL_LIST_EMPTY(radio_packs)
 			internal_transmitter.phone_category = PHONE_SOM
 		if(FACTION_VSD)
 			internal_transmitter.phone_category = PHONE_KZ
-		if(FACTION_CLF)
-			internal_transmitter.phone_category = PHONE_CLF
+		if(FACTION_CULT)
+			internal_transmitter.phone_category = PHONE_CULT
 		if(FACTION_ICC)
 			internal_transmitter.phone_category = PHONE_CM
 		else

@@ -144,7 +144,7 @@
 #define JOB_CAT_UNASSIGNED "Unassigned"
 #define JOB_CAT_PMC "ArcherCorp Asset Protection"
 #define JOB_CAT_VSD "Kurogane Neuro-Kinetics"
-#define JOB_CAT_CLF "Cult of Evolution"
+#define JOB_CAT_CULT "Cult of Evolution"
 #define JOB_CAT_ICC "Colonial Militia"
 #define JOB_CAT_SURVIVOR "Colonist"
 

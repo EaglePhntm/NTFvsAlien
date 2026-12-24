@@ -28,7 +28,7 @@
 	var/obj/docking_port/mobile/supply_shuttle = SSshuttle.getShuttle(SHUTTLE_SUPPLY)
 	if(O.faction == FACTION_SOM)
 		supply_shuttle = SSshuttle.getShuttle(SHUTTLE_SOM_SUPPLY)
-	if(O.faction == FACTION_CLF)
+	if(O.faction == FACTION_CULT)
 		supply_shuttle = SSshuttle.getShuttle("supplyclf")
 	if(O.faction == FACTION_VSD)
 		supply_shuttle = SSshuttle.getShuttle("supplykz")

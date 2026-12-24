@@ -51,7 +51,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	else if(gun?.faction)
 		faction = gun.faction
 		iff_signal = GLOB.faction_to_iff[faction] || NONE // legacy field
-		if(faction == FACTION_CLF || faction == FACTION_XENO_NORMAL)
+		if(faction == FACTION_CULT || faction == FACTION_XENO_NORMAL)
 			hivenumber = XENO_HIVE_NORMAL
 		else if(factions_are_allied(faction, FACTION_TERRAGOV))
 			hivenumber = XENO_HIVE_CORRUPTED
@@ -73,8 +73,8 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	if(CHECK_BITFIELD(gun?.turret_flags, TURRET_HAS_CAMERA))
 		camera = new (src)
 		camera.network = list("military")
-		if(faction == FACTION_CLF)
-			camera.network = list("clf")
+		if(faction == FACTION_CULT)
+			camera.network = list("cult")
 		if(faction == FACTION_SOM)
 			camera.network = list(SOM_CAMERA_NETWORK)
 		if(factions_are_allied(faction, FACTION_TERRAGOV))

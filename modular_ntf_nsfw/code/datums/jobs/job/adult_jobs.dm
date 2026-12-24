@@ -119,20 +119,20 @@ What you lack alone, you gain standing shoulder to shoulder with the men and wom
 	jobtype = /datum/job/som/squad/slut
 
 	id = /obj/item/card/id/dogtag/som
-/datum/job/clf/breeder
+/datum/job/cult/breeder
 	title = "Cult Offering"
 	paygrade = "CLTO"
 	comm_title = "CLTO"
 	minimap_icon = "CLTO"
-	outfit = /datum/outfit/job/clf/breeder
-	skills_type = /datum/skills/slut/clf
+	outfit = /datum/outfit/job/cult/breeder
+	skills_type = /datum/skills/slut/cult
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
 	multiple_outfits = FALSE
-/datum/outfit/job/clf/breeder
+/datum/outfit/job/cult/breeder
 	name = "Cult Offering"
-	jobtype = /datum/job/clf/breeder
+	jobtype = /datum/job/cult/breeder
 
-	id = /obj/item/card/id/clf
+	id = /obj/item/card/id/cult
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/lewd/gear_harness
 	shoes = /obj/item/clothing/shoes/marine/clf/full
@@ -141,7 +141,7 @@ What you lack alone, you gain standing shoulder to shoulder with the men and wom
 	l_pocket = /obj/item/storage/pouch/medkit/firstaid
 	back = /obj/item/storage/backpack/marine/satchel
 
-/datum/outfit/job/clf/breeder/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+/datum/outfit/job/cult/breeder/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	H.equip_to_slot_or_del(new /obj/item/stack/medical/heal_pack/gauze, SLOT_IN_BACKPACK)
 	H.equip_to_slot_or_del(new /obj/item/stack/medical/heal_pack/ointment, SLOT_IN_BACKPACK)
@@ -169,7 +169,7 @@ What you lack alone, you gain standing shoulder to shoulder with the men and wom
 	name = SQUAD_SLUT
 	sex = SKILL_SEX_EXPERT
 
-/datum/skills/slut/clf
+/datum/skills/slut/cult
 	name = "Cult Offering"
 
 // Adult job spawn landmarks moved with their job datums. These are also the
@@ -178,6 +178,6 @@ What you lack alone, you gain standing shoulder to shoulder with the men and wom
 	icon_state = "PFC"
 	job = /datum/job/terragov/squad/slut
 
-/obj/effect/landmark/start/job/clf/breeder
+/obj/effect/landmark/start/job/cult/breeder
 	icon_state = "Shaft Miner"
-	job = /datum/job/clf/breeder
+	job = /datum/job/cult/breeder

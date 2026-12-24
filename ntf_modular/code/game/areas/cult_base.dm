@@ -1,61 +1,61 @@
-/area/antag_ship/clf_base
+/area/antag_ship/cult_base
 	name = "Cult Base"
 	requires_power = TRUE
 	always_unpowered = FALSE
 
-/area/antag_ship/clf_base/real/bathroom
+/area/antag_ship/cult_base/real/bathroom
 	name = "Church of Evolution Bathrooms"
 
-/area/antag_ship/clf_base/real/dorms
+/area/antag_ship/cult_base/real/dorms
 	name = "Church of Evolution Dormitories"
 
-/area/antag_ship/clf_base/facade/kitchen
+/area/antag_ship/cult_base/facade/kitchen
 	name = "Church of Evolution Kitchen"
 
-/area/antag_ship/clf_base/real/engi
+/area/antag_ship/cult_base/real/engi
 	name = "Church of Evolution Engineering"
 	minimap_color = MINIMAP_AREA_ENGI_CAVE
 
-/area/antag_ship/clf_base/real/armory
+/area/antag_ship/cult_base/real/armory
 	name = "Church of Evolution Armory"
 	minimap_color = MINIMAP_AREA_SEC_CAVE
 
-/area/antag_ship/clf_base/real/prison
+/area/antag_ship/cult_base/real/prison
 	name = "Church of Evolution Lock-up"
 	minimap_color = MINIMAP_AREA_SEC_CAVE
 
-/area/antag_ship/clf_base/real/requisition
+/area/antag_ship/cult_base/real/requisition
 	name = "Church of Evolution Requisitions"
 	minimap_color = MINIMAP_AREA_REQ_CAVE
 
-/area/antag_ship/clf_base/real/reedroom	// b
+/area/antag_ship/cult_base/real/reedroom	// b
 	name = "Church of Evolution Underground"
 
-/area/antag_ship/clf_base/real/medbay
+/area/antag_ship/cult_base/real/medbay
 	name = "Cult of Evolution Clinic"
 
-/area/antag_ship/clf_base/caves/surface
+/area/antag_ship/cult_base/caves/surface
 	name = "Church of Evolution Surface Caverns"
 
-/area/antag_ship/clf_base/caves/underground
+/area/antag_ship/cult_base/caves/underground
 	name = "Church of Evolution Underground Caverns"
 
-/area/antag_ship/clf_base/facade/entryway
+/area/antag_ship/cult_base/facade/entryway
 	name = "Church of Evolution Entryway"
 
-/area/antag_ship/clf_base/facade/parklot
+/area/antag_ship/cult_base/facade/parklot
 	name = "Church of Evolution Parking Lot"
 
-/area/antag_ship/clf_base/facade/breakroom
+/area/antag_ship/cult_base/facade/breakroom
 	name = "Church of Evolution Lounge"
 
-/area/antag_ship/clf_base/facade/fakechapel
+/area/antag_ship/cult_base/facade/fakechapel
 	name = "Church of Evolution Chapel"
 
-/area/antag_ship/clf_base/facade/canteen
+/area/antag_ship/cult_base/facade/canteen
 	name = "Church of Evolution Dining Room"
 
-/area/antag_ship/clf_base/
+/area/antag_ship/cult_base/
 	name = ""
 
 

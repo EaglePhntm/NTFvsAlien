@@ -6,8 +6,8 @@
 	round_type_flags2 = MODE_2_CAMPAIGN_LITE_SUPPORT|MODE_2_NO_GHOSTS|MODE_2_NO_ABDUCT|MODE_2_SINGLE_USE_NUKE_DISK_GENERATOR|MODE_2_CHILL_RULES|MODE_2_MINER_RUSH_PROT
 	shutters_drop_time = 15 MINUTES
 	xeno_abilities_flags = ABILITY_NUCLEARWAR|ABILITY_SOLMODE
-	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CLF, FACTION_ICC, FACTION_VSD)
-	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CLF, FACTION_ICC, FACTION_VSD)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CULT, FACTION_ICC, FACTION_VSD)
+	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CULT, FACTION_ICC, FACTION_VSD)
 	valid_job_types = list(
 		/datum/job/terragov/command/ceo = 1,
 		// /datum/job/terragov/command/nm_ceo = 1,
@@ -84,15 +84,15 @@
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 3,
 		/datum/job/other/prisonersom = 4,
-		/datum/job/clf/standard = 4,
-		/datum/job/clf/medic = 2,
-		/datum/job/clf/specialist = 2,
-		/datum/job/clf/tech = 2,
-		/datum/job/clf/leader = 2,
-		/datum/job/clf/silicon/synthetic/clf = 1,
-		/datum/job/clf/mo = 1,
-		/datum/job/clf/messiah = 1,
-		/datum/job/other/prisonerclf = 4,
+		/datum/job/cult/standard = 4,
+		/datum/job/cult/medic = 2,
+		/datum/job/cult/specialist = 2,
+		/datum/job/cult/tech = 2,
+		/datum/job/cult/leader = 2,
+		/datum/job/cult/silicon/synthetic/cult = 1,
+		/datum/job/cult/mo = 1,
+		/datum/job/cult/messiah = 1,
+		/datum/job/other/prisonercult = 4,
 		/datum/job/vsd_squad/standard = 2,
 		/datum/job/vsd_squad/medic = 1,
 		/datum/job/vsd_squad/engineer = 1,
@@ -112,7 +112,7 @@
 		/datum/job/terragov/civilian/liaison_novamed = 1,
 		/datum/job/terragov/civilian/liaison_transco = 1,
 		/datum/job/icc/liaison_cm = 1,
-		/datum/job/clf/liaison_clf = 1,
+		/datum/job/cult/liaison_cult = 1,
 		/datum/job/som/civilian/liaison_som = 1,
 		/datum/job/vsd_squad/liaison_kurogane = 1,
 		/datum/job/icc/department_head = 4,
@@ -123,7 +123,7 @@
 	bioscan_interval = 30 MINUTES
 	deploy_time_lock = 15 SECONDS
 	custom_dnr_time = SOL_DNR_TIME //40 minutes till DNR
-	var/list/datum/job/stat_restricted_jobs = list(/datum/job/survivor/prisoner,/datum/job/other/prisoner,/datum/job/other/prisonersom,/datum/job/other/prisonerclf)
+	var/list/datum/job/stat_restricted_jobs = list(/datum/job/survivor/prisoner,/datum/job/other/prisoner,/datum/job/other/prisonersom,/datum/job/other/prisonercult)
 
 	var/pop_lock = FALSE //turns false post setup
 	var/randomize_miners = TRUE
@@ -384,7 +384,7 @@
 				round_finished = "[nuking_faction] Major Victory"
 				return TRUE
 
-	var/list/living_player_list = count_humans_and_xenos(count_flags = COUNT_IGNORE_ALIVE_SSD|COUNT_IGNORE_XENO_SPECIAL_AREA| COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES )
+	var/list/living_player_list = count_humans_and_xenos(count_flags = COUNT_IGNORE_ALIVE_SSD|COUNT_IGNORE_XENO_SPECIAL_AREA| COUNT_CULT_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES )
 	var/num_xenos = living_player_list[2]
 	var/num_humans_ship = living_player_list[3]
 
@@ -430,8 +430,8 @@ alt gamemodes
 /datum/game_mode/infestation/secret_of_life/classic
 	name = "Secret of Life - Classic"
 	config_tag = "Secret of Life - Classic"
-	factions = list(FACTION_TERRAGOV, FACTION_SOM,FACTION_XENO_NORMAL, FACTION_CLF)
-	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CLF)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM,FACTION_XENO_NORMAL, FACTION_CULT)
+	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CULT)
 	whitelist_ship_maps = list(MAP_EAGLE_CLASSIC)
 	whitelist_ground_maps = list(MAP_LV_624BASES)
 	whitelist_antag_maps = list(MAP_ANTAGMAP_NOSPAWN)
@@ -454,7 +454,7 @@ alt gamemodes
 		/datum/job/terragov/medical/researcher = 1,
 		/datum/job/terragov/civilian/liaison = 1,
 		/datum/job/terragov/silicon/synthetic = 4,
-		/datum/job/clf/silicon/synthetic/clf = 1,
+		/datum/job/cult/silicon/synthetic/cult = 1,
 		/datum/job/terragov/silicon/ai = 1,
 		/datum/job/terragov/squad/engineer = 4,
 		/datum/job/terragov/squad/corpsman = 4,
@@ -468,13 +468,13 @@ alt gamemodes
 		/datum/job/other/prisoner = 4,
 		/datum/job/xenomorph = 5,
 		/datum/job/xenomorph/queen = 1,
-		/datum/job/clf/messiah = 1,
-		/datum/job/clf/leader = 2,
-		/datum/job/clf/specialist = 2,
-		/datum/job/clf/tech = 2,
-		/datum/job/clf/medic = 4,
-		/datum/job/clf/standard = 4,
-		/datum/job/clf/mo = 1,
+		/datum/job/cult/messiah = 1,
+		/datum/job/cult/leader = 2,
+		/datum/job/cult/specialist = 2,
+		/datum/job/cult/tech = 2,
+		/datum/job/cult/medic = 4,
+		/datum/job/cult/standard = 4,
+		/datum/job/cult/mo = 1,
 		/datum/job/som/silicon/synthetic/som = 1,
 		/datum/job/som/command/commander = 1,
 		/datum/job/som/command/fieldcommander = 1,
@@ -498,15 +498,15 @@ alt gamemodes
 		/datum/job/terragov/civilian/liaison_archercorp = 1,
 		/datum/job/terragov/civilian/liaison_novamed = 1,
 		/datum/job/terragov/civilian/liaison_transco = 1,
-		/datum/job/clf/liaison_clf = 1,
+		/datum/job/cult/liaison_cult = 1,
 		/datum/job/som/civilian/liaison_som = 1,
 	)
 
 /datum/game_mode/infestation/secret_of_life/bloat
 	name = "Secret of Life - Faction Bloat"
 	config_tag = "Secret of Life - Faction Bloat"
-	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CLF, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
-	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CLF, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CULT, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
+	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CULT, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
 	valid_job_types = list(
 		/datum/job/terragov/command/ceo = 1,
 		// /datum/job/terragov/command/nm_ceo = 1,
@@ -583,15 +583,15 @@ alt gamemodes
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 3,
 		/datum/job/other/prisonersom = 4,
-		/datum/job/clf/standard = 4,
-		/datum/job/clf/medic = 2,
-		/datum/job/clf/specialist = 2,
-		/datum/job/clf/tech = 2,
-		/datum/job/clf/leader = 2,
-		/datum/job/clf/silicon/synthetic/clf = 1,
-		/datum/job/clf/mo = 1,
-		/datum/job/clf/messiah = 1,
-		/datum/job/other/prisonerclf = 4,
+		/datum/job/cult/standard = 4,
+		/datum/job/cult/medic = 2,
+		/datum/job/cult/specialist = 2,
+		/datum/job/cult/tech = 2,
+		/datum/job/cult/leader = 2,
+		/datum/job/cult/silicon/synthetic/cult = 1,
+		/datum/job/cult/mo = 1,
+		/datum/job/cult/messiah = 1,
+		/datum/job/other/prisonercult = 4,
 		/datum/job/vsd_squad/standard = 2,
 		/datum/job/vsd_squad/medic = 1,
 		/datum/job/vsd_squad/engineer = 1,
@@ -612,7 +612,7 @@ alt gamemodes
 		/datum/job/terragov/civilian/liaison_transco = 1,
 		/datum/job/icc/liaison_cm = 1,
 		/datum/job/icc/department_head = 4,
-		/datum/job/clf/liaison_clf = 1,
+		/datum/job/cult/liaison_cult = 1,
 		/datum/job/som/civilian/liaison_som = 1,
 		/datum/job/vsd_squad/liaison_kurogane = 1,
 		/datum/job/pmc/squad/standard = 1,

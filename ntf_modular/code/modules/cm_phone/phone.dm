@@ -722,12 +722,12 @@ GLOBAL_LIST_EMPTY_TYPED(transmitters, /obj/structure/transmitter)
 	name = "wired telephone"
 	icon_state = "desk_phone"
 
-/obj/structure/transmitter/clf_net
+/obj/structure/transmitter/cult_net
 	color = COLOR_PURPLE
-	networks_receive = list(FACTION_CLF)
-	networks_transmit = list(FACTION_CLF)
+	networks_receive = list(FACTION_CULT)
+	networks_transmit = list(FACTION_CULT)
 
-/obj/structure/transmitter/clf_net/desk
+/obj/structure/transmitter/cult_net/desk
 	name = "wired telephone"
 	icon_state = "desk_phone"
 

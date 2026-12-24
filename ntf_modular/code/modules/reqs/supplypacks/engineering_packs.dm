@@ -94,12 +94,12 @@
 	cost = 50
 	faction_lock = list(FACTION_ICC, FACTION_NEUTRAL)
 
-/datum/supply_packs/engineering/towerboard/clf
+/datum/supply_packs/engineering/towerboard/cult
 	name = "TC-4T Telecommunications Circuit Board (COE)"
 	notes = "A modular component commonly used in machines."
-	contains = list(/obj/item/circuitboard/machine/telecomms/relay/tower/faction/clf)
+	contains = list(/obj/item/circuitboard/machine/telecomms/relay/tower/faction/cult)
 	cost = 50
-	faction_lock = list(FACTION_CLF)
+	faction_lock = list(FACTION_CULT)
 
 /datum/supply_packs/engineering/towerboard/kn
 	name = "TC-4T Telecommunications Circuit Board (KN)"

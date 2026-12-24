@@ -337,7 +337,7 @@
 				to_chat(user, span_warning("The distress beacon is currently recalibrating."))
 				return TRUE
 
-			var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
+			var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CULT_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
 			var/AllMarines[] = All[1]
 			var/AllXenos[] = All[2]
 
@@ -588,7 +588,7 @@
 	name = "coe communications console"
 	req_access = null
 	basic_comms = TRUE
-	faction = FACTION_CLF
+	faction = FACTION_CULT
 
 /obj/machinery/computer/communications/kn
 	name = "kn communications console"

@@ -1,6 +1,6 @@
 
 /datum/action/minimap/xeno
-	minimap_flags = MINIMAP_FLAG_XENO|MINIMAP_FLAG_EXCAVATION_ZONE|MINIMAP_FLAG_MARINE_CLF
+	minimap_flags = MINIMAP_FLAG_XENO|MINIMAP_FLAG_EXCAVATION_ZONE|MINIMAP_FLAG_MARINE_CULT
 
 
 /datum/action/minimap/survivor
@@ -40,9 +40,9 @@
 	minimap_flags = MINIMAP_FLAG_ICC|MINIMAP_FLAG_SURVIVOR
 	marker_flags = MINIMAP_FLAG_ICC
 
-/datum/action/minimap/clf
-	minimap_flags = MINIMAP_FLAG_MARINE_CLF|MINIMAP_FLAG_XENO|MINIMAP_FLAG_EXCAVATION_ZONE
-	marker_flags = MINIMAP_FLAG_MARINE_CLF
+/datum/action/minimap/cult
+	minimap_flags = MINIMAP_FLAG_MARINE_CULT|MINIMAP_FLAG_XENO|MINIMAP_FLAG_EXCAVATION_ZONE
+	marker_flags = MINIMAP_FLAG_MARINE_CULT
 
 /datum/action/minimap/zombie
 	minimap_flags = MINIMAP_FLAG_ZOMBIE

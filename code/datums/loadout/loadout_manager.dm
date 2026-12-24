@@ -94,7 +94,7 @@ GLOBAL_LIST_INIT(loadout_renamed_jobs, list(
 			ui_theme = "som"
 		if(VENDOR_FACTION_VSD)
 			ui_theme = "syndicate"
-		if(VENDOR_FACTION_CLF)
+		if(VENDOR_FACTION_CULT)
 			ui_theme = "xeno"
 		else
 			ui_theme = "ntos"

@@ -44,20 +44,20 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "ai" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "aj" = (
 /obj/effect/turf_decal/stripes/asteroid/box,
 /obj/structure/closet/firecloset/full,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "am" = (
 /obj/item/clothing/head/warning_cone,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "ao" = (
 /obj/effect/turf_decal/warning_stripes/thin,
 /turf/open/floor/mainship/sterile/plain,
@@ -109,13 +109,13 @@
 /area/antag_ship/icc/bathroom)
 "aC" = (
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "aD" = (
 /turf/open/floor/prison/sterilewhite,
 /area/antag_ship/pmc_ntf/starboard/medbay)
 "aF" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "aH" = (
 /obj/machinery/power/apc,
 /obj/structure/cable,
@@ -125,7 +125,7 @@
 /obj/structure/cable,
 /obj/structure/largecrate/supply/generator,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "aL" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/plain,
@@ -171,20 +171,20 @@
 /area/antag_ship/icc/hangar/west)
 "aU" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "aV" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "aW" = (
 /turf/open/floor/tile/chapel{
 	dir = 8
 	},
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "aZ" = (
 /obj/structure/benchpress,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "ba" = (
 /obj/structure/prop/urban/vehicles/large/truck/truck1{
 	dir = 1
@@ -219,10 +219,10 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "bl" = (
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "bo" = (
 /obj/structure/largecrate/supply/supplies/mre,
 /turf/open/floor/mainship/black/full,
@@ -239,7 +239,7 @@
 /obj/structure/bed/chair/sofa/left,
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "bz" = (
 /obj/structure/window/framed/chigusa{
 	color = "#8c6946"
@@ -253,11 +253,11 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 6
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "bH" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "bK" = (
 /obj/machinery/light/mainship{
 	light_color = "#da2f1b"
@@ -275,7 +275,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "bP" = (
 /obj/machinery/iv_drip,
 /turf/open/floor/mainship/sterile/side,
@@ -293,7 +293,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "ca" = (
 /obj/structure/table/mainship,
 /obj/structure/transmitter/cm_net/desk{
@@ -322,7 +322,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 8
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "cc" = (
 /obj/structure/bed/chair/dropship/pilot{
 	dir = 1
@@ -372,7 +372,7 @@
 "co" = (
 /obj/structure/largecrate/supply/medicine/medkits,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "cp" = (
 /obj/machinery/cic_maptable/droppod_maptable/icc,
 /obj/structure/catwalk,
@@ -398,7 +398,7 @@
 /area/antag_ship/icc/living_area)
 "cu" = (
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "cv" = (
 /obj/structure/flora/pottedplant,
 /obj/machinery/door_control{
@@ -417,7 +417,7 @@
 /obj/structure/cable,
 /obj/effect/spawner/random/engineering/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "cC" = (
 /obj/effect/turf_decal/trimline/yellow/filled/warning,
 /obj/effect/turf_decal/trimline/yellow/mid_joiner,
@@ -431,7 +431,7 @@
 /area/antag_ship/pmc_ntf/port/spaceport)
 "cG" = (
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "cI" = (
 /obj/structure/largecrate/supply/ammo/standard_hmg,
 /turf/open/floor/mainship/mono,
@@ -451,7 +451,7 @@
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "cP" = (
 /obj/effect/landmark/start/job/pmc_medic,
 /obj/effect/landmark/start/job/pmc_engineer,
@@ -484,7 +484,7 @@
 /obj/effect/turf_decal/tile/transparent/dark_green/anticorner/contrasted,
 /obj/machinery/chem_master,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "cY" = (
 /obj/structure/cable,
 /turf/open/floor/prison/sterilewhite,
@@ -497,7 +497,7 @@
 "dc" = (
 /obj/structure/window/framed/colony,
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "de" = (
 /obj/structure/table,
 /obj/structure/bed/chair{
@@ -519,7 +519,7 @@
 /obj/structure/cable,
 /obj/structure/mineral_door/wood,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "dj" = (
 /obj/effect/landmark/start/job/som/icc_commander,
 /turf/open/floor/mainship/mono,
@@ -531,7 +531,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 6
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "dl" = (
 /obj/structure/bed,
 /obj/effect/spawner/random/misc/bedsheet,
@@ -553,15 +553,15 @@
 /obj/effect/turf_decal/tile/transparent/dark_green/half/contrasted{
 	dir = 4
 	},
-/obj/machinery/vending/medical/clf,
+/obj/machinery/vending/medical/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "du" = (
 /obj/structure/closet/secure_closet/engineering_electrical,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "dv" = (
 /obj/structure/table,
 /obj/structure/bed/chair{
@@ -580,7 +580,7 @@
 /obj/structure/cable,
 /obj/structure/sign/safety/medical,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "dz" = (
 /obj/structure/table/mainship,
 /obj/effect/spawner/random/food_or_drink/burger,
@@ -602,7 +602,7 @@
 /obj/effect/ai_node,
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "dG" = (
 /obj/effect/landmark/start/job/som/icc_leader,
 /turf/open/floor/mainship/mono,
@@ -611,17 +611,17 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
 /area/antag_ship)
 "dJ" = (
-/obj/effect/landmark/start/job/clf/specialist,
+/obj/effect/landmark/start/job/cult/specialist,
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_cw,
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_ccw{
 	dir = 1
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "dK" = (
 /obj/machinery/iv_drip,
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "dL" = (
 /obj/structure/table,
 /obj/machinery/light/mainship{
@@ -640,7 +640,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "dR" = (
 /obj/docking_port/stationary/supplyicc,
 /turf/open/floor/mainship/empty,
@@ -705,7 +705,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "em" = (
 /obj/machinery/shower{
 	dir = 4
@@ -725,7 +725,7 @@
 /obj/machinery/power/apc,
 /obj/structure/cable,
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "es" = (
 /obj/structure/prop/vehicle/crawler,
 /obj/structure/catwalk,
@@ -749,19 +749,19 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "eC" = (
 /obj/structure/table/reinforced/flipped,
 /obj/machinery/microwave,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "eE" = (
 /obj/structure/inflatable/popped/door,
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "eF" = (
 /turf/open/space/basic,
 /area/space)
@@ -774,7 +774,7 @@
 "eI" = (
 /obj/structure/inflatable/popped,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "eK" = (
 /obj/machinery/computer/camera_advanced/shuttle_docker/minidropship,
 /turf/open/floor/mainship/black/full,
@@ -808,7 +808,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 5
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "eU" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -820,9 +820,9 @@
 	},
 /area/antag_ship/icc/hangar/center)
 "eW" = (
-/obj/machinery/telecomms/broadcaster/preset_left/clf,
+/obj/machinery/telecomms/broadcaster/preset_left/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "eX" = (
 /obj/machinery/autodoc,
 /turf/open/floor/mainship/mono,
@@ -835,7 +835,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "fd" = (
 /obj/machinery/door/airlock/command{
 	dir = 1;
@@ -855,7 +855,7 @@
 "fg" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "fh" = (
 /obj/item/trash/mre,
 /obj/item/reagent_containers/cup/glass/waterbottle/empty,
@@ -875,7 +875,7 @@
 "fn" = (
 /obj/structure/bed/chair/sofa/corner,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "fp" = (
 /turf/closed/mineral/smooth,
 /area/antag_ship/icc/commcenter)
@@ -906,7 +906,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 8
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "fB" = (
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/icc/bathroom)
@@ -928,12 +928,12 @@
 /obj/structure/cable,
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "fH" = (
 /obj/structure/bed/nest,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "fI" = (
 /obj/structure/cable,
 /turf/open/floor/wood/darker,
@@ -948,7 +948,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 5
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "fL" = (
 /obj/item/stack/sheet/plasteel/medium_stack,
 /obj/effect/spawner/random/engineering/structure/powergenerator,
@@ -967,14 +967,14 @@
 "fO" = (
 /obj/effect/landmark/weed_node,
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "fP" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
 /obj/machinery/vending/marineFood/som,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "fQ" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 1
@@ -986,14 +986,14 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "fT" = (
 /obj/structure/cable,
 /obj/machinery/power/geothermal/reinforced,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
 	dir = 1
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "fU" = (
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
@@ -1016,17 +1016,17 @@
 /obj/structure/cable,
 /obj/item/book/manual/engineering_construction,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "gb" = (
 /obj/effect/ai_node,
 /obj/machinery/light{
 	dir = 1
 	},
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "gd" = (
 /turf/closed/wall/mainship/gray,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "gf" = (
 /obj/machinery/light/spot/blue{
 	dir = 4
@@ -1043,14 +1043,14 @@
 "gh" = (
 /obj/effect/turf_decal/tile/transparent/dark_green,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "gi" = (
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/space)
 "gk" = (
 /obj/machinery/computer,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "gl" = (
 /obj/structure/stairs/multiz{
 	icon_state = "ramptop";
@@ -1066,7 +1066,7 @@
 /obj/item/storage/firstaid,
 /obj/alien/egg/hugger,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "go" = (
 /obj/structure/window/reinforced/east,
 /obj/structure/rock/basalt/alt,
@@ -1092,10 +1092,10 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "gA" = (
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "gC" = (
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/icc/prisoner_holding)
@@ -1108,12 +1108,12 @@
 /area/space)
 "gI" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "gK" = (
 /obj/structure/sign/safety/storage,
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "gM" = (
 /obj/structure/prop/mainship/railing{
 	dir = 8
@@ -1126,7 +1126,7 @@
 /obj/item/fulton_extraction_pack,
 /obj/structure/rack,
 /turf/open/shuttle/dropship/three,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "gN" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 6
@@ -1144,7 +1144,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "gR" = (
 /obj/machinery/door_control{
 	id = "cmdorm8";
@@ -1163,25 +1163,25 @@
 /obj/item/lightreplacer,
 /obj/item/storage/box/monkeycubes,
 /obj/item/storage/box/monkeycubes,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
 /obj/machinery/light/small{
 	dir = 4
 	},
 /turf/open/floor/mainship/cargo,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "gU" = (
 /obj/structure/cable,
 /obj/machinery/light/small{
 	dir = 1
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "gV" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -1190,18 +1190,18 @@
 /area/antag_ship/pmc_ntf/port/spaceport)
 "gW" = (
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "gX" = (
-/obj/structure/closet/secure_closet/engineering_personal/clf,
+/obj/structure/closet/secure_closet/engineering_personal/cult,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 8
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "gY" = (
 /obj/structure/xeno/lighttower,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "gZ" = (
 /obj/structure/table/mainship,
 /obj/item/storage/surgical_tray,
@@ -1222,7 +1222,7 @@
 "he" = (
 /obj/effect/landmark/weed_node,
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "hg" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 1
@@ -1242,7 +1242,7 @@
 "hi" = (
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "hm" = (
 /obj/machinery/power/monitor,
 /obj/structure/cable,
@@ -1287,7 +1287,7 @@
 	pixel_x = -8
 	},
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "hs" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/black/corner{
@@ -1310,7 +1310,7 @@
 "hx" = (
 /obj/structure/cable,
 /turf/closed/wall/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "hy" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/dirt,
@@ -1330,11 +1330,11 @@
 	},
 /obj/item/bedsheet/medical,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "hJ" = (
 /obj/effect/spawner/random/decal/blood,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "hL" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/warehouse)
@@ -1349,18 +1349,18 @@
 /area/antag_ship/pmc_ntf/starboard/medbay)
 "hO" = (
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "hP" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "hQ" = (
-/obj/machinery/vending/weapon/clf,
+/obj/machinery/vending/weapon/cult,
 /obj/machinery/light/small{
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "hR" = (
 /obj/structure/table/mainship,
 /obj/item/storage/pouch/tools/icc/full,
@@ -1373,7 +1373,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/twoside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "hT" = (
 /obj/structure/largecrate/supply/supplies/cloth,
 /turf/open/floor/mainship/mono,
@@ -1401,7 +1401,7 @@
 /obj/structure/table/wood/fancy,
 /obj/item/storage/backpack/cultpack,
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "ie" = (
 /obj/structure/bed/chair,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -1429,7 +1429,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "ik" = (
 /obj/structure/table/mainship,
 /obj/item/storage/toolbox/mechanical,
@@ -1456,7 +1456,7 @@
 /area/antag_ship/pmc_ntf/aft/engiroom/port)
 "ir" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "it" = (
 /obj/structure/flora/pottedplant/twelve,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -1470,7 +1470,7 @@
 	pixel_y = 7
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "ix" = (
 /obj/machinery/vending/engivend/pmc,
 /turf/open/floor/mainship/sterile/plain,
@@ -1491,7 +1491,7 @@
 "iA" = (
 /obj/effect/landmark/resin_jelly_pod,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "iB" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
@@ -1514,7 +1514,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 8
 	},
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "iI" = (
 /turf/closed/wall/kutjevo,
 /area/space)
@@ -1561,11 +1561,11 @@
 	dir = 4
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "iU" = (
 /obj/structure/xeno/lighttower,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "iV" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/engine/cult,
@@ -1588,7 +1588,7 @@
 "je" = (
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "jg" = (
 /obj/machinery/computer/body_scanconsole,
 /turf/open/floor/prison/whitegreen/corner{
@@ -1608,7 +1608,7 @@
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "jn" = (
 /obj/structure/table/wood/fancy,
 /obj/machinery/computer/communications/cm,
@@ -1622,7 +1622,7 @@
 /obj/effect/ai_node,
 /obj/machinery/light/small,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "jv" = (
 /obj/structure/cable,
 /obj/machinery/power/apc{
@@ -1660,18 +1660,18 @@
 "jC" = (
 /obj/structure/table,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "jF" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "jG" = (
 /obj/structure/cable,
 /obj/machinery/light/small{
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "jI" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/urban/carpet/carpetgreendeco,
@@ -1698,7 +1698,7 @@
 "jS" = (
 /obj/machinery/processor,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "jU" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 1
@@ -1738,7 +1738,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "kb" = (
 /obj/machinery/quick_vendor/icc,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -1762,21 +1762,21 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
 "kh" = (
-/obj/effect/landmark/start/job/prisonerclf,
+/obj/effect/landmark/start/job/prisonercult,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "kk" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
 	},
 /obj/structure/bed/nest,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "kl" = (
 /obj/effect/turf_decal/siding/wideplating_new/light,
 /obj/machinery/washing_machine,
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "kn" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 1
@@ -1784,7 +1784,7 @@
 /area/space)
 "ko" = (
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "kr" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/mainship/sterile/plain,
@@ -1810,7 +1810,7 @@
 /area/space)
 "kz" = (
 /turf/closed/wall,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "kA" = (
 /obj/structure/sign/prop3,
 /obj/effect/turf_decal/stripes/asteroid/corner{
@@ -1852,7 +1852,7 @@
 /obj/machinery/light/small,
 /obj/effect/turf_decal/trimline/dark_blue,
 /turf/open/floor/plating/asteroidwarning,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "kN" = (
 /obj/machinery/light/mainship{
 	light_color = "#da2f1b"
@@ -1886,7 +1886,7 @@
 	},
 /obj/effect/turf_decal/tile/transparent/dark_green/half/contrasted,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "kX" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 1
@@ -1931,7 +1931,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 8
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "ln" = (
 /obj/structure/curtain/medical,
 /obj/effect/turf_decal/tile/full/black,
@@ -1967,10 +1967,10 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "lu" = (
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "lv" = (
 /obj/machinery/light{
 	dir = 1
@@ -2000,14 +2000,14 @@
 "lD" = (
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "lE" = (
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidwarning{
 	dir = 8
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "lG" = (
 /obj/structure/cable,
 /obj/machinery/power/apc,
@@ -2016,10 +2016,10 @@
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "lH" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "lJ" = (
 /obj/structure/table/urban,
 /turf/open/floor/mainship/mono,
@@ -2038,7 +2038,7 @@
 /obj/item/facepaint/green,
 /obj/item/facepaint/brown,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "lO" = (
 /obj/effect/turf_decal/warning_stripes/box/small{
 	dir = 8
@@ -2069,13 +2069,13 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 9
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "lV" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 9
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "lW" = (
 /obj/vehicle/sealed/armored/multitile/mrap{
 	dir = 1
@@ -2115,7 +2115,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 5
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "ml" = (
 /obj/machinery/door/poddoor/mainship/hangar{
 	id = "cmbunker"
@@ -2137,7 +2137,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "mr" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner{
 	dir = 4
@@ -2146,7 +2146,7 @@
 	dir = 1
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "mu" = (
 /obj/structure/window/reinforced/west,
 /obj/structure/rock/basalt/alt12,
@@ -2168,11 +2168,11 @@
 /area/antag_ship/icc/hangar/west)
 "my" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "mz" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "mA" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 2;
@@ -2188,7 +2188,7 @@
 "mC" = (
 /obj/structure/bed/alien,
 /obj/item/bedsheet/blue,
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/machinery/light/small{
 	dir = 1
 	},
@@ -2196,7 +2196,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 9
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "mG" = (
 /turf/open/floor/prison/whitegreen{
 	dir = 1
@@ -2228,7 +2228,7 @@
 /obj/structure/droppod,
 /obj/structure/droppod,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "mM" = (
 /obj/structure/table/reinforced/prison,
 /obj/effect/turf_decal/trimline/dark_blue/line,
@@ -2238,14 +2238,14 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "mO" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 10
 	},
 /obj/structure/bed/nest,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "mR" = (
 /obj/structure/window/framed/mainship/gray,
 /turf/open/floor/plating,
@@ -2258,7 +2258,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "mX" = (
 /obj/structure/prop/urban/vehicles/large/truck/truck1,
 /turf/open/floor/plating/ground/desertdam/asphalt,
@@ -2275,9 +2275,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/center)
 "nb" = (
-/obj/machinery/vending/armor_supply/icc/clf,
+/obj/machinery/vending/armor_supply/icc/cult,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "nc" = (
 /obj/structure/prop/vehicle/big_truck{
 	dir = 4
@@ -2316,7 +2316,7 @@
 /obj/effect/spawner/random/misc/handcuffs,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "no" = (
 /obj/docking_port/stationary/crashmode{
 	name = "CM Crashland point 2";
@@ -2352,15 +2352,15 @@
 	dir = 4
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "nw" = (
-/obj/machinery/cic_maptable/clf,
+/obj/machinery/cic_maptable/cult,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "ny" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "nz" = (
 /obj/effect/landmark/xeno_resin_wall,
 /obj/effect/landmark/xeno_resin_wall,
@@ -2379,12 +2379,12 @@
 /obj/structure/cable,
 /obj/item/storage/box/monkeycubes,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "nH" = (
 /obj/structure/bed/chair/wood/wings,
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "nI" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/dirt,
@@ -2404,7 +2404,7 @@
 	},
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "nN" = (
 /obj/structure/cable,
 /obj/structure/catwalk,
@@ -2466,7 +2466,7 @@
 	dir = 1
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "oe" = (
 /obj/machinery/power/terminal,
 /obj/structure/cable,
@@ -2525,7 +2525,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 1
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "ow" = (
 /obj/machinery/door/airlock/mainship/generic/corporate{
 	name = "Barracks Quartermaster";
@@ -2540,7 +2540,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "oA" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
 /area/antag_ship/icc/hangar/center)
@@ -2613,7 +2613,7 @@
 /obj/machinery/light/red,
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "oW" = (
 /obj/structure/window/framed/mainship/gray/toughened,
 /obj/machinery/door/poddoor/shutters/mainship/open{
@@ -2631,7 +2631,7 @@
 /turf/closed/shuttle/ert/engines/left{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "pb" = (
 /obj/effect/turf_decal/stripes/asteroid/line,
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
@@ -2654,7 +2654,7 @@
 /obj/item/stool,
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "ph" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/mainship/medical/glass{
@@ -2672,7 +2672,7 @@
 /obj/machinery/griddle,
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "pl" = (
 /obj/structure/window/framed/mainship/bulletproof,
 /turf/open/floor/plating,
@@ -2693,10 +2693,10 @@
 /turf/open/floor/plating,
 /area/antag_ship/icc/hangar/west)
 "pq" = (
-/obj/effect/landmark/start/job/clf/breeder,
+/obj/effect/landmark/start/job/cult/breeder,
 /obj/structure/bed/alien,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "pr" = (
 /obj/structure/bed/roller/hospital_empty/bigrollerempty{
 	dir = 8
@@ -2711,7 +2711,7 @@
 /area/antag_ship/icc/medical_room)
 "pw" = (
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "px" = (
 /obj/structure/coatrack,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -2719,29 +2719,29 @@
 "py" = (
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "pz" = (
 /obj/structure/table/reinforced/prison,
 /obj/structure/paper_bin,
 /obj/item/tool/pen,
-/obj/machinery/faxmachine/clf{
+/obj/machinery/faxmachine/cult{
 	pixel_y = 10
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 8
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "pA" = (
 /obj/structure/prop/mainship/railing{
 	dir = 4
 	},
-/obj/machinery/computer/supplycomp/clf,
+/obj/machinery/computer/supplycomp/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "pB" = (
-/obj/machinery/vending/engivend/clf,
+/obj/machinery/vending/engivend/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "pD" = (
 /obj/machinery/vending/weapon/icc,
 /turf/open/floor/mainship/mono,
@@ -2778,11 +2778,11 @@
 	dir = 5
 	},
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "pR" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "pT" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/generator_room)
@@ -2829,7 +2829,7 @@
 /obj/item/armor_module/storage/uniform/white_vest,
 /obj/item/armor_module/storage/uniform/white_vest,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "qf" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
 /turf/open/floor/plating/ground/dirt,
@@ -2847,7 +2847,7 @@
 /area/antag_ship/icc/medical_room)
 "qo" = (
 /turf/closed/wall,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "qr" = (
 /obj/structure/largecrate/supply/supplies/flares,
 /turf/open/floor/mainship/black/full,
@@ -2858,7 +2858,7 @@
 	dir = 2
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "qz" = (
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_cw,
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_ccw{
@@ -2866,7 +2866,7 @@
 	},
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "qA" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/generator_room)
@@ -2912,7 +2912,7 @@
 "qQ" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "qR" = (
 /obj/machinery/loadout_vendor/pmc,
 /turf/open/floor/mainship/sterile/plain,
@@ -2934,7 +2934,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "qY" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/plain,
@@ -2961,7 +2961,7 @@
 /obj/machinery/recharger,
 /obj/structure/table/reinforced/prison,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "rc" = (
 /obj/structure/curtain/open/medical,
 /obj/structure/curtain/open/medical,
@@ -2975,10 +2975,10 @@
 /area/antag_ship/icc/living_area)
 "re" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/landmark/start/job/prisonerclf,
+/obj/effect/landmark/start/job/prisonercult,
 /obj/structure/fulton_extraction_point,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "rf" = (
 /obj/structure/window/framed/mainship/canterbury/dropship/reinforced,
 /turf/open/openspace,
@@ -2994,9 +2994,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "rk" = (
-/obj/machinery/telecomms/bus/preset_four/clf,
+/obj/machinery/telecomms/bus/preset_four/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "rl" = (
 /obj/structure/table/reinforced/prison,
 /obj/structure/transmitter/colony_net/desk{
@@ -3004,7 +3004,7 @@
 	phone_id = "Cult";
 	pixel_x = 5
 	},
-/obj/structure/transmitter/clf_net/desk{
+/obj/structure/transmitter/cult_net/desk{
 	phone_category = "Cult Base";
 	phone_id = "Base";
 	pixel_x = -5
@@ -3012,7 +3012,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/twoside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "ro" = (
 /obj/machinery/prop/structurelattice,
 /turf/open/floor/plating,
@@ -3034,7 +3034,7 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/bed/nest,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "rx" = (
 /obj/machinery/light/spot/blue{
 	dir = 1
@@ -3071,7 +3071,7 @@
 /obj/structure/bed/alien,
 /obj/item/bedsheet/blue,
 /turf/open/floor/plating/asteroidwarning,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "rM" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 4
@@ -3140,7 +3140,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "sc" = (
 /turf/open/floor/plating/ground/concrete/edge{
 	dir = 4
@@ -3156,7 +3156,7 @@
 /obj/structure/table/reinforced/prison,
 /obj/item/storage/surgical_tray,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "si" = (
 /obj/effect/landmark/start/job/som/icc_guard,
 /obj/structure/catwalk,
@@ -3218,10 +3218,10 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "sx" = (
 /turf/closed/wall/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "sy" = (
 /obj/structure/bed/chair/north,
 /turf/open/floor/mainship/mono,
@@ -3245,7 +3245,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 6
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "sG" = (
 /obj/structure/prop/mainship/invincibleshutter,
 /turf/open/floor/mainship/mono,
@@ -3256,14 +3256,14 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "sI" = (
 /turf/open/floor/plating/ground/desertdam/cave,
 /area/space)
 "sJ" = (
 /obj/structure/largecrate/supply/supplies/cloth,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "sK" = (
 /obj/structure/urinal,
 /turf/closed/wall/mainship/gray,
@@ -3302,16 +3302,16 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
 	dir = 8
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "sT" = (
 /obj/machinery/light/small{
 	dir = 8
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "sU" = (
 /turf/closed/wall/cult,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "sX" = (
 /obj/structure/window/framed/mainship/gray,
 /turf/open/floor/mainship/mono,
@@ -3340,14 +3340,14 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "tl" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
 /obj/structure/bed/nest,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "tm" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/medical_room)
@@ -3390,7 +3390,7 @@
 /area/antag_ship/icc/warehouse)
 "tC" = (
 /turf/closed/wall/cult,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "tD" = (
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 8
@@ -3398,7 +3398,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "tE" = (
 /obj/item/storage/box/handcuffs,
 /obj/item/storage/box/handcuffs,
@@ -3409,7 +3409,7 @@
 /obj/item/clothing/mask/muzzle,
 /obj/structure/rack,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "tG" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/office,
@@ -3422,7 +3422,7 @@
 /obj/effect/spawner/random/medical/bloodpack,
 /obj/effect/turf_decal/trimline/white,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "tK" = (
 /obj/machinery/power/smes/buildable,
 /obj/structure/cable,
@@ -3466,25 +3466,25 @@
 "tV" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "tY" = (
 /obj/effect/landmark/xeno_resin_wall,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "uc" = (
 /obj/item/storage/box/crate/loot/telecomm_tower_pack/cm,
 /obj/item/storage/backpack/marine/radiopack/cm_net,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "ue" = (
-/obj/effect/landmark/start/job/clf/medic,
+/obj/effect/landmark/start/job/cult/medic,
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 1
 	},
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "uf" = (
 /obj/machinery/door/airlock/mainship/generic/corporate{
 	name = "Restroom";
@@ -3500,11 +3500,11 @@
 "uj" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "ul" = (
 /obj/machinery/floodlight/landing,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "um" = (
 /obj/structure/table/reinforced/flipped{
 	dir = 8
@@ -3514,7 +3514,7 @@
 	pixel_x = 2
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "uo" = (
 /obj/structure/closet,
 /obj/item/ammo_magazine/rifle/mpi_km/black,
@@ -3569,7 +3569,7 @@
 "uz" = (
 /obj/structure/largecrate/supply/supplies/plastic,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "uE" = (
 /obj/structure/bed/chair/sofa/left,
 /obj/machinery/light/mainship{
@@ -3593,7 +3593,7 @@
 /obj/structure/table/wood/fancy,
 /obj/item/storage/firstaid/regular,
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "uM" = (
 /obj/structure/catwalk,
 /turf/open/floor/plating,
@@ -3609,9 +3609,9 @@
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/living_area)
 "uP" = (
-/obj/machinery/telecomms/server/presets/common/clf,
+/obj/machinery/telecomms/server/presets/common/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "uQ" = (
 /obj/machinery/washing_machine,
 /obj/machinery/light/spot/blue,
@@ -3625,7 +3625,7 @@
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "uV" = (
 /turf/open/floor/prison/whitegreen,
 /area/antag_ship/pmc_ntf/starboard/medbay)
@@ -3642,14 +3642,14 @@
 /obj/item/storage/box/handcuffs,
 /obj/item/storage/box/zipcuffs,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "vb" = (
-/obj/machinery/vending/uniform_supply/icc/clf,
+/obj/machinery/vending/uniform_supply/icc/cult,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "vd" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "ve" = (
 /obj/structure/bed,
 /obj/item/bedsheet/blue,
@@ -3662,11 +3662,11 @@
 	},
 /obj/machinery/autodoc,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "vh" = (
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "vk" = (
 /obj/structure/sink/kitchen{
 	pixel_y = 24
@@ -3675,7 +3675,7 @@
 /area/space)
 "vr" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "vt" = (
 /turf/open/floor/tile/chapel{
 	dir = 4;
@@ -3710,7 +3710,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "vA" = (
 /obj/machinery/door/airlock/mainship/generic/bathroom,
 /obj/structure/cable,
@@ -3730,7 +3730,7 @@
 "vD" = (
 /obj/effect/landmark/xeno_resin_door,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "vF" = (
 /obj/machinery/telecomms/bus/preset_four/cm,
 /turf/open/floor/bcircuit/anim,
@@ -3751,7 +3751,7 @@
 	dir = 10
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "vM" = (
 /obj/structure/table/mainship,
 /obj/item/storage/surgical_tray,
@@ -3782,13 +3782,13 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "vT" = (
 /obj/machinery/floodlight/landing,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 8
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "vW" = (
 /turf/open/floor/mainship/black{
 	dir = 6
@@ -3825,7 +3825,7 @@
 	},
 /obj/effect/ai_node,
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "wh" = (
 /obj/effect/turf_decal/tile/transparent/dark_green/half/contrasted{
 	dir = 1
@@ -3833,7 +3833,7 @@
 /obj/machinery/computer/autodoc_console,
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "wi" = (
 /obj/structure/prop/mainship/invincibleshutter{
 	dir = 4
@@ -3877,7 +3877,7 @@
 "wD" = (
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "wF" = (
 /obj/structure/table/wood/fancy,
 /obj/structure/table/wood/fancy,
@@ -3903,7 +3903,7 @@
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "wQ" = (
 /obj/effect/turf_decal/tile/transparent/dark_green/half/contrasted{
 	dir = 8
@@ -3914,11 +3914,11 @@
 /obj/item/storage/firstaid/adv,
 /obj/item/tweezers,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "wR" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "wS" = (
 /turf/closed/shuttle/ert{
 	icon_state = "rightengine_1";
@@ -3938,13 +3938,13 @@
 /turf/open/floor/plating,
 /area/antag_ship/icc/warehouse)
 "xa" = (
-/obj/effect/landmark/start/job/clf/leader,
+/obj/effect/landmark/start/job/cult/leader,
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 1
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "xb" = (
 /turf/open/liquid/water/river/autosmooth/desert/deep,
 /area/space)
@@ -3968,7 +3968,7 @@
 /obj/item/flashlight,
 /obj/item/lightreplacer,
 /turf/open/floor/mainship/cargo,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "xh" = (
 /obj/structure/curtain/medical,
 /turf/open/floor/mainship/sterile/dark,
@@ -3979,7 +3979,7 @@
 	dir = 1
 	},
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "xj" = (
 /obj/structure/prop/urban/misc/trash/blue,
 /turf/open/floor/freezer,
@@ -4023,9 +4023,9 @@
 	},
 /area/space)
 "xy" = (
-/obj/machinery/telecomms/hub/preset/clf,
+/obj/machinery/telecomms/hub/preset/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "xz" = (
 /obj/machinery/door/airlock/external{
 	locked = 1
@@ -4039,7 +4039,7 @@
 /obj/item/stack/sheet/plasteel/large_stack,
 /obj/item/stack/sheet/metal/large_stack,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "xE" = (
 /obj/effect/spawner/random/engineering/cable,
 /obj/effect/turf_decal/trimline/brown/warning{
@@ -4055,7 +4055,7 @@
 /obj/item/conveyor_switch_construct,
 /obj/item/paper/factoryhowto,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "xG" = (
 /obj/structure/flora/ausbushes/grassybush,
 /turf/open/ground/grass/weedable,
@@ -4085,19 +4085,19 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 6
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "xP" = (
 /obj/effect/turf_decal/tile/transparent/dark_green/half/contrasted{
 	dir = 8
 	},
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "xR" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/twoside/regular{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "xS" = (
 /obj/structure/stairs/multiz/directional/west,
 /turf/open/floor/plating/ground/dirt,
@@ -4138,7 +4138,7 @@
 "ye" = (
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "yf" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 4
@@ -4175,7 +4175,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "yv" = (
 /obj/machinery/power/apc,
 /obj/structure/cable,
@@ -4220,7 +4220,7 @@
 /obj/structure/mineral_door/wood,
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "yI" = (
 /obj/effect/forcefield/fog,
 /turf/closed/wall/cult,
@@ -4257,7 +4257,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 1
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "yW" = (
 /obj/structure/prop/mainship/prop_sec{
 	dir = 4
@@ -4266,10 +4266,10 @@
 /area/antag_ship/pmc_ntf/fore/bridge)
 "yY" = (
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "zb" = (
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "zc" = (
 /obj/machinery/vending/tool{
 	isshared = 0
@@ -4296,7 +4296,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "zn" = (
 /obj/structure/table/wood,
 /obj/machinery/reagentgrinder,
@@ -4307,7 +4307,7 @@
 /obj/structure/rack,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "zr" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/glass_command{
@@ -4323,7 +4323,7 @@
 "zv" = (
 /obj/machinery/light/red,
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "zw" = (
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/icc/medical_room)
@@ -4362,7 +4362,7 @@
 "zG" = (
 /obj/structure/window/framed/colony,
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "zH" = (
 /obj/effect/forcefield/fog,
 /turf/open/floor/plating/ground/dirt2,
@@ -4371,17 +4371,17 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "zL" = (
 /turf/closed/wall/urban/colony,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "zM" = (
 /obj/structure/table,
 /obj/machinery/cell_charger,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
 	dir = 1
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "zN" = (
 /obj/structure/window/framed/chigusa{
 	color = "#8c6946"
@@ -4390,7 +4390,7 @@
 /area/space)
 "zO" = (
 /turf/open/floor/tile/chapel,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "zS" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/urban/carpet/carpetbeige,
@@ -4400,9 +4400,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "zW" = (
-/obj/machinery/loadout_vendor/clf,
+/obj/machinery/loadout_vendor/cult,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "zZ" = (
 /obj/machinery/vending/uniform_supply,
 /turf/open/floor/plating/ground/dirt,
@@ -4410,7 +4410,7 @@
 "Aa" = (
 /obj/effect/landmark/xeno_resin_wall,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Ab" = (
 /obj/effect/landmark/start/job/pmc,
 /obj/machinery/light/mainship{
@@ -4448,7 +4448,7 @@
 /area/antag_ship/pmc_ntf/starboard/medbay)
 "Ai" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Aj" = (
 /obj/structure/cable,
 /obj/structure/catwalk,
@@ -4472,7 +4472,7 @@
 "Aq" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "As" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
 /area/space)
@@ -4489,23 +4489,23 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "Ay" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/cryopod/right,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "AA" = (
 /obj/structure/bed/chair/sofa/right,
 /obj/machinery/light/red{
 	dir = 1
 	},
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "AB" = (
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "AD" = (
 /obj/effect/landmark/xeno_silo_spawn,
 /turf/open/floor/plating/ground/dirt,
@@ -4517,7 +4517,7 @@
 "AF" = (
 /obj/machinery/light/small,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "AK" = (
 /obj/machinery/door/airlock/mainship/command/FCDRoffice{
 	dir = 2;
@@ -4538,7 +4538,7 @@
 /area/antag_ship/icc/living_area)
 "AN" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "AP" = (
 /obj/effect/landmark/start/job/som/icc_medic,
 /obj/structure/cable,
@@ -4561,14 +4561,14 @@
 	dir = 8
 	},
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Bb" = (
 /obj/structure/device/piano/full,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "Bd" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "Bf" = (
 /obj/machinery/vending/security,
 /turf/open/floor/plating/ground/dirt,
@@ -4604,11 +4604,11 @@
 /area/antag_ship/icc/hangar/east)
 "Br" = (
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Bs" = (
 /obj/structure/window/framed/colony,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Bt" = (
 /obj/structure/table,
 /obj/machinery/faxmachine{
@@ -4625,23 +4625,23 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
 	dir = 1
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "By" = (
 /obj/effect/turf_decal/siding/wideplating_new/light{
 	dir = 4
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "Bz" = (
 /obj/structure/table/wood,
 /turf/open/floor/wood,
 /area/space)
 "BC" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "BD" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "BE" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -4655,7 +4655,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 8
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "BH" = (
 /obj/machinery/quick_vendor/icc,
 /turf/open/floor/mainship/mono,
@@ -4667,7 +4667,7 @@
 /obj/structure/table/reinforced/prison,
 /obj/machinery/microwave,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "BK" = (
 /obj/structure/window/reinforced/east,
 /obj/machinery/shower{
@@ -4686,7 +4686,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "BP" = (
 /obj/item/flashlight/lantern,
 /turf/open/floor/plating/ground/dirt,
@@ -4714,15 +4714,15 @@
 	dir = 9
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "BV" = (
-/obj/machinery/computer/voucher/clf,
+/obj/machinery/computer/voucher/cult,
 /obj/structure/table/reinforced/prison,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "BY" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Cb" = (
 /obj/machinery/door_control{
 	id = "cmdorm9";
@@ -4737,7 +4737,7 @@
 /obj/structure/punching_bag,
 /obj/effect/turf_decal/box/white,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "Cj" = (
 /obj/machinery/vending/armor_supply/pmc,
 /obj/machinery/light/mainship{
@@ -4762,7 +4762,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge/regular{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Cn" = (
 /turf/closed/mineral/smooth,
 /area/antag_ship)
@@ -4855,7 +4855,7 @@
 /obj/structure/sign/safety/medical,
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidwarning,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "CE" = (
 /obj/machinery/power/smes/buildable,
 /obj/structure/cable,
@@ -4875,7 +4875,7 @@
 /obj/item/reagent_containers/food/snacks/sausage,
 /obj/item/reagent_containers/food/snacks/sausage,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "CH" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -4919,7 +4919,7 @@
 	dir = 8
 	},
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "CS" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -4931,7 +4931,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "CV" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -4963,7 +4963,7 @@
 	},
 /obj/structure/bed/nest,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Df" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -4993,7 +4993,7 @@
 "Dj" = (
 /obj/alien/egg/hugger,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "Dk" = (
 /turf/closed/wall/mainship/gray/outer,
 /area/antag_ship)
@@ -5026,7 +5026,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "DG" = (
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/icc/living_area)
@@ -5071,7 +5071,7 @@
 "DP" = (
 /obj/structure/curtain/shower,
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "DQ" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 2;
@@ -5092,11 +5092,11 @@
 	dir = 1
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "DT" = (
 /obj/structure/xeno/lighttower,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "DV" = (
 /obj/structure/window/framed/mainship,
 /turf/open/floor/plating,
@@ -5106,7 +5106,7 @@
 /obj/structure/cable,
 /obj/machinery/light/small,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "DZ" = (
 /obj/structure/coatrack,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -5132,7 +5132,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Ed" = (
 /obj/machinery/iv_drip,
 /obj/machinery/light/mainship/small{
@@ -5159,7 +5159,7 @@
 "Em" = (
 /obj/structure/xeno/lighttower,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "En" = (
 /obj/structure/cable,
 /obj/structure/cable,
@@ -5177,7 +5177,7 @@
 "Er" = (
 /obj/structure/table/reinforced/prison,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Ev" = (
 /obj/structure/flora/tree/jungle,
 /turf/open/floor/grass,
@@ -5198,7 +5198,7 @@
 	dir = 4
 	},
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "EM" = (
 /obj/item/reagent_containers/hypospray/autoinjector/synaptizine_expired,
 /obj/effect/landmark/start/job/som/icc_leader,
@@ -5228,7 +5228,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 1
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "ES" = (
 /turf/closed/wall/mainship/outer/reinforced,
 /area/antag_ship/icc/prisoner_holding)
@@ -5263,7 +5263,7 @@
 /area/antag_ship/icc/hangar/west)
 "Fa" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "Fe" = (
 /obj/structure/prop/mainship/brokengen,
 /obj/structure/cable,
@@ -5281,7 +5281,7 @@
 /obj/machinery/reagentgrinder,
 /obj/structure/table/reinforced/prison,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Fn" = (
 /obj/item/reagent_containers/hypospray/autoinjector/synaptizine_expired,
 /obj/structure/catwalk,
@@ -5306,7 +5306,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "Fv" = (
 /obj/structure/closet/crate/ammo{
 	name = "footlocker";
@@ -5342,7 +5342,7 @@
 	dir = 4
 	},
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "FM" = (
 /obj/effect/turf_decal/warning_stripes/box/small{
 	dir = 4
@@ -5355,7 +5355,7 @@
 	},
 /obj/structure/fulton_extraction_point,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "FP" = (
 /obj/structure/window/reinforced/north,
 /turf/open/floor/mainship/mono,
@@ -5385,7 +5385,7 @@
 "FY" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "FZ" = (
 /obj/structure/bed/stool,
 /turf/open/floor/wood,
@@ -5395,7 +5395,7 @@
 /obj/structure/rack,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "Gb" = (
 /obj/machinery/light/mainship,
 /turf/open/floor/tile/white/hall/full,
@@ -5407,7 +5407,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "Gd" = (
 /obj/structure/prop/urban/supermart/rack/longrackempty,
 /obj/item/weapon/gun/rifle/mpi_km/black{
@@ -5433,7 +5433,7 @@
 /obj/item/storage/box/zipcuffs,
 /obj/item/storage/box/handcuffs,
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Gh" = (
 /obj/machinery/telecomms/broadcaster/preset_left/cm,
 /turf/open/floor/bcircuit/anim,
@@ -5451,7 +5451,7 @@
 "Gn" = (
 /obj/item/toy/plush/rouny,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Go" = (
 /turf/open/floor/plating,
 /area/antag_ship/icc/hangar/west)
@@ -5495,7 +5495,7 @@
 "Gt" = (
 /obj/structure/largecrate/supply/medicine/blood,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "Gv" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -5512,17 +5512,17 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "Gy" = (
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "Gz" = (
 /obj/effect/turf_decal/tile/transparent/dark_green/half/contrasted{
 	dir = 4
 	},
 /obj/structure/closet/secure_closet/chemical/colony,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "GD" = (
 /obj/structure/flora/ausbushes/grassybush,
 /turf/open/floor/grass,
@@ -5542,7 +5542,7 @@
 /area/antag_ship/icc/hangar/west)
 "GN" = (
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "GO" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	dir = 1
@@ -5576,7 +5576,7 @@
 /obj/effect/landmark/weed_node,
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "GX" = (
 /turf/open/floor/mainship/black/full,
 /area/antag_ship/pmc_ntf/center/armory)
@@ -5598,7 +5598,7 @@
 /obj/effect/turf_decal/stripes/asteroid/box,
 /obj/machinery/floodlight/landing,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "Hg" = (
 /obj/effect/landmark/start/job/som/icc_guard,
 /turf/open/floor/mainship/mono,
@@ -5658,11 +5658,11 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Hv" = (
 /obj/structure/closet/wardrobe,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Hw" = (
 /obj/structure/extinguisher_cabinet,
 /turf/closed/wall/mainship/gray,
@@ -5675,7 +5675,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "HC" = (
 /obj/structure/bed/bedroll,
 /obj/item/bedsheet/brown,
@@ -5705,7 +5705,7 @@
 "HO" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "HQ" = (
 /obj/structure/table/wood,
 /obj/item/flashlight/lamp,
@@ -5725,7 +5725,7 @@
 /area/antag_ship/pmc_ntf/port/spaceport)
 "HU" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "HV" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/mainship/mono,
@@ -5733,7 +5733,7 @@
 "HW" = (
 /obj/structure/window/framed/colony,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Ia" = (
 /obj/effect/turf_decal/siding/wideplating_new/light{
 	dir = 9
@@ -5746,7 +5746,7 @@
 	pixel_y = 7
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "Ib" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
@@ -5756,10 +5756,10 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Id" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "Ig" = (
 /obj/machinery/door_control{
 	dir = 4;
@@ -5768,7 +5768,7 @@
 	},
 /obj/structure/bed/chair/comfy/black,
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Ih" = (
 /obj/machinery/washing_machine,
 /obj/machinery/light/spot/blue{
@@ -5783,7 +5783,7 @@
 "Il" = (
 /obj/effect/map_spawner/x_frame_construction,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Im" = (
 /obj/effect/landmark/start/job/som/icc_medic,
 /turf/open/floor/mainship/mono,
@@ -5812,7 +5812,7 @@
 	pixel_y = 16
 	},
 /turf/open/floor/plating/plating_catwalk/prison/alt,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Iu" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/security/marinemainship,
@@ -5829,7 +5829,7 @@
 	},
 /obj/effect/ai_node,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "IE" = (
 /turf/open/floor/tile/chapel{
 	dir = 6;
@@ -5878,24 +5878,24 @@
 	dir = 4
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "IR" = (
 /obj/effect/spawner/random/misc/handcuffs,
 /obj/effect/spawner/random/misc/handcuffs,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "IU" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "IV" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 8
 	},
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "Jb" = (
 /obj/machinery/light/spot/blue,
 /obj/structure/table/reinforced,
@@ -5911,7 +5911,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Jd" = (
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/engineering/tool,
@@ -5942,7 +5942,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "Jo" = (
 /obj/structure/rack,
 /turf/open/floor/mainship/mono,
@@ -5999,11 +5999,11 @@
 /turf/open/floor/plating/ground/dirt2,
 /area/space)
 "Jz" = (
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /obj/effect/map_spawner/human_fluid_alt,
 /obj/effect/map_spawner/gas_grenade,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "JB" = (
 /obj/structure/catwalk,
 /turf/open/floor/plating,
@@ -6012,13 +6012,13 @@
 /turf/closed/wall/mainship/research/containment/wall/connect_s1{
 	name = "white wall"
 	},
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "JE" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/hypospray/advanced/peridaxonplus,
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "JF" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 2;
@@ -6047,7 +6047,7 @@
 /obj/item/ammo_magazine/shotgun/beanbag,
 /obj/item/ammo_magazine/shotgun/beanbag,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "JL" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/concrete/lines,
@@ -6057,7 +6057,7 @@
 	dir = 2
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "JN" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
@@ -6083,7 +6083,7 @@
 	pixel_y = 14
 	},
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "JV" = (
 /obj/structure/closet/emcloset,
 /turf/open/floor/mainship/mono,
@@ -6091,7 +6091,7 @@
 "JW" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "JY" = (
 /obj/machinery/shower{
 	pixel_y = 16
@@ -6099,9 +6099,9 @@
 /obj/effect/turf_decal/siding/wideplating_new/light{
 	dir = 1
 	},
-/obj/effect/landmark/start/job/synthetic/clf,
+/obj/effect/landmark/start/job/synthetic/cult,
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "JZ" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -6156,7 +6156,7 @@
 /area/antag_ship/icc/medical_room)
 "Ko" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Kp" = (
 /turf/closed/mineral/smooth,
 /area/antag_ship/icc/generator_room)
@@ -6168,11 +6168,11 @@
 	name = "\improper Messiah Privacy Shutters"
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Kr" = (
 /obj/effect/ai_node,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Kt" = (
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/engineering/insulatedgloves,
@@ -6250,7 +6250,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "KO" = (
 /obj/structure/bed/chair/east,
 /turf/open/floor/mainship/mono,
@@ -6273,7 +6273,7 @@
 /obj/item/reagent_containers/hypospray/autoinjector/combat,
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "KT" = (
 /obj/effect/turf_decal/trimline/blue/end,
 /turf/open/floor/mainship/mono,
@@ -6340,7 +6340,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 4
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Lh" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -6351,9 +6351,9 @@
 /turf/open/floor/plating,
 /area/antag_ship/icc/warehouse)
 "Lj" = (
-/obj/machinery/telecomms/processor/preset_four/clf,
+/obj/machinery/telecomms/processor/preset_four/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "Ln" = (
 /obj/machinery/power/apc{
 	dir = 8
@@ -6384,7 +6384,7 @@
 /obj/effect/ai_node,
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Ly" = (
 /obj/structure/closet/crate/trashcart,
 /turf/open/floor/plating/ground/desertdam/asphalt,
@@ -6406,11 +6406,11 @@
 	dir = 4
 	},
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "LG" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "LI" = (
 /obj/structure/bed/chair/office/dark,
 /turf/open/floor/mainship/mono,
@@ -6418,7 +6418,7 @@
 "LM" = (
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "LN" = (
 /obj/structure/cable,
 /obj/machinery/computer/supplycomp/icc,
@@ -6436,7 +6436,7 @@
 	dir = 2
 	},
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "LW" = (
 /obj/structure/table/reinforced/prison,
 /obj/effect/turf_decal/trimline/dark_blue/line,
@@ -6447,7 +6447,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "LX" = (
 /obj/structure/table,
 /obj/item/flashlight/lamp,
@@ -6485,7 +6485,7 @@
 /area/antag_ship/pmc_ntf/aft/spaceport)
 "Ml" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "Mm" = (
 /obj/structure/closet/crate/ammo,
 /obj/effect/turf_decal/trimline/brown/filled/warning{
@@ -6496,7 +6496,7 @@
 "Mo" = (
 /obj/structure/morgue,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Mp" = (
 /obj/machinery/door/poddoor/shutters{
 	dir = 2;
@@ -6506,7 +6506,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Mw" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 1
@@ -6514,14 +6514,14 @@
 /area/antag_ship/icc/hangar/east)
 "MB" = (
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "MF" = (
 /obj/machinery/bodyscanner,
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/icc/medical_room)
 "MH" = (
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "MI" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
@@ -6541,7 +6541,7 @@
 /turf/open/floor/tile/chapel{
 	dir = 4
 	},
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "MO" = (
 /obj/structure/closet/crate,
 /obj/effect/turf_decal/trimline/brown/filled/warning{
@@ -6584,7 +6584,7 @@
 /obj/effect/ai_node,
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidwarning,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Nc" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/office,
@@ -6602,11 +6602,11 @@
 /area/space)
 "Nj" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Nk" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Nn" = (
 /turf/open/floor/freezer,
 /area/space)
@@ -6625,20 +6625,20 @@
 /obj/effect/landmark/weed_node,
 /obj/machinery/light/red,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Ns" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Nu" = (
 /obj/effect/turf_decal/tile/transparent/dark_green,
 /obj/machinery/chem_dispenser,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "Nv" = (
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Nx" = (
 /obj/structure/bed/chair/east,
 /obj/effect/landmark/start/job/pmc_sniper,
@@ -6684,7 +6684,7 @@
 "NQ" = (
 /obj/structure/bed/chair/sofa/right,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "NS" = (
 /obj/machinery/floodlight/outpost/oscar,
 /turf/open/floor/plating/ground/concrete/edge{
@@ -6711,7 +6711,7 @@
 /obj/structure/rack,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "NX" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 1
@@ -6723,7 +6723,7 @@
 	req_access = list(253)
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Oa" = (
 /obj/structure/flora/pottedplant,
 /obj/machinery/door_control{
@@ -6744,9 +6744,9 @@
 /obj/effect/turf_decal/tile/transparent/dark_green/half/contrasted{
 	dir = 8
 	},
-/obj/machinery/vending/MarineMed/icc/clf,
+/obj/machinery/vending/MarineMed/icc/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "Ok" = (
 /obj/structure/catwalk,
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
@@ -6759,7 +6759,7 @@
 "Om" = (
 /obj/structure/cable,
 /turf/closed/wall/cult,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Oo" = (
 /obj/structure/catwalk,
 /turf/open/floor/plating,
@@ -6786,7 +6786,7 @@
 /obj/item/storage/firstaid/regular,
 /obj/item/storage/firstaid/adv,
 /turf/open/floor/mainship/cargo,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "Ou" = (
 /obj/machinery/door_control{
 	id = "cmbunker";
@@ -6798,12 +6798,12 @@
 "Ow" = (
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "Oy" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/hydroponics,
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "OA" = (
 /obj/structure/cable,
 /turf/open/floor/plating,
@@ -6850,7 +6850,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "OQ" = (
 /obj/machinery/vending/cola,
 /turf/open/floor/mainship/mono,
@@ -6863,7 +6863,7 @@
 	dir = 4
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "OS" = (
 /obj/docking_port/stationary/crashmode,
 /turf/open/floor/plating/ground/dirt,
@@ -6938,7 +6938,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Ph" = (
 /obj/structure/largecrate/supply/supplies/flares,
 /turf/open/floor/plating,
@@ -6967,7 +6967,7 @@
 	dir = 1
 	},
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Ps" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/plain,
@@ -6979,9 +6979,9 @@
 /turf/open/floor/mainship/sterile/plain,
 /area/antag_ship/pmc_ntf/center/armory)
 "Pu" = (
-/obj/machinery/telecomms/receiver/preset_right/clf,
+/obj/machinery/telecomms/receiver/preset_right/cult,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "Pv" = (
 /obj/structure/bed/chair/north,
 /obj/machinery/light{
@@ -6996,7 +6996,7 @@
 /obj/item/stack/sheet/mineral/uranium/medium_stack,
 /obj/item/stack/sheet/mineral/uranium/medium_stack,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "Py" = (
 /turf/closed/wall/mainship/outer/canterbury,
 /area/antag_ship)
@@ -7028,11 +7028,11 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/item/tool/minihoe,
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "PG" = (
 /obj/structure/bed/nest,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "PK" = (
 /turf/open/floor/tile/chapel{
 	dir = 10;
@@ -7041,7 +7041,7 @@
 /area/space)
 "PL" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "PM" = (
 /obj/effect/landmark/start/job/pmc_medic,
 /obj/effect/landmark/start/job/pmc_engineer,
@@ -7050,7 +7050,7 @@
 "PN" = (
 /obj/machinery/vending/tool,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "PP" = (
 /obj/machinery/vending/hydroseeds,
 /obj/effect/turf_decal/siding/wood{
@@ -7060,12 +7060,12 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "PR" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "PS" = (
 /obj/machinery/cryopod,
 /turf/open/floor/prison/whitegreen{
@@ -7091,21 +7091,21 @@
 /area/space)
 "PV" = (
 /turf/open/floor/plating/asteroidwarning,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "PX" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "PZ" = (
 /obj/structure/coatrack,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "Qc" = (
-/obj/item/storage/box/crate/loot/telecomm_tower_pack/clf,
-/obj/item/storage/backpack/marine/radiopack/clf_net,
+/obj/item/storage/box/crate/loot/telecomm_tower_pack/cult,
+/obj/item/storage/backpack/marine/radiopack/cult_net,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "Qd" = (
 /obj/structure/transmitter/cm_net{
 	phone_category = "CM";
@@ -7118,7 +7118,7 @@
 /obj/structure/cable,
 /obj/structure/prop/mainship/brokengen,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Qf" = (
 /obj/structure/platform_decoration{
 	dir = 1
@@ -7137,7 +7137,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Qk" = (
 /turf/closed/wall/mainship/gray/outer,
 /area/antag_ship/icc/hangar/east)
@@ -7168,7 +7168,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge/regular{
 	dir = 10
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Qt" = (
 /obj/structure/bed/bedroll,
 /obj/effect/landmark/start/latejoinsurvivor,
@@ -7179,14 +7179,14 @@
 "Qv" = (
 /obj/structure/fulton_extraction_point,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "Qw" = (
 /obj/structure/bed/chair/wood/wings,
 /obj/machinery/light/red{
 	dir = 1
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Qy" = (
 /obj/structure/table/wood,
 /obj/machinery/microwave,
@@ -7206,7 +7206,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "QB" = (
 /obj/machinery/computer/sleep_console,
 /turf/open/floor/mainship/mono,
@@ -7265,7 +7265,7 @@
 "Ra" = (
 /obj/item/storage/toolbox/mechanical,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "Rb" = (
 /obj/structure/bed/chair/wood/wings,
 /obj/machinery/light/red{
@@ -7273,14 +7273,14 @@
 	},
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Rd" = (
 /obj/effect/decal/cleanable/blood/splatter/animated,
 /obj/effect/landmark/corpsespawner/colonist/burst,
 /obj/effect/map_spawner/xeno_fluid,
 /obj/effect/map_spawner/tentacle_nest,
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Rg" = (
 /obj/machinery/door/airlock/mainship/command/FCDRoffice{
 	dir = 2;
@@ -7311,7 +7311,7 @@
 	id = "clfcrashland"
 	},
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "Rl" = (
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
@@ -7387,7 +7387,7 @@
 /turf/closed/shuttle/ert/engines/right{
 	dir = 4
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "RQ" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 9
@@ -7406,19 +7406,19 @@
 	},
 /obj/item/reagent_containers/jerrycan,
 /turf/open/floor/mainship/cargo,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "RX" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "RY" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 8
 	},
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "RZ" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -7431,7 +7431,7 @@
 "Sb" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Sd" = (
 /obj/machinery/light{
 	dir = 8
@@ -7452,7 +7452,7 @@
 /area/space)
 "Sk" = (
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "Sl" = (
 /obj/structure/cable,
 /obj/machinery/power/apc{
@@ -7466,7 +7466,7 @@
 	name = "\improper Base Lockdown"
 	},
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "Ss" = (
 /obj/structure/sink/bathroom{
 	dir = 4;
@@ -7482,19 +7482,19 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
 	dir = 8
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "SG" = (
 /obj/structure/cable,
 /obj/machinery/power/apc{
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "SH" = (
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "SJ" = (
 /turf/open/floor/urban/carpet/carpetbluedeco,
 /area/space)
@@ -7517,7 +7517,7 @@
 /area/antag_ship/pmc_ntf/center/armory)
 "SP" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "SS" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/wood,
@@ -7534,7 +7534,7 @@
 	},
 /obj/machinery/light/small,
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "SZ" = (
 /obj/structure/cable,
 /turf/open/floor/plating,
@@ -7572,7 +7572,7 @@
 /obj/effect/turf_decal/tile/transparent/dark_green/anticorner/contrasted,
 /obj/machinery/bioprinter,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "Ti" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/wood,
@@ -7597,7 +7597,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Tq" = (
 /obj/structure/sink{
 	pixel_y = -16;
@@ -7617,7 +7617,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Tz" = (
 /obj/effect/landmark/start/job/som/icc_admin,
 /turf/open/floor/mainship/mono,
@@ -7627,25 +7627,25 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "TE" = (
 /turf/open/floor/mainship/empty,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "TH" = (
 /obj/machinery/telecomms/processor/preset_four/pmc,
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/pmc_ntf/aft/engiroom/starboard)
 "TL" = (
 /obj/machinery/marine_selector/clothes/synth{
-	vendor_role = /datum/job/clf/silicon/synthetic/clf
+	vendor_role = /datum/job/cult/silicon/synthetic/cult
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "TM" = (
 /obj/machinery/marine_selector/clothes/synth{
-	vendor_role = /datum/job/clf/silicon/synthetic/clf
+	vendor_role = /datum/job/cult/silicon/synthetic/cult
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
@@ -7684,7 +7684,7 @@
 /turf/open/floor/tile/chapel{
 	dir = 1
 	},
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "TW" = (
 /obj/item/folder/black_random{
 	pixel_y = 12
@@ -7723,7 +7723,7 @@
 /obj/item/reagent_containers/hypospray/autoinjector/peridaxon_plus,
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "TZ" = (
 /obj/effect/spawner/random/engineering/assemblies,
 /turf/open/floor/mainship/mono,
@@ -7738,13 +7738,13 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Ui" = (
-/obj/effect/landmark/start/job/clf/breeder,
+/obj/effect/landmark/start/job/cult/breeder,
 /obj/structure/bed/alien,
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Uj" = (
 /obj/structure/catwalk,
 /obj/structure/cable,
@@ -7768,11 +7768,11 @@
 "Un" = (
 /obj/structure/bed/alien,
 /obj/item/bedsheet/blue,
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /turf/open/floor/plating/asteroidwarning{
 	dir = 10
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Uo" = (
 /turf/closed/mineral/smooth,
 /area/antag_ship/icc/hangar/east)
@@ -7784,7 +7784,7 @@
 /area/antag_ship/icc/hangar/center)
 "Ur" = (
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Ut" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -7794,10 +7794,10 @@
 /area/antag_ship/pmc_ntf/fore/restroom)
 "Uw" = (
 /obj/effect/ai_node,
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Uy" = (
 /turf/open/floor/plating/ground/concrete/lines,
 /area/antag_ship/icc/hangar/west)
@@ -7823,7 +7823,7 @@
 /obj/item/bedsheet/blue,
 /obj/structure/bed/fancy,
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "UD" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/stripes/asteroid/line,
@@ -7865,7 +7865,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "UH" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/gun/rifle/icc_sharpshooter,
@@ -7877,7 +7877,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 1
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "UM" = (
 /obj/machinery/vending/medical/pmc,
 /turf/open/floor/prison/whitegreen{
@@ -7903,20 +7903,20 @@
 /obj/effect/turf_decal/tile/transparent/dark_green/anticorner/contrasted,
 /obj/structure/closet/secure_closet/medical3/colony,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "UQ" = (
 /obj/machinery/light/small,
 /obj/effect/turf_decal/trimline/dark_blue,
 /obj/effect/ai_node,
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/plating/asteroidwarning,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "UT" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner{
 	dir = 1
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "UU" = (
 /obj/machinery/vending/MarineMed/Blood{
 	isshared = 0
@@ -7930,13 +7930,13 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship)
 "UY" = (
-/obj/effect/landmark/start/job/clf/specialist,
+/obj/effect/landmark/start/job/cult/specialist,
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_cw{
 	dir = 1
 	},
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_ccw,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Vb" = (
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/structure/table/reinforced/prison,
@@ -7944,7 +7944,7 @@
 /obj/item/reagent_containers/food/snacks/sliceable/pastries/plaincake,
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Vc" = (
 /obj/structure/mineral_door/wood,
 /turf/open/urban/street/sidewalkfull{
@@ -8046,14 +8046,14 @@
 	dir = 8
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "Vv" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 9
 	},
 /obj/structure/bed/nest,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Vw" = (
 /obj/effect/turf_decal/siding/wideplating_new/light{
 	dir = 10
@@ -8066,7 +8066,7 @@
 	dir = 4
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "Vx" = (
 /obj/structure/bed/alien,
 /obj/item/bedsheet/blue,
@@ -8074,7 +8074,7 @@
 /turf/open/floor/plating/asteroidwarning{
 	dir = 1
 	},
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Vy" = (
 /obj/machinery/vending/marineFood,
 /turf/open/floor/mainship/sterile/plain,
@@ -8086,7 +8086,7 @@
 /obj/machinery/light/small,
 /obj/effect/turf_decal/siding/wideplating_new/light,
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "VE" = (
 /turf/closed/mineral/smooth,
 /area/space)
@@ -8102,7 +8102,7 @@
 	pixel_x = 10
 	},
 /turf/open/floor/grayscale/edge,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "VI" = (
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod,
@@ -8142,12 +8142,12 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 9
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "VO" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/outside)
+/area/antag_ship/cult_base/hallways/outside)
 "VQ" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -8185,11 +8185,11 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
 "VY" = (
-/obj/structure/closet/secure_closet/engineering_personal/clf,
+/obj/structure/closet/secure_closet/engineering_personal/cult,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "VZ" = (
 /obj/structure/bed/chair/east,
 /obj/structure/bed/chair/east,
@@ -8203,7 +8203,7 @@
 /obj/structure/cable,
 /obj/machinery/power/apc,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 "Wf" = (
 /obj/structure/barricade/handrail/urban/road/metal,
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -8229,16 +8229,16 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 1
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Ww" = (
 /obj/effect/landmark/xeno_resin_wall,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Wy" = (
 /obj/structure/cable,
 /obj/structure/sign/safety/storage,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "Wz" = (
 /obj/structure/cable,
 /obj/machinery/power/apc{
@@ -8270,9 +8270,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "WG" = (
-/obj/docking_port/stationary/supplyclf,
+/obj/docking_port/stationary/supplycult,
 /turf/open/floor/mainship/empty,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "WI" = (
 /obj/machinery/light{
 	dir = 4
@@ -8281,7 +8281,7 @@
 /area/antag_ship/icc/prisoner_holding)
 "WJ" = (
 /turf/open/floor/plating/asteroidwarning/down,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "WM" = (
 /obj/structure/largecrate/supply/ammo/m41a,
 /obj/effect/turf_decal/trimline/brown/filled/warning{
@@ -8302,7 +8302,7 @@
 /obj/machinery/hydroponics,
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "WS" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/urban/carpet/carpetbluedeco,
@@ -8347,7 +8347,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Xd" = (
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket/raw,
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket/raw,
@@ -8363,13 +8363,13 @@
 /obj/item/reagent_containers/food/snacks/meat/monkey,
 /obj/structure/closet/secure_closet/freezer,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/kitchen)
+/area/antag_ship/cult_base/kitchen)
 "Xe" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Xf" = (
 /obj/structure/window/framed/chigusa{
 	color = "#8c6946"
@@ -8432,7 +8432,7 @@
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Xz" = (
 /obj/machinery/quick_vendor/pmc,
 /turf/open/floor/mainship/sterile/plain,
@@ -8451,14 +8451,14 @@
 /obj/effect/map_spawner/x_frame_construction,
 /obj/effect/map_spawner/padded_bed_construction,
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "XD" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/urban/carpet/carpetbeige,
 /area/space)
 "XH" = (
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "XK" = (
 /obj/structure/toilet{
 	dir = 4
@@ -8496,7 +8496,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/techroom)
+/area/antag_ship/cult_base/techroom)
 "Ya" = (
 /obj/item/storage/box/nt_mre,
 /turf/open/floor/plating/ground/dirt,
@@ -8536,7 +8536,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/hallways/inside)
+/area/antag_ship/cult_base/hallways/inside)
 "Yi" = (
 /turf/open/floor/mainship/black/corner{
 	dir = 8
@@ -8559,26 +8559,26 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/cargo,
-/area/antag_ship/clf_base/bathroom)
+/area/antag_ship/cult_base/bathroom)
 "Yp" = (
 /obj/structure/table/wood/fancy,
 /obj/item/tool/kitchen/knife/ritual,
 /obj/item/storage/surgical_tray,
 /turf/open/floor/cult/clock,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Yq" = (
 /obj/structure/flora/pottedplant/eight,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "Ys" = (
-/obj/effect/landmark/start/job/clf/medic,
+/obj/effect/landmark/start/job/cult/medic,
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 1
 	},
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "Yt" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/requisition)
@@ -8587,7 +8587,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "Yw" = (
 /obj/structure/platform_decoration{
 	dir = 8
@@ -8615,7 +8615,7 @@
 /obj/item/clothing/shoes/marine/clf/full,
 /obj/item/clothing/shoes/marine/clf/full,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/area/antag_ship/cult_base/armory)
 "Yz" = (
 /turf/open/floor/wood,
 /area/space)
@@ -8644,7 +8644,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
-/area/antag_ship/clf_base/lounge)
+/area/antag_ship/cult_base/lounge)
 "YO" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -8652,7 +8652,7 @@
 /obj/machinery/microwave,
 /obj/structure/table/reinforced/prison,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "YP" = (
 /turf/closed/wall/mainship/outer/canterbury,
 /area/antag_ship/icc/hangar/east)
@@ -8688,7 +8688,7 @@
 /area/antag_ship/icc/hangar/east)
 "Zc" = (
 /turf/closed/wall/mainship/gray,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Ze" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
@@ -8731,7 +8731,7 @@
 	pixel_x = -1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "Zs" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
@@ -8750,12 +8750,12 @@
 	},
 /obj/effect/ai_node,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Zx" = (
 /obj/structure/bed/chair/wood/wings,
 /obj/effect/map_spawner/xeno_fluid,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "Zz" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -8765,11 +8765,11 @@
 "ZA" = (
 /obj/effect/ai_node,
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "ZC" = (
 /obj/structure/cable,
 /turf/closed/wall/brick,
-/area/antag_ship/clf_base/sleeproom)
+/area/antag_ship/cult_base/sleeproom)
 "ZD" = (
 /obj/machinery/light{
 	dir = 1
@@ -8784,7 +8784,7 @@
 "ZF" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/purptwo,
-/area/antag_ship/clf_base/reedroom)
+/area/antag_ship/cult_base/reedroom)
 "ZJ" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -8820,7 +8820,7 @@
 "ZQ" = (
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
-/area/antag_ship/clf_base/prison)
+/area/antag_ship/cult_base/prison)
 "ZR" = (
 /obj/structure/table/wood/fancy,
 /obj/structure/table/wood/fancy,
@@ -8837,7 +8837,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/requisition)
+/area/antag_ship/cult_base/requisition)
 "ZV" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -8848,7 +8848,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/medbay)
+/area/antag_ship/cult_base/medbay)
 
 (1,1,1) = {"
 tT

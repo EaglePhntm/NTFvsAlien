@@ -64,7 +64,7 @@
 /obj/structure/closet/secure_closet/engineering_electrical
 	name = "electrical supplies"
 	req_access = list()
-	req_one_access = list(ACCESS_MARINE_ENGINEERING, ACCESS_SOM_ENGINEERING, ACCESS_CLF_ENGINEERING, ACCESS_CIVILIAN_ENGINEERING)
+	req_one_access = list(ACCESS_MARINE_ENGINEERING, ACCESS_SOM_ENGINEERING, ACCESS_CULT_ENGINEERING, ACCESS_CIVILIAN_ENGINEERING)
 	icon_state = "secureengelec1"
 	icon_closed = "secureengelec"
 	icon_locked = "secureengelec1"
@@ -91,7 +91,7 @@
 /obj/structure/closet/secure_closet/engineering_welding
 	name = "welding supplies"
 	req_access = list()
-	req_one_access = list(ACCESS_MARINE_ENGINEERING, ACCESS_SOM_ENGINEERING, ACCESS_CLF_ENGINEERING, ACCESS_CIVILIAN_ENGINEERING)
+	req_one_access = list(ACCESS_MARINE_ENGINEERING, ACCESS_SOM_ENGINEERING, ACCESS_CULT_ENGINEERING, ACCESS_CIVILIAN_ENGINEERING)
 	icon_state = "secureengweld1"
 	icon_closed = "secureengweld"
 	icon_locked = "secureengweld1"
@@ -180,11 +180,11 @@
 		new /obj/item/clothing/mask/rebreather/scarf(src)
 		new /obj/item/clothing/mask/rebreather(src)
 
-/obj/structure/closet/secure_closet/engineering_personal/clf
+/obj/structure/closet/secure_closet/engineering_personal/cult
 	name = "Cult engineer's locker"
-	req_access = list(ACCESS_CLF_ENGINEERING)
+	req_access = list(ACCESS_CULT_ENGINEERING)
 
-/obj/structure/closet/secure_closet/engineering_personal/clf/PopulateContents()
+/obj/structure/closet/secure_closet/engineering_personal/cult/PopulateContents()
 	new /obj/item/armor_module/storage/uniform/brown_vest(src)
 	new /obj/item/storage/toolbox/mechanical(src)
 	new /obj/item/clothing/glasses/meson(src)

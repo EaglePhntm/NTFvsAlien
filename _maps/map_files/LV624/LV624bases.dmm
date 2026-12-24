@@ -62,7 +62,7 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/tablefort)
 "adg" = (
-/obj/machinery/vending/weapon/clf,
+/obj/machinery/vending/weapon/cult,
 /obj/machinery/light/small{
 	dir = 1
 	},
@@ -3776,7 +3776,7 @@
 /turf/open/ground/grass,
 /area/lv624/ground/jungle8)
 "cna" = (
-/obj/machinery/loadout_vendor/clf,
+/obj/machinery/loadout_vendor/cult,
 /turf/open/floor/plating/asteroidfloor,
 /area/outpost/brig/gear_room{
 	name = "Cult armoury"
@@ -4310,7 +4310,7 @@
 "cNu" = (
 /obj/structure/bed/alien,
 /obj/item/bedsheet/blue,
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/machinery/light/small{
 	dir = 1
 	},
@@ -6560,7 +6560,7 @@
 /turf/open/floor/tile/darkish,
 /area/lv624/lazarus/sandtemple)
 "fbt" = (
-/obj/machinery/vending/armor_supply/icc/clf,
+/obj/machinery/vending/armor_supply/icc/cult,
 /turf/open/floor/plating/asteroidfloor,
 /area/outpost/brig/gear_room{
 	name = "Cult armoury"
@@ -7835,7 +7835,7 @@
 "gmx" = (
 /obj/structure/bed/alien,
 /obj/item/bedsheet/blue,
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /turf/open/floor/marking/asteroidwarning{
 	dir = 10
 	},
@@ -8021,7 +8021,7 @@
 	},
 /area/lv624/lazarus/internal_affairs)
 "gzt" = (
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/deltastation/commons/dorms/barracks{
 	name = "Cult Bunks";
@@ -8718,7 +8718,7 @@
 /turf/open/floor/plating/ground/dirt,
 /area/lv624/ground/caves/east1)
 "hjJ" = (
-/obj/effect/landmark/start/job/clf/specialist,
+/obj/effect/landmark/start/job/cult/specialist,
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_cw,
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_ccw{
 	dir = 1
@@ -9047,7 +9047,7 @@
 /obj/effect/turf_decal/tile/transparent/dark_green/half/contrasted{
 	dir = 8
 	},
-/obj/machinery/vending/MarineMed/icc/clf,
+/obj/machinery/vending/MarineMed/icc/cult,
 /turf/open/floor/plating/asteroidfloor,
 /area/ice_colony/underground/medical/treatment{
 	name = "Cult clinic"
@@ -9242,7 +9242,7 @@
 /area/lv624/lazarus/engineering)
 "hIy" = (
 /obj/effect/ai_node,
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/floor/plating/ground/dirt,
 /area/deltastation/engineering/lobby{
 	name = "Cult engineering";
@@ -9589,7 +9589,7 @@
 /turf/open/floor/tile/red/full,
 /area/lv624/lazarus/security)
 "hZE" = (
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/structure/cable,
 /turf/open/floor/marking/asteroidwarning{
 	dir = 8
@@ -10206,7 +10206,7 @@
 /turf/open/floor/plating,
 /area/lv624/ground/sand8)
 "iDM" = (
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
 /area/deltastation/hallway/primary/tram{
 	name = "Cult primary hallway";
@@ -10814,7 +10814,7 @@
 /turf/open/floor/plating/warning,
 /area/lv624/ground/sand8)
 "jhK" = (
-/obj/effect/landmark/start/job/clf/leader,
+/obj/effect/landmark/start/job/cult/leader,
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 1
@@ -13833,7 +13833,7 @@
 	ceiling = 6
 	})
 "mdQ" = (
-/obj/effect/landmark/start/job/clf/medic,
+/obj/effect/landmark/start/job/cult/medic,
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 1
@@ -15118,7 +15118,7 @@
 "npY" = (
 /obj/structure/cable,
 /obj/structure/table/mainship,
-/obj/machinery/computer/voucher/clf,
+/obj/machinery/computer/voucher/cult,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/deltastation/commons/fitness{
 	name = "Cult training";
@@ -15576,7 +15576,7 @@
 /obj/machinery/light/small,
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/structure/cable,
-/obj/machinery/faxmachine/clf,
+/obj/machinery/faxmachine/cult,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
 	dir = 4
 	},
@@ -16207,7 +16207,7 @@
 /obj/effect/turf_decal/tile/transparent/dark_green/anticorner/contrasted{
 	dir = 8
 	},
-/obj/machinery/vending/medical/clf,
+/obj/machinery/vending/medical/cult,
 /turf/open/floor/plating/asteroidfloor,
 /area/ice_colony/underground/medical/treatment{
 	name = "Cult clinic"
@@ -18091,7 +18091,7 @@
 /turf/open/ground/grass,
 /area/lv624/lazarus/sleep_male)
 "qBf" = (
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/floor/plating/ground/dirt,
 /area/deltastation/engineering/lobby{
 	name = "Cult engineering";
@@ -19088,7 +19088,7 @@
 /obj/machinery/light/small{
 	dir = 1
 	},
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
 /area/deltastation/hallway/primary/tram{
 	name = "Cult primary hallway";
@@ -19321,7 +19321,7 @@
 /area/lv624/lazarus/security)
 "rFk" = (
 /obj/structure/bed/alien,
-/obj/effect/landmark/start/job/clf/breeder,
+/obj/effect/landmark/start/job/cult/breeder,
 /turf/open/floor/plating/ground/dirt,
 /area/deltastation/engineering/lobby{
 	name = "Cult engineering";
@@ -19745,7 +19745,7 @@
 	},
 /area/lv624/lazarus/fitness)
 "rXw" = (
-/obj/machinery/vending/uniform_supply/icc/clf,
+/obj/machinery/vending/uniform_supply/icc/cult,
 /turf/open/floor/plating/asteroidfloor,
 /area/outpost/brig/gear_room{
 	name = "Cult armoury"
@@ -26373,7 +26373,7 @@
 	ceiling = 6
 	})
 "ycY" = (
-/obj/effect/landmark/start/job/clf/specialist,
+/obj/effect/landmark/start/job/cult/specialist,
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_cw{
 	dir = 1
 	},

@@ -144,18 +144,18 @@
 	shoes = /obj/item/clothing/shoes/orange
 	ears = /obj/item/radio/headset
 
-/datum/job/other/prisonerclf
+/datum/job/other/prisonercult
 	title = "Cult Prisoner"
 	paygrade = "Psnr"
 	comm_title = "Psnr"
-	outfit = /datum/outfit/job/prisonerclf
+	outfit = /datum/outfit/job/prisonercult
 	supervisors = "The Cult"
 	skills_type = /datum/skills/civilian
 	total_positions = -1
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_ADDTOMANIFEST
 	job_category = JOB_CAT_CIVILIAN
 
-/datum/outfit/job/prisonerclf
+/datum/outfit/job/prisonercult
 	id = /obj/item/card/id
 	w_uniform = /obj/item/clothing/under/rank/prisoner
 	shoes = /obj/item/clothing/shoes/orange

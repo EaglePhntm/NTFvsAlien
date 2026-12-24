@@ -184,7 +184,7 @@
 	display_name = "Tadpole Carrier Model"
 	pickable = FALSE
 /*
-/datum/map_template/shuttle/minidropship/clf
+/datum/map_template/shuttle/minidropship/cult
 	suffix = "_clf"
 	display_name = "Cult Technical"
 	pickable = FALSE
@@ -226,9 +226,9 @@
 	shuttle_id = "supplyhq"
 	name = "HQ Supply Shuttle"
 
-/datum/map_template/shuttle/supplyclf
+/datum/map_template/shuttle/supplycult
 	shuttle_id = "supplyclf"
-	name = "Clf Supply Shuttle"
+	name = "Cult Supply Shuttle"
 
 /datum/map_template/shuttle/supplysom
 	shuttle_id = "supplysom"

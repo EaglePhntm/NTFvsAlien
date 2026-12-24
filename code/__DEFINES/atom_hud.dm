@@ -10,7 +10,7 @@
 #define HEALTH_HUD_XENO "xeno_health_hud" //health HUD for xenos
 #define SQUAD_HUD_TERRAGOV "squad_hud_ntf" //squad hud showing who's leader, corpsman, etc for each squad.
 #define SQUAD_HUD_SOM "squad_hud_som" //squad hud showing who's leader, corpsman, etc for each squad.
-#define SQUAD_HUD_CLF "squad_hud_clf" //squad hud showing who's leader, corpsman, etc for each squad.
+#define SQUAD_HUD_CULT "squad_hud_cult" //squad hud showing who's leader, corpsman, etc for each squad.
 #define SQUAD_HUD_VSD "squad_hud_vsd" //squad hud showing who's leader, corpsman, etc for each squad.
 #define SQUAD_HUD_ICC "squad_hud_icc" //squad hud showing who's leader, corpsman, etc for each squad.
 #define PLASMA_HUD "xeno_plasma_hud" //indicates the plasma level of xenos.
@@ -59,7 +59,7 @@
 #define DATA_HUD_XENO_DEBUFF 15
 #define DATA_HUD_XENO_HUMAN_SHARED 16
 #define DATA_HUD_XENO_HEART 17
-#define DATA_HUD_SQUAD_CLF 18
+#define DATA_HUD_SQUAD_CULT 18
 #define DATA_HUD_SQUAD_VSD 19
 #define DATA_HUD_SQUAD_ICC 20
 #define MAX_DATA_HUD 20 //should be last and equal to highest data hud

@@ -116,7 +116,7 @@
 /area/shuttle/supply/som
 	name = "SOM Supply Shuttle"
 
-/area/shuttle/supply/clf
+/area/shuttle/supply/cult
 	name = "Cult Supply Shuttle"
 
 /area/shuttle/supply/icc

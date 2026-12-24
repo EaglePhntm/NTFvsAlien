@@ -4229,7 +4229,7 @@
 		),
 	)
 
-/obj/machinery/vending/uniform_supply/icc/clf
+/obj/machinery/vending/uniform_supply/icc/cult
 	products = list(
 		"Disguises" = list(
 			/obj/item/clothing/under/rank/security = 2,
@@ -4687,7 +4687,7 @@
 		),
 	)
 
-/obj/machinery/vending/weapon/clf
+/obj/machinery/vending/weapon/cult
 	products = list(
 		"Rifles" = list(
 			/obj/item/weapon/gun/rifle/icc_sharpshooter = 1,
@@ -4863,7 +4863,7 @@
 			/obj/item/toy/dice = -1,
 			/obj/item/toy/dice/d20 = -1,
 			/obj/item/deployable_floodlight = 5,
-			/obj/item/plantable_flag/clf = 10,
+			/obj/item/plantable_flag/cult = 10,
 			/obj/item/quikdeploy/cade = 30,
 			/obj/item/quikdeploy/cade/plasteel = 10,
 		),

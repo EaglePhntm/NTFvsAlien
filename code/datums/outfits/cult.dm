@@ -1,13 +1,13 @@
 //the base loadout for all Cultists
-/datum/outfit/job/clf/standard
+/datum/outfit/job/cult/standard
 	name = "Cultist"
-	jobtype = /datum/job/clf/standard
+	jobtype = /datum/job/cult/standard
 
-	id = /obj/item/card/id/clf
+	id = /obj/item/card/id/cult
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist/webbing
 	shoes = /obj/item/clothing/shoes/marine/clf/full
-	wear_suit = /obj/item/clothing/suit/modular/clf/cultist_robe
+	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	gloves = /obj/item/clothing/gloves/black
 	r_pocket = /obj/item/storage/pouch/medical_injectors/firstaid
 	back = /obj/item/storage/backpack/satchel
@@ -24,36 +24,36 @@
 	)
 
 
-/datum/outfit/job/clf/standard/uzi
+/datum/outfit/job/cult/standard/uzi
 	belt = /obj/item/storage/belt/knifepouch
 	suit_store = /obj/item/weapon/gun/smg/uzi/mag_harness
 
-/datum/outfit/job/clf/standard/uzi/update_contents()
+/datum/outfit/job/cult/standard/uzi/update_contents()
 	backpack_contents += list(
 		/obj/item/storage/box/m94 = 1,
 		/obj/item/ammo_magazine/smg/uzi/extended = 8,
 	)
 
 
-/datum/outfit/job/clf/standard/skorpion
+/datum/outfit/job/cult/standard/skorpion
 	belt = /obj/item/weapon/gun/shotgun/double/sawn
 	suit_store = /obj/item/weapon/gun/smg/skorpion/mag_harness
 
-/datum/outfit/job/clf/standard/skorpion/update_contents()
+/datum/outfit/job/cult/standard/skorpion/update_contents()
 	backpack_contents += list(
 		/obj/item/ammo_magazine/handful/buckshot = 2,
 		/obj/item/ammo_magazine/smg/skorpion = 7,
 	)
 
 
-/datum/outfit/job/clf/standard/mpi_km
+/datum/outfit/job/cult/standard/mpi_km
 	belt = /obj/item/storage/belt/marine/som
 	suit_store = /obj/item/weapon/gun/rifle/mpi_km/standard
 	belt_contents = list(
 		/obj/item/ammo_magazine/rifle/mpi_km = 6,
 	)
 
-/datum/outfit/job/clf/standard/mpi_km/update_contents()
+/datum/outfit/job/cult/standard/mpi_km/update_contents()
 	backpack_contents += list(
 		/obj/item/storage/box/m94 = 1,
 		/obj/item/explosive/plastique = 1,
@@ -61,7 +61,7 @@
 	)
 
 
-/datum/outfit/job/clf/standard/shotgun
+/datum/outfit/job/cult/standard/shotgun
 	belt = /obj/item/storage/belt/shotgun
 	suit_store = /obj/item/weapon/gun/shotgun/pump/standard
 	belt_contents = list(
@@ -69,7 +69,7 @@
 		/obj/item/ammo_magazine/handful/flechette = 7,
 	)
 
-/datum/outfit/job/clf/standard/shotgun/update_contents()
+/datum/outfit/job/cult/standard/shotgun/update_contents()
 	backpack_contents += list(
 		/obj/item/storage/box/m94 = 1,
 		/obj/item/explosive/plastique = 1,
@@ -77,14 +77,14 @@
 	)
 
 
-/datum/outfit/job/clf/standard/fanatic
+/datum/outfit/job/cult/standard/fanatic
 	head = /obj/item/clothing/head/headband/rambo
 	wear_suit = /obj/item/clothing/suit/storage/marine/boomvest/fast
-	l_hand = /obj/item/clothing/suit/modular/clf/cultist_robe
+	l_hand = /obj/item/clothing/suit/modular/cult/cultist_robe
 	belt = /obj/item/weapon/gun/shotgun/double/sawn
 	suit_store = /obj/item/weapon/gun/smg/skorpion/mag_harness
 
-/datum/outfit/job/clf/standard/fanatic/update_contents()
+/datum/outfit/job/cult/standard/fanatic/update_contents()
 	backpack_contents += list(
 		/obj/item/ammo_magazine/handful/buckshot = 2,
 		/obj/item/explosive/grenade/phosphorus/upp = 1,
@@ -92,14 +92,14 @@
 	)
 
 
-/datum/outfit/job/clf/standard/som_smg
+/datum/outfit/job/cult/standard/som_smg
 	belt = /obj/item/storage/belt/marine/som
 	suit_store = /obj/item/weapon/gun/smg/som/basic
 	belt_contents = list(
 		/obj/item/ammo_magazine/smg/som = 6,
 	)
 
-/datum/outfit/job/clf/standard/som_smg/update_contents()
+/datum/outfit/job/cult/standard/som_smg/update_contents()
 	backpack_contents += list(
 		/obj/item/storage/box/m94 = 1,
 		/obj/item/explosive/plastique = 1,
@@ -107,14 +107,14 @@
 	)
 
 
-/datum/outfit/job/clf/standard/garand
+/datum/outfit/job/cult/standard/garand
 	belt = /obj/item/storage/belt/marine/som
 	suit_store = /obj/item/weapon/gun/rifle/garand
 	belt_contents = list(
 		/obj/item/ammo_magazine/rifle/garand = 6,
 	)
 
-/datum/outfit/job/clf/standard/garand/update_contents()
+/datum/outfit/job/cult/standard/garand/update_contents()
 	backpack_contents += list(
 		/obj/item/storage/box/m94 = 1,
 		/obj/item/explosive/plastique = 1,
@@ -123,17 +123,17 @@
 
 
 //the base loadout for all Cultist Menders
-/datum/outfit/job/clf/medic
+/datum/outfit/job/cult/medic
 	name = "Cultist Mender"
-	jobtype = /datum/job/clf/medic
+	jobtype = /datum/job/cult/medic
 
-	id = /obj/item/card/id/clf
+	id = /obj/item/card/id/cult
 	belt = /obj/item/storage/belt/lifesaver/full/upp
 	ears = /obj/item/radio/headset/distress/dutch
 	head = /obj/item/clothing/head/tgmcberet/bloodred
 	w_uniform = /obj/item/clothing/under/colonist/webbing
 	shoes = /obj/item/clothing/shoes/marine/clf/full
-	wear_suit = /obj/item/clothing/suit/modular/clf/cultist_robe
+	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	gloves = /obj/item/clothing/gloves/black
 	glasses = /obj/item/clothing/glasses/hud/health
 	suit_store = /obj/item/weapon/gun/smg/skorpion
@@ -154,7 +154,7 @@
 	)
 
 
-/datum/outfit/job/clf/medic/uzi
+/datum/outfit/job/cult/medic/uzi
 	suit_store = /obj/item/weapon/gun/smg/uzi/mag_harness
 	r_pocket = /obj/item/storage/holster/flarepouch
 	r_pocket_contents = list(
@@ -162,13 +162,13 @@
 		/obj/item/explosive/grenade/flare = 6,
 	)
 
-/datum/outfit/job/clf/medic/uzi/update_contents()
+/datum/outfit/job/cult/medic/uzi/update_contents()
 	backpack_contents += list(
 		/obj/item/ammo_magazine/smg/uzi/extended = 7,
 	)
 
 
-/datum/outfit/job/clf/medic/skorpion
+/datum/outfit/job/cult/medic/skorpion
 	suit_store = /obj/item/weapon/gun/smg/skorpion/mag_harness
 	r_pocket = /obj/item/storage/holster/flarepouch
 	r_pocket_contents = list(
@@ -176,13 +176,13 @@
 		/obj/item/explosive/grenade/flare = 6,
 	)
 
-/datum/outfit/job/clf/medic/skorpion/update_contents()
+/datum/outfit/job/cult/medic/skorpion/update_contents()
 	backpack_contents += list(
 		/obj/item/ammo_magazine/smg/skorpion = 7,
 	)
 
 
-/datum/outfit/job/clf/medic/paladin
+/datum/outfit/job/cult/medic/paladin
 	suit_store = /obj/item/weapon/gun/shotgun/pump/cmb/mag_harness
 	r_pocket = /obj/item/storage/pouch/shotgun
 	r_pocket_contents = list(
@@ -190,7 +190,7 @@
 		/obj/item/ammo_magazine/handful/flechette = 2,
 	)
 
-/datum/outfit/job/clf/medic/paladin/update_contents()
+/datum/outfit/job/cult/medic/paladin/update_contents()
 	backpack_contents = list(
 		/obj/item/ammo_magazine/handful/buckshot = 2,
 		/obj/item/ammo_magazine/handful/flechette = 2,
@@ -198,16 +198,16 @@
 
 
 //The base loadout for all Cultist Champions
-/datum/outfit/job/clf/specialist
+/datum/outfit/job/cult/specialist
 	name = "Cultist Champion"
-	jobtype = /datum/job/clf/specialist
+	jobtype = /datum/job/cult/specialist
 
-	id = /obj/item/card/id/clf
+	id = /obj/item/card/id/cult
 	belt = /obj/item/storage/belt/marine
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist/webbing
 	shoes = /obj/item/clothing/shoes/marine/clf/full
-	wear_suit = /obj/item/clothing/suit/modular/clf/cultist_robe
+	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	gloves = /obj/item/clothing/gloves/black
 	head = /obj/item/clothing/head/helmet/marine
 	r_pocket = /obj/item/storage/pouch/pistol
@@ -229,7 +229,7 @@
 		/obj/item/weapon/gun/pistol/highpower = 1,
 	)
 
-/datum/outfit/job/clf/specialist/dpm
+/datum/outfit/job/cult/specialist/dpm
 	suit_store = /obj/item/weapon/gun/rifle/dpm
 
 	belt_contents = list(
@@ -242,7 +242,7 @@
 	)
 
 
-/datum/outfit/job/clf/specialist/clf_heavyrifle
+/datum/outfit/job/cult/specialist/clf_heavyrifle
 	suit_store = /obj/item/weapon/gun/clf_heavyrifle
 	back = /obj/item/big_ammo_box/clf_heavyrifle
 	belt = /obj/item/storage/belt/utility/full
@@ -255,7 +255,7 @@
 	backpack_contents = null
 
 
-/datum/outfit/job/clf/specialist/clf_heavymachinegun
+/datum/outfit/job/cult/specialist/clf_heavymachinegun
 	suit_store = /obj/item/weapon/gun/icc_hmg
 	belt = /obj/item/storage/belt/sparepouch
 
@@ -270,16 +270,16 @@
 
 
 //the base loadout for all Cultist Sect Leaders
-/datum/outfit/job/clf/leader
+/datum/outfit/job/cult/leader
 	name = "Cultist Sect Leader"
-	jobtype = /datum/job/clf/leader
+	jobtype = /datum/job/cult/leader
 
-	id = /obj/item/card/id/clf
+	id = /obj/item/card/id/cult
 	belt = /obj/item/storage/belt/marine
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist/webbing
 	shoes = /obj/item/clothing/shoes/marine/clf/full
-	wear_suit = /obj/item/clothing/suit/modular/clf/cultist_robe
+	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	gloves = /obj/item/clothing/gloves/black
 	head = /obj/item/clothing/head/militia
 	glasses = /obj/item/clothing/glasses/hud/health
@@ -305,7 +305,7 @@
 	)
 
 
-/datum/outfit/job/clf/leader/assault_rifle
+/datum/outfit/job/cult/leader/assault_rifle
 	suit_store = /obj/item/weapon/gun/rifle/m16/ugl
 
 	belt_contents = list(
@@ -318,7 +318,7 @@
 	)
 
 
-/datum/outfit/job/clf/leader/mpi_km
+/datum/outfit/job/cult/leader/mpi_km
 	suit_store = /obj/item/weapon/gun/rifle/mpi_km/grenadier
 	belt = /obj/item/storage/belt/marine/som
 
@@ -332,7 +332,7 @@
 	)
 
 
-/datum/outfit/job/clf/leader/som_rifle
+/datum/outfit/job/cult/leader/som_rifle
 	suit_store = /obj/item/weapon/gun/rifle/som/basic
 	belt = /obj/item/storage/belt/marine/som
 
@@ -348,7 +348,7 @@
 	)
 
 
-/datum/outfit/job/clf/leader/upp_rifle
+/datum/outfit/job/cult/leader/upp_rifle
 	suit_store = /obj/item/weapon/gun/rifle/type71/flamer/standard
 
 	belt_contents = list(
@@ -362,7 +362,7 @@
 	)
 
 
-/datum/outfit/job/clf/leader/lmg_d
+/datum/outfit/job/cult/leader/lmg_d
 	suit_store = /obj/item/weapon/gun/rifle/lmg_d/magharness
 	belt = /obj/item/storage/belt/marine/som
 
@@ -375,11 +375,11 @@
 		/obj/item/explosive/grenade/smokebomb = 1,
 	)
 
-/datum/outfit/job/civilian/synthetic/clf
+/datum/outfit/job/civilian/synthetic/cult
 	name = SYNTHETIC
-	jobtype = /datum/job/clf/silicon/synthetic
+	jobtype = /datum/job/cult/silicon/synthetic
 
-	id = /obj/item/card/id/clf
+	id = /obj/item/card/id/cult
 	belt = /obj/item/storage/belt/utility/full
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/rank/synthetic
@@ -388,15 +388,15 @@
 	r_pocket = /obj/item/storage/pouch/general/medium
 	l_pocket = /obj/item/storage/pouch/general/medium
 
-/datum/outfit/job/clf/tech
+/datum/outfit/job/cult/tech
 	name = "Cultist Technomancer"
-	jobtype = /datum/job/clf/tech
+	jobtype = /datum/job/cult/tech
 
-	id = /obj/item/card/id/clf
+	id = /obj/item/card/id/cult
 	belt = /obj/item/storage/belt/utility/full
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/techpriest
-	wear_suit = /obj/item/clothing/suit/modular/clf/techpriest_robe
+	wear_suit = /obj/item/clothing/suit/modular/cult/techpriest_robe
 	shoes = /obj/item/clothing/shoes/techpriest
 	gloves = /obj/item/clothing/gloves/techpriest
 	head = /obj/item/clothing/head/techpriest
@@ -414,13 +414,13 @@
 		/obj/item/ammo_magazine/handful/buckshot = 2,
 		/obj/item/ammo_magazine/handful/flechette = 2,
 	)
-/datum/outfit/job/clf/mo
+/datum/outfit/job/cult/mo
 	name = "Cultist Archmender"
-	jobtype = /datum/job/clf/mo
+	jobtype = /datum/job/cult/mo
 
-	id = /obj/item/card/id/clf
+	id = /obj/item/card/id/cult
 	w_uniform = /obj/item/clothing/under/rank/medical/blue
-	wear_suit = /obj/item/clothing/suit/modular/clf/cultist_robe
+	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	shoes = /obj/item/clothing/shoes/marine/clf/full
 	back = /obj/item/storage/backpack/lightpack
 	gloves = /obj/item/clothing/gloves/latex
@@ -439,13 +439,13 @@
 		/obj/item/tweezers = 1,
 	)
 
-/datum/outfit/job/clf/messiah
-	id = /obj/item/card/id/clf
+/datum/outfit/job/cult/messiah
+	id = /obj/item/card/id/cult
 	belt = /obj/item/storage/belt/marine
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist/webbing
 	shoes = /obj/item/clothing/shoes/marine/clf/full
-	wear_suit = /obj/item/clothing/suit/modular/clf/cultist_robe
+	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	gloves = /obj/item/clothing/gloves/black
 	head = /obj/item/clothing/head/collectable/xenom
 	glasses = /obj/item/clothing/glasses/hud/health
@@ -472,7 +472,7 @@
 		/obj/item/explosive/grenade/smokebomb = 1,
 	)
 
-/obj/item/clothing/suit/modular/clf
+/obj/item/clothing/suit/modular/cult
 	name = "cult robes"
 	icon = 'icons/obj/clothing/suits/suits.dmi'
 	worn_icon_list = list(
@@ -518,13 +518,13 @@
 	soft_armor = MARINE_ARMOR_LIGHT
 	slowdown = SLOWDOWN_ARMOR_LIGHT
 
-/obj/item/clothing/suit/modular/clf/cultist_robe
+/obj/item/clothing/suit/modular/cult/cultist_robe
 	name = "cultist robes"
 	desc = "Heavy, royal purple robes threaded with psychic amplifiers and weird, bulbous lenses. Do not machine wash."
 	icon_state = "psyamp"
 	worn_icon_state = "psyamp"
 
-/obj/item/clothing/suit/modular/clf/techpriest_robe
+/obj/item/clothing/suit/modular/cult/techpriest_robe
 	name = "Techpriest Robes"
 	desc = "Praise the omnissiah!"
 	icon_state = "tp_bodyrobes"

@@ -48,7 +48,7 @@
 		return FACTION_RELATION_ALLIED
 	if((faction_a == FACTION_TERRAGOV) && (faction_b in ntc_neutrals) || (faction_b == FACTION_TERRAGOV) && (faction_a in ntc_neutrals))
 		return FACTION_RELATION_NEUTRAL
-	if((faction_a == FACTION_CLF || faction_a == FACTION_XENO_NORMAL) && (faction_b == FACTION_CLF || faction_b == FACTION_XENO_NORMAL))
+	if((faction_a == FACTION_CULT || faction_a == FACTION_XENO_NORMAL) && (faction_b == FACTION_CULT || faction_b == FACTION_XENO_NORMAL))
 		return FACTION_RELATION_ALLIED
 	if((faction_a == FACTION_SOM || faction_a == FACTION_VSD) && (faction_b == FACTION_VSD || faction_b == FACTION_SOM))
 		return FACTION_RELATION_NEUTRAL

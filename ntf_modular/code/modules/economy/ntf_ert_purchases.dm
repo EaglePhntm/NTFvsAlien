@@ -94,13 +94,13 @@
 	ert_registry[P.id] = P
 
 	P = new()
-	P.id = "clf"
+	P.id = "cult"
 	P.name = "Cult Cell Resistance Squad"
 	P.desc = "Heavy Cult cell armed with specialist weaponry. (CoE only)"
-	P.call_type = /datum/emergency_call/clf
+	P.call_type = /datum/emergency_call/cult
 	P.cost = 10000
 	P.team_size = "5-15 fighters"
-	P.allowed_factions = list(FACTION_CLF)
+	P.allowed_factions = list(FACTION_CULT)
 	ert_registry[P.id] = P
 
 	return ert_registry

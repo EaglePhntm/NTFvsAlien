@@ -2,7 +2,7 @@
 // procs carry sanitized text, so call the generic parent job proc directly
 // instead of appending the adult text to the sanitized version.
 
-/datum/job/clf/get_spawn_message_information(mob/M)
+/datum/job/cult/get_spawn_message_information(mob/M)
 	. = call(src, /datum/job/proc/get_spawn_message_information)(M)
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"As a Xeno cultist, you are an ex worker of the colonies or a defector from one of the main factions. Whatever your reasons, you are now a servant of Xenomorphs and the cult of evolution, xenomorphs, the overevolved beings that you must serve.
@@ -10,14 +10,14 @@ You can understand but not speak xeno language but they can understand your lang
 Your primary goal is to serve the hive, and ultimate goal is to liberate the colonies from all forces so the Xenos may reclaim the lands, and breed your kind forever until they are ascended into xenohood aswell by dying in birth."}
 
 //Cultist
-/datum/job/clf/messiah/get_spawn_message_information(mob/M)
+/datum/job/cult/messiah/get_spawn_message_information(mob/M)
 	. = call(src, /datum/job/proc/get_spawn_message_information)(M)
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"You are the current great leader of the cult of evolution, lead your cult from safety and comfort, get them to kidnap people for breeding and probably sacrifice after,
 	or at the same time, whatever you want, you can do it. Well you are still below the queen and the queen mother of the hive."}
 
 //used for modes like colony fall
-/datum/job/clf/liaison_clf/get_spawn_message_information(mob/M)
+/datum/job/cult/liaison_cult/get_spawn_message_information(mob/M)
 	. = call(src, /datum/job/proc/get_spawn_message_information)(M)
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"As a representative of Cult of Evolution you are expected to not spill any secrets and stay loyal to the cause at all times.

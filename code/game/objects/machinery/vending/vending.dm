@@ -579,7 +579,7 @@
 			ui_theme = "som"
 		if(FACTION_VSD)
 			ui_theme = "syndicate"
-		if(FACTION_CLF)
+		if(FACTION_CULT)
 			ui_theme = "xeno"
 		else
 			ui_theme = "main"

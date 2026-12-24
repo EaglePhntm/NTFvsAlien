@@ -186,8 +186,8 @@
 		set_department_head_role(roles, "/datum/job/terragov/command/staffofficer", COMMAND_DEPARTMENT)
 		set_department_head_role(roles, "/datum/job/som/command/staffofficer", COMMAND_DEPARTMENT)
 		set_department_head_role(roles, "/datum/job/icc/department_head", COMMAND_DEPARTMENT)
-		set_department_head_role(roles, "/datum/job/clf/messiah", COMMAND_DEPARTMENT)
-		set_department_head_role(roles, "/datum/job/clf/mo", "Medical")
+		set_department_head_role(roles, "/datum/job/cult/messiah", COMMAND_DEPARTMENT)
+		set_department_head_role(roles, "/datum/job/cult/mo", "Medical")
 		set_department_head_role(roles, "/datum/job/som/command/chiefmp", "Security")
 		set_department_head_role(roles, "/datum/job/terragov/engineering/chief", "Requisitions")
 		set_department_head_role(roles, "/datum/job/som/engineering/chief", "Requisitions")
@@ -331,7 +331,7 @@
 		return "Service"
 
 	// Combat engineers and squad line roles fall under auxiliary/line support unless clearly command/service/medical.
-	if(findtext(job_path, "/engineer") || findtext(job_path, "/squad/") || findtext(job_path, "/marine") || findtext(job_path, "/som/") || findtext(job_path, "/vsd/") || findtext(job_path, "/clf/") || findtext(job_path, "/pmc/") || findtext(job_path, "/icc/"))
+	if(findtext(job_path, "/engineer") || findtext(job_path, "/squad/") || findtext(job_path, "/marine") || findtext(job_path, "/som/") || findtext(job_path, "/vsd/") || findtext(job_path, "/cult/") || findtext(job_path, "/pmc/") || findtext(job_path, "/icc/"))
 		return "Auxiliary"
 
 	return "Service"

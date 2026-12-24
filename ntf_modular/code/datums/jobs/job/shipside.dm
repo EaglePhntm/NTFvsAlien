@@ -631,7 +631,7 @@ Almost all of CM members were colonisers hired by the NTC before all of this hap
 	shoes = /obj/item/clothing/shoes/marine
 
 //Colonial Militia Liaison
-/datum/job/clf/liaison_clf
+/datum/job/cult/liaison_cult
 	job_category = JOB_CAT_CIVILIAN
 	selection_color = "#ffeedd"
 	title = "Cult Representative"
@@ -639,9 +639,9 @@ Almost all of CM members were colonisers hired by the NTC before all of this hap
 	comm_title = "CLTR"
 	supervisors = "the Cult high command."
 	total_positions = 1
-	access = ALL_CLF_ACCESS
-	minimal_access = ALL_CLF_ACCESS
-	outfit = /datum/outfit/job/civilian/liaison_clf
+	access = ALL_CULT_ACCESS
+	minimal_access = ALL_CULT_ACCESS
+	outfit = /datum/outfit/job/civilian/liaison_cult
 	html_description = {"
 		<b>Difficulty</b>: Hard (varies)<br /><br />
 		<b>You answer to the</b> Cult of Evolution High Command.<br /><br />
@@ -662,7 +662,7 @@ Almost all of CM members were colonisers hired by the NTC before all of this hap
 
 	minimap_icon = "cl"
 
-/datum/job/clf/liaison_clf/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
+/datum/job/cult/liaison_cult/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()
 	if(!ishuman(new_mob))
 		return
@@ -684,7 +684,7 @@ Almost all of CM members were colonisers hired by the NTC before all of this hap
 			new_human.wear_id.paygrade = "CLTR5"
 	new_human.wear_id.update_label()
 
-/datum/job/clf/liaison_clf/get_spawn_message_information(mob/M)
+/datum/job/cult/liaison_cult/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"As a representative of Cult of Evolution you are expected to not spill any secrets and stay loyal to the cause at all times.
@@ -694,13 +694,13 @@ Use a fax machine to communicate with grand temple or to acquire new directives 
 Cult is formed out of people realizing the evolutionary superiority of xenomorphs or people brainwashed into thinking so or... not thinking at all, becoming servants of the hive. Various reasons but one cause...
 To serve the xenomorphs and join the ascended ones. (willingly or not, depends on the person.)"}
 
-/datum/outfit/job/civilian/liaison_clf
+/datum/outfit/job/civilian/liaison_cult
 	name = "Cult Representative"
-	jobtype = /datum/job/clf/liaison_clf
+	jobtype = /datum/job/cult/liaison_cult
 
 	id = /obj/item/card/id/silver
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist
-	wear_suit = /obj/item/clothing/suit/modular/clf/cultist_robe
+	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	shoes = /obj/item/clothing/shoes/marine/clf/full
 	gloves = /obj/item/clothing/gloves/black

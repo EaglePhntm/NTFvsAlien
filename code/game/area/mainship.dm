@@ -1767,545 +1767,545 @@
 //MARINE SHIP AREAS--------------------------------------//
 // Fore = West  | Aft = East //
 // Port = South | Starboard = North //
-/area/mainship/groundhq/clf
+/area/mainship/groundhq/cult
 	icon = 'icons/turf/area_mainship.dmi'
 	ambience = list('sound/ambience/shipambience.ogg')
 	icon_state = "mainship"
 	ceiling = CEILING_METAL
 
-/area/mainship/groundhq/clf/command
+/area/mainship/groundhq/cult/command
 	minimap_color = MINIMAP_AREA_COMMAND
 
-/area/mainship/groundhq/clf/command/bridge
+/area/mainship/groundhq/cult/command/bridge
 	name = "Bridge"
 	icon_state = "bridge"
 
-/area/mainship/groundhq/clf/command/cic
+/area/mainship/groundhq/cult/command/cic
 	name = "Combat Information Center"
 	icon_state = "cic"
 
 
-/area/mainship/groundhq/clf/command/airoom
+/area/mainship/groundhq/cult/command/airoom
 	name = "AI Core"
 	icon_state = "airoom"
 
 
-/area/mainship/groundhq/clf/command/telecomms
+/area/mainship/groundhq/cult/command/telecomms
 	name = "Telecommunications"
 	icon_state = "tcomms"
 
 
-/area/mainship/groundhq/clf/command/self_destruct
+/area/mainship/groundhq/cult/command/self_destruct
 	name = "Self-Destruct Core Room"
 	icon_state = "selfdestruct"
 	minimap_color = MINIMAP_AREA_SEC_CAVE
 
 
-/area/mainship/groundhq/clf/command/corporateliaison
+/area/mainship/groundhq/cult/command/corporateliaison
 	name = "Operations Officer Office"
 	icon_state = "corporatespace"
 
 
-/area/mainship/groundhq/clf/engineering
+/area/mainship/groundhq/cult/engineering
 	minimap_color = MINIMAP_AREA_ENGI
 
-/area/mainship/groundhq/clf/engineering/upper_engineering
+/area/mainship/groundhq/cult/engineering/upper_engineering
 	name = "Upper Engineering"
 	icon_state = "upperengineering"
 
 
-/area/mainship/groundhq/clf/engineering/ce_room
+/area/mainship/groundhq/cult/engineering/ce_room
 	name = "Chief Ship Engineer Office"
 	icon_state = "ceroom"
 
 
-/area/mainship/groundhq/clf/engineering/lower_engine_monitoring
+/area/mainship/groundhq/cult/engineering/lower_engine_monitoring
 	name = "Engine Reactor Monitoring"
 	icon_state = "lowermonitoring"
 
 
-/area/mainship/groundhq/clf/engineering/upper_engine_monitoring
+/area/mainship/groundhq/cult/engineering/upper_engine_monitoring
 	name = "Engine Reactor Monitoring"
 	icon_state = "uppermonitoring"
 
-/area/mainship/groundhq/clf/engineering/lower_engineering
+/area/mainship/groundhq/cult/engineering/lower_engineering
 	name = "Engineering Lower"
 	icon_state = "lowerengineering"
 
 
-/area/mainship/groundhq/clf/engineering/engineering_workshop
+/area/mainship/groundhq/cult/engineering/engineering_workshop
 	name = "Engineering Workshop"
 	icon_state = "workshop"
 
 
-/area/mainship/groundhq/clf/engineering/engine_core
+/area/mainship/groundhq/cult/engineering/engine_core
 	name = "Engine Reactor Core Room"
 	icon_state = "coreroom"
 
 
-/area/mainship/groundhq/clf/engineering/starboard_atmos
+/area/mainship/groundhq/cult/engineering/starboard_atmos
 	name = "Atmospherics Starboard"
 	icon_state = "starboardatmos"
 
-/area/mainship/groundhq/clf/engineering/port_atmos
+/area/mainship/groundhq/cult/engineering/port_atmos
 	name = "Atmospherics Port"
 	icon_state = "portatmos"
 
 
-/area/mainship/groundhq/clf/shipboard
+/area/mainship/groundhq/cult/shipboard
 	minimap_color = MINIMAP_AREA_SEC
 
-/area/mainship/groundhq/clf/shipboard/navigation
+/area/mainship/groundhq/cult/shipboard/navigation
 	name = "Astronavigational Deck"
 	icon_state = "astronavigation"
 	minimap_color = MINIMAP_AREA_COMMAND
 
-/area/mainship/groundhq/clf/shipboard/starboard_missiles
+/area/mainship/groundhq/cult/shipboard/starboard_missiles
 	name = "Missile Tubes Starboard"
 	icon_state = "starboardmissile"
 
 
-/area/mainship/groundhq/clf/shipboard/port_missiles
+/area/mainship/groundhq/cult/shipboard/port_missiles
 	name = "Missile Tubes Port"
 	icon_state = "portmissile"
 
 
-/area/mainship/groundhq/clf/shipboard/weapon_room
+/area/mainship/groundhq/cult/shipboard/weapon_room
 	name = "Weapon Control Room"
 	icon_state = "weaponroom"
 
-/area/mainship/groundhq/clf/shipboard/starboard_point_defense
+/area/mainship/groundhq/cult/shipboard/starboard_point_defense
 	name = "Point Defense Starboard"
 	icon_state = "starboardpd"
 
-/area/mainship/groundhq/clf/shipboard/port_point_defense
+/area/mainship/groundhq/cult/shipboard/port_point_defense
 	name = "Point Defense Port"
 	icon_state = "portpd"
 
-/area/mainship/groundhq/clf/shipboard/brig
+/area/mainship/groundhq/cult/shipboard/brig
 	name = "Brig"
 	icon_state = "brig"
 
-/area/mainship/groundhq/clf/shipboard/brig_cells
+/area/mainship/groundhq/cult/shipboard/brig_cells
 	name = "Brig Cells"
 	icon_state = "brigcells"
 
-/area/mainship/groundhq/clf/shipboard/chief_mp_office
+/area/mainship/groundhq/cult/shipboard/chief_mp_office
 	name = "Brig Command Master at Arms Office"
 	icon_state = "chiefmpoffice"
 
-/area/mainship/groundhq/clf/shipboard/ex_firing_range
+/area/mainship/groundhq/cult/shipboard/ex_firing_range
 	name = "Experimental Firing Range"
 	icon_state = "firingrange"
 
-/area/mainship/groundhq/clf/shipboard/firing_range
+/area/mainship/groundhq/cult/shipboard/firing_range
 	name = "Firing Range"
 	icon_state = "firingrange"
 
 
-/area/mainship/groundhq/clf/shipboard/sensors
+/area/mainship/groundhq/cult/shipboard/sensors
 	name = "Sensor Room"
 	icon_state = "sensor"
 
-/area/mainship/groundhq/clf/hallways/hangar
+/area/mainship/groundhq/cult/hallways/hangar
 	name = "Hangar"
 	icon_state = "hangar"
 	minimap_color = MINIMAP_AREA_LZ
 
-/area/mainship/groundhq/clf/hallways/hangar/flight_control
+/area/mainship/groundhq/cult/hallways/hangar/flight_control
 	name = "Flight Control"
 	icon_state = "hangar"
 	minimap_color = MINIMAP_AREA_COMMAND
 
 
-/area/mainship/groundhq/clf/living/tankerbunks
+/area/mainship/groundhq/cult/living/tankerbunks
 	name = "Vehicle Crew Bunks"
 	icon_state = "livingspace"
 	minimap_color = MINIMAP_AREA_COMMAND
 
-/area/mainship/hallways/clf/dorm1
+/area/mainship/hallways/cult/dorm1
 	name = "Dormitories 1"
 	icon_state = "livingspace"
 
-/area/mainship/hallways/clf/dorm2
+/area/mainship/hallways/cult/dorm2
 	name = "Dormitories 2"
 	icon_state = "livingspace"
 
-/area/mainship/hallways/clf/dorm3
+/area/mainship/hallways/cult/dorm3
 	name = "Dormitories 3"
 	icon_state = "livingspace"
 
 
-/area/mainship/groundhq/clf/hallways/exoarmor
+/area/mainship/groundhq/cult/hallways/exoarmor
 	name = "Vehicle Armor Storage"
 	icon_state = "exoarmor"
 
-/area/mainship/groundhq/clf/hallways/boxingring
+/area/mainship/groundhq/cult/hallways/boxingring
 	name = "Boxing Ring"
 	icon_state = "livingspace"
 
-/area/mainship/groundhq/clf/hallways/repair_bay
+/area/mainship/groundhq/cult/hallways/repair_bay
 	name = "Vehicle Repair Bay"
 	icon_state = "dropshiprepair"
 	minimap_color = MINIMAP_AREA_ENGI
 
-/area/mainship/groundhq/clf/hallways/mission_planner
+/area/mainship/groundhq/cult/hallways/mission_planner
 	name = "Dropship Central Computer Room"
 	icon_state = "missionplanner"
 
-/area/mainship/groundhq/clf/hallways/starboard_umbilical
+/area/mainship/groundhq/cult/hallways/starboard_umbilical
 	name = "Umbilical Starboard"
 	icon_state = "starboardumbilical"
 	minimap_color = MINIMAP_AREA_CAVES
 
 
-/area/mainship/groundhq/clf/hallways/port_umbilical
+/area/mainship/groundhq/cult/hallways/port_umbilical
 	name = "Umbilical Port"
 	icon_state = "portumbilical"
 	minimap_color = MINIMAP_AREA_CAVES
 
 
-/area/mainship/groundhq/clf/hallways/aft_umbilical
+/area/mainship/groundhq/cult/hallways/aft_umbilical
 	name = "Umbilical Aft"
 	icon_state = "aft"
 	minimap_color = MINIMAP_AREA_CAVES
 
-/area/mainship/groundhq/clf/hallways/bow_hallway
+/area/mainship/groundhq/cult/hallways/bow_hallway
 	name = "Hallway Bow"
 	icon_state = "bow"
 
-/area/mainship/groundhq/clf/hallways/aft_hallway
+/area/mainship/groundhq/cult/hallways/aft_hallway
 	name = "Hallway Aft"
 	icon_state = "aft"
 
 
-/area/mainship/groundhq/clf/hallways/stern_hallway
+/area/mainship/groundhq/cult/hallways/stern_hallway
 	name = "Hallway Stern"
 	icon_state = "stern"
 
 
-/area/mainship/groundhq/clf/hallways/port_hallway
+/area/mainship/groundhq/cult/hallways/port_hallway
 	name = "Hallway Port"
 	icon_state = "port"
 
 
-/area/mainship/groundhq/clf/hallways/starboard_hallway
+/area/mainship/groundhq/cult/hallways/starboard_hallway
 	name = "Hallway Starboard"
 	icon_state = "starboard"
 
 
-/area/mainship/groundhq/clf/hallways/port_ert
+/area/mainship/groundhq/cult/hallways/port_ert
 	name = "Port ERT Hangar"
 	icon_state = "hangar"
 	minimap_color = MINIMAP_AREA_LZ
 
 
-/area/mainship/groundhq/clf/hallways/starboard_ert
+/area/mainship/groundhq/cult/hallways/starboard_ert
 	name = "Starboard ERT Hangar"
 	icon_state = "hangar"
 	minimap_color = MINIMAP_AREA_LZ
 
 
-/area/mainship/groundhq/clf/hull
+/area/mainship/groundhq/cult/hull
 	minimap_color = MINIMAP_AREA_CAVES
 
-/area/mainship/groundhq/clf/hull/lower_hull
+/area/mainship/groundhq/cult/hull/lower_hull
 	name = "Hull Lower"
 	icon_state = "lowerhull"
 
 
-/area/mainship/groundhq/clf/hull/upper_hull
+/area/mainship/groundhq/cult/hull/upper_hull
 	name = "Hull Upper"
 	icon_state = "upperhull"
 
-/area/mainship/groundhq/clf/hull/port_hull
+/area/mainship/groundhq/cult/hull/port_hull
 	name = "Hull Port"
 	icon_state = "lowerhull"
 
-/area/mainship/groundhq/clf/hull/starboard_hull
+/area/mainship/groundhq/cult/hull/starboard_hull
 	name = "Hull Starboard"
 	icon_state = "upperhull"
 
-/area/mainship/groundhq/clf/living
+/area/mainship/groundhq/cult/living
 	minimap_color = MINIMAP_AREA_LIVING
 
-/area/mainship/groundhq/clf/living/cryo_cells
+/area/mainship/groundhq/cult/living/cryo_cells
 	name = "Cryo Cells"
 	icon_state = "cryo"
 
 
-/area/mainship/groundhq/clf/living/briefing
+/area/mainship/groundhq/cult/living/briefing
 	name = "Briefing Area"
 	icon_state = "briefing"
 
 
-/area/mainship/groundhq/clf/living/port_emb
+/area/mainship/groundhq/cult/living/port_emb
 	name = "Extended Mission Bunks"
 	icon_state = "portemb"
 
 
-/area/mainship/groundhq/clf/living/starboard_emb
+/area/mainship/groundhq/cult/living/starboard_emb
 	name = "Extended Mission Bunks"
 	icon_state = "starboardemb"
 
-/area/mainship/groundhq/clf/living/port_garden
+/area/mainship/groundhq/cult/living/port_garden
 	name = "Garden"
 	icon_state = "portemb"
 
 
-/area/mainship/groundhq/clf/living/starboard_garden
+/area/mainship/groundhq/cult/living/starboard_garden
 	name = "Garden"
 	icon_state = "starboardemb"
 
-/area/mainship/groundhq/clf/living/basketball
+/area/mainship/groundhq/cult/living/basketball
 	name = "Basketball Court"
 	icon_state = "basketball"
 
-/area/mainship/groundhq/clf/living/grunt_rnr
+/area/mainship/groundhq/cult/living/grunt_rnr
 	name = "Lounge"
 	icon_state = "gruntrnr"
 
-/area/mainship/groundhq/clf/living/grunt_rnr/two
+/area/mainship/groundhq/cult/living/grunt_rnr/two
 
-/area/mainship/groundhq/clf/living/officer_rnr
+/area/mainship/groundhq/cult/living/officer_rnr
 	name = "Officer's Lounge"
 	icon_state = "officerrnr"
 	//minimap_color = MINIMAP_AREA_COMMAND
 
-/area/mainship/groundhq/clf/living/officer_study
+/area/mainship/groundhq/cult/living/officer_study
 	name = "Officer's Study"
 	icon_state = "officerstudy"
 	//minimap_color = MINIMAP_AREA_COMMAND
 
-/area/mainship/groundhq/clf/living/cafeteria
+/area/mainship/groundhq/cult/living/cafeteria
 	name = "Cafeteria"
 	icon_state = "food"
 
-/area/mainship/groundhq/clf/living/cafeteria_port
+/area/mainship/groundhq/cult/living/cafeteria_port
 	name = "Cafeteria Port"
 	icon_state = "food"
 
-/area/mainship/groundhq/clf/living/cafeteria_starboard
+/area/mainship/groundhq/cult/living/cafeteria_starboard
 	name = "Cafeteria Starboard"
 	icon_state = "food"
 
 
-/area/mainship/groundhq/clf/living/cafeteria_officer
+/area/mainship/groundhq/cult/living/cafeteria_officer
 	name = "Officer Cafeteria"
 	icon_state = "food"
 
-/area/mainship/groundhq/clf/living/offices
+/area/mainship/groundhq/cult/living/offices
 	name = "Pool Area"
 	icon_state = "briefing"
 
-/area/mainship/groundhq/clf/living/captain_mess
+/area/mainship/groundhq/cult/living/captain_mess
 	name = "Captain's Mess"
 	icon_state = "briefing"
 	minimap_color = MINIMAP_AREA_COMMAND
 
-/area/mainship/groundhq/clf/living/pilotbunks
+/area/mainship/groundhq/cult/living/pilotbunks
 	name = "Pilot's Bunks"
 	icon_state = "livingspace"
 	minimap_color = MINIMAP_AREA_COMMAND
 
 
-/area/mainship/groundhq/clf/living/bridgebunks
+/area/mainship/groundhq/cult/living/bridgebunks
 	name = "Staff Officer Bunks"
 	icon_state = "livingspace"
 	minimap_color = MINIMAP_AREA_COMMAND
 
 
-/area/mainship/groundhq/clf/living/commandbunks
+/area/mainship/groundhq/cult/living/commandbunks
 	name = "Captain's Bunk"
 	icon_state = "livingspace"
 	minimap_color = MINIMAP_AREA_COMMAND
 
 
-/area/mainship/groundhq/clf/living/numbertwobunks
+/area/mainship/groundhq/cult/living/numbertwobunks
 	name = "Executive Officer's Bunk"
 	icon_state = "livingspace"
 	minimap_color = MINIMAP_AREA_COMMAND
 
 
-/area/mainship/groundhq/clf/living/chapel
+/area/mainship/groundhq/cult/living/chapel
 	name = "Chapel"
 	icon_state = "officerrnr"
 
-/area/mainship/groundhq/clf/medical
+/area/mainship/groundhq/cult/medical
 	minimap_color = MINIMAP_AREA_MEDBAY
 
-/area/mainship/groundhq/clf/medical/lower_medical
+/area/mainship/groundhq/cult/medical/lower_medical
 	name = "Medical Lower"
 	icon_state = "medical"
 
 
-/area/mainship/groundhq/clf/medical/upper_medical
+/area/mainship/groundhq/cult/medical/upper_medical
 	name = "Medical Upper"
 	icon_state = "medical"
 
-/area/mainship/groundhq/clf/medical/operating_room_one
+/area/mainship/groundhq/cult/medical/operating_room_one
 	name = "Medical Operating Room 1"
 	icon_state = "operating"
 
 
-/area/mainship/groundhq/clf/medical/operating_room_two
+/area/mainship/groundhq/cult/medical/operating_room_two
 	name = "Medical Operating Room 2"
 	icon_state = "operating"
 
 
-/area/mainship/groundhq/clf/medical/operating_room_three
+/area/mainship/groundhq/cult/medical/operating_room_three
 	name = "Medical Operating Room 3"
 	icon_state = "operating"
 
-/area/mainship/groundhq/clf/medical/operating_room_four
+/area/mainship/groundhq/cult/medical/operating_room_four
 	name = "Medical Operating Room 4"
 	icon_state = "operating"
 
-/area/mainship/groundhq/clf/medical/medical_science
+/area/mainship/groundhq/cult/medical/medical_science
 	name = "Medical Research laboratories"
 	icon_state = "science"
 
 
-/area/mainship/groundhq/clf/medical/chemistry
+/area/mainship/groundhq/cult/medical/chemistry
 	name = "Medical Chemical laboratory"
 	icon_state = "chemistry"
 
 
-/area/mainship/groundhq/clf/medical/cryo_tubes
+/area/mainship/groundhq/cult/medical/cryo_tubes
 	name = "Medical Cryogenics Tubes"
 	icon_state = "medical"
 
-/area/mainship/groundhq/clf/medical/surgery_hallway
+/area/mainship/groundhq/cult/medical/surgery_hallway
 	name = "Medical Surgical Hallway"
 	icon_state = "medical"
 
-/area/mainship/groundhq/clf/medical/morgue
+/area/mainship/groundhq/cult/medical/morgue
 	name = "Morgue"
 	icon_state = "medical"
 
-/area/mainship/groundhq/clf/medical/cmo_office
+/area/mainship/groundhq/cult/medical/cmo_office
 	name = "CMO's Office"
 	icon_state = "medical"
 
-/area/mainship/groundhq/clf/squads
+/area/mainship/groundhq/cult/squads
 	minimap_color = MINIMAP_AREA_PREP
 
-/area/mainship/groundhq/clf/squads/alpha
+/area/mainship/groundhq/cult/squads/alpha
 	name = "Squad Alpha Preparation"
 	icon_state = "alpha"
 
-/area/mainship/groundhq/clf/squads/bravo
+/area/mainship/groundhq/cult/squads/bravo
 	name = "Squad Bravo Preparation"
 	icon_state = "bravo"
 
-/area/mainship/groundhq/clf/squads/charlie
+/area/mainship/groundhq/cult/squads/charlie
 	name = "Squad Charlie Preparation"
 	icon_state = "charlie"
 
-/area/mainship/groundhq/clf/squads/delta
+/area/mainship/groundhq/cult/squads/delta
 	name = "Squad Delta Preparation"
 	icon_state = "delta"
 
-/area/mainship/groundhq/clf/squads/general
+/area/mainship/groundhq/cult/squads/general
 	name = "Common Squads Preparation"
 	icon_state = "req"
 
 
-/area/mainship/groundhq/clf/squads/general/som
+/area/mainship/groundhq/cult/squads/general/som
 
-/area/mainship/groundhq/clf/squads/req
+/area/mainship/groundhq/cult/squads/req
 	name = "Requisitions"
 	icon_state = "req"
 	minimap_color = MINIMAP_AREA_REQ
 
 
-/area/mainship/groundhq/clf/powered //for objects not intended to lose power
+/area/mainship/groundhq/cult/powered //for objects not intended to lose power
 	name = "Powered"
 	icon_state = "selfdestruct"
 	requires_power = FALSE
 
-/area/mainship/groundhq/clf/hallways/hangar/droppod
+/area/mainship/groundhq/cult/hallways/hangar/droppod
 	name = "Drop Pod Bay"
 	icon_state = "storage"
 
-/area/mainship/groundhq/clf/living/evacuation
+/area/mainship/groundhq/cult/living/evacuation
 	name = "Evacuation"
 	icon_state = "departures"
 	minimap_color = MINIMAP_AREA_ESCAPE
 	requires_power = FALSE
 
-/area/mainship/groundhq/clf/living/evacuation/two //some ships have entirely separate evac areas
+/area/mainship/groundhq/cult/living/evacuation/two //some ships have entirely separate evac areas
 
-/area/mainship/groundhq/clf/living/evacuation/pod
+/area/mainship/groundhq/cult/living/evacuation/pod
 	requires_power = FALSE
 
-/area/mainship/groundhq/clf/living/evacuation/pod/one
+/area/mainship/groundhq/cult/living/evacuation/pod/one
 
-/area/mainship/groundhq/clf/living/evacuation/pod/two
+/area/mainship/groundhq/cult/living/evacuation/pod/two
 
-/area/mainship/groundhq/clf/living/evacuation/pod/three
+/area/mainship/groundhq/cult/living/evacuation/pod/three
 
-/area/mainship/groundhq/clf/living/evacuation/pod/four
+/area/mainship/groundhq/cult/living/evacuation/pod/four
 
-/area/mainship/groundhq/clf/medical/lounge
+/area/mainship/groundhq/cult/medical/lounge
 	name = "Medical Lounge"
 	icon_state = "medical"
 
 //combat patrol base
 
-/area/mainship/groundhq/clf/patrol_base
+/area/mainship/groundhq/cult/patrol_base
 	name = "NTC Combat Patrol Base"
 	icon_state = "req"
 	requires_power = FALSE
 
-/area/mainship/groundhq/clf/patrol_base/hangar
+/area/mainship/groundhq/cult/patrol_base/hangar
 	name = "NTC hangar"
 	icon_state = "hangar"
 	minimap_color = MINIMAP_AREA_LZ
 
-/area/mainship/groundhq/clf/patrol_base/command
+/area/mainship/groundhq/cult/patrol_base/command
 	name = "NTC Bridge"
 	icon_state = "bridge"
 	minimap_color = MINIMAP_AREA_COMMAND
 
-/area/mainship/groundhq/clf/patrol_base/prep
+/area/mainship/groundhq/cult/patrol_base/prep
 	name = "NTC Preparations"
 	icon_state = "mainship"
 	minimap_color = MINIMAP_AREA_PREP
 
-/area/mainship/groundhq/clf/patrol_base/barracks
+/area/mainship/groundhq/cult/patrol_base/barracks
 	name = "NTC Barracks"
 	icon_state = "cryo"
 	minimap_color = MINIMAP_AREA_LIVING
 
-/area/mainship/groundhq/clf/patrol_base/som
+/area/mainship/groundhq/cult/patrol_base/som
 	name = "SOM Combat Patrol Base"
 
-/area/mainship/groundhq/clf/patrol_base/som/hangar
+/area/mainship/groundhq/cult/patrol_base/som/hangar
 	name = "SOM Main hangar"
 	icon_state = "hangar"
 	minimap_color = MINIMAP_AREA_LZ
 
-/area/mainship/groundhq/clf/patrol_base/som/command
+/area/mainship/groundhq/cult/patrol_base/som/command
 	name = "SOM Command"
 	icon_state = "bridge"
 	minimap_color = MINIMAP_AREA_COMMAND
 
-/area/mainship/groundhq/clf/patrol_base/som/prep
+/area/mainship/groundhq/cult/patrol_base/som/prep
 	name = "SOM Preparations"
 	icon_state = "mainship"
 	minimap_color = MINIMAP_AREA_PREP
 
-/area/mainship/groundhq/clf/patrol_base/som/barracks
+/area/mainship/groundhq/cult/patrol_base/som/barracks
 	name = "SOM Barracks"
 	icon_state = "cryo"
 	minimap_color = MINIMAP_AREA_LIVING
 
-/area/mainship/groundhq/clf/patrol_base/telecomms
+/area/mainship/groundhq/cult/patrol_base/telecomms
 	name = "Telecommunications"
 	icon_state = "tcomms"
 
-/area/mainship/groundhq/clf/hallways/bathroom
+/area/mainship/groundhq/cult/hallways/bathroom
 	name = "Bathroom"
 	icon_state = "port"
 

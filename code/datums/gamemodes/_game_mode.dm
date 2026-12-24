@@ -726,8 +726,8 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 				continue
 			if(isspaceturf(H.loc))
 				continue
-			if(count_flags & COUNT_CLF_TOWARDS_XENOS)
-				if(H.faction == FACTION_CLF)
+			if(count_flags & COUNT_CULT_TOWARDS_XENOS)
+				if(H.faction == FACTION_CULT)
 					num_xenos += 1/XENO_MARINE_RATIO
 					continue
 			if(count_flags & COUNT_IGNORE_ALTERNATE_FACTION_MARINES)

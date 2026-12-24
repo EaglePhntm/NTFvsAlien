@@ -2061,7 +2061,7 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/living/commandbunks)
 "cHc" = (
-/obj/machinery/vending/armor_supply/icc/clf,
+/obj/machinery/vending/armor_supply/icc/cult,
 /turf/open/floor/plating/ground/snow/layer0,
 /area/lv624/lazarus/armory)
 "cHf" = (
@@ -2305,7 +2305,7 @@
 	name = "HQ Western hallways"
 	})
 "cVs" = (
-/obj/machinery/vending/uniform_supply/icc/clf,
+/obj/machinery/vending/uniform_supply/icc/cult,
 /turf/open/floor/plating/ground/snow/layer0,
 /area/lv624/lazarus/armory)
 "cVW" = (
@@ -4936,7 +4936,7 @@
 	},
 /area/mainship/shipboard/sensors)
 "gxH" = (
-/obj/machinery/vending/MarineMed/icc/clf,
+/obj/machinery/vending/MarineMed/icc/cult,
 /turf/open/floor/plating/ground/snow/layer0,
 /area/lv624/lazarus/armory)
 "gyo" = (
@@ -8095,8 +8095,8 @@
 	})
 "kCF" = (
 /obj/structure/cable,
-/obj/effect/landmark/start/job/clf/standard,
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/job/cult/standard,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/floor/mainship,
 /area/lv624/lazarus/security)
 "kEk" = (
@@ -8193,8 +8193,8 @@
 /turf/closed/wall/mainship,
 /area/mainship/groundhq/ntf/command/corporateliaison)
 "kLp" = (
-/obj/effect/landmark/start/job/clf/medic,
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/job/cult/medic,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/floor/mainship/mono,
 /area/lv624/lazarus/security)
 "kLx" = (
@@ -13402,7 +13402,7 @@
 	name = "HQ Northwest Hallways"
 	})
 "rsE" = (
-/obj/machinery/vending/medical/clf,
+/obj/machinery/vending/medical/cult,
 /turf/open/floor/plating/ground/snow/layer0,
 /area/lv624/lazarus/armory)
 "rsI" = (

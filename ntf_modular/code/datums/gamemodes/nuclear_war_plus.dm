@@ -25,14 +25,14 @@
 		/datum/job/terragov/squad/specialist = 1,
 		/datum/job/terragov/squad/leader = 1,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/clf/standard = -1,
-		/datum/job/clf/medic = 2,
-		/datum/job/clf/specialist = 1,
-		/datum/job/clf/tech = 2,
-		/datum/job/clf/leader = 1,
+		/datum/job/cult/standard = -1,
+		/datum/job/cult/medic = 2,
+		/datum/job/cult/specialist = 1,
+		/datum/job/cult/tech = 2,
+		/datum/job/cult/leader = 1,
 		/datum/job/xenomorph = FREE_XENO_AT_START,
 		/datum/job/xenomorph/green = FREE_XENO_AT_START,
 		/datum/job/xenomorph/queen = 1
 	)
-	factions = list(FACTION_TERRAGOV, FACTION_XENO_NORMAL, FACTION_CLF)
-	human_factions = list(FACTION_TERRAGOV, FACTION_CLF)
+	factions = list(FACTION_TERRAGOV, FACTION_XENO_NORMAL, FACTION_CULT)
+	human_factions = list(FACTION_TERRAGOV, FACTION_CULT)

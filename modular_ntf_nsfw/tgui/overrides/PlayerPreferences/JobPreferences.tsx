@@ -90,7 +90,7 @@ export const JobPreferences = (props) => {
     'SOM Prisoner',
     'Cult Prisoner',
   ];
-  const clfJobs = [
+  const cultJobs = [
     'Cult Offering',
     'Cultist',
     'Cultist Mender',
@@ -295,7 +295,7 @@ export const JobPreferences = (props) => {
       </Stack>
       <Stack>
         <Stack.Item grow>
-          <JobList name="Cult Jobs" jobs={clfJobs} />
+          <JobList name="Cult Jobs" jobs={cultJobs} />
         </Stack.Item>
         <Stack.Item grow>
           <JobList name="AC Jobs" jobs={pmcJobs} />

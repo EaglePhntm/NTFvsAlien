@@ -27,15 +27,15 @@
 	height = 9
 	rechargeTime = 0
 
-/obj/docking_port/stationary/marine_dropship/minidropship/clf
+/obj/docking_port/stationary/marine_dropship/minidropship/cult
 	name = "Technical Vehicle Parking Spot"
-	id = SHUTTLE_CLFTADPOLE
-	//roundstart_template = /datum/map_template/shuttle/minidropship/clf
+	id = SHUTTLE_CULTTADPOLE
+	//roundstart_template = /datum/map_template/shuttle/minidropship/cult
 
 
-/obj/docking_port/mobile/marine_dropship/minidropship/clf
+/obj/docking_port/mobile/marine_dropship/minidropship/cult
 	name = "Technical Van"
-	id = SHUTTLE_CLFTADPOLE
+	id = SHUTTLE_CULTTADPOLE
 	dwidth = 0
 	dheight = 0
 	width = 6
@@ -104,13 +104,13 @@
 	req_access = list(ACCESS_SOM_TADPOLE)
 	networks = list(SOM_CAMERA_NETWORK)
 
-/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/clf
+/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/cult
 	name = "Cult Van Controls"
-	shuttleId = SHUTTLE_CLFTADPOLE
-	origin_port_id = SHUTTLE_CLFTADPOLE
+	shuttleId = SHUTTLE_CULTTADPOLE
+	origin_port_id = SHUTTLE_CULTTADPOLE
 	req_access = null
 	req_one_access = null
-	faction = FACTION_CLF
+	faction = FACTION_CULT
 	networks = null
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/colmil

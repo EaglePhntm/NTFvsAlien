@@ -294,13 +294,13 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 	if((timeleft > 0) && (SSticker.mode.round_type_flags2 & MODE_2_MINER_RUSH_PROT))
 		to_chat(user, span_warning("It's too early for this.  You can do this in [DisplayTimeText(timeleft)]."))
 		return FALSE
-	if(user.faction == FACTION_CLF && ((cavezone && cavezone.ceiling > CEILING_UNDERGROUND) || is_platinum()))
+	if(user.faction == FACTION_CULT && ((cavezone && cavezone.ceiling > CEILING_UNDERGROUND) || is_platinum()))
 		to_chat(user, span_warning("Repairing this would go against your masters' wishes and wellbeing."))
 		return FALSE
 	if(user.faction != FACTION_TERRAGOV && user.faction != FACTION_SOM && user.faction != FACTION_ICC)
 		to_chat(user, span_warning("Your faction's high command is not interested in minerals."))
 		return FALSE
-	if ((user.faction != FACTION_CLF) && !can_capture(user))
+	if ((user.faction != FACTION_CULT) && !can_capture(user))
 		user.visible_message(span_warning("Under the current truce, your faction is forbidden from seizing additional miners of this type. Only when war is declared may this restriction be lifted."))
 		return FALSE
 /obj/machinery/miner/wrench_act(mob/user, obj/item/tool)
