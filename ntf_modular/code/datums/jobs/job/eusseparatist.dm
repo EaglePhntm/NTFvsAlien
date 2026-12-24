@@ -12,9 +12,16 @@ GLOBAL_LIST_EMPTY(spawn_eusmilitia)
 	occupation = pick(GLOB.g16separatism_npc_jobs)
 	. = ..()
 
+/mob/living/carbon/human/proc/randomize_species_and_appearance()
+	var/list/playable = get_playable_species()
+	var/random_species = pick(playable)
+	set_species(random_species)
+	randomize_appearance()
+
 /obj/effect/landmark/spawn_marker/euseparatists/proc/trigger_now()
 	occupation = SSjob.GetJobType(occupation) //get true job type ig
 	var/mob/living/carbon/human/new_human = new(loc)
+	new_human.randomize_species_and_appearance()
 	new_human.apply_assigned_role_to_spawn(occupation, new_human.client, admin_action = TRUE)
 
 	switch(occupation.npc_type)
