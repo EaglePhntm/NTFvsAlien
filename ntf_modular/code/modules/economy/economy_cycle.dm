@@ -82,9 +82,11 @@ GLOBAL_LIST_EMPTY(next_manual_cycle)	// faction -> world.time when its bank cons
 			if(!fund || !amount || (amount < 0) != incoming)
 				continue
 			if(incoming)
-				transfer_between_accounts(fund, command_fund, min(-amount, fund.money), "Scheduled transfer to [COMMAND_DEPARTMENT]", "BANK AUTO")
+				if(fund.money >= -amount)
+					transfer_between_accounts(fund, command_fund, -amount, "Scheduled transfer to [COMMAND_DEPARTMENT]", "BANK AUTO")
 			else
-				transfer_between_accounts(command_fund, fund, min(amount, command_fund.money), "Scheduled transfer from [COMMAND_DEPARTMENT]", "BANK AUTO")
+				if(command_fund.money >= amount)
+					transfer_between_accounts(command_fund, fund, amount, "Scheduled transfer from [COMMAND_DEPARTMENT]", "BANK AUTO")
 
 /// Command sends each department its wage bill, as far as it can after paying its own staff.
 /// The scheduled transfers come on top, so a department keeps those as spending money.

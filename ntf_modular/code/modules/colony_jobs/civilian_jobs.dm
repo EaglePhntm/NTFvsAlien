@@ -85,6 +85,15 @@
 /mob/living/carbon/human/colony_npc
 	var/leaving = FALSE
 
+/// Makes them somebody of any species that can eat, talk and be operated on.
+/mob/living/carbon/human/colony_npc/proc/randomize_person()
+	for(var/i in 1 to 20)
+		randomize_species_and_appearance()
+		if(!(species.species_flags & ROBOTIC_LIMBS))
+			return
+	set_species("Human")
+	randomize_appearance()
+
 /// Gets up, walks away (from something, if given) and disappears.
 /mob/living/carbon/human/colony_npc/proc/walk_off(line, atom/away_from)
 	leaving = TRUE
@@ -109,7 +118,7 @@
 /mob/living/carbon/human/colony_npc/customer/Initialize(mapload, turf/other_spot)
 	. = ..()
 	SScolony_jobs.customers += src
-	randomize_appearance()
+	randomize_person()
 	faction = FACTION_NEUTRAL
 	equipOutfit(/datum/outfit/job/civindep/civilian)
 	set_request(other_spot)

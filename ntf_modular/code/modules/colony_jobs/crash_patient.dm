@@ -150,7 +150,7 @@
 /mob/living/carbon/human/crash_patient/proc/set_up(datum/crash_landing/new_landing, new_faction)
 	landing = new_landing
 	gives_up_at = world.time + POD_STAY
-	randomize_appearance()
+	randomize_person()
 	var/list/outfits = list(
 		FACTION_NEUTRAL = /datum/outfit/job/civindep/civilian,
 		FACTION_TERRAGOV = /datum/outfit/job/marine/standard,

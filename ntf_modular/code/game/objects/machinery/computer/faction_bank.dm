@@ -32,6 +32,9 @@
 
 	var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
 	dat += "<div class='bank-card'><h3>Department funding</h3>"
+	var/current_tax = faction_sales_tax_rate(faction)
+	dat += "<form action='?src=[text_ref(owner)]' method='get'><input type='hidden' name='src' value='\ref[owner]'><input type='hidden' name='bank_action' value='set_tax'>"
+	dat += "<div class='bank-row'><span class='bank-label'>Sales tax</span><input class='bank-input bank-input-sm' type='text' name='amount' value='[current_tax]'> <input class='bank-btn' type='submit' value='Update'></div></form>"
 	dat += "<div class='bank-row'><span class='bank-label'>[COMMAND_DEPARTMENT] fund</span><span class='bank-balance'>[get_account_balance(command_fund)]c</span></div>"
 	dat += "<table class='bank-table'><tr><th>Department</th><th>Balance</th><th>Send now</th><th>Every cycle</th></tr>"
 	for(var/department in GLOB.department_names)
@@ -185,6 +188,12 @@
 	var/actor = user ? user.real_name : "Faction Bank"
 
 	switch(action)
+		if("set_tax")
+			var/new_tax = clamp(text2num(href_list["amount"]), 0, 1)
+			GLOB.faction_sales_tax[faction] = new_tax
+			to_chat(user, span_info("Sales tax for [faction] set to [new_tax * 100]%."))
+			owner.interact(user)
+			return TRUE
 		if("rotate")
 			var/pin = rotate_account_pin(account, actor)
 			to_chat(user, span_info("[label] PIN changed to [pin]. Existing cards still show the old recorded PIN."))
