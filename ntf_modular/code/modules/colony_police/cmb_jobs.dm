@@ -75,12 +75,14 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		if(colonist_spot && is_ground_level(colonist_spot.z))
 			colonist_spots += colonist_spot
 	for(var/list/spots in list(colonist_spots, GLOB.spawns_by_job[/datum/job/icc_squad/standard], GLOB.spawns_by_job[/datum/job/survivor], GLOB.latejoinsurvivor))
-		if(length(spots))
-			return pick(spots)
+		for(var/i in 1 to min(length(spots) * 2, 50))
+			spot = pick(spots)
+			if(spot && can_police_leave(spot))
+				return spot
 	for(var/z in SSmapping.levels_by_trait(ZTRAIT_GROUND))
 		for(var/i in 1 to 300)
 			spot = locate(rand(1, world.maxx), rand(1, world.maxy), z)
-			if(is_free_job_turf(spot))
+			if(is_free_job_turf(spot) && can_police_leave(spot))
 				return spot
 	return null // Goes to where everyone else arrives.
 
