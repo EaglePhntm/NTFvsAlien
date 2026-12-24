@@ -360,6 +360,7 @@
 #include "code\modules\economy\economy_cycle.dm"
 #include "code\modules\economy\faction_loans.dm"
 #include "code\modules\economy\ntf_atm_extensions.dm"
+#include "code\modules\economy\ntf_ert_purchases.dm"
 #include "code\modules\economy\ntf_funds.dm"
 #include "code\modules\economy\ntf_job_wages.dm"
 #include "code\modules\economy\operational_budget.dm"
