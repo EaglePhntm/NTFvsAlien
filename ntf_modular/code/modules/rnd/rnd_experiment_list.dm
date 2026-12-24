@@ -1,4 +1,4 @@
-// Experiments: things to scan with the research scanner. See /datum/rnd_experiment.
+// Experiments
 
 /datum/rnd_experiment/typed/tools
 	id = "scan_tools"

@@ -1,17 +1,13 @@
-/*
- * R&D data disks, the circuit boards that build the R&D machines, and supply packs for them.
- */
-
 /obj/item/disk/rnd_data
 	name = "R&D data disk"
-	desc = "Holds a copy of a research network's knowledge. Use it in an R&D server's disk slot."
+	desc = "Stores a copy of research data. Insert it into an R&D server."
 	icon_state = "datadisk2"
 	w_class = WEIGHT_CLASS_TINY
 	/// Node id -> TRUE.
 	var/list/stored_nodes = list()
 	/// Design id -> TRUE.
 	var/list/stored_designs = list()
-	/// Hidden tech id -> TRUE, for hidden techs revealed but not researched.
+	/// Hidden tech id -> TRUE, revealed but not researched
 	var/list/stored_revealed = list()
 	var/source_faction
 
@@ -22,7 +18,7 @@
 		return
 	. += span_notice("It holds [length(stored_nodes)] research node\s and [length(stored_designs)] design\s[source_faction ? ", copied from [source_faction]" : ""].")
 
-// Machine boards. The R&D ones used to build decorative props or nothing.
+// Machine boards
 
 /obj/item/circuitboard/machine/protolathe
 	build_path = /obj/machinery/rnd/production/protolathe
@@ -44,7 +40,7 @@
 	name = "Circuit board (R&D Console)"
 	build_path = /obj/machinery/computer/rnd_console
 
-// Supply packs. The machines come unbolted; bolting one down claims it for your faction.
+// Supply packs
 
 /datum/supply_packs/operations/rnd_server
 	name = "R&D server"

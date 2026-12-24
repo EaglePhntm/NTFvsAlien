@@ -1,21 +1,13 @@
-/*
- * R&D console: the hub of a research network.
- *
- * Its screen has a dashboard and pages for the tech tree, known designs, the servers, settings, and
- * every machine linked to it (protolathe, circuit imprinter, exosuit fabricator, destructive
- * analyzer). Those machine pages run the machine from the console, the same as standing at it.
- * Each viewer gets live data only for the machine page they have open.
- */
 /obj/machinery/computer/rnd_console
 	name = "R&D console"
-	desc = "The hub of a research network: research, and control of the machines linked to it."
+	desc = "Used to research new technology and control linked R&D machines."
 	screen_overlay = "rdcomp"
 	circuit = /obj/item/circuitboard/computer/rnd_console
 	interaction_flags = INTERACT_MACHINE_TGUI
-	/// Faction whose techweb this uses. Null until someone uses it.
+	/// Faction whose techweb this uses, null until claimed
 	faction = null
 	var/list/obj/machinery/rnd/linked_machines = list()
-	/// Viewer's REF -> REF of the linked machine whose page they have open.
+	/// Viewer REF -> REF of the machine page they have open
 	var/list/viewing = list()
 
 /obj/machinery/computer/rnd_console/packed
@@ -29,7 +21,7 @@
 
 /obj/machinery/computer/rnd_console/examine(mob/user)
 	. = ..()
-	. += span_notice(faction ? "It belongs to [faction]." : "It doesn't belong to anyone yet. Use it to claim it for your side.")
+	. += span_notice(faction ? "It belongs to [faction]." : "It hasn't been claimed. Use it to claim it for your faction.")
 
 /obj/machinery/computer/rnd_console/wrench_act(mob/living/user, obj/item/I)
 	playsound(loc, 'sound/items/ratchet.ogg', 25, TRUE)
@@ -50,7 +42,7 @@
 /obj/machinery/computer/rnd_console/rnd_host_machines()
 	return linked_machines
 
-/// A linked machine by its REF, or null. Only linked machines can be found.
+/// Finds a linked machine by REF
 /obj/machinery/computer/rnd_console/proc/linked_machine(ref)
 	ref = rnd_param_text(ref)
 	if(!ref)
@@ -101,7 +93,7 @@
 		return
 	return handle_action(action, params, usr)
 
-/// The console's UI actions, apart from the tgui checks (so tests can send them hostile input).
+/// Handles UI actions, split from ui_act for testing
 /obj/machinery/computer/rnd_console/proc/handle_action(action, list/params, mob/user)
 	if(!islist(params))
 		params = list()
@@ -111,9 +103,9 @@
 			if(!web)
 				return TRUE
 			if(rnd_is_rival(user, faction))
-				to_chat(user, span_warning("[src] doesn't take orders from [user.faction]."))
+				to_chat(user, span_warning("[src] belongs to another faction."))
 				return TRUE
-			// Screens use public ids; hidden techs are only known as "unknown_N".
+			// Hidden techs are sent to the UI as "unknown_N"
 			var/id = get_rnd_registry().real_id(rnd_param_text(params["id"]))
 			if(!id)
 				return TRUE
@@ -133,7 +125,6 @@
 		if("unlink")
 			return rnd_unlink_by_ref(src, params["ref"])
 		if("view_machine")
-			// Which machine page this viewer has open; null to close it.
 			var/obj/machinery/rnd/machine = linked_machine(params["ref"])
 			if(machine)
 				viewing[REF(user)] = REF(machine)
@@ -141,7 +132,6 @@
 				viewing -= REF(user)
 			return TRUE
 		if("machine_act")
-			// Runs an action on a linked machine, as if at the machine.
 			var/obj/machinery/rnd/machine = linked_machine(params["ref"])
 			var/machine_action = rnd_param_text(params["op"])
 			if(!machine || !machine_action)

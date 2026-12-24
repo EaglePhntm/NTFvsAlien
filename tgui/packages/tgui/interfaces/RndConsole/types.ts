@@ -1,9 +1,7 @@
-// Shared types and helpers for the R&D screens (RndConsole, RndServer, RndLathe, RndAnalyzer).
-
 export type NodeState = 'researched' | 'available' | 'locked' | 'unknown';
 
 export type TechNode = {
-  /** Public id: the real id, or "unknown_N" for a hidden tech. */
+  /** "unknown_N" for a hidden tech */
   id: string;
   name: string;
   desc: string;
@@ -13,12 +11,12 @@ export type TechNode = {
   unlocks: string[];
   designs: string[];
   experiments: string[];
-  /** Column (horizontal layout) or row (vertical), worked out on the server from the prerequisites. */
+  /** Column */
   depth: number;
-  /** Position inside its column. */
+  /** Position in its column */
   row: number;
   hidden: boolean;
-  /** Its picture: a name from the science icon sheet ("" for an unknown tech). */
+  /** Science sheet icon, empty for an unknown tech */
   icon: string;
 };
 
@@ -29,7 +27,7 @@ export type Design = {
   machines: string[];
   materials: Record<string, number>;
   time: number;
-  /** Its picture in the rnddesigns spritesheet. */
+  /** Icon in the rnddesigns spritesheet */
   icon?: string;
 };
 
@@ -81,21 +79,21 @@ export type RndWebData = {
   known_designs?: string[];
   experiment_progress?: Record<string, number>;
   completed_experiments?: string[];
-  /** Hidden techs this faction has revealed, by public id. */
+  /** Revealed hidden techs by public id */
   revealed?: Record<string, TechNode>;
-  /** Insight toward the hidden techs not revealed yet, by public id. */
+  /** Insight toward unrevealed techs by public id */
   insight?: Record<string, Insight>;
-  /** Designs of revealed hidden techs (kept out of the static data). */
+  /** Designs of revealed hidden techs */
   extra_designs?: Record<string, Design>;
   log?: string[];
   is_rival: boolean;
   machines: LinkedMachine[];
   servers: ServerSummary[];
-  /** Data of the linked machine whose page this viewer has open. */
+  /** The machine page this viewer has open */
   page_machine?: Record<string, any> & { ref: string; kind: MachineKind };
 };
 
-/** Material units in one sheet; must match RND_SHEET_UNITS. */
+/** Must match RND_SHEET_UNITS */
 export const SHEET_UNITS = 100;
 
 /** {metal: 250} -> "2.5 metal". */
@@ -109,7 +107,7 @@ export const formatMaterials = (
     )
     .join(', ');
 
-/** The tree with revealed hidden techs swapped in for their placeholders. */
+/** Replaces placeholders with revealed hidden techs. */
 export const mergeNodes = (
   nodes: TechNode[],
   revealed: Record<string, TechNode> = {},
@@ -131,7 +129,7 @@ export const nodeState = (
     : 'locked';
 };
 
-/** Why a node can't be researched now; empty if it can. The server checks again. */
+/** Reasons a node can't be researched, empty if it can. */
 export const nodeBlockers = (
   node: TechNode,
   state: NodeState,

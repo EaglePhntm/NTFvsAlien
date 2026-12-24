@@ -1,12 +1,9 @@
-/*
- * Cybernetics in the R&D tree (needs the rnd_system patch): two Biotech techs whose designs print
- * cybernetic implanters at the protolathe.
- */
+// Cybernetics research
 
 /datum/rnd_node/cybernetics_1
 	id = "cybernetics_1"
 	name = "Cybernetics I"
-	desc = "Basic augments: replacement optics and knuckle plating."
+	desc = "Replacement optics and knuckle plating."
 	group = "Biotech"
 	cost = 3000
 	prereq_ids = list("biotech_2")
@@ -15,7 +12,7 @@
 /datum/rnd_node/cybernetics_2
 	id = "cybernetics_2"
 	name = "Cybernetics II"
-	desc = "Advanced augments: low-light optics, leg actuators, the pry arm and the trauma response pump."
+	desc = "Low-light optics, leg actuators, the pry arm and the trauma response pump."
 	group = "Biotech"
 	cost = 6000
 	prereq_ids = list("cybernetics_1", "parts_2")

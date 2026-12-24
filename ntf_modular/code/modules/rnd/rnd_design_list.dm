@@ -1,7 +1,4 @@
-/*
- * Designs. Costs are in material units: RND_SHEET_UNITS (100) is one sheet.
- * Mech parts name their types as text and are optional, so this still builds without modular mechs.
- */
+// Designs. Costs are in units, 100 per sheet. Mech parts are optional so this compiles without modular mechs.
 
 // --- Stock parts ---
 

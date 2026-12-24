@@ -1,15 +1,7 @@
-/*
- * What items are worth to the destructive analyzer.
- *
- * Deconstructing an item gives its points the first time a faction deconstructs that kind of item.
- * Artifacts also give insight toward the hidden techs every time; which artifact kinds reveal which
- * hidden tech is rolled each round (see /datum/rnd_node/var/possible_sources).
- *
- * Entries match subtypes too; the most specific entry wins. Text paths are allowed for types that
- * may not exist in every codebase. Add new loot (intel, xenoarchaeology finds...) here.
- */
+// Destructive analyzer values. Points are given once per item type, insight every time.
+// Entries include subtypes, the closest parent wins. Types that might not exist can be text.
 
-/// Artifact kinds, and the name players see for them.
+/// Artifact kind -> display name
 GLOBAL_LIST_INIT(rnd_artifact_kinds, list(
 	RND_ARTIFACT_INTEL = "intel",
 	RND_ARTIFACT_EXCAVATION = "excavation finds",
@@ -17,14 +9,14 @@ GLOBAL_LIST_INIT(rnd_artifact_kinds, list(
 	RND_ARTIFACT_SALVAGE = "advanced salvage",
 ))
 
-/// type -> list(points, artifact kind or null, insight). Built by rnd_item_value_table().
+/// type -> list(points, artifact kind, insight)
 GLOBAL_LIST_EMPTY(rnd_item_values)
 
 /proc/rnd_item_value_table()
 	if(length(GLOB.rnd_item_values))
 		return GLOB.rnd_item_values
 	var/list/entries = list(
-		// Artifacts: map loot, intel and alien remains. Insight reveals hidden techs.
+		// Artifacts
 		/obj/item/disk/intel_disk = list(300, RND_ARTIFACT_INTEL, 3),
 		/obj/item/disk/data = list(60, RND_ARTIFACT_INTEL, 1),
 		/obj/item/research_resource/money = list(100, RND_ARTIFACT_EXCAVATION, 1),
@@ -40,7 +32,7 @@ GLOBAL_LIST_EMPTY(rnd_item_values)
 		/obj/item/circuitboard/aicore = list(300, RND_ARTIFACT_SALVAGE, 2),
 		/obj/item/armored_weapon = list(300, RND_ARTIFACT_SALVAGE, 2),
 		/obj/item/mecha_parts/mecha_equipment/melee_core = list(200, RND_ARTIFACT_SALVAGE, 1),
-		// Ordinary equipment: points the first time each kind is taken apart.
+		// Equipment
 		/obj/item/weapon/gun = list(100, null, 0),
 		/obj/item/weapon/gun/energy = list(200, null, 0),
 		/obj/item/stock_parts = list(30, null, 0),
@@ -77,7 +69,7 @@ GLOBAL_LIST_EMPTY(rnd_item_values)
 			GLOB.rnd_item_values[path] = entries[key]
 	return GLOB.rnd_item_values
 
-/// list(points, artifact kind or null, insight) for an item, from its most specific entry; null if it has no value.
+/// list(points, artifact kind, insight) for an item, null if it's worthless
 /proc/rnd_item_value(atom/movable/item)
 	var/list/table = rnd_item_value_table()
 	for(var/type = item.type; type; type = type2parent(type))

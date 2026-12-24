@@ -8,7 +8,6 @@ const TITLES: Record<string, string> = {
   'exosuit fabricator': 'Exosuit Fabricator',
 };
 
-/** A lathe's own window: Eris's construction screen plus the link to its console or server. */
 export const RndLathe = () => {
   const { act, data } = useBackend<LatheData>();
   const title =

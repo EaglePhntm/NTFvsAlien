@@ -1,10 +1,4 @@
-/*
- * Shared R&D machine code: factions, bolting down, and linking lathes to a console or server.
- *
- * Every R&D machine belongs to a faction, whose techweb it uses. A machine that belongs to no
- * faction yet (one from a supply crate or a machine frame) joins the faction of the first person
- * who bolts it down or uses it. Mappers can set `faction` directly.
- */
+// Base R&D machine: factions, bolting and linking. Unclaimed machines join the faction of whoever first bolts or uses them.
 
 /obj/machinery/rnd
 	icon = 'icons/obj/machines/research.dmi'
@@ -15,13 +9,13 @@
 	active_power_usage = 500
 	interaction_flags = INTERACT_MACHINE_TGUI
 	resistance_flags = XENO_DAMAGEABLE
-	/// Faction whose techweb this uses (the atom's own faction var). Null until claimed.
+	/// Faction whose techweb this uses, null until claimed
 	faction = null
-	/// Whether it can be linked to a console or server (lathes, the destructive analyzer).
+	/// Whether it can link to a console or server
 	var/linkable = FALSE
 	/// The console or server it's linked to.
 	var/obj/machinery/linked_host
-	/// Short name of what kind of machine it is, for the console's pages.
+	/// Machine kind used by the UI
 	var/rnd_kind
 
 /obj/machinery/rnd/Destroy()
@@ -30,7 +24,7 @@
 
 /obj/machinery/rnd/examine(mob/user)
 	. = ..()
-	. += span_notice(faction ? "It belongs to [faction]." : "It doesn't belong to anyone yet. Bolt it down or use it to claim it for your side.")
+	. += span_notice(faction ? "It belongs to [faction]." : "It hasn't been claimed. Bolt it down or use it to claim it for your faction.")
 	if(!anchored)
 		. += span_notice("It isn't bolted down.")
 
@@ -61,7 +55,7 @@
 	claim(user)
 	return ..()
 
-/// TRUE if the user belongs to another real faction than the machine (one with its own supply budget).
+/// TRUE if the user is from a different faction with its own supply points
 /proc/rnd_is_rival(mob/user, faction)
 	if(!user || !faction || isobserver(user) || !user.faction)
 		return FALSE
@@ -69,30 +63,27 @@
 		return FALSE
 	return (user.faction in SSpoints.supply_points)
 
-// --- Player input. UI payloads are JSON from the client: any value can be a number, list or null. ---
+// --- UI input, these can be any type ---
 
-/// A text id from the UI, or null if it isn't short text.
+/// Returns the value if it's text of 64 characters or less, else null
 /proc/rnd_param_text(value)
 	if(!istext(value) || !length(value) || length(value) > 64)
 		return null
 	return value
 
-/// A whole number (rounded down) from the UI within [low, high]. Junk text, lists and null give `default`; infinities clamp.
+/// Returns the value as a whole number clamped to [low, high], or `default` if it isn't a number
 /proc/rnd_param_number(value, low, high, default)
 	if(istext(value))
 		value = text2num(value)
-	if(!isnum(value) || value != value) // value != value is only true for NaN, as a backstop
+	if(!isnum(value) || value != value) // NaN check
 		return default
 	return clamp(round(value), low, high)
 
-/**
- * A name as plain text, for the UI. Names players typed (labels) are stored HTML-encoded, and the UI escapes
- * text itself, so they'd show as "Bob&#39;s". Encode it again before putting it in chat.
- */
+/// Decodes a name for tgui, which does its own escaping. Encode it again before sending it to chat.
 /proc/rnd_plain_text(text)
 	return istext(text) ? strip_improper(html_decode(text)) : null
 
-// --- Linking: consoles and servers are "hosts"; lathes link to one host within sight. ---
+// --- Hosts (consoles and servers) ---
 
 /// TRUE for machines lathes can link to.
 /obj/machinery/proc/is_rnd_host()
@@ -106,7 +97,7 @@
 /obj/machinery/proc/rnd_host_machines()
 	return null
 
-/// TRUE if `lathe` can reach `host`: same z-level, in range, and a clear line of sight.
+/// TRUE if the lathe is in range and sight of the host
 /proc/rnd_in_link_range(obj/machinery/host, obj/machinery/lathe)
 	var/turf/host_turf = get_turf(host)
 	var/turf/lathe_turf = get_turf(lathe)
@@ -116,12 +107,11 @@
 		return FALSE
 	return line_of_sight(host_turf, lathe_turf, RND_LINK_RANGE, TRUE)
 
-/// The faction a host's lathes have to belong to. Null for an unclaimed host.
 /proc/rnd_host_faction(obj/machinery/host)
 	var/datum/rnd_techweb/web = host?.rnd_host_techweb()
 	return web?.faction
 
-/// Links every free linkable machine of the host's faction (or unclaimed) in range and sight. Returns how many were linked.
+/// Links all unlinked friendly or unclaimed machines in range. Returns how many were linked.
 /proc/rnd_link_nearby(obj/machinery/host)
 	. = 0
 	var/host_faction = rnd_host_faction(host)
@@ -131,9 +121,9 @@
 		if(!machine.linkable || machine.linked_host == host)
 			continue
 		if(machine.faction && machine.faction != host_faction)
-			continue // Another faction's machine.
+			continue
 		if(machine.linked_host && !machine.link_problem())
-			continue // Already linked to another host that works.
+			continue // Has a working link
 		if(!rnd_in_link_range(host, machine))
 			continue
 		if(!machine.faction)
@@ -141,13 +131,13 @@
 		machine.link_to(host)
 		.++
 
-/// Summary entries for a host's linked machines.
+/// UI data for a host's linked machines
 /proc/rnd_machine_ui_list(obj/machinery/host)
 	. = list()
 	for(var/obj/machinery/rnd/machine AS in host.rnd_host_machines())
 		. += list(machine.link_summary())
 
-/// Handles a host UI's "unlink" action. Only machines linked to this host can be found.
+/// Unlinks one of the host's machines by REF
 /proc/rnd_unlink_by_ref(obj/machinery/host, ref)
 	ref = rnd_param_text(ref)
 	if(!ref)
@@ -183,7 +173,7 @@
 	SIGNAL_HANDLER
 	unlink()
 
-/// Links to the closest host in range and sight. TRUE if it found one.
+/// Links to the closest host. TRUE if it found one.
 /obj/machinery/rnd/proc/link_nearest()
 	var/obj/machinery/best
 	var/best_dist = INFINITY
@@ -205,7 +195,7 @@
 	link_to(best)
 	return TRUE
 
-/// What's wrong with its link, as text (a lathe can't print, the console can't reach it). Null if nothing.
+/// Why the link doesn't work, null if it does
 /obj/machinery/rnd/proc/link_problem()
 	if(!linked_host || QDELETED(linked_host))
 		return "Not linked to a console or server."
@@ -215,7 +205,7 @@
 		return "[linked_host] is out of range or out of sight."
 	var/datum/rnd_techweb/web = linked_host.rnd_host_techweb()
 	if(!web)
-		return "[linked_host] doesn't belong to anyone."
+		return "[linked_host] hasn't been claimed."
 	if(faction && web.faction != faction)
 		return "[linked_host] belongs to another faction."
 	if(!web.is_online())
@@ -226,7 +216,7 @@
 	RETURN_TYPE(/datum/rnd_techweb)
 	return linked_host?.rnd_host_techweb()
 
-/// A line about this machine for the console's dashboard and machine list.
+/// UI data for the machine list
 /obj/machinery/rnd/proc/link_summary()
 	return list(
 		"name" = rnd_plain_text(name),
@@ -236,10 +226,10 @@
 		"status" = status_text(),
 	)
 
-/// Its UI actions, apart from the tgui checks. The console's machine pages send them here too.
+/// Handles UI actions, also called by the console
 /obj/machinery/rnd/proc/handle_action(action, list/params, mob/user)
 	return FALSE
 
-/// One or two words on what it's doing, for summaries.
+/// Short status for the machine list
 /obj/machinery/rnd/proc/status_text()
 	return is_operational() ? "ready" : "no power"

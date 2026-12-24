@@ -1,11 +1,4 @@
-/*
- * Lathes: the protolathe, circuit imprinter and exosuit fabricator.
- *
- * A lathe prints the designs its host knows (a console or server it's linked to, within
- * RND_LINK_RANGE tiles and in clear sight), from sheets of material put into it. It stops printing if
- * the link breaks: the host is moved out of sight, destroyed or loses power, or its faction has no
- * running server.
- */
+// Protolathe, circuit imprinter and exosuit fabricator. These print designs from a linked console or server.
 
 /// Sheet type for each material.
 GLOBAL_LIST_INIT(rnd_material_sheets, list(
@@ -20,7 +13,7 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 	RND_MAT_DIAMOND = /obj/item/stack/sheet/mineral/diamond,
 ))
 
-/// The material a sheet counts as, or null. Reinforced and phoron glass don't count as glass.
+/// The material a sheet counts as. Reinforced and phoron glass aren't accepted.
 /proc/rnd_material_for_sheet(obj/item/stack/sheet/sheet)
 	if(istype(sheet, /obj/item/stack/sheet/glass/reinforced) || istype(sheet, /obj/item/stack/sheet/glass/phoronglass) || istype(sheet, /obj/item/stack/sheet/glass/phoronrglass))
 		return null
@@ -36,11 +29,11 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 	var/build_type = RND_BUILD_PROTOLATHE
 	/// Material -> units stored.
 	var/list/materials = list()
-	/// Most material units it holds, all materials together.
+	/// Max units stored across all materials
 	var/max_storage = 100 * RND_SHEET_UNITS
-	/// Material cost multiplier (lower with better manipulators).
+	/// Material cost multiplier
 	var/cost_coeff = 1
-	/// Print time multiplier (lower with better micro-lasers).
+	/// Print time multiplier
 	var/time_coeff = 1
 	/// Design ids waiting to print.
 	var/list/queue = list()
@@ -157,7 +150,7 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 
 // --- Printing ---
 
-/// Material -> units this lathe needs for one of a design.
+/// Material -> units needed for one of a design
 /obj/machinery/rnd/production/proc/design_cost(datum/rnd_design/design)
 	. = list()
 	for(var/material in design.materials)
@@ -170,7 +163,6 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 			return FALSE
 	return TRUE
 
-/// TRUE if this lathe can print the design for its linked web.
 /obj/machinery/rnd/production/proc/can_print(datum/rnd_design/design)
 	if(!design || !(design.build_type & build_type))
 		return FALSE
@@ -179,7 +171,7 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 		return FALSE
 	return !!web.designs[design.id]
 
-/// Queues `count` of a design. Returns text saying why it couldn't, or null.
+/// Queues `count` of a design. Returns an error message, or null.
 /obj/machinery/rnd/production/proc/enqueue(design_id, count = 1)
 	design_id = rnd_param_text(design_id)
 	if(!design_id)
@@ -305,7 +297,7 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 		return
 	return handle_action(action, params, usr)
 
-/// The lathe's UI actions, apart from the tgui checks (so tests can send them hostile input).
+/// Handles UI actions, split from ui_act for testing
 /obj/machinery/rnd/production/handle_action(action, list/params, mob/user)
 	if(!islist(params))
 		params = list()
@@ -364,7 +356,7 @@ GLOBAL_LIST_INIT(rnd_material_sheets, list(
 	desc = "Prints exosuit parts from researched designs."
 	icon = 'icons/obj/robotics.dmi'
 	icon_state = "fab-idle"
-	// "fab-active" is only the moving top of the machine, so it goes on as an overlay.
+	// "fab-active" is just the moving top, so it's an overlay
 	busy_icon_state = null
 	build_type = RND_BUILD_MECHFAB
 	max_storage = 200 * RND_SHEET_UNITS

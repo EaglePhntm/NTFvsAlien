@@ -1,27 +1,18 @@
-/*
- * Destructive analyzer: studies things for the research network.
- *
- * - Put an item in (hit the machine with it, or drag it on). Then either:
- *   - Scan it: it counts toward experiments, gives discovery points the first time its kind is
- *     seen, and stays intact.
- *   - Deconstruct it: it's destroyed, for its research value (points the first time its kind is
- *     taken apart; see rnd_item_values.dm) and, for artifacts, insight toward hidden techs.
- * - People and bodies are only ever scanned: hit the machine with a grab, or drag them onto it.
- *
- * (The type keeps its old path so maps and the circuit board still point at it.)
- */
+// Destructive analyzer. Scanning keeps the item, deconstructing destroys it for points and insight. Mobs can only be scanned.
+// Still called scanner so existing maps and boards work.
+
 /obj/machinery/rnd/scanner
 	name = "destructive analyzer"
-	desc = "Scans things for the research network, or takes items apart for their secrets."
+	desc = "Scans items for research data, or destroys them to learn more."
 	icon_state = "d_analyzer"
 	circuit = /obj/item/circuitboard/machine/destructive_analyzer
 	linkable = TRUE
 	rnd_kind = "analyzer"
 	var/busy = FALSE
 	var/scan_time = 3 SECONDS
-	/// The item inside, waiting to be scanned or deconstructed.
+	/// Item inside
 	var/obj/item/loaded
-	/// What the last scan or deconstruction found, as text.
+	/// Results of the last scan or deconstruction
 	var/list/last_results = list()
 	var/last_target_name
 
@@ -85,7 +76,7 @@
 	else if(isitem(dropping) && !dropping.anchored)
 		load_item(dropping, user)
 
-/// Why it can't work right now, as text. Null if it can.
+/// Why it can't work right now, null if it can
 /obj/machinery/rnd/scanner/proc/work_problem()
 	if(!anchored)
 		return "Not bolted down."
@@ -126,7 +117,7 @@
 	if(user && Adjacent(user))
 		user.put_in_hands(item)
 
-/// Scans a person or body. They're never harmed; they must stay put for the scan.
+/// Scans a mob without harming it
 /obj/machinery/rnd/scanner/proc/scan_mob(mob/living/target, mob/user)
 	claim(user)
 	var/problem = work_problem()
@@ -146,14 +137,14 @@
 	scan(target, user)
 	return TRUE
 
-/// Starts scanning or deconstructing the loaded item. TRUE if it started.
+/// Starts scanning or deconstructing the loaded item
 /obj/machinery/rnd/scanner/proc/start_work(destroy, mob/user)
 	var/problem = work_problem()
 	if(problem || !loaded)
 		if(user)
 			balloon_alert(user, problem || "nothing loaded")
 		return FALSE
-	// The UI greys the button out, but a client can send the action anyway: don't destroy worthless items for it.
+	// Clients can still send this with the button disabled
 	if(destroy && !rnd_item_value(loaded))
 		if(user)
 			balloon_alert(user, "no research value")
@@ -175,14 +166,14 @@
 	else
 		scan(item, user)
 
-/// The last results as HTML, one per line. They can hold names players typed.
+/// Last results, encoded for chat
 /obj/machinery/rnd/scanner/proc/results_for_chat()
 	var/list/lines = list()
 	for(var/line in last_results)
 		lines += html_encode(line)
 	return jointext(lines, "<br>")
 
-/// Scans something now, with no delay. Returns the results.
+/// Scans something instantly
 /obj/machinery/rnd/scanner/proc/scan(atom/target, mob/user)
 	var/datum/rnd_techweb/web = get_techweb()
 	if(!web)
@@ -195,7 +186,7 @@
 	SStgui.update_uis(src)
 	return last_results
 
-/// Takes the loaded item apart now, with no delay. Returns the results.
+/// Deconstructs the loaded item instantly
 /obj/machinery/rnd/scanner/proc/deconstruct_loaded(mob/user)
 	var/datum/rnd_techweb/web = get_techweb()
 	if(!web || !loaded)
@@ -269,7 +260,7 @@
 		return
 	return handle_action(action, params, usr)
 
-/// The analyzer's UI actions, apart from the tgui checks.
+/// Handles UI actions, split from ui_act for testing
 /obj/machinery/rnd/scanner/handle_action(action, list/params, mob/user)
 	switch(action)
 		if("scan")

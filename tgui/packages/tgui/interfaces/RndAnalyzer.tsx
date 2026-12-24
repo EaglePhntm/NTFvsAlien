@@ -7,7 +7,6 @@ import {
 import { NanoWindow } from './RndConsole/nano';
 import { Experiment } from './RndConsole/types';
 
-/** The destructive analyzer's own window: Eris's analyzer box and the experiments. */
 export const RndAnalyzer = () => {
   const { act, data } = useBackend<
     AnalyzerData & { experiments: Record<string, Experiment> }
@@ -17,7 +16,7 @@ export const RndAnalyzer = () => {
       <AnalyzerBox data={data} act={act} />
       {!data.item && (
         <div className="item unimportant">
-          Insert an item at the machine. Bodies: drag them on, or use a grab.
+          Insert an item to begin. Bodies can be dragged onto the machine.
         </div>
       )}
       <h3>Experiments</h3>

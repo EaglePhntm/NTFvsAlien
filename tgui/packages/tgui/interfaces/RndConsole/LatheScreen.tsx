@@ -35,16 +35,12 @@ type Act = (action: string, params?: Record<string, unknown>) => void;
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
 
-/**
- * Eris's protolathe / circuit imprinter screen: a design list on the left (search, categories,
- * picture, name, x3/x5, cost, description), material storage and the queue on the right.
- * Used by the R&D console (through its link) and by the lathe's own window.
- */
+/** Used by both the R&D console and the lathe's own window. */
 export const LatheScreen = (props: {
   data: LatheData;
   act: Act;
   title: string;
-  /** Show the x3 and x5 links (Eris shows them on the protolathe only). */
+  /** Show the x3 and x5 buttons */
   multiples?: boolean;
 }) => {
   const { data, act, title, multiples } = props;
@@ -122,8 +118,8 @@ export const LatheScreen = (props: {
                             <tr>
                               <td>
                                 {data.available.length
-                                  ? 'Nothing matches.'
-                                  : 'No designs known. Research unlocks them.'}
+                                  ? 'No matches.'
+                                  : 'No designs researched.'}
                               </td>
                             </tr>
                           )}
@@ -264,7 +260,6 @@ export const LatheScreen = (props: {
   );
 };
 
-/** The "<Machine> Menu:" title and Eris's Search link (here it opens a text box). */
 const MenuHeader = (props: {
   title: string;
   search: string;
@@ -316,7 +311,6 @@ const MenuHeader = (props: {
   );
 };
 
-/** One design: picture, name (x1, and x3/x5 when there's enough), cost, and its description. */
 const DesignRow = (props: {
   entry: Entry;
   count: number;

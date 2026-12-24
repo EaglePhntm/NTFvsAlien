@@ -6,12 +6,9 @@ import { classes } from 'tgui-core/react';
 import { Window } from '../../layouts';
 import { ERIS_IMAGES } from './eris_images';
 
-/**
- * CEV Eris's NanoUI pieces (helper.link, helper.displayBar and the window around them), for the
- * R&D screens. Styling only: see eris.scss.
- */
+// NanoUI components from CEV Eris, styled in eris.scss
 
-/** helper.link: a boxy button. `status` "selected" or "disabled"; disabled ones don't click. */
+/** helper.link */
 export const NanoLink = (props: {
   icon?: string;
   status?: 'selected' | 'disabled' | null;
@@ -42,10 +39,7 @@ export const NanoLink = (props: {
   );
 };
 
-/**
- * Game text with <b>, <i> or <br> in it (item descriptions). Only those become elements; anything else,
- * other tags included, shows as text, so nothing in it can inject HTML.
- */
+/** Renders <b>, <i> and <br> in item descriptions. Other tags are shown as text. */
 export const FormattedText = (props: { text?: string | null }) => {
   let bold = false;
   let italic = false;
@@ -77,7 +71,7 @@ export const FormattedText = (props: { text?: string | null }) => {
   );
 };
 
-/** helper.displayBar: a bar from `min` to `max`, with `text` on the right. */
+/** helper.displayBar */
 export const DisplayBar = (props: {
   value: number;
   min?: number;
@@ -100,12 +94,10 @@ export const DisplayBar = (props: {
   );
 };
 
-/** Eris's images, as the CSS variables eris.scss reads. */
 const IMAGE_VARIABLES = `.theme-eris { ${Object.keys(ERIS_IMAGES)
   .map((name) => `${name}: ${ERIS_IMAGES[name]};`)
   .join(' ')} }`;
 
-/** A NanoUI window: Eris's header bar, background and type. */
 export const NanoWindow = (props: {
   title: string;
   width: number;
@@ -125,7 +117,6 @@ export const NanoWindow = (props: {
   </Window>
 );
 
-/** helper.link("Back", 'arrowreturn-1-w', ..., 'fixedLeft'), on its own row. */
 export const BackLink = (props: {
   onClick: () => void;
   children?: ReactNode;

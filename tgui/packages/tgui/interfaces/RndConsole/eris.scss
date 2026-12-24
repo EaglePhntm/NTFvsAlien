@@ -1,8 +1,6 @@
-// The look of CEV Eris's NanoUI (nano/css/shared.css, layout_default.css, icons.css and its images),
-// ported for the R&D screens. Only the styling: every class here lives under .theme-eris or .NanoUI.
+// NanoUI styles ported from CEV Eris (nano/css: shared.css, layout_default.css, icons.css)
 // CEV Eris: https://github.com/discordia-space/CEV-Eris (AGPL-3.0 code; images under its own terms).
-// The images come in as CSS variables set by NanoWindow (eris_images.ts): loose image files never reach
-// players, and data URIs written here would be copied into the JS bundle as well.
+// Images are CSS variables set by NanoWindow, see eris_images.ts
 
 .theme-eris {
   --color-text: #ffffff;
@@ -10,7 +8,6 @@
   --titlebar-text: #e9c183;
   --font-family: Verdana, Geneva, sans-serif;
 
-  // One background behind the whole window, title included, as on NanoUI's <body>.
   .Window {
     background: #272727 var(--eris-background) 50% 0 repeat-x;
   }
@@ -19,7 +16,6 @@
     background: none;
   }
 
-  // NanoUI's title is bare text on that background: no bar, line or shadow.
   .TitleBar {
     background: var(--eris-title-fluff) no-repeat right 57px center;
     border-bottom: 0;
@@ -32,7 +28,7 @@
     color: #e9c183;
   }
 
-  // NanoUI's 24px status eye instead of the Font Awesome one.
+  // NanoUI status eye
   .TitleBar__statusIcon {
     width: 24px !important;
     min-width: 24px !important;
@@ -51,8 +47,7 @@
   }
 }
 
-// NanoUI's sizes leave out padding and borders. tgui's reset makes everything border-box, which cuts
-// the bottom off every link.
+// NanoUI sizes are content-box, tgui defaults to border-box
 .NanoUI,
 .NanoUI * {
   box-sizing: content-box;
@@ -374,7 +369,7 @@
     pointer-events: none;
   }
 
-  // Item pictures from the design spritesheet, shown at 24px like Eris's.
+  // 32px sprites scaled to 24px
   .designIcon {
     width: 24px;
     height: 24px;
@@ -386,7 +381,6 @@
     }
   }
 
-  // One material's cost: wraps between materials, never inside one.
   .designCost {
     display: inline-block;
     margin-left: 6px;
