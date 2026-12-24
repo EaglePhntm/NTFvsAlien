@@ -106,7 +106,6 @@
 		coffeepot = I
 		if(old_pot)
 			user.put_in_hands(old_pot)
-		coffeepot = I
 		balloon_alert(user, "pot inserted")
 		update_appearance(UPDATE_OVERLAYS)
 		return TRUE
