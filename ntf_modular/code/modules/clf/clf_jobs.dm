@@ -43,6 +43,7 @@
 	hud.add_hud_to(member)
 	if(!M.mind)
 		return
+	M.mind.store_memory("<b>Sleeper agents</b> among the colonists wake up when they hear the words \"[get_clf_code_phrase()]\", near them or over the radio.")
 	var/obj/structure/closet/crate/clf_cache/cache = get_clf_cache()
 	if(cache)
 		M.mind.store_memory("<b>The cell's weapons cache</b> is hidden in [get_area_name(cache, TRUE)]. Your scrap of map points the way.")
