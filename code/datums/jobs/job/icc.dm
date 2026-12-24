@@ -13,10 +13,8 @@
 	. += {"You are part of the colonial militia that formed shortly after Xenomorph invasion,
 after ransacking the armories of the colonies owned by NTC, you took arms to fight against the Xenomorph assault.
 Though soon they turned less lethal, danger still persists, especially those that are alone, namely survivors. Which is your job to protect now.
-You are all colonists hired by Ninetails, Novamed, TRANSCo and Archercorp, depending on your initial assignments. That's why you are here in this cursed planet to begin with.
-For that CM is closer to NTC and the corps than the rest, they gave your families or just you hope and funds to live comfortably back in earth and you a possibiity of a new begginning until it is all taken away. \
-CM believes the other factions to be vultures on top of a stillborn colonization. Corporate Council decided to appoint Colonial Milita as the governing force over the colonies, although while still serving under them."}
-
+You are all colonists once hired by Ninetails, Novamed, TRANSCo and Archercorp, depending on your initial assignments. That's why you are here in this cursed planet to begin with.
+Your local Militia, now de-facto colony government is sided with <b>[SSmapping.configs[GROUND_MAP].map_owner] ([SSmapping.configs[GROUND_MAP].map_owner_short])</b>, they gave your families or just your family hope and funds to live comfortably back at home even if there is no future here anymore."}
 
 //ICC Standard
 /datum/job/icc/standard
@@ -421,9 +419,9 @@ CM believes the other factions to be vultures on top of a stillborn colonization
 /datum/job/icc/commander/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"As the Commander of the colonial militia you are held by higher standard and are expected to act competently. you report to CM High command and corporate management when necessary.
+	. += {"As the Commander of the local colonial militia supporting <b>[SSmapping.configs[GROUND_MAP].map_owner] ([SSmapping.configs[GROUND_MAP].map_owner_short])</b> you are held by higher standard and are expected to act competently. you report to your conscience when necessary.
 Your primary task is the safety of colonial militia base and then the colony you are assigned to oversee, ensuring the survival and success of the colony.
-Your first order of business should be briefing the marines on the mission they are about to undertake.
+Your first order of business should be meeting your men, assigning any department heads to business.
 If you require any help, use <b>Mentorhelp</b> to ask mentors about what you're supposed to do.
 Godspeed, Commander! And remember, you are not above the law."}
 
@@ -500,7 +498,7 @@ Godspeed, Commander! And remember, you are not above the law."}
 /datum/job/icc/fieldcommander/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"You are charged with overseeing the security on the assigned colony, and are the highest-ranked deployed militia.
+	. += {"You are charged with overseeing the security on this <b>[SSmapping.configs[GROUND_MAP].map_owner] ([SSmapping.configs[GROUND_MAP].map_owner_short])</b> colony, and are the highest-ranked deployed militia.
 Your duties are to ensure soldiers hold when ordered, and push when they are cowering behind barricades.
 Do not ask your men to do anything you would not do side by side with them.
 Make the CM proud!"}

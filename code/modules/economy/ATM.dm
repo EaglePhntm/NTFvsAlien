@@ -150,12 +150,12 @@ log transactions
 					dat += "<div class='bank-card'><h3>Transaction logs</h3>"
 					dat += "<table class='bank-table'><tr><th>Date</th><th>Time</th><th>Target</th><th>Purpose</th><th>Value</th><th>Terminal</th></tr>"
 					for(var/datum/transaction/T in authenticated_account.transaction_log)
-						dat += "<tr><td>[T.date]</td><td>[T.time]</td><td>[T.target_name]</td><td>[T.purpose]</td><td>$[T.amount]</td><td>[T.source_terminal]</td></tr>"
+						dat += "<tr><td>[T.date]</td><td>[T.time]</td><td>[T.target_name]</td><td>[T.purpose]</td><td>[T.amount]c</td><td>[T.source_terminal]</td></tr>"
 					dat += "</table>"
 					dat += "<div class='bank-row'><a class='bank-btn' href='byond://?src=[text_ref(src)];choice=print_transaction'>Print logs</a></div></div>"
 				if(TRANSFER_FUNDS)
 					dat += "<div class='bank-card'><h3>Transfer funds</h3>"
-					dat += "<div class='bank-row'><span class='bank-label'>Account balance</span><span class='bank-balance'>$[round(authenticated_account.money, 0.01)]</span></div>"
+					dat += "<div class='bank-row'><span class='bank-label'>Account balance</span><span class='bank-balance'>[round(authenticated_account.money, 0.01)]c</span></div>"
 					dat += "<form name='transfer' action='?src=[text_ref(src)]' method='get'>"
 					dat += "<input type='hidden' name='src' value='\ref[src]'><input type='hidden' name='choice' value='transfer'>"
 					dat += "<div class='bank-row'><span class='bank-label'>Target account</span><input class='bank-input' type='text' name='target_acc_number' value='' placeholder='Account number'></div>"
@@ -170,7 +170,7 @@ log transactions
 				else
 					dat += "<div class='bank-card'><h3>Account overview</h3>"
 					dat += "<div class='bank-row'><span class='bank-label'>Account holder</span><span class='bank-accent'>[authenticated_account.owner_name]</span></div>"
-					dat += "<div class='bank-row'><span class='bank-label'>Balance</span><span class='bank-balance'>$[round(authenticated_account.money, 0.01)]</span></div></div>"
+					dat += "<div class='bank-row'><span class='bank-label'>Balance</span><span class='bank-balance'>[round(authenticated_account.money, 0.01)]c</span></div></div>"
 					dat += "<div class='bank-card'><h3>Withdraw funds</h3>"
 					dat += "<form name='withdrawal' action='?src=[text_ref(src)]' method='get'>"
 					dat += "<input type='hidden' name='src' value='\ref[src]'>"
@@ -347,7 +347,7 @@ log transactions
 					R.info = "<b>NT Automated Teller Account Statement</b><br><br>"
 					R.info += "<i>Account holder:</i> [authenticated_account.owner_name]<br>"
 					R.info += "<i>Account number:</i> [authenticated_account.account_number]<br>"
-					R.info += "<i>Balance:</i> $[authenticated_account.money]<br>"
+					R.info += "<i>Balance:</i> [authenticated_account.money]c<br>"
 					R.info += "<i>Date and time:</i> [worldtime2text()], [GLOB.current_date_string]<br><br>"
 					R.info += "<i>Service terminal ID:</i> [machine_id]<br>"
 
@@ -388,7 +388,7 @@ log transactions
 						R.info += "<td>[T.time]</td>"
 						R.info += "<td>[T.target_name]</td>"
 						R.info += "<td>[T.purpose]</td>"
-						R.info += "<td>$[T.amount]</td>"
+						R.info += "<td>[T.amount]c</td>"
 						R.info += "<td>[T.source_terminal]</td>"
 						R.info += "</tr>"
 					R.info += "</table>"

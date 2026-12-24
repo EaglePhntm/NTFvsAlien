@@ -223,6 +223,7 @@
 
 	minimap_icon = "cl"
 
+
 /datum/job/terragov/civilian/liaison_archercorp/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()
 	if(!ishuman(new_mob))

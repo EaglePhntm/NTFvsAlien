@@ -35,7 +35,7 @@
 		if(!personal)
 			to_chat(tgui_ui.user, span_warning("No personal account found on your ID."))
 			return TRUE
-		var/amount = tgui_input_number(H, "How much should be moved from your account to the requisitions fund? You have $[get_account_balance(personal)].", "Requisitions Deposit", 0, max(0, floor(personal.money)), 0)
+		var/amount = tgui_input_number(H, "How much should be moved from your account to the requisitions fund? You have [get_account_balance(personal)]c.", "Requisitions Deposit", 0, max(0, floor(personal.money)), 0)
 		if(!amount || !source.can_interact(H))
 			return TRUE
 		if(amount <= 0 || personal.money < amount)
@@ -45,7 +45,7 @@
 		if(!req_fund || !transfer_between_accounts(personal, req_fund, amount, "ASRS deposit by [H.real_name]", "ASRS"))
 			to_chat(tgui_ui.user, span_warning("Deposit failed."))
 			return TRUE
-		to_chat(tgui_ui.user, span_info("Deposited $[amount] into [faction] requisitions funds."))
+		to_chat(tgui_ui.user, span_info("Deposited [amount]c into [faction] requisitions funds."))
 		return TRUE
 
 	if(action == "withdraw_funds")
@@ -55,7 +55,7 @@
 		if(!can_use_requisitions_budget(H))
 			to_chat(tgui_ui.user, span_warning("Your ID lacks requisitions/command access for withdrawals."))
 			return TRUE
-		var/amount = tgui_input_number(H, "How much should be moved from the requisitions fund to your account? It holds $[get_requisitions_budget(faction)].", "Requisitions Withdrawal", 0, max(0, floor(get_requisitions_budget(faction))), 0)
+		var/amount = tgui_input_number(H, "How much should be moved from the requisitions fund to your account? It holds [get_requisitions_budget(faction)]c.", "Requisitions Withdrawal", 0, max(0, floor(get_requisitions_budget(faction))), 0)
 		if(!amount || !source.can_interact(H))
 			return TRUE
 		if(amount <= 0)
@@ -65,7 +65,7 @@
 		if(!req_fund || !transfer_between_accounts(req_fund, personal, amount, "ASRS withdrawal by [H.real_name]", "ASRS"))
 			to_chat(tgui_ui.user, span_warning("Withdrawal failed. Check requisitions balance."))
 			return TRUE
-		to_chat(tgui_ui.user, span_info("Withdrew $[amount] from [faction] requisitions funds."))
+		to_chat(tgui_ui.user, span_info("Withdrew [amount]c from [faction] requisitions funds."))
 		return TRUE
 
 	if(action == "cart" && params["mode"] == "addall")

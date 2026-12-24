@@ -415,6 +415,7 @@
 	if(!transfer_between_accounts(source, payee, wage, purpose, "NTF PAYROLL"))
 		return FALSE
 	record_faction_payroll(faction, wage)
+
 	return TRUE
 
 // Requisitions money bridge. ASRS uses this instead of supply points.

@@ -18,7 +18,7 @@
 #define OPERATIONAL_RECLONE_WEIGHT 0.5
 #define LOAN_PRINCIPAL_PERCENT 0.05
 #define LOAN_INTEREST_PERCENT 0.02
-#define DEFAULT_WAGE 100
+#define DEFAULT_WAGE 50
 
 // Extra ATM screens. Core ATM screens use 0-3.
 #define FUND_TRANSFER 4
