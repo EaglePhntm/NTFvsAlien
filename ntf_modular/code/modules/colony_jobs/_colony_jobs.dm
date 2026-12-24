@@ -147,7 +147,7 @@ SUBSYSTEM_DEF(colony_jobs)
 	if(!istype(worker) || !worker.ckey)
 		return FALSE
 	var/datum/money_account/account = get_or_create_account(worker)
-	if(!deposit_to_account(account, amount, "Colony Administration", purpose, "Colony Works"))
+	if(!deposit_to_account(account, amount, "Service", purpose, "Colony Works"))
 		return FALSE
 	to_chat(worker, span_notice("(N-UI) Transaction: You've been paid [amount]c: [purpose]."))
 	worker.playsound_local(worker, 'sound/effects/perk_unlock.ogg', 60)

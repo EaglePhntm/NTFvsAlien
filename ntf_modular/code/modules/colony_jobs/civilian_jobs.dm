@@ -2,6 +2,8 @@
  * Work for the colonists and other non-combat roles that aren't medics, miners or engineers. It turns up indoors.
  * - Customers call for something and wait: a hot meal (chefs), a mixed drink (bartenders), produce (botanists),
  *   medicine (pharmacists and doctors) or someone to talk to (chaplains and morale officers).
+ * - Letters of reference to write (office workers, liaisons) and music to play (guitarists, bartenders).
+ * - Old ruins to dig up outdoors (archaeologists).
  * - Parcels to carry to whoever they're addressed to (assistants, salesmen, liaisons).
  * - Messes to clean up (maids), broken service robots (roboticists), strange readings (scientists) and patrols (guards).
  * Anyone can do any of it, except patrols.
@@ -22,6 +24,13 @@
 #define ROBOT_PAY 100
 #define READING_PAY 80
 #define PATROL_PAY 40
+#define LETTER_PAY 60
+#define MUSIC_PAY 70
+#define DIG_PAY 80
+/// How much a letter of reference has to say, in characters.
+#define LETTER_LENGTH 60
+/// How long a music lover wants to listen, in all.
+#define MUSIC_TIME (60 SECONDS)
 #define DRINK_ORDER 10
 #define MEDICINE_ORDER 10
 #define TALKS_NEEDED 4
@@ -56,6 +65,19 @@
 				/obj/structure/maintenance_fault/chore/checkpoint = 2,
 			))
 			new chore_type(spot)
+	if(prob(15) && !(locate(/obj/structure/maintenance_fault/chore/dig_site) in chores))
+		var/turf/spot = find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_have_dig_site)))
+		if(spot)
+			new /obj/structure/maintenance_fault/chore/dig_site(spot)
+
+/// TRUE for bare ground under the open sky.
+/proc/can_have_dig_site(turf/candidate)
+	var/area/candidate_area = candidate.loc
+	if(!istype(candidate, /turf/open/ground) && !istype(candidate, /turf/open/floor/plating/ground))
+		return FALSE
+	if(istype(candidate, /turf/open/floor/plating/ground/desertdam/asphalt) || candidate_area.ceiling >= CEILING_METAL)
+		return FALSE
+	return !(locate(/obj/structure) in candidate) && !(locate(/mob/living) in candidate)
 
 // ---- People ----
 
@@ -274,6 +296,55 @@
 		return
 	say(pick("I hadn't thought of it like that.", "It's just hard out here, you know?", "Some days I hear the hive in my sleep.", "My family's a long way from here.", "Go on, I'm listening.", "That helps, it really does."))
 
+/// Needs a letter with their name on it.
+/mob/living/carbon/human/colony_npc/customer/applicant/set_request()
+	request = "I need a letter of reference to get a new job. Could someone write one? It has to have my name on it, [real_name], and a few good lines about me."
+	pay = LETTER_PAY
+	pay_reason = "writing a letter of reference"
+
+/mob/living/carbon/human/colony_npc/customer/applicant/check_item(obj/item/I)
+	var/obj/item/paper/letter = I
+	if(!istype(letter))
+		return "I need a letter, on paper."
+	var/writing = strip_html(letter.info)
+	if(!findtext(writing, real_name))
+		return "It doesn't have my name on it. It's [real_name]."
+	if(length(writing) < length(real_name) + LETTER_LENGTH)
+		return "Could you say a bit more about me than that?"
+	return null
+
+/// Wants to hear somebody play an instrument.
+/mob/living/carbon/human/colony_npc/customer/music_lover
+	var/heard = 0
+	var/listen_timer
+
+/mob/living/carbon/human/colony_npc/customer/music_lover/set_request()
+	request = "It's far too quiet out here. Can anyone play an instrument? I'll pay for a minute of live music."
+	pay = MUSIC_PAY
+	pay_reason = "playing music"
+	listen_timer = addtimer(CALLBACK(src, PROC_REF(listen)), 5 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
+
+/mob/living/carbon/human/colony_npc/customer/music_lover/Destroy()
+	deltimer(listen_timer)
+	return ..()
+
+/mob/living/carbon/human/colony_npc/customer/music_lover/check_item(obj/item/I)
+	return "That's kind, but I'd rather hear some music."
+
+/mob/living/carbon/human/colony_npc/customer/music_lover/proc/listen()
+	if(leaving || stat != CONSCIOUS)
+		return
+	for(var/datum/song/song AS in SSinstruments.songs)
+		var/mob/living/musician = song.user_playing
+		if(!song.playing || !istype(musician) || !musician.ckey || musician.z != z || get_dist(src, musician) > 7)
+			continue
+		if(!heard)
+			say("Oh, I love this one!")
+		heard += 5 SECONDS
+		if(heard >= MUSIC_TIME)
+			satisfied(musician, "Bravo! That made my day.")
+		return
+
 // ---- Parcels ----
 
 /// Waits for a parcel that turned up somewhere else.
@@ -438,6 +509,37 @@
 		finish(user)
 	return TRUE
 
+/// Something old under the ground. Dug up with a shovel, slowly.
+/obj/structure/maintenance_fault/chore/dig_site
+	name = "dig site"
+	desc = "Stakes and string mark out a patch of ground. Something old is buried here, and the museum pays for it. Dig it up with a shovel, carefully."
+	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
+	icon_state = "dig_site"
+	layer = LOW_OBJ_LAYER
+	pay = DIG_PAY
+	repair_name = "digging up a relic"
+	var/layers_left = 3
+
+/obj/structure/maintenance_fault/chore/dig_site/examine(mob/user)
+	. = ..()
+	. += span_notice("[layers_left] layer\s of soil to go.")
+
+/obj/structure/maintenance_fault/chore/dig_site/attackby(obj/item/I, mob/living/user, params)
+	var/obj/item/tool/shovel/shovel = I
+	if(!istype(shovel))
+		return ..()
+	if(shovel.folded || user.do_actions)
+		return TRUE
+	while(layers_left)
+		playsound(src, SFX_RUSTLE, 25, TRUE)
+		if(!do_after(user, 5 SECONDS, NONE, src, BUSY_ICON_BUILD) || QDELETED(src))
+			return TRUE
+		layers_left--
+		if(layers_left)
+			balloon_alert(user, "[layers_left] layer\s left")
+	finish(user)
+	return TRUE
+
 #undef MAX_CUSTOMERS
 #undef MAX_CHORES
 #undef CUSTOMER_PATIENCE
@@ -452,6 +554,11 @@
 #undef ROBOT_PAY
 #undef READING_PAY
 #undef PATROL_PAY
+#undef LETTER_PAY
+#undef MUSIC_PAY
+#undef DIG_PAY
+#undef LETTER_LENGTH
+#undef MUSIC_TIME
 #undef DRINK_ORDER
 #undef MEDICINE_ORDER
 #undef TALKS_NEEDED

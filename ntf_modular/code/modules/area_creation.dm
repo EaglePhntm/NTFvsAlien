@@ -97,6 +97,9 @@
 		new_name = reject_bad_name(tgui_input_text(user, "What should the area be called?", "Create Area", max_length = MAX_NAME_LEN), TRUE)
 		if(!new_name)
 			return FALSE
+	if(get_turf(user) != start) // They walked off with the window open.
+		to_chat(user, span_warning("You have to stay in the room."))
+		return FALSE
 	to_chat(user, span_notice("You start marking out the room."))
 	if(!do_after(user, AREA_CREATION_TIME, NONE, start, BUSY_ICON_BUILD))
 		return FALSE
@@ -104,6 +107,10 @@
 	if(!room)
 		to_chat(user, span_warning("The room isn't enclosed any more."))
 		return FALSE
+	for(var/turf/spot AS in room)
+		if(!can_change_area(spot.loc))
+			to_chat(user, span_warning("[spot.loc] can't be changed."))
+			return FALSE
 	convert_room(room, new_area, new_name)
 	log_game("[key_name(user)] made [length(room)] tiles into the area [new_area?.name || new_name] at [AREACOORD(start)].")
 	to_chat(user, span_notice("This is now [new_area?.name || new_name]. [new_area ? "" : "Build an APC here to power it."]"))

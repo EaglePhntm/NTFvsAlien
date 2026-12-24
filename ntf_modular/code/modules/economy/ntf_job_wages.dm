@@ -19,23 +19,23 @@
 
 		// Baseline by role family
 		if(findtext(path, "/captain") || findtext(path, "/commander") || findtext(path, "/admiral") || findtext(path, "/liaison"))
-			wage = 400
-		else if(findtext(path, "/fieldcommander"))
-			wage = 300
-		else if(findtext(path, "/staffofficer") || findtext(path, "/chief") || findtext(path, "/professor"))
 			wage = 250
-		else if(findtext(path, "/pilot") || findtext(path, "/officer") || findtext(path, "/leader"))
+		else if(findtext(path, "/fieldcommander"))
 			wage = 200
+		else if(findtext(path, "/staffofficer") || findtext(path, "/chief") || findtext(path, "/professor"))
+			wage = 150
+		else if(findtext(path, "/pilot") || findtext(path, "/officer") || findtext(path, "/leader"))
+			wage = 100
 		else if(findtext(path, "/medic") || findtext(path, "/corpsman") || findtext(path, "/engineer") || findtext(path, "/researcher"))
-			wage = 150
+			wage = 75
 		else if(findtext(path, "/specialist") || findtext(path, "/veteran") || findtext(path, "/smartgunner"))
-			wage = 150
+			wage = 75
 		else if(findtext(path, "/squad/standard") || findtext(path, "/standard"))
 			wage = DEFAULT_WAGE
-		else if(findtext(path, "/survivor") || findtext(path, "/civilian") || findtext(path, "/colonist"))
+		else if(findtext(path, "/survivor") || findtext(path, "/civilian") || findtext(path, "/colonist") || findtext(path, "/chef") )
 			wage = DEFAULT_WAGE * 0.75
 		else if(findtext(path, "/silicon/synthetic"))
-			wage = 150
+			wage = 75
 		else if(findtext(path, "/silicon/ai"))
 			wage = 0
 
@@ -44,17 +44,17 @@
 			if(COMMAND_DEPARTMENT)
 				wage = max(wage, 250)
 			if("Medical")
-				wage = max(wage, 150)
+				wage = max(wage, DEFAULT_WAGE * 1.25)
 			if("Research")
-				wage = max(wage, 150)
+				wage = max(wage, DEFAULT_WAGE * 1.25)
 			if("Requisitions")
-				wage = max(wage, 150)
+				wage = max(wage, DEFAULT_WAGE * 1.25)
 			if("Security")
-				wage = max(wage, 150)
+				wage = max(wage, DEFAULT_WAGE * 1.25)
 			if("Auxiliary")
-				wage = max(wage, 150)
+				wage = max(wage, DEFAULT_WAGE * 1.25)
 			if("Service")
-				wage = max(wage, DEFAULT_WAGE * 0.75)
+				wage = max(wage, DEFAULT_WAGE * 0.5)
 
 		GLOB.job_wages[J.type] = round(wage, 1)
 

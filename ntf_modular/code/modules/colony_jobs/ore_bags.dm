@@ -109,8 +109,3 @@
 		/obj/structure/ore_box,
 	)
 	cost = 60
-
-/datum/outfit/job/survivor/miner
-	l_hand = /obj/item/tool/pickaxe
-	r_hand = /obj/item/weapon/twohanded/sledgehammer
-	belt = /obj/item/storage/bag/ore

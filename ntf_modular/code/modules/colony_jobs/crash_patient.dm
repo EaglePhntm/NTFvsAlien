@@ -61,24 +61,28 @@
 	if(!pod)
 		return null
 	var/obj/docking_port/stationary/crash_pod/dock = new(site)
+	var/place = get_area_name(site) // The pod brings its own area with it.
 	if(pod.initiate_docking(dock) != DOCKING_SUCCESS)
 		pod.jumpToNullSpace()
 		qdel(dock, TRUE)
 		return null
 	playsound(site, 'sound/effects/escape_pod_launch.ogg', 50, TRUE, 20)
 	playsound(site, 'sound/effects/meteorimpact.ogg', 60, TRUE, 20)
-	return new /datum/crash_landing(pod, dock, clamp(text2num("[amount]"), 1, MAX_POD_PATIENTS))
+	return new /datum/crash_landing(pod, dock, place, clamp(text2num("[amount]"), 1, MAX_POD_PATIENTS))
 
 /// A crashed pod and the people who came down in it.
 /datum/crash_landing
 	var/obj/docking_port/mobile/pod
 	var/obj/docking_port/stationary/dock
 	var/list/mob/living/carbon/human/crash_patient/patients = list()
+	/// The name of the area they came down in.
+	var/place
 	var/leaves_at
 
-/datum/crash_landing/New(new_pod, new_dock, amount)
+/datum/crash_landing/New(new_pod, new_dock, new_place, amount)
 	pod = new_pod
 	dock = new_dock
+	place = new_place
 	leaves_at = world.time + POD_STAY
 	SScolony_jobs.crash_landings += src
 	var/list/floors = list()
@@ -115,7 +119,7 @@
 	var/mob/living/carbon/human/crash_patient/speaker = waiting[1]
 	var/who = speaker.faction == FACTION_NEUTRAL ? "a civilian" : "with [speaker.faction]"
 	var/others = length(waiting) > 1 ? " There are [length(waiting)] of us and we're all" : " I'm"
-	colony_radio(speaker.real_name, "Mayday, mayday! This is [speaker.real_name], [who]. My pod's gone down at [get_area_name(dock)] ([dock.x], [dock.y]).[others] badly hurt. Anyone who can treat us gets paid. The autopilot's trying to lift off again, so please hurry!", dock.loc)
+	colony_radio(speaker.real_name, "Mayday, mayday! This is [speaker.real_name], [who]. My pod's gone down at [place] ([dock.x], [dock.y]).[others] badly hurt. Anyone who can treat us gets paid. The autopilot's trying to lift off again, so please hurry!", dock.loc)
 	log_game("[length(waiting)] crash patient\s ([speaker.faction]) called for help from [AREACOORD(dock)].")
 
 /// Leaves once the time is up and nobody but patients who gave up is aboard.
@@ -286,9 +290,9 @@
 		return FALSE
 	SSpoints.add_supply_points(user.faction, CAPTIVE_PRICE)
 	SSpoints.export_history += new /datum/export_report(CAPTIVE_PRICE, "[real_name] (captive)", user.faction, 0)
-	transfer_between_accounts(get_requisitions_fund(user.faction), get_or_create_account(user), CAPTIVE_PRICE * SELLER_SHARE, "Seller's share for [real_name]", "Export Pad")
-	to_chat(user, span_notice("(N-UI) Transaction: You've been paid [CAPTIVE_PRICE * SELLER_SHARE]c: Seller share."))
-	user.playsound_local(user, 'sound/effects/perk_unlock.ogg', 60)
+	if(transfer_between_accounts(get_requisitions_fund(user.faction), get_or_create_account(user), CAPTIVE_PRICE * SELLER_SHARE, "Seller's share for [real_name]", "Export Pad"))
+		to_chat(user, span_notice("(N-UI) Transaction: You've been paid [CAPTIVE_PRICE * SELLER_SHARE]c: Seller share."))
+		user.playsound_local(user, 'sound/effects/perk_unlock.ogg', 60)
 
 	var/datum/money_account/fined = get_department_fund(faction, COMMAND_DEPARTMENT)
 	if(fined)
