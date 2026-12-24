@@ -112,6 +112,10 @@
 	desc = "All that and no bag of chips..."
 	icon = 'ntf_modular/icons/obj/food/meat.dmi'
 	icon_state = "fishfry"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 3,
+	)
 	tastes = list("fish" = 1, "pan-seared vegetables" = 1)
 	foodtypes = SEAFOOD | VEGETABLES | FRIED
 	w_class = WEIGHT_CLASS_SMALL

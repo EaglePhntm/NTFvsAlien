@@ -262,3 +262,27 @@
 
 /obj/item/reagent_containers/food/snacks/grown/wheat/grind_results()
 	return list(/datum/reagent/consumable/flour = 10)
+
+// ---- Built from circuit boards ----
+
+// These treat everything inside of them as food, so the parts they are built from are kept somewhere else
+/obj/machinery/microwave/on_construction()
+	. = ..()
+	put_away_parts()
+
+/obj/machinery/microwave/Destroy()
+	QDEL_LIST_NULL(component_parts)
+	return ..()
+
+/obj/machinery/processor/on_construction()
+	. = ..()
+	put_away_parts()
+
+/obj/machinery/processor/Destroy()
+	QDEL_LIST_NULL(component_parts)
+	return ..()
+
+/// Moves the parts this was built from out of its contents. Taking it apart still gives them back.
+/obj/machinery/proc/put_away_parts()
+	for(var/obj/item/part AS in component_parts)
+		part.moveToNullspace()

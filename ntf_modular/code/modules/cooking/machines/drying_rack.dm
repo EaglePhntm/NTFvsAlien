@@ -43,7 +43,7 @@
 	if(istype(I, /obj/item/storage/bag/plants) || istype(I, /obj/item/storage/kitchen_tray))
 		var/added = 0
 		for(var/obj/item/reagent_containers/food/snacks/thing in I)
-			if(!thing.dry_result || length(drying) >= max_items || !I.storage_datum.remove_from_storage(thing, src, user))
+			if(!thing.get_dry_result() || length(drying) >= max_items || !I.storage_datum.remove_from_storage(thing, src, user))
 				continue
 			hang(thing)
 			added++
@@ -52,7 +52,7 @@
 	var/obj/item/reagent_containers/food/snacks/food = I
 	if(!istype(food))
 		return ..()
-	if(!food.dry_result)
+	if(!food.get_dry_result())
 		balloon_alert(user, "can't be dried!")
 		return TRUE
 	if(length(drying) >= max_items)
@@ -88,7 +88,13 @@
 		drying[thing] += 2 SECONDS
 		if(drying[thing] < drying_time)
 			continue
-		var/obj/item/dried = new thing.dry_result(drop_location())
+		var/result = thing.get_dry_result()
+		if(result == thing.type)
+			thing.forceMove(drop_location())
+			thing.become_dried()
+			finished++
+			continue
+		var/obj/item/dried = new result(drop_location())
 		thing.become_cooked(dried)
 		dried.pixel_x = rand(-8, 8)
 		dried.pixel_y = rand(-8, 8)
@@ -96,6 +102,33 @@
 		finished++
 	if(finished)
 		balloon_alert_to_viewers("finished drying")
+
+/// What this turns into on a drying rack. Its own type means it stays what it is, but dry.
+/obj/item/reagent_containers/food/snacks/proc/get_dry_result()
+	return dry_result
+
+/obj/item/reagent_containers/food/snacks/grown
+	/// Has this been on a drying rack?
+	var/dried = FALSE
+
+/obj/item/reagent_containers/food/snacks/grown/get_dry_result()
+	if(dried)
+		return
+	return dry_result || type
+
+/obj/item/reagent_containers/food/snacks/grown/grapes
+	dry_result = /obj/item/food/no_raisin/healthy
+
+/obj/item/food/grown/sugarcane/saltcane
+	dry_result = /obj/item/food/seaweedsheet/saltcane
+
+/obj/item/reagent_containers/food/snacks/proc/become_dried()
+	return
+
+/obj/item/reagent_containers/food/snacks/grown/become_dried()
+	dried = TRUE
+	name = "dried [name]"
+	add_atom_colour("#d4b483", FIXED_COLOR_PRIORITY)
 
 /datum/crafting_recipe/drying_rack
 	name = "Drying Rack"

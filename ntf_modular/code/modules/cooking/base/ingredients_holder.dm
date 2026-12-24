@@ -64,6 +64,7 @@
 		var/datum/component/ingredients_holder/new_holder = new_dish.GetComponent(/datum/component/ingredients_holder)
 		if(!new_holder)
 			new_holder = new_dish.AddComponent(/datum/component/ingredients_holder, null, fill_type, max_ingredients)
+		new_holder.replacement = null // Some of these are made from their own base, and would replace themselves forever
 		new_dish.pixel_x = dish.pixel_x
 		new_dish.pixel_y = dish.pixel_y
 		new_dish.reagents?.clear_reagents()
@@ -120,6 +121,8 @@
 	if(!length(filling_colors) || fill_type == CUSTOM_INGREDIENT_ICON_NOCHANGE)
 		return
 	var/filling_state = "[initial(source.icon_state)]_filling"
+	if(!icon_exists(source.icon, filling_state)) // Not every dish has a picture for this
+		return
 	if(fill_type == CUSTOM_INGREDIENT_ICON_FILL)
 		var/mixed_color = filling_colors[1]
 		for(var/i in 2 to length(filling_colors))

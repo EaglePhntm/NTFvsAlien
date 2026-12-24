@@ -188,6 +188,10 @@
 		balloon_alert(user, "Need a table or tray to slice!")
 		return
 
+	if(slices_num < 1) // Such as a pizza that isn't baked yet
+		balloon_alert(user, "can't be sliced!")
+		return
+
 	balloon_alert_to_viewers("[user] slices [src].")
 
 	var/reagents_per_slice = reagents.total_volume / slices_num
@@ -195,6 +199,7 @@
 	for(var/i in 1 to slices_num)
 		var/obj/slice = new slice_path(loc)
 		reagents.trans_to(slice,reagents_per_slice)
+		pass_on_care(slice)
 
 	qdel(src)
 	return TRUE

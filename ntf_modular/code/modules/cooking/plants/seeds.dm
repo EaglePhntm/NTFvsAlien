@@ -1009,7 +1009,7 @@
 	plant_harvest_state = "peas-harvest"
 	plant_dead_state = "peas-dead"
 	products = list(/obj/item/food/grown/peas)
-	chems = list(/datum/reagent/consumable/nutriment/vitamin = list(1, 10), /datum/reagent/water = list(1, 20))
+	chems = list(/datum/reagent/consumable/nutriment/vitamin = list(1, 10), /datum/reagent/consumable/nutriment = list(1, 20), /datum/reagent/water = list(1, 20))
 	mutants = list("laugh")
 	growth_stages = 3
 	lifespan = 25

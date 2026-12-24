@@ -7,6 +7,7 @@
 	name = "peapod"
 	desc = "Finally... peas."
 	icon_state = "peas"
+	tastes = list("peas" = 1, "chalky saltiness" = 1)
 	foodtypes = VEGETABLES
 
 /obj/item/food/grown/laugh
@@ -15,6 +16,7 @@
 	name = "pod of laughin' peas"
 	desc = "Ridens Cicer, guaranteed to improve your mood dramatically upon consumption!"
 	icon_state = "laughpeas"
+	tastes = list("a prancing rabbit" = 1)
 	foodtypes = VEGETABLES
 
 /obj/item/food/grown/laugh/juice_typepath()
@@ -26,4 +28,5 @@
 	name = "cluster of world peas"
 	desc = "A plant discovered through extensive genetic engineering, and iterative graft work. It's rumored to bring peace to any who consume it. In the wider AgSci community, it's attained the nickname of 'Pax Mundi'." //at last... world peas. I'm not sorry.
 	icon_state = "worldpeas"
+	tastes = list("numbing tranquility" = 2, "warmth" = 1)
 	foodtypes = VEGETABLES

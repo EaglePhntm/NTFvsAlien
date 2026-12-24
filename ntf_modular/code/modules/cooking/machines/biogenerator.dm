@@ -97,6 +97,9 @@
 	if(user.a_intent == INTENT_HARM)
 		return ..()
 	if(istype(I, /obj/item/storage/bag/plants))
+		if(!is_operational())
+			balloon_alert(user, "no power!")
+			return TRUE
 		var/added = 0
 		for(var/obj/item/thing in I)
 			var/amount = get_biomass(thing)

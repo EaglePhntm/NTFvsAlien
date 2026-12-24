@@ -107,8 +107,9 @@
 				add_container(attacking_item)
 				source.balloon_alert(user, "placed on burner")
 			return COMPONENT_NO_AFTERATTACK
-		// Pour into, or serve from, what is already on the stove
-		INVOKE_ASYNC(attacking_item, TYPE_PROC_REF(/obj/item, afterattack), container, user, TRUE, params)
+		// Something empty gets filled from what is already on the stove, anything else is poured into it
+		var/is_empty = !attacking_item.reagents.total_volume && container.reagents.total_volume
+		INVOKE_ASYNC(attacking_item, is_empty ? TYPE_PROC_REF(/obj/item, afterattack_alternate) : TYPE_PROC_REF(/obj/item, afterattack), container, user, TRUE, params)
 		return COMPONENT_NO_AFTERATTACK
 	if(!container)
 		return

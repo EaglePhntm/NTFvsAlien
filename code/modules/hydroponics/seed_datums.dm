@@ -593,6 +593,8 @@ GLOBAL_LIST_EMPTY(gene_tag_masks)   // Gene obfuscation for delicious trial and 
 				var/obj/item/grown/current_product = product
 				current_product.plantname = name
 
+			prepare_product(product)
+
 
 // When the seed in this machine mutates/is modified, the tray seed value
 // is set to a new datum copied from the original. This datum won't actually

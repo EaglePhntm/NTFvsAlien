@@ -218,6 +218,13 @@
 	return TRUE
 
 /// Turns this into an amount of something else, sharing out everything that is in it
+/// A slice of something homemade is homemade too
+/obj/item/reagent_containers/food/snacks/proc/pass_on_care(obj/item/reagent_containers/food/snacks/slice)
+	if(!istype(slice))
+		return
+	slice.chef_made = chef_made
+	slice.crafting_complexity = max(slice.crafting_complexity, crafting_complexity)
+
 /obj/item/reagent_containers/food/snacks/proc/process_into(result_type, amount, mob/living/user)
 	var/turf/drop_turf = drop_location()
 	var/total = reagents?.total_volume
@@ -266,7 +273,7 @@
 	if(microwave_result)
 		var/obj/item/result_type = microwave_result
 		. += span_notice("It can be <b>microwaved</b> into [initial(result_type.name)].")
-	if(dry_result)
+	if(get_dry_result() && get_dry_result() != type)
 		var/obj/item/result_type = dry_result
 		. += span_notice("It can be <b>dried</b> into [initial(result_type.name)].")
 	if(max_scoops)

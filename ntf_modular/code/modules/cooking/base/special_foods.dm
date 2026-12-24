@@ -4,6 +4,18 @@
 	if(slice_type)
 		add_processing(TOOL_KNIFE, slice_type, 6, 3 SECONDS, table_required = TRUE, action_verb = "Slice")
 
+/// Made by putting anything you like on pizza bread
+/obj/item/food/pizza/custom
+	name = "pizza"
+	desc = "A personalized pan pizza meant for only one person."
+	icon_state = "pizzamargherita"
+	slice_type = /obj/item/food/pizzaslice/custom
+
+/obj/item/food/pizzaslice/custom
+	name = "pizza slice"
+	desc = "A slice of somebody's own creation."
+	icon_state = "pizzamargheritaslice"
+
 // ---- Pancakes ----
 
 /obj/item/food/pancakes/raw
