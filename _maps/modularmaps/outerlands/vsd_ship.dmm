@@ -1,0 +1,3037 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"ai" = (
+/obj/structure/fulton_extraction_point,
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/med)
+"aP" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 1
+	},
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"aS" = (
+/obj/structure/cable,
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/hall)
+"aT" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"aZ" = (
+/obj/machinery/iv_drip,
+/turf/open/floor/iron/dark/smooth_edge,
+/area/antag_ship/vsd/med)
+"be" = (
+/obj/structure/cable,
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/machinery/power/apc{
+	dir = 8
+	},
+/obj/machinery/robotic_cradle,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/med)
+"bI" = (
+/obj/machinery/door/airlock/mainship/generic/bathroom,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"bM" = (
+/obj/structure/bed/chair,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"bN" = (
+/obj/structure/cable,
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/obj/machinery/power/apc{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"bR" = (
+/obj/structure/cable,
+/obj/structure/largecrate/supply/ammo/m41a,
+/obj/machinery/power/apc{
+	dir = 4
+	},
+/turf/open/floor/iron/dark/side{
+	dir = 4
+	},
+/area/antag_ship/vsd/armory)
+"cm" = (
+/obj/machinery/door/airlock/mainship/generic{
+	name = "\improper KN Armory Airlock";
+	req_access = list(236)
+	},
+/obj/structure/cable,
+/turf/open/floor/grayscale/round/black,
+/area/antag_ship/vsd/armory)
+"cy" = (
+/obj/machinery/door/airlock/mainship/security/glass{
+	req_access = list(239,240)
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	name = "Lockdown Shutters";
+	id = "KZLockdown"
+	},
+/turf/open/floor/plating,
+/area/antag_ship/vsd/hall)
+"dE" = (
+/obj/structure/table/black,
+/obj/item/storage/backpack/marine/radiopack/kz_net,
+/obj/item/storage/box/crate/loot/telecomm_tower_pack/kn,
+/turf/open/floor/iron/dark/side,
+/area/antag_ship/vsd/armory)
+"ec" = (
+/obj/structure/window/framed/prison/reinforced/hull,
+/turf/open/floor/grayscale/round/black,
+/area/antag_ship)
+"ej" = (
+/obj/structure/cable,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"eo" = (
+/obj/effect/landmark/start/job/vsd_leader,
+/obj/structure/flora/pottedplant,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"eu" = (
+/obj/structure/window/framed/prison/reinforced/hull,
+/turf/open/floor/iron/dark,
+/area/antag_ship)
+"ey" = (
+/obj/machinery/door/airlock/mainship/generic/bathroom{
+	dir = 1
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	name = "Privacy Shutters";
+	dir = 2;
+	id = "KZstall1"
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/vsd/hall)
+"eF" = (
+/turf/open/floor/iron/dark/textured_edge,
+/area/antag_ship/vsd/med)
+"eU" = (
+/turf/open/floor/prison/darkbrown{
+	dir = 1
+	},
+/area/antag_ship/vsd/engi)
+"fl" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/hall)
+"fs" = (
+/obj/machinery/door_control{
+	pixel_y = 8;
+	id = "KZdorm1"
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"fx" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"fB" = (
+/obj/machinery/door/airlock/mainship/generic,
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	name = "Privacy Shutters";
+	id = "KZdorm2"
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"fV" = (
+/obj/structure/table/black,
+/obj/item/clipboard,
+/obj/item/tool/pen,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"fW" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"fY" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/glass_command{
+	name = "\improper KN Command Airlock";
+	dir = 2
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/bridge)
+"gj" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/mainship/medical/glass{
+	name = "\improper KN Medbay Airlock";
+	req_access = list(237);
+	req_one_access = null
+	},
+/turf/open/floor/grayscale/round/black,
+/area/antag_ship/vsd/med)
+"gr" = (
+/obj/machinery/computer/autodoc_console,
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/med)
+"gG" = (
+/obj/structure/cable,
+/obj/machinery/vending/marineFood,
+/turf/open/floor/iron/dark/side{
+	dir = 4
+	},
+/area/antag_ship/vsd/armory)
+"gI" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"gP" = (
+/obj/machinery/door/airlock/mainship/secure{
+	name = "\improper KN Research Airlock";
+	req_access = null;
+	req_one_access = list(239,240)
+	},
+/obj/structure/cable,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"gX" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"hh" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/obj/structure/fulton_extraction_point{
+	pixel_x = -1
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"hi" = (
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/structure/cable,
+/obj/machinery/power/apc{
+	dir = 8
+	},
+/turf/open/floor/prison/darkpurple{
+	dir = 4
+	},
+/area/antag_ship/vsd/hall)
+"hl" = (
+/obj/prop/mainship/prop/news_tv,
+/turf/closed/wall/r_wall/prison_unmeltable,
+/area/antag_ship)
+"ht" = (
+/obj/structure/table/black,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 1
+	},
+/area/antag_ship/vsd/port)
+"hS" = (
+/obj/structure/window/framed/prison/reinforced/hull,
+/turf/open/floor/prison,
+/area/antag_ship)
+"hT" = (
+/obj/machinery/door_control{
+	dir = 8;
+	id = "KZstall2"
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/vsd/hall)
+"if" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/toilet,
+/turf/open/floor/plating,
+/area/antag_ship/vsd/hall)
+"in" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/effect/landmark/start/job/usl_spec,
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/hall)
+"iB" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/syndicateemblem/middle/left,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"iJ" = (
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"iL" = (
+/obj/structure/table/black,
+/obj/structure/transmitter/kz_net/desk{
+	phone_category = "Combat Information Center";
+	phone_id = "KN CIC"
+	},
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"iM" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 1
+	},
+/obj/machinery/vending/tool{
+	isshared = 0
+	},
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"iW" = (
+/obj/machinery/bioprinter/stocked,
+/obj/item/reagent_containers/glass/beaker/biomass,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/med)
+"jB" = (
+/obj/machinery/chem_dispenser,
+/obj/item/reagent_containers/glass/beaker/bluespace,
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/med)
+"jW" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"kc" = (
+/obj/structure/table,
+/obj/item/flashlight/lamp,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"kl" = (
+/obj/structure/table/black,
+/obj/machinery/cell_charger,
+/turf/open/floor/prison/darkbrown{
+	dir = 1
+	},
+/area/antag_ship/vsd/engi)
+"km" = (
+/obj/structure/table/black,
+/obj/machinery/faxmachine/kn,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"kG" = (
+/obj/effect/landmark/start/job/vsd_engineer,
+/obj/structure/cable,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"kH" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/caution/red,
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/structure/prop/mainship/gelida/powercconnectorthreeside{
+	dir = 4
+	},
+/turf/open/floor/plating/heatinggrate,
+/area/antag_ship/vsd/engi)
+"kI" = (
+/obj/structure/sign/science{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"kL" = (
+/obj/structure/largecrate/supply/explosives/disposable,
+/turf/open/floor/iron/dark/corner,
+/area/antag_ship/vsd/armory)
+"kO" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/table/black,
+/obj/item/portable_vendor/corporate{
+	req_role = /datum/job/vsd_squad/liaison_kurogane;
+	name = "\improper Novamed Automated Storage Briefcase"
+	},
+/obj/item/eftpos,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"kS" = (
+/obj/structure/table/black,
+/obj/structure/transmitter/colony_net/desk{
+	phone_category = "Diplomacy";
+	phone_id = "KN"
+	},
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"lg" = (
+/obj/effect/map_spawner/hypersleep/engi,
+/turf/open/floor/prison/darkpurple,
+/area/antag_ship/vsd/hall)
+"lz" = (
+/turf/open/floor/plating,
+/area/antag_ship/vsd/hall)
+"lU" = (
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"lV" = (
+/obj/structure/table/black,
+/obj/item/clothing/mask/muzzle,
+/obj/item/clothing/mask/muzzle,
+/obj/item/clothing/glasses/sunglasses/blindfold,
+/obj/item/clothing/glasses/sunglasses/blindfold,
+/obj/item/clothing/glasses/sunglasses/blindfold,
+/obj/item/clothing/mask/muzzle,
+/obj/item/clothing/suit/straight_jacket,
+/obj/item/clothing/suit/straight_jacket,
+/obj/item/clothing/suit/straight_jacket,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"lW" = (
+/obj/effect/landmark/start/job/vsd_spec,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/port)
+"me" = (
+/obj/structure/cable,
+/obj/machinery/power/apc{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/hall)
+"mq" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"mx" = (
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"mD" = (
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/structure/cable,
+/obj/structure/prop/mainship/gelida/powercconnectortwoside,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"mF" = (
+/obj/structure/drop_pod_launcher,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/obj/structure/droppod,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/port)
+"mI" = (
+/obj/effect/landmark/start/job/vsd,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/armory)
+"mS" = (
+/obj/machinery/quick_vendor/vsd,
+/turf/open/floor/iron/dark/side{
+	dir = 8
+	},
+/area/antag_ship/vsd/armory)
+"na" = (
+/obj/structure/window/framed/prison/reinforced,
+/turf/open/floor/grayscale/black,
+/area/antag_ship/vsd/hall)
+"nb" = (
+/obj/structure/cable,
+/obj/structure/prop/mainship/gelida/powerconnector{
+	dir = 8
+	},
+/obj/machinery/power/smes/buildable,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"nn" = (
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	name = "Privacy Shutters";
+	id = "KZPrivacy"
+	},
+/obj/structure/window/framed/prison/reinforced,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"nq" = (
+/obj/machinery/telecomms/processor/preset_four/kn,
+/obj/machinery/light/red,
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/vsd/hall)
+"nv" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"nH" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/obj/effect/landmark/start/job/vsd/liason,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"nP" = (
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/armory)
+"nS" = (
+/obj/effect/step_trigger/teleporter/random,
+/obj/docking_port/stationary/crashmode{
+	name = "KN Crashland point";
+	dir = 1;
+	id = "kzcrashland"
+	},
+/turf/template_noop,
+/area/template_noop)
+"nT" = (
+/obj/structure/window/framed/prison/reinforced,
+/turf/open/floor/grayscale/black,
+/area/antag_ship/vsd/port)
+"oB" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/machinery/unboxer/syndicate,
+/turf/open/floor/prison/darkbrown{
+	dir = 1
+	},
+/area/antag_ship/vsd/engi)
+"oE" = (
+/obj/machinery/power/geothermal/reinforced,
+/obj/structure/prop/mainship/gelida/powerconnector,
+/obj/structure/cable,
+/turf/open/floor/plating/heatinggrate,
+/area/antag_ship/vsd/engi)
+"oN" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/hall)
+"oT" = (
+/obj/structure/prop/mainship/railing{
+	dir = 8
+	},
+/obj/machinery/computer/supplycomp/kn,
+/turf/open/floor/iron/dark/herringbone,
+/area/antag_ship/vsd/port)
+"oU" = (
+/obj/effect/landmark/start/job/vsd,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/port)
+"oW" = (
+/obj/machinery/cryopod,
+/turf/open/floor/grayscale/darkblue,
+/area/antag_ship/vsd/med)
+"pe" = (
+/obj/structure/bed,
+/obj/item/bedsheet/red,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"pp" = (
+/obj/machinery/autodoc,
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/med)
+"pq" = (
+/obj/structure/table/black,
+/obj/item/storage/surgical_tray,
+/obj/item/storage/surgical_tray,
+/obj/item/clothing/gloves/latex,
+/obj/item/clothing/gloves/latex,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"ps" = (
+/obj/effect/landmark/start/job/vsd_medic,
+/obj/machinery/computer/sleep_console{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/med)
+"pu" = (
+/turf/closed/wall/r_wall/prison,
+/area/antag_ship/vsd/engi)
+"pv" = (
+/obj/structure/table/black,
+/obj/machinery/computer/communications/kn,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"pw" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/red/line,
+/obj/effect/turf_decal/caution/red,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"pB" = (
+/obj/effect/landmark/start/job/vsd,
+/obj/docking_port/stationary/crashmode{
+	name = "KN Crashland point 2";
+	dir = 1;
+	id = "kzcrashland2"
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/armory)
+"pG" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/toilet,
+/obj/structure/window/reinforced/east,
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"pI" = (
+/obj/effect/urban/decal/warning/redandwhite_S,
+/obj/machinery/cryopod,
+/turf/open/floor/grayscale/darkblue,
+/area/antag_ship/vsd/med)
+"qg" = (
+/turf/open/floor/mainship/empty,
+/area/antag_ship/vsd/port)
+"qO" = (
+/obj/structure/prop/urban/misc/blood/blood3,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/hall)
+"rO" = (
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"sf" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"sj" = (
+/obj/structure/closet/secure_closet/chemical,
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/med)
+"sA" = (
+/obj/machinery/computer,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"sC" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/obj/effect/landmark/start/job/vsd/liason,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"tb" = (
+/obj/structure/window/framed/prison/reinforced,
+/turf/open/floor/grayscale/black,
+/area/antag_ship)
+"tA" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 9
+	},
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"tM" = (
+/obj/structure/table/black,
+/obj/machinery/power/apc{
+	dir = 8
+	},
+/obj/structure/cable,
+/obj/machinery/computer/voucher/vsd,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/port)
+"tN" = (
+/turf/open/floor/iron/dark/herringbone,
+/area/antag_ship/vsd/port)
+"tX" = (
+/obj/machinery/vending/armor_supply/vsd,
+/turf/open/floor/iron/dark/side{
+	dir = 8
+	},
+/area/antag_ship/vsd/armory)
+"ub" = (
+/obj/machinery/vending/cigarette,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"uk" = (
+/turf/closed/wall/r_wall/prison_unmeltable,
+/area/antag_ship)
+"uH" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/table/black,
+/obj/item/tool/lighter/zippo,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"uL" = (
+/obj/effect/landmark/start/job/usl,
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/hall)
+"uT" = (
+/obj/effect/landmark/start/job/vsd_spec,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/armory)
+"vc" = (
+/obj/structure/table/black,
+/obj/item/clothing/suit/space/syndicate,
+/obj/item/clothing/head/helmet/space/syndicate,
+/turf/open/floor/iron/dark/side{
+	dir = 4
+	},
+/area/antag_ship/vsd/armory)
+"vm" = (
+/obj/structure/closet/cabinet,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"vq" = (
+/obj/structure/table/black,
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/item/reagent_containers/spray/cleaner,
+/obj/item/tool/soap/syndie,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/med)
+"vB" = (
+/obj/structure/cable,
+/turf/open/floor/prison/darkbrown{
+	dir = 1
+	},
+/area/antag_ship/vsd/engi)
+"vK" = (
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/structure/cable,
+/obj/structure/prop/mainship/gelida/powercconnectortwoside{
+	dir = 1
+	},
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"vM" = (
+/obj/structure/closet/crate/freezer,
+/obj/item/storage/box/ids,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"vO" = (
+/obj/structure/table/black,
+/obj/item/clothing/suit/space/rig/syndi,
+/obj/item/clothing/head/helmet/space/rig/syndi,
+/obj/structure/sign/prop2{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/side,
+/area/antag_ship/vsd/armory)
+"vQ" = (
+/obj/structure/cable,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/bridge)
+"vU" = (
+/obj/machinery/telecomms/broadcaster/preset_left/kn,
+/obj/machinery/door/window{
+	dir = 1;
+	pixel_y = 8
+	},
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/vsd/hall)
+"wb" = (
+/turf/open/floor/prison/darkpurple{
+	dir = 1
+	},
+/area/antag_ship/vsd/hall)
+"wq" = (
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"wx" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/machinery/shower{
+	pixel_y = 16
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/vsd/hall)
+"wI" = (
+/obj/structure/closet/crate/freezer,
+/obj/item/storage/box/rxglasses/spyglasskit,
+/obj/item/storage/box/handcuffs,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"wQ" = (
+/obj/structure/table/black,
+/obj/item/clipboard,
+/obj/item/tool/pen,
+/obj/structure/paper_bin,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"xe" = (
+/obj/machinery/atmospherics/components/unary/cryo_cell,
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/med)
+"xp" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/red/line,
+/obj/effect/turf_decal/caution/red,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"xs" = (
+/obj/structure/table/black,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"xy" = (
+/obj/effect/step_trigger/teleporter/random,
+/turf/template_noop,
+/area/template_noop)
+"xI" = (
+/obj/structure/window/framed/prison/reinforced,
+/turf/open/floor/grayscale/black,
+/area/antag_ship/vsd/armory)
+"xO" = (
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/med)
+"xV" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"xY" = (
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/med)
+"ya" = (
+/obj/effect/urban/decal/warning/redandwhite_W,
+/obj/effect/map_spawner/hypersleep/engi{
+	anchored = 1
+	},
+/turf/open/floor/grayscale/darkblue,
+/area/antag_ship/vsd/med)
+"yu" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"yw" = (
+/obj/structure/cable,
+/obj/structure/cable,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/hall)
+"yA" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/turf/open/floor/iron/dark/side{
+	dir = 1
+	},
+/area/antag_ship/vsd/armory)
+"yD" = (
+/obj/effect/landmark/start/job/vsd_synthetic,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"za" = (
+/obj/structure/window/reinforced/east,
+/obj/structure/toilet,
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"zc" = (
+/obj/structure/cable,
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/machinery/power/apc{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/hall)
+"zk" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 9
+	},
+/obj/effect/landmark/start/job/usl,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/port)
+"zx" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"zC" = (
+/obj/effect/landmark/start/job/usl_spec,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/armory)
+"zE" = (
+/obj/structure/cable,
+/obj/structure/table/black,
+/obj/machinery/power/apc{
+	dir = 8
+	},
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"zN" = (
+/obj/structure/bed/fancy{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/antag_ship/vsd/hall)
+"Ad" = (
+/obj/machinery/door/airlock/mainship/generic{
+	name = "\improper KN Preparations Airlock";
+	dir = 1;
+	req_access = list(236)
+	},
+/obj/structure/cable,
+/turf/open/floor/grayscale/round/black,
+/area/antag_ship/vsd/hall)
+"At" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/obj/structure/cable,
+/obj/machinery/marine_selector/clothes/synth{
+	vendor_role = /datum/job/vsd_squad/silicon/synthetic
+	},
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"Ax" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/syndicateemblem/middle/right,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"AC" = (
+/turf/closed/wall/r_wall/prison_unmeltable,
+/area/space)
+"AT" = (
+/obj/structure/window/framed/prison/reinforced/hull,
+/turf/template_noop,
+/area/template_noop)
+"AY" = (
+/obj/machinery/light/red{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/prison/darkpurple{
+	dir = 1
+	},
+/area/antag_ship/vsd/hall)
+"Bb" = (
+/obj/structure/table/mainship,
+/obj/machinery/chem_dispenser/soda,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"Bh" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/closed/wall/r_wall/prison_unmeltable,
+/area/antag_ship/vsd/bridge)
+"Bt" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"BC" = (
+/obj/machinery/power/apc,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"BE" = (
+/obj/structure/cable,
+/obj/effect/landmark/start/job/vsd_ripperdoc,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/med)
+"BJ" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/effect/landmark/start/job/usl_spec,
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/hall)
+"Cf" = (
+/obj/structure/cable,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/port)
+"Cl" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/mainship/generic{
+	name = "\improper KN Technical Storage Airlock";
+	req_access = list(238)
+	},
+/turf/open/floor/grayscale/round/black,
+/area/antag_ship/vsd/engi)
+"CN" = (
+/turf/open/floor/prison,
+/area/antag_ship/vsd/hall)
+"CU" = (
+/obj/machinery/optable,
+/obj/item/tank/anesthetic,
+/turf/open/floor/iron/dark/smooth_edge,
+/area/antag_ship/vsd/med)
+"CV" = (
+/obj/effect/landmark/start/job/usl,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/port)
+"CZ" = (
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	name = "Lockdown Shutters";
+	id = "KZLockdown"
+	},
+/obj/machinery/door/airlock/mainship/security/glass{
+	req_access = list(239,240)
+	},
+/turf/open/floor/plating,
+/area/antag_ship/vsd/hall)
+"Da" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"Dw" = (
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/port)
+"DI" = (
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"DK" = (
+/obj/structure/flora/pottedplant,
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"DM" = (
+/obj/structure/cable,
+/turf/closed/wall/r_wall/prison_unmeltable,
+/area/antag_ship)
+"DN" = (
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk/prison,
+/area/antag_ship/vsd/engi)
+"DO" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/table/black,
+/obj/item/clothing/suit/space/syndicate/black/red,
+/obj/item/clothing/head/helmet/space/syndicate/black/red,
+/obj/structure/cable,
+/turf/open/floor/iron/dark/side{
+	dir = 4
+	},
+/area/antag_ship/vsd/armory)
+"DR" = (
+/obj/machinery/telecomms/server/presets/common/kn,
+/obj/structure/window/reinforced/tinted{
+	dir = 8
+	},
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/vsd/hall)
+"Es" = (
+/obj/structure/cable,
+/obj/structure/bed/chair/office/dark/east,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"EH" = (
+/obj/effect/landmark/start/job/vsd,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/structure/sign/prop2{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/smooth_corner,
+/area/antag_ship/vsd/port)
+"EP" = (
+/obj/machinery/door/window/right,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"Fl" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/table/black,
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 1
+	},
+/area/antag_ship/vsd/med)
+"Fq" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/obj/machinery/vending/dinnerware,
+/obj/structure/window/reinforced/east,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"FF" = (
+/obj/structure/prop/mainship/vat/broken/bloody,
+/turf/open/floor/prison/darkpurple{
+	dir = 6
+	},
+/area/antag_ship/vsd/hall)
+"FG" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/machinery/button/door{
+	name = "Lockdown";
+	pixel_w = -10;
+	id = "KZLockdown"
+	},
+/obj/machinery/button/door{
+	name = "Privacy";
+	pixel_w = 10;
+	id = "KZPrivacy"
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"Go" = (
+/turf/closed/shuttle/ert{
+	icon_state = "rightengine_2";
+	opacity = 0
+	},
+/area/space)
+"Gr" = (
+/obj/structure/cable,
+/obj/effect/landmark/start/job/usl_leader,
+/turf/open/floor/iron/dark/textured_half{
+	dir = 8
+	},
+/area/antag_ship/vsd/hall)
+"Gs" = (
+/obj/structure/flora/pottedplant,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"Gx" = (
+/obj/machinery/vending/engivend/vsd,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"GC" = (
+/obj/effect/decal/cleanable/cobweb2,
+/obj/machinery/power/smes/buildable,
+/obj/structure/cable,
+/turf/open/floor/prison/darkpurple{
+	dir = 5
+	},
+/area/antag_ship/vsd/hall)
+"GF" = (
+/obj/machinery/vending/uniform_supply/vsd,
+/turf/open/floor/iron/dark/side{
+	dir = 8
+	},
+/area/antag_ship/vsd/armory)
+"GI" = (
+/obj/item/stool,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"GK" = (
+/obj/machinery/vending/MarineMed/Blood,
+/turf/open/floor/iron/dark/smooth_edge,
+/area/antag_ship/vsd/med)
+"GV" = (
+/obj/effect/landmark/start/job/vsd_medic,
+/turf/open/floor/iron/dark/textured,
+/area/antag_ship/vsd/med)
+"Hn" = (
+/obj/structure/table/mainship,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"HE" = (
+/obj/effect/urban/decal/warning/redandwhite_W,
+/obj/effect/urban/decal/warning/redandwhite_S,
+/obj/effect/map_spawner/hypersleep/engi{
+	anchored = 1
+	},
+/turf/open/floor/grayscale/darkblue,
+/area/antag_ship/vsd/med)
+"HF" = (
+/obj/structure/sink/bathroom{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"HQ" = (
+/obj/structure/table/black,
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/obj/item/tool/wirecutters,
+/obj/item/tool/surgery/bonesetter,
+/obj/item/weapon/combat_knife/pmc,
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/hall)
+"HR" = (
+/obj/machinery/door_control{
+	dir = 8;
+	id = "KZstall1"
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/vsd/hall)
+"HY" = (
+/obj/effect/landmark/start/job/vsd_engineer,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"In" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/table/black,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/obj/item/explosive/plastique,
+/turf/open/floor/iron/dark/side,
+/area/antag_ship/vsd/armory)
+"Iu" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"IB" = (
+/turf/template_noop,
+/area/template_noop)
+"IC" = (
+/obj/structure/bed/chair/office/dark/west,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"IH" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/machinery/chem_master,
+/turf/open/floor/iron/dark/textured_corner{
+	dir = 4
+	},
+/area/antag_ship/vsd/med)
+"IO" = (
+/obj/structure/table/black,
+/obj/machinery/reagentgrinder,
+/turf/open/floor/iron/dark/textured_corner,
+/area/antag_ship/vsd/med)
+"IR" = (
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"Jf" = (
+/obj/structure/mecha_wreckage/mauler,
+/turf/open/floor/plating/platebot,
+/area/antag_ship/vsd/engi)
+"Jr" = (
+/obj/machinery/bodyscanner,
+/turf/open/floor/iron/dark/textured_corner{
+	dir = 1
+	},
+/area/antag_ship/vsd/med)
+"Jv" = (
+/obj/machinery/vending/medical/kn,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/med)
+"JS" = (
+/obj/machinery/vending/weapon/vsd,
+/turf/open/floor/iron/dark/side{
+	dir = 8
+	},
+/area/antag_ship/vsd/armory)
+"Kc" = (
+/turf/closed/wall/r_wall/prison_unmeltable,
+/area/antag_ship/vsd/hall)
+"Ke" = (
+/obj/structure/cable,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"Kw" = (
+/obj/docking_port/stationary/supplykz,
+/turf/open/floor/mainship/empty,
+/area/antag_ship/vsd/port)
+"KY" = (
+/obj/structure/largecrate/supply/explosives/disposable,
+/turf/open/floor/iron/dark/corner{
+	dir = 8
+	},
+/area/antag_ship/vsd/armory)
+"Lb" = (
+/obj/structure/table/mainship,
+/obj/item/ashtray/glass,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"Le" = (
+/obj/structure/cable,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"Lv" = (
+/turf/closed/shuttle/ert{
+	icon_state = "rightengine_1";
+	opacity = 0;
+	dir = 1
+	},
+/area/space)
+"LE" = (
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/bridge)
+"LL" = (
+/obj/structure/table/black,
+/turf/open/floor/iron/dark/smooth_edge,
+/area/antag_ship/vsd/med)
+"Mi" = (
+/obj/machinery/computer/body_scanconsole,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/med)
+"Mk" = (
+/obj/machinery/light/red,
+/obj/effect/map_spawner/hypersleep/engi,
+/obj/machinery/light/built,
+/turf/open/floor/prison/darkpurple,
+/area/antag_ship/vsd/hall)
+"Ml" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/antag_ship/vsd/hall)
+"Mr" = (
+/obj/structure/table/black,
+/obj/item/storage/toolbox/syndicate,
+/obj/item/clothing/glasses/welding/superior,
+/obj/item/clothing/glasses/welding/superior,
+/obj/item/tool/weldingtool,
+/obj/item/clothing/gloves/insulated,
+/obj/item/storage/toolbox/syndicate,
+/turf/open/floor/prison/darkbrown{
+	dir = 1
+	},
+/area/antag_ship/vsd/engi)
+"MJ" = (
+/obj/structure/cable,
+/turf/open/floor/iron/dark/corner{
+	dir = 4
+	},
+/area/antag_ship/vsd/armory)
+"MK" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/effect/teleporter_linker/indestructible,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 1
+	},
+/area/antag_ship/vsd/port)
+"MN" = (
+/obj/machinery/computer/neural_station_console,
+/turf/open/floor/prison/darkpurple{
+	dir = 1
+	},
+/area/antag_ship/vsd/hall)
+"MU" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/machinery/shower{
+	pixel_y = 16
+	},
+/obj/item/tool/soap/syndie,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/vsd/hall)
+"MZ" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 1
+	},
+/turf/open/floor/prison,
+/area/antag_ship/vsd/engi)
+"Nc" = (
+/obj/machinery/vending/snack,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"Nf" = (
+/obj/machinery/loadout_vendor/vsd,
+/turf/open/floor/iron/dark/corner{
+	dir = 1
+	},
+/area/antag_ship/vsd/armory)
+"Nn" = (
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/hall)
+"Np" = (
+/obj/effect/landmark/start/job/usl,
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/turf/open/floor/iron/dark/textured_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/hall)
+"NB" = (
+/turf/open/floor/prison/darkpurple{
+	dir = 4
+	},
+/area/antag_ship/vsd/hall)
+"ND" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/closed/wall/r_wall/prison_unmeltable,
+/area/antag_ship/vsd/bridge)
+"NN" = (
+/obj/structure/table/black,
+/obj/item/clothing/suit/space/syndicate/black,
+/obj/item/clothing/head/helmet/space/syndicate/black,
+/turf/open/floor/iron/dark/side{
+	dir = 4
+	},
+/area/antag_ship/vsd/armory)
+"NW" = (
+/turf/open/floor/iron/dark/side{
+	dir = 1
+	},
+/area/antag_ship/vsd/armory)
+"Oo" = (
+/obj/effect/turf_decal/syndicateemblem/middle/right,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"Ox" = (
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"OG" = (
+/turf/closed/wall/r_wall/prison,
+/area/antag_ship)
+"OU" = (
+/obj/structure/cable,
+/obj/machinery/dropship_part_fabricator/tadpole{
+	faction = "Kurogane Neuro-Kinetics"
+	},
+/turf/open/floor/plating/plating_catwalk/prison,
+/area/antag_ship/vsd/engi)
+"OZ" = (
+/obj/structure/table/black,
+/obj/item/clothing/head/helmet/space/syndicate,
+/obj/item/clothing/suit/space/syndicate,
+/obj/item/tool/pen,
+/obj/structure/paper_bin,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/port)
+"Pk" = (
+/obj/structure/window/framed/prison/reinforced,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/bridge)
+"Pw" = (
+/obj/effect/turf_decal/warning_stripes/box,
+/obj/machinery/door/airlock/external{
+	locked = 1
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/port)
+"PL" = (
+/obj/machinery/mech_bay_recharge_port{
+	dir = 2
+	},
+/turf/open/floor/prison/darkbrown{
+	dir = 1
+	},
+/area/antag_ship/vsd/engi)
+"PX" = (
+/obj/machinery/door/airlock/mainship/generic,
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	name = "Privacy Shutters";
+	id = "KZdorm1"
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"Qg" = (
+/obj/structure/cable,
+/obj/structure/largecrate/supply/generator,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/port)
+"Qj" = (
+/obj/structure/prop/mainship/gelida/powerccable{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"Qy" = (
+/obj/structure/cable,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"QH" = (
+/obj/structure/toilet{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/antag_ship/vsd/hall)
+"QX" = (
+/obj/structure/table/black,
+/obj/item/storage/box/beakers,
+/turf/open/floor/iron/dark/textured_corner{
+	dir = 8
+	},
+/area/antag_ship/vsd/med)
+"Rd" = (
+/obj/machinery/door_control{
+	pixel_y = 8;
+	id = "KZdorm2"
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"Rf" = (
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/hall)
+"Ro" = (
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/med)
+"Rr" = (
+/obj/structure/window/framed/prison/reinforced/hull,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"Rw" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"Rx" = (
+/obj/machinery/light/built{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"Ry" = (
+/obj/structure/table/black,
+/obj/item/storage/surgical_tray,
+/obj/item/reagent_containers/spray/cleaner{
+	name = "Surgery Cleaner";
+	desc = "Someone has crossed out the Space from Space Cleaner and written in Surgery. 'Do not remove under punishment of death!!!' is scrawled on the back.";
+	pixel_x = 12;
+	pixel_y = 2
+	},
+/turf/open/floor/iron/dark/smooth_corner{
+	dir = 1
+	},
+/area/antag_ship/vsd/med)
+"RH" = (
+/obj/machinery/sleeper{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/med)
+"RJ" = (
+/obj/structure/sink{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/med)
+"RR" = (
+/obj/structure/sign/security{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"RT" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 8
+	},
+/obj/effect/landmark/start/job/vsd/liason,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"RV" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/port)
+"RX" = (
+/obj/machinery/telecomms/receiver/preset_right/kn,
+/obj/structure/window/reinforced/tinted{
+	dir = 1;
+	pixel_y = 8
+	},
+/obj/structure/window/reinforced/tinted{
+	dir = 8
+	},
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/vsd/hall)
+"Sp" = (
+/obj/structure/table/black,
+/obj/structure/cable,
+/obj/item/clothing/head/helmet/space/syndicate/black/red,
+/obj/item/clothing/suit/space/syndicate/black/red,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/port)
+"Sv" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/sign/greencross{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"SC" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/sink/bathroom{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"SI" = (
+/obj/structure/table/black,
+/obj/effect/spawner/random/misc/paperbin,
+/obj/item/tool/pen,
+/turf/open/floor/prison/redfloor,
+/area/antag_ship/vsd/bridge)
+"SL" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/red/line,
+/obj/effect/turf_decal/caution/red,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"SN" = (
+/obj/structure/cable,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/med)
+"SO" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/turf/open/floor/grayscale/darkblue,
+/area/antag_ship/vsd/med)
+"Tv" = (
+/obj/machinery/door/airlock/mainship/generic{
+	name = "\improper KN Port Airlock";
+	req_access = list(236)
+	},
+/obj/structure/cable,
+/turf/open/floor/grayscale/round/black,
+/area/antag_ship/vsd/port)
+"TB" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/obj/machinery/vending/security{
+	req_access = null
+	},
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"TD" = (
+/obj/structure/cable,
+/obj/machinery/power/terminal,
+/obj/machinery/power/apc{
+	dir = 1
+	},
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"TJ" = (
+/obj/structure/cable,
+/turf/open/floor/iron/dark/textured_half{
+	dir = 8
+	},
+/area/antag_ship/vsd/hall)
+"TX" = (
+/obj/machinery/light/built{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/prison/darkpurple{
+	dir = 1
+	},
+/area/antag_ship/vsd/hall)
+"TY" = (
+/obj/structure/prop/mainship/gelida/powercconnectorthreeside{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"Uc" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"Ue" = (
+/turf/closed/wall/r_wall/prison,
+/area/antag_ship/vsd/med)
+"Us" = (
+/obj/machinery/telecomms/hub/preset/kn,
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/vsd/hall)
+"UE" = (
+/obj/effect/landmark/start/job/usl_leader,
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 4
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"UN" = (
+/obj/structure/bed/chair/kn/neural_station,
+/turf/open/floor/prison/darkpurple{
+	dir = 1
+	},
+/area/antag_ship/vsd/hall)
+"UU" = (
+/obj/structure/prop/urban/misc/blood/blood1,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/hall)
+"UV" = (
+/obj/machinery/chem_dispenser/marine,
+/turf/open/floor/iron/dark/smooth_corner{
+	dir = 4
+	},
+/area/antag_ship/vsd/med)
+"UZ" = (
+/obj/structure/cable,
+/turf/open/floor/prison,
+/area/antag_ship/vsd/hall)
+"Vm" = (
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/vsd/hall)
+"Vs" = (
+/obj/structure/bed/chair,
+/obj/item/restraints/handcuffs/cable/red,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/iron/dark/small,
+/area/antag_ship/vsd/hall)
+"Vv" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 1
+	},
+/obj/structure/largecrate/supply/vehicle/truck,
+/turf/open/floor/iron/dark/herringbone,
+/area/antag_ship/vsd/port)
+"VR" = (
+/obj/structure/table/black,
+/obj/item/storage/box/crate/loot/materials_pack,
+/obj/item/storage/box/crate/loot/materials_pack,
+/obj/item/clothing/head/helmet/space/syndicate/black,
+/obj/item/clothing/suit/space/syndicate/black,
+/obj/item/minerupgrade/automatic,
+/turf/open/floor/iron/dark/smooth_corner{
+	dir = 8
+	},
+/area/antag_ship/vsd/port)
+"Wd" = (
+/turf/closed/shuttle/ert{
+	icon_state = "leftengine_1";
+	opacity = 0;
+	dir = 1
+	},
+/area/space)
+"Wo" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/mainship/generic,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"Wv" = (
+/obj/item/disk/kz_neurodisk,
+/obj/item/disk/kz_neurodisk,
+/obj/item/disk/kz_neurodisk,
+/obj/structure/bed/roller/hospital_empty/bigrollerbloodempty,
+/turf/open/floor/prison/darkpurple,
+/area/antag_ship/vsd/hall)
+"Xc" = (
+/obj/machinery/chem_dispenser/beer,
+/obj/structure/table/mainship,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
+"Xk" = (
+/obj/structure/cable,
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 4
+	},
+/area/antag_ship/vsd/port)
+"Xr" = (
+/obj/effect/landmark/start/job/vsd_leader,
+/obj/effect/landmark/start/job/vsd_escort,
+/obj/structure/flora/pottedplant,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"XK" = (
+/obj/effect/decal/cleanable/cobweb,
+/obj/machinery/power/smes/buildable,
+/obj/structure/cable,
+/turf/open/floor/prison/darkpurple{
+	dir = 1
+	},
+/area/antag_ship/vsd/hall)
+"XW" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/machinery/vending/MarineMed/vsd,
+/turf/open/floor/iron/dark/smooth_edge{
+	dir = 8
+	},
+/area/antag_ship/vsd/med)
+"Yd" = (
+/obj/machinery/door/airlock/mainship/generic/bathroom{
+	dir = 1
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	name = "Privacy Shutters";
+	dir = 2;
+	id = "KZstall2"
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/vsd/hall)
+"Yg" = (
+/obj/effect/urban/decal/warning/redandwhite_S,
+/turf/open/floor/grayscale/darkblue,
+/area/antag_ship/vsd/med)
+"Yh" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/machinery/optable,
+/obj/item/tank/anesthetic,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"Yl" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/sign/engie{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/hall)
+"Yr" = (
+/obj/structure/flora/pottedplant,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"YA" = (
+/obj/machinery/power/geothermal/reinforced,
+/obj/structure/prop/mainship/gelida/powerconnector{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/heatinggrate,
+/area/antag_ship/vsd/engi)
+"YH" = (
+/turf/closed/shuttle/ert{
+	icon_state = "leftengine_2";
+	opacity = 0
+	},
+/area/space)
+"YJ" = (
+/obj/structure/toilet,
+/obj/structure/window/reinforced/east,
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"YM" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/structure/prop/mainship/gelida/powerconnector{
+	dir = 8
+	},
+/obj/machinery/power/smes/buildable,
+/turf/open/floor/prison/plate,
+/area/antag_ship/vsd/engi)
+"YQ" = (
+/obj/structure/cable,
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/turf/open/floor/prison/darkpurple{
+	dir = 4
+	},
+/area/antag_ship/vsd/hall)
+"Zp" = (
+/obj/machinery/telecomms/bus/preset_four/kn,
+/obj/structure/window/reinforced/tinted{
+	dir = 1;
+	layer = 2.8;
+	pixel_y = 8
+	},
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/vsd/hall)
+"Zr" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/antag_ship/vsd/hall)
+"Zx" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber,
+/turf/open/floor/prison/blackfloor,
+/area/antag_ship/vsd/port)
+
+(1,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+xy
+xy
+xy
+xy
+xy
+xy
+xy
+xy
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+"}
+(2,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+nS
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+uk
+uk
+uk
+uk
+uk
+uk
+uk
+uk
+AT
+uk
+uk
+AT
+uk
+uk
+IB
+IB
+IB
+"}
+(3,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+uk
+ec
+ec
+uk
+uk
+ec
+ec
+uk
+uk
+Ml
+QH
+Kc
+if
+lz
+uk
+YJ
+Rf
+Rf
+Rf
+uk
+wx
+Vm
+eu
+IB
+IB
+IB
+"}
+(4,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+uk
+ec
+uk
+Pw
+uk
+ec
+uk
+uk
+oE
+kH
+YA
+iM
+Gx
+PL
+Jf
+Jf
+uk
+zN
+lz
+Kc
+lz
+zN
+uk
+pG
+Rf
+Rf
+Rf
+ey
+HR
+Vm
+uk
+AC
+AC
+IB
+"}
+(5,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+mF
+mF
+mF
+Zx
+Vv
+tN
+qg
+OG
+Ox
+Qj
+Ox
+MZ
+Le
+vB
+Qy
+Qy
+uk
+nn
+cy
+Kc
+CZ
+nn
+uk
+za
+Rf
+Rf
+Rf
+uk
+uk
+uk
+uk
+YH
+AC
+AC
+"}
+(6,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+EH
+oU
+oU
+RV
+zk
+Dw
+Kw
+OG
+mD
+TY
+vK
+jW
+kG
+kl
+yD
+At
+uk
+Iu
+wq
+hh
+wq
+zx
+uk
+SC
+Rf
+Rf
+Rf
+uk
+MU
+Vm
+uk
+Go
+YH
+Wd
+"}
+(7,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+MK
+Dw
+Dw
+Dw
+CV
+Dw
+qg
+OG
+YM
+Ox
+nb
+MZ
+HY
+Mr
+Ox
+Qy
+uk
+FG
+Rf
+Vs
+Rf
+wQ
+uk
+HF
+me
+aS
+Rf
+Yd
+hT
+Vm
+uk
+Go
+Go
+Lv
+"}
+(8,1,1) = {"
+xy
+IB
+uk
+ec
+ec
+ec
+uk
+uk
+uk
+ht
+lW
+lW
+lW
+CV
+Dw
+oT
+OG
+OU
+xV
+DN
+tA
+lU
+eU
+Ox
+TD
+uk
+pq
+Rf
+HQ
+Rf
+lV
+uk
+uk
+uk
+bI
+uk
+uk
+uk
+uk
+uk
+AC
+AC
+AC
+"}
+(9,1,1) = {"
+xy
+uk
+Bh
+xs
+fV
+uH
+DI
+OG
+OG
+VR
+OZ
+tM
+Sp
+Qg
+Cf
+Xk
+OG
+Le
+Le
+Bt
+Le
+Le
+oB
+wI
+vM
+uk
+Yh
+zc
+aS
+Rf
+TB
+uk
+Yr
+rO
+iJ
+GI
+Hn
+Bb
+Xc
+uk
+IB
+IB
+IB
+"}
+(10,1,1) = {"
+xy
+ec
+iL
+DI
+IC
+DI
+DI
+gX
+OG
+OG
+OG
+OG
+OG
+OG
+nT
+Tv
+OG
+OG
+tb
+tb
+pu
+Cl
+OG
+tb
+uk
+uk
+uk
+uk
+Wo
+uk
+uk
+uk
+Rx
+rO
+iJ
+GI
+Lb
+IR
+Da
+uk
+AC
+IB
+IB
+"}
+(11,1,1) = {"
+xy
+ec
+kS
+DI
+LE
+LE
+LE
+DI
+Pk
+Np
+in
+Nn
+Nn
+na
+Xr
+Rw
+nH
+bN
+UE
+Uc
+mq
+Rw
+Yl
+mx
+mx
+xp
+mx
+RR
+Rw
+Gs
+Rr
+rO
+rO
+rO
+iJ
+GI
+Hn
+IR
+IR
+AT
+YH
+AC
+Wd
+"}
+(12,1,1) = {"
+xy
+ec
+sA
+aP
+Ax
+vQ
+iB
+Ke
+fY
+TJ
+TJ
+Gr
+TJ
+Ad
+ej
+ej
+ej
+ej
+ej
+ej
+ej
+ej
+ej
+ej
+ej
+pw
+ej
+ej
+ej
+ej
+Zr
+iJ
+iJ
+iJ
+iJ
+GI
+Hn
+IR
+IR
+AT
+YH
+YH
+Wd
+"}
+(13,1,1) = {"
+xy
+ec
+pv
+DI
+vQ
+Oo
+LE
+DI
+Pk
+uL
+BJ
+fl
+fl
+na
+eo
+sf
+RT
+gI
+sC
+fx
+fW
+sf
+Sv
+mx
+mx
+SL
+mx
+kI
+sf
+DK
+Rr
+rO
+rO
+rO
+iJ
+GI
+Lb
+IR
+IR
+AT
+Go
+AC
+Wd
+"}
+(14,1,1) = {"
+xy
+ec
+km
+DI
+Es
+DI
+DI
+gX
+OG
+OG
+OG
+OG
+OG
+uk
+xI
+cm
+OG
+OG
+tb
+tb
+Ue
+gj
+OG
+tb
+uk
+uk
+uk
+uk
+gP
+uk
+uk
+uk
+BC
+iJ
+iJ
+GI
+Hn
+EP
+Fq
+uk
+AC
+IB
+IB
+"}
+(15,1,1) = {"
+xy
+uk
+ND
+SI
+zE
+kO
+DI
+OG
+OG
+kL
+vc
+NN
+bR
+DO
+gG
+MJ
+OG
+IO
+jB
+IH
+Ro
+SN
+XW
+Jv
+UV
+uk
+XK
+oN
+UZ
+Zp
+Us
+hl
+rO
+rO
+rO
+rO
+mx
+mx
+mx
+uk
+IB
+IB
+IB
+"}
+(16,1,1) = {"
+xy
+IB
+uk
+ec
+ec
+ec
+uk
+uk
+uk
+dE
+mI
+nP
+nP
+zC
+nP
+NW
+OG
+Fl
+GV
+eF
+xY
+xY
+xO
+xO
+LL
+uk
+TX
+yw
+UU
+vU
+nq
+uk
+Rx
+rO
+rO
+rO
+mx
+mx
+ub
+uk
+AC
+AC
+AC
+"}
+(17,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+In
+nP
+nP
+uT
+nP
+nP
+yA
+OG
+QX
+sj
+Jr
+BE
+ai
+pp
+xO
+GK
+uk
+MN
+UZ
+CN
+RX
+DR
+uk
+rO
+rO
+nv
+rO
+mx
+mx
+Nc
+uk
+YH
+YH
+Wd
+"}
+(18,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+vO
+zC
+pB
+nP
+nP
+uT
+NW
+OG
+ya
+HE
+Mi
+BE
+xe
+gr
+xO
+aZ
+uk
+wb
+UZ
+CN
+qO
+Wv
+uk
+PX
+uk
+uk
+DM
+fB
+uk
+uk
+uk
+YH
+Go
+Wd
+"}
+(19,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+KY
+mS
+JS
+JS
+GF
+tX
+Nf
+OG
+SO
+Yg
+xY
+ps
+xO
+xO
+xO
+CU
+uk
+UN
+UZ
+CN
+CN
+lg
+uk
+fs
+aT
+kc
+uk
+Rd
+bM
+kc
+uk
+Go
+AC
+AC
+"}
+(20,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+uk
+ec
+uk
+eu
+uk
+ec
+uk
+uk
+oW
+pI
+be
+RH
+RJ
+vq
+iW
+Ry
+uk
+AY
+UZ
+CN
+CN
+Mk
+uk
+yu
+IR
+IR
+uk
+yu
+IR
+IR
+uk
+AC
+AC
+IB
+"}
+(21,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+uk
+ec
+ec
+uk
+uk
+ec
+ec
+uk
+uk
+GC
+YQ
+hi
+NB
+FF
+uk
+vm
+IR
+pe
+uk
+vm
+IR
+pe
+hS
+IB
+IB
+IB
+"}
+(22,1,1) = {"
+xy
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+uk
+uk
+uk
+uk
+uk
+uk
+uk
+uk
+AT
+AT
+uk
+AT
+AT
+uk
+uk
+IB
+IB
+IB
+"}

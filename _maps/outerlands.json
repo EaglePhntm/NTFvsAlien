@@ -1,0 +1,6 @@
+{
+    "map_name": "Outerlands",
+    "map_path": "map_files/antagmap",
+    "map_file": "outerlands.dmm",
+    "traits": [{"Antag Ship": true}, {"Antag Ship": true}, {"Antag Ship": true}, {"Antag Ship": true}]
+}

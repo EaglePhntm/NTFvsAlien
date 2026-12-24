@@ -30,7 +30,7 @@
 /obj/docking_port/stationary/marine_dropship/minidropship/cult
 	name = "Technical Vehicle Parking Spot"
 	id = SHUTTLE_CULTTADPOLE
-	//roundstart_template = /datum/map_template/shuttle/minidropship/cult
+	roundstart_template = /datum/map_template/shuttle/minidropship/cult
 
 
 /obj/docking_port/mobile/marine_dropship/minidropship/cult
@@ -45,7 +45,7 @@
 /obj/docking_port/stationary/marine_dropship/minidropship/colmil
 	name = "CM Minidropship Parking Spot"
 	id = SHUTTLE_CMTADPOLE
-	//roundstart_template = /datum/map_template/shuttle/minidropship/colmil
+	roundstart_template = /datum/map_template/shuttle/minidropship/colmil
 
 /obj/docking_port/mobile/marine_dropship/minidropship/colmil
 	name = "CM Tadpole"

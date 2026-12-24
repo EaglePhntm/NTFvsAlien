@@ -18,7 +18,7 @@
 	pixel_y = 8
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "ag" = (
 /obj/effect/turf_decal/tile/full/black,
 /obj/machinery/light/mainship{
@@ -58,7 +58,7 @@
 "au" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "av" = (
 /obj/structure/largecrate/supply/supplies/plasteel,
 /turf/open/floor/mainship/black/full,
@@ -76,13 +76,13 @@
 /obj/structure/table/reinforced,
 /obj/machinery/microwave,
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "aA" = (
 /obj/structure/window/framed/urban/reinforced{
 	color = "#64af4b"
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "aB" = (
 /obj/structure/toilet{
 	dir = 4
@@ -120,7 +120,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "aN" = (
 /obj/structure/cryopods,
 /turf/open/floor/mainship/mono,
@@ -142,7 +142,7 @@
 "aQ" = (
 /obj/structure/flora/tree/dead/drought,
 /turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
-/area/space)
+/area/outerlands)
 "aS" = (
 /obj/machinery/light/mainship/small{
 	dir = 8
@@ -171,7 +171,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "bb" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship)
@@ -193,7 +193,7 @@
 /obj/structure/bed/fancy,
 /obj/item/bedsheet/captain,
 /turf/open/floor/urban/carpet/carpetred,
-/area/space)
+/area/outerlands)
 "bg" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
@@ -226,7 +226,7 @@
 	color = "#8c6946"
 	},
 /turf/open/floor/plating/ground/dirt_desert,
-/area/space)
+/area/outerlands)
 "bB" = (
 /obj/effect/landmark/start/latejoinclfcell,
 /obj/effect/map_spawner/human_fluid_alt,
@@ -331,18 +331,18 @@
 "cg" = (
 /obj/structure/table/wood,
 /turf/open/floor/urban/carpet/carpetred,
-/area/space)
+/area/outerlands)
 "ci" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "cj" = (
 /obj/structure/table/black,
 /obj/machinery/griddle,
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "ck" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/plating/ground/dirt,
@@ -352,7 +352,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "cm" = (
 /obj/structure/largecrate/random,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -363,7 +363,7 @@
 "cn" = (
 /obj/effect/forcefield/fog,
 /turf/open/liquid/water/river/autosmooth/desert/deep,
-/area/space)
+/area/outerlands)
 "co" = (
 /obj/structure/largecrate/supply/medicine/medkits,
 /turf/open/floor/plating/asteroidfloor,
@@ -455,10 +455,10 @@
 /obj/item/tool/kitchen/knife,
 /obj/item/tool/kitchen/rollingpin,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "cT" = (
 /turf/open/liquid/water/river/autosmooth/desert,
-/area/space)
+/area/outerlands)
 "cU" = (
 /turf/closed/shuttle/ert{
 	icon_state = "leftengine_1";
@@ -657,7 +657,7 @@
 "dT" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/urban/carpet/carpetgreendeco,
-/area/space)
+/area/outerlands)
 "dU" = (
 /obj/structure/bed/chair/comfy{
 	dir = 8
@@ -668,7 +668,7 @@
 /obj/structure/bed/bedroll,
 /obj/item/bedsheet/brown,
 /turf/open/floor/urban/carpet/carpetgreendeco,
-/area/space)
+/area/outerlands)
 "dW" = (
 /turf/closed/shuttle/ert{
 	icon_state = "rightengine_2";
@@ -688,7 +688,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "ef" = (
 /turf/open/floor/mainship/black{
 	dir = 5
@@ -726,7 +726,7 @@
 	pixel_x = -12
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "er" = (
 /obj/machinery/power/apc,
 /obj/structure/cable,
@@ -770,13 +770,13 @@
 /area/antag_ship/clf_base/hallways/inside)
 "eF" = (
 /turf/open/space/basic,
-/area/space)
+/area/outerlands)
 "eH" = (
 /obj/structure/toilet{
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "eI" = (
 /obj/structure/inflatable/popped,
 /turf/open/floor/plating/ground/dirt,
@@ -801,10 +801,10 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "eQ" = (
 /turf/open/openspace,
-/area/space)
+/area/outerlands)
 "eS" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
@@ -888,7 +888,7 @@
 "fq" = (
 /obj/structure/toilet,
 /turf/open/floor/urban/metal/metalwhitefull,
-/area/space)
+/area/outerlands)
 "fr" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
 /area/antag_ship/icc/hangar/east)
@@ -971,7 +971,7 @@
 	dir = 8
 	},
 /turf/open/liquid/water/river/autosmooth/desert/deep,
-/area/space)
+/area/outerlands)
 "fP" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -1004,11 +1004,11 @@
 "fV" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/urban/metal/metalwhitefull,
-/area/space)
+/area/outerlands)
 "fW" = (
 /obj/structure/window/framed/wood,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "fY" = (
 /obj/machinery/vending/MarineMed/pmc,
 /turf/open/floor/prison/whitegreen{
@@ -1036,7 +1036,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "gg" = (
 /obj/structure/largecrate/supply/ammo,
 /obj/effect/turf_decal/trimline/brown/filled/warning{
@@ -1050,7 +1050,7 @@
 /area/antag_ship/clf_base/medbay)
 "gi" = (
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "gk" = (
 /obj/machinery/computer,
 /turf/open/floor/mainship/mono,
@@ -1062,7 +1062,7 @@
 	dir = 4
 	},
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "gn" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -1108,7 +1108,7 @@
 "gG" = (
 /obj/effect/forcefield/fog,
 /turf/open/floor/plating/ground/dirt_desert,
-/area/space)
+/area/outerlands)
 "gI" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
 /area/antag_ship/clf_base/techroom)
@@ -1232,11 +1232,11 @@
 /turf/open/floor/carpet/black{
 	color = "#ffc378"
 	},
-/area/space)
+/area/outerlands)
 "ho" = (
 /obj/effect/forcefield/fog,
 /turf/open/liquid/water/river/autosmooth/desert,
-/area/space)
+/area/outerlands)
 "hp" = (
 /obj/machinery/iv_drip,
 /obj/machinery/light/mainship/small{
@@ -1293,7 +1293,7 @@
 "hy" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "hC" = (
 /obj/effect/turf_decal/trimline/blue/end{
 	dir = 1
@@ -1390,7 +1390,7 @@
 "ig" = (
 /obj/effect/forcefield/fog,
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/space)
+/area/outerlands)
 "ih" = (
 /obj/effect/landmark/start/job/pmc,
 /obj/structure/cable,
@@ -1416,7 +1416,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "io" = (
 /obj/structure/prop/mainship/invincibleshutter,
 /turf/open/floor/mainship/mono,
@@ -1463,7 +1463,7 @@
 "iB" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "iC" = (
 /obj/structure/prop/mainship/mapping_computer,
 /obj/machinery/light/mainship{
@@ -1485,7 +1485,7 @@
 /area/antag_ship/clf_base/lounge)
 "iI" = (
 /turf/closed/wall/kutjevo,
-/area/space)
+/area/outerlands)
 "iJ" = (
 /obj/structure/table/mainship,
 /obj/item/storage/belt/shotgun/icc/mixed,
@@ -1501,7 +1501,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "iQ" = (
 /obj/machinery/iv_drip,
 /obj/machinery/light/mainship{
@@ -1537,7 +1537,7 @@
 "iV" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/engine/cult,
-/area/space)
+/area/outerlands)
 "iX" = (
 /obj/machinery/vending/uniform_supply/pmc,
 /turf/open/floor/mainship/sterile/plain,
@@ -1547,7 +1547,7 @@
 	pixel_y = -32
 	},
 /turf/open/floor/urban/carpet/carpetred,
-/area/space)
+/area/outerlands)
 "jb" = (
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod/respawning,
@@ -1634,7 +1634,7 @@
 "jI" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/urban/carpet/carpetgreendeco,
-/area/space)
+/area/outerlands)
 "jL" = (
 /obj/structure/sink/bathroom{
 	dir = 4;
@@ -1667,7 +1667,7 @@
 "jV" = (
 /obj/machinery/miner/damaged/platinum,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "jW" = (
 /obj/machinery/floodlight/outpost/oscar,
 /turf/open/floor/plating/ground/concrete/lines{
@@ -1736,7 +1736,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 1
 	},
-/area/space)
+/area/outerlands)
 "ko" = (
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base/reedroom)
@@ -1764,11 +1764,11 @@
 /obj/structure/bed/fancy,
 /obj/item/bedsheet/captain,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "kx" = (
 /obj/structure/prop/urban/supermart/rack/longrackempty,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "kz" = (
 /turf/closed/wall,
 /area/antag_ship/clf_base/hallways/inside)
@@ -1783,7 +1783,7 @@
 /area/antag_ship/icc/hangar/east)
 "kB" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
-/area/space)
+/area/outerlands)
 "kC" = (
 /obj/structure/table/mainship,
 /obj/item/storage/backpack/icc,
@@ -1853,15 +1853,15 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "la" = (
 /obj/effect/forcefield/fog,
 /turf/open/openspace,
-/area/space)
+/area/outerlands)
 "lc" = (
 /obj/structure/platform_decoration,
 /turf/open/liquid/water/river/autosmooth/desert,
-/area/space)
+/area/outerlands)
 "lf" = (
 /turf/open/floor/wood/darker,
 /area/antag_ship/pmc_ntf/port/quarters)
@@ -1873,7 +1873,7 @@
 "lh" = (
 /obj/structure/flora/ausbushes/palebush,
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "li" = (
 /obj/machinery/quick_vendor/icc,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -1909,7 +1909,7 @@
 "lp" = (
 /obj/structure/platform_decoration,
 /turf/open/liquid/water/river/autosmooth/desert/deep,
-/area/space)
+/area/outerlands)
 "lr" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
@@ -1921,7 +1921,7 @@
 /obj/structure/bed/bedroll,
 /obj/item/bedsheet/brown,
 /turf/open/floor/urban/carpet/carpetbeige,
-/area/space)
+/area/outerlands)
 "lt" = (
 /obj/machinery/power/apc{
 	dir = 8
@@ -2009,7 +2009,7 @@
 "lP" = (
 /obj/structure/bed/urban/bunkbed3,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "lQ" = (
 /obj/machinery/door/airlock/mainship/command/FCDRoffice{
 	dir = 2;
@@ -2060,11 +2060,11 @@
 /area/antag_ship/pmc_ntf/center/armory)
 "mb" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/cement,
-/area/space)
+/area/outerlands)
 "mi" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "mj" = (
 /obj/structure/curtain/open/medical,
 /turf/open/floor/plating,
@@ -2084,11 +2084,11 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 1
 	},
-/area/space)
+/area/outerlands)
 "mm" = (
 /obj/structure/flora/ausbushes/leafybush,
 /turf/open/floor/grass,
-/area/space)
+/area/outerlands)
 "mp" = (
 /obj/machinery/light/red{
 	dir = 1
@@ -2118,7 +2118,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "mx" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
@@ -2223,11 +2223,11 @@
 "mX" = (
 /obj/structure/prop/urban/vehicles/large/truck/truck1,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "mZ" = (
 /obj/structure/flora/ausbushes/fernybush,
 /turf/open/floor/grass,
-/area/space)
+/area/outerlands)
 "na" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -2271,7 +2271,7 @@
 "nm" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/plating/ground/dirt_desert,
-/area/space)
+/area/outerlands)
 "no" = (
 /obj/docking_port/stationary/crashmode{
 	name = "CM Crashland point 2";
@@ -2320,7 +2320,7 @@
 /obj/effect/landmark/xeno_resin_wall,
 /obj/effect/landmark/xeno_resin_wall,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "nD" = (
 /obj/machinery/vending/weapon/pmc,
 /obj/machinery/light/mainship{
@@ -2364,12 +2364,12 @@
 /turf/open/floor/urban/carpet/carpetblack{
 	color = "#ffc378"
 	},
-/area/space)
+/area/outerlands)
 "nS" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "nT" = (
 /turf/closed/mineral/smooth,
 /area/antag_ship/icc/warehouse)
@@ -2390,7 +2390,7 @@
 "nZ" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "oa" = (
 /obj/effect/turf_decal/trimline/brown/warning,
 /turf/open/floor/mainship/mono,
@@ -2452,7 +2452,7 @@
 "on" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/urban/carpet/carpetbluedeco,
-/area/space)
+/area/outerlands)
 "oo" = (
 /obj/structure/toilet{
 	dir = 4
@@ -2467,7 +2467,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "os" = (
 /obj/structure/bed/chair/east{
 	dir = 2
@@ -2482,7 +2482,7 @@
 	req_access = null
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "oz" = (
 /obj/machinery/door/airlock/mainship/security/glass{
 	req_access = list(255);
@@ -2516,16 +2516,16 @@
 	},
 /obj/machinery/light/spot/blue,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "oH" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "oI" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "oJ" = (
 /obj/machinery/light/mainship{
 	light_color = "#da2f1b"
@@ -2558,7 +2558,7 @@
 /area/antag_ship/icc/hangar/east)
 "oT" = (
 /turf/closed/wall/cult,
-/area/space)
+/area/outerlands)
 "oU" = (
 /obj/structure/bed/chair/office/dark/north,
 /turf/open/floor/mainship/mono,
@@ -2576,6 +2576,10 @@
 /obj/machinery/vending/cigarette,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
+"oZ" = (
+/obj/effect/spawner/modularmap/outerlands/usl_ship,
+/turf/open/openspace,
+/area/outerlands)
 "pa" = (
 /turf/closed/shuttle/ert/engines/left{
 	dir = 4
@@ -2591,7 +2595,7 @@
 /area/antag_ship/icc/prisoner_holding)
 "pd" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "pf" = (
 /obj/effect/turf_decal/trimline/brown/filled/warning{
 	dir = 8
@@ -2675,7 +2679,7 @@
 /obj/structure/prop/mainship/railing{
 	dir = 4
 	},
-/obj/machinery/vending/clf_market,
+/obj/machinery/vending/black_market/clf_market,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/requisition)
 "pB" = (
@@ -2691,13 +2695,13 @@
 	dir = 8
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "pL" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "pM" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 4
@@ -2741,7 +2745,7 @@
 "pX" = (
 /obj/machinery/processor,
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "pY" = (
 /obj/machinery/telecomms/receiver/preset_right/cm,
 /turf/open/floor/bcircuit/anim,
@@ -2753,7 +2757,7 @@
 	pixel_y = 2
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "qa" = (
 /obj/structure/barricade/folding{
 	dir = 8
@@ -2779,14 +2783,14 @@
 "qf" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "qj" = (
 /obj/structure/bookcase,
 /obj/item/paper/tutorial/hypobelt,
 /obj/item/paper/tutorial/lifesaver,
 /obj/item/paper/tutorial/medical,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "qm" = (
 /obj/machinery/robotic_cradle,
 /turf/open/floor/mainship/mono,
@@ -2815,7 +2819,7 @@
 "qD" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "qE" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
 /area/antag_ship/icc/hangar/east)
@@ -2829,11 +2833,11 @@
 "qI" = (
 /obj/machinery/light/spot/blue,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "qJ" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/urban/carpet/carpetblue,
-/area/space)
+/area/outerlands)
 "qK" = (
 /obj/effect/turf_decal/trimline/yellow/filled/warning,
 /obj/effect/turf_decal/trimline/yellow/mid_joiner,
@@ -2846,7 +2850,7 @@
 /area/antag_ship/icc/living_area)
 "qP" = (
 /turf/open/floor/engine/cult,
-/area/space)
+/area/outerlands)
 "qR" = (
 /obj/machinery/loadout_vendor/pmc,
 /turf/open/floor/mainship/sterile/plain,
@@ -2855,7 +2859,7 @@
 /turf/open/urban/street/sidewalkfull{
 	color = "#be9664"
 	},
-/area/space)
+/area/outerlands)
 "qT" = (
 /obj/structure/cable,
 /obj/effect/landmark/start/job/som/icc_guard,
@@ -2878,7 +2882,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "ra" = (
 /obj/structure/table/reinforced,
 /obj/machinery/light/mainship{
@@ -2961,7 +2965,7 @@
 "ru" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/urban/carpet/carpetblue,
-/area/space)
+/area/outerlands)
 "rw" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/bed/bedroll,
@@ -2972,14 +2976,14 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "rA" = (
 /obj/effect/landmark/excavation_site_spawner,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "rB" = (
 /turf/closed/wall/wood,
-/area/space)
+/area/outerlands)
 "rE" = (
 /obj/effect/landmark/start/job/pmc_sniper,
 /turf/open/floor/mainship/black/full,
@@ -3009,13 +3013,13 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "rN" = (
 /obj/structure/window/framed/kutjevo/orange,
 /turf/open/urban/street/sidewalkfull{
 	color = "#be9664"
 	},
-/area/space)
+/area/outerlands)
 "rO" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/glass_command{
@@ -3076,7 +3080,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "sb" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
@@ -3131,7 +3135,7 @@
 	pixel_y = -6
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "sq" = (
 /obj/structure/stairs/multiz{
 	icon_state = "ramptop";
@@ -3139,7 +3143,7 @@
 	dir = 4
 	},
 /turf/open/openspace,
-/area/space)
+/area/outerlands)
 "sr" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 4
@@ -3154,7 +3158,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "sw" = (
 /obj/machinery/light/small{
 	dir = 1
@@ -3181,7 +3185,7 @@
 "sD" = (
 /obj/structure/window/framed/kutjevo/orange,
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "sE" = (
 /obj/machinery/light/red{
 	dir = 8
@@ -3207,7 +3211,7 @@
 /area/antag_ship/clf_base/reedroom)
 "sI" = (
 /turf/open/floor/plating/ground/desertdam/cave,
-/area/space)
+/area/outerlands)
 "sJ" = (
 /obj/structure/largecrate/supply/supplies/cloth,
 /turf/open/floor/plating/ground/dirt,
@@ -3232,7 +3236,7 @@
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "sQ" = (
 /obj/structure/prop/mainship/invincibleshutter,
 /obj/structure/prop/mainship/doorblocker/command,
@@ -3304,7 +3308,7 @@
 /area/antag_ship/icc/hangar/east)
 "to" = (
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "tp" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/urban/carpet,
@@ -3325,7 +3329,7 @@
 /area/antag_ship/icc/living_area)
 "tA" = (
 /turf/open/floor/plating/ground/dirt_desert,
-/area/space)
+/area/outerlands)
 "tB" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 4
@@ -3376,7 +3380,7 @@
 	dir = 6;
 	color = "#a57d4b"
 	},
-/area/space)
+/area/outerlands)
 "tN" = (
 /obj/effect/landmark/start/job/pmc,
 /obj/structure/cable,
@@ -3400,11 +3404,11 @@
 /obj/item/clothing/under/marine/camo/woodland,
 /obj/item/clothing/under/marine/camo/woodland,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "tT" = (
 /obj/effect/forcefield/fog,
 /turf/closed/mineral,
-/area/space)
+/area/outerlands/underground)
 "tV" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/asteroidfloor,
@@ -3432,7 +3436,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "ui" = (
 /obj/machinery/telecomms/server/presets/common/pmc,
 /turf/open/floor/bcircuit/anim,
@@ -3474,11 +3478,11 @@
 /obj/item/ammo_magazine/rifle/mpi_km/black,
 /obj/item/ammo_magazine/rifle/mpi_km/black,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "ur" = (
 /obj/machinery/washing_machine,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "us" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -3555,7 +3559,7 @@
 	},
 /obj/structure/table/reinforced,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "uO" = (
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/living_area)
@@ -3567,7 +3571,7 @@
 /obj/machinery/washing_machine,
 /obj/machinery/light/spot/blue,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "uT" = (
 /obj/structure/largecrate/supply/supplies/plastic,
 /turf/open/floor/mainship/mono,
@@ -3623,7 +3627,7 @@
 	pixel_y = 24
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "vr" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
 /area/antag_ship/clf_base/hallways/inside)
@@ -3632,7 +3636,7 @@
 	dir = 4;
 	color = "#a57d4b"
 	},
-/area/space)
+/area/outerlands)
 "vu" = (
 /obj/machinery/door/airlock/mainship/generic,
 /turf/open/floor/iron/white/smooth_edge{
@@ -3654,7 +3658,7 @@
 "vy" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "vz" = (
 /obj/machinery/vending/hydronutrients,
 /obj/effect/turf_decal/siding/wood{
@@ -3722,7 +3726,7 @@
 /area/antag_ship/icc/living_area)
 "vQ" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
-/area/space)
+/area/outerlands)
 "vR" = (
 /obj/machinery/light/small{
 	dir = 1
@@ -3755,14 +3759,14 @@
 /obj/structure/table/wood,
 /obj/machinery/reagentgrinder,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "wd" = (
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/tile/chapel{
 	dir = 10;
 	color = "#a57d4b"
 	},
-/area/space)
+/area/outerlands)
 "wf" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner{
 	dir = 8
@@ -3793,7 +3797,7 @@
 "wk" = (
 /obj/structure/flora/ausbushes/stalkybush,
 /turf/open/floor/grass,
-/area/space)
+/area/outerlands)
 "wo" = (
 /obj/structure/prop/mainship/chimney{
 	dir = 4;
@@ -3801,7 +3805,7 @@
 	pixel_x = -8
 	},
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "wr" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 10
@@ -3834,14 +3838,14 @@
 /area/antag_ship/icc/generator_room)
 "wJ" = (
 /turf/open/floor/urban/carpet/carpetbeige,
-/area/space)
+/area/outerlands)
 "wK" = (
 /obj/structure/bookcase,
 /obj/item/book,
 /obj/item/book,
 /obj/item/book,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "wP" = (
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/structure/cable,
@@ -3890,7 +3894,7 @@
 /area/antag_ship/clf_base/sleeproom)
 "xb" = (
 /turf/open/liquid/water/river/autosmooth/desert/deep,
-/area/space)
+/area/outerlands)
 "xc" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/box/crate/loot/materials_pack,
@@ -3900,7 +3904,7 @@
 "xd" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/floor/grass,
-/area/space)
+/area/outerlands)
 "xf" = (
 /obj/item/reagent_containers/spray/cleaner,
 /obj/item/reagent_containers/spray/cleaner,
@@ -3926,7 +3930,7 @@
 "xj" = (
 /obj/structure/prop/urban/misc/trash/blue,
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "xk" = (
 /obj/structure/table/mainship/nometal,
 /obj/machinery/faxmachine/pmc,
@@ -3964,7 +3968,7 @@
 	dir = 1;
 	color = "#a57d4b"
 	},
-/area/space)
+/area/outerlands)
 "xy" = (
 /obj/machinery/telecomms/hub/preset/cult,
 /turf/open/floor/plating/asteroidfloor,
@@ -4002,7 +4006,7 @@
 "xG" = (
 /obj/structure/flora/ausbushes/grassybush,
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "xH" = (
 /obj/structure/largecrate/supply/supplies/coifs,
 /obj/effect/turf_decal/trimline/brown/filled/warning{
@@ -4044,7 +4048,7 @@
 "xS" = (
 /obj/structure/stairs/multiz/directional/west,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "xU" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/mainship/office,
@@ -4077,7 +4081,7 @@
 /obj/effect/ai_node,
 /obj/effect/landmark/start/job/xenomorph,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "yf" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 4
@@ -4235,7 +4239,7 @@
 /obj/structure/table/wood,
 /obj/machinery/reagentgrinder,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "zp" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/structure/rack,
@@ -4279,7 +4283,7 @@
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "zD" = (
 /obj/structure/cable,
 /obj/structure/largecrate/supply/generator,
@@ -4292,7 +4296,7 @@
 	dir = 4
 	},
 /turf/open/liquid/water/river/autosmooth/desert,
-/area/space)
+/area/outerlands)
 "zG" = (
 /obj/structure/window/framed/colony,
 /turf/open/floor/plating,
@@ -4300,7 +4304,7 @@
 "zH" = (
 /obj/effect/forcefield/fog,
 /turf/open/floor/plating/ground/dirt2,
-/area/space)
+/area/outerlands)
 "zJ" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
@@ -4321,7 +4325,7 @@
 	color = "#8c6946"
 	},
 /turf/open/floor/urban/carpet/carpetred,
-/area/space)
+/area/outerlands)
 "zO" = (
 /turf/open/floor/tile/chapel,
 /area/antag_ship/clf_base/reedroom)
@@ -4357,7 +4361,7 @@
 "Ad" = (
 /obj/effect/landmark/xeno_resin_wall,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "Ae" = (
 /obj/structure/prop/mainship/sensor_computer1,
 /obj/structure/cable,
@@ -4393,7 +4397,7 @@
 	color = "#64af4b"
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Ao" = (
 /obj/structure/window/reinforced,
 /obj/structure/cable,
@@ -4405,16 +4409,16 @@
 /area/antag_ship/clf_base/lounge)
 "As" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/space)
+/area/outerlands)
 "At" = (
 /turf/open/floor/mainship/silver/full{
 	color = "#734b19"
 	},
-/area/space)
+/area/outerlands)
 "Aw" = (
 /obj/effect/forcefield/fog,
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "Ax" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
@@ -4435,7 +4439,7 @@
 "AD" = (
 /obj/effect/landmark/xeno_silo_spawn,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "AE" = (
 /obj/machinery/computer/sleep_console,
 /turf/open/floor/mainship/sterile/dark,
@@ -4481,7 +4485,7 @@
 /area/antag_ship/icc/hangar/east)
 "AV" = (
 /turf/open/floor/plating/plating_catwalk/prison,
-/area/space)
+/area/outerlands)
 "Ba" = (
 /obj/machinery/light/red{
 	dir = 8
@@ -4561,7 +4565,7 @@
 "Bz" = (
 /obj/structure/table/wood,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "BC" = (
 /turf/closed/wall/brick,
 /area/antag_ship/clf_base/hallways/outside)
@@ -4633,7 +4637,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "BT" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner,
 /obj/effect/turf_decal/siding/wideplating_new/light{
@@ -4753,14 +4757,14 @@
 	desc = "A black M10 pattern marine helmet, likely from fallen colony-based marines or old battles. It has been painted black & repurposed for use by another military."
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Cv" = (
 /obj/effect/forcefield/fog,
 /turf/closed/mineral/smooth,
-/area/space)
+/area/outerlands)
 "Cy" = (
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Cz" = (
 /obj/machinery/power/apc,
 /obj/structure/cable,
@@ -4771,7 +4775,7 @@
 	id = "cmbunker"
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/space)
+/area/outerlands)
 "CB" = (
 /turf/open/floor/mainship/sterile/plain,
 /area/antag_ship/pmc_ntf/starboard/spaceport)
@@ -4780,7 +4784,7 @@
 	pixel_x = -16
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "CD" = (
 /obj/effect/turf_decal/trimline/dark_blue,
 /obj/structure/sign/safety/medical,
@@ -4823,7 +4827,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "CK" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -4840,7 +4844,7 @@
 	pixel_y = -1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "CO" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/plain,
@@ -4887,7 +4891,7 @@
 "Da" = (
 /obj/effect/landmark/xeno_resin_door,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "Dc" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
@@ -4914,13 +4918,13 @@
 	pixel_y = 10
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Di" = (
 /obj/structure/platform_decoration{
 	dir = 4
 	},
 /turf/open/liquid/water/river/autosmooth/desert/deep,
-/area/space)
+/area/outerlands)
 "Dk" = (
 /turf/closed/wall/mainship/gray/outer,
 /area/antag_ship)
@@ -4932,7 +4936,7 @@
 	dir = 2
 	},
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "Ds" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -4963,7 +4967,7 @@
 /area/antag_ship/icc/living_area)
 "DH" = (
 /turf/open/floor/urban/carpet/carpetgreendeco,
-/area/space)
+/area/outerlands)
 "DJ" = (
 /obj/structure/window/reinforced/west,
 /obj/structure/rock/basalt/alt5,
@@ -4976,7 +4980,7 @@
 "DL" = (
 /obj/structure/mineral_door/wood,
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "DM" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -4991,7 +4995,7 @@
 /turf/closed/wall/urban/colony{
 	color = "#64af4b"
 	},
-/area/space)
+/area/outerlands)
 "DO" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -5082,7 +5086,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Em" = (
 /obj/structure/prop/urban/misc/fire/firebarrel,
 /turf/open/floor/plating/ground/dirt,
@@ -5112,7 +5116,7 @@
 "Ey" = (
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "EB" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -5240,7 +5244,7 @@
 	desc = "A footlocker crate"
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Fw" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -5293,7 +5297,7 @@
 /area/antag_ship/pmc_ntf/aft/engiroom/port)
 "FR" = (
 /turf/open/floor/urban/carpet/carpetblue,
-/area/space)
+/area/outerlands)
 "FT" = (
 /obj/effect/landmark/start/latejoinclfcell,
 /obj/effect/map_spawner/human_fluid_alt,
@@ -5311,7 +5315,11 @@
 	id = "cmbunker"
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
-/area/space)
+/area/outerlands)
+"FX" = (
+/obj/effect/spawner/modularmap/outerlands/vsd_ship,
+/turf/open/openspace,
+/area/outerlands)
 "FY" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/carpet/royalblack,
@@ -5319,7 +5327,7 @@
 "FZ" = (
 /obj/structure/bed/stool,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "Ga" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /obj/structure/rack,
@@ -5353,7 +5361,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Gf" = (
 /obj/machinery/telecomms/broadcaster/preset_left/pmc,
 /turf/open/floor/bcircuit/anim,
@@ -5387,7 +5395,7 @@
 /area/antag_ship/icc/hangar/west)
 "Gp" = (
 /turf/open/floor/urban/metal/metalwhitefull,
-/area/space)
+/area/outerlands)
 "Gq" = (
 /obj/structure/closet,
 /obj/item/ammo_magazine/rifle/m16,
@@ -5411,7 +5419,7 @@
 /obj/item/ammo_magazine/rifle/m16,
 /obj/item/ammo_magazine/rifle/m16,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Gr" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 5
@@ -5461,7 +5469,7 @@
 "GD" = (
 /obj/structure/flora/ausbushes/grassybush,
 /turf/open/floor/grass,
-/area/space)
+/area/outerlands)
 "GE" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 5
@@ -5483,7 +5491,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "GP" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -5496,7 +5504,7 @@
 "GR" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "GS" = (
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
@@ -5510,7 +5518,7 @@
 "GV" = (
 /obj/structure/stairs/multiz/directional/north,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "GX" = (
 /turf/open/floor/mainship/black/full,
 /area/antag_ship/pmc_ntf/center/armory)
@@ -5569,7 +5577,7 @@
 /turf/closed/wall/urban/colony{
 	color = "#64af4b"
 	},
-/area/space)
+/area/outerlands)
 "Hs" = (
 /obj/machinery/marine_selector/clothes/synth{
 	vendor_role = /datum/job/survivor/synth
@@ -5608,14 +5616,14 @@
 /obj/structure/bed/bedroll,
 /obj/item/bedsheet/brown,
 /turf/open/floor/urban/carpet/carpetblue,
-/area/space)
+/area/outerlands)
 "HH" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "HJ" = (
 /turf/open/floor/plating,
-/area/space)
+/area/outerlands)
 "HL" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /obj/item/reagent_containers/food/snacks/flour,
@@ -5624,7 +5632,7 @@
 /obj/item/reagent_containers/food/snacks/flour,
 /obj/item/reagent_containers/food/snacks/flour,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "HN" = (
 /obj/structure/table/wood/fancy,
 /obj/machinery/computer/security,
@@ -5707,7 +5715,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Ij" = (
 /obj/structure/cable,
 /obj/effect/map_spawner/hypersleep/explo{
@@ -5758,7 +5766,7 @@
 "IB" = (
 /obj/effect/landmark/patrol_point/tgmc_21,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "IC" = (
 /obj/structure/cable,
 /obj/machinery/power/apc{
@@ -5772,7 +5780,7 @@
 	dir = 6;
 	color = "#a57d4b"
 	},
-/area/space)
+/area/outerlands)
 "IF" = (
 /obj/machinery/vending/weapon/pmc,
 /turf/open/floor/mainship/sterile/plain,
@@ -5808,7 +5816,7 @@
 	dir = 1
 	},
 /turf/open/liquid/water/river/autosmooth/desert/deep,
-/area/space)
+/area/outerlands)
 "IQ" = (
 /obj/structure/cable,
 /obj/machinery/light/small{
@@ -5837,7 +5845,7 @@
 /obj/machinery/light/spot/blue,
 /obj/structure/table/reinforced,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Jc" = (
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/effect/turf_decal/trimline/dark_blue/line{
@@ -5889,7 +5897,7 @@
 	dir = 8
 	},
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "Jq" = (
 /obj/machinery/vending/engivend/icc,
 /turf/open/floor/mainship/mono,
@@ -5923,7 +5931,7 @@
 /obj/item/paper/tutorial/smartmachinegunner,
 /obj/item/paper/tutorial/smartminigunner,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Jv" = (
 /obj/structure/cable,
 /turf/open/floor/plating,
@@ -5932,9 +5940,13 @@
 /obj/machinery/washing_machine,
 /turf/open/floor/iron/white/textured,
 /area/antag_ship/pmc_ntf/port/quarters)
+"Jx" = (
+/obj/structure/outerlands_exit,
+/turf/open/floor/plating/ground/desertdam/asphalt,
+/area/outerlands)
 "Jy" = (
 /turf/open/floor/plating/ground/dirt2,
-/area/space)
+/area/outerlands)
 "JB" = (
 /obj/structure/catwalk,
 /turf/open/floor/plating,
@@ -6036,7 +6048,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Kd" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -6048,7 +6060,7 @@
 /obj/structure/table/wood,
 /obj/item/tool/kitchen/knife,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "Kh" = (
 /obj/machinery/power/apc{
 	dir = 8
@@ -6061,7 +6073,7 @@
 	dir = 6
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "Kl" = (
 /obj/machinery/door_control{
 	id = "cmdorm8";
@@ -6098,7 +6110,7 @@
 	dir = 10
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "Kv" = (
 /obj/prop/mainship/prop/news_tv,
 /turf/closed/wall/mainship/gray,
@@ -6136,16 +6148,16 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "KG" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "KH" = (
 /turf/closed/mineral,
-/area/space)
+/area/outerlands/underground)
 "KJ" = (
 /obj/structure/flora/pottedplant,
 /obj/machinery/door_control{
@@ -6236,7 +6248,7 @@
 /obj/item/tool/lighter/zippo,
 /obj/item/book,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "Lg" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -6285,7 +6297,7 @@
 "Ly" = (
 /obj/structure/closet/crate/trashcart,
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "LA" = (
 /turf/closed/shuttle/ert{
 	icon_state = "rightengine_1";
@@ -6311,7 +6323,7 @@
 "LI" = (
 /obj/structure/bed/chair/office/dark,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "LM" = (
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
@@ -6357,13 +6369,13 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/autosmooth,
-/area/space)
+/area/outerlands)
 "Mb" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
 "Md" = (
 /turf/closed/wall/variable/adobe,
-/area/space)
+/area/outerlands)
 "Me" = (
 /obj/machinery/optable,
 /turf/open/floor/mainship/sterile/corner{
@@ -6422,14 +6434,14 @@
 "MI" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "ML" = (
 /obj/structure/table/wood,
 /obj/item/tool/kitchen/knife{
 	pixel_x = -2
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "MM" = (
 /obj/structure/closet/crate,
 /turf/open/floor/mainship/sterile/plain,
@@ -6476,7 +6488,7 @@
 /area/antag_ship/icc/generator_room)
 "MY" = (
 /turf/closed/wall/urban/colony,
-/area/space)
+/area/outerlands)
 "MZ" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
@@ -6496,7 +6508,7 @@
 	pixel_y = 18
 	},
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "Nj" = (
 /turf/closed/wall/brick,
 /area/antag_ship/clf_base/techroom)
@@ -6506,7 +6518,7 @@
 /area/antag_ship/clf_base/techroom)
 "Nn" = (
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "No" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -6589,7 +6601,7 @@
 "NN" = (
 /obj/effect/forcefield/fog,
 /turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
-/area/space)
+/area/outerlands)
 "NP" = (
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/purptwo,
@@ -6614,11 +6626,11 @@
 	},
 /obj/structure/table/wood,
 /turf/open/floor/urban/carpet/carpetred,
-/area/space)
+/area/outerlands)
 "NV" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/urban/carpet/carpetred,
-/area/space)
+/area/outerlands)
 "NW" = (
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
 /obj/structure/rack,
@@ -6630,7 +6642,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "NZ" = (
 /obj/machinery/door/airlock/mainship/security/glass{
 	req_access = list(255)
@@ -6689,7 +6701,7 @@
 	dir = 9
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "Or" = (
 /obj/structure/rack,
 /obj/item/storage/firstaid/fire{
@@ -6746,7 +6758,7 @@
 "ON" = (
 /obj/machinery/vending/cola,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "OO" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/black{
@@ -6780,7 +6792,7 @@
 "OS" = (
 /obj/docking_port/stationary/crashmode,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "OU" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -6805,7 +6817,7 @@
 "OY" = (
 /obj/machinery/light/small,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "OZ" = (
 /turf/open/floor/mainship/empty,
 /area/antag_ship/icc/requisition)
@@ -6820,7 +6832,7 @@
 /area/antag_ship/icc/hangar/west)
 "Pb" = (
 /turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
-/area/space)
+/area/outerlands)
 "Pd" = (
 /obj/effect/landmark/start/job/pmc,
 /obj/effect/turf_decal/woodsiding{
@@ -6916,7 +6928,7 @@
 "PA" = (
 /obj/structure/flora/ausbushes/leafybush,
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "PB" = (
 /obj/structure/barricade/folding{
 	dir = 8
@@ -6929,7 +6941,7 @@
 "PD" = (
 /obj/structure/table/wood,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "PE" = (
 /turf/closed/shuttle/ert{
 	icon_state = "leftengine_2";
@@ -6947,7 +6959,7 @@
 	dir = 10;
 	color = "#a57d4b"
 	},
-/area/space)
+/area/outerlands)
 "PL" = (
 /turf/closed/wall/brick,
 /area/antag_ship/clf_base/medbay)
@@ -6997,7 +7009,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "PV" = (
 /turf/open/floor/plating/asteroidwarning,
 /area/antag_ship/clf_base/sleeproom)
@@ -7027,7 +7039,7 @@
 	dir = 1
 	},
 /turf/open/liquid/water/river/autosmooth/desert,
-/area/space)
+/area/outerlands)
 "Qg" = (
 /obj/structure/table/reinforced/prison,
 /obj/machinery/light/small,
@@ -7094,7 +7106,7 @@
 /obj/structure/table/wood,
 /obj/machinery/microwave,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "Qz" = (
 /obj/machinery/vending/armor_supply/icc,
 /turf/open/floor/mainship/mono,
@@ -7112,7 +7124,7 @@
 /area/antag_ship/pmc_ntf/center/armory)
 "QD" = (
 /turf/open/floor/urban/carpet/carpetred,
-/area/space)
+/area/outerlands)
 "QE" = (
 /turf/closed/shuttle/ert{
 	icon_state = "leftengine_2";
@@ -7124,7 +7136,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "QH" = (
 /obj/machinery/vending/dinnerware,
 /turf/open/floor/mainship/mono,
@@ -7178,7 +7190,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Ri" = (
 /obj/structure/largecrate/random,
 /turf/open/floor/mainship/mono,
@@ -7197,7 +7209,7 @@
 "Rl" = (
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "Rp" = (
 /obj/item/bedsheet/medical,
 /obj/structure/bed/roller/hospital_empty/bigrollerempty,
@@ -7237,7 +7249,7 @@
 	dir = 4
 	},
 /turf/open/floor/urban/metal/metalwhitefull,
-/area/space)
+/area/outerlands)
 "RE" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -7264,7 +7276,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "RO" = (
 /turf/closed/shuttle/ert/engines/right{
 	dir = 4
@@ -7331,7 +7343,7 @@
 	color = "#6b675e"
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Sk" = (
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
@@ -7358,7 +7370,7 @@
 /area/antag_ship/icc/living_area)
 "Su" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/autosmooth,
-/area/space)
+/area/outerlands)
 "SB" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside/regular{
@@ -7374,7 +7386,7 @@
 /area/antag_ship/clf_base/techroom)
 "SJ" = (
 /turf/open/floor/urban/carpet/carpetbluedeco,
-/area/space)
+/area/outerlands)
 "SK" = (
 /obj/machinery/vending/MarineMed/icc,
 /turf/open/floor/mainship/mono,
@@ -7398,7 +7410,7 @@
 "SS" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "SX" = (
 /obj/structure/cable,
 /obj/structure/catwalk,
@@ -7444,7 +7456,7 @@
 /obj/item/reagent_containers/food/snacks/flour,
 /obj/item/reagent_containers/food/snacks/flour,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "Tf" = (
 /obj/effect/turf_decal/tile/transparent/dark_green/anticorner/contrasted,
 /obj/machinery/bioprinter,
@@ -7453,13 +7465,13 @@
 "Ti" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "Tj" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 4
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "Tk" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -7489,7 +7501,7 @@
 	dir = 1
 	},
 /turf/open/floor/urban/metal/metalwhitefull,
-/area/space)
+/area/outerlands)
 "Tv" = (
 /obj/effect/spawner/random/misc/structure/chair_or_metal/east,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
@@ -7672,7 +7684,7 @@
 /obj/structure/bed/bedroll,
 /obj/item/bedsheet/brown,
 /turf/open/floor/urban/carpet/carpetbluedeco,
-/area/space)
+/area/outerlands)
 "UC" = (
 /obj/item/bedsheet/blue,
 /obj/structure/bed/fancy,
@@ -7710,7 +7722,7 @@
 	},
 /obj/structure/table/reinforced,
 /turf/open/floor/freezer,
-/area/space)
+/area/outerlands)
 "UF" = (
 /obj/structure/bed/chair,
 /obj/effect/turf_decal/trimline/dark_blue,
@@ -7753,7 +7765,7 @@
 /obj/item/paper/tutorial/beginner_shocktrooper,
 /obj/item/paper/tutorial/beginner_shotgunner,
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "UP" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -7801,7 +7813,7 @@
 /turf/open/urban/street/sidewalkfull{
 	color = "#be9664"
 	},
-/area/space)
+/area/outerlands)
 "Ve" = (
 /obj/machinery/door/airlock/external{
 	dir = 1;
@@ -7835,7 +7847,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "Vo" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/surgical_tray,
@@ -7940,7 +7952,7 @@
 /area/antag_ship/clf_base/bathroom)
 "VE" = (
 /turf/closed/mineral/smooth,
-/area/space)
+/area/outerlands)
 "VG" = (
 /obj/effect/turf_decal/siding/wideplating_new/light{
 	dir = 5
@@ -7987,7 +7999,7 @@
 	pixel_x = 1
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
-/area/space)
+/area/outerlands)
 "VL" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
@@ -8069,6 +8081,10 @@
 "Wp" = (
 /turf/open/floor/plating/ground/dirt,
 /area/lv624/ground/caves/rock)
+"Ws" = (
+/obj/effect/spawner/modularmap/outerlands/som_ship,
+/turf/open/openspace,
+/area/outerlands)
 "Wy" = (
 /obj/structure/cable,
 /obj/structure/sign/safety/storage,
@@ -8128,7 +8144,7 @@
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/start/job/xenomorph,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "WP" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic/canteen,
 /turf/open/floor/mainship/mono,
@@ -8141,7 +8157,7 @@
 "WS" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/urban/carpet/carpetbluedeco,
-/area/space)
+/area/outerlands)
 "WT" = (
 /obj/structure/bed,
 /obj/effect/spawner/random/misc/bedsheet,
@@ -8210,7 +8226,7 @@
 	color = "#8c6946"
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
-/area/space)
+/area/outerlands)
 "Xi" = (
 /obj/structure/barricade/folding{
 	dir = 4
@@ -8227,7 +8243,7 @@
 "Xl" = (
 /obj/structure/flora/tree/dead/drought,
 /turf/open/floor/plating/ground/dirt_desert,
-/area/space)
+/area/outerlands)
 "Xo" = (
 /obj/machinery/power/smes/buildable,
 /obj/effect/turf_decal/warning_stripes/box/empty,
@@ -8237,7 +8253,7 @@
 "Xp" = (
 /obj/structure/table,
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "Xq" = (
 /obj/effect/landmark/start/job/clf_cell/medic,
 /obj/effect/turf_decal/trimline/dark_blue/line,
@@ -8272,11 +8288,11 @@
 /obj/effect/landmark/xeno_resin_door,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "XD" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/urban/carpet/carpetbeige,
-/area/space)
+/area/outerlands)
 "XH" = (
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/hallways/inside)
@@ -8304,7 +8320,7 @@
 	pixel_y = 24
 	},
 /turf/open/floor/urban/metal/metalwhitefull,
-/area/space)
+/area/outerlands)
 "XP" = (
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/machinery/cryopod/right,
@@ -8358,10 +8374,10 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
-/area/space)
+/area/outerlands)
 "Yg" = (
 /turf/open/ground/grass/weedable,
-/area/space)
+/area/outerlands)
 "Yh" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
@@ -8430,7 +8446,7 @@
 	dir = 8
 	},
 /turf/open/liquid/water/river/autosmooth/desert,
-/area/space)
+/area/outerlands)
 "Yy" = (
 /obj/structure/rack,
 /obj/item/clothing/under/colonist/webbing,
@@ -8455,7 +8471,7 @@
 /area/antag_ship/clf_base/armory)
 "Yz" = (
 /turf/open/floor/wood,
-/area/space)
+/area/outerlands)
 "YA" = (
 /obj/machinery/vending/tool{
 	isshared = 0
@@ -8546,7 +8562,7 @@
 "Zi" = (
 /obj/effect/landmark/start/job/xenomorph,
 /turf/open/floor/plating/ground/dirt,
-/area/space)
+/area/outerlands)
 "Zk" = (
 /obj/structure/prop/vehicle/truck{
 	dir = 4
@@ -82748,7 +82764,7 @@ Yg
 Yg
 Yg
 gi
-gi
+Jx
 gi
 Yg
 Yg
@@ -99677,7 +99693,7 @@ gi
 gi
 gi
 gi
-gi
+Jx
 gi
 gi
 gi
@@ -117857,7 +117873,7 @@ gi
 gi
 gi
 gi
-gi
+Jx
 to
 to
 MY
@@ -143433,7 +143449,7 @@ eQ
 eQ
 eQ
 eQ
-eQ
+Ws
 eQ
 eQ
 eQ
@@ -167848,7 +167864,7 @@ eQ
 eQ
 eQ
 eQ
-eQ
+FX
 eQ
 eQ
 eQ
@@ -176843,7 +176859,7 @@ eQ
 eQ
 eQ
 eQ
-eQ
+oZ
 eQ
 eQ
 eQ

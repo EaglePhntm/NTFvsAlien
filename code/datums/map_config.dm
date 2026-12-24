@@ -82,7 +82,7 @@
 			if(SHIP_MAP)
 				return LoadConfig("_maps/debugdalus.json", error_if_missing, maptype)
 			if(ANTAG_MAP)
-				return LoadConfig("_maps/antagmap.json", error_if_missing, maptype)
+				return LoadConfig("_maps/outerlands.json", error_if_missing, maptype)
 
 	var/json = file(filename)
 	if(!json)

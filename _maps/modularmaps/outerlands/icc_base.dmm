@@ -1,0 +1,7378 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"ab" = (
+/obj/machinery/vending/uniform_supply,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"ae" = (
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/bathroom)
+"af" = (
+/obj/machinery/telecomms/hub/preset/cm,
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/icc/generator_room)
+"ah" = (
+/obj/structure/table,
+/obj/item/flashlight/lamp,
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"ai" = (
+/obj/machinery/vending/engivend/icc,
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"au" = (
+/obj/structure/bed/chair/sofa/left{
+	dir = 1
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"av" = (
+/obj/structure/closet/secure_closet/chemical,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"aD" = (
+/obj/structure/bed/chair/sofa/right{
+	dir = 1
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"aF" = (
+/obj/structure/bed/chair/west,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"aJ" = (
+/obj/structure/flora/pottedplant,
+/obj/machinery/door_control{
+	id = "cmdorm1";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"aN" = (
+/obj/structure/bed/chair/dropship/pilot{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"aQ" = (
+/obj/structure/table/mainship,
+/obj/item/storage/toolbox/mechanical,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"aR" = (
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"aT" = (
+/obj/structure/curtain/open/medical,
+/obj/structure/curtain/open/medical,
+/turf/open/floor/plating,
+/area/antag_ship/icc/medical_room)
+"bm" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"bt" = (
+/obj/structure/flora/pottedplant/twentyfour{
+	name = "potty the potted plant"
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"bv" = (
+/obj/machinery/door_control{
+	id = "refugee";
+	pixel_y = 8;
+	dir = 1
+	},
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"bx" = (
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/space)
+"bB" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"bK" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/edge{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"bL" = (
+/obj/structure/toilet,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/prisoner_holding)
+"bT" = (
+/obj/structure/flora/pottedplant/eighteen,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"bY" = (
+/obj/item/bedsheet/medical,
+/obj/structure/bed/roller/hospital_empty/bigrollerempty,
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"bZ" = (
+/obj/effect/spawner/random/engineering/cable,
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"cb" = (
+/obj/structure/table/reinforced,
+/obj/effect/spawner/random/engineering/insulatedgloves,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"cc" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 2;
+	name = "\improper Quarters"
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/generator_room)
+"ce" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/obj/machinery/vending/snack,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"ci" = (
+/obj/effect/turf_decal/trimline/yellow/filled/warning,
+/obj/effect/turf_decal/trimline/yellow/mid_joiner,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"co" = (
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	id = clf_front_north
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"cv" = (
+/obj/structure/flora/pottedplant,
+/obj/machinery/door_control{
+	id = "cmdorm5";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"cC" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"cI" = (
+/turf/closed/shuttle/ert{
+	icon_state = "rightengine_1";
+	opacity = 0;
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/west)
+"cN" = (
+/obj/effect/turf_decal/trimline/yellow/filled/warning,
+/obj/effect/turf_decal/trimline/yellow/mid_joiner,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"cO" = (
+/obj/docking_port/stationary/crashmode{
+	name = "CM Crashland point";
+	id = "cmcrashland";
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/space)
+"cS" = (
+/obj/effect/landmark/start/job/som/icc_guard,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"da" = (
+/obj/structure/window/framed/mainship/gray,
+/turf/open/floor/plating,
+/area/antag_ship/icc/living_area)
+"df" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"dj" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/edge{
+	dir = 1
+	},
+/area/space)
+"dk" = (
+/obj/effect/landmark/start/job/som/icc_leader,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"dm" = (
+/obj/machinery/door/airlock/prison/horizontal,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"dy" = (
+/obj/machinery/autodoc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"dz" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 1
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/edge{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/center)
+"dA" = (
+/obj/structure/stairs/seamless/platform_vert{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"dG" = (
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/antag_ship)
+"dH" = (
+/obj/machinery/door/airlock/mainship/command/FCDRoffice{
+	dir = 2;
+	req_access = list(227);
+	name = "\improper Commander's Office"
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm8";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"dI" = (
+/obj/machinery/shower{
+	pixel_y = 16
+	},
+/obj/structure/curtain/open/shower,
+/obj/machinery/door/window/right,
+/obj/structure/window,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/living_area)
+"dJ" = (
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/warehouse)
+"dK" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 5
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"dO" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 9
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"dS" = (
+/obj/structure/bed/roller/hospital_empty/bigrollerempty{
+	dir = 8
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"dW" = (
+/obj/machinery/door/airlock/command{
+	dir = 1;
+	name = "\improper Colony Administrator office"
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm5";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"dX" = (
+/obj/structure/sign/pods{
+	dir = 1
+	},
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/antag_ship/icc/hangar/east)
+"ee" = (
+/obj/structure/catwalk,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"ef" = (
+/obj/structure/largecrate/supply/supplies/mre,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"eh" = (
+/obj/structure/flora/pottedplant/twelve,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"em" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/obj/effect/ai_node,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"ev" = (
+/turf/closed/wall/mainship/gray/outer,
+/area/antag_ship/icc/living_area)
+"ew" = (
+/obj/structure/cable,
+/obj/machinery/cic_maptable/drawable/big/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"eA" = (
+/obj/effect/turf_decal/trimline/blue/warning{
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/blue/warning{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"eC" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"eD" = (
+/obj/structure/barricade/folding{
+	dir = 8
+	},
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"eG" = (
+/obj/structure/window/framed/mainship/gray/toughened,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"eI" = (
+/obj/structure/bed,
+/obj/item/bedsheet/blue,
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"eJ" = (
+/obj/structure/table/mainship,
+/obj/item/newspaper,
+/obj/machinery/faxmachine/cm,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"eW" = (
+/obj/structure/window/framed/mainship,
+/turf/open/floor/plating,
+/area/antag_ship/icc/commcenter)
+"fa" = (
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"ff" = (
+/obj/machinery/prop/structurelattice,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"fh" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"fi" = (
+/obj/structure/table,
+/obj/machinery/computer/communications/cm{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"fk" = (
+/obj/effect/turf_decal/stripes/asteroid/line,
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"fl" = (
+/obj/machinery/quick_vendor/icc,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"fq" = (
+/obj/structure/bed/chair/dropship/pilot{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"fs" = (
+/obj/structure/closet/firecloset/full,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"fu" = (
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/antag_ship/icc/hangar/west)
+"fy" = (
+/obj/item/reagent_containers/cup/glass/waterbottle/empty,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"fz" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"fN" = (
+/obj/structure/bed/chair/office/dark/north,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"fQ" = (
+/obj/machinery/vending/cola,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"fR" = (
+/obj/effect/turf_decal/trimline/blue/end{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"fS" = (
+/obj/effect/landmark/start/job/som/icc_medic,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"fU" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/obj/effect/ai_node,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"ga" = (
+/obj/machinery/door/airlock/mainship/command/FCDRoffice{
+	dir = 2;
+	req_access = list(227);
+	name = "\improper Captain's Office"
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm9";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"gc" = (
+/obj/structure/bed,
+/obj/effect/spawner/random/misc/bedsheet,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"gd" = (
+/obj/machinery/prop/computer/crew,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"gg" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"gq" = (
+/obj/structure/table,
+/obj/effect/spawner/random/misc/paperbin,
+/obj/item/tool/pen,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"gF" = (
+/turf/closed/wall/mainship,
+/area/antag_ship/icc/commcenter)
+"gH" = (
+/obj/structure/sink/bathroom{
+	dir = 4;
+	pixel_x = 10
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/living_area)
+"gK" = (
+/obj/structure/flora/pottedplant/twelve,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"gP" = (
+/obj/structure/table,
+/obj/structure/bed/chair,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"gR" = (
+/obj/machinery/door_control{
+	id = "cmdorm9";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"gT" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship)
+"gZ" = (
+/turf/open/floor/plating/ground/concrete/lines,
+/area/antag_ship/icc/hangar/west)
+"hd" = (
+/obj/structure/table,
+/obj/machinery/faxmachine{
+	department = "CM Base"
+	},
+/obj/machinery/door_control{
+	id = "cmdorm8";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"hg" = (
+/obj/item/reagent_containers/hypospray/autoinjector/synaptizine_expired,
+/obj/effect/landmark/start/job/som/icc_leader,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"hi" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/table/reinforced,
+/obj/item/minerupgrade/automatic,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"ho" = (
+/obj/structure/largecrate/supply/explosives/disposable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"hp" = (
+/obj/structure/bed/chair/north,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"hr" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/barricade/handrail/urban/road/metal,
+/obj/structure/cable,
+/turf/open/floor/stairs/rampbottom{
+	dir = 4
+	},
+/area/antag_ship/icc/hangar/center)
+"hs" = (
+/obj/structure/cable,
+/turf/open/floor/plating/ground/concrete/lines,
+/area/antag_ship/icc/hangar/west)
+"ht" = (
+/obj/structure/bed/chair/comfy{
+	dir = 1
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"hu" = (
+/obj/structure/cable,
+/obj/machinery/computer/supplycomp/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/requisition)
+"hy" = (
+/obj/effect/landmark/start/job/som/icc_admin,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"hH" = (
+/turf/closed/wall/mainship/outer/reinforced,
+/area/antag_ship/icc/prisoner_holding)
+"hL" = (
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"hP" = (
+/obj/effect/landmark/start/job/som/icc_leader,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"hR" = (
+/obj/effect/turf_decal/arrows/red{
+	dir = 1
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"hS" = (
+/obj/effect/turf_decal/warning_stripes/thin,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"hW" = (
+/obj/effect/map_spawner/hypersleep{
+	anchored = 1
+	},
+/turf/open/floor/plating/kutjevo,
+/area/antag_ship/icc/hangar/center)
+"hZ" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/living_area)
+"io" = (
+/obj/item/flashlight/lamp,
+/obj/structure/table,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"it" = (
+/obj/structure/rack,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"iw" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/machinery/vending/uniform_supply/icc,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 9
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"iy" = (
+/obj/structure/table,
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"iz" = (
+/obj/structure/cable,
+/obj/machinery/light/mainship,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"iP" = (
+/obj/machinery/chem_dispenser,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"iT" = (
+/obj/structure/rack,
+/obj/item/tool/wrench,
+/obj/item/tool/crowbar,
+/obj/item/tool/screwdriver,
+/obj/item/paper/factoryhowto,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"jf" = (
+/obj/machinery/vending/MarineMed/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"ji" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"jp" = (
+/obj/structure/sink/bathroom{
+	dir = 4;
+	pixel_x = 10
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"jt" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"ju" = (
+/obj/structure/sign/pods{
+	dir = 0;
+	directional = 8
+	},
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/antag_ship/icc/hangar/east)
+"jz" = (
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/antag_ship/icc/hangar/east)
+"jB" = (
+/obj/structure/bed,
+/obj/item/bedsheet/blue,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"jR" = (
+/obj/structure/cable,
+/obj/machinery/power/apc{
+	dir = 8
+	},
+/obj/structure/largecrate/supply/vehicle/truck,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"jW" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/requisition)
+"kd" = (
+/obj/machinery/bodyscanner,
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"kg" = (
+/obj/item/flashlight/lantern,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"kn" = (
+/obj/machinery/vending/coffee,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"ko" = (
+/obj/effect/turf_decal/tile/full/black,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"kq" = (
+/obj/machinery/vending/uniform_supply/icc,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"ks" = (
+/obj/structure/table/wood/fancy,
+/obj/structure/table/wood/fancy,
+/obj/item/ashtray/bronze,
+/obj/structure/transmitter/cm_net/desk{
+	phone_category = "CM Command";
+	phone_id = "CM Commander Quarters";
+	pixel_x = -6
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"kt" = (
+/obj/structure/bed/chair/office/dark/east,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"kw" = (
+/obj/docking_port/stationary/supplyicc,
+/turf/open/floor/mainship/empty,
+/area/antag_ship/icc/requisition)
+"kx" = (
+/obj/structure/largecrate/supply/supplies/cloth,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"ky" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 5
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"kI" = (
+/obj/effect/landmark/start/job/som/icc_medic,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"kJ" = (
+/turf/closed/wall/mainship/gray/outer,
+/area/antag_ship/icc/hangar/east)
+"kM" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/space)
+"kR" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"kS" = (
+/obj/structure/cable,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"kW" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 2;
+	name = "\improper Quarters"
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm6";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"kX" = (
+/obj/structure/bed/chair,
+/obj/effect/spawner/random/misc/plushie,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"le" = (
+/obj/machinery/power/smes/buildable,
+/obj/structure/cable,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"lk" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship)
+"lo" = (
+/obj/machinery/cryopod/right{
+	dir = 1
+	},
+/turf/open/floor/plating/kutjevo,
+/area/antag_ship/icc/hangar/center)
+"lv" = (
+/obj/structure/bed/chair/north,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"lx" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"ly" = (
+/turf/open/floor/plating/ground/concrete/lines,
+/area/antag_ship/icc/hangar/east)
+"lE" = (
+/obj/item/paper{
+	info = "(ooc)I can't make the fucking tadpoles work"
+	},
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"lJ" = (
+/turf/closed/shuttle/ert{
+	icon_state = "rightengine_2";
+	opacity = 0
+	},
+/area/antag_ship/icc/hangar/east)
+"lL" = (
+/obj/machinery/vending/tool{
+	isshared = 0
+	},
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"lM" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"lR" = (
+/obj/structure/fulton_extraction_point,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"lS" = (
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"lV" = (
+/obj/effect/turf_decal/trimline/blue/end,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"ma" = (
+/obj/structure/closet/emcloset,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"mh" = (
+/turf/open/floor/plating/ground/concrete/edge,
+/area/antag_ship/icc/hangar/west)
+"mi" = (
+/obj/item/storage/box/nt_mre,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"mr" = (
+/obj/structure/bed/chair/comfy{
+	dir = 1
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"ms" = (
+/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
+/turf/closed/wall/mainship/gray/outer,
+/area/antag_ship)
+"mt" = (
+/obj/machinery/quick_vendor/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"mD" = (
+/obj/structure/table,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"mE" = (
+/obj/machinery/door_control{
+	id = "cmdorm8";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"mK" = (
+/obj/structure/largecrate/random,
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"mN" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/mainship/generic/glass{
+	dir = 1;
+	name = "\improper Quarters"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"mP" = (
+/obj/structure/prop/vehicle/crawler,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/center)
+"mU" = (
+/obj/structure/largecrate/random,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"na" = (
+/obj/machinery/sleeper,
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"ng" = (
+/obj/machinery/cic_maptable/droppod_maptable/icc,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"nk" = (
+/obj/structure/bed/chair/east,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"nm" = (
+/obj/structure/table/mainship,
+/obj/item/clothing/shoes/marine/icc/guard/knife,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"nn" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"np" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/barricade/handrail/urban/road/metal,
+/obj/structure/cable,
+/turf/open/floor/stairs/rampbottom{
+	dir = 8
+	},
+/area/antag_ship/icc/hangar/center)
+"ns" = (
+/obj/structure/coatrack,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"nA" = (
+/obj/structure/table,
+/obj/item/flashlight/lamp,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"nE" = (
+/obj/structure/sign/prop2,
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/turf/open/floor/stairs/rampbottom{
+	dir = 4
+	},
+/area/antag_ship/icc/hangar/center)
+"nF" = (
+/obj/machinery/bioprinter/stocked,
+/turf/open/floor/mainship/sterile/side,
+/area/antag_ship/icc/medical_room)
+"nL" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"oc" = (
+/obj/structure/barricade/handrail/urban/road/metal,
+/obj/structure/cable,
+/turf/open/floor/plating/kutjevo,
+/area/antag_ship/icc/hangar/center)
+"oh" = (
+/obj/machinery/computer/body_scanconsole,
+/obj/machinery/light/mainship/small{
+	dir = 1
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"oj" = (
+/obj/machinery/vending/medical/icc,
+/turf/open/floor/mainship/sterile/side,
+/area/antag_ship/icc/medical_room)
+"ok" = (
+/turf/open/floor/mainship/mono,
+/area/space)
+"or" = (
+/turf/open/floor/mainship/sterile/side{
+	dir = 1
+	},
+/area/antag_ship/icc/medical_room)
+"os" = (
+/obj/machinery/computer/sleep_console,
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"ov" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/center)
+"oy" = (
+/obj/structure/table/wood/fancy,
+/obj/machinery/computer/communications/cm,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"oG" = (
+/obj/structure/bed/chair/sofa/right{
+	dir = 1
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"oK" = (
+/obj/structure/barricade/folding{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"oO" = (
+/obj/structure/table/mainship,
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"oR" = (
+/obj/machinery/computer/autodoc_console,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"pg" = (
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/living_area)
+"pj" = (
+/obj/machinery/light,
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"pk" = (
+/obj/item/defibrillator/civi,
+/obj/item/defibrillator/civi,
+/obj/structure/table/mainship,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"pl" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"pm" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"pq" = (
+/obj/structure/bed/urban/prisonbed,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"pA" = (
+/obj/structure/table/urban,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"pB" = (
+/obj/effect/turf_decal/trimline/brown/filled/warning{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/requisition)
+"pJ" = (
+/obj/structure/table/reinforced,
+/obj/effect/spawner/random/engineering/technology_scanner,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"pN" = (
+/obj/effect/turf_decal/trimline/brown/warning,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"pS" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/requisition)
+"pT" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/box/crate/loot/materials_pack,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"pV" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 6
+	},
+/obj/machinery/power/monitor/core,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"pY" = (
+/obj/machinery/vending/snack,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"qe" = (
+/obj/structure/flora/pottedplant/eight,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"qj" = (
+/obj/structure/window/reinforced/east,
+/obj/machinery/shower{
+	dir = 4
+	},
+/obj/item/tool/soap,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"qn" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 9
+	},
+/obj/effect/ai_node,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"qq" = (
+/obj/structure/window/framed/mainship/canterbury/dropship/reinforced,
+/turf/template_noop,
+/area/template_noop)
+"qw" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/filingcabinet,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"qx" = (
+/obj/machinery/sleeper,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"qz" = (
+/obj/structure/catwalk,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/antag_ship/icc/living_area)
+"qA" = (
+/obj/structure/prop/mainship/mapping_computer,
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"qD" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/closet/secure_closet/medical2,
+/turf/open/floor/mainship/sterile/side{
+	dir = 1
+	},
+/area/antag_ship/icc/medical_room)
+"qE" = (
+/obj/machinery/door/airlock/mainship/command/FCDRoffice{
+	dir = 2;
+	req_access = list(227);
+	name = "\improper Commander's Office"
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"qI" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 2;
+	name = "\improper Quarters"
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm7";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"qN" = (
+/obj/machinery/vending/MarineMed/Blood{
+	isshared = 0
+	},
+/turf/open/floor/mainship/sterile/side,
+/area/antag_ship/icc/medical_room)
+"qV" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/effect/ai_node,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"qW" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 6
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"qX" = (
+/obj/machinery/computer/sleep_console,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"qY" = (
+/obj/machinery/optable,
+/turf/open/floor/mainship/sterile/corner{
+	dir = 8
+	},
+/area/antag_ship/icc/medical_room)
+"ra" = (
+/obj/machinery/light/mainship/small{
+	dir = 8
+	},
+/turf/open/floor/plating/kutjevo,
+/area/antag_ship/icc/hangar/center)
+"rb" = (
+/obj/effect/turf_decal/warning_stripes/box/arrow{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"rp" = (
+/obj/effect/landmark/start/job/som/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"rt" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"rw" = (
+/obj/structure/table/reinforced,
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/effect/spawner/random/engineering/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"ry" = (
+/obj/effect/spawner/random/engineering/glass,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"rC" = (
+/obj/structure/device/piano/full,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"rE" = (
+/obj/structure/largecrate/supply/supplies/cloth,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"rH" = (
+/obj/structure/cryopods,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"rL" = (
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"rN" = (
+/obj/structure/cable,
+/obj/structure/bed/chair/office/dark/north,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"rO" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"rP" = (
+/obj/structure/largecrate/supply/supplies/plastic,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"rU" = (
+/obj/structure/barricade/folding{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"rV" = (
+/obj/structure/table/reinforced,
+/obj/machinery/computer/voucher/icc,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/requisition)
+"rY" = (
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"sa" = (
+/obj/structure/prop/mainship/invincibleshutter{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship)
+"se" = (
+/obj/machinery/loadout_vendor/icc,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"sk" = (
+/obj/structure/window/framed/mainship/gray/toughened,
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm9";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"sl" = (
+/obj/machinery/power/apc{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"so" = (
+/obj/structure/table/wood/fancy,
+/obj/structure/table/wood/fancy,
+/obj/item/ashtray/bronze,
+/obj/structure/transmitter/cm_net/desk{
+	phone_category = "CM Command";
+	phone_id = "CM Commander Quarters";
+	pixel_x = -6
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"sp" = (
+/obj/docking_port/stationary/crashmode{
+	name = "CM Crashland point 2";
+	id = "cmcrashland2";
+	dir = 1
+	},
+/turf/open/floor/plating/ground/concrete/lines,
+/area/antag_ship/icc/hangar/east)
+"sr" = (
+/obj/structure/largecrate/supply/vehicle/truck,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"sw" = (
+/obj/structure/stairs/seamless/platform_vert{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"sK" = (
+/obj/effect/spawner/random/engineering/assemblies,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"sM" = (
+/turf/open/floor/mainship/empty,
+/area/antag_ship/icc/requisition)
+"sS" = (
+/obj/machinery/floodlight/outpost/oscar,
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"sY" = (
+/obj/machinery/vending/dinnerware,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"tb" = (
+/obj/machinery/power/apc,
+/obj/structure/cable,
+/turf/open/floor/plating/ground/concrete/lines,
+/area/antag_ship/icc/prisoner_holding)
+"td" = (
+/obj/machinery/vending/uniform_supply/icc,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"ti" = (
+/obj/machinery/power/terminal,
+/obj/structure/cable,
+/obj/effect/landmark/start/job/som/icc_tech,
+/obj/machinery/power/terminal,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"tj" = (
+/obj/structure/bed/chair/sofa/left{
+	dir = 1
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"tk" = (
+/obj/machinery/shower{
+	pixel_y = 16
+	},
+/obj/structure/curtain/open/shower,
+/obj/machinery/door/window/right,
+/obj/structure/window,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/generator_room)
+"tp" = (
+/obj/structure/rack,
+/obj/item/stack/medical/heal_pack/gauze{
+	pixel_y = -3;
+	pixel_x = -5
+	},
+/obj/item/stack/medical/heal_pack/gauze{
+	pixel_y = -3;
+	pixel_x = -5
+	},
+/obj/item/stack/medical/heal_pack/gauze{
+	pixel_y = -3;
+	pixel_x = -5
+	},
+/obj/item/stack/medical/heal_pack/ointment{
+	pixel_y = -4;
+	pixel_x = 6
+	},
+/obj/item/stack/medical/heal_pack/ointment{
+	pixel_y = -4;
+	pixel_x = 6
+	},
+/obj/item/stack/medical/heal_pack/ointment{
+	pixel_y = -4;
+	pixel_x = 6
+	},
+/obj/item/stack/medical/heal_pack/ointment{
+	pixel_y = -4;
+	pixel_x = 6
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"tw" = (
+/turf/closed/shuttle/ert{
+	icon_state = "rightengine_1";
+	opacity = 0;
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"tx" = (
+/obj/structure/prop/mainship/sensor_computer2,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"ty" = (
+/obj/effect/step_trigger/teleporter/random,
+/turf/template_noop,
+/area/template_noop)
+"tA" = (
+/obj/machinery/computer,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"tK" = (
+/turf/closed/wall/mainship/outer/canterbury,
+/area/antag_ship/icc/hangar/east)
+"tL" = (
+/obj/structure/table/mainship,
+/obj/item/storage/surgical_tray,
+/obj/item/reagent_containers/spray/cleaner{
+	desc = "Someone has crossed out the Space from Space Cleaner and written in Surgery. 'Do not remove under punishment of death!!!' is scrawled on the back.";
+	name = "Surgery Cleaner";
+	pixel_x = 12;
+	pixel_y = 2
+	},
+/obj/item/tool/soap/syndie,
+/obj/item/reagent_containers/spray/cleaner,
+/obj/item/tank/anesthetic,
+/obj/item/clothing/mask/breath/medical,
+/turf/open/floor/mainship/sterile/corner,
+/area/antag_ship/icc/medical_room)
+"tM" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 5
+	},
+/obj/item/fulton_extraction_pack/adminbus/advanced,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"tP" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/obj/machinery/door/airlock/multi_tile/mainship/marine/general,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"tT" = (
+/obj/structure/table,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"uj" = (
+/obj/structure/transmitter/cm_net{
+	phone_category = "CM";
+	phone_id = "CM Prison";
+	pixel_y = 23
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"ul" = (
+/obj/machinery/door/airlock/mainship/generic/glass{
+	dir = 1;
+	name = "\improper Quarters"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"ur" = (
+/turf/open/floor/plating/ground/concrete/edge{
+	dir = 4
+	},
+/area/antag_ship/icc/hangar/west)
+"uu" = (
+/obj/machinery/vending/weapon/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"uv" = (
+/obj/structure/table/mainship/nometal,
+/obj/effect/spawner/random/misc/paperbin,
+/obj/item/storage/fancy/cigar,
+/obj/item/tool/lighter/zippo,
+/obj/item/tool/pen,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"uF" = (
+/obj/machinery/door/airlock/mainship/generic/bathroom,
+/obj/structure/cable,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"uL" = (
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/medical_room)
+"uQ" = (
+/obj/machinery/door/poddoor/mainship/indestructible{
+	id = "refugee";
+	name = "refugee camp shutters"
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/east)
+"uS" = (
+/obj/structure/transmitter/colony_net{
+	dir = 4;
+	phone_category = "Colony";
+	phone_id = "Refugee Camp";
+	pixel_x = -14
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/east)
+"uX" = (
+/obj/structure/prop/vehicle/truck/truckcargo{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/antag_ship/icc/hangar/east)
+"uZ" = (
+/obj/structure/prop/mainship/minigun_crate,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"vd" = (
+/obj/machinery/cryopod/right{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"vl" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"vv" = (
+/obj/item/trash/mre,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"vw" = (
+/obj/structure/largecrate/supply/explosives/mines,
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"vN" = (
+/obj/machinery/vending/medical/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"vO" = (
+/obj/structure/table,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"vQ" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"vW" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 2;
+	name = "\improper Quarters"
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/living_area)
+"vY" = (
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/generator_room)
+"vZ" = (
+/turf/template_noop,
+/area/template_noop)
+"wh" = (
+/obj/item/storage/box/crate/loot/telecomm_tower_pack/cm,
+/obj/item/storage/backpack/marine/radiopack/cm_net,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"wo" = (
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"wr" = (
+/obj/item/reagent_containers/cup/glass/waterbottle/large/empty,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"ww" = (
+/obj/structure/table/reinforced,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"wy" = (
+/obj/effect/spawner/random/misc/structure/chair_or_metal/east,
+/obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"wE" = (
+/obj/structure/flora/pottedplant,
+/obj/machinery/door_control{
+	id = "cmdorm2";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"wP" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/center)
+"wQ" = (
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"wS" = (
+/obj/machinery/vending/snack,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"wY" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/obj/structure/catwalk,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"xd" = (
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"xi" = (
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/antag_ship/icc/commcenter)
+"xm" = (
+/obj/structure/prop/vehicle/tank/east,
+/obj/structure/prop/vehicle/tank/east/decoration/armor,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"xn" = (
+/obj/structure/cable,
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/machinery/power/apc,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/living_area)
+"xq" = (
+/obj/structure/bed/bedroll,
+/obj/effect/landmark/start/latejoinsurvivor,
+/obj/effect/landmark/start/job/survivor,
+/obj/item/bedsheet/brown,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"xA" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/warning_stripes/stripedsquare/tile,
+/obj/machinery/power/apc,
+/turf/open/floor/plating/kutjevo,
+/area/antag_ship/icc/hangar/center)
+"xB" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/east)
+"xJ" = (
+/obj/machinery/vending/snack,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"xN" = (
+/obj/structure/largecrate/supply/explosives/mortar_he,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"xR" = (
+/obj/structure/table/reinforced,
+/obj/effect/spawner/random/engineering/extinguisher,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"xY" = (
+/obj/structure/table/mainship,
+/obj/item/storage/backpack/icc,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"yg" = (
+/obj/machinery/telecomms/receiver/preset_right/cm,
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/icc/generator_room)
+"yh" = (
+/obj/machinery/telecomms/broadcaster/preset_left/cm,
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/icc/generator_room)
+"yk" = (
+/obj/machinery/vending/armor_supply/civilian,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"yr" = (
+/obj/machinery/door/airlock/mainship/generic/bathroom,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"yu" = (
+/obj/structure/largecrate/random/barrel/red,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"yx" = (
+/obj/structure/table/wood/fancy,
+/obj/machinery/computer/security,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"yC" = (
+/obj/effect/turf_decal/trimline/brown/warning,
+/obj/structure/largecrate/guns/merc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"yG" = (
+/obj/structure/window/reinforced/north,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"yK" = (
+/obj/structure/table/wood,
+/obj/item/flashlight/lamp,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"yS" = (
+/obj/item/reagent_containers/hypospray/autoinjector/synaptizine_expired,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"zb" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/obj/machinery/power/apc,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"ze" = (
+/obj/structure/sink/bathroom{
+	dir = 4;
+	pixel_x = 10
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/generator_room)
+"zi" = (
+/obj/structure/largecrate/supply/ammo/standard_hmg,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"zk" = (
+/obj/structure/table/reinforced,
+/obj/structure/paper_bin,
+/obj/item/tool/pen,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/requisition)
+"zo" = (
+/obj/structure/table,
+/obj/effect/spawner/random/misc/paperbin,
+/obj/item/tool/pen,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"zp" = (
+/obj/structure/bed/chair,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"zv" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 1
+	},
+/obj/structure/largecrate/random,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"zH" = (
+/obj/structure/window/framed/mainship/bulletproof,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"zX" = (
+/obj/structure/bed/chair/east,
+/obj/structure/bed/chair/east,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"Ah" = (
+/obj/structure/toilet{
+	dir = 4
+	},
+/obj/machinery/light/mainship/small{
+	dir = 8
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/generator_room)
+"As" = (
+/obj/machinery/vending/armor_supply/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Av" = (
+/obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"Ax" = (
+/obj/item/reagent_containers/hypospray/autoinjector/synaptizine_expired,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Az" = (
+/obj/item/bedsheet/brown,
+/obj/effect/landmark/start/job/survivor,
+/obj/effect/landmark/start/latejoinsurvivor,
+/obj/effect/map_spawner/panties,
+/obj/structure/bed/bedroll,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"AG" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/medical_room)
+"AI" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/machinery/telecomms/server/presets/common/cm,
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/icc/generator_room)
+"AV" = (
+/obj/machinery/optable,
+/turf/open/floor/mainship/sterile/corner{
+	dir = 4
+	},
+/area/antag_ship/icc/medical_room)
+"AW" = (
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"Bd" = (
+/turf/closed/wall/mainship/outer/canterbury,
+/area/antag_ship)
+"Bn" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/table/reinforced,
+/obj/effect/teleporter_linker/indestructible,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Bp" = (
+/obj/machinery/floodlight/outpost/oscar,
+/turf/open/floor/plating/ground/concrete/edge{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"Bv" = (
+/obj/structure/window/framed/mainship/gray/toughened,
+/turf/template_noop,
+/area/template_noop)
+"Bw" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Bx" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"By" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"BF" = (
+/obj/machinery/marine_selector/clothes/synth{
+	vendor_role = /datum/job/survivor/synth
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"BG" = (
+/obj/machinery/vending/tool{
+	isshared = 0
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"BH" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/largecrate/supply/generator,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"BI" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"BM" = (
+/obj/structure/table/reinforced,
+/obj/item/weapon/gun/rifle/icc_mg,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"BR" = (
+/obj/structure/bed/chair/east{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"BS" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/mainship/generic/glass,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Cf" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"Cn" = (
+/obj/structure/cable,
+/obj/effect/landmark/start/job/som/icc_admin,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Ct" = (
+/obj/machinery/power/monitor,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"Cu" = (
+/obj/structure/largecrate/supply/supplies/plastic,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"CA" = (
+/obj/structure/bed/chair,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"CB" = (
+/obj/structure/sign/prop3,
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"CI" = (
+/obj/structure/prop/mainship/brokengen,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"CK" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/antag_ship/icc/hangar/east)
+"CL" = (
+/obj/effect/turf_decal/trimline/yellow,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"CP" = (
+/obj/effect/turf_decal/tile/full/black,
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/medical_room)
+"CZ" = (
+/obj/structure/bed/chair/office/dark/north,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Db" = (
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/living_area)
+"Dw" = (
+/obj/prop/mainship/prop/news_tv,
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/living_area)
+"Dz" = (
+/obj/structure/table/mainship,
+/obj/item/weapon/gun/rifle/icc_assaultcarbine,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"DF" = (
+/obj/machinery/door/airlock/command{
+	dir = 1;
+	name = "\improper Colony Administrator office"
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm2";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"DG" = (
+/obj/structure/flora/pottedplant,
+/obj/machinery/door_control{
+	id = "cmdorm6";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"DO" = (
+/turf/closed/shuttle/ert{
+	icon_state = "leftengine_1";
+	opacity = 0;
+	dir = 1
+	},
+/area/antag_ship)
+"DS" = (
+/obj/item/reagent_containers/cup/glass/waterbottle/large,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"DV" = (
+/obj/structure/table/mainship,
+/obj/item/storage/surgical_tray,
+/obj/item/reagent_containers/spray/cleaner{
+	desc = "Someone has crossed out the Space from Space Cleaner and written in Surgery. 'Do not remove under punishment of death!!!' is scrawled on the back.";
+	name = "Surgery Cleaner";
+	pixel_x = 12;
+	pixel_y = 2
+	},
+/obj/item/tool/soap/syndie,
+/obj/item/reagent_containers/spray/cleaner,
+/obj/item/tank/anesthetic,
+/obj/item/clothing/mask/breath/medical,
+/turf/open/floor/mainship/sterile/corner{
+	dir = 1
+	},
+/area/antag_ship/icc/medical_room)
+"Ec" = (
+/obj/structure/bed/chair/comfy{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"Ef" = (
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/generator_room)
+"Ei" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"El" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"Em" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	name = "Bathroom"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"Ep" = (
+/turf/closed/shuttle/ert{
+	icon_state = "leftengine_2";
+	opacity = 0
+	},
+/area/antag_ship/icc/hangar/east)
+"Eq" = (
+/obj/effect/turf_decal/arrows/red{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/east)
+"Eu" = (
+/obj/structure/largecrate/random,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"Ew" = (
+/obj/machinery/floodlight/landing/testroom,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"Ez" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 1
+	},
+/obj/machinery/dropship_part_fabricator/tadpole{
+	faction = "Colonial Militia"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"EA" = (
+/obj/machinery/door_control{
+	id = "cmdorm8";
+	pixel_y = 8
+	},
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/medical_room)
+"EE" = (
+/obj/effect/turf_decal/stripes/asteroid/line,
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/east)
+"EI" = (
+/obj/structure/flora/tree/jungle,
+/turf/open/floor/grass,
+/area/antag_ship/icc/living_area)
+"EO" = (
+/obj/structure/bed,
+/obj/item/bedsheet/orange,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"ES" = (
+/obj/structure/closet/cabinet,
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"ET" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 4
+	},
+/obj/effect/urban/decal/trash/eight,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"EW" = (
+/obj/effect/turf_decal/warning_stripes/thin,
+/obj/machinery/cryopod/right,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Fa" = (
+/obj/structure/window/reinforced/west,
+/obj/structure/rock/basalt/alt12,
+/turf/open/floor/grass,
+/area/antag_ship/icc/living_area)
+"Fc" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/machinery/vending/armor_supply/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Fe" = (
+/obj/structure/barricade/handrail/urban/road/metal,
+/obj/effect/turf_decal/warning_stripes/thin,
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/antag_ship/icc/hangar/center)
+"Ff" = (
+/obj/structure/window/reinforced/east,
+/obj/structure/rock/basalt/alt,
+/turf/open/floor/grass,
+/area/antag_ship/icc/living_area)
+"Fg" = (
+/obj/effect/urban/decal/trash/fifteen,
+/obj/vehicle/ridden/powerloader,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Fk" = (
+/obj/structure/table,
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Fl" = (
+/obj/structure/prop/vehicle/big_truck/enclosed{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/antag_ship/icc/hangar/east)
+"Fo" = (
+/obj/structure/prop/vehicle/truck{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/center)
+"Fq" = (
+/obj/effect/turf_decal/tile/full/black,
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"Fv" = (
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"Fy" = (
+/obj/machinery/vending/engivend/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Fz" = (
+/obj/structure/stairs/seamless,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"FC" = (
+/obj/item/reagent_containers/cup/glass/waterbottle,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"FN" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/structure/dropship_equipment/shuttle/rappel_system,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"FV" = (
+/obj/machinery/light/mainship,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"FZ" = (
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/center)
+"Gh" = (
+/obj/structure/urinal,
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/bathroom)
+"Gn" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/west)
+"Go" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"Gq" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"Gr" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"Gy" = (
+/obj/effect/landmark/start/job/som/icc_commander,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"GJ" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/space)
+"GL" = (
+/obj/machinery/vending/weapon/icc,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"GO" = (
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/requisition)
+"GU" = (
+/obj/structure/window/reinforced,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/living_area)
+"GV" = (
+/obj/item/stack/sheet/plasteel/medium_stack,
+/obj/effect/spawner/random/engineering/structure/powergenerator,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"Hc" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/box/crate/loot/materials_pack,
+/obj/effect/teleporter_linker,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Hh" = (
+/obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"Ht" = (
+/obj/effect/landmark/start/job/som/icc_medic,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/medical_room)
+"Hy" = (
+/obj/effect/step_trigger/teleporter/random,
+/obj/effect/step_trigger/teleporter/random,
+/turf/template_noop,
+/area/template_noop)
+"HA" = (
+/obj/effect/turf_decal/arrows/red{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"HC" = (
+/obj/machinery/power/apc,
+/obj/structure/cable,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"HH" = (
+/turf/closed/wall/mainship/outer/canterbury,
+/area/antag_ship/icc/hangar/west)
+"HI" = (
+/obj/structure/flora/pottedplant,
+/obj/machinery/door_control{
+	id = "cmdorm7";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"HS" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"HU" = (
+/obj/structure/closet/cabinet,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"Ia" = (
+/obj/prop/mainship/prop/news_tv,
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/generator_room)
+"Ib" = (
+/obj/machinery/vending/coffee,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"Ic" = (
+/obj/structure/drop_pod_launcher,
+/obj/structure/droppod/respawning,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"Ih" = (
+/obj/structure/bed,
+/obj/effect/spawner/random/misc/bedsheet,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"Im" = (
+/obj/machinery/computer,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"Io" = (
+/obj/structure/table/wood/fancy,
+/obj/machinery/computer/security,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"Ix" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 5
+	},
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"IN" = (
+/obj/structure/table/reinforced,
+/obj/item/tool/crowbar,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"IT" = (
+/obj/machinery/power/smes/buildable,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"IU" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Jl" = (
+/obj/machinery/iv_drip,
+/obj/machinery/light/mainship/small{
+	dir = 4
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"Jr" = (
+/obj/effect/turf_decal/tile/full/black,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"Jw" = (
+/turf/closed/wall/mainship,
+/area/antag_ship/icc/prisoner_holding)
+"Jx" = (
+/obj/structure/table,
+/obj/machinery/computer/communications/cm{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"Jy" = (
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/antag_ship/icc/warehouse)
+"JG" = (
+/obj/structure/largecrate/random,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 10
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"JH" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 10
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"JK" = (
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/medical_room)
+"JN" = (
+/obj/machinery/computer/marine_card{
+	desc = "You can use this to change ID's for the purpose of disguising into roles, although it may not help with IFF scanners... That is unless you acquire a genuine ID."
+	},
+/obj/structure/table/reinforced/prison,
+/obj/item/card/id/captains_spare/survival,
+/obj/item/storage/box/ids,
+/obj/item/storage/box/ids,
+/obj/item/storage/box/ids,
+/obj/item/storage/box/ids,
+/obj/item/storage/box/ids,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Ka" = (
+/obj/structure/coatrack,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"Ki" = (
+/obj/effect/landmark/start/job/som/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Kp" = (
+/obj/structure/sign/prop2{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Ks" = (
+/obj/effect/urban/decal/trash,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Ku" = (
+/obj/structure/sink/bathroom{
+	dir = 4;
+	pixel_x = 10
+	},
+/obj/machinery/light,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/prisoner_holding)
+"Kv" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 9
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Kw" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Ky" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 6
+	},
+/obj/item/fulton_extraction_pack/adminbus/advanced,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"KF" = (
+/obj/effect/landmark/start/job/som/icc,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"KI" = (
+/obj/structure/largecrate/supply/explosives/disposable,
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"KK" = (
+/turf/closed/shuttle/ert{
+	icon_state = "rightengine_1";
+	opacity = 0;
+	dir = 1
+	},
+/area/antag_ship)
+"Lb" = (
+/obj/structure/cable,
+/obj/effect/landmark/start/job/som/icc_guard,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"Lf" = (
+/obj/structure/curtain/open/medical,
+/turf/open/floor/plating,
+/area/antag_ship/icc/medical_room)
+"Ls" = (
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/obj/machinery/vending/tool{
+	isshared = 0
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Lu" = (
+/obj/structure/table/reinforced,
+/obj/item/weapon/gun/rifle/icc_sharpshooter,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Ly" = (
+/obj/structure/toilet{
+	dir = 4
+	},
+/obj/machinery/light/mainship/small{
+	dir = 8
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/living_area)
+"LD" = (
+/obj/machinery/floodlight/outpost/oscar,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"LF" = (
+/obj/structure/bed/chair/sofa/right{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"LG" = (
+/obj/structure/closet/secure_closet/medical2,
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/turf/open/floor/mainship/sterile/side{
+	dir = 1
+	},
+/area/antag_ship/icc/medical_room)
+"LK" = (
+/obj/item/trash/mre,
+/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"LM" = (
+/obj/structure/catwalk,
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/west)
+"LO" = (
+/turf/closed/shuttle/ert{
+	icon_state = "leftengine_1";
+	opacity = 0;
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"LU" = (
+/obj/structure/table/reinforced/prison,
+/obj/machinery/computer/communications/cm,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Mi" = (
+/obj/item/bedsheet/medical,
+/obj/structure/bed/roller/hospital_empty/bigrollerbloodempty,
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"Mt" = (
+/obj/effect/landmark/start/job/som/icc_guard,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Mz" = (
+/obj/structure/prop/vehicle/apc{
+	dir = 8
+	},
+/obj/structure/prop/vehicle/apc/wheelszero{
+	dir = 8
+	},
+/obj/structure/prop/vehicle/apc/decoration{
+	dir = 8
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/antag_ship/icc/hangar/west)
+"MC" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/glass_command{
+	name = "\improper CM Command Airlock";
+	dir = 2
+	},
+/turf/open/floor/plating,
+/area/antag_ship/icc/commcenter)
+"MI" = (
+/obj/machinery/power/apc,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/requisition)
+"MO" = (
+/obj/machinery/iv_drip,
+/turf/open/floor/mainship/sterile/side,
+/area/antag_ship/icc/medical_room)
+"MR" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/filingcabinet,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"MT" = (
+/obj/structure/bed/chair/comfy{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"MY" = (
+/obj/structure/extinguisher_cabinet,
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/living_area)
+"MZ" = (
+/turf/closed/shuttle/ert{
+	icon_state = "rightengine_2";
+	opacity = 0
+	},
+/area/antag_ship)
+"Ne" = (
+/obj/machinery/shower{
+	dir = 4
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"Ng" = (
+/obj/structure/toilet{
+	dir = 4
+	},
+/obj/machinery/light/mainship/small{
+	dir = 8
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"Nl" = (
+/obj/structure/cable,
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/living_area)
+"Nq" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/obj/machinery/power/apc{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/antag_ship/icc/medical_room)
+"Nw" = (
+/obj/structure/closet/wardrobe/mixed,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Nx" = (
+/obj/structure/table/mainship,
+/obj/item/flashlight/lamp/green,
+/obj/item/newspaper,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"NA" = (
+/obj/structure/table/wood/fancy,
+/obj/machinery/computer/communications/cm,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"NG" = (
+/obj/structure/table/mainship,
+/obj/machinery/recharger,
+/obj/item/tweezers,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"NJ" = (
+/obj/machinery/door/airlock/mainship/medical/or/free_access{
+	dir = 1
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"NL" = (
+/obj/machinery/vending/security,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"NO" = (
+/obj/structure/cable,
+/turf/open/floor/plating/ground/concrete/lines,
+/area/antag_ship/icc/hangar/east)
+"NP" = (
+/obj/structure/barricade/folding{
+	dir = 4
+	},
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"NV" = (
+/obj/machinery/prop/structurelattice,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"NW" = (
+/obj/machinery/vending/cola,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Oe" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/structure/largecrate/supply/generator,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Oj" = (
+/obj/structure/table/mainship,
+/obj/structure/transmitter/cm_net/desk{
+	phone_category = "CM Command";
+	phone_id = "CM CIC";
+	pixel_x = -6
+	},
+/obj/structure/transmitter/colony_net/desk{
+	phone_category = "Diplomacy";
+	phone_id = "CM";
+	pixel_x = 6
+	},
+/obj/structure/paper_bin{
+	pixel_y = 10
+	},
+/obj/item/tool/pen,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Ow" = (
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/center)
+"Ox" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 2;
+	name = "\improper Quarters"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Oy" = (
+/obj/structure/flora/pottedplant,
+/obj/machinery/door_control{
+	id = "cmdorm3";
+	pixel_y = 8
+	},
+/turf/open/floor/urban/carpet,
+/area/antag_ship/icc/living_area)
+"OH" = (
+/obj/structure/bed/chair{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"OJ" = (
+/obj/structure/window/framed/mainship/bulletproof,
+/turf/open/floor/plating,
+/area/antag_ship/icc/prisoner_holding)
+"OK" = (
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/prisoner_holding)
+"OQ" = (
+/obj/machinery/robotic_cradle,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"OR" = (
+/obj/machinery/telecomms/processor/preset_four/cm,
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/icc/generator_room)
+"OY" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/glass_command{
+	name = "\improper CM Command Airlock";
+	dir = 2
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Ph" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/center)
+"Pi" = (
+/obj/structure/benchpress,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Pj" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Pk" = (
+/obj/machinery/door/airlock/prison/horizontal{
+	req_access = list(227)
+	},
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"Pl" = (
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"Po" = (
+/obj/effect/landmark/start/job/som/icc_fieldcommander,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Pv" = (
+/turf/closed/wall/mainship/outer,
+/area/antag_ship/icc/hangar/center)
+"Py" = (
+/obj/structure/transmitter/cm_net{
+	phone_category = "CM";
+	phone_id = "CM Refugee Camp";
+	pixel_y = 23
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/east)
+"PB" = (
+/obj/structure/prop/mainship/sensor_computer1,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"PE" = (
+/obj/structure/table/mainship,
+/obj/item/clothing/gloves/marine/icc/insulated,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"PI" = (
+/obj/machinery/door/airlock/multi_tile/mainship/generic/canteen{
+	dir = 2
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"PK" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"PN" = (
+/obj/effect/landmark/start/job/som/icc_tech,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/generator_room)
+"PQ" = (
+/obj/machinery/vending/weapon/icc,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"PS" = (
+/obj/structure/prop/mainship/invincibleshutter,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"PY" = (
+/obj/structure/bed/chair/north,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Qa" = (
+/obj/structure/table,
+/obj/machinery/faxmachine{
+	department = "CM Base"
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"Qg" = (
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/west)
+"Qq" = (
+/obj/structure/table/reinforced,
+/obj/effect/spawner/random/engineering/tool,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"Qt" = (
+/obj/machinery/vending/uniform_supply/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"QH" = (
+/obj/structure/drop_pod_launcher,
+/obj/structure/droppod/respawning,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/west)
+"QR" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Rb" = (
+/obj/structure/window/framed/mainship/gray,
+/turf/open/floor/plating,
+/area/antag_ship/icc/requisition)
+"Rd" = (
+/obj/machinery/telecomms/bus/preset_four/cm,
+/turf/open/floor/bcircuit/anim,
+/area/antag_ship/icc/generator_room)
+"Rh" = (
+/obj/effect/turf_decal/warning_stripes/box/arrow{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"Ri" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Ro" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/living_area)
+"Rq" = (
+/obj/structure/bed/chair/sofa/left{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Rs" = (
+/obj/item/trash/mre,
+/obj/effect/turf_decal/arrows/red{
+	dir = 1
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"Rt" = (
+/turf/open/floor/mainship/sterile/side{
+	dir = 4
+	},
+/area/antag_ship/icc/medical_room)
+"Rx" = (
+/obj/structure/prop/vehicle/truck/truckcargo{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/east)
+"RC" = (
+/obj/machinery/floodlight/outpost/oscar,
+/turf/open/floor/plating/ground/concrete/edge{
+	dir = 8
+	},
+/area/antag_ship/icc/hangar/east)
+"RE" = (
+/obj/machinery/chem_dispenser/marine,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"RF" = (
+/obj/machinery/power/geothermal/reinforced,
+/obj/structure/cable,
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/catwalk,
+/turf/open/floor/plating/heatinggrate,
+/area/antag_ship/icc/generator_room)
+"RG" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"RI" = (
+/obj/structure/table/wood,
+/obj/item/flashlight/lamp,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"RS" = (
+/obj/structure/bed,
+/obj/item/bedsheet/red,
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"RX" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/antag_ship/icc/hangar/center)
+"Sa" = (
+/obj/machinery/shower{
+	dir = 4
+	},
+/obj/structure/curtain/open/shower,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/prisoner_holding)
+"Se" = (
+/obj/machinery/door/airlock/command{
+	dir = 1;
+	name = "\improper Colony Administrator office"
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm1";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Sf" = (
+/obj/structure/bed/chair/sofa/right,
+/obj/structure/cable,
+/obj/machinery/power/apc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Sk" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 1
+	},
+/obj/effect/urban/decal/trash/six,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Sm" = (
+/obj/structure/curtain/open/medical,
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"St" = (
+/obj/machinery/vending/armor_supply/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Sy" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 10
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"SI" = (
+/obj/structure/table/reinforced/prison,
+/obj/item/storage/toolbox/mechanical,
+/obj/machinery/cell_charger,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/generator_room)
+"SM" = (
+/turf/closed/wall/mainship/outer,
+/area/antag_ship)
+"SN" = (
+/obj/machinery/marine_selector/clothes/synth{
+	vendor_role = /datum/job/survivor/synth
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"SO" = (
+/obj/structure/largecrate/supply/explosives/grenades,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"SP" = (
+/obj/machinery/chem_master,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"Tc" = (
+/obj/item/trash/mre,
+/obj/item/reagent_containers/cup/glass/waterbottle/empty,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"Td" = (
+/obj/machinery/bioprinter/stocked,
+/obj/item/reagent_containers/glass/beaker/biomass,
+/turf/open/floor/mainship/sterile/side,
+/area/antag_ship/icc/medical_room)
+"Tk" = (
+/obj/machinery/floodlight/outpost/oscar,
+/turf/open/floor/plating/ground/concrete/lines,
+/area/antag_ship/icc/hangar/east)
+"Ty" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/asteroid/line,
+/obj/structure/catwalk,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"Tz" = (
+/obj/structure/cable,
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/west)
+"TG" = (
+/obj/machinery/light,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"TH" = (
+/obj/effect/turf_decal/trimline/brown/warning{
+	dir = 4
+	},
+/obj/structure/fulton_extraction_point,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"TN" = (
+/obj/machinery/door/airlock/mainship/command/FCDRoffice{
+	dir = 2;
+	req_access = list(227);
+	name = "\improper Captain's Office"
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"TO" = (
+/obj/structure/bed/chair/east,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"TW" = (
+/obj/structure/sign/prop3,
+/obj/machinery/light/mainship{
+	light_color = "#da2f1b"
+	},
+/turf/open/floor/stairs/rampbottom{
+	dir = 8
+	},
+/area/antag_ship/icc/hangar/center)
+"TX" = (
+/turf/closed/wall/mainship/gray/outer,
+/area/antag_ship)
+"Ub" = (
+/obj/item/folder/black_random{
+	pixel_y = 12
+	},
+/obj/item/tool/hand_labeler{
+	pixel_y = 13;
+	pixel_x = 12
+	},
+/obj/item/tool/stamp/denied,
+/obj/item/tool/stamp/qm,
+/obj/structure/table/mainship/nometal,
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/machinery/cell_charger,
+/obj/effect/spawner/random/engineering/powercell{
+	pixel_y = 13
+	},
+/obj/effect/spawner/random/engineering/powercell,
+/obj/item/spare_cord{
+	pixel_y = 1;
+	pixel_x = -3
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"Ug" = (
+/turf/open/floor/plating/kutjevo,
+/area/antag_ship/icc/hangar/center)
+"Uh" = (
+/obj/structure/table/reinforced,
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/machinery/cell_charger,
+/obj/item/card/id/icc_spare,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"Un" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/reagent_dispensers/water_cooler,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Up" = (
+/obj/structure/sign/prop3,
+/obj/effect/turf_decal/stripes/asteroid/corner{
+	dir = 8
+	},
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"Ur" = (
+/obj/structure/cable,
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/living_area)
+"UB" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"UE" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"UG" = (
+/obj/machinery/door/airlock/prison/horizontal{
+	req_access = list(227)
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/prisoner_holding)
+"UM" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"UP" = (
+/obj/machinery/vending/uniform_supply/icc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"US" = (
+/turf/closed/wall/mainship/outer/reinforced,
+/area/antag_ship/icc/commcenter)
+"UX" = (
+/obj/structure/bed/chair/office/dark/east,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"Vj" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	id = clf_front_north
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"Vk" = (
+/obj/structure/flora/pottedplant/nine,
+/turf/open/floor/urban/carpet/carpetbeige,
+/area/antag_ship/icc/living_area)
+"Vn" = (
+/obj/structure/catwalk,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Vq" = (
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"Vt" = (
+/obj/structure/window/reinforced/west,
+/turf/open/floor/grass,
+/area/antag_ship/icc/living_area)
+"Vx" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/antag_ship/icc/hangar/west)
+"VA" = (
+/obj/structure/coatrack,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/living_area)
+"VE" = (
+/obj/machinery/door/airlock/command{
+	dir = 1;
+	name = "\improper Colony Administrator office"
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = "cmdorm3";
+	name = "\improper Quarters Privacy Shutters"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"VF" = (
+/obj/machinery/atmospherics/components/unary/cryo_cell,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/medical_room)
+"VH" = (
+/obj/structure/table/mainship,
+/obj/item/storage/pouch/tools/icc/full,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Wc" = (
+/obj/effect/spawner/random/misc/structure/closet/tool,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Wn" = (
+/obj/structure/prop/mainship/invincibleshutter,
+/turf/open/floor/mainship/mono,
+/area/antag_ship)
+"Wo" = (
+/obj/structure/table,
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Wq" = (
+/obj/structure/bed/chair/sofa/right{
+	dir = 4
+	},
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Ws" = (
+/obj/structure/window/framed/mainship/gray,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Wv" = (
+/turf/closed/wall/mainship/gray,
+/area/antag_ship)
+"Ww" = (
+/obj/structure/largecrate/guns/russian,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/warehouse)
+"Wz" = (
+/turf/open/floor/mainship/sterile/side{
+	dir = 8
+	},
+/area/antag_ship/icc/medical_room)
+"WC" = (
+/obj/effect/turf_decal/trimline/yellow/filled/warning,
+/obj/effect/turf_decal/trimline/yellow/mid_joiner,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"WM" = (
+/obj/effect/turf_decal/stripes/asteroid/corner,
+/turf/open/floor/plating/ground/concrete/lines{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/east)
+"Xg" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/center)
+"Xs" = (
+/obj/machinery/quick_vendor/icc,
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"Xw" = (
+/turf/open/floor/grass,
+/area/antag_ship/icc/living_area)
+"XC" = (
+/obj/structure/bed/chair/sofa/left,
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"XF" = (
+/obj/machinery/iv_drip,
+/obj/machinery/light/mainship/small{
+	dir = 8
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/antag_ship/icc/medical_room)
+"XG" = (
+/obj/structure/largecrate/random,
+/obj/effect/turf_decal/trimline/brown/warning,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"XM" = (
+/obj/machinery/door/airlock/multi_tile/mainship/generic/canteen,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"XN" = (
+/obj/effect/ai_node,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"XY" = (
+/obj/structure/cable,
+/obj/effect/landmark/start/job/som/icc_leader,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"Ya" = (
+/obj/structure/window/reinforced/west,
+/obj/structure/rock/basalt/alt5,
+/turf/open/floor/grass,
+/area/antag_ship/icc/living_area)
+"Ye" = (
+/obj/effect/landmark/start/job/som/icc_admin,
+/obj/structure/bed/chair/north,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"Yf" = (
+/obj/structure/cable,
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
+"Yn" = (
+/obj/structure/catwalk,
+/obj/machinery/cic_maptable/survivor,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"Yv" = (
+/turf/closed/shuttle/ert{
+	icon_state = "leftengine_2";
+	opacity = 0
+	},
+/area/antag_ship)
+"YG" = (
+/obj/structure/window/reinforced/east,
+/turf/open/floor/grass,
+/area/antag_ship/icc/living_area)
+"YK" = (
+/obj/structure/table/mainship,
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/item/weapon/gun/rifle/icc_autoshotgun,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"YM" = (
+/obj/effect/turf_decal/warning_stripes/thin,
+/obj/machinery/cryopod,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
+"YU" = (
+/obj/structure/largecrate/supply/ammo/shotgun,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"YX" = (
+/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/icc/hangar/east)
+"YY" = (
+/obj/structure/table/mainship,
+/obj/item/storage/toolbox/electrical,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"Zf" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/edge{
+	dir = 1
+	},
+/area/antag_ship/icc/hangar/west)
+"Zg" = (
+/obj/structure/window/reinforced/east,
+/obj/machinery/shower{
+	dir = 4
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/icc/bathroom)
+"Zk" = (
+/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/area/antag_ship/icc/generator_room)
+"Zm" = (
+/turf/closed/wall/mainship/outer/reinforced,
+/area/antag_ship)
+"Zr" = (
+/obj/structure/bed/chair/comfy{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/power/apc,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/east)
+"Zv" = (
+/obj/structure/table/mainship,
+/obj/item/storage/belt/shotgun/icc/mixed,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/warehouse)
+"ZC" = (
+/obj/structure/bed/chair,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"ZG" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"ZK" = (
+/obj/structure/flora/pottedplant/twentyfour{
+	name = "potty the potted plant"
+	},
+/turf/open/floor/urban/carpet/carpetblack,
+/area/antag_ship/icc/generator_room)
+"ZL" = (
+/obj/structure/window/reinforced,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/antag_ship/icc/living_area)
+"ZN" = (
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/east)
+"ZR" = (
+/obj/structure/prop/vehicle/big_truck{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/antag_ship/icc/hangar/east)
+"ZS" = (
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"ZT" = (
+/obj/machinery/vending/cigarette,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/living_area)
+"ZV" = (
+/obj/structure/bed/chair/sofa/left{
+	dir = 8
+	},
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/commcenter)
+"ZW" = (
+/obj/structure/catwalk,
+/turf/open/floor/plating,
+/area/antag_ship)
+
+(1,1,1) = {"
+vZ
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+"}
+(2,1,1) = {"
+vZ
+ty
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+dj
+kM
+kM
+GJ
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(3,1,1) = {"
+vZ
+ty
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+dj
+kM
+kM
+GJ
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(4,1,1) = {"
+vZ
+ty
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ok
+dj
+kM
+kM
+GJ
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(5,1,1) = {"
+vZ
+ty
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ok
+dj
+kM
+kM
+GJ
+ok
+bx
+bx
+bx
+bx
+bx
+bx
+ae
+Ng
+ae
+Ng
+ae
+Ng
+ae
+vO
+tT
+wQ
+Zg
+ae
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(6,1,1) = {"
+vZ
+ty
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ok
+dj
+kM
+kM
+GJ
+ok
+bx
+bx
+bx
+bx
+bx
+bx
+ae
+yr
+ae
+yr
+ae
+yr
+ae
+vO
+wQ
+wQ
+Zg
+ae
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(7,1,1) = {"
+vZ
+ty
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ok
+dj
+kM
+kM
+GJ
+ok
+bx
+bx
+bx
+bx
+bx
+bx
+ae
+HC
+kS
+wQ
+wQ
+wQ
+wQ
+wQ
+wQ
+wQ
+qj
+ae
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(8,1,1) = {"
+vZ
+ty
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+cO
+dj
+kM
+kM
+GJ
+ok
+bx
+bx
+bx
+bx
+bx
+bx
+Gh
+wQ
+kS
+wQ
+wQ
+FV
+ae
+vO
+wQ
+wQ
+Zg
+ae
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(9,1,1) = {"
+vZ
+ty
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+gT
+ZW
+ZW
+ZW
+ZW
+gT
+dG
+dG
+dG
+bx
+bx
+bx
+ae
+jp
+kS
+wQ
+jp
+jp
+ae
+vO
+iy
+wQ
+Ne
+ae
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(10,1,1) = {"
+vZ
+ty
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+sa
+sa
+sa
+sa
+sa
+sa
+dG
+dG
+dG
+dG
+dG
+dG
+ae
+ae
+uF
+yr
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(11,1,1) = {"
+vZ
+ty
+gT
+Wn
+Bd
+HH
+eD
+rU
+HH
+Yv
+DO
+mh
+Vq
+Vq
+Vq
+Vq
+ur
+LD
+BI
+dG
+dG
+dG
+dG
+dG
+Wv
+jt
+BI
+Wv
+dG
+dG
+dG
+dG
+dG
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(12,1,1) = {"
+vZ
+ty
+gT
+Wn
+qq
+Im
+fq
+Vq
+QH
+Bd
+YM
+gZ
+Zf
+Gn
+Vq
+Vx
+Qg
+dO
+Kw
+bZ
+Kw
+JH
+jt
+fU
+df
+df
+UM
+UM
+UM
+UM
+UM
+em
+dK
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(13,1,1) = {"
+vZ
+ty
+gT
+Wn
+qq
+ng
+Vq
+Vq
+QH
+Bd
+EW
+gZ
+Zf
+Gn
+Vq
+Vx
+Vq
+zv
+uZ
+mU
+Fg
+pN
+hS
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+Pj
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(14,1,1) = {"
+vZ
+ty
+gT
+Wn
+Bd
+HH
+oK
+oK
+HH
+MZ
+KK
+gZ
+Zf
+Gn
+Vq
+Vx
+Vq
+Ez
+mU
+BI
+mU
+pN
+hS
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+Pj
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(15,1,1) = {"
+vZ
+ty
+dG
+dG
+Vq
+Vq
+jt
+jt
+Yf
+Yf
+Yf
+hs
+Zf
+Gn
+xm
+Vx
+Vq
+Sk
+sK
+ry
+mU
+pN
+hS
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+Pj
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(16,1,1) = {"
+vZ
+ty
+dG
+SM
+BI
+BH
+jR
+BI
+Hc
+hi
+BM
+hs
+Zf
+Gn
+Vq
+Vx
+Qg
+ky
+QR
+mK
+ET
+qW
+hS
+rY
+rY
+rY
+rY
+lE
+rY
+rY
+rY
+rY
+Pj
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(17,1,1) = {"
+vZ
+ty
+dG
+SM
+BI
+fu
+fu
+BI
+fu
+fu
+fu
+hs
+Zf
+Gn
+Vq
+Vx
+Qg
+BI
+BI
+BI
+BI
+BI
+hS
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+Pj
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(18,1,1) = {"
+vZ
+ty
+dG
+SM
+BI
+vl
+BI
+BI
+Lu
+Bn
+pT
+hs
+Zf
+Gn
+Vq
+Vx
+Qg
+BI
+GO
+Rb
+Rb
+GO
+hS
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+Pj
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(19,1,1) = {"
+vZ
+ty
+dG
+dG
+Vq
+Vq
+BI
+BI
+Vq
+Vq
+Vq
+hs
+Zf
+Gn
+Vq
+Vx
+Vq
+BI
+GO
+zk
+rV
+hu
+hS
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+rY
+Pj
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(20,1,1) = {"
+vZ
+ty
+gT
+Wn
+Bd
+HH
+rU
+rU
+HH
+Yv
+DO
+hs
+Zf
+Gn
+Vq
+Mz
+Yf
+jt
+jW
+jW
+jW
+jW
+XN
+Oe
+iT
+Ub
+FN
+qV
+pm
+uv
+pm
+pm
+qn
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(21,1,1) = {"
+vZ
+ty
+gT
+Wn
+qq
+Im
+fq
+Vq
+QH
+Bd
+YM
+hs
+Zf
+Gn
+LM
+Vx
+Yf
+BI
+GO
+MI
+pS
+pS
+jt
+jt
+jt
+BI
+BI
+BI
+BI
+BI
+BI
+sr
+sr
+dG
+bx
+bx
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(22,1,1) = {"
+vZ
+ty
+gT
+Wn
+qq
+ng
+Vq
+Vq
+QH
+Bd
+EW
+hs
+Zf
+Gn
+Vq
+Vx
+Tz
+BI
+Rb
+pB
+pB
+pB
+dG
+dG
+jt
+vY
+sk
+sk
+vY
+sk
+sk
+sk
+vY
+Wv
+Wv
+Wv
+Wv
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(23,1,1) = {"
+vZ
+ty
+gT
+Wn
+Bd
+HH
+NP
+oK
+HH
+MZ
+cI
+hs
+Zf
+Gn
+Vq
+Vx
+Tz
+LD
+GO
+sM
+kw
+sM
+dG
+dG
+df
+vY
+gK
+fa
+vQ
+CA
+so
+fa
+vY
+td
+PQ
+Xs
+Wv
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(24,1,1) = {"
+vZ
+ty
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+Xg
+FZ
+FZ
+FZ
+FZ
+wP
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+lx
+ga
+fa
+fa
+fa
+CA
+Io
+ht
+Ia
+fa
+fa
+fa
+Wv
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(25,1,1) = {"
+vZ
+ty
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+hr
+dz
+RX
+mP
+Fe
+nE
+dG
+dG
+dG
+dG
+CI
+CI
+dG
+El
+vY
+gR
+kt
+fa
+fa
+oy
+fa
+vY
+ZK
+fa
+aD
+Wv
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(26,1,1) = {"
+vZ
+ty
+dG
+dG
+lo
+lo
+lo
+lo
+dG
+dG
+Pv
+oc
+dz
+RX
+Ow
+Fe
+Ug
+SM
+dG
+dG
+RF
+lx
+ti
+le
+PN
+vY
+gq
+hd
+qw
+fa
+fa
+fa
+TN
+fa
+fa
+au
+Wv
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(27,1,1) = {"
+vZ
+ty
+dG
+dG
+Ug
+Ug
+Ug
+Ug
+dG
+Pv
+Pv
+oc
+dz
+RX
+Ow
+Fe
+Ug
+SM
+dG
+it
+eC
+eC
+lx
+Bw
+lx
+JK
+JK
+JK
+EA
+JK
+JK
+vY
+vY
+vY
+fa
+Ka
+Wv
+bx
+bx
+bx
+bx
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(28,1,1) = {"
+vZ
+ty
+dG
+dG
+hW
+hW
+hW
+Ug
+Ug
+Ug
+ra
+oc
+dz
+Fo
+Ow
+Fe
+Ug
+SM
+dG
+Rd
+af
+eC
+ti
+IT
+PN
+JK
+dy
+Pl
+qx
+av
+JK
+tk
+Ah
+vY
+fa
+yK
+Wv
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(29,1,1) = {"
+vZ
+ty
+dG
+dG
+hW
+hW
+hW
+Ug
+dG
+Pv
+xA
+oc
+dz
+RX
+Ow
+Fe
+Ug
+SM
+dG
+OR
+yh
+eC
+rO
+eC
+Gq
+JK
+oR
+Pl
+qX
+Pl
+JK
+ze
+Ef
+cc
+PK
+Ih
+Wv
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(30,1,1) = {"
+vZ
+ty
+dG
+dG
+Ug
+Ug
+Ug
+Ug
+dG
+Pv
+Pv
+oc
+dz
+RX
+Ow
+Fe
+Ug
+SM
+dG
+AI
+yg
+eC
+Zk
+SI
+lx
+JK
+VF
+Pl
+OQ
+Pl
+JK
+JK
+JK
+JK
+JK
+JK
+TX
+TX
+TX
+TX
+TX
+bx
+Hy
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(31,1,1) = {"
+vZ
+ty
+dG
+dG
+lo
+lo
+lo
+lo
+dG
+dG
+Pv
+oc
+dz
+RX
+Ow
+Fe
+Ug
+SM
+dG
+Zk
+it
+eC
+sl
+eC
+lx
+JK
+Pl
+Pl
+Pl
+Pl
+CP
+Mi
+XF
+lS
+bY
+XF
+JK
+DV
+Wz
+qY
+TX
+bx
+Hy
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(32,1,1) = {"
+vZ
+ty
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+np
+dz
+RX
+Ow
+Fe
+TW
+dG
+dG
+dG
+pV
+bm
+wY
+Ix
+Ct
+JK
+ko
+Lf
+Lf
+ko
+CP
+lS
+Sm
+lS
+lS
+Sm
+JK
+LG
+lS
+MO
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(33,1,1) = {"
+vZ
+ty
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+dG
+Ph
+Ow
+Ow
+Ow
+Ow
+ov
+Jy
+Jy
+Jy
+Jy
+rL
+iz
+dJ
+dJ
+JK
+HS
+Pl
+Pl
+Pl
+Sm
+lS
+lS
+lS
+lS
+lS
+NJ
+lS
+lS
+Td
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(34,1,1) = {"
+vZ
+ty
+dG
+xi
+US
+US
+US
+US
+oO
+Ec
+cC
+NO
+bK
+xB
+ZN
+CK
+aR
+dJ
+St
+Fc
+JG
+RG
+pl
+iw
+dJ
+JK
+iP
+Pl
+Pl
+pk
+lS
+dS
+lS
+na
+lS
+kd
+JK
+or
+lS
+oj
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(35,1,1) = {"
+vZ
+ty
+dG
+US
+US
+Rq
+Wq
+gF
+MT
+lM
+cC
+ly
+bK
+xB
+ZN
+Fl
+aR
+dJ
+rL
+Bx
+Bx
+Bx
+Bx
+Bx
+Qt
+JK
+SP
+fN
+Pl
+NG
+lS
+dS
+lS
+os
+lS
+oh
+JK
+or
+lS
+qN
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(36,1,1) = {"
+vZ
+ty
+dG
+US
+Sf
+Ri
+hP
+eW
+dA
+dA
+gg
+Tk
+bK
+xB
+ZN
+CK
+sS
+dJ
+Zv
+Bx
+ji
+hg
+ji
+KF
+uu
+JK
+vN
+Pl
+Pl
+Pl
+Sm
+lS
+lS
+tp
+lS
+lS
+NJ
+lS
+lS
+nF
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(37,1,1) = {"
+vZ
+ty
+dG
+US
+XC
+Ri
+Ri
+MC
+Fz
+Fz
+gg
+ly
+bK
+xB
+ZN
+CK
+CB
+dJ
+YK
+KF
+ji
+Pi
+Ax
+Bx
+uu
+JK
+jf
+Pl
+lR
+Pl
+CP
+lS
+Sm
+lS
+lS
+Sm
+JK
+qD
+lS
+MO
+TX
+bx
+ty
+ty
+ty
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(38,1,1) = {"
+vZ
+ty
+dG
+US
+eJ
+Cn
+hy
+eW
+sw
+sw
+gg
+ly
+bK
+xB
+ZN
+CK
+WM
+dJ
+Dz
+Bx
+yS
+rL
+rL
+Bx
+uu
+JK
+HS
+Pl
+Pl
+Pl
+CP
+bY
+Jl
+lS
+bY
+Jl
+JK
+tL
+Rt
+AV
+TX
+bx
+bx
+bx
+bx
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(39,1,1) = {"
+vZ
+ty
+dG
+US
+Oj
+Cn
+hy
+gF
+Uh
+lM
+cC
+ly
+bK
+xB
+ZN
+ZR
+fk
+eG
+se
+fS
+xY
+PE
+nm
+Bx
+ce
+JK
+ko
+Lf
+aT
+ko
+JK
+JK
+JK
+JK
+JK
+JK
+JK
+JK
+JK
+JK
+TX
+TX
+TX
+TX
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(40,1,1) = {"
+vZ
+ty
+US
+US
+Po
+Ri
+hP
+eW
+IN
+Eu
+cC
+ly
+bK
+xB
+ZN
+CK
+EE
+eG
+mt
+Bx
+rL
+rL
+cS
+Bx
+CL
+JK
+fR
+eA
+eA
+lV
+pg
+xn
+hZ
+nL
+pg
+HU
+io
+Jx
+pg
+nL
+pg
+HU
+nA
+Jx
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(41,1,1) = {"
+vZ
+ty
+US
+tx
+CZ
+Ri
+fh
+eW
+cb
+lM
+gg
+ly
+bK
+xB
+ZN
+CK
+fk
+dJ
+ji
+Lb
+Kv
+nn
+Sy
+Bx
+WC
+Jr
+Pl
+Pl
+Pl
+Pl
+pg
+As
+hZ
+nL
+Se
+wo
+wo
+Cf
+pg
+nL
+VE
+wo
+wo
+Cf
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(42,1,1) = {"
+vZ
+ty
+US
+qA
+Gy
+ew
+hP
+eW
+Qq
+lM
+gg
+cC
+gg
+gg
+gg
+gg
+Ty
+tP
+Bx
+Bx
+KI
+SO
+XG
+Bx
+ci
+uL
+Ht
+uL
+uL
+uL
+pg
+UP
+hZ
+nL
+pg
+aJ
+wo
+jB
+pg
+nL
+pg
+Oy
+wo
+jB
+TX
+bx
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+"}
+(43,1,1) = {"
+vZ
+ty
+US
+PB
+CZ
+Ri
+fh
+eW
+xR
+Eu
+gg
+ly
+bK
+xB
+gg
+ZR
+fk
+ji
+ji
+Bx
+vw
+ho
+yC
+Bx
+cN
+AG
+AG
+AG
+AG
+Nq
+Nl
+ma
+hZ
+nL
+pg
+pg
+pg
+pg
+pg
+nL
+pg
+pg
+pg
+pg
+ev
+ev
+ev
+ev
+ev
+ev
+ev
+ev
+ty
+"}
+(44,1,1) = {"
+vZ
+ty
+US
+US
+fh
+Ri
+hP
+eW
+pJ
+lM
+cC
+ly
+bK
+xB
+gg
+CK
+fk
+dJ
+ji
+KF
+tM
+TH
+Ky
+rL
+WC
+Fq
+Pl
+kI
+Pl
+Pl
+pg
+fs
+hZ
+nL
+ul
+nL
+nL
+nL
+mN
+nL
+pg
+eh
+xd
+UE
+zp
+ks
+xd
+pg
+kq
+GL
+fl
+ev
+ty
+"}
+(45,1,1) = {"
+vZ
+ty
+dG
+US
+gd
+Ri
+fh
+gF
+rw
+Eu
+cC
+ly
+bK
+xB
+gg
+CK
+fk
+eG
+Bx
+Bx
+rL
+cS
+rL
+rL
+CL
+pg
+RE
+Pl
+Pl
+Pl
+pg
+nL
+hZ
+Vn
+Ws
+Vn
+Vn
+Vn
+Ws
+nL
+dH
+xd
+xd
+xd
+zp
+yx
+mr
+Dw
+xd
+xd
+xd
+ev
+ty
+"}
+(46,1,1) = {"
+vZ
+ty
+dG
+US
+Nx
+Ri
+fh
+eW
+dA
+dA
+gg
+ly
+bK
+xB
+gg
+CK
+Up
+Bv
+Bx
+Fy
+YY
+aQ
+VH
+rL
+Ls
+Ro
+pg
+pg
+pg
+pg
+pg
+Ei
+hZ
+nL
+ul
+nL
+nL
+nL
+ul
+TG
+pg
+mE
+UX
+xd
+xd
+NA
+xd
+pg
+bt
+xd
+oG
+ev
+ty
+"}
+(47,1,1) = {"
+vZ
+ty
+dG
+US
+LU
+rN
+XY
+OY
+Fz
+Fz
+gg
+Tk
+bK
+Rx
+gg
+uX
+sS
+dJ
+zb
+ji
+ji
+Ks
+ji
+rL
+Wc
+pg
+RS
+AW
+ah
+pg
+nL
+nL
+hZ
+nL
+pg
+pg
+pg
+pg
+pg
+nL
+pg
+zo
+Qa
+MR
+xd
+xd
+xd
+qE
+xd
+xd
+tj
+ev
+ty
+"}
+(48,1,1) = {"
+vZ
+ty
+dG
+US
+JN
+fh
+fh
+eW
+sw
+sw
+gg
+ly
+bK
+xB
+gg
+CK
+aR
+dJ
+rL
+Cu
+kx
+wh
+rp
+Ww
+zi
+pg
+UB
+AW
+Vk
+pg
+nL
+nL
+hZ
+nL
+pg
+HU
+io
+Jx
+pg
+nL
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+xd
+xd
+VA
+ev
+ty
+"}
+(49,1,1) = {"
+vZ
+ty
+dG
+US
+gF
+LF
+ZV
+gF
+Zr
+cC
+cC
+ly
+bK
+xB
+gg
+CK
+aR
+dJ
+rL
+rL
+rL
+rL
+rL
+xN
+YU
+pg
+ES
+AW
+AW
+Ox
+ee
+qz
+hZ
+nL
+DF
+wo
+wo
+Cf
+pg
+nL
+pg
+HU
+nA
+Jx
+pg
+dI
+Ly
+pg
+xd
+xd
+RI
+ev
+ty
+"}
+(50,1,1) = {"
+ty
+Zm
+Zm
+US
+gF
+gF
+gF
+gF
+oO
+Ec
+lM
+ly
+xB
+xB
+gg
+xB
+aR
+dJ
+BF
+ai
+Fy
+BG
+BG
+lL
+dJ
+pg
+pg
+pg
+pg
+pg
+BS
+pg
+nL
+PI
+pg
+wE
+wo
+jB
+pg
+nL
+dW
+wo
+wo
+Cf
+pg
+gH
+Db
+vW
+xd
+kR
+gc
+ev
+ty
+"}
+(51,1,1) = {"
+ty
+hH
+EO
+ww
+Jw
+Gr
+fz
+Jw
+Jw
+Jw
+Jw
+ly
+xB
+xB
+gg
+xB
+aR
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+MY
+rH
+rH
+Un
+nL
+nL
+hZ
+pg
+nL
+nL
+pg
+pg
+pg
+pg
+pg
+nL
+pg
+cv
+wo
+jB
+ev
+ev
+ev
+ev
+ev
+ev
+ev
+ev
+ty
+"}
+(52,1,1) = {"
+ty
+hH
+fz
+BR
+Jw
+fz
+fz
+Em
+OK
+Sa
+Jw
+ly
+lk
+xB
+gg
+xB
+aR
+pg
+bT
+Ki
+nL
+nL
+nL
+ZG
+nL
+nL
+nL
+nL
+nL
+nL
+hZ
+da
+nL
+nL
+ZC
+gP
+OH
+By
+da
+nL
+pg
+pg
+pg
+pg
+ev
+bx
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+"}
+(53,1,1) = {"
+ty
+hH
+Go
+fz
+dm
+fz
+fz
+Jw
+bL
+Ku
+Jw
+sp
+xB
+xB
+gg
+xB
+aR
+pg
+Ei
+hZ
+hZ
+hZ
+hZ
+hZ
+hZ
+Ur
+hZ
+hZ
+hZ
+hZ
+hZ
+da
+nL
+nL
+nL
+ZS
+ZC
+mD
+da
+nL
+pg
+ES
+ah
+fi
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(54,1,1) = {"
+ty
+hH
+Jw
+Jw
+Jw
+fz
+fz
+Jw
+Jw
+Jw
+Jw
+tb
+xB
+xB
+gg
+gg
+gg
+mN
+hZ
+GU
+Fa
+Vt
+Vt
+Ya
+yG
+Nw
+hZ
+nL
+ns
+nL
+qe
+da
+nL
+nL
+By
+By
+nL
+pj
+da
+nL
+kW
+AW
+AW
+bB
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(55,1,1) = {"
+ty
+hH
+kX
+fz
+dm
+fz
+fz
+UG
+fz
+fz
+Pk
+gg
+gg
+gg
+gg
+xB
+aR
+da
+nL
+ZL
+Xw
+Xw
+EI
+Xw
+yG
+UP
+hZ
+nL
+rC
+nL
+nL
+XM
+nL
+ZC
+Wo
+mD
+OH
+nL
+XM
+nL
+pg
+DG
+AW
+eI
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(56,1,1) = {"
+ty
+hH
+Jw
+Jw
+Jw
+uj
+fz
+Jw
+zH
+Jw
+Jw
+ly
+xB
+xB
+gg
+gg
+gg
+mN
+hZ
+GU
+YG
+YG
+YG
+Ff
+yG
+Nw
+hZ
+nL
+Mt
+nL
+nL
+nL
+nL
+ZC
+mD
+Fk
+OH
+nL
+nL
+nL
+pg
+pg
+pg
+pg
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(57,1,1) = {"
+ty
+hH
+ww
+fz
+dm
+fz
+fz
+fz
+fz
+Ib
+OJ
+ly
+xB
+xB
+xB
+xB
+bv
+pg
+Ei
+hZ
+hZ
+hZ
+hZ
+hZ
+hZ
+hZ
+hZ
+nk
+nL
+nL
+nL
+da
+By
+nL
+ZS
+ZS
+nL
+kn
+da
+nL
+pg
+ES
+ah
+fi
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(58,1,1) = {"
+ty
+hH
+aF
+fz
+Jw
+zX
+TO
+fz
+fz
+fQ
+Jw
+RC
+xB
+xB
+xB
+xB
+Bp
+pg
+bT
+nL
+dk
+nL
+nL
+IU
+nL
+Kp
+Ye
+pA
+PY
+nL
+qe
+da
+mD
+lv
+pY
+ZT
+sY
+NW
+da
+nL
+qI
+AW
+AW
+bB
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(59,1,1) = {"
+ty
+hH
+pq
+fz
+Jw
+ww
+ww
+hp
+rt
+wS
+hH
+kJ
+uQ
+uQ
+uQ
+uQ
+kJ
+ms
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+nL
+pg
+HI
+AW
+eI
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(60,1,1) = {"
+ty
+hH
+hH
+hH
+hH
+hH
+hH
+hH
+hH
+hH
+hH
+Py
+Eq
+xB
+xB
+hL
+uS
+hR
+hL
+hL
+vv
+hL
+hR
+xq
+vv
+xq
+jz
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+TX
+TX
+TX
+TX
+TX
+TX
+TX
+bx
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(61,1,1) = {"
+ty
+lM
+PS
+tK
+tK
+Vj
+co
+tK
+Ep
+LO
+Fv
+hL
+xB
+hL
+xB
+hL
+hL
+ab
+jz
+jz
+ff
+Tc
+hL
+hL
+hL
+hL
+jz
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(62,1,1) = {"
+ty
+lM
+PS
+qq
+tA
+aN
+ZN
+Ic
+tK
+Fv
+jz
+xJ
+hL
+hL
+hL
+xB
+hL
+yk
+ff
+hL
+hL
+hL
+Av
+jz
+mi
+xq
+jz
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(63,1,1) = {"
+ty
+lM
+PS
+qq
+Yn
+ZN
+ZN
+Ic
+tK
+Fv
+HA
+hL
+ef
+DS
+hL
+hL
+YX
+hL
+hR
+hL
+hL
+jz
+hL
+hL
+hL
+fy
+jz
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(64,1,1) = {"
+ty
+lM
+PS
+tK
+tK
+co
+co
+tK
+lJ
+tw
+hL
+hL
+wr
+Hh
+hL
+yu
+hL
+Tc
+NL
+jz
+hL
+Ew
+hL
+fy
+Rs
+jz
+jz
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(65,1,1) = {"
+ty
+jz
+jz
+Fv
+Fv
+Rh
+ju
+Fv
+wy
+hL
+Fv
+Ew
+dX
+ff
+hL
+hL
+Hh
+hR
+vv
+hR
+ff
+vv
+hL
+hL
+jz
+jz
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(66,1,1) = {"
+ty
+jz
+Fv
+Fv
+jz
+Rh
+rb
+rb
+hR
+NV
+ff
+hL
+hL
+hL
+hR
+hL
+SN
+jz
+hL
+LK
+vv
+hL
+hR
+jz
+jz
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(67,1,1) = {"
+ty
+jz
+jz
+jz
+jz
+jz
+vd
+rE
+Tc
+kg
+FC
+hR
+hL
+fy
+jz
+hL
+jz
+xq
+Hh
+xq
+jz
+jz
+jz
+jz
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(68,1,1) = {"
+ty
+ty
+ty
+ty
+ty
+jz
+jz
+jz
+rP
+Az
+GV
+vv
+hL
+hL
+jz
+jz
+jz
+jz
+jz
+jz
+jz
+ty
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(69,1,1) = {"
+vZ
+vZ
+vZ
+vZ
+ty
+ty
+ty
+ty
+jz
+jz
+jz
+jz
+jz
+jz
+jz
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(70,1,1) = {"
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}

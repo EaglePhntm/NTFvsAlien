@@ -91,7 +91,10 @@
 				return FALSE
 			dropship_selected = TRUE
 			var/datum/map_template/shuttle/template = locate(current_template_ref) in SSmapping.minidropship_templates
+			UNTIL(!SSshuttle.loading_shuttle) // Two shuttles loading at once break each other.
+			SSshuttle.loading_shuttle = TRUE
 			var/obj/docking_port/mobile/shuttle = SSshuttle.action_load(template)
+			SSshuttle.loading_shuttle = FALSE
 			SSshuttle.moveShuttleQuickToDock(template.shuttle_id, dock_id)
 			shuttle.setTimer(0)
 			balloon_alert(usr, "shuttle selected, locking")

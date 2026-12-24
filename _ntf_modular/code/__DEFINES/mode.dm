@@ -29,3 +29,5 @@
 #define MODE_2_ALLOW_LOADOUTS (1<<8)
 ///Players who opted in can be picked as colony antagonists. See /datum/antag_roller.
 #define MODE_2_ANTAGS (1<<9)
+///People can leave the ground map by its edges, and travel to the outerlands and back.
+#define MODE_2_OUTERLANDS_TRAVEL (1<<10)
