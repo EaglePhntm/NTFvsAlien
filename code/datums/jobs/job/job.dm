@@ -96,7 +96,7 @@ GLOBAL_PROTECT(exp_specialmap)
 		return
 	var/mob/living/carbon/human/H = L
 	if(job_flags & JOB_FLAG_PROVIDES_BANK_ACCOUNT)
-		var/datum/money_account/bank_account = create_account(L.real_name, rand(50, 500) * 10)
+		var/datum/money_account/bank_account = create_account(L.real_name, rand(20, 40) * 10)
 		var/list/remembered_info = list()
 		remembered_info += "<b>Your account number is:</b> #[bank_account.account_number]"
 		remembered_info += "<b>Your account pin is:</b> [bank_account.remote_access_pin]"

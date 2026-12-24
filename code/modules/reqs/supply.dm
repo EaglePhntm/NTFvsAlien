@@ -5,7 +5,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	)))
 
 // Requisition prices are inflated by this multiplier; faction budgets scale with it.
-#define REQUISITION_COST_MULTIPLIER 2
+#define REQUISITION_COST_MULTIPLIER 3
 
 /datum/supply_order
 	var/id

@@ -33,8 +33,9 @@
 	owner_ckey = new_mob.ckey
 	current_mob = new_mob
 	faction = new_faction
-	give_funds(450, announce = FALSE) // inflated starting campaign credits
-	give_funds(new_currency, announce = FALSE)
+	if(iscampaigngamemode(SSticker.mode))
+		give_funds(450, announce = FALSE) // inflated starting campaign credits
+		give_funds(new_currency, announce = FALSE)
 	for(var/datum/job/job_type AS in SSticker.mode.valid_job_types)
 		if(job_type::faction != faction)
 			continue
