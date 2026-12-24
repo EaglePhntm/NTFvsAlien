@@ -11,9 +11,8 @@
 	. += {"You are part of the colonial militia that formed shortly after Xenomorph invasion,
 after ransacking the armories of the colonies owned by NTC, you took arms to fight against the Xenomorph assault.
 Though soon they turned less lethal, danger still persists, especially those that are alone, namely survivors. Which is your job to protect now.
-You are all colonists hired by Ninetails, Novamed, TRANSCo and Archercorp, depending on your initial assignments. That's why you are here in this cursed planet to begin with.
-For that CM is closer to NTC and the corps than the rest, they gave your families or just you hope and funds to live comfortably back in earth and you a possibiity of a new begginning until it is all taken away. \
-CM believes the other factions to be vultures on top of a stillborn colonization. Corporate Council decided to appoint Colonial Milita as the governing force over the colonies, although while still serving under them."}
+You are all colonists once hired by Ninetails, Novamed, TRANSCo and Archercorp, depending on your initial assignments. That's why you are here in this cursed planet to begin with.
+Your local Militia, now de-facto colony government is sided with <b>[SSmapping.configs[GROUND_MAP].map_owner] ([SSmapping.configs[GROUND_MAP].map_owner_short])</b>, they gave your families or just your family hope and funds to live comfortably back at home even if there is no future here anymore."}
 
 //ICC Standard
 /datum/job/icc_squad/standard

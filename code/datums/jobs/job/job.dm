@@ -100,7 +100,7 @@ GLOBAL_PROTECT(exp_specialmap)
 		var/list/remembered_info = list()
 		remembered_info += "<b>Your account number is:</b> #[bank_account.account_number]"
 		remembered_info += "<b>Your account pin is:</b> [bank_account.remote_access_pin]"
-		remembered_info += "<b>Your account funds are:</b> $[bank_account.money]"
+		remembered_info += "<b>Your account funds are:</b> [bank_account.money]c"
 		if(length(bank_account.transaction_log))
 			var/datum/transaction/transaction_datum = bank_account.transaction_log[1]
 			remembered_info += "<b>Your account was created:</b> [transaction_datum.time], [transaction_datum.date] at [transaction_datum.source_terminal]"
