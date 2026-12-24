@@ -19,6 +19,10 @@
 #define PATIENT_INTERVAL_MIN (20 MINUTES)
 #define PATIENT_INTERVAL_MAX (35 MINUTES)
 
+/mob/living/carbon/human
+	/// TRUE for people who are here to give out work. Examining them says that nobody is playing them.
+	var/is_colony_npc = FALSE
+
 SUBSYSTEM_DEF(colony_jobs)
 	name = "Colony Jobs"
 	wait = 1 MINUTES
@@ -135,7 +139,7 @@ SUBSYSTEM_DEF(colony_jobs)
 		if(thing.density || istype(thing, /obj/structure/ladder))
 			return FALSE
 	for(var/obj/docking_port/stationary/dock AS in SSshuttle.stationary)
-		if(dock.z != candidate.z)
+		if(dock.z != candidate.z || (istype(dock, /obj/docking_port/stationary/crashmode) && !dock.get_docked())) // Every clearing has one of these, for Crash mode and escape pods.
 			continue
 		var/list/corners = dock.return_coords()
 		if(candidate.x >= min(corners[1], corners[3]) && candidate.x <= max(corners[1], corners[3]) && candidate.y >= min(corners[2], corners[4]) && candidate.y <= max(corners[2], corners[4]))
