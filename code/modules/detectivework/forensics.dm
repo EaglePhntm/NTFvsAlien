@@ -167,4 +167,3 @@ GLOBAL_VAR_INIT(forensics_salt, rand(1, 1000000))
 		LAZYOR(other.forensics.fibers, forensics.fibers)
 	if(forensics.blood)
 		other.add_blood_DNA(forensics.blood)
-
