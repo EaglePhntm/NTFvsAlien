@@ -16,6 +16,8 @@
 /// They wait at least this long after someone last worked on them, so they never walk out on an operation.
 #define PATIENT_PATIENCE (10 MINUTES)
 #define MAX_POD_PATIENTS 3
+/// How long the pod's shadow shows before it lands.
+#define POD_WARNING (3 SECONDS)
 
 /datum/map_template/shuttle/crash_pod
 	shuttle_id = SHUTTLE_CRASH_POD
@@ -53,11 +55,22 @@
 
 /// Lands a pod with injured people in it. Returns the landing, or null if there was nowhere to land.
 /proc/crash_land_patients(amount = pickweight(list("1" = 70, "2" = 22, "3" = 8)))
-	var/turf/site = SScolony_jobs.find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_crash_pod)), attempts = 3000, thorough = TRUE)
-	if(!site)
-		return null
 	var/obj/docking_port/mobile/pod = SSshuttle.load_template_to_transit(SSmapping.shuttle_templates[SHUTTLE_CRASH_POD])
 	if(!pod)
+		return null
+	var/turf/site
+	for(var/i in 1 to 5)
+		var/turf/target = SScolony_jobs.find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_crash_pod)), attempts = 3000, thorough = TRUE)
+		if(!target)
+			break
+		for(var/turf/spot AS in block(target.x - 3, target.y - 2, target.z, target.x, target.y + 2))
+			QDEL_IN(new /obj/effect/abstract/ripple(spot, POD_WARNING), POD_WARNING)
+		sleep(POD_WARNING)
+		if(can_crash_pod(target)) // Nobody walked into its shadow.
+			site = target
+			break
+	if(!site)
+		pod.jumpToNullSpace()
 		return null
 	var/obj/docking_port/stationary/crash_pod/dock = new(site)
 	var/place = get_area_name(site) // The pod brings its own area with it.
@@ -307,5 +320,6 @@
 #undef CAPTIVE_FINE
 #undef POD_STAY
 #undef MAX_POD_PATIENTS
+#undef POD_WARNING
 #undef PATIENT_PATIENCE
 #undef SELLER_SHARE

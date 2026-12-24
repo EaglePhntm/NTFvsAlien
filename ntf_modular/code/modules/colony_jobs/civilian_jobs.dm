@@ -420,7 +420,7 @@
 /obj/item/colony_parcel
 	name = "parcel"
 	desc = "A brown paper parcel."
-	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "parcel"
 	w_class = WEIGHT_CLASS_BULKY
 	var/mob/living/simple_animal/errand_bot/parcel/addressee
@@ -442,6 +442,7 @@
 // ---- Chores ----
 
 /obj/structure/maintenance_fault/chore
+	sends_drone = FALSE
 	/// If set, any of these will do instead of a tool or material.
 	var/list/fix_items
 
@@ -545,7 +546,7 @@
 /obj/structure/maintenance_fault/chore/checkpoint
 	name = "patrol checkpoint"
 	desc = "Guards check in here on their rounds. It takes police training."
-	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "checkpoint"
 	pay = PATROL_PAY
 	repair_name = "patrolling the colony"
@@ -563,7 +564,7 @@
 /obj/structure/maintenance_fault/chore/dig_site
 	name = "dig site"
 	desc = "Something old is buried here. It can be dug up with a shovel."
-	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "dig_site"
 	layer = LOW_OBJ_LAYER
 	pay = DIG_PAY

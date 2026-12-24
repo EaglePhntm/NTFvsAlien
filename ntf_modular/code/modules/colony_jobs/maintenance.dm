@@ -38,7 +38,7 @@
 /obj/structure/pothole
 	name = "pothole"
 	desc = "The road has caved in here. Walk, don't run. It can be filled in with a shovel."
-	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "pothole"
 	anchored = TRUE
 	density = FALSE
@@ -61,6 +61,7 @@
 	AddElement(/datum/element/connect_loc, connections)
 	mark_colony_job(src, "locator")
 	report_colony_job(src, "a [name]")
+	addtimer(CALLBACK(SScolony_jobs, TYPE_PROC_REF(/datum/controller/subsystem/colony_jobs, send_drone), src), 2 SECONDS)
 
 /obj/structure/pothole/Destroy()
 	SScolony_jobs.potholes -= src
@@ -103,7 +104,7 @@
 /obj/structure/pothole_rubble
 	name = "collapsed road"
 	desc = "A slope of broken asphalt under a hole in the ceiling. You could climb out."
-	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "rubble"
 	anchored = TRUE
 	density = FALSE
@@ -150,6 +151,10 @@
 	var/fix_tool
 	var/obj/item/stack/fix_material
 	var/material_needed = 0
+	/// What to call that much of it.
+	var/material_name
+	/// Whether Colony Works sends a drone to wait here.
+	var/sends_drone = TRUE
 	var/pay = FAULT_PAY
 	var/repair_name = "a repair"
 
@@ -161,6 +166,8 @@
 		SScolony_jobs.faults += src
 	mark_colony_job(src, "engi")
 	report_colony_job(src, "a [name]")
+	if(sends_drone)
+		addtimer(CALLBACK(SScolony_jobs, TYPE_PROC_REF(/datum/controller/subsystem/colony_jobs, send_drone), src), 2 SECONDS)
 
 /obj/structure/maintenance_fault/Destroy()
 	SScolony_jobs.faults -= src
@@ -206,6 +213,7 @@
 	icon_state = "electricity"
 	fix_material = /obj/item/stack/cable_coil
 	material_needed = 5
+	material_name = "lengths of cable"
 	repair_name = "replacing frayed wiring"
 
 /obj/structure/maintenance_fault/apc

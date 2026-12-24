@@ -205,6 +205,7 @@
 #include "code\modules\colony_jobs\clones.dm"
 #include "code\modules\colony_jobs\crash_patient.dm"
 #include "code\modules\colony_jobs\job_bags.dm"
+#include "code\modules\colony_jobs\job_drones.dm"
 #include "code\modules\colony_jobs\logging.dm"
 #include "code\modules\colony_jobs\maintenance.dm"
 #include "code\modules\colony_jobs\mine_jobs.dm"

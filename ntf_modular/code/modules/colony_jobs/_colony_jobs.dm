@@ -101,7 +101,7 @@ SUBSYSTEM_DEF(colony_jobs)
 	grow_trees(INITIAL_TREES)
 	if(mine_z)
 		open_mine()
-	colony_radio("Colony Works", "Good morning. Repairs, deliveries and odd jobs are called in on this channel and marked on your map, and they pay straight into your account. Ore and logs sell on the export pads.")
+	colony_radio("Colony Works Dispatch", "Automated dispatch online. Repairs, deliveries and odd jobs are called in on this channel and marked on your map, and they pay straight into your account. Ore and logs sell on the export pads.")
 
 /// A random turf from one of the lists above that passes the check, or null. If thorough, it goes through all of them when guessing doesn't find one.
 /datum/controller/subsystem/colony_jobs/proc/find_ground_turf(datum/callback/check, list/candidates = ground_turfs, attempts = 300, thorough = FALSE)
@@ -150,7 +150,7 @@ SUBSYSTEM_DEF(colony_jobs)
 /datum/controller/subsystem/colony_jobs/proc/report_new_work()
 	if(!length(new_work))
 		return
-	colony_radio("Colony Works", "New jobs: [english_list(new_work)]. They're marked on your map.")
+	colony_radio("Colony Works Dispatch", "New jobs: [english_list(new_work)]. They're marked on your map.")
 	new_work.Cut()
 
 /// Puts a new job in the next radio report.

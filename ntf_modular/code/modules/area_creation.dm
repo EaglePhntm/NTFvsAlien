@@ -19,8 +19,8 @@
 
 /atom/movable/screen/area_creation
 	name = "create area"
-	icon = 'ntf_modular/icons/mob/screen/area_button.dmi'
-	icon_state = "Midnight"
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon_state = "area_button_Midnight"
 	screen_loc = "EAST-4:22,SOUTH:21"
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
@@ -30,8 +30,9 @@
 		return
 	var/datum/hud/hud = user.hud_used
 	var/atom/movable/screen/area_creation/area_button = new
-	if(user.client.prefs.ui_style in icon_states(area_button.icon))
-		area_button.icon_state = user.client.prefs.ui_style
+	var/style = "area_button_[user.client.prefs.ui_style]"
+	if(style in icon_states(area_button.icon))
+		area_button.icon_state = style
 	hud.static_inventory += area_button
 	user.client.screen += area_button
 
