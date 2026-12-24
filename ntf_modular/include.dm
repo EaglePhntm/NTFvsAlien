@@ -202,6 +202,7 @@
 #include "code\modules\cm_phone\phone.dm"
 #include "code\modules\colony_jobs\_colony_jobs.dm"
 #include "code\modules\colony_jobs\civilian_jobs.dm"
+#include "code\modules\colony_jobs\clones.dm"
 #include "code\modules\colony_jobs\crash_patient.dm"
 #include "code\modules\colony_jobs\job_bags.dm"
 #include "code\modules\colony_jobs\logging.dm"

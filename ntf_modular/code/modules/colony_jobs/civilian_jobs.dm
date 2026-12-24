@@ -1,22 +1,23 @@
 /*
  * Work for the colonists and other non-combat roles that aren't medics, miners or engineers. It turns up indoors.
- * - Customers call for something and wait: a hot meal (chefs), a mixed drink (bartenders), produce (botanists),
- *   medicine (pharmacists and doctors) or someone to talk to (chaplains and morale officers).
- * - Letters of reference to write (office workers, liaisons) and music to play (guitarists, bartenders).
+ * - Errand bots call in an order and wait: a hot meal (chefs), a mixed drink (bartenders), produce (botanists),
+ *   medicine (pharmacists and doctors) or a little comfort (chaplains and morale officers).
+ * - Buyers with a bounty on ore or logs (office workers, liaisons and salesmen, who can get them from miners and loggers).
+ * - Music to play for a crowd of real people (guitarists, bartenders).
  * - Old ruins to dig up outdoors (archaeologists).
  * - Parcels to carry to whoever they're addressed to (assistants, salesmen, liaisons).
  * - Messes to clean up (maids), broken service robots (roboticists), strange readings (scientists) and patrols (guards).
  * Anyone can do any of it, except patrols.
  */
 
-#define MAX_CUSTOMERS 4
+#define MAX_ERRAND_BOTS 4
 #define MAX_CHORES 5
-#define CUSTOMER_PATIENCE (20 MINUTES)
+#define BOT_PATIENCE (20 MINUTES)
 #define MEAL_PAY 80
 #define DRINK_PAY 70
 #define PRODUCE_PAY 80
 #define MEDICINE_PAY 90
-#define TALK_PAY 60
+#define COMFORT_PAY 50
 #define PARCEL_PAY 40
 /// Added to PARCEL_PAY for every tile between the parcel and the person waiting for it.
 #define PARCEL_PAY_PER_TILE 0.5
@@ -24,19 +25,17 @@
 #define ROBOT_PAY 100
 #define READING_PAY 80
 #define PATROL_PAY 40
-#define LETTER_PAY 60
 #define MUSIC_PAY 70
 #define DIG_PAY 80
-/// How much a letter of reference has to say, in characters.
-#define LETTER_LENGTH 60
 /// How long a music lover listens before they pay.
 #define MUSIC_TIME (60 SECONDS)
 #define DRINK_ORDER 10
 #define MEDICINE_ORDER 10
-#define TALKS_NEEDED 4
+/// How much of a warm drink is comforting.
+#define COMFORT_DRINK 5
 
 /datum/controller/subsystem/colony_jobs
-	var/list/customers = list()
+	var/list/errand_bots = list()
 	var/list/chores = list()
 
 /// TRUE for an indoor floor that nothing is standing on.
@@ -50,11 +49,11 @@
 	return find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_have_indoor_job)), attempts = 1500)
 
 /datum/controller/subsystem/colony_jobs/proc/make_civilian_work()
-	if(prob(35) && length(customers) < MAX_CUSTOMERS)
+	if(prob(35) && length(errand_bots) < MAX_ERRAND_BOTS)
 		var/turf/spot = find_indoor_turf()
 		if(spot)
-			var/customer_type = pick(subtypesof(/mob/living/carbon/human/colony_npc/customer))
-			new customer_type(spot, find_indoor_turf())
+			var/bot_type = pick(subtypesof(/mob/living/simple_animal/errand_bot))
+			new bot_type(spot, find_indoor_turf())
 	if(prob(45) && length(chores) < MAX_CHORES)
 		var/turf/spot = find_indoor_turf()
 		if(spot)
@@ -79,24 +78,10 @@
 		return FALSE
 	return !(locate(/obj/structure) in candidate) && !(locate(/mob/living) in candidate)
 
-// ---- People ----
+// ---- Errand bots ----
 
-/// Someone from the colony who turns up for a job, then walks off and disappears.
-/mob/living/carbon/human/colony_npc
-	var/leaving = FALSE
-
-/// Makes them somebody of any species that can eat, talk and be operated on.
-/mob/living/carbon/human/colony_npc/proc/randomize_person()
-	for(var/i in 1 to 20)
-		randomize_species_and_appearance()
-		if(!(species.species_flags & ROBOTIC_LIMBS))
-			return
-	set_species("Human")
-	randomize_appearance()
-
-/// Gets up, walks away (from something, if given) and disappears.
-/mob/living/carbon/human/colony_npc/proc/walk_off(line, atom/away_from)
-	leaving = TRUE
+/// Says something, walks away (from something, if given) and disappears.
+/mob/living/proc/leave_colony(line, atom/away_from)
 	buckled?.unbuckle_mob(src, TRUE)
 	set_resting(FALSE)
 	say(line)
@@ -108,59 +93,81 @@
 	animate(src, alpha = 0, time = 2 SECONDS)
 	QDEL_IN(src, 2 SECONDS)
 
-/mob/living/carbon/human/colony_npc/customer
-	/// What they ask for, over the radio and when examined.
+/// A robot that turns up with an order, pays whoever fills it, and leaves. The art is from tgstation's restaurant robots.
+/mob/living/simple_animal/errand_bot
+	name = "errand bot"
+	desc = "A robot out on an errand. It runs by itself: nobody is controlling it."
+	icon = 'ntf_modular/icons/mob/tourists.dmi'
+	icon_state = "british"
+	icon_living = "british"
+	color = "#c8c8c8"
+	health = 150
+	maxHealth = 150
+	gender = NEUTER
+	wander = FALSE
+	healable = FALSE
+	del_on_death = TRUE
+	deathmessage = "falls apart!"
+	speak_emote = list("states")
+	/// What it asks for, over the radio and when examined.
 	var/request
 	var/pay = 0
 	var/pay_reason
 	var/leave_timer
+	var/leaving = FALSE
 
-/mob/living/carbon/human/colony_npc/customer/Initialize(mapload, turf/other_spot)
+/mob/living/simple_animal/errand_bot/Initialize(mapload, turf/other_spot)
 	. = ..()
-	SScolony_jobs.customers += src
-	randomize_person()
+	SScolony_jobs.errand_bots += src
+	name = "[initial(name)] [rand(100, 999)]"
+	real_name = name
 	faction = FACTION_NEUTRAL
-	equipOutfit(/datum/outfit/job/civindep/civilian)
+	update_appearance(UPDATE_OVERLAYS)
 	set_request(other_spot)
 	mark_colony_job(src, "private")
-	colony_radio(real_name, "This is [real_name] at [get_area_name(src)] ([x], [y]). [request] I'll pay [pay]c.", loc)
-	leave_timer = addtimer(CALLBACK(src, PROC_REF(give_up)), CUSTOMER_PATIENCE, TIMER_STOPPABLE)
+	colony_radio(capitalize(name), "[request] I'm at [get_area_name(src)] ([x], [y]), paying [pay]c.", loc)
+	leave_timer = addtimer(CALLBACK(src, PROC_REF(give_up)), BOT_PATIENCE, TIMER_STOPPABLE)
 
-/mob/living/carbon/human/colony_npc/customer/Destroy()
-	SScolony_jobs.customers -= src
+/mob/living/simple_animal/errand_bot/Destroy()
+	SScolony_jobs.errand_bots -= src
 	deltimer(leave_timer)
 	return ..()
 
-/// A dead customer doesn't take up a slot, and their job is off the map.
-/mob/living/carbon/human/colony_npc/customer/death(gibbing, deathmessage, silent, special_death_message)
+/mob/living/simple_animal/errand_bot/update_overlays()
 	. = ..()
-	SScolony_jobs.customers -= src
-	SSminimaps.remove_marker(src)
+	. += mutable_appearance(icon, "[icon_state]_features", appearance_flags = RESET_COLOR|KEEP_APART)
 
-/mob/living/carbon/human/colony_npc/customer/examine(mob/user)
+/mob/living/simple_animal/errand_bot/on_death()
+	new /obj/effect/decal/cleanable/blood/gibs/robot(drop_location())
+	return ..()
+
+/mob/living/simple_animal/errand_bot/examine(mob/user)
 	. = ..()
 	if(!leaving && stat != DEAD)
-		. += span_notice("[p_they(TRUE)] [p_are()] waiting: \"[request]\" It pays [pay]c.")
+		. += span_notice("Its screen reads: \"[request]\" It pays [pay]c.")
 
-/// Picks what they want, and what it pays. other_spot is another free indoor turf, for jobs that need one.
-/mob/living/carbon/human/colony_npc/customer/proc/set_request(turf/other_spot)
+/// Picks what it wants, and what it pays. other_spot is another free indoor turf, for jobs that need one.
+/mob/living/simple_animal/errand_bot/proc/set_request(turf/other_spot)
 	return
 
-/mob/living/carbon/human/colony_npc/customer/proc/give_up()
-	if(!leaving && stat != DEAD)
-		INVOKE_ASYNC(src, PROC_REF(walk_off), "I can't wait any longer.")
+/mob/living/simple_animal/errand_bot/proc/give_up()
+	if(leaving || stat == DEAD)
+		return
+	leaving = TRUE
+	SSminimaps.remove_marker(src)
+	INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living, leave_colony), "Order timed out. Returning to base.")
 
 /// Pays whoever helped, and leaves.
-/mob/living/carbon/human/colony_npc/customer/proc/satisfied(mob/living/helper, line)
+/mob/living/simple_animal/errand_bot/proc/satisfied(mob/living/helper, line)
 	if(leaving || stat == DEAD)
 		return FALSE
 	leaving = TRUE
 	SSminimaps.remove_marker(src)
 	pay_colony_job(helper, pay, pay_reason)
-	INVOKE_ASYNC(src, PROC_REF(walk_off), line, helper)
+	INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living, leave_colony), line, helper)
 	return TRUE
 
-/mob/living/carbon/human/colony_npc/customer/attackby(obj/item/I, mob/living/user, params)
+/mob/living/simple_animal/errand_bot/attackby(obj/item/I, mob/living/user, params)
 	if(leaving || stat == DEAD || user.a_intent == INTENT_HARM)
 		return ..()
 	var/problem = check_item(I)
@@ -170,33 +177,43 @@
 	take_item(I, user)
 	return TRUE
 
-/// Null if this is what they want, or else what they say about it.
-/mob/living/carbon/human/colony_npc/customer/proc/check_item(obj/item/I)
-	return "That's not what I need."
+/// Null if this is what it wants, or else what it says about it.
+/mob/living/simple_animal/errand_bot/proc/check_item(obj/item/I)
+	return "That isn't part of this order."
 
-/mob/living/carbon/human/colony_npc/customer/proc/take_item(obj/item/I, mob/living/user)
+/mob/living/simple_animal/errand_bot/proc/take_item(obj/item/I, mob/living/user)
 	if(!user.temporarilyRemoveItemFromInventory(I))
 		return
 	qdel(I)
-	satisfied(user, "Just what I needed. Thank you!")
+	satisfied(user, "Order complete. Thank you.")
 
-/mob/living/carbon/human/colony_npc/customer/hungry/set_request()
-	request = "Could someone cook me a proper meal? Nothing out of a packet, please."
+/mob/living/simple_animal/errand_bot/meal
+	name = "catering bot"
+	icon_state = "italian"
+	icon_living = "italian"
+	color = "#e8a05a"
+
+/mob/living/simple_animal/errand_bot/meal/set_request()
+	request = "Meal order for a colonist on shift: one cooked dish, nothing out of a packet."
 	pay = MEAL_PAY
 	pay_reason = "a cooked meal"
 
-/mob/living/carbon/human/colony_npc/customer/hungry/check_item(obj/item/I)
+/mob/living/simple_animal/errand_bot/meal/check_item(obj/item/I)
 	if(!istype(I, /obj/item/reagent_containers/food/snacks) || istype(I, /obj/item/reagent_containers/food/snacks/grown))
-		return "I'd like a cooked meal."
+		return "This order is for a cooked meal."
 	var/obj/item/reagent_containers/food/snacks/meal = I
 	if(meal.package || meal.trash == /obj/item/trash/mre || !meal.reagents?.has_reagent(/datum/reagent/consumable/nutriment, 4))
-		return "That's not much of a meal."
+		return "That isn't filling enough for this order."
 	return null
 
-/mob/living/carbon/human/colony_npc/customer/thirsty
+/mob/living/simple_animal/errand_bot/drink
+	name = "bar bot"
+	icon_state = "french"
+	icon_living = "french"
+	color = "#8fb7e8"
 	var/datum/reagent/wanted
 
-/mob/living/carbon/human/colony_npc/customer/thirsty/set_request()
+/mob/living/simple_animal/errand_bot/drink/set_request()
 	wanted = pick(
 		/datum/reagent/consumable/ethanol/gintonic,
 		/datum/reagent/consumable/ethanol/whiskey_cola,
@@ -205,20 +222,73 @@
 		/datum/reagent/consumable/ethanol/martini,
 		/datum/reagent/consumable/ethanol/cuba_libre,
 	)
-	request = "Long shift. Could someone mix me at least [DRINK_ORDER] units of [initial(wanted.name)]?"
+	request = "Drink order: at least [DRINK_ORDER] units of [initial(wanted.name)]."
 	pay = DRINK_PAY
 	pay_reason = "mixing a drink"
 
-/mob/living/carbon/human/colony_npc/customer/thirsty/check_item(obj/item/I)
+/mob/living/simple_animal/errand_bot/drink/check_item(obj/item/I)
 	if(!I.reagents?.has_reagent(wanted, DRINK_ORDER))
-		return "I asked for [initial(wanted.name)], at least [DRINK_ORDER] units."
+		return "This order is for [initial(wanted.name)], at least [DRINK_ORDER] units."
 	return null
 
-/mob/living/carbon/human/colony_npc/customer/grocer
+/// Has a bounty on several of one thing. Takes them one at a time, or out of a bag.
+/mob/living/simple_animal/errand_bot/buyer
+	name = "trade bot"
+	icon_state = "british"
+	icon_living = "british"
+	color = "#d8c45a"
 	var/obj/item/wanted
+	/// What it's called, for more than one.
+	var/wanted_name
 	var/still_needed = 5
 
-/mob/living/carbon/human/colony_npc/customer/grocer/set_request()
+/mob/living/simple_animal/errand_bot/buyer/set_request()
+	var/static/list/bounties = list(
+		/obj/item/ore/coal = list("chunks of carbonaceous rock", 8, 70),
+		/obj/item/ore/iron = list("chunks of hematite", 8, 80),
+		/obj/item/ore/silver = list("chunks of native silver ore", 5, 110),
+		/obj/item/ore/gold = list("chunks of native gold ore", 4, 130),
+		/obj/item/grown/log = list("logs", 6, 80),
+	)
+	wanted = pick(bounties)
+	var/list/bounty = bounties[wanted]
+	wanted_name = bounty[1]
+	still_needed = bounty[2]
+	pay = bounty[3]
+	pay_reason = "filling a bounty"
+	request = "Buying [still_needed] [wanted_name]. Fetch them yourself, or make a deal with someone who does."
+
+/mob/living/simple_animal/errand_bot/buyer/check_item(obj/item/I)
+	if(istype(I, wanted) || (istype(I, /obj/item/storage) && (locate(wanted) in I)))
+		return null
+	return "This order needs [still_needed] more [wanted_name]."
+
+/mob/living/simple_animal/errand_bot/buyer/take_item(obj/item/I, mob/living/user)
+	if(istype(I, wanted))
+		if(!user.temporarilyRemoveItemFromInventory(I))
+			return
+		qdel(I)
+		still_needed--
+	else
+		for(var/obj/item/goods in I)
+			if(!still_needed)
+				break
+			if(istype(goods, wanted))
+				I.storage_datum.remove_from_storage(goods, null, user, TRUE, TRUE)
+				qdel(goods)
+				still_needed--
+	if(still_needed)
+		say("Received. [still_needed] to go.")
+		return
+	satisfied(user, "Order complete. Pleasure doing business.")
+
+/mob/living/simple_animal/errand_bot/buyer/grocer
+	name = "grocery bot"
+	icon_state = "amerifat"
+	icon_living = "amerifat"
+	color = "#86c46a"
+
+/mob/living/simple_animal/errand_bot/buyer/grocer/set_request()
 	wanted = pick(
 		/obj/item/reagent_containers/food/snacks/grown/tomato,
 		/obj/item/reagent_containers/food/snacks/grown/potato,
@@ -227,38 +297,19 @@
 		/obj/item/reagent_containers/food/snacks/grown/apple,
 		/obj/item/reagent_containers/food/snacks/grown/wheat,
 	)
-	request = "I need [still_needed] fresh [initial(wanted.name)]s for my shop. A plant bag is fine."
+	wanted_name = "fresh [initial(wanted.name)]s"
+	request = "Restocking a shop: [still_needed] [wanted_name] needed. A plant bag is fine."
 	pay = PRODUCE_PAY
 	pay_reason = "a delivery of fresh produce"
 
-/mob/living/carbon/human/colony_npc/customer/grocer/check_item(obj/item/I)
-	if(istype(I, wanted) || (istype(I, /obj/item/storage/bag/plants) && (locate(wanted) in I)))
-		return null
-	return "I need [initial(wanted.name)]s, [still_needed] more."
-
-/mob/living/carbon/human/colony_npc/customer/grocer/take_item(obj/item/I, mob/living/user)
-	if(istype(I, wanted))
-		if(!user.temporarilyRemoveItemFromInventory(I))
-			return
-		qdel(I)
-		still_needed--
-	else
-		for(var/obj/item/produce in I)
-			if(!still_needed)
-				break
-			if(istype(produce, wanted))
-				I.storage_datum.remove_from_storage(produce, null, user, TRUE, TRUE)
-				qdel(produce)
-				still_needed--
-	if(still_needed)
-		say("Thanks. [still_needed] more, please.")
-		return
-	satisfied(user, "That's all of them. Pleasure doing business!")
-
-/mob/living/carbon/human/colony_npc/customer/prescription
+/mob/living/simple_animal/errand_bot/medicine
+	name = "pharmacy bot"
+	icon_state = "japanese"
+	icon_living = "japanese"
+	color = "#f0f0f0"
 	var/datum/reagent/wanted
 
-/mob/living/carbon/human/colony_npc/customer/prescription/set_request()
+/mob/living/simple_animal/errand_bot/medicine/set_request()
 	wanted = pick(
 		/datum/reagent/medicine/bicaridine,
 		/datum/reagent/medicine/kelotane,
@@ -266,111 +317,105 @@
 		/datum/reagent/medicine/tramadol,
 		/datum/reagent/medicine/dylovene,
 	)
-	request = "I've run out of my medicine. I need [MEDICINE_ORDER] units of [initial(wanted.name)], in a pill or a bottle."
+	request = "Prescription to fill: [MEDICINE_ORDER] units of [initial(wanted.name)], in a pill or a bottle."
 	pay = MEDICINE_PAY
 	pay_reason = "filling a prescription"
 
-/mob/living/carbon/human/colony_npc/customer/prescription/check_item(obj/item/I)
+/mob/living/simple_animal/errand_bot/medicine/check_item(obj/item/I)
 	if(istype(I, /obj/item/reagent_containers/hypospray) || !I.reagents?.has_reagent(wanted, MEDICINE_ORDER))
-		return "My prescription says [MEDICINE_ORDER] units of [initial(wanted.name)], in a pill or a bottle."
+		return "The prescription says [MEDICINE_ORDER] units of [initial(wanted.name)], in a pill or a bottle."
 	return null
 
-/mob/living/carbon/human/colony_npc/customer/troubled
-	/// How much each person has talked with them.
-	var/list/talks = list()
-	COOLDOWN_DECLARE(next_reply)
+/mob/living/simple_animal/errand_bot/comfort
+	name = "welfare bot"
+	icon_state = "amerifat"
+	icon_living = "amerifat"
+	color = "#e59ac0"
 
-/mob/living/carbon/human/colony_npc/customer/troubled/set_request()
-	request = "Rough day. Could someone come and talk to me for a bit?"
-	pay = TALK_PAY
-	pay_reason = "keeping someone company"
+/mob/living/simple_animal/errand_bot/comfort/set_request()
+	request = "Care package for a colonist who's had a bad day: a warm drink, a bedsheet or a snack."
+	pay = COMFORT_PAY
+	pay_reason = "a care package"
 
-/mob/living/carbon/human/colony_npc/customer/troubled/check_item(obj/item/I)
-	return "That's kind, but I'd just like to talk."
+/mob/living/simple_animal/errand_bot/comfort/check_item(obj/item/I)
+	if(istype(I, /obj/item/bedsheet) || istype(I, /obj/item/reagent_containers/food/snacks))
+		return null
+	for(var/datum/reagent/consumable/drink in I.reagents?.reagent_list)
+		if(drink.adj_temp > 0 && drink.volume >= COMFORT_DRINK)
+			return null
+	return "A care package needs a warm drink, a bedsheet or a snack."
 
-/mob/living/carbon/human/colony_npc/customer/troubled/Hear(message, atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, message_mode)
-	. = ..()
-	var/mob/living/carbon/human/friend = speaker
-	if(leaving || radio_freq || !istype(friend) || !friend.ckey || get_dist(src, friend) > 3 || length(raw_message) < 8 || !COOLDOWN_FINISHED(src, next_reply))
-		return
-	COOLDOWN_START(src, next_reply, 6 SECONDS)
-	talks[friend]++
-	addtimer(CALLBACK(src, PROC_REF(reply), friend), 2 SECONDS)
-
-/mob/living/carbon/human/colony_npc/customer/troubled/proc/reply(mob/living/carbon/human/friend)
-	if(leaving || stat != CONSCIOUS || QDELETED(friend))
-		return
-	if(talks[friend] >= TALKS_NEEDED)
-		satisfied(friend, "I feel a lot better. Thank you for listening.")
-		return
-	say(pick("I hadn't thought of it like that.", "It's hard out here, you know?", "My family's a long way away.", "Go on, I'm listening.", "That helps."))
-
-/mob/living/carbon/human/colony_npc/customer/applicant/set_request()
-	request = "Could someone write me a letter of reference? It needs my name, [real_name], and a few good lines about me."
-	pay = LETTER_PAY
-	pay_reason = "writing a letter of reference"
-
-/mob/living/carbon/human/colony_npc/customer/applicant/check_item(obj/item/I)
-	var/obj/item/paper/letter = I
-	if(!istype(letter))
-		return "I need a letter, on paper."
-	var/writing = strip_html(letter.info)
-	if(!findtext(writing, real_name))
-		return "It doesn't have my name on it. It's [real_name]."
-	if(length(writing) < length(real_name) + LETTER_LENGTH)
-		return "Could you say a bit more about me than that?"
-	return null
-
-/mob/living/carbon/human/colony_npc/customer/music_lover
+/mob/living/simple_animal/errand_bot/music
+	name = "recording bot"
+	icon_state = "mexican"
+	icon_living = "mexican"
+	color = "#b48be0"
 	var/heard = 0
 	var/listen_timer
+	COOLDOWN_DECLARE(audience_reminder)
 
-/mob/living/carbon/human/colony_npc/customer/music_lover/set_request()
-	request = "It's too quiet here. Can anyone play an instrument for a minute?"
+/mob/living/simple_animal/errand_bot/music/set_request()
+	request = "Recording live music: I need someone to play an instrument for a minute, with at least one other person listening."
 	pay = MUSIC_PAY
 	pay_reason = "playing music"
 	listen_timer = addtimer(CALLBACK(src, PROC_REF(listen)), 5 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
 
-/mob/living/carbon/human/colony_npc/customer/music_lover/Destroy()
+/mob/living/simple_animal/errand_bot/music/Destroy()
 	deltimer(listen_timer)
 	return ..()
 
-/mob/living/carbon/human/colony_npc/customer/music_lover/check_item(obj/item/I)
-	return "That's kind, but I'd rather hear some music."
+/mob/living/simple_animal/errand_bot/music/check_item(obj/item/I)
+	return "I only record music."
 
-/mob/living/carbon/human/colony_npc/customer/music_lover/proc/listen()
+/// TRUE if another player is close enough to enjoy the music.
+/mob/living/simple_animal/errand_bot/music/proc/has_audience(mob/living/musician)
+	for(var/mob/living/listener in range(7, musician))
+		if(listener != musician && listener.ckey && listener.stat == CONSCIOUS)
+			return TRUE
+	return FALSE
+
+/mob/living/simple_animal/errand_bot/music/proc/listen()
 	if(leaving || stat != CONSCIOUS)
 		return
 	for(var/datum/song/song AS in SSinstruments.songs)
 		var/mob/living/musician = song.user_playing
 		if(!song.playing || !istype(musician) || !musician.ckey || musician.z != z || get_dist(src, musician) > 7)
 			continue
+		if(!has_audience(musician))
+			if(COOLDOWN_FINISHED(src, audience_reminder))
+				COOLDOWN_START(src, audience_reminder, 30 SECONDS)
+				say("No audience detected. I need someone else listening.")
+			continue
 		if(!heard)
-			say("Oh, I love this one!")
+			say("Recording.")
 		heard += 5 SECONDS
 		if(heard >= MUSIC_TIME)
-			satisfied(musician, "Bravo! That made my day.")
+			satisfied(musician, "Recording complete. That was a good one.")
 		return
 
 // ---- Parcels ----
 
-/// Waits for a parcel that turned up somewhere else.
-/mob/living/carbon/human/colony_npc/customer/addressee
+/// Lost a parcel somewhere else.
+/mob/living/simple_animal/errand_bot/parcel
+	name = "courier bot"
+	icon_state = "defect"
+	icon_living = "defect"
+	color = "#c79a6b"
 	var/obj/item/colony_parcel/parcel
 
-/mob/living/carbon/human/colony_npc/customer/addressee/set_request(turf/other_spot)
+/mob/living/simple_animal/errand_bot/parcel/set_request(turf/other_spot)
 	var/turf/drop_point = other_spot || loc
 	parcel = new(drop_point, src)
 	pay = round(PARCEL_PAY + get_dist(src, drop_point) * PARCEL_PAY_PER_TILE)
 	pay_reason = "delivering a parcel"
-	request = "My parcel was dropped off at [get_area_name(drop_point)] ([drop_point.x], [drop_point.y]) by mistake. Could someone bring it to me?"
+	request = "I dropped a parcel at [get_area_name(drop_point)] ([drop_point.x], [drop_point.y]). Please bring it to me."
 
-/mob/living/carbon/human/colony_npc/customer/addressee/Destroy()
+/mob/living/simple_animal/errand_bot/parcel/Destroy()
 	QDEL_NULL(parcel)
 	return ..()
 
-/mob/living/carbon/human/colony_npc/customer/addressee/check_item(obj/item/I)
-	return I == parcel ? null : "That isn't my parcel."
+/mob/living/simple_animal/errand_bot/parcel/check_item(obj/item/I)
+	return I == parcel ? null : "That isn't the parcel I dropped."
 
 /obj/item/colony_parcel
 	name = "parcel"
@@ -378,14 +423,14 @@
 	icon = 'ntf_modular/icons/obj/colony_jobs.dmi'
 	icon_state = "parcel"
 	w_class = WEIGHT_CLASS_BULKY
-	var/mob/living/carbon/human/colony_npc/customer/addressee/addressee
+	var/mob/living/simple_animal/errand_bot/parcel/addressee
 
 /obj/item/colony_parcel/Initialize(mapload, new_addressee)
 	. = ..()
 	addressee = new_addressee
 	if(addressee)
-		name = "parcel for [addressee.real_name]"
-		desc = "A brown paper parcel, addressed to [addressee.real_name] at [get_area_name(addressee)] ([addressee.x], [addressee.y])."
+		name = "parcel for [addressee.name]"
+		desc = "A brown paper parcel, addressed to [addressee.name] at [get_area_name(addressee)] ([addressee.x], [addressee.y])."
 	mark_colony_job(src, "supply")
 
 /obj/item/colony_parcel/Destroy()
@@ -505,9 +550,8 @@
 	pay = PATROL_PAY
 	repair_name = "patrolling the colony"
 
-/obj/structure/maintenance_fault/chore/checkpoint/attack_hand(mob/living/user)
-	. = ..()
-	if(. || user.do_actions)
+/obj/structure/maintenance_fault/chore/checkpoint/interact(mob/living/user)
+	if(user.do_actions)
 		return
 	if(user.skills.getRating(SKILL_POLICE) < SKILL_POLICE_FLASH)
 		balloon_alert(user, "guards only")
@@ -546,25 +590,23 @@
 	finish(user)
 	return TRUE
 
-#undef MAX_CUSTOMERS
+#undef MAX_ERRAND_BOTS
 #undef MAX_CHORES
-#undef CUSTOMER_PATIENCE
+#undef BOT_PATIENCE
 #undef MEAL_PAY
 #undef DRINK_PAY
 #undef PRODUCE_PAY
 #undef MEDICINE_PAY
-#undef TALK_PAY
+#undef COMFORT_PAY
 #undef PARCEL_PAY
 #undef PARCEL_PAY_PER_TILE
 #undef MESS_PAY
 #undef ROBOT_PAY
 #undef READING_PAY
 #undef PATROL_PAY
-#undef LETTER_PAY
 #undef MUSIC_PAY
 #undef DIG_PAY
-#undef LETTER_LENGTH
 #undef MUSIC_TIME
 #undef DRINK_ORDER
 #undef MEDICINE_ORDER
-#undef TALKS_NEEDED
+#undef COMFORT_DRINK

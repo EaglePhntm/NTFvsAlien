@@ -222,7 +222,7 @@ ADMIN_VERB(land_temporary_shuttle, R_FUN, "Land Temporary Shuttle", "Lands a shu
 		return FALSE
 	for(var/turf/spot AS in footprint)
 		var/area/spot_area = spot.loc
-		if(spot_area.ceiling >= CEILING_GLASS || !is_free_job_turf(spot) || (locate(/mob/living) in spot))
+		if(spot_area.ceiling >= CEILING_GLASS || !is_free_job_turf(spot, TRUE) || (locate(/mob/living) in spot))
 			return FALSE
 	return TRUE
 

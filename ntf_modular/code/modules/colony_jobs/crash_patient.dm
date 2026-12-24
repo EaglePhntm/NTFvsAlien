@@ -1,5 +1,5 @@
 /*
- * One or more injured people crash-land in a small pod and call for help on the colony radio.
+ * One or more injured clones crash-land in a small pod and call for help on the colony radio.
  * Treat them until they're fully healthy and everyone who worked on them is paid. They then walk off.
  * Or, if they're a hostile faction's, put them on an export pad alive to sell them. Their faction is fined for it.
  * The pod leaves after a while, and takes along anyone nobody came for.
@@ -15,8 +15,6 @@
 #define POD_STAY (20 MINUTES)
 /// They wait at least this long after someone last worked on them, so they never walk out on an operation.
 #define PATIENT_PATIENCE (10 MINUTES)
-/// The clear space the pod needs, out from its middle.
-#define POD_CLEARANCE 3
 #define MAX_POD_PATIENTS 3
 
 /datum/map_template/shuttle/crash_pod
@@ -43,12 +41,13 @@
 	width = 5
 	height = 4
 
+/// TRUE if a pod fits with its door here. It flattens plants, and needs room to walk out to the east.
 /proc/can_crash_pod(turf/candidate)
-	var/area/candidate_area = candidate.loc
-	if(candidate_area.ceiling >= CEILING_METAL)
+	if(candidate.x <= 3 || candidate.x >= world.maxx || candidate.y <= 2 || candidate.y > world.maxy - 2)
 		return FALSE
-	for(var/turf/nearby AS in RANGE_TURFS(POD_CLEARANCE, candidate))
-		if(!is_free_job_turf(nearby) || (locate(/mob/living) in nearby))
+	for(var/turf/spot AS in block(candidate.x - 3, candidate.y - 2, candidate.z, candidate.x + 1, candidate.y + 2))
+		var/area/spot_area = spot.loc
+		if(spot_area.ceiling >= CEILING_METAL || !is_free_job_turf(spot, crush_plants = spot.x <= candidate.x) || (locate(/mob/living) in spot))
 			return FALSE
 	return TRUE
 
@@ -116,11 +115,11 @@
 			waiting += patient
 	if(!length(waiting) || QDELETED(dock))
 		return
-	var/mob/living/carbon/human/crash_patient/speaker = waiting[1]
-	var/who = speaker.faction == FACTION_NEUTRAL ? "a civilian" : "with [speaker.faction]"
-	var/others = length(waiting) > 1 ? " There are [length(waiting)] of us and we're all" : " I'm"
-	colony_radio(speaker.real_name, "Mayday, mayday! This is [speaker.real_name], [who]. My pod's gone down at [place] ([dock.x], [dock.y]).[others] badly hurt. We'll pay for treatment. The autopilot takes off again in [DisplayTimeText(leaves_at - world.time)], so please hurry!", dock.loc)
-	log_game("[length(waiting)] crash patient\s ([speaker.faction]) called for help from [AREACOORD(dock)].")
+	var/mob/living/carbon/human/crash_patient/patient = waiting[1]
+	var/whose = patient.faction == FACTION_NEUTRAL ? "the colony" : patient.faction
+	var/others = length(waiting) > 1 ? ", with [length(waiting) - 1] more of us aboard" : ""
+	colony_radio(patient.real_name, "Mayday, this is [patient.real_name], cloned as a [patient.clone_job] for [whose][others]. [patient.personality.distress] We're down at [place] ([dock.x], [dock.y]) and need treatment. There's pay for it. The pod takes off again in [DisplayTimeText(leaves_at - world.time)].", dock.loc)
+	log_game("[length(waiting)] crash patient\s ([patient.faction]) called for help from [AREACOORD(dock)].")
 
 /// Leaves once the time is up and nobody but patients who gave up is aboard.
 /datum/crash_landing/proc/check_pod()
@@ -138,8 +137,8 @@
 	addtimer(CALLBACK(src, PROC_REF(check_pod)), 30 SECONDS)
 
 /mob/living/carbon/human/crash_patient
-	parent_type = /mob/living/carbon/human/colony_npc
 	var/datum/crash_landing/landing
+	var/leaving = FALSE
 	/// Who has worked on them: human -> number of times.
 	var/list/helpers = list()
 	var/gives_up_at
@@ -150,14 +149,7 @@
 /mob/living/carbon/human/crash_patient/proc/set_up(datum/crash_landing/new_landing, new_faction)
 	landing = new_landing
 	gives_up_at = world.time + POD_STAY
-	randomize_person()
-	var/list/outfits = list(
-		FACTION_NEUTRAL = /datum/outfit/job/civindep/civilian,
-		FACTION_TERRAGOV = /datum/outfit/job/marine/standard,
-		FACTION_SOM = /datum/outfit/job/som/militia/standard,
-	)
-	faction = new_faction
-	equipOutfit(outfits[faction])
+	become_clone(new_faction)
 	injure()
 	check_timer = addtimer(CALLBACK(src, PROC_REF(check_up)), 10 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
 
@@ -216,9 +208,15 @@
 
 /mob/living/carbon/human/crash_patient/attackby(obj/item/I, mob/living/user, params)
 	if(user.ckey && user.a_intent != INTENT_HARM && !leaving)
+		if(!length(helpers) && stat == CONSCIOUS)
+			say(personality.helped)
 		helpers[user]++
 		gives_up_at = max(gives_up_at, world.time + PATIENT_PATIENCE)
 	return ..()
+
+/mob/living/carbon/human/crash_patient/proc/walk_off(line)
+	leaving = TRUE
+	INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living, leave_colony), line, landing?.dock)
 
 /// TRUE once nothing is wrong with them any more.
 /mob/living/carbon/human/crash_patient/proc/fully_healthy()
@@ -252,9 +250,9 @@
 		set_blood_volume(BLOOD_VOLUME_OKAY)
 	if(fully_healthy())
 		pay_helpers()
-		INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living/carbon/human/colony_npc, walk_off), "Good as new. Thank you, I'll find my own way from here.", landing?.dock)
+		walk_off(personality.healed)
 	else if(can_give_up() && !landing?.pod?.shuttle_areas[get_area(src)]) // The pod takes them if they're still in it.
-		INVOKE_ASYNC(src, TYPE_PROC_REF(/mob/living/carbon/human/colony_npc, walk_off), "Nobody's coming... I'll have to manage on my own.", landing?.dock)
+		walk_off(personality.gave_up)
 
 /mob/living/carbon/human/crash_patient/proc/pay_helpers()
 	var/total = 0
@@ -310,5 +308,4 @@
 #undef POD_STAY
 #undef MAX_POD_PATIENTS
 #undef PATIENT_PATIENCE
-#undef POD_CLEARANCE
 #undef SELLER_SHARE

@@ -130,10 +130,8 @@
 	user.forceMove(exit)
 	user.visible_message(span_notice("[user] climbs out of [hole]."))
 
-/obj/structure/pothole_rubble/attack_hand(mob/living/user)
-	. = ..()
-	if(!.)
-		climb_out(user)
+/obj/structure/pothole_rubble/interact(mob/living/user)
+	climb_out(user)
 
 /obj/structure/pothole_rubble/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount, damage_type, armor_type, effects, armor_penetration, isrightclick)
 	climb_out(xeno_attacker)
