@@ -11,6 +11,7 @@
 #define SQUAD_HUD_TERRAGOV "squad_hud_ntf" //squad hud showing who's leader, corpsman, etc for each squad.
 #define SQUAD_HUD_SOM "squad_hud_som" //squad hud showing who's leader, corpsman, etc for each squad.
 #define SQUAD_HUD_CULT "squad_hud_cult" //squad hud showing who's leader, corpsman, etc for each squad.
+#define SQUAD_HUD_CLF "squad_hud_clf" //squad hud showing who's leader, corpsman, etc for each squad.
 #define SQUAD_HUD_VSD "squad_hud_vsd" //squad hud showing who's leader, corpsman, etc for each squad.
 #define SQUAD_HUD_ICC "squad_hud_icc" //squad hud showing who's leader, corpsman, etc for each squad.
 #define PLASMA_HUD "xeno_plasma_hud" //indicates the plasma level of xenos.
@@ -62,7 +63,8 @@
 #define DATA_HUD_SQUAD_CULT 18
 #define DATA_HUD_SQUAD_VSD 19
 #define DATA_HUD_SQUAD_ICC 20
-#define MAX_DATA_HUD 20 //should be last and equal to highest data hud
+#define DATA_HUD_SQUAD_CLF 21
+#define MAX_DATA_HUD 21 //should be last and equal to highest data hud
 
 
 // Notification action types

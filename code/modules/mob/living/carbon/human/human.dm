@@ -1079,7 +1079,7 @@
 		C.registered_name = real_name
 		C.update_label()
 
-	if(job && !GLOB.datacore.manifest_update(oldname, newname, job.title))
+	if(job && !GLOB.datacore.manifest_update(oldname, newname, cover_title || job.title))
 		GLOB.datacore.manifest_inject(src)
 
 	return TRUE

@@ -6,8 +6,8 @@
 	round_type_flags2 = MODE_2_CAMPAIGN_LITE_SUPPORT|MODE_2_NO_GHOSTS|MODE_2_NO_ABDUCT|MODE_2_SINGLE_USE_NUKE_DISK_GENERATOR|MODE_2_CHILL_RULES|MODE_2_MINER_RUSH_PROT
 	shutters_drop_time = 15 MINUTES
 	xeno_abilities_flags = ABILITY_NUCLEARWAR|ABILITY_SOLMODE
-	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CULT, FACTION_ICC, FACTION_VSD)
-	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CULT, FACTION_ICC, FACTION_VSD)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CULT, FACTION_CLF, FACTION_ICC, FACTION_VSD)
+	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CULT, FACTION_CLF, FACTION_ICC, FACTION_VSD)
 	valid_job_types = list(
 		/datum/job/terragov/command/ceo = 1,
 		// /datum/job/terragov/command/nm_ceo = 1,
@@ -84,6 +84,10 @@
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 3,
 		/datum/job/other/prisonersom = 4,
+		/datum/job/clf/standard = 4,
+		/datum/job/clf/medic = 1,
+		/datum/job/clf/tech = 1,
+		/datum/job/clf/leader = 1,
 		/datum/job/cult/standard = 4,
 		/datum/job/cult/medic = 2,
 		/datum/job/cult/specialist = 2,
@@ -505,8 +509,8 @@ alt gamemodes
 /datum/game_mode/infestation/secret_of_life/bloat
 	name = "Secret of Life - Faction Bloat"
 	config_tag = "Secret of Life - Faction Bloat"
-	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CULT, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
-	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CULT, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CULT, FACTION_CLF, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
+	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CULT, FACTION_CLF, FACTION_ICC, FACTION_VSD, FACTION_NANOTRASEN)
 	valid_job_types = list(
 		/datum/job/terragov/command/ceo = 1,
 		// /datum/job/terragov/command/nm_ceo = 1,
@@ -583,6 +587,10 @@ alt gamemodes
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 3,
 		/datum/job/other/prisonersom = 4,
+		/datum/job/clf/standard = 4,
+		/datum/job/clf/medic = 1,
+		/datum/job/clf/tech = 1,
+		/datum/job/clf/leader = 1,
 		/datum/job/cult/standard = 4,
 		/datum/job/cult/medic = 2,
 		/datum/job/cult/specialist = 2,

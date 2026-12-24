@@ -23,6 +23,7 @@ GLOBAL_ALIST_INIT(huds, alist(
 	DATA_HUD_SQUAD_CULT = new /datum/atom_hud/squad_cult,
 	DATA_HUD_SQUAD_VSD = new /datum/atom_hud/squad_vsd,
 	DATA_HUD_SQUAD_ICC = new /datum/atom_hud/squad_icc,
+	DATA_HUD_SQUAD_CLF = new /datum/atom_hud/squad_clf,
 	DATA_HUD_XENO_HUMAN_SHARED = new /datum/atom_hud/xeno_human_shared
 	))
 

@@ -104,7 +104,7 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 			non_empty_squad_exists = TRUE
 			department = 1
 		if(!department && !(name in heads))
-			if(istype(mobjob, /datum/job/survivor))
+			if(istype(mobjob, /datum/job/survivor) || istype(mobjob, /datum/job/clf)) // The CLF would be given away by showing up here.
 				if(viewfaction == FACTION_CULT)
 					misc[name] = rank
 			else
@@ -283,7 +283,7 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 
 	var/assignment
 	if(H.job)
-		assignment = H.job.title
+		assignment = H.cover_title || H.job.title
 	else
 		assignment = "Unassigned"
 

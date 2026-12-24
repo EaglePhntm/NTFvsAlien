@@ -40,6 +40,8 @@
 			msg += "[t_He] has friendly pheromones... [t_He] is in service of the queen.\n"
 		else if(HAS_TRAIT(user, TRAIT_CULTIST))
 			msg += "[span_green("You can recognize [t_him] from your cult, \a [job.title].")]\n"
+	if(HAS_TRAIT(src, TRAIT_CLF) && HAS_TRAIT(user, TRAIT_CLF))
+		msg += "[span_green("You know [t_him]. [t_He] [t_is] with the Colonial Liberation Force.")]\n"
 	msg += separator_hr("Outfit")
 
 	//uniform
