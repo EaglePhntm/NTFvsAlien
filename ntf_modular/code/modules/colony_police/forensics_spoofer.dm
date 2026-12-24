@@ -1,4 +1,4 @@
-// Ported from tgstation: looks like a forensic scanner, but copies fingerprints and fibres and plants them on other things.
+// Ported from tgstation: looks like a forensic scanner, but copies fingerprints and fibers and plants them on other things.
 
 /obj/item/forensics_spoofer
 	name = /obj/item/detective_scanner::name
@@ -15,13 +15,13 @@
 	item_flags = NOBLUDGEON
 	equip_slot_flags = ITEM_SLOT_BELT
 	interaction_flags = INTERACT_MACHINE_TGUI
-	/// Copied fibres.
+	/// Copied fibers.
 	var/list/fibers = list()
 	/// Copied fingerprints => who they belong to.
 	var/list/stored_prints = list()
 	var/chosen_fiber
 	var/chosen_fingerprint
-	/// How many fibres and how many fingerprints it can hold.
+	/// How many fibers and how many fingerprints it can hold.
 	var/max_storage = 5
 	/// Copies evidence if TRUE, plants it if FALSE.
 	var/scan_mode = TRUE
@@ -32,7 +32,7 @@
 /obj/item/forensics_spoofer/examine(mob/user)
 	. = ..()
 	if(user.is_holding(src)) // Nobody else can tell what it really is.
-		. += span_warning("This one is a fake. It copies fingerprints and fibres from whatever it touches, and plants them on something else.")
+		. += span_warning("This one is a fake. It copies fingerprints and fibers from whatever it touches, and plants them on something else.")
 		. += span_notice("It's set to [scan_mode ? "copy" : "plant"]. Alt-click it to switch.")
 
 /obj/item/forensics_spoofer/AltClick(mob/user)

@@ -5,6 +5,9 @@
 #define RADIO_KEY_CMB "y"
 #define RADIO_TOKEN_CMB ":y"
 
+/// From /obj/effect/ebeam/taser/on_entered(): (mob/living/entering)
+#define COMSIG_BEAM_ENTERED "beam_entered"
+
 /// Being electrocuted by taser prongs right now.
 #define TRAIT_TASED "tased"
 /// Can tell exactly which reagents are in something by tasting it.

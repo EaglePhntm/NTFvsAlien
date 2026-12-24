@@ -72,7 +72,7 @@ export const ForensicsSpoofer = () => {
                 selected={tab === 'fibers'}
                 onClick={() => setTab('fibers')}
               >
-                Fibres {fibers.length}/{max_storage}
+                Fibers {fibers.length}/{max_storage}
               </Tabs.Tab>
             </Tabs>
           </Stack.Item>

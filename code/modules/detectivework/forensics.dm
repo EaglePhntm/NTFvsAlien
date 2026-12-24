@@ -1,4 +1,4 @@
-// Fingerprints, clothing fibres and blood that people leave on things by using them. Read with a forensic scanner.
+// Fingerprints, clothing fibers and blood that people leave on things by using them. Read with a forensic scanner.
 // Separate from atom.fingerprints, which records ckeys for admins.
 
 /// Makes everyone's fingerprints and DNA different each round.
@@ -11,7 +11,7 @@ GLOBAL_VAR_INIT(forensics_salt, rand(1, 1000000))
 /datum/forensics
 	/// Fingerprints, by hash.
 	var/list/prints
-	/// Descriptions of clothing fibres.
+	/// Descriptions of clothing fibers.
 	var/list/fibers
 	/// Blood DNA hash => blood type.
 	var/list/blood
@@ -109,7 +109,7 @@ GLOBAL_VAR_INIT(forensics_salt, rand(1, 1000000))
 	if(ishandslot(slot) && ishuman(user))
 		leave_evidence(user)
 
-/// Leaves the fingerprints, fibres and blood of someone touching this.
+/// Leaves the fingerprints, fibers and blood of someone touching this.
 /atom/proc/leave_evidence(mob/living/carbon/human/toucher)
 	if(QDELETED(src) || src == toucher)
 		return

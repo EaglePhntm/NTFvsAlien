@@ -1,6 +1,8 @@
 // The records window: the security and employment consoles and the wanted list tablet all use this.
 
 #define RECORDS_MAX_TEXT 2000
+#define MAX_FINE 200
+#define FINE_COOLDOWN "police_fine"
 
 /// What each field of a record can be set to: "text", "long", "name", "number", or a list of choices.
 GLOBAL_LIST_INIT(general_record_fields, list(
@@ -83,6 +85,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	.["portable"] = portable
 	.["statuses"] = GLOB.criminal_statuses
 	.["wanted_status"] = CRIMINAL_STATUS_WANTED
+	.["max_fine"] = MAX_FINE
 	.["choices"] = list("sex" = GLOB.general_record_fields["sex"], "m_stat" = GLOB.general_record_fields["m_stat"])
 	var/list/ranks = list()
 	if(can_change_rank(user))
@@ -281,6 +284,8 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 			return TRUE
 		if("status")
 			return set_status(record, params["status"], params["reason"], user)
+		if("fine")
+			return fine_person(record, text2num("[params["amount"]]"), params["reason"], user)
 		if("add_comment")
 			var/text = istext(params["text"]) ? trim(html_encode(params["text"]), RECORDS_MAX_TEXT) : null
 			if(!security_record || !text)
@@ -319,6 +324,35 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 			qdel(record)
 			update_wanted_huds()
 			return TRUE
+
+/// Takes a fine out of the bank account of someone nearby, and pays it into the security fund of the user's faction.
+/datum/records_browser/proc/fine_person(datum/data/record/record, amount, reason, mob/living/user)
+	var/datum/data/record/security_record = find_security_record(record)
+	if(!security_record || !isnum(amount) || !isliving(user))
+		return FALSE
+	amount = clamp(round(amount), 1, MAX_FINE)
+	var/mob/living/carbon/human/offender
+	for(var/mob/living/carbon/human/person in cheap_get_humans_near(holder, 7))
+		if(person != user && person.stat != DEAD && person.real_name == record.fields["name"])
+			offender = person
+			break
+	if(!offender)
+		to_chat(user, span_warning("They have to be here for you to fine them."))
+		return FALSE
+	if(TIMER_COOLDOWN_RUNNING(offender, FINE_COOLDOWN))
+		to_chat(user, span_warning("[offender] was fined less than a minute ago."))
+		return FALSE
+	reason = istext(reason) ? trim(html_encode(reason), RECORDS_MAX_TEXT) : null
+	if(!transfer_between_accounts(get_or_create_account(offender), get_department_fund(user.faction, "Security"), amount, "Fine[reason ? ": [reason]" : ""]", holder.name))
+		to_chat(user, span_warning("The payment didn't go through. [offender] may not have [amount]c."))
+		return FALSE
+	TIMER_COOLDOWN_START(offender, FINE_COOLDOWN, 1 MINUTES)
+	playsound(holder, 'sound/machines/twobeep.ogg', 25, TRUE)
+	to_chat(offender, span_warning("[user] fined you [amount]c.[reason ? " Reason: [reason]" : ""]"))
+	to_chat(user, span_notice("You fined [offender] [amount]c. It goes into the security fund."))
+	add_record_comment(security_record, signature(user), "Fined [amount]c.[reason ? " Reason: [reason]" : ""]")
+	log_game("[key_name(user)] fined [key_name(offender)] [amount]c.")
+	return TRUE
 
 /// Uses a photo the user is holding.
 /datum/records_browser/proc/update_photo(datum/data/record/record, field, mob/user)
@@ -399,7 +433,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 /obj/item/wanted_tablet
 	name = "wanted list tablet"
 	desc = "Shows who is wanted, and edits security records. Use it on someone to open their record."
-	icon = 'ntf_modular/icons/obj/items/colony_police.dmi'
+	icon = 'ntf_modular/icons/colony_police.dmi'
 	icon_state = "tablet"
 	equip_slot_flags = ITEM_SLOT_POCKET
 	w_class = WEIGHT_CLASS_SMALL
@@ -452,3 +486,5 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	return browser.handle_action(action, params, ui.user)
 
 #undef RECORDS_MAX_TEXT
+#undef MAX_FINE
+#undef FINE_COOLDOWN

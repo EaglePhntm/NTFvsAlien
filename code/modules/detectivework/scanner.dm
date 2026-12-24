@@ -190,7 +190,7 @@
 		text += "</ul>"
 	else
 		text += "None.<br>"
-	text += "<h3>Fibres found</h3>"
+	text += "<h3>Fibers found</h3>"
 	text += length(scan.fibers) ? "<ul><li>[scan.fibers.Join("</li><li>")]</li></ul>" : "None.<br>"
 	if(length(scan.reagents))
 		text += "<h3>Contents</h3><ul>"
@@ -203,7 +203,7 @@
 
 /obj/item/detective_scanner
 	name = "forensic scanner"
-	desc = "Finds fingerprints, fibres and blood on things and people, and compares them to the records. Click something up to 8 tiles away to scan it, or use it in hand to see the results."
+	desc = "Finds fingerprints, fibers and blood on things and people, and compares them to the records. Click something up to 8 tiles away to scan it, or use it in hand to see the results."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "forensic1"
 	w_class = WEIGHT_CLASS_SMALL
@@ -267,7 +267,7 @@
 	var/datum/forensic_scan/result = log.scan(target, user)
 	flick("forensic2", src)
 	playsound(src, 'sound/machines/twobeep.ogg', 25, TRUE)
-	to_chat(user, span_notice("Found [length(result.prints)] fingerprint\s, [length(result.fibers)] fibre\s and blood from [length(result.blood)] source\s on [target]."))
+	to_chat(user, span_notice("Found [length(result.prints)] fingerprint\s, [length(result.fibers)] fiber\s and blood from [length(result.blood)] source\s on [target]."))
 	if(result.is_person && !result.own_print)
 		to_chat(user, span_warning("[target]'s own fingerprints can't be read. They may be wearing gloves."))
 	ui_interact(user)
@@ -294,7 +294,7 @@
 /obj/item/storage/box/forensics
 	name = "crime scene kit"
 	desc = "Evidence bags, police tape, clean gloves and a forensic scanner."
-	icon = 'ntf_modular/icons/obj/items/colony_police.dmi'
+	icon = 'ntf_modular/icons/colony_police.dmi'
 	icon_state = "forensics_kit"
 	w_class = WEIGHT_CLASS_NORMAL
 	storage_type = /datum/storage/box/forensics

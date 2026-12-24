@@ -37,9 +37,10 @@
 	. = ..()
 	. += separator_hr("[span_role_header("<b>Policing the colony</b>")]")
 	. += {"You are the colony's police. Investigate crimes, and arrest people instead of shooting them where you can.
-Your <b>wanted list tablet</b> shows who is wanted, and edits security records. Use it on someone to open their record.
-Your <b>taser</b> fires prongs on wires. Hold down fire while they're stuck in someone to wear them out, and alt-click it to pull them back. Holding it for too long sets people on fire.
-A <b>forensic scanner</b> finds fingerprints, fibers and blood, and matches them against the records.
+Your <b>wanted list tablet</b> shows who is wanted. Use it on someone to open their record, where you can also fine them.
+Your <b>taser</b> fires prongs on a wire. Hold down fire to shock whoever they stick in, and let go once they collapse, or you'll damage their heart. Alt-click it to pull the prongs back.
+A <b>forensic scanner</b> finds fingerprints, fibers and blood, and matches them to the records.
+After a crime, search the scene, match the evidence to a record, mark that person as wanted, then bring them in.
 Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 
 /datum/job/icc/security/after_spawn(mob/living/new_mob, mob/M, latejoin = FALSE)
@@ -91,8 +92,8 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 
 /// Every floor in the map's marshal or police offices. The security offices if there aren't any.
 /proc/find_police_offices()
-	var/static/regex/not_offices = regex("cell|prison|maint|armou?ry|vault|maximum|restroom|shower|garage|bridge", "i")
-	var/static/regex/not_a_station = regex("/ruins/|/(asteroid)?caves/|/recreation/|nuclear", "i")
+	var/static/regex/not_offices = regex("cell|prison(?!.*(security|warden))|maint|armou?ry|vault|maximum|restroom|shower|garage|bridge", "i")
+	var/static/regex/not_a_station = regex("/ruins/|/(asteroid)?caves/|/recreation/|/mainship/|nuclear", "i")
 	var/static/regex/police_names = regex("marshal|police", "i")
 	var/static/regex/security_names = regex("security|brig", "i")
 	var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
@@ -195,7 +196,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	if(!istype(job, /datum/job/icc/security))
 		return
 	var/image/holder = hud_list[GLOB.faction_to_squad_hud[faction || src.faction]]
-	holder?.overlays += image('ntf_modular/icons/mob/hud/colony_police.dmi', src, job.comm_title)
+	holder?.overlays += image('ntf_modular/icons/colony_police.dmi', src, job.comm_title)
 
 /obj/effect/landmark/start/job/cmb_marshal
 	icon_state = "MP"

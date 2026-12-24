@@ -48,7 +48,7 @@
 
 /obj/item/weapon/gun/energy/taser
 	name = "taser gun"
-	desc = "Fires a pair of prongs on wires. Hold down fire while they're stuck in someone to wear them out with an electric shock. Alt-click it to pull the prongs back."
+	desc = "Fires a pair of prongs on wires. Hold down fire while they're stuck in someone to wear them out with an electric shock. Alt-click it to pull the prongs back. Useless against heavy armor and exoskeletons."
 	icon_state = "taser"
 	worn_icon_state = "taser"
 	muzzle_flash = null //TO DO.

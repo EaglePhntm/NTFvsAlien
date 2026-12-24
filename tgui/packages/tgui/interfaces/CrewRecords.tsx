@@ -8,6 +8,7 @@ import {
   Input,
   LabeledList,
   NoticeBox,
+  NumberInput,
   Section,
   Stack,
   Tabs,
@@ -70,6 +71,7 @@ type Data = {
   portable: BooleanLike;
   statuses: string[];
   wanted_status: string;
+  max_fine: number;
   choices: Record<string, string[]>;
   ranks: string[];
   records?: RecordRow[];
@@ -631,11 +633,12 @@ const EmploymentView = (props: SubViewProps) => {
 
 const SecurityView = (props: SubViewProps) => {
   const { act, data } = useBackend<Data>();
-  const { printing, statuses, wanted_status } = data;
+  const { printing, statuses, wanted_status, max_fine } = data;
   const { record, edit } = props;
   const { security } = record;
   const [reason, setReason] = useState('');
   const [comment, setComment] = useState('');
+  const [fine, setFine] = useState(25);
 
   if (!security) {
     return (
@@ -698,10 +701,33 @@ const SecurityView = (props: SubViewProps) => {
           <Stack.Item grow>
             <Input
               fluid
-              placeholder="Reason, then pick a status"
+              placeholder="Reason, then pick a status or fine"
               value={reason}
               onChange={setReason}
             />
+          </Stack.Item>
+          <Stack.Item>
+            <NumberInput
+              value={fine}
+              unit="c"
+              width="4em"
+              minValue={1}
+              maxValue={max_fine}
+              step={5}
+              onChange={setFine}
+            />
+          </Stack.Item>
+          <Stack.Item>
+            <Button.Confirm
+              icon="coins"
+              tooltip="Takes it from their bank account. They have to be nearby."
+              onClick={() => {
+                act('fine', { ref: record.ref, amount: fine, reason });
+                setReason('');
+              }}
+            >
+              Fine
+            </Button.Confirm>
           </Stack.Item>
         </Stack>
         {security.criminal === wanted_status && (

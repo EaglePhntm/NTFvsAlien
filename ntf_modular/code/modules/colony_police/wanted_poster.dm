@@ -47,7 +47,7 @@
 	src.photo = photo
 	name = "wanted poster - [src.wanted_name]"
 	desc = "[src.wanted_name] is wanted by the Colonial Marshals[reason ? ": [reason]" : ". Report them if you see them."]"
-	icon = 'ntf_modular/icons/obj/items/colony_police.dmi'
+	icon = 'ntf_modular/icons/colony_police.dmi'
 	icon_state = "wanted_poster"
 	if(!photo)
 		return
