@@ -188,9 +188,9 @@
 /datum/job/worker/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"\nYou are a standard worker with wide access among the ship/base,
-	you can use a worker locker to get equipped and use your access to do your job properly,
-	you should not sabotage the base with this access."}
+	. += {"\nYou are a versatile worker with wide access among the ship/base,
+	you can use a worker locker to get equipped and use your access to pick and do a job within the ship,
+	you could be anything from a janitor to a mess technician, positions are limitless."}
 
 //Morale officer
 /datum/job/moraleofficer

@@ -96,7 +96,7 @@
 	injure()
 	check_timer = addtimer(CALLBACK(src, PROC_REF(check_up)), 10 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
 	var/who = faction == FACTION_NEUTRAL ? "a civilian" : "one of [faction]'s people"
-	priority_announce("Mayday, mayday! This is [real_name], [who]. My pod's gone down at [get_area_name(dock)] ([dock.x], [dock.y]). I'm badly hurt and need surgery. Whoever gets me back on my feet will be paid.", "Distress Call", "Emergency channel", sound = 'sound/misc/notice1.ogg')
+	priority_announce("Mayday, mayday! This is [real_name], [who]. My pod's gone down at ([dock.x], [dock.y]). I'm badly hurt and need surgery. Whoever gets me back on my feet will be paid.", "Distress Call", "Emergency channel", sound = 'sound/misc/notice1.ogg')
 	mark_colony_job(dock, "medical")
 	log_game("[real_name] ([faction]) crash-landed at [AREACOORD(dock)].")
 
