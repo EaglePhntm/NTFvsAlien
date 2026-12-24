@@ -176,6 +176,10 @@
 	H.hud_set_job(purchasing_faction)
 	to_chat(H, span_boldnotice("You have been contracted by [purchasing_faction] to respond to their distress call. You are affiliated with them and share their IFF."))
 
+/datum/emergency_call/proc/complete_purchase()
+	if(was_purchased && !purchase_refunded)
+		purchase_completed = TRUE
+
 /datum/emergency_call/proc/assign_ert_role(mob/living/carbon/human/H)
 	// Default: standard mercenary/soldier
 	var/datum/job/J = SSjob.GetJobType(/datum/job/freelancer/standard)
@@ -420,43 +424,3 @@
 		message_admins("ERT [name] timed out due to inactivity. Shuttle despawning.")
 		shuttle.intoTheSunset()
 		reset()
-
-/datum/emergency_call/proc/assign_ert_role(mob/living/carbon/human/H)
-	// Default: standard mercenary/soldier
-	var/datum/job/J = SSjob.GetJobType(/datum/job/freelancer/standard)
-	H.apply_assigned_role_to_spawn(J)
-
-/datum/emergency_call/proc/claim_ert_mob(mob/dead/observer/ghost, mob/living/carbon/human/target)
-	if(!(target in spawned_mobs))
-		return
-	
-	// Create mind or take over
-	if(!target.mind)
-		var/datum/mind/new_mind = new(ghost.key)
-		new_mind.current = target
-		target.mind = new_mind
-	
-	// Keep track of the original body for potential re-entry
-	var/mob/living/original_body = ghost.can_reenter_corpse?.resolve()
-	
-	target.take_over(ghost)
-	spawned_mobs -= target
-	members += target.mind
-	
-	// Inform player
-	to_chat(ghost, span_boldnotice("You have claimed an ERT body! If you die or return to the lobby (via cryo or ghosting), you may be able to re-enter your original body ([original_body?.name]) if it remains valid."))
-
-	// Store reference back so they can re-enter their previous form if needed
-	if(original_body)
-		ghost.can_reenter_corpse = WEAKREF(original_body)
-	
-	// Apply roles based on team
-	assign_ert_role(target)
-	apply_purchase_faction(target)
-
-	if(was_purchased && purchasing_faction)
-		to_chat(target, span_boldnotice("Contracting Faction: [purchasing_faction]"))
-	if(dispatch_message)
-		to_chat(target, span_notice("Dispatch Order: [dispatch_message]"))
-
-
