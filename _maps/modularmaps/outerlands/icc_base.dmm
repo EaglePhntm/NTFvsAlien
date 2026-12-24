@@ -1,8 +1,4 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"ab" = (
-/obj/machinery/vending/uniform_supply,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "ae" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/bathroom)
@@ -53,13 +49,6 @@
 	},
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
-"aN" = (
-/obj/structure/bed/chair/dropship/pilot{
-	dir = 1
-	},
-/obj/structure/catwalk,
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
 "aQ" = (
 /obj/structure/table/mainship,
 /obj/item/storage/toolbox/mechanical,
@@ -100,8 +89,13 @@
 	},
 /area/antag_ship/icc/hangar/east)
 "bx" = (
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/space)
+/obj/machinery/door_control{
+	id = "cmbunker";
+	pixel_y = 8;
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
 "bB" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 8
@@ -158,12 +152,6 @@
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/antag_ship/icc/warehouse)
-"co" = (
-/obj/machinery/door/poddoor/shutters/mainship/open{
-	id = clf_front_north
-	},
-/turf/open/floor/mainship/mono,
-/area/antag_ship/icc/hangar/east)
 "cv" = (
 /obj/structure/flora/pottedplant,
 /obj/machinery/door_control{
@@ -191,13 +179,12 @@
 /turf/open/floor/plating,
 /area/antag_ship/icc/warehouse)
 "cO" = (
-/obj/docking_port/stationary/crashmode{
-	name = "CM Crashland point";
-	id = "cmcrashland";
+/turf/closed/shuttle/ert{
+	icon_state = "leftengine_1";
+	opacity = 0;
 	dir = 1
 	},
-/turf/open/floor/mainship/mono,
-/area/space)
+/area/antag_ship/icc/hangar/west)
 "cS" = (
 /obj/effect/landmark/start/job/som/icc_guard,
 /obj/structure/catwalk,
@@ -214,11 +201,6 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
-"dj" = (
-/turf/open/floor/plating/ground/desertdam/asphalt/edge{
-	dir = 1
-	},
-/area/space)
 "dk" = (
 /obj/effect/landmark/start/job/som/icc_leader,
 /turf/open/floor/mainship/mono,
@@ -246,8 +228,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/east)
 "dG" = (
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/antag_ship)
+/obj/structure/window/framed/mainship/canterbury/dropship/reinforced,
+/turf/open/floor/plating,
+/area/antag_ship/icc/hangar/west)
 "dH" = (
 /obj/machinery/door/airlock/mainship/command/FCDRoffice{
 	dir = 2;
@@ -303,21 +286,11 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
-"dX" = (
-/obj/structure/sign/pods{
-	dir = 1
-	},
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/antag_ship/icc/hangar/east)
 "ee" = (
 /obj/structure/catwalk,
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
-"ef" = (
-/obj/structure/largecrate/supply/supplies/mre,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "eh" = (
 /obj/structure/flora/pottedplant/twelve,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -329,9 +302,6 @@
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
-"ev" = (
-/turf/closed/wall/mainship/gray/outer,
-/area/antag_ship/icc/living_area)
 "ew" = (
 /obj/structure/cable,
 /obj/machinery/cic_maptable/drawable/big/icc,
@@ -380,10 +350,6 @@
 "fa" = (
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/generator_room)
-"ff" = (
-/obj/machinery/prop/structurelattice,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "fh" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
@@ -416,12 +382,11 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "fu" = (
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
+/turf/closed/shuttle/ert{
+	icon_state = "leftengine_2";
+	opacity = 0
+	},
 /area/antag_ship/icc/hangar/west)
-"fy" = (
-/obj/item/reagent_containers/cup/glass/waterbottle/empty,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "fz" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
@@ -515,9 +480,6 @@
 	},
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/generator_room)
-"gT" = (
-/turf/open/floor/mainship/mono,
-/area/antag_ship)
 "gZ" = (
 /turf/open/floor/plating/ground/concrete/lines,
 /area/antag_ship/icc/hangar/west)
@@ -582,22 +544,10 @@
 /obj/effect/landmark/start/job/som/icc_admin,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
-"hH" = (
-/turf/closed/wall/mainship/outer/reinforced,
-/area/antag_ship/icc/prisoner_holding)
-"hL" = (
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "hP" = (
 /obj/effect/landmark/start/job/som/icc_leader,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
-"hR" = (
-/obj/effect/turf_decal/arrows/red{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "hS" = (
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/structure/cable,
@@ -680,16 +630,6 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
-"ju" = (
-/obj/structure/sign/pods{
-	dir = 0;
-	directional = 8
-	},
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/antag_ship/icc/hangar/east)
-"jz" = (
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/antag_ship/icc/hangar/east)
 "jB" = (
 /obj/structure/bed,
 /obj/item/bedsheet/blue,
@@ -711,10 +651,6 @@
 /obj/machinery/bodyscanner,
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/icc/medical_room)
-"kg" = (
-/obj/item/flashlight/lantern,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "kn" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/mainship/mono,
@@ -760,12 +696,12 @@
 /obj/effect/landmark/start/job/som/icc_medic,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
-"kJ" = (
-/turf/closed/wall/mainship/gray/outer,
-/area/antag_ship/icc/hangar/east)
 "kM" = (
-/turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/space)
+/obj/machinery/door/poddoor/mainship/hangar{
+	id = "cmbunker"
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
 "kR" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -801,9 +737,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/generator_room)
-"lk" = (
-/turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/antag_ship)
 "lo" = (
 /obj/machinery/cryopod/right{
 	dir = 1
@@ -831,12 +764,6 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/icc/hangar/west)
-"lJ" = (
-/turf/closed/shuttle/ert{
-	icon_state = "rightengine_2";
-	opacity = 0
-	},
-/area/antag_ship/icc/hangar/east)
 "lL" = (
 /obj/machinery/vending/tool{
 	isshared = 0
@@ -867,20 +794,12 @@
 "mh" = (
 /turf/open/floor/plating/ground/concrete/edge,
 /area/antag_ship/icc/hangar/west)
-"mi" = (
-/obj/item/storage/box/nt_mre,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "mr" = (
 /obj/structure/bed/chair/comfy{
 	dir = 1
 	},
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/living_area)
-"ms" = (
-/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/closed/wall/mainship/gray/outer,
-/area/antag_ship)
 "mt" = (
 /obj/machinery/quick_vendor/icc,
 /turf/open/floor/mainship/mono,
@@ -995,9 +914,6 @@
 /obj/machinery/vending/medical/icc,
 /turf/open/floor/mainship/sterile/side,
 /area/antag_ship/icc/medical_room)
-"ok" = (
-/turf/open/floor/mainship/mono,
-/area/space)
 "or" = (
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
@@ -1133,9 +1049,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
 "qq" = (
-/obj/structure/window/framed/mainship/canterbury/dropship/reinforced,
-/turf/template_noop,
-/area/template_noop)
+/turf/closed/wall/mainship/outer,
+/area/antag_ship/icc/hangar/west)
 "qw" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -1226,12 +1141,6 @@
 	},
 /turf/open/floor/plating/kutjevo,
 /area/antag_ship/icc/hangar/center)
-"rb" = (
-/obj/effect/turf_decal/warning_stripes/box/arrow{
-	dir = 1
-	},
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
 "rp" = (
 /obj/effect/landmark/start/job/som/icc,
 /turf/open/floor/mainship/mono,
@@ -1258,10 +1167,6 @@
 /obj/structure/device/piano/full,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
-"rE" = (
-/obj/structure/largecrate/supply/supplies/cloth,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "rH" = (
 /obj/structure/cryopods,
 /turf/open/floor/mainship/mono,
@@ -1281,10 +1186,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/generator_room)
-"rP" = (
-/obj/structure/largecrate/supply/supplies/plastic,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "rU" = (
 /obj/structure/barricade/folding{
 	dir = 8
@@ -1300,12 +1201,6 @@
 "rY" = (
 /turf/open/floor/plating,
 /area/antag_ship/icc/hangar/west)
-"sa" = (
-/obj/structure/prop/mainship/invincibleshutter{
-	dir = 4
-	},
-/turf/open/floor/mainship/mono,
-/area/antag_ship)
 "se" = (
 /obj/machinery/loadout_vendor/icc,
 /turf/open/floor/plating,
@@ -1437,29 +1332,10 @@
 	},
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/icc/medical_room)
-"tw" = (
-/turf/closed/shuttle/ert{
-	icon_state = "rightengine_1";
-	opacity = 0;
-	dir = 1
-	},
-/area/antag_ship/icc/hangar/east)
 "tx" = (
 /obj/structure/prop/mainship/sensor_computer2,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
-"ty" = (
-/obj/effect/step_trigger/teleporter/random,
-/turf/template_noop,
-/area/template_noop)
-"tA" = (
-/obj/machinery/computer,
-/obj/structure/catwalk,
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
-"tK" = (
-/turf/closed/wall/mainship/outer/canterbury,
-/area/antag_ship/icc/hangar/east)
 "tL" = (
 /obj/structure/table/mainship,
 /obj/item/storage/surgical_tray,
@@ -1539,22 +1415,6 @@
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/antag_ship/icc/medical_room)
-"uQ" = (
-/obj/machinery/door/poddoor/mainship/indestructible{
-	id = "refugee";
-	name = "refugee camp shutters"
-	},
-/turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/antag_ship/icc/hangar/east)
-"uS" = (
-/obj/structure/transmitter/colony_net{
-	dir = 4;
-	phone_category = "Colony";
-	phone_id = "Refugee Camp";
-	pixel_x = -14
-	},
-/turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/antag_ship/icc/hangar/east)
 "uX" = (
 /obj/structure/prop/vehicle/truck/truckcargo{
 	dir = 4
@@ -1565,23 +1425,12 @@
 /obj/structure/prop/mainship/minigun_crate,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
-"vd" = (
-/obj/machinery/cryopod/right{
-	dir = 1
-	},
-/obj/structure/catwalk,
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
 "vl" = (
 /obj/machinery/light/mainship{
 	dir = 8
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
-"vv" = (
-/obj/item/trash/mre,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "vw" = (
 /obj/structure/largecrate/supply/explosives/mines,
 /obj/effect/turf_decal/trimline/brown/warning{
@@ -1624,19 +1473,13 @@
 "wo" = (
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
-"wr" = (
-/obj/item/reagent_containers/cup/glass/waterbottle/large/empty,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "ww" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
 "wy" = (
-/obj/effect/spawner/random/misc/structure/chair_or_metal/east,
-/obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
+/turf/open/floor/plating/ground/desertdam/asphalt/open,
+/area/template_noop)
 "wE" = (
 /obj/structure/flora/pottedplant,
 /obj/machinery/door_control{
@@ -1671,9 +1514,6 @@
 "xd" = (
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/living_area)
-"xi" = (
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/antag_ship/icc/commcenter)
 "xm" = (
 /obj/structure/prop/vehicle/tank/east,
 /obj/structure/prop/vehicle/tank/east/decoration/armor,
@@ -1689,13 +1529,6 @@
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/antag_ship/icc/living_area)
-"xq" = (
-/obj/structure/bed/bedroll,
-/obj/effect/landmark/start/latejoinsurvivor,
-/obj/effect/landmark/start/job/survivor,
-/obj/item/bedsheet/brown,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "xA" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/warning_stripes/stripedsquare/tile,
@@ -1704,10 +1537,6 @@
 /area/antag_ship/icc/hangar/center)
 "xB" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/antag_ship/icc/hangar/east)
-"xJ" = (
-/obj/machinery/vending/snack,
-/turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
 "xN" = (
 /obj/structure/largecrate/supply/explosives/mortar_he,
@@ -1732,18 +1561,10 @@
 /obj/machinery/telecomms/broadcaster/preset_left/cm,
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/icc/generator_room)
-"yk" = (
-/obj/machinery/vending/armor_supply/civilian,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "yr" = (
 /obj/machinery/door/airlock/mainship/generic/bathroom,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/icc/bathroom)
-"yu" = (
-/obj/structure/largecrate/random/barrel/red,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "yx" = (
 /obj/structure/table/wood/fancy,
 /obj/machinery/computer/security,
@@ -1833,21 +1654,12 @@
 /obj/machinery/vending/armor_supply/icc,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
-"Av" = (
-/obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "Ax" = (
 /obj/item/reagent_containers/hypospray/autoinjector/synaptizine_expired,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "Az" = (
-/obj/item/bedsheet/brown,
-/obj/effect/landmark/start/job/survivor,
-/obj/effect/landmark/start/latejoinsurvivor,
-/obj/effect/map_spawner/panties,
-/obj/structure/bed/bedroll,
-/turf/open/floor/plating/ground/dirt,
+/turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/hangar/east)
 "AG" = (
 /obj/structure/cable,
@@ -1871,8 +1683,9 @@
 /turf/open/floor/urban/carpet/carpetbeige,
 /area/antag_ship/icc/living_area)
 "Bd" = (
-/turf/closed/wall/mainship/outer/canterbury,
-/area/antag_ship)
+/obj/structure/prop/mainship/invincibleshutter,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/icc/hangar/west)
 "Bn" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -2031,15 +1844,10 @@
 /area/antag_ship/icc/living_area)
 "DO" = (
 /turf/closed/shuttle/ert{
-	icon_state = "leftengine_1";
-	opacity = 0;
-	dir = 1
+	icon_state = "rightengine_2";
+	opacity = 0
 	},
-/area/antag_ship)
-"DS" = (
-/obj/item/reagent_containers/cup/glass/waterbottle/large,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
+/area/antag_ship/icc/hangar/west)
 "DV" = (
 /obj/structure/table/mainship,
 /obj/item/storage/surgical_tray,
@@ -2086,25 +1894,9 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
-"Ep" = (
-/turf/closed/shuttle/ert{
-	icon_state = "leftengine_2";
-	opacity = 0
-	},
-/area/antag_ship/icc/hangar/east)
-"Eq" = (
-/obj/effect/turf_decal/arrows/red{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/antag_ship/icc/hangar/east)
 "Eu" = (
 /obj/structure/largecrate/random,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/icc/hangar/east)
-"Ew" = (
-/obj/machinery/floodlight/landing/testroom,
-/turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
 "Ez" = (
 /obj/effect/turf_decal/trimline/brown/warning{
@@ -2204,9 +1996,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
-"Fv" = (
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
 "Fy" = (
 /obj/machinery/vending/engivend/icc,
 /turf/open/floor/mainship/mono,
@@ -2215,10 +2004,6 @@
 /obj/structure/stairs/seamless,
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/icc/hangar/east)
-"FC" = (
-/obj/item/reagent_containers/cup/glass/waterbottle,
-/turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
 "FN" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -2267,8 +2052,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
 "GJ" = (
-/turf/open/floor/plating/ground/desertdam/asphalt/edge,
-/area/space)
+/turf/template_noop,
+/area/antag_ship/icc/commcenter)
 "GL" = (
 /obj/machinery/vending/weapon/icc,
 /obj/machinery/light/mainship{
@@ -2285,37 +2070,17 @@
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/antag_ship/icc/living_area)
-"GV" = (
-/obj/item/stack/sheet/plasteel/medium_stack,
-/obj/effect/spawner/random/engineering/structure/powergenerator,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "Hc" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/box/crate/loot/materials_pack,
 /obj/effect/teleporter_linker,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
-"Hh" = (
-/obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "Ht" = (
 /obj/effect/landmark/start/job/som/icc_medic,
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/antag_ship/icc/medical_room)
-"Hy" = (
-/obj/effect/step_trigger/teleporter/random,
-/obj/effect/step_trigger/teleporter/random,
-/turf/template_noop,
-/area/template_noop)
-"HA" = (
-/obj/effect/turf_decal/arrows/red{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "HC" = (
 /obj/machinery/power/apc,
 /obj/structure/cable,
@@ -2350,11 +2115,6 @@
 /obj/machinery/vending/coffee,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
-"Ic" = (
-/obj/structure/drop_pod_launcher,
-/obj/structure/droppod/respawning,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "Ih" = (
 /obj/structure/bed,
 /obj/effect/spawner/random/misc/bedsheet,
@@ -2421,9 +2181,6 @@
 	},
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
-"Jy" = (
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/antag_ship/icc/warehouse)
 "JG" = (
 /obj/structure/largecrate/random,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -2512,12 +2269,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "KK" = (
-/turf/closed/shuttle/ert{
-	icon_state = "rightengine_1";
-	opacity = 0;
-	dir = 1
-	},
-/area/antag_ship)
+/turf/template_noop,
+/area/antag_ship/icc/hangar/west)
 "Lb" = (
 /obj/structure/cable,
 /obj/effect/landmark/start/job/som/icc_guard,
@@ -2570,22 +2323,13 @@
 	dir = 1
 	},
 /area/antag_ship/icc/medical_room)
-"LK" = (
-/obj/item/trash/mre,
-/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "LM" = (
 /obj/structure/catwalk,
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
 /area/antag_ship/icc/hangar/west)
 "LO" = (
-/turf/closed/shuttle/ert{
-	icon_state = "leftengine_1";
-	opacity = 0;
-	dir = 1
-	},
-/area/antag_ship/icc/hangar/east)
+/turf/closed/wall/mainship/gray,
+/area/template_noop)
 "LU" = (
 /obj/structure/table/reinforced/prison,
 /obj/machinery/computer/communications/cm,
@@ -2646,12 +2390,6 @@
 /obj/structure/extinguisher_cabinet,
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/living_area)
-"MZ" = (
-/turf/closed/shuttle/ert{
-	icon_state = "rightengine_2";
-	opacity = 0
-	},
-/area/antag_ship)
 "Ne" = (
 /obj/machinery/shower{
 	dir = 4
@@ -2706,10 +2444,6 @@
 	},
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/icc/medical_room)
-"NL" = (
-/obj/machinery/vending/security,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "NO" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/concrete/lines,
@@ -2723,10 +2457,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
-"NV" = (
-/obj/machinery/prop/structurelattice,
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
 "NW" = (
 /obj/machinery/vending/cola,
 /turf/open/floor/mainship/mono,
@@ -2839,14 +2569,6 @@
 "Pv" = (
 /turf/closed/wall/mainship/outer,
 /area/antag_ship/icc/hangar/center)
-"Py" = (
-/obj/structure/transmitter/cm_net{
-	phone_category = "CM";
-	phone_id = "CM Refugee Camp";
-	pixel_y = 23
-	},
-/turf/open/floor/plating/ground/desertdam/asphalt/open,
-/area/antag_ship/icc/hangar/east)
 "PB" = (
 /obj/structure/prop/mainship/sensor_computer1,
 /obj/structure/cable,
@@ -2882,10 +2604,6 @@
 	},
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/generator_room)
-"PS" = (
-/obj/structure/prop/mainship/invincibleshutter,
-/turf/open/floor/mainship/mono,
-/area/antag_ship/icc/hangar/east)
 "PY" = (
 /obj/structure/bed/chair/north,
 /turf/open/floor/mainship/mono,
@@ -2930,12 +2648,6 @@
 /obj/machinery/telecomms/bus/preset_four/cm,
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/icc/generator_room)
-"Rh" = (
-/obj/effect/turf_decal/warning_stripes/box/arrow{
-	dir = 8
-	},
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
 "Ri" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -2952,13 +2664,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
-"Rs" = (
-/obj/item/trash/mre,
-/obj/effect/turf_decal/arrows/red{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "Rt" = (
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
@@ -3061,14 +2766,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/generator_room)
 "SM" = (
-/turf/closed/wall/mainship/outer,
-/area/antag_ship)
-"SN" = (
-/obj/machinery/marine_selector/clothes/synth{
-	vendor_role = /datum/job/survivor/synth
-	},
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
+/turf/template_noop,
+/area/antag_ship/icc/generator_room)
 "SO" = (
 /obj/structure/largecrate/supply/explosives/grenades,
 /turf/open/floor/mainship/mono,
@@ -3077,11 +2776,6 @@
 /obj/machinery/chem_master,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
-"Tc" = (
-/obj/item/trash/mre,
-/obj/item/reagent_containers/cup/glass/waterbottle/empty,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "Td" = (
 /obj/machinery/bioprinter/stocked,
 /obj/item/reagent_containers/glass/beaker/biomass,
@@ -3135,9 +2829,6 @@
 	dir = 8
 	},
 /area/antag_ship/icc/hangar/center)
-"TX" = (
-/turf/closed/wall/mainship/gray/outer,
-/area/antag_ship)
 "Ub" = (
 /obj/item/folder/black_random{
 	pixel_y = 12
@@ -3226,21 +2917,12 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
 "US" = (
-/turf/closed/wall/mainship/outer/reinforced,
-/area/antag_ship/icc/commcenter)
+/turf/closed/wall/mainship,
+/area/template_noop)
 "UX" = (
 /obj/structure/bed/chair/office/dark/east,
 /turf/open/floor/urban/carpet/carpetblack,
 /area/antag_ship/icc/living_area)
-"Vj" = (
-/obj/machinery/light/mainship{
-	dir = 8
-	},
-/obj/machinery/door/poddoor/shutters/mainship/open{
-	id = clf_front_north
-	},
-/turf/open/floor/mainship/mono,
-/area/antag_ship/icc/hangar/east)
 "Vk" = (
 /obj/structure/flora/pottedplant/nine,
 /turf/open/floor/urban/carpet/carpetbeige,
@@ -3289,10 +2971,6 @@
 /obj/effect/spawner/random/misc/structure/closet/tool,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
-"Wn" = (
-/obj/structure/prop/mainship/invincibleshutter,
-/turf/open/floor/mainship/mono,
-/area/antag_ship)
 "Wo" = (
 /obj/structure/table,
 /obj/structure/bed/chair{
@@ -3313,9 +2991,6 @@
 /obj/structure/window/framed/mainship/gray,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/living_area)
-"Wv" = (
-/turf/closed/wall/mainship/gray,
-/area/antag_ship)
 "Ww" = (
 /obj/structure/largecrate/guns/russian,
 /obj/structure/catwalk,
@@ -3399,17 +3074,6 @@
 /obj/structure/catwalk,
 /turf/open/floor/plating,
 /area/antag_ship/icc/hangar/west)
-"Yn" = (
-/obj/structure/catwalk,
-/obj/machinery/cic_maptable/survivor,
-/turf/open/floor/plating,
-/area/antag_ship/icc/hangar/east)
-"Yv" = (
-/turf/closed/shuttle/ert{
-	icon_state = "leftengine_2";
-	opacity = 0
-	},
-/area/antag_ship)
 "YG" = (
 /obj/structure/window/reinforced/east,
 /turf/open/floor/grass,
@@ -3431,10 +3095,6 @@
 /obj/structure/largecrate/supply/ammo/shotgun,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
-"YX" = (
-/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/icc/hangar/east)
 "YY" = (
 /obj/structure/table/mainship,
 /obj/item/storage/toolbox/electrical,
@@ -3452,12 +3112,10 @@
 	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/icc/bathroom)
-"Zk" = (
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/antag_ship/icc/generator_room)
 "Zm" = (
-/turf/closed/wall/mainship/outer/reinforced,
-/area/antag_ship)
+/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
+/turf/closed/wall/mainship/gray,
+/area/antag_ship/icc/living_area)
 "Zr" = (
 /obj/structure/bed/chair/comfy{
 	dir = 4
@@ -3521,61 +3179,55 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
-"ZW" = (
-/obj/structure/catwalk,
-/turf/open/floor/plating,
-/area/antag_ship)
 
 (1,1,1) = {"
 vZ
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -3583,47 +3235,45 @@ vZ
 "}
 (2,1,1) = {"
 vZ
-ty
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-dj
-kM
-kM
-GJ
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+ae
+Ng
+ae
+Ng
+ae
+Ng
+ae
+vO
+tT
+wQ
+Zg
+ae
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -3638,47 +3288,45 @@ vZ
 "}
 (3,1,1) = {"
 vZ
-ty
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-dj
-kM
-kM
-GJ
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+ae
+yr
+ae
+yr
+ae
+yr
+ae
+vO
+wQ
+wQ
+Zg
+ae
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -3693,47 +3341,45 @@ vZ
 "}
 (4,1,1) = {"
 vZ
-ty
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ok
-dj
-kM
-kM
-GJ
-bx
-bx
-bx
-bx
-bx
-bx
-bx
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 ae
+HC
+kS
+wQ
+wQ
+wQ
+wQ
+wQ
+wQ
+wQ
+qj
 ae
-ae
-ae
-ae
-ae
-ae
-ae
-ae
-ae
-ae
-ae
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -3748,47 +3394,45 @@ vZ
 "}
 (5,1,1) = {"
 vZ
-ty
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ok
-dj
-kM
-kM
-GJ
-ok
-bx
-bx
-bx
-bx
-bx
-bx
-ae
-Ng
-ae
-Ng
-ae
-Ng
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+Gh
+wQ
+kS
+wQ
+wQ
+FV
 ae
 vO
-tT
+wQ
 wQ
 Zg
 ae
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -3803,47 +3447,45 @@ vZ
 "}
 (6,1,1) = {"
 vZ
-ty
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ok
-dj
-kM
-kM
-GJ
-ok
-bx
-bx
-bx
-bx
-bx
-bx
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+BI
+Vq
+Vq
+Vq
+Vq
+BI
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 ae
-yr
-ae
-yr
-ae
-yr
+jp
+kS
+wQ
+jp
+jp
 ae
 vO
+iy
 wQ
-wQ
-Zg
+Ne
 ae
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -3858,47 +3500,45 @@ vZ
 "}
 (7,1,1) = {"
 vZ
-ty
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ok
-dj
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 kM
 kM
-GJ
-ok
-bx
-bx
-bx
-bx
-bx
-bx
+kM
+kM
+kM
+kM
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 ae
-HC
-kS
-wQ
-wQ
-wQ
-wQ
-wQ
-wQ
-wQ
-qj
 ae
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+uF
+yr
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -3913,47 +3553,45 @@ vZ
 "}
 (8,1,1) = {"
 vZ
-ty
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-bx
+BI
+Bd
+HH
+HH
+eD
+rU
+HH
+fu
 cO
-dj
-kM
-kM
-GJ
-ok
+mh
+Vq
+Vq
+Vq
+Vq
+ur
+LD
 bx
-bx
-bx
-bx
-bx
-bx
-Gh
-wQ
-kS
-wQ
-wQ
-FV
-ae
-vO
-wQ
-wQ
-Zg
-ae
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+LO
+jt
+BI
+LO
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -3968,180 +3606,14 @@ vZ
 "}
 (9,1,1) = {"
 vZ
-ty
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-gT
-ZW
-ZW
-ZW
-ZW
-gT
-dG
-dG
-dG
-bx
-bx
-bx
-ae
-jp
-kS
-wQ
-jp
-jp
-ae
-vO
-iy
-wQ
-Ne
-ae
-bx
-bx
-bx
-bx
-bx
-bx
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(10,1,1) = {"
-vZ
-ty
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-sa
-sa
-sa
-sa
-sa
-sa
-dG
-dG
-dG
-dG
-dG
-dG
-ae
-ae
-uF
-yr
-ae
-ae
-ae
-ae
-ae
-ae
-ae
-ae
-bx
-bx
-bx
-bx
-bx
-bx
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(11,1,1) = {"
-vZ
-ty
-gT
-Wn
+BI
 Bd
-HH
-eD
-rU
-HH
-Yv
-DO
-mh
-Vq
-Vq
-Vq
-Vq
-ur
-LD
-BI
 dG
-dG
-dG
-dG
-dG
-Wv
-jt
-BI
-Wv
-dG
-dG
-dG
-dG
-dG
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(12,1,1) = {"
-vZ
-ty
-gT
-Wn
-qq
 Im
 fq
 Vq
 QH
-Bd
+HH
 YM
 gZ
 Zf
@@ -4165,15 +3637,14 @@ UM
 UM
 em
 dK
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4186,17 +3657,16 @@ vZ
 vZ
 vZ
 "}
-(13,1,1) = {"
+(10,1,1) = {"
 vZ
-ty
-gT
-Wn
-qq
+BI
+Bd
+dG
 ng
 Vq
 Vq
 QH
-Bd
+HH
 EW
 gZ
 Zf
@@ -4220,15 +3690,14 @@ rY
 rY
 rY
 Pj
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4241,18 +3710,17 @@ vZ
 vZ
 vZ
 "}
-(14,1,1) = {"
+(11,1,1) = {"
 vZ
-ty
-gT
-Wn
+BI
 Bd
 HH
+HH
 oK
 oK
 HH
-MZ
-KK
+DO
+cI
 gZ
 Zf
 Gn
@@ -4275,15 +3743,14 @@ rY
 rY
 rY
 Pj
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4296,11 +3763,10 @@ vZ
 vZ
 vZ
 "}
-(15,1,1) = {"
+(12,1,1) = {"
 vZ
-ty
-dG
-dG
+vZ
+vZ
 Vq
 Vq
 jt
@@ -4330,15 +3796,14 @@ rY
 rY
 rY
 Pj
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4351,11 +3816,10 @@ vZ
 vZ
 vZ
 "}
-(16,1,1) = {"
+(13,1,1) = {"
 vZ
-ty
-dG
-SM
+vZ
+qq
 BI
 BH
 jR
@@ -4385,15 +3849,14 @@ rY
 rY
 rY
 Pj
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4406,18 +3869,17 @@ vZ
 vZ
 vZ
 "}
-(17,1,1) = {"
+(14,1,1) = {"
 vZ
-ty
-dG
-SM
+vZ
+qq
 BI
-fu
-fu
+KK
+KK
 BI
-fu
-fu
-fu
+KK
+KK
+KK
 hs
 Zf
 Gn
@@ -4440,15 +3902,14 @@ rY
 rY
 rY
 Pj
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4461,11 +3922,10 @@ vZ
 vZ
 vZ
 "}
-(18,1,1) = {"
+(15,1,1) = {"
 vZ
-ty
-dG
-SM
+vZ
+qq
 BI
 vl
 BI
@@ -4495,15 +3955,14 @@ rY
 rY
 rY
 Pj
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4516,11 +3975,10 @@ vZ
 vZ
 vZ
 "}
-(19,1,1) = {"
+(16,1,1) = {"
 vZ
-ty
-dG
-dG
+vZ
+vZ
 Vq
 Vq
 BI
@@ -4550,15 +4008,14 @@ rY
 rY
 rY
 Pj
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4571,18 +4028,17 @@ vZ
 vZ
 vZ
 "}
-(20,1,1) = {"
+(17,1,1) = {"
 vZ
-ty
-gT
-Wn
+BI
 Bd
 HH
+HH
 rU
 rU
 HH
-Yv
-DO
+fu
+cO
 hs
 Zf
 Gn
@@ -4605,15 +4061,14 @@ uv
 pm
 pm
 qn
-dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4626,17 +4081,16 @@ vZ
 vZ
 vZ
 "}
-(21,1,1) = {"
+(18,1,1) = {"
 vZ
-ty
-gT
-Wn
-qq
+BI
+Bd
+dG
 Im
 fq
 Vq
 QH
-Bd
+HH
 YM
 hs
 Zf
@@ -4660,15 +4114,173 @@ BI
 BI
 sr
 sr
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(19,1,1) = {"
+vZ
+BI
+Bd
 dG
-bx
-bx
-bx
-bx
-bx
-bx
-bx
-ty
+ng
+Vq
+Vq
+QH
+HH
+EW
+hs
+Zf
+Gn
+Vq
+Vx
+Tz
+BI
+Rb
+pB
+pB
+pB
+vZ
+vZ
+jt
+vY
+sk
+sk
+vY
+sk
+sk
+sk
+vY
+vY
+vY
+vY
+vY
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(20,1,1) = {"
+vZ
+BI
+Bd
+HH
+HH
+NP
+oK
+HH
+DO
+cI
+hs
+Zf
+Gn
+Vq
+Vx
+Tz
+LD
+GO
+sM
+kw
+sM
+vZ
+vZ
+df
+vY
+gK
+fa
+vQ
+CA
+so
+fa
+vY
+td
+PQ
+Xs
+vY
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(21,1,1) = {"
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+Xg
+FZ
+FZ
+FZ
+FZ
+wP
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+lx
+ga
+fa
+fa
+fa
+CA
+Io
+ht
+Ia
+fa
+fa
+fa
+vY
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4683,47 +4295,45 @@ vZ
 "}
 (22,1,1) = {"
 vZ
-ty
-gT
-Wn
-qq
-ng
-Vq
-Vq
-QH
-Bd
-EW
-hs
-Zf
-Gn
-Vq
-Vx
-Tz
-BI
-Rb
-pB
-pB
-pB
-dG
-dG
-jt
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+hr
+dz
+RX
+mP
+Fe
+nE
+vZ
+vZ
+vZ
+vZ
+CI
+CI
+vZ
+El
 vY
-sk
-sk
+gR
+kt
+fa
+fa
+oy
+fa
 vY
-sk
-sk
-sk
+ZK
+fa
+aD
 vY
-Wv
-Wv
-Wv
-Wv
-bx
-bx
-bx
-bx
-ty
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4738,180 +4348,14 @@ vZ
 "}
 (23,1,1) = {"
 vZ
-ty
-gT
-Wn
-Bd
-HH
-NP
-oK
-HH
-MZ
-cI
-hs
-Zf
-Gn
-Vq
-Vx
-Tz
-LD
-GO
-sM
-kw
-sM
-dG
-dG
-df
-vY
-gK
-fa
-vQ
-CA
-so
-fa
-vY
-td
-PQ
-Xs
-Wv
-bx
-bx
-bx
-bx
-ty
 vZ
 vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(24,1,1) = {"
-vZ
-ty
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-Xg
-FZ
-FZ
-FZ
-FZ
-wP
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-lx
-ga
-fa
-fa
-fa
-CA
-Io
-ht
-Ia
-fa
-fa
-fa
-Wv
-bx
-bx
-bx
-bx
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(25,1,1) = {"
-vZ
-ty
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-hr
-dz
-RX
-mP
-Fe
-nE
-dG
-dG
-dG
-dG
-CI
-CI
-dG
-El
-vY
-gR
-kt
-fa
-fa
-oy
-fa
-vY
-ZK
-fa
-aD
-Wv
-bx
-bx
-bx
-bx
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(26,1,1) = {"
-vZ
-ty
-dG
-dG
 lo
 lo
 lo
 lo
-dG
-dG
+vZ
+vZ
 Pv
 oc
 dz
@@ -4919,9 +4363,9 @@ RX
 Ow
 Fe
 Ug
-SM
-dG
-dG
+Pv
+vZ
+vZ
 RF
 lx
 ti
@@ -4938,12 +4382,11 @@ TN
 fa
 fa
 au
-Wv
-bx
-bx
-bx
-bx
-ty
+vY
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -4956,16 +4399,15 @@ vZ
 vZ
 vZ
 "}
-(27,1,1) = {"
+(24,1,1) = {"
 vZ
-ty
-dG
-dG
+vZ
+vZ
 Ug
 Ug
 Ug
 Ug
-dG
+vZ
 Pv
 Pv
 oc
@@ -4974,8 +4416,8 @@ RX
 Ow
 Fe
 Ug
-SM
-dG
+Pv
+vZ
 it
 eC
 eC
@@ -4993,13 +4435,12 @@ vY
 vY
 fa
 Ka
-Wv
-bx
-bx
-bx
-bx
-ty
-ty
+vY
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -5011,11 +4452,10 @@ vZ
 vZ
 vZ
 "}
-(28,1,1) = {"
+(25,1,1) = {"
 vZ
-ty
-dG
-dG
+vZ
+vZ
 hW
 hW
 hW
@@ -5029,8 +4469,8 @@ Fo
 Ow
 Fe
 Ug
-SM
-dG
+Pv
+vZ
 Rd
 af
 eC
@@ -5048,13 +4488,12 @@ Ah
 vY
 fa
 yK
-Wv
-bx
-bx
-bx
-bx
-bx
-ty
+vY
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -5066,16 +4505,15 @@ vZ
 vZ
 vZ
 "}
-(29,1,1) = {"
+(26,1,1) = {"
 vZ
-ty
-dG
-dG
+vZ
+vZ
 hW
 hW
 hW
 Ug
-dG
+vZ
 Pv
 xA
 oc
@@ -5084,8 +4522,8 @@ RX
 Ow
 Fe
 Ug
-SM
-dG
+Pv
+vZ
 OR
 yh
 eC
@@ -5103,13 +4541,12 @@ Ef
 cc
 PK
 Ih
-Wv
-bx
-bx
-bx
-bx
-bx
-ty
+vY
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -5121,16 +4558,15 @@ vZ
 vZ
 vZ
 "}
-(30,1,1) = {"
+(27,1,1) = {"
 vZ
-ty
-dG
-dG
+vZ
+vZ
 Ug
 Ug
 Ug
 Ug
-dG
+vZ
 Pv
 Pv
 oc
@@ -5139,12 +4575,12 @@ RX
 Ow
 Fe
 Ug
-SM
-dG
+Pv
+vZ
 AI
 yg
 eC
-Zk
+SM
 SI
 lx
 JK
@@ -5158,13 +4594,12 @@ JK
 JK
 JK
 JK
-TX
-TX
-TX
-TX
-TX
-bx
-Hy
+JK
+JK
+JK
+JK
+JK
+vZ
 vZ
 vZ
 vZ
@@ -5176,17 +4611,16 @@ vZ
 vZ
 vZ
 "}
-(31,1,1) = {"
+(28,1,1) = {"
 vZ
-ty
-dG
-dG
+vZ
+vZ
 lo
 lo
 lo
 lo
-dG
-dG
+vZ
+vZ
 Pv
 oc
 dz
@@ -5194,9 +4628,9 @@ RX
 Ow
 Fe
 Ug
+Pv
+vZ
 SM
-dG
-Zk
 it
 eC
 sl
@@ -5217,9 +4651,8 @@ JK
 DV
 Wz
 qY
-TX
-bx
-Hy
+JK
+vZ
 vZ
 vZ
 vZ
@@ -5231,27 +4664,26 @@ vZ
 vZ
 vZ
 "}
-(32,1,1) = {"
+(29,1,1) = {"
 vZ
-ty
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 np
 dz
 RX
 Ow
 Fe
 TW
-dG
-dG
-dG
+vZ
+vZ
+vZ
 pV
 bm
 wY
@@ -5272,9 +4704,8 @@ JK
 LG
 lS
 MO
-TX
-bx
-ty
+JK
+vZ
 vZ
 vZ
 vZ
@@ -5286,28 +4717,27 @@ vZ
 vZ
 vZ
 "}
-(33,1,1) = {"
+(30,1,1) = {"
 vZ
-ty
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
-dG
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 Ph
 Ow
 Ow
 Ow
 Ow
 ov
-Jy
-Jy
-Jy
-Jy
+vZ
+vZ
+vZ
+vZ
 rL
 iz
 dJ
@@ -5327,9 +4757,8 @@ NJ
 lS
 lS
 Td
-TX
-bx
-ty
+JK
+vZ
 vZ
 vZ
 vZ
@@ -5341,15 +4770,14 @@ vZ
 vZ
 vZ
 "}
-(34,1,1) = {"
+(31,1,1) = {"
 vZ
-ty
-dG
-xi
-US
-US
-US
-US
+vZ
+GJ
+gF
+gF
+gF
+gF
 oO
 Ec
 cC
@@ -5382,9 +4810,8 @@ JK
 or
 lS
 oj
-TX
-bx
-ty
+JK
+vZ
 vZ
 vZ
 vZ
@@ -5396,12 +4823,11 @@ vZ
 vZ
 vZ
 "}
-(35,1,1) = {"
+(32,1,1) = {"
 vZ
-ty
-dG
-US
-US
+vZ
+gF
+gF
 Rq
 Wq
 gF
@@ -5437,9 +4863,8 @@ JK
 or
 lS
 qN
-TX
-bx
-ty
+JK
+vZ
 vZ
 vZ
 vZ
@@ -5451,11 +4876,10 @@ vZ
 vZ
 vZ
 "}
-(36,1,1) = {"
+(33,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 Sf
 Ri
 hP
@@ -5492,9 +4916,8 @@ NJ
 lS
 lS
 nF
-TX
-bx
-ty
+JK
+vZ
 vZ
 vZ
 vZ
@@ -5506,11 +4929,10 @@ vZ
 vZ
 vZ
 "}
-(37,1,1) = {"
+(34,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 XC
 Ri
 Ri
@@ -5547,13 +4969,12 @@ JK
 qD
 lS
 MO
-TX
-bx
-ty
-ty
-ty
-ty
-ty
+JK
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -5561,11 +4982,10 @@ vZ
 vZ
 vZ
 "}
-(38,1,1) = {"
+(35,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 eJ
 Cn
 hy
@@ -5602,13 +5022,12 @@ JK
 tL
 Rt
 AV
-TX
-bx
-bx
-bx
-bx
-bx
-ty
+JK
+vZ
+vZ
+vZ
+vZ
+vZ
 vZ
 vZ
 vZ
@@ -5616,11 +5035,10 @@ vZ
 vZ
 vZ
 "}
-(39,1,1) = {"
+(36,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 Oj
 Cn
 hy
@@ -5657,13 +5075,12 @@ JK
 JK
 JK
 JK
-TX
-TX
-TX
-TX
-TX
-bx
-ty
+pg
+pg
+pg
+pg
+pg
+vZ
 vZ
 vZ
 vZ
@@ -5671,11 +5088,10 @@ vZ
 vZ
 vZ
 "}
-(40,1,1) = {"
+(37,1,1) = {"
 vZ
-ty
-US
-US
+gF
+gF
 Po
 Ri
 hP
@@ -5716,9 +5132,8 @@ pg
 HU
 nA
 Jx
-TX
-bx
-ty
+pg
+vZ
 vZ
 vZ
 vZ
@@ -5726,10 +5141,9 @@ vZ
 vZ
 vZ
 "}
-(41,1,1) = {"
+(38,1,1) = {"
 vZ
-ty
-US
+gF
 tx
 CZ
 Ri
@@ -5771,9 +5185,8 @@ VE
 wo
 wo
 Cf
-TX
-bx
-ty
+pg
+vZ
 vZ
 vZ
 vZ
@@ -5781,10 +5194,9 @@ vZ
 vZ
 vZ
 "}
-(42,1,1) = {"
+(39,1,1) = {"
 vZ
-ty
-US
+gF
 qA
 Gy
 ew
@@ -5826,20 +5238,18 @@ pg
 Oy
 wo
 jB
-TX
-bx
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-"}
-(43,1,1) = {"
+pg
 vZ
-ty
-US
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+"}
+(40,1,1) = {"
+vZ
+gF
 PB
 CZ
 Ri
@@ -5881,21 +5291,19 @@ pg
 pg
 pg
 pg
-ev
-ev
-ev
-ev
-ev
-ev
-ev
-ev
-ty
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
 "}
-(44,1,1) = {"
+(41,1,1) = {"
 vZ
-ty
-US
-US
+gF
+gF
 fh
 Ri
 hP
@@ -5943,14 +5351,12 @@ pg
 kq
 GL
 fl
-ev
-ty
+pg
 "}
-(45,1,1) = {"
+(42,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 gd
 Ri
 fh
@@ -5998,14 +5404,12 @@ Dw
 xd
 xd
 xd
-ev
-ty
+pg
 "}
-(46,1,1) = {"
+(43,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 Nx
 Ri
 fh
@@ -6053,14 +5457,12 @@ pg
 bt
 xd
 oG
-ev
-ty
+pg
 "}
-(47,1,1) = {"
+(44,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 LU
 rN
 XY
@@ -6108,14 +5510,12 @@ qE
 xd
 xd
 tj
-ev
-ty
+pg
 "}
-(48,1,1) = {"
+(45,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 JN
 fh
 fh
@@ -6163,14 +5563,12 @@ pg
 xd
 xd
 VA
-ev
-ty
+pg
 "}
-(49,1,1) = {"
+(46,1,1) = {"
 vZ
-ty
-dG
-US
+vZ
+gF
 gF
 LF
 ZV
@@ -6218,14 +5616,12 @@ pg
 xd
 xd
 RI
-ev
-ty
+pg
 "}
-(50,1,1) = {"
-ty
-Zm
-Zm
+(47,1,1) = {"
 US
+US
+gF
 gF
 gF
 gF
@@ -6273,12 +5669,10 @@ vW
 xd
 kR
 gc
-ev
-ty
+pg
 "}
-(51,1,1) = {"
-ty
-hH
+(48,1,1) = {"
+Jw
 EO
 ww
 Jw
@@ -6321,19 +5715,17 @@ pg
 cv
 wo
 jB
-ev
-ev
-ev
-ev
-ev
-ev
-ev
-ev
-ty
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
 "}
-(52,1,1) = {"
-ty
-hH
+(49,1,1) = {"
+Jw
 fz
 BR
 Jw
@@ -6344,7 +5736,7 @@ OK
 Sa
 Jw
 ly
-lk
+wy
 xB
 gg
 xB
@@ -6376,19 +5768,17 @@ pg
 pg
 pg
 pg
-ev
-bx
-ty
-ty
-ty
-ty
-ty
-ty
-ty
+pg
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
+vZ
 "}
-(53,1,1) = {"
-ty
-hH
+(50,1,1) = {"
+Jw
 Go
 fz
 dm
@@ -6431,9 +5821,8 @@ pg
 ES
 ah
 fi
-TX
-bx
-ty
+pg
+vZ
 vZ
 vZ
 vZ
@@ -6441,9 +5830,8 @@ vZ
 vZ
 vZ
 "}
-(54,1,1) = {"
-ty
-hH
+(51,1,1) = {"
+Jw
 Jw
 Jw
 Jw
@@ -6486,9 +5874,8 @@ kW
 AW
 AW
 bB
-TX
-bx
-ty
+pg
+vZ
 vZ
 vZ
 vZ
@@ -6496,9 +5883,8 @@ vZ
 vZ
 vZ
 "}
-(55,1,1) = {"
-ty
-hH
+(52,1,1) = {"
+Jw
 kX
 fz
 dm
@@ -6541,9 +5927,8 @@ pg
 DG
 AW
 eI
-TX
-bx
-ty
+pg
+vZ
 vZ
 vZ
 vZ
@@ -6551,9 +5936,8 @@ vZ
 vZ
 vZ
 "}
-(56,1,1) = {"
-ty
-hH
+(53,1,1) = {"
+Jw
 Jw
 Jw
 Jw
@@ -6596,9 +5980,8 @@ pg
 pg
 pg
 pg
-TX
-bx
-ty
+pg
+vZ
 vZ
 vZ
 vZ
@@ -6606,9 +5989,8 @@ vZ
 vZ
 vZ
 "}
-(57,1,1) = {"
-ty
-hH
+(54,1,1) = {"
+Jw
 ww
 fz
 dm
@@ -6651,9 +6033,8 @@ pg
 ES
 ah
 fi
-TX
-bx
-ty
+pg
+vZ
 vZ
 vZ
 vZ
@@ -6661,9 +6042,8 @@ vZ
 vZ
 vZ
 "}
-(58,1,1) = {"
-ty
-hH
+(55,1,1) = {"
+Jw
 aF
 fz
 Jw
@@ -6706,9 +6086,8 @@ qI
 AW
 AW
 bB
-TX
-bx
-ty
+pg
+vZ
 vZ
 vZ
 vZ
@@ -6716,9 +6095,8 @@ vZ
 vZ
 vZ
 "}
-(59,1,1) = {"
-ty
-hH
+(56,1,1) = {"
+Jw
 pq
 fz
 Jw
@@ -6727,207 +6105,41 @@ ww
 hp
 rt
 wS
-hH
-kJ
-uQ
-uQ
-uQ
-uQ
-kJ
-ms
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-TX
+Jw
+Az
+Az
+Az
+Az
+Az
+Az
+Zm
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
+pg
 nL
 pg
 HI
 AW
 eI
-TX
-bx
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(60,1,1) = {"
-ty
-hH
-hH
-hH
-hH
-hH
-hH
-hH
-hH
-hH
-hH
-Py
-Eq
-xB
-xB
-hL
-uS
-hR
-hL
-hL
-vv
-hL
-hR
-xq
-vv
-xq
-jz
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-TX
-TX
-TX
-TX
-TX
-TX
-TX
-bx
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(61,1,1) = {"
-ty
-lM
-PS
-tK
-tK
-Vj
-co
-tK
-Ep
-LO
-Fv
-hL
-xB
-hL
-xB
-hL
-hL
-ab
-jz
-jz
-ff
-Tc
-hL
-hL
-hL
-hL
-jz
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(62,1,1) = {"
-ty
-lM
-PS
-qq
-tA
-aN
-ZN
-Ic
-tK
-Fv
-jz
-xJ
-hL
-hL
-hL
-xB
-hL
-yk
-ff
-hL
-hL
-hL
-Av
-jz
-mi
-xq
-jz
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
+pg
 vZ
 vZ
 vZ
@@ -6936,35 +6148,17 @@ vZ
 vZ
 vZ
 "}
-(63,1,1) = {"
-ty
-lM
-PS
-qq
-Yn
-ZN
-ZN
-Ic
-tK
-Fv
-HA
-hL
-ef
-DS
-hL
-hL
-YX
-hL
-hR
-hL
-hL
-jz
-hL
-hL
-hL
-fy
-jz
-ty
+(57,1,1) = {"
+Jw
+Jw
+Jw
+Jw
+Jw
+Jw
+Jw
+Jw
+Jw
+Jw
 vZ
 vZ
 vZ
@@ -6990,384 +6184,15 @@ vZ
 vZ
 vZ
 vZ
-"}
-(64,1,1) = {"
-ty
-lM
-PS
-tK
-tK
-co
-co
-tK
-lJ
-tw
-hL
-hL
-wr
-Hh
-hL
-yu
-hL
-Tc
-NL
-jz
-hL
-Ew
-hL
-fy
-Rs
-jz
-jz
-ty
 vZ
 vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(65,1,1) = {"
-ty
-jz
-jz
-Fv
-Fv
-Rh
-ju
-Fv
-wy
-hL
-Fv
-Ew
-dX
-ff
-hL
-hL
-Hh
-hR
-vv
-hR
-ff
-vv
-hL
-hL
-jz
-jz
-ty
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(66,1,1) = {"
-ty
-jz
-Fv
-Fv
-jz
-Rh
-rb
-rb
-hR
-NV
-ff
-hL
-hL
-hL
-hR
-hL
-SN
-jz
-hL
-LK
-vv
-hL
-hR
-jz
-jz
-ty
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(67,1,1) = {"
-ty
-jz
-jz
-jz
-jz
-jz
-vd
-rE
-Tc
-kg
-FC
-hR
-hL
-fy
-jz
-hL
-jz
-xq
-Hh
-xq
-jz
-jz
-jz
-jz
-ty
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(68,1,1) = {"
-ty
-ty
-ty
-ty
-ty
-jz
-jz
-jz
-rP
-Az
-GV
-vv
-hL
-hL
-jz
-jz
-jz
-jz
-jz
-jz
-jz
-ty
-ty
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(69,1,1) = {"
-vZ
-vZ
-vZ
-vZ
-ty
-ty
-ty
-ty
-jz
-jz
-jz
-jz
-jz
-jz
-jz
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-"}
-(70,1,1) = {"
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-ty
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
-vZ
+pg
+pg
+pg
+pg
+pg
+pg
+pg
 vZ
 vZ
 vZ

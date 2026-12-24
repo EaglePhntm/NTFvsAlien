@@ -61,7 +61,7 @@ Your headset has a private channel, <b>[RADIO_TOKEN_CLF]</b>. You recognise othe
 <b>What the cell wants done:</b> [GLOB.clf_cell.goals_text()]
 Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolution, the xenomorphs or the militia."}
 	if(length(GLOB.latejoinclfcell) && length(GLOB.outerlands_exits))
-		. += "\nYour base is out in the outerlands. The trail markers on your map lead to the colony, and walking off the edge of the colony takes you back."
+		. += "\nYour base is underground, out in the outerlands. Up its ladders, the trail markers on your map lead to the colony, and walking off the edge of the colony takes you back."
 
 /datum/job/clf/standard
 	title = "CLF Fighter"
@@ -121,7 +121,7 @@ Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolut
 	name = "CLF Cell Leader"
 	leadership = SKILL_LEAD_TRAINED
 
-// Rooms of the CLF's base are defined with the map that has them.
+// Rooms of the CLF's base are defined with the outerlands.
 /area/antag_ship/clf_base
 	name = "CLF Base"
 	requires_power = TRUE

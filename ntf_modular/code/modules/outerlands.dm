@@ -6,7 +6,8 @@
  * - /obj/structure/outerlands_exit is where people leave from. They also arrive next to one, unless there are arrival landmarks.
  * - /obj/effect/landmark/outerlands_arrival is where people arrive. Set its dir to only use it for people who left by that edge.
  * - /obj/effect/spawner/modularmap/outerlands/... places one of the bases, with its bottom left corner on the marker.
- *   The bases are in _maps/modularmaps/outerlands. The SOM ship and the cult base have two levels, and use the marker's level and the one above.
+ *   The bases are in _maps/modularmaps/outerlands. The SOM ship, the cult's church (clf_base) and the CLF base (clf_cell) have two levels, and use the marker's level and the one above.
+ *   The upper level of the CLF base is only the ladders out of it, so what is there has to be open ground.
  */
 
 /area/outerlands
@@ -28,7 +29,7 @@
 	ceiling = CEILING_DEEP_UNDERGROUND
 	minimap_color = MINIMAP_AREA_CAVES
 
-// Rooms of the CLF base that is part of outerlands.dmm.
+// Rooms of the CLF base.
 /area/antag_ship/clf_base/armory
 	name = "CLF Base Armory"
 	minimap_color = MINIMAP_AREA_SEC_CAVE
@@ -338,8 +339,9 @@ SUBSYSTEM_DEF(outerlands)
 
 OUTERLANDS_BASE(som_ship, 75, 36)
 OUTERLANDS_BASE(vsd_ship, 22, 43)
-OUTERLANDS_BASE(icc_base, 70, 53)
+OUTERLANDS_BASE(icc_base, 57, 51)
 OUTERLANDS_BASE(clf_base, 48, 39)
+OUTERLANDS_BASE(clf_cell, 57, 41)
 OUTERLANDS_BASE(usl_ship, 9, 29)
 
 #undef OUTERLANDS_BASE
