@@ -336,6 +336,7 @@
 #include "code\modules\botany\gene_machine.dm"
 #include "code\modules\botany\genes.dm"
 #include "code\modules\botany\harvest.dm"
+#include "code\modules\botany\melon_armor.dm"
 #include "code\modules\botany\plant_creatures.dm"
 #include "code\modules\botany\plant_reagents.dm"
 #include "code\modules\botany\plant_traits.dm"

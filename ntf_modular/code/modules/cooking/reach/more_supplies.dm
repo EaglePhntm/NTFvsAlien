@@ -52,6 +52,10 @@
 		/obj/item/food/spacers_sidekick = 10,
 		/obj/item/food/pistachios = 10,
 		/obj/item/food/swirl_lollipop = 10,
+		/obj/item/food/gumball = 10,
+		/obj/item/food/bubblegum = 10,
+		/obj/item/food/bubblegum/wake_up = 5,
+		/obj/item/food/bubblegum/nicotine = 5,
 		/obj/item/reagent_containers/food/snacks/candy = 10,
 		/obj/item/reagent_containers/food/snacks/no_raisin = 10,
 		/obj/item/reagent_containers/food/snacks/sosjerky = 10,
@@ -405,6 +409,23 @@
 	)
 	cost = 5
 
+/datum/supply_packs/imports/odd_rations
+	name = "Expired rations and odd sweets"
+	contains = list(
+		/obj/item/food/sustenance_bar,
+		/obj/item/food/sustenance_bar/neapolitan,
+		/obj/item/food/sustenance_bar/cheese,
+		/obj/item/food/sustenance_bar/mint,
+		/obj/item/food/sustenance_bar/wonka,
+		/obj/item/food/rationpack,
+		/obj/item/food/canned/peaches/maint,
+		/obj/item/food/virtual_chocolate,
+		/obj/item/food/bubblegum/happiness,
+		/obj/item/food/bubblegum/bubblegum,
+	)
+	randomised_num_contained = 6
+	cost = 4
+
 /datum/supply_packs/imports/seeds_rare
 	name = "Rare seeds (seedlings, bamboo, replica pods and more)"
 	contains = list(
@@ -413,6 +434,7 @@
 		/obj/item/seeds/eggy,
 		/obj/item/seeds/libertymycelium,
 		/obj/item/seeds/nettleseed,
+		/obj/item/seeds/odious_puffball,
 		/obj/item/seeds/plumpmycelium,
 		/obj/item/seeds/replicapod,
 		/obj/item/seeds/reishimycelium,

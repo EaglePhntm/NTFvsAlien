@@ -382,15 +382,18 @@
 	foodtypes = VEGETABLES | NUTS
 	crafting_complexity = FOOD_COMPLEXITY_1
 	var/process_type = /obj/item/food/spaghetti/nizaya
+	var/bake_type = /obj/item/food/rootroll
 
 /obj/item/food/rootdoughslice/make_processable()
-	add_processing(TOOL_KNIFE, /obj/item/food/spaghetti/nizaya, 1, 3 SECONDS, table_required = TRUE, action_verb = "Slice")
+	add_processing(TOOL_KNIFE, process_type, 1, 3 SECONDS, table_required = TRUE, action_verb = "Slice")
 
 /obj/item/food/rootdoughslice/make_bakeable()
-	AddComponent(/datum/component/bakeable, /obj/item/food/rootroll, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+	AddComponent(/datum/component/bakeable, bake_type, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
 
 /obj/item/food/rootdoughslice/egg
 	foodtypes = parent_type::foodtypes | MEAT
+	process_type = /obj/item/food/spaghetti/nizaya/egg
+	bake_type = /obj/item/food/rootroll/egg
 
 /obj/item/food/root_flatbread
 	name = "root flatbread"
