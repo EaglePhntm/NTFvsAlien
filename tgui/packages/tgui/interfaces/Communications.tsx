@@ -794,6 +794,14 @@ const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
             <LabeledList.Item label="Selected fund balance">
               ${balance}
             </LabeledList.Item>
+            <LabeledList.Item label="Custom Message">
+              <input
+                id="ert-message"
+                type="text"
+                defaultValue="Stand by for operational orders."
+                style={{ backgroundColor: 'white', color: 'black', width: '100%' }}
+              />
+            </LabeledList.Item>
           </LabeledList>
           <Box mt={1}>
             <Button.Confirm
@@ -804,7 +812,15 @@ const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
                 !!erts?.beaconBusy ||
                 balance < selectedErt.cost
               }
-              onClick={() => act('purchaseert', { ert: selectedErt.id, fund })}
+              onClick={() =>
+                act('purchaseert', {
+                  ert: selectedErt.id,
+                  fund,
+                  message: (
+                    document.getElementById('ert-message') as HTMLInputElement
+                  )?.value,
+                })
+              }
             >
               Purchase for ${selectedErt.cost}
             </Button.Confirm>

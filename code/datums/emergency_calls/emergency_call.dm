@@ -11,7 +11,8 @@
 	var/objectives = "" //Objectives to display to the members.
 	var/list/datum/mind/members = list() //Currently-joined members.
 	var/list/datum/mind/candidates = list() //Potential candidates for enlisting.
-	var/mob/living/carbon/leader = null
+	var/list/mob/living/carbon/human/spawned_mobs = list()
+	var/mob/living/carbon/human/leader = null
 	var/shuttle_id = SHUTTLE_DISTRESS
 	var/obj/docking_port/mobile/ert/shuttle
 	var/auto_shuttle_launch = FALSE //Useful for xenos that can't interact with the shuttle console.
@@ -175,9 +176,54 @@
 	H.hud_set_job(purchasing_faction)
 	to_chat(H, span_boldnotice("You have been contracted by [purchasing_faction] to respond to their distress call. You are affiliated with them and share their IFF."))
 
-/datum/emergency_call/proc/complete_purchase()
-	if(was_purchased && !purchase_refunded)
-		purchase_completed = TRUE
+/datum/emergency_call/proc/assign_ert_role(mob/living/carbon/human/H)
+	// Default: standard mercenary/soldier
+	var/datum/job/J = SSjob.GetJobType(/datum/job/freelancer/standard)
+	H.apply_assigned_role_to_spawn(J)
+
+/datum/emergency_call/proc/claim_ert_mob(mob/dead/observer/ghost, mob/living/carbon/human/target)
+	if(!(target in spawned_mobs))
+		return
+	
+	// Create mind or take over
+	if(!target.mind)
+		var/datum/mind/new_mind = new(ghost.key)
+		new_mind.current = target
+		target.mind = new_mind
+	
+	// Keep track of the original body for potential re-entry
+	var/mob/living/original_body = ghost.can_reenter_corpse?.resolve()
+	
+	target.take_over(ghost)
+	spawned_mobs -= target
+	members += target.mind
+	
+	// Inform player
+	to_chat(ghost, span_boldnotice("You have claimed an ERT body! If you die or return to the lobby (via cryo or ghosting), you may be able to re-enter your original body ([original_body?.name]) if it remains valid."))
+
+	// Store reference back so they can re-enter their previous form if needed
+	if(original_body)
+		ghost.can_reenter_corpse = WEAKREF(original_body)
+	
+	// Apply roles based on team
+	assign_ert_role(target)
+	apply_purchase_faction(target)
+
+	if(was_purchased && purchasing_faction)
+		to_chat(target, span_boldnotice("Contracting Faction: [purchasing_faction]"))
+	if(dispatch_message)
+		to_chat(target, span_notice("Dispatch Order: [dispatch_message]"))
+
+
+
+/datum/emergency_call/proc/cleanup_unused_bodies()
+	for(var/i in members)
+		var/datum/mind/M = i
+		if(!M.current || !M.current.client)
+			// Body exists but has no player.
+			qdel(M.current)
+	// Remove invalid members
+	members.Cut()
 
 /datum/emergency_call/proc/activate(announce = TRUE)
 	if(!SSticker?.mode) //Something horribly wrong with the gamemode SSticker
@@ -278,17 +324,22 @@
 			refund_purchase()
 		reset()
 		return
+	
+	// Start timeout timer for the shuttle (e.g., 5 minutes to launch/claim)
+	addtimer(CALLBACK(src, PROC_REF(check_ert_timeout)), 5 MINUTES, TIMER_STOPPABLE)
 
 	spawn_items()
 
 	if(mob_min > 0)
 		if(length(picked_candidates))
 			max_medics = max(round(length(picked_candidates) * 0.25), 1)
-			for(var/i in picked_candidates)
-				var/datum/mind/candidate_mind = i
-				members += candidate_mind
-				create_member(candidate_mind)
-				apply_purchase_faction(candidate_mind.current)
+			// Pre-spawn and offer
+			for(var/i = 1 to mob_max)
+				create_member(null)
+			offer_mobs_to_ghosts()
+			
+			// Note: We need to handle how members/candidates are actually assigned now.
+			// This effectively replaces the old candidate loop.
 		else
 			message_admins("ERROR: No picked candidates, aborting.")
 			if(was_purchased)
@@ -307,6 +358,9 @@
 	message_admins("Distress beacon: [name] finished spawning.")
 
 	complete_purchase()
+	// ERT shuttle lands - cleanup unused bodies
+	cleanup_unused_bodies()
+	
 	candidates.Cut() //Blank out the candidates list for next time.
 
 	cooldown_timer = addtimer(CALLBACK(src, PROC_REF(reset)), COOLDOWN_COMM_REQUEST, TIMER_STOPPABLE)
@@ -344,7 +398,9 @@
 	if(!istype(spawn_loc))
 		CRASH("[type] failed to find a proper spawn_loc")
 
-	return spawn_type ? new spawn_type(spawn_loc) : spawn_loc
+	var/mob/living/carbon/human/H = spawn_type ? new spawn_type(spawn_loc) : spawn_loc
+	spawned_mobs += H
+	return H
 
 
 /datum/emergency_call/proc/spawn_items() //Allows us to spawn various things around the shuttle.
@@ -353,3 +409,54 @@
 
 /datum/emergency_call/proc/print_backstory(mob/living/carbon/human/M)
 	return
+
+/datum/emergency_call/proc/offer_mobs_to_ghosts()
+	for(var/mob/living/carbon/human/M in spawned_mobs)
+		M.offer_mob()
+
+/datum/emergency_call/proc/check_ert_timeout()
+	if(shuttle && !purchase_completed) // Shuttle is active but nobody has joined/claimed?
+		// Implement timeout logic
+		message_admins("ERT [name] timed out due to inactivity. Shuttle despawning.")
+		shuttle.intoTheSunset()
+		reset()
+
+/datum/emergency_call/proc/assign_ert_role(mob/living/carbon/human/H)
+	// Default: standard mercenary/soldier
+	var/datum/job/J = SSjob.GetJobType(/datum/job/freelancer/standard)
+	H.apply_assigned_role_to_spawn(J)
+
+/datum/emergency_call/proc/claim_ert_mob(mob/dead/observer/ghost, mob/living/carbon/human/target)
+	if(!(target in spawned_mobs))
+		return
+	
+	// Create mind or take over
+	if(!target.mind)
+		var/datum/mind/new_mind = new(ghost.key)
+		new_mind.current = target
+		target.mind = new_mind
+	
+	// Keep track of the original body for potential re-entry
+	var/mob/living/original_body = ghost.can_reenter_corpse?.resolve()
+	
+	target.take_over(ghost)
+	spawned_mobs -= target
+	members += target.mind
+	
+	// Inform player
+	to_chat(ghost, span_boldnotice("You have claimed an ERT body! If you die or return to the lobby (via cryo or ghosting), you may be able to re-enter your original body ([original_body?.name]) if it remains valid."))
+
+	// Store reference back so they can re-enter their previous form if needed
+	if(original_body)
+		ghost.can_reenter_corpse = WEAKREF(original_body)
+	
+	// Apply roles based on team
+	assign_ert_role(target)
+	apply_purchase_faction(target)
+
+	if(was_purchased && purchasing_faction)
+		to_chat(target, span_boldnotice("Contracting Faction: [purchasing_faction]"))
+	if(dispatch_message)
+		to_chat(target, span_notice("Dispatch Order: [dispatch_message]"))
+
+

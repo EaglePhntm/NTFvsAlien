@@ -8,7 +8,14 @@
 		return FALSE
 
 	initialize_funds()
-	add_requisitions_budget(faction, amount, "Requisitions income", "ASRS")
+	var/tax_rate = GLOB.faction_sales_tax[faction] || 0.20
+	var/tax = round(amount * tax_rate, 0.01)
+	var/net_amount = round(amount - tax, 0.01)
+	add_requisitions_budget(faction, net_amount, "Requisitions income (after [tax_rate * 100]% export sales tax)", "ASRS")
+	if(tax > 0)
+		var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
+		if(command_fund)
+			deposit_to_account(command_fund, tax, "Export Sales Tax", "Tax from ASRS export sales", "ASRS TAX")
 	SS.supply_points[faction] = round(get_requisitions_budget(faction), 0.01)
 	return TRUE
 
