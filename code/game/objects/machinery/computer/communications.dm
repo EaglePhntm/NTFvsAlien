@@ -138,6 +138,8 @@
 	var/mob/user = ui?.user || usr
 	if(!user || !can_interact(user))
 		return FALSE
+	if(!authenticated && action != "login") // The window hides the rest, but a client can still send it.
+		return FALSE
 
 	switch(action)
 		if("main")
