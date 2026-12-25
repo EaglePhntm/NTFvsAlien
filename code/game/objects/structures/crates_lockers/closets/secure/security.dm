@@ -159,6 +159,10 @@
 	new /obj/item/storage/backpack/security(src)
 	new /obj/item/storage/belt/security(src)
 	new /obj/item/clothing/shoes/jackboots(src)
+	new /obj/item/weapon/gun/energy/taser(src)
+	new /obj/item/wanted_tablet(src)
+	new /obj/item/storage/box/forensics(src)
+	new /obj/item/evidence_board(src)
 
 
 /obj/structure/closet/secure_closet/security

@@ -26,6 +26,12 @@ cp -r strings/* $1/strings/
 cp -r tgui/public/* $1/tgui/public/
 cp -r tgui/packages/tgfont/static/* $1/tgui/packages/tgfont/static
 
+# The game serves these instead of the ones in tgui/public if the module is there
+if [ -d "modular_ntf_nsfw/tgui/public" ]; then
+  mkdir -p $1/modular_ntf_nsfw/tgui/public
+  cp -r modular_ntf_nsfw/tgui/public/* $1/modular_ntf_nsfw/tgui/public/
+fi
+
 #remove .dm files from _maps
 
 #this regrettably doesn't work with windows find

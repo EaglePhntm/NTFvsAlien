@@ -35,7 +35,7 @@
 /obj/item/tape/police
 	name = "police tape"
 	desc = "A length of police tape.  Do not cross."
-	req_access = list(ACCESS_MARINE_BRIG)
+	req_one_access = list(ACCESS_MARINE_BRIG, ACCESS_ICC_SECURITY)
 	icon_base = "police"
 
 /obj/item/tool/taperoll/engineering
