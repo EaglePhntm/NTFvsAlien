@@ -142,10 +142,11 @@
 /// Blood remembers who it came from
 /mob/living/carbon/human/get_blood_data()
 	. = ..()
-	if(!. || !mind && !get_ghost(TRUE)?.mind)
+	var/mob/dead/observer/ghost = get_ghost(TRUE)
+	if(!. || !mind && !ghost?.mind)
 		return
 	var/datum/pod_donor/donor = new
-	donor.mind = mind || get_ghost(TRUE).mind
+	donor.mind = mind || ghost.mind
 	donor.real_name = real_name
 	donor.gender = gender
 	donor.age = age

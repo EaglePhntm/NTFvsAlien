@@ -111,7 +111,7 @@
 	))
 
 /datum/storage/belt/security
-	storage_slots = 7
+	storage_slots = 9 //ntf edit from 7
 	max_w_class = WEIGHT_CLASS_NORMAL
 	max_storage_space = 21
 
