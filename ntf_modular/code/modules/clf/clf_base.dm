@@ -78,6 +78,7 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 	name = "back-door trader"
 	desc = "A freight locker with a card reader wired to it."
 	wrenchable = FALSE
+	isshared = TRUE
 	products = list(
 		"Weapons" = list(
 			/obj/item/weapon/gun/pistol/holdout = 4,

@@ -140,6 +140,11 @@
 		return
 	if(holder.put_in_hands(thing))
 		return
+	// Some jobs start with both hands full. Their tool can lie on the floor, this can't.
+	var/obj/item/put_down = holder.get_inactive_held_item()
+	if(holder.dropItemToGround(put_down) && holder.put_in_hands(thing))
+		to_chat(holder, span_notice("You put down \the [put_down] to hold \the [thing]."))
+		return
 	thing.forceMove(get_turf(holder))
 	to_chat(holder, span_notice("\The [thing] is at your feet."))
 

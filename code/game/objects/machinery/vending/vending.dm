@@ -454,7 +454,7 @@
 			if(!CH.suspended)
 				if(CH.security_level != 0) //If card requires pin authentication (ie seclevel 1 or 2)
 					var/datum/vending_product/wanted = currently_vending
-					var/attempt_pin = tgui_input_number(usr, "Enter pin code", "Vendor transaction")
+					var/attempt_pin = tgui_input_number(usr, "Enter pin code", "Vendor transaction", max_value = 999999)
 					if(QDELETED(src) || currently_vending != wanted || !can_interact(usr)) // Anything can happen while they type.
 						return
 					var/datum/money_account/D = attempt_account_access(C.associated_account_number, attempt_pin, 2)

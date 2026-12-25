@@ -51,7 +51,7 @@
 	w_class = WEIGHT_CLASS_SMALL
 	/// The stash it called in.
 	var/obj/machinery/vending/black_market/gun_stash/stash
-	/// How much was left of each thing when the stash was packed up.
+	/// How much was left of each thing in the last stash.
 	var/list/leftover_stock
 
 /obj/item/stash_radio/Destroy()
@@ -115,7 +115,6 @@
 	use_power = NO_POWER_USE
 	hacking_safety = TRUE
 	shut_up = TRUE
-	isshared = TRUE
 
 /// It has its own battery.
 /obj/machinery/vending/black_market/powered(chan)
@@ -214,8 +213,12 @@
 		/obj/item/ammo_magazine/rifle/m41a = 150,
 	)
 
+/// However it goes, the next one comes with what was left in it.
 /obj/machinery/vending/black_market/gun_stash/Destroy()
 	if(remote)
+		remote.leftover_stock = list()
+		for(var/datum/vending_product/product AS in product_records)
+			remote.leftover_stock[product.product_path] = product.amount
 		remote.stash = null
 		remote = null
 	return ..()
@@ -229,13 +232,10 @@
 		var/obj/item/weapon/gun/gun = .
 		gun.AddComponent(/datum/component/smuggled_gun, user?.mind)
 
-/// Takes the crate away. It comes back with what was left in it.
+/// Takes the crate away.
 /obj/machinery/vending/black_market/gun_stash/proc/pack_up()
 	playsound(src, 'sound/effects/thud.ogg', 30, TRUE)
 	visible_message(span_notice("[src] is hauled off."))
-	remote?.leftover_stock = list()
-	for(var/datum/vending_product/product AS in product_records)
-		remote?.leftover_stock[product.product_path] = product.amount
 	qdel(src)
 
 /// A gun with no papers. Tells the smuggler who ends up with it.
