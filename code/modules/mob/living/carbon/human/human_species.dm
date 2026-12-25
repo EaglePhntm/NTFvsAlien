@@ -29,7 +29,7 @@
 	race = "Early Synthetic"
 
 /mob/living/carbon/human/species/moth
-	race = "Mothellian"
+	race = "Moth"
 
 /mob/living/carbon/human/species/akula
 	race = "Akula"
