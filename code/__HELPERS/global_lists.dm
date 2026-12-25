@@ -79,6 +79,8 @@ GLOBAL_LIST_INIT(poster_designs, subtypesof(/datum/poster))
 
 	for(var/path in subtypesof(/datum/chemical_reaction))
 		var/datum/chemical_reaction/D = new path()
+		if(D.required_other) // never happens on its own, whatever needs it (soup pots) looks it up itself
+			continue
 		var/list/reaction_ids = list()
 
 		if(length(D.required_reagents))

@@ -63,7 +63,7 @@
 
 	var/mob/living/carbon/carbon_mob = M
 	var/datum/reagent/consumable/nutriment/nutriment = reagents.get_reagent(/datum/reagent/consumable/nutriment)
-	var/bite_nutrition = nutriment.get_nutrition_gain((reagents.total_volume < bitesize) ? nutriment.volume : nutriment.volume / reagents.total_volume * bitesize)
+	var/bite_nutrition = nutriment ? nutriment.get_nutrition_gain((reagents.total_volume < bitesize) ? nutriment.volume : nutriment.volume / reagents.total_volume * bitesize) : 0
 	nutriment = carbon_mob.reagents.get_reagent(/datum/reagent/consumable/nutriment)
 	var/fullness = carbon_mob.nutrition + nutriment?.get_nutrition_gain() + bite_nutrition //adds our next bite to our total nutrition in body and stomach
 
@@ -188,6 +188,10 @@
 		balloon_alert(user, "Need a table or tray to slice!")
 		return
 
+	if(slices_num < 1) // Such as a pizza that isn't baked yet
+		balloon_alert(user, "can't be sliced!")
+		return
+
 	balloon_alert_to_viewers("[user] slices [src].")
 
 	var/reagents_per_slice = reagents.total_volume / slices_num
@@ -195,6 +199,7 @@
 	for(var/i in 1 to slices_num)
 		var/obj/slice = new slice_path(loc)
 		reagents.trans_to(slice,reagents_per_slice)
+		pass_on_care(slice)
 
 	qdel(src)
 	return TRUE

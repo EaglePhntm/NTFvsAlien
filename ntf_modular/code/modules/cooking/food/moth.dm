@@ -1,0 +1,971 @@
+// Ported from tgstation (https://github.com/tgstation/tgstation), commit c945d4c9f27.
+// Generated from: moth.dm
+
+/obj/item/food/herby_cheese
+	name = "herby cheese"
+	desc = "As a staple of mothic cuisine, cheese is often augmented with various flavours to keep variety in their diet."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "herby_cheese"
+	trash = /obj/item/reagent_containers/cup/bowl
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 6)
+	tastes = list("cheese" = 1, "herbs" = 1)
+	foodtypes = DAIRY | VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/grilled_cheese
+	name = "grilled cheese"
+	desc = "A cheese sandwich that was actually grilled, as prescribed by Lord Alton."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "grilled_cheese"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 8, /datum/reagent/carbon = 1)
+	tastes = list("cheese" = 1, "char" = 1)
+	foodtypes = DAIRY
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/mothic_salad
+	name = "mothic salad"
+	desc = "A basic salad of cabbage, red onion and tomato. Can serve as a perfect base for a million different salads."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "mothic_salad"
+	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 6)
+	tastes = list("salad" = 1)
+	foodtypes = VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/toasted_seeds
+	name = "toasted seeds"
+	desc = "While they're far from filling, toasted seeds are a popular snack amongst the moths."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "toasted_seeds"
+	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 5)
+	tastes = list("seeds" = 1)
+	foodtypes = GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/engine_fodder
+	name = "engine fodder"
+	desc = "Seeds, nuts, chocolate, popcorn, and potato chips. A common snack for engineers on the mothic fleet."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "engine_fodder"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment/vitamin = 6,
+		/datum/reagent/consumable/sugar = 4,
+		/datum/reagent/consumable/nutriment = 4,
+		/datum/reagent/consumable/sodiumchloride = 2,
+	)
+	tastes = list(
+		"seeds" = 1,
+		"nuts" = 1,
+		"chocolate" = 1,
+		"salt" = 1,
+		"popcorn" = 1,
+		"potato" = 1,
+	)
+	foodtypes = JUNKFOOD|GRAIN|FRIED|NUTS|VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/mothic_pizza_dough
+	name = "mothic pizza dough"
+	desc = "A strong, glutenous dough, made with cornmeal and flour, designed to hold up to cheese and sauce."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "mothic_pizza_dough"
+	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 6)
+	tastes = list("raw flour" = 1)
+	foodtypes = GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/squeaking_stir_fry
+	name = "skeklitmischtpoppl" //skeklit = squeaking, mischt = stir, poppl = fry
+	desc = "A mothic classic made with cheese curds and tofu (amongst other things)."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "squeaking_stir_fry"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 8, /datum/reagent/consumable/nutriment/vitamin = 6)
+	tastes = list(
+		"cheese" = 1,
+		"tofu" = 1,
+		"veggies" = 1,
+	)
+	foodtypes = DAIRY|VEGETABLES|GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/sweet_chili_cabbage_wrap
+	name = "sweet chili cabbage wrap"
+	desc = "Grilled cheese and salad in a cabbage wrap, topped with delicious sweet chili sauce."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "sweet_chili_cabbage_wrap"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 8,
+		/datum/reagent/consumable/nutriment/vitamin = 8,
+		/datum/reagent/consumable/capsaicin = 1,
+	)
+	tastes = list(
+		"cheese" = 1,
+		"salad" = 1,
+		"sweet chili" = 1,
+	)
+	foodtypes = DAIRY | VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/loaded_curds
+	name = "ozlsettitæloskekllön ede pommes" //ozlsettit = overflowing (ozl = over, sett = flow, it = ing), ælo = cheese, skekllön = curds (skeklit = squeaking, llön = pieces/bits), ede = and, pommes = fries (hey, France!)
+	desc = "What's better than cheese curds? Deep fried cheese curds!"
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "loaded_curds"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 4,
+		/datum/reagent/consumable/nutriment/protein = 10,
+		/datum/reagent/consumable/nutriment/vitamin = 4,
+		/datum/reagent/consumable/capsaicin = 1,
+	)
+	tastes = list(
+		"cheese" = 1,
+		"oil" = 1,
+		"chili" = 1,
+		"fries" = 1,
+	)
+	foodtypes = VEGETABLES|DAIRY|FRIED
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/baked_cheese_platter
+	name = "stanntkraktælo" //stannt = oven, krakt = baked, ælo = cheese
+	desc = "A baked cheese wheel: a mothic favourite for sharing."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "baked_cheese_platter"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 12,
+		/datum/reagent/consumable/nutriment/vitamin = 6,
+		/datum/reagent/consumable/nutriment = 8,
+	)
+	tastes = list("cheese" = 1, "bread" = 1)
+	foodtypes = DAIRY | GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/raw_green_lasagne
+	name = "raw green lasagne al forno"
+	desc = "A fine lasagne made with pesto and a herby white sauce, ready to bake. Good for multiple servings."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_green_lasagne"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 6, /datum/reagent/consumable/nutriment/vitamin = 10)
+	tastes = list(
+		"cheese" = 1,
+		"pesto" = 1,
+		"pasta" = 1,
+	)
+	foodtypes = VEGETABLES|GRAIN|DAIRY|NUTS|RAW
+	w_class = WEIGHT_CLASS_NORMAL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_green_lasagne/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/green_lasagne, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/green_lasagne
+	name = "green lasagne al forno"
+	desc = "A fine lasagne made with pesto and a herby white sauce. Good for multiple servings."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "green_lasagne"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 24, /datum/reagent/consumable/nutriment/vitamin = 18)
+	tastes = list(
+		"cheese" = 1,
+		"pesto" = 1,
+		"pasta" = 1,
+	)
+	foodtypes = VEGETABLES|GRAIN|DAIRY|NUTS
+	w_class = WEIGHT_CLASS_NORMAL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/green_lasagne/make_processable()
+	add_processing(TOOL_KNIFE, /obj/item/food/green_lasagne_slice, 6, 3 SECONDS, table_required = TRUE,  action_verb = "Slice")
+
+/obj/item/food/green_lasagne_slice
+	name = "green lasagne al forno slice"
+	desc = "A slice of herby, pesto-y lasagne."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "green_lasagne_slice"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 4, /datum/reagent/consumable/nutriment/vitamin = 3)
+	tastes = list(
+		"cheese" = 1,
+		"pesto" = 1,
+		"pasta" = 1,
+	)
+	foodtypes = VEGETABLES|GRAIN|DAIRY|NUTS
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_baked_rice
+	name = "big rice pan"
+	desc = "A big pan of layered potatoes topped with rice and vegetable stock, ready to be baked into a delicious sharing meal."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_baked_rice"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 4, /datum/reagent/consumable/nutriment/vitamin = 10)
+	tastes = list(
+		"rice" = 1,
+		"potato" = 1,
+		"veggies" = 1,
+	)
+	foodtypes = VEGETABLES | GRAIN | RAW
+	w_class = WEIGHT_CLASS_NORMAL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_baked_rice/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/big_baked_rice, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/big_baked_rice
+	name = "big baked rice"
+	desc = "A mothic favourite, baked rice can be filled with a variety of vegetable fillings to make a delicious meal to share."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "big_baked_rice"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 18, /datum/reagent/consumable/nutriment/vitamin = 42)
+	tastes = list(
+		"rice" = 1,
+		"potato" = 1,
+		"veggies" = 1,
+	)
+	foodtypes = VEGETABLES | GRAIN
+	w_class = WEIGHT_CLASS_NORMAL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/big_baked_rice/make_processable()
+	add_processing(TOOL_KNIFE, /obj/item/food/lil_baked_rice, 6, 3 SECONDS, table_required = TRUE, action_verb = "Cut")
+
+/obj/item/food/lil_baked_rice
+	name = "lil baked rice"
+	desc = "A single portion of baked rice, perfect as a side dish, or even as a full meal."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "lil_baked_rice"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 3, /datum/reagent/consumable/nutriment/vitamin = 7)
+	tastes = list(
+		"rice" = 1,
+		"potato" = 1,
+		"veggies" = 1,
+	)
+	foodtypes = VEGETABLES | GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/oven_baked_corn
+	name = "oven-baked corn"
+	desc = "A cob of corn, baked in the roasting heat of an oven until it blisters and blackens."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "oven_baked_corn"
+	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 6, /datum/reagent/carbon = 1)
+	tastes = list("corn" = 1, "char" = 1)
+	foodtypes = VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_1
+
+/obj/item/food/buttered_baked_corn
+	name = "buttered baked corn"
+	desc = "What's better than baked corn? Baked corn with butter!"
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "buttered_baked_corn"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 4,
+		/datum/reagent/consumable/nutriment/vitamin = 6,
+		/datum/reagent/carbon = 1,
+	)
+	tastes = list("corn" = 1, "char" = 1)
+	foodtypes = VEGETABLES | DAIRY
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/fiesta_corn_skillet
+	name = "fiesta corn skillet"
+	desc = "Sweet, spicy, saucy, and all kinds of corny."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "fiesta_corn_skillet"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/nutriment/vitamin = 10,
+		/datum/reagent/carbon = 1,
+	)
+	tastes = list(
+		"corn" = 1,
+		"chili" = 1,
+		"char" = 1,
+	)
+	foodtypes = VEGETABLES|JUNKFOOD|DAIRY|FRIED
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/raw_ratatouille
+	name = "raw ratatouille" //rawtatouille?
+	desc = "Sliced vegetables with a roasted pepper sauce. Delicious, for a peasant food."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_ratatouille"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 4,
+		/datum/reagent/consumable/nutriment/vitamin = 8,
+		/datum/reagent/carbon = 1,
+	)
+	tastes = list("veggies" = 1, "roasted peppers" = 1)
+	foodtypes = VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/raw_ratatouille/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/ratatouille, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/ratatouille
+	name = "ratatouille"
+	desc = "The perfect dish to save your restaurant from a vindictive food critic. Bonus points if you've got a rat in your hat."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "ratatouille"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 10,
+		/datum/reagent/carbon = 1,
+	)
+	tastes = list(
+		"veggies" = 1,
+		"roasted peppers" = 1,
+		"char" = 1,
+	)
+	foodtypes = VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/mozzarella_sticks
+	name = "mozzarella sticks"
+	desc = "Little sticks of mozzarella, breaded and fried."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "mozzarella_sticks"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/protein = 6)
+	tastes = list(
+		"creamy cheese" = 1,
+		"breading" = 1,
+		"oil" = 1,
+	)
+	foodtypes = GRAIN|DAIRY|FRIED
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/raw_stuffed_peppers
+	name = "raw voltölpaprik" //voltöl = stuffed (vol = full, töl = push), paprik (from German paprika) = bell pepper
+	desc = "A pepper with the top removed and a herby cheese and onion mix stuffed inside. Probably shouldn't be eaten raw."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_stuffed_pepper"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/protein = 6)
+	tastes = list(
+		"creamy cheese" = 1,
+		"herbs" = 1,
+		"onion" = 1,
+		"bell pepper" = 1,
+	)
+	foodtypes = DAIRY | VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/raw_stuffed_peppers/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/stuffed_peppers, rand(10 SECONDS, 20 SECONDS), TRUE, TRUE)
+
+/obj/item/food/stuffed_peppers
+	name = "voltölpaprik"
+	desc = "A soft yet still crisp bell pepper, with a wonderful melty cheesy interior."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "stuffed_pepper"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/protein = 8)
+	tastes = list(
+		"creamy cheese" = 1,
+		"herbs" = 1,
+		"onion" = 1,
+		"bell pepper" = 1,
+	)
+	foodtypes = DAIRY | VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/fueljacks_lunch
+	name = "\improper Fueljack's lunch"
+	desc = "A dish made from fried vegetables, popular amongst fueljacks- the brave moths who operate the fuel skimmers to keep the fleet running."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "fueljacks_lunch"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 8, /datum/reagent/consumable/nutriment/protein = 8)
+	tastes = list(
+		"cabbage" = 1,
+		"potato" = 1,
+		"onion" = 1,
+		"chili" = 1,
+		"cheese" = 1,
+	)
+	foodtypes = DAIRY | VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/mac_balls
+	name = "macheronirölen"
+	desc = "Fried balls of macaroni cheese dipped in corn batter, served with tomato sauce."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "mac_balls"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/protein = 10)
+	tastes = list(
+		"pasta" = 1,
+		"cornbread" = 1,
+		"cheese" = 1,
+	)
+	foodtypes = DAIRY | VEGETABLES | FRIED | GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/sustenance_bar
+	name = "surplus fleet PSB"
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "sustenance_bar"
+	trash = /obj/item/trash/candy
+	list_reagents = list(/datum/reagent/consumable/nutriment = 20)
+	tastes = list("herbs" = 1)
+	foodtypes = VEGETABLES | GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/food/sustenance_bar/neapolitan
+	name = "surplus fleet PSB- neapolitan flavour"
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage."
+	tastes = list(
+		"strawberry" = 1,
+		"vanilla" = 1,
+		"chocolate" = 1,
+	)
+
+/obj/item/food/sustenance_bar/cheese
+	name = "surplus fleet PSB- three-cheese flavour"
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage."
+	tastes = list(
+		"parmesan" = 1,
+		"mozzarella" = 1,
+		"cheddar" = 1,
+	)
+
+/obj/item/food/sustenance_bar/mint
+	name = "surplus fleet PSB- mint choc chip flavour"
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage."
+	tastes = list(
+		"peppermint" = 1,
+		"potato chips(?)" = 1,
+		"dark chocolate" = 1,
+	)
+
+/obj/item/food/sustenance_bar/wonka
+	name = "surplus fleet PSB- three course dinner"
+	desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is split into three flavours, making up a typical meal- tomato soup, roast pumpkin, and blueberry pie." //Thankfully not made by Willy Wonka
+	tastes = list(
+		"tomato soup" = 1,
+		"roast pumpkin" = 1,
+		"blueberry pie" = 1,
+	)
+
+/obj/item/food/bowled/fried_eggplant_polenta
+	name = "fried eggplant and polenta"
+	desc = "Polenta loaded with cheese, served with a few discs of fried eggplant and some tomato sauce. Lække!"
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "fried_eggplant_polenta"
+	trash = /obj/item/reagent_containers/cup/bowl
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 12,
+		/datum/reagent/consumable/nutriment/vitamin = 6,
+		/datum/reagent/consumable/nutriment = 10,
+	)
+	tastes = list(
+		"cornmeal" = 1,
+		"cheese" = 1,
+		"eggplant" = 1,
+		"tomato sauce" = 1,
+	)
+	foodtypes = VEGETABLES|GRAIN|DAIRY
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/caprese_salad
+	name = "caprese salad"
+	desc = "While it's far from an original creation of the moths, caprese salad has become a favourite aboard the Fleet due to how simple it is to prepare yet how tasty it is. To the moths it's known as zaileskenknusksolt: two tone salad, in GalCom." //zail = two, esken = colour/tone, knuskolt = salad
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "caprese_salad"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 6, /datum/reagent/consumable/nutriment/vitamin = 8)
+	tastes = list(
+		"mozzarella" = 1,
+		"tomato" = 1,
+		"balsamic" = 1,
+	)
+	foodtypes = DAIRY | VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/salad/fleet_salad
+	name = "lörtonknusksolt" //lörton = fleet, knusksolt = salad (knusk = crisp, solt = bowl)
+	desc = "Lörtonknusksolt, or Fleet Salad in GalCom, is commonly seen at the snack bars and canteens aboard the Fleet."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "fleet_salad"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 10, /datum/reagent/consumable/nutriment/vitamin = 12)
+	tastes = list(
+		"cheese" = 1,
+		"salad" = 1,
+		"bread" = 1,
+	)
+	foodtypes = DAIRY | VEGETABLES | GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/salad/cotton_salad
+	name = "flöfrölenknusksolt"
+	desc = "A salad with added cotton and a basic dressing. Presumably either moths are around, or the South's risen again."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "cotton_salad"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 8, /datum/reagent/consumable/nutriment/vitamin = 14)
+	tastes = list(
+		"cheese" = 1,
+		"salad" = 1,
+		"bread" = 1,
+	)
+	foodtypes = VEGETABLES | CLOTH
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/salad/moth_kachumbari
+	name = "\improper Kæniatknusksolt" //Kæniat = Kenyan, knusksolt = salad
+	desc = "A salad from Kenya that the moths have made their own."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "moth_kachumbari"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 18)
+	tastes = list(
+		"onion" = 1,
+		"tomato" = 1,
+		"corn" = 1,
+		"chili" = 1,
+		"cilantro" = 1,
+	)
+	foodtypes = VEGETABLES
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_3
+
+/obj/item/food/raw_mothic_margherita
+	name = "raw mothic margherita pizza"
+	desc = "Mothic pizza, made with fresh ingredients and a glutenous dough."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_margherita_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 15,
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 3,
+	)
+	tastes = list(
+		"dough" = 1,
+		"tomato" = 1,
+		"cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY | RAW
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_margherita/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/pizza/mothic_margherita, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/pizza/mothic_margherita
+	name = "mothic margherita pizza"
+	desc = "A key characteristic of mothic pizza is that it's sold by weight- single slices are available for discretionary credits, while a meal ticket can buy a whole pie."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "margherita_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 25,
+		/datum/reagent/consumable/nutriment/protein = 8,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+	)
+	tastes = list(
+		"crust" = 1,
+		"tomato" = 1,
+		"cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY
+	slice_type = /obj/item/food/pizzaslice/mothic_margherita
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/pizzaslice/mothic_margherita
+	name = "mothic margherita slice"
+	desc = "A slice of mothic margherita pizza, the most humble of pizzas."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "margherita_slice"
+	tastes = list(
+		"crust" = 1,
+		"tomato" = 1,
+		"cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_firecracker
+	name = "raw mothic firecracker pizza"
+	desc = "A favourite amongst the more adventurous moths, firecracker pizza is HOT HOT HOT!"
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_firecracker_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 15,
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/bbqsauce = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 3,
+		/datum/reagent/consumable/capsaicin = 10,
+	)
+	tastes = list(
+		"dough" = 1,
+		"chili" = 1,
+		"corn" = 1,
+		"cheese" = 1,
+		"bbq sauce" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY | RAW
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_firecracker/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/pizza/mothic_firecracker, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/pizza/mothic_firecracker
+	name = "mothic firecracker pizza"
+	desc = "They're not kidding when they call this a hot pizza pie."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "firecracker_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 25,
+		/datum/reagent/consumable/nutriment/protein = 8,
+		/datum/reagent/consumable/bbqsauce = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+		/datum/reagent/consumable/capsaicin = 10,
+	)
+	tastes = list(
+		"crust" = 1,
+		"chili" = 1,
+		"corn" = 1,
+		"cheese" = 1,
+		"bbq sauce" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY
+	slice_type = /obj/item/food/pizzaslice/mothic_firecracker
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/pizzaslice/mothic_firecracker
+	name = "mothic firecracker slice"
+	desc = "A spicy slice of something quite nice."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "firecracker_slice"
+	tastes = list(
+		"crust" = 1,
+		"chili" = 1,
+		"corn" = 1,
+		"cheese" = 1,
+		"bbq sauce" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_five_cheese
+	name = "raw mothic five-cheese pizza"
+	desc = "For centuries, scholars have asked: how much cheese is too much cheese?"
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_five_cheese_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 15,
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 3,
+	)
+	tastes = list(
+		"dough" = 1,
+		"cheese" = 1,
+		"more cheese" = 1,
+		"excessive amounts of cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY | RAW
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_five_cheese/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/pizza/mothic_five_cheese, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/pizza/mothic_five_cheese
+	name = "mothic five-cheese pizza"
+	desc = "A favourite amongst mice, rats, and English inventors."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "five_cheese_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 25,
+		/datum/reagent/consumable/nutriment/protein = 8,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+	)
+	tastes = list(
+		"crust" = 1,
+		"cheese" = 1,
+		"more cheese" = 1,
+		"excessive amounts of cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY
+	slice_type = /obj/item/food/pizzaslice/mothic_five_cheese
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/pizzaslice/mothic_five_cheese
+	name = "mothic five-cheese slice"
+	desc = "It's the cheesiest slice in the galaxy!"
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "five_cheese_slice"
+	tastes = list(
+		"crust" = 1,
+		"cheese" = 1,
+		"more cheese" = 1,
+		"excessive amounts of cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_white_pie
+	name = "raw mothic white-pie pizza"
+	desc = "A pizza made for the tomato haters."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_white_pie_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 15,
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 3,
+	)
+	tastes = list(
+		"dough" = 1,
+		"cheese" = 1,
+		"herbs" = 1,
+		"garlic" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY | RAW
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_white_pie/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/pizza/mothic_white_pie, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/pizza/mothic_white_pie
+	name = "mothic white-pie pizza"
+	desc = "You say to-may-to, I say to-mah-to, and we put neither on this pizza."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "white_pie_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 25,
+		/datum/reagent/consumable/nutriment/protein = 8,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+	)
+	tastes = list(
+		"crust" = 1,
+		"cheese" = 1,
+		"herbs" = 1,
+		"garlic" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY
+	slice_type = /obj/item/food/pizzaslice/mothic_white_pie
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/pizzaslice/mothic_white_pie
+	name = "mothic white-pie slice"
+	desc = "Cheesy, garlicky, herby, delicious!"
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "white_pie_slice"
+	tastes = list(
+		"crust" = 1,
+		"cheese" = 1,
+		"more cheese" = 1,
+		"excessive amounts of cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_pesto
+	name = "raw mothic pesto pizza"
+	desc = "Pesto is a popular pizza topping for moths, quite possibly because it exemplifies their favourite flavours: cheese, herbs, and veggies."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_pesto_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 15,
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 3,
+	)
+	tastes = list(
+		"dough" = 1,
+		"pesto" = 1,
+		"cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY | NUTS | RAW
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_pesto/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/pizza/mothic_pesto, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/pizza/mothic_pesto
+	name = "mothic pesto pizza"
+	desc = "Green as the grass in the garden. Not that there's many of those on mothic ships."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "pesto_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 25,
+		/datum/reagent/consumable/nutriment/protein = 8,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+	)
+	tastes = list(
+		"crust" = 1,
+		"pesto" = 1,
+		"cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY | NUTS
+	slice_type = /obj/item/food/pizzaslice/mothic_pesto
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/pizzaslice/mothic_pesto
+	name = "mothic pesto slice"
+	desc = "A slice of presto pesto pizza."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "pesto_slice"
+	tastes = list(
+		"crust" = 1,
+		"pesto" = 1,
+		"cheese" = 1,
+	)
+	foodtypes = GRAIN | VEGETABLES | DAIRY | NUTS
+	crafting_complexity = FOOD_COMPLEXITY_5
+
+/obj/item/food/raw_mothic_garlic
+	name = "raw mothic garlic pizzabread"
+	desc = "Ahh, garlic. A universally loved ingredient, except possibly by vampires."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "raw_garlic_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 15,
+		/datum/reagent/consumable/nutriment/protein = 5,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 3,
+	)
+	tastes = list(
+		"dough" = 1,
+		"garlic" = 1,
+		"butter" = 1,
+	)
+	foodtypes = GRAIN|VEGETABLES|RAW|DAIRY
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/raw_mothic_garlic/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/pizza/mothic_garlic, rand(15 SECONDS, 25 SECONDS), TRUE, TRUE)
+
+/obj/item/food/pizza/mothic_garlic
+	name = "mothic garlic pizzabread"
+	desc = "The best food in the galaxy, hands down."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "garlic_pizza"
+	list_reagents = list(
+		/datum/reagent/consumable/nutriment = 25,
+		/datum/reagent/consumable/nutriment/protein = 8,
+		/datum/reagent/consumable/tomatojuice = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+	)
+	tastes = list(
+		"crust" = 1,
+		"garlic" = 1,
+		"butter" = 1,
+	)
+	foodtypes = GRAIN|VEGETABLES|DAIRY
+	slice_type = /obj/item/food/pizzaslice/mothic_garlic
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/pizzaslice/mothic_garlic
+	name = "mothic garlic pizzabread slice"
+	desc = "The best combination of oily, garlicky, and crusty known to mothkind."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "garlic_slice"
+	tastes = list(
+		"dough" = 1,
+		"garlic" = 1,
+		"butter" = 1,
+	)
+	foodtypes = GRAIN|VEGETABLES|DAIRY
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/bread/corn
+	name = "cornbread"
+	desc = "Some good down-home country-style, rootin'-tootin', revolver-shootin', dad-gum yeehaw cornbread."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "cornbread"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 18)
+	tastes = list("cornbread" = 10)
+	foodtypes = GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	slice_type = /obj/item/reagent_containers/food/snacks/sandwiches/corn
+	slice_yield = 6
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/moth_cheese_cakes
+	name = "\improper ælorölen" //ælo = cheese, rölen = balls
+	desc = "Ælorölen (cheese balls) are a traditional mothic dessert, made of soft cheese, powdered sugar and flour, rolled into balls, battered and then deep fried."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "moth_cheese_cakes"
+	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 8, /datum/reagent/consumable/sugar = 12)
+	tastes = list(
+		"cheesecake" = 1,
+		"chocolate" = 1,
+		"honey" = 1,
+	)
+	foodtypes = SUGAR | FRIED | DAIRY | GRAIN
+	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_4
+
+/obj/item/food/cake/mothmallow
+	name = "mothmallow tray"
+	desc = "A light and fluffy vegan marshmallow flavoured with vanilla and rum and topped with soft chocolate. These are known to the moths as höllflöfstarkken: cloud squares." //höllflöf = cloud (höll = wind, flöf = cotton), starkken = squares
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "mothmallow_tray"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 20, /datum/reagent/consumable/sugar = 20)
+	tastes = list(
+		"vanilla" = 1,
+		"clouds" = 1,
+		"chocolate" = 1,
+	)
+	foodtypes = VEGETABLES | SUGAR
+	slice_type = /obj/item/food/cakeslice/mothmallow
+	slice_yield = 6
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/cakeslice/mothmallow
+	name = "mothmallow"
+	desc = "Fluffy little clouds of joy- in a strangely moth-like colour."
+	icon = 'ntf_modular/icons/obj/food/moth.dmi'
+	icon_state = "mothmallow_slice"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/sugar = 4)
+	tastes = list(
+		"vanilla" = 1,
+		"clouds" = 1,
+		"chocolate" = 1,
+	)
+	foodtypes = VEGETABLES | SUGAR
+	crafting_complexity = FOOD_COMPLEXITY_2
+
+/obj/item/food/bubblegum/wake_up
+	name = "wake-up gum"
+	desc = "A rubbery strip of gum. It's stamped with the emblem of the Mothic Nomad Fleet."
+	list_reagents = list(/datum/reagent/consumable/sugar = 13)
+	tastes = list("herbs" = 1)
+	color = "#567D46"
+
+/obj/item/food/spacers_sidekick
+	icon = 'ntf_modular/icons/obj/food/food.dmi'
+	name = "\improper Spacer's Sidekick mints"
+	desc = "Spacer's Sidekick: Breathe easy with a friend at your side!"
+	icon_state = "spacers_sidekick"
+	trash = /obj/item/trash/candy
+	list_reagents = list(
+		/datum/reagent/consumable/sugar = 1,
+		/datum/reagent/consumable/menthol = 1,
+		/datum/reagent/medicine/dexalin = 1,
+	)
+	tastes = list("strong mint" = 1)
+	foodtypes = JUNKFOOD
+	w_class = WEIGHT_CLASS_SMALL

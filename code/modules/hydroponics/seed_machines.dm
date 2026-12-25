@@ -16,7 +16,7 @@
 /obj/item/disk/botany/attack_self(mob/user as mob)
 	if(length(genes))
 		var/choice = tgui_alert(user, "Are you sure you want to wipe the disk?", "Xenobotany Data", list("No", "Yes"))
-		if(src && user && genes && choice == "Yes")
+		if(choice == "Yes" && !QDELETED(src) && loc == user && !user.incapacitated())
 			to_chat(user, "You wipe the disk data.")
 			name = initial(name)
 			desc = initial(name)
@@ -109,7 +109,7 @@
 		if(length(B.genes) && !disk_needs_genes)
 			to_chat(user, "That disk already has gene data loaded.")
 			return
-		else if(disk_needs_genes)
+		else if(disk_needs_genes && !length(B.genes))
 			to_chat(user, "That disk does not have any gene data loaded.")
 			return
 
@@ -140,6 +140,7 @@
 			seed.seed.name = "[seed.seed.uid]"
 			GLOB.seed_types[seed.seed.name] = seed.seed
 
+		seed.seed_type = seed.seed.name
 		seed.update_seed()
 		visible_message("[icon2html(src, viewers(src))] [src] beeps and spits out [seed].")
 
@@ -227,8 +228,7 @@
 
 		if(!isnull(GLOB.seed_types[seed.seed.name]))
 			seed.seed = seed.seed.diverge(1)
-			seed.seed_type = seed.seed.name
-			seed.update_seed()
+			seed.update_appearance()
 
 		if(prob(seed.modified))
 			failed_task = 1

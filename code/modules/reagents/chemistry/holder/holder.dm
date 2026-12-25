@@ -375,6 +375,8 @@
 					continue
 
 				var/datum/chemical_reaction/C = reaction
+				if(C.skip_in_mobs && isliving(cached_my_atom))
+					continue
 				var/list/cached_required_reagents = C.required_reagents
 				var/total_required_reagents = length(cached_required_reagents)
 				var/total_matching_reagents = 0
