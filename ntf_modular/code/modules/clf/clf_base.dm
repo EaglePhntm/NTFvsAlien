@@ -21,7 +21,7 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 	RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_death))
 
 /datum/clf_cell/proc/goals_text()
-	return "Wreck [CLF_MACHINE_GOAL] machines with sabotage charges, and kill [CLF_OFFICIAL_GOAL] of the people in charge: NTC command, militia leaders or the marshals."
+	return "Wreck [CLF_MACHINE_GOAL] machines with sabotage charges, and kill [CLF_OFFICIAL_GOAL] of the people in charge: NTC command, militia leaders or a marshal."
 
 /datum/clf_cell/proc/machine_wrecked()
 	machines_wrecked++

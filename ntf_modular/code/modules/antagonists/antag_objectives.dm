@@ -45,7 +45,7 @@
 /proc/is_colony_authority(mob/living/carbon/human/person)
 	if(!ishuman(person) || !(person.job?.faction in list(FACTION_TERRAGOV, FACTION_ICC)))
 		return FALSE
-	return (person.job.job_flags & JOB_FLAG_ISCOMMAND) || istype(person.job, /datum/job/survivor/marshal)
+	return (person.job.job_flags & JOB_FLAG_ISCOMMAND) || istype(person.job, /datum/job/survivor/marshal) || istype(person.job, /datum/job/icc/security/marshal)
 
 /datum/objective/colony/check_completion()
 	return completed || progress >= target_amount
