@@ -257,7 +257,7 @@
 /// TRUE for an indoor floor with a wall next to it.
 /proc/can_have_wall_fault(turf/candidate)
 	var/area/candidate_area = candidate.loc
-	if(!istype(candidate, /turf/open/floor) || istype(candidate, /turf/open/floor/plating/ground) || candidate_area.outside)
+	if(!istype(candidate, /turf/open/floor) || istype(candidate, /turf/open/floor/plating/ground) || (candidate_area.outside && candidate_area.ceiling == CEILING_NONE))
 		return FALSE
 	return !!adjacent_wall_dir(candidate) && !(locate(/obj/structure/maintenance_fault) in candidate)
 

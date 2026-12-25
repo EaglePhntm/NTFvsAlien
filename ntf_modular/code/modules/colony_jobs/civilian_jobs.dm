@@ -38,10 +38,12 @@
 	var/list/customers = list()
 	var/list/chores = list()
 
-/// TRUE for an indoor floor that nothing is standing on.
+/// TRUE for an indoor floor that nothing is standing on. Some maps only give their rooms a ceiling, and never say that they're indoors.
 /proc/can_have_indoor_job(turf/candidate)
 	var/area/candidate_area = candidate.loc
-	if(!istype(candidate, /turf/open/floor) || istype(candidate, /turf/open/floor/plating/ground) || candidate_area.outside || candidate_area.ceiling >= CEILING_UNDERGROUND)
+	if(!istype(candidate, /turf/open/floor) || istype(candidate, /turf/open/floor/plating/ground) || candidate_area.ceiling >= CEILING_UNDERGROUND)
+		return FALSE
+	if(candidate_area.outside && candidate_area.ceiling == CEILING_NONE)
 		return FALSE
 	return !(locate(/obj/structure) in candidate) && !(locate(/obj/machinery) in candidate) && !(locate(/mob/living) in candidate)
 
