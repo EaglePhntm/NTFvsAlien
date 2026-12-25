@@ -28,13 +28,15 @@
 					var/obj/item/clothing/shoes/S = H.shoes
 					if(S.track_blood && S.blood_overlay)
 						bloodcolor=S.blood_color
+						bloodDNA = S.forensics?.blood
 						S.track_blood--
 				else
 					if(H.track_blood && H.feet_blood_color)
 						bloodcolor=H.feet_blood_color
+						bloodDNA = H.forensics?.blood
 						H.track_blood--
 
-				if (bloodDNA && !locate(/obj/structure) in contents)
+				if (length(bloodDNA) && !(locate(/obj/structure) in contents))
 					src.AddTracks(/obj/effect/decal/cleanable/blood/tracks/footprints,bloodDNA,H.dir,0,bloodcolor) // Coming
 					var/turf/from = get_step(H,REVERSE_DIR(H.dir))
 					if(istype(from) && from)

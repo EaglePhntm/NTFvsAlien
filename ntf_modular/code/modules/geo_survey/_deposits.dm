@@ -359,10 +359,10 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 	var/list/points = get_export_value()
 	if(!islist(points))
 		return FALSE
-	SSpoints.add_supply_points(faction_selling, points[1])
+	var/credited = SSpoints.add_supply_points(faction_selling, points[1], FALSE, TRUE)
 	//SSpoints.add_dropship_points(faction_selling, points[2])
-	GLOB.round_statistics.points_from_mining += points[1]
-	minor_announce("Geological survey disk sold by [faction_selling]. [supply_reward] supply points and [dropship_reward] dropship points were acquired.", title = "Survey Division")
+	GLOB.round_statistics.points_from_mining += credited
+	minor_announce("Geological survey disk sold by [faction_selling]. [credited] supply points and [dropship_reward] dropship points were acquired.", title = "Survey Division")
 	for(var/hivenumber in GLOB.hive_datums)
-		GLOB.hive_datums[hivenumber].xeno_message("The talls of [faction_selling] sold a mining disk for [supply_reward] supply points.", size = 3)
-	return list(new /datum/export_report(points[1], name, faction_selling, points[2]))
+		GLOB.hive_datums[hivenumber].xeno_message("The talls of [faction_selling] sold a mining disk for [credited] supply points.", size = 3)
+	return list(new /datum/export_report(credited, name, faction_selling, points[2]))

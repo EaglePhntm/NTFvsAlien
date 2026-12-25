@@ -110,6 +110,9 @@ export const JobPreferences = (props) => {
     'CM Commander',
     'CM Militia Captain',
     'Colony Department Head',
+    'CMB Marshal',
+    'CMB Investigator',
+    'CMB Deputy',
   ];
   const kzJobs = [
     'KN Standard',
