@@ -88,7 +88,12 @@ try {
     );
   }
   for (const overlay of overlays) {
-    originalOverlays.set(overlay.target, fs.readFileSync(overlay.target));
+    const { atime, mtime } = fs.statSync(overlay.target);
+    originalOverlays.set(overlay.target, {
+      contents: fs.readFileSync(overlay.target),
+      atime,
+      mtime,
+    });
     fs.copyFileSync(overlay.source, overlay.target);
   }
 
@@ -125,6 +130,8 @@ try {
     }
   }
   for (const [targetPath, original] of originalOverlays) {
-    fs.writeFileSync(targetPath, original);
+    fs.writeFileSync(targetPath, original.contents);
+    // Otherwise the sources look newer than the bundles, and the next build starts over.
+    fs.utimesSync(targetPath, original.atime, original.mtime);
   }
 }

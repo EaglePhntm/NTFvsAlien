@@ -255,6 +255,32 @@ export const TguiTarget = new Juke.Target({
   executes: () => yarn('tgui:build'),
 });
 
+const NSFW_TGUI_BUILD = 'modular_ntf_nsfw/tgui/build.cjs';
+const HAS_NSFW_TGUI = fs.existsSync(NSFW_TGUI_BUILD);
+
+/**
+ * With modular_ntf_nsfw in place, the game serves these bundles instead of the
+ * ones in tgui/public, so every changed interface has to end up in them too.
+ */
+export const TguiNsfwTarget = new Juke.Target({
+  // Swaps some of the base sources while it builds, so it can't run next to the normal build.
+  dependsOn: [YarnTarget, TguiTarget],
+  inputs: [
+    'tgui/.yarn/install-target',
+    'tgui/rspack.config.cjs',
+    'tgui/**/package.json',
+    'tgui/packages/**/*.+(js|cjs|ts|tsx|jsx|scss)',
+    'modular_ntf_nsfw/tgui/**/*.+(cjs|ts|tsx)',
+  ],
+  outputs: [
+    'modular_ntf_nsfw/tgui/public/tgui.bundle.css',
+    'modular_ntf_nsfw/tgui/public/tgui.bundle.js',
+    'modular_ntf_nsfw/tgui/public/tgui-panel.bundle.css',
+    'modular_ntf_nsfw/tgui/public/tgui-panel.bundle.js',
+  ],
+  executes: () => Juke.exec(process.execPath, [NSFW_TGUI_BUILD]),
+});
+
 export const TguiEslintTarget = new Juke.Target({
   parameters: [CiParameter],
   dependsOn: [YarnTarget],
@@ -310,7 +336,7 @@ export const LintTarget = new Juke.Target({
 });
 
 export const BuildTarget = new Juke.Target({
-  dependsOn: [TguiTarget, DmTarget],
+  dependsOn: [TguiTarget, HAS_NSFW_TGUI && TguiNsfwTarget, DmTarget],
 });
 
 export const ServerTarget = new Juke.Target({
@@ -377,7 +403,7 @@ const prependDefines = (...defines) => {
 };
 
 export const TgsTarget = new Juke.Target({
-  dependsOn: [TguiTarget],
+  dependsOn: [TguiTarget, HAS_NSFW_TGUI && TguiNsfwTarget],
   executes: async () => {
     Juke.logger.info('Prepending TGS define');
     prependDefines('TGS');
