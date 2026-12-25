@@ -730,9 +730,9 @@
 	w_class = WEIGHT_CLASS_HUGE
 	equip_slot_flags = ITEM_SLOT_BACK
 
-	scatter = 15
+	scatter = 10
 	deployed_scatter_change = -15
-	fire_delay = 0.25 SECONDS
+	fire_delay = 0.3 SECONDS
 
 	default_ammo_type = /obj/item/ammo_magazine/icc_hmg
 
@@ -741,7 +741,7 @@
 	)
 
 	deployment_flags = IS_DEPLOYABLE
-	gun_features_flags = GUN_AMMO_COUNTER|GUN_DEPLOYED_FIRE_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
+	gun_features_flags = GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC)
 	actions_types = list(/datum/action/item_action/aim_mode)
 	aim_fire_delay = 0.05 SECONDS
