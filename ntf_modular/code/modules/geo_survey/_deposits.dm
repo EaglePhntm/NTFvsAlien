@@ -74,10 +74,17 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 	var/found_at
 	/// How much of it has been drilled out, 0 to 1. Kept if a drill stops partway.
 	var/drill_fraction = 0
+	/// The faction whose survey found it. Null if nobody's did: then every faction can see it.
+	var/found_by
+	/// Whether everyone was last told that this is being drilled
+	var/announced_drilling = FALSE
+	/// Keeps a drill that's stopped and started over and over from flooding everyone with announcements
+	COOLDOWN_DECLARE(announce_cooldown)
 
-/obj/effect/geo_deposit/Initialize(mapload, deposit_type = DEPOSIT_MAJOR)
+/obj/effect/geo_deposit/Initialize(mapload, deposit_type = DEPOSIT_MAJOR, found_by)
 	. = ..()
 	src.deposit_type = deposit_type
+	src.found_by = found_by
 	grade = text2num(pickweight(list("1" = 40, "2" = 40, "3" = 20)))
 	reported_x = clamp(x + rand(-GEO_SURVEY_COORD_ERROR, GEO_SURVEY_COORD_ERROR), 1, world.maxx)
 	reported_y = clamp(y + rand(-GEO_SURVEY_COORD_ERROR, GEO_SURVEY_COORD_ERROR), 1, world.maxy)
@@ -104,6 +111,10 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 
 /obj/effect/geo_deposit/proc/type_name()
 	return deposit_type == DEPOSIT_MAJOR ? "large deposit" : "ore vein"
+
+/// Whether this faction's survey computers list this deposit: its own finds and its allies'. No faction means everything.
+/obj/effect/geo_deposit/proc/charted_for(faction)
+	return !found_by || !faction || found_by == faction || factions_are_mutually_allied(found_by, faction)
 
 /// Text for the coordinates the survey reports.
 /obj/effect/geo_deposit/proc/reported_coords()
@@ -190,6 +201,7 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 	. = ..()
 	if(site_id)
 		desc += " The cap reads \"[site_id]\"."
+	QDEL_IN(src, GEO_BOREHOLE_LIFETIME)
 
 /*
  * Deposit placement
@@ -223,18 +235,30 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 	return TRUE
 
 /// Picks a random turf for a new deposit on z level `z_level`, or null if none was found.
-/proc/geo_find_deposit_turf(z_level, deposit_type)
+/// With a `center` and `range`, only looks that many tiles around it.
+/proc/geo_find_deposit_turf(z_level, deposit_type, turf/center, range = 0)
+	var/min_x = 5
+	var/min_y = 5
+	var/max_x = world.maxx - 5
+	var/max_y = world.maxy - 5
+	if(center && range)
+		min_x = max(min_x, center.x - range)
+		min_y = max(min_y, center.y - range)
+		max_x = min(max_x, center.x + range)
+		max_y = min(max_y, center.y + range)
 	for(var/attempt in 1 to 500)
-		var/turf/candidate = locate(rand(5, world.maxx - 5), rand(5, world.maxy - 5), z_level)
+		var/turf/candidate = locate(rand(min_x, max_x), rand(min_y, max_y), z_level)
 		if(geo_valid_deposit_turf(candidate, deposit_type))
 			return candidate
 	return null
 
-/// Removes the oldest deposit of a type that nobody has started drilling. Returns its site id, or null if there's none.
-/proc/geo_retire_oldest_deposit(deposit_type)
+/// Removes the oldest deposit of a type found by this faction that nobody has started drilling. Returns its site id, or null if there's none.
+/proc/geo_retire_oldest_deposit(deposit_type, faction)
 	var/obj/effect/geo_deposit/oldest
 	for(var/obj/effect/geo_deposit/deposit in GLOB.geo_deposits)
 		if(deposit.deposit_type != deposit_type || deposit.drill || deposit.drill_fraction > 0)
+			continue
+		if(deposit.found_by && deposit.found_by != faction)
 			continue
 		if(!oldest || deposit.found_at < oldest.found_at)
 			oldest = deposit
@@ -243,11 +267,11 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 	. = oldest.site_id
 	qdel(oldest)
 
-/// Counts deposits of a type that haven't been drilled out yet.
-/proc/geo_count_deposits(deposit_type)
+/// Counts deposits of a type found by this faction that haven't been drilled out yet.
+/proc/geo_count_deposits(deposit_type, faction)
 	. = 0
 	for(var/obj/effect/geo_deposit/deposit in GLOB.geo_deposits)
-		if(deposit.deposit_type == deposit_type)
+		if(deposit.deposit_type == deposit_type && (!deposit.found_by || deposit.found_by == faction))
 			.++
 
 /*
@@ -284,6 +308,7 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 /obj/structure/closet/crate/ore_haul
 	name = "ore haul crate"
 	desc = "A heavy crate of freshly drilled, assayed ore. Sell it whole at a logistics export pad or on the requisitions elevator, or refine the ore first for a better price."
+	storage_capacity = 200 // the biggest haul is 80 ores, which count for 2 each: it has to fit back in
 
 /obj/structure/closet/crate/ore_haul/supply_export(faction_selling, mob/user)
 	. = list()
@@ -305,6 +330,7 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 
 // The export pad only sells a few kinds of loose item, and ore isn't one. So that ore tipped out of
 // its crate can still be sold there, any loose assayed ore on the pad is boxed up when it's used.
+// The same goes for mineral sheets.
 /obj/machinery/exportpad/attack_hand(mob/living/user)
 	if(anchored && powered())
 		var/turf/pad_turf = get_turf(src)
@@ -316,6 +342,13 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 				bundle = new(pad_turf)
 				bundle.name = "loose ore bundle"
 			ore.forceMove(bundle)
+		for(var/obj/item/stack/sheet/mineral/sheets in pad_turf)
+			if(!geo_sheet_value(sheets))
+				continue
+			if(!bundle)
+				bundle = new(pad_turf)
+				bundle.name = "loose mineral bundle"
+			sheets.forceMove(bundle)
 	return ..()
 
 /*
@@ -335,6 +368,12 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 	name = pick("humming obelisk shard", "glassy alien lattice", "carved resonance stone", "fossilised alien device", "warm crystal idol", "inscribed metal tablet")
 	export_points = rand(250, 500)
 	color = pick("#9ff3c6", "#c9a0ff", "#ffd27f", "#8fd3ff", null)
+
+/obj/item/research_product/geo_artifact/supply_export(faction_selling, mob/user)
+	. = ..()
+	// It was dug up, not researched.
+	GLOB.round_statistics.points_from_research -= export_points
+	GLOB.round_statistics.points_from_mining += export_points
 
 /obj/item/research_product/geo_artifact/examine(mob/user)
 	. = ..()

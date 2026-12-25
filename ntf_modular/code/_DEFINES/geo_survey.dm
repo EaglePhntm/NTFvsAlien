@@ -9,14 +9,14 @@
 #define DEPOSIT_MAJOR "major"
 #define DEPOSIT_VEIN "vein"
 
-// How long each survey takes on the computer (it pauses without power).
-#define GEO_SURVEY_DEEP_TIME (6 MINUTES)
-#define GEO_SURVEY_SHALLOW_TIME (3 MINUTES)
+// How long each survey takes on the computer.
+#define GEO_SURVEY_DEEP_TIME (3 MINUTES)
+#define GEO_SURVEY_SHALLOW_TIME (90 SECONDS)
 // How long the survey arrays cool down after a survey before the next one can start.
 #define GEO_SURVEY_DEEP_COOLDOWN (10 MINUTES)
 #define GEO_SURVEY_SHALLOW_COOLDOWN (4 MINUTES)
 
-// How many undrilled deposits can exist at once. A survey refuses to start past this.
+// How many undrilled deposits each faction can have charted at once. Past this, a survey drops its oldest.
 #define GEO_SURVEY_MAX_MAJOR 2
 #define GEO_SURVEY_MAX_VEINS 6
 /// How many veins one shallow survey finds.
@@ -30,6 +30,18 @@
 /// ...for this long.
 #define GEO_VEIN_REGROWTH_TIME (30 MINUTES)
 
+// Portable survey stations.
+/// How far around itself a portable station finds deposits.
+#define GEO_STATION_RANGE 60
+/// A portable station can't be set up this close to a dropship landing pad.
+#define GEO_STATION_LZ_DISTANCE 25
+/// Least time between two announcements that the same computer has started a deep survey.
+#define GEO_SURVEY_ANNOUNCE_COOLDOWN (3 MINUTES)
+/// How long a spent borehole stays around.
+#define GEO_BOREHOLE_LIFETIME (5 MINUTES)
+/// Time between reprints of a site's coordinates.
+#define GEO_PRINT_COOLDOWN (3 SECONDS)
+
 // Deposit drill states.
 #define DRILL_STATE_IDLE 0
 #define DRILL_STATE_SCANNING 1
@@ -42,5 +54,10 @@
 /// Seconds between shakes while drilling.
 #define DEPOSIT_DRILL_SHAKE_INTERVAL (8 SECONDS)
 
+/// Least time between two "drilling has started" announcements for the same deposit.
+#define DEPOSIT_DRILL_ANNOUNCE_COOLDOWN (3 MINUTES)
+
 /// Refined ingots sell for this much more than the raw ore.
 #define GEO_REFINE_MULTIPLIER 1.6
+/// How long it takes to smelt one ore with a welding tool.
+#define GEO_WELD_SMELT_TIME (3 SECONDS)

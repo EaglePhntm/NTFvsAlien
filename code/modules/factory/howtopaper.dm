@@ -16,6 +16,9 @@
 	PIZZA:<br>
 	UNBOXER -> CUTTER -> HEATER<br>
 	<br>
+	ASSAYED ORE (drag the crate onto the unboxer):<br>
+	UNBOXER -> HEATER -> FORMER<br>
+	<br>
 	ALL C4 PLASTIQUES AND DETPACKS:<br>
 	UNBOXER -> CUTTER -> FLATTER<br>
 	<br>

@@ -7,6 +7,13 @@
 	group = "Mining"
 	containertype = /obj/structure/closet/crate/supply
 
+/datum/supply_packs/geo_survey/station
+	name = "Portable survey station"
+	notes = "Finds mineral deposits. Haul it planetside, away from the landing pads, and wrench it down. Runs on its own power."
+	contains = list(/obj/machinery/computer/geo_survey/portable)
+	containertype = null
+	cost = 60
+
 /datum/supply_packs/geo_survey/locators
 	name = "Survey locators (x4)"
 	notes = "Handheld positioning units for finding survey coordinates. Gear vendors that sell binoculars sell them too."
@@ -43,7 +50,7 @@
 
 /datum/supply_packs/geo_survey/refinery
 	name = "Ore refinery"
-	notes = "Refines assayed ore into ingots worth 60% more. Needs power."
-	contains = list(/obj/machinery/ore_refinery)
+	notes = "Refines assayed ore into ingots, worth 60% more or broken down into sheets. Drag it somewhere with power and wrench it down."
+	contains = list(/obj/machinery/ore_refinery/packed)
 	containertype = null
 	cost = 100
