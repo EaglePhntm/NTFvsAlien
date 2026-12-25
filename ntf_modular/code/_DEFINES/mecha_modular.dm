@@ -121,6 +121,19 @@
 /// Melee blows and blasts have no penetration of their own to speak of: this much of their damage
 /// counts as penetration (on top of any they have), so only overwhelming ones get through.
 #define MECH_CRUSH_FORCE_PENETRATION 0.5
+
+// Components in the chest (modular_components.dm).
+/// Percent chance per second that nearly broken wiring cuts the power. Less the less damaged it is.
+#define MECH_WIRING_FLICKER_CHANCE 15
+/// Time per use of nanopaste on a component, and how much of it that repairs.
+#define MECH_NANOPASTE_TIME (2 SECONDS)
+#define MECH_NANOPASTE_REPAIR 0.34
+/// Time and nanopaste to rebuild a chassis that's broken apart.
+#define MECH_NANOPASTE_CHASSIS_TIME (8 SECONDS)
+#define MECH_NANOPASTE_CHASSIS_COST 10
+/// Time to pry a part, or the chassis, out of a wreck.
+#define MECH_WRECK_PART_TIME (3 SECONDS)
+#define MECH_WRECK_CHASSIS_TIME (6 SECONDS)
 /// Traverse step sizes for shoulder weapons, finest first, in degrees.
 #define MECH_SHOULDER_AIM_STEPS list(1, 2, 5, 10, 20)
 /// Traverse step a new exosuit starts with.

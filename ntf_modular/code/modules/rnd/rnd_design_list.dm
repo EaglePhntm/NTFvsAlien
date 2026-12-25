@@ -374,6 +374,11 @@
 	build_path = "/obj/item/mech_part/sensors/powerloader"
 	materials = list(RND_MAT_METAL = 200, RND_MAT_GLASS = 200)
 
+/datum/rnd_design/mech/wiring_harness
+	id = "mech_wiring_harness"
+	build_path = "/obj/item/mech_wiring_harness"
+	materials = list(RND_MAT_METAL = 200)
+
 /datum/rnd_design/mech/light_chassis
 	id = "mech_light_chassis"
 	build_path = "/obj/item/mech_part/chassis/light"

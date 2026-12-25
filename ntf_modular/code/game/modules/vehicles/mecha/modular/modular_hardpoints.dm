@@ -256,6 +256,8 @@
 	var/problem
 	if(power != MECH_POWER_ON)
 		problem = "Power is off!"
+	else if(equip.is_component_broken())
+		problem = "[capitalize(equip.name)] is broken!"
 	else if(flipped && equip.equipment_slot != MECHA_WEAPON && !equip.usable_while_down)
 		problem = "Only weapons and winches can be used while the exosuit is down!"
 	else if(is_hand_hardpoint(equip.mounted_hardpoint))

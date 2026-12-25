@@ -45,7 +45,7 @@
 
 /// The software classes these sensors can run.
 /obj/item/mech_part/sensors/proc/get_software()
-	if(!software || !is_functional())
+	if(!software || software.is_component_broken() || !is_functional())
 		return list()
 	return software.installed_software
 

@@ -65,7 +65,13 @@
 				return FALSE
 			had_cover = !!get_low_cover(next)
 	var/atom/old_loc = loc
+	// Checked after any landing above, so a landing on cover carries on over the cover next to it.
+	var/walking_over = !jumping && can_walk_over_cover(direction)
+	if(walking_over)
+		add_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
 	. = ..()
+	if(walking_over)
+		remove_pass_flags(PASS_LOW_STRUCTURE, MECHA_JUMP_TRAIT)
 	if(loc == old_loc)
 		return
 	if(jumping)
@@ -95,6 +101,35 @@
 	for(var/atom/movable/thing in target)
 		if(is_low_cover(thing))
 			return thing
+
+/// TRUE for cover with a top to stand on: tables and window frames, but not railings or flipped tables.
+/proc/is_walkable_cover(atom/movable/thing)
+	return thing.density && (thing.allow_pass_flags & PASS_WALKOVER) && !(thing.atom_flags & ON_BORDER)
+
+/// TRUE if the exosuit is standing on low cover and can walk straight onto more of it, as people can.
+/obj/vehicle/sealed/mecha/modular/proc/can_walk_over_cover(direction)
+	if(!isturf(loc) || !direction || ISDIAGONALDIR(direction))
+		return FALSE
+	var/on_cover = FALSE
+	for(var/atom/movable/thing in loc)
+		if(!thing.density || thing == src)
+			continue
+		// Anything along the edge between the two still has to be jumped.
+		if((thing.atom_flags & ON_BORDER) && (thing.dir & direction))
+			return FALSE
+		if(is_walkable_cover(thing))
+			on_cover = TRUE
+	if(!on_cover)
+		return FALSE
+	var/cover_ahead = FALSE
+	for(var/atom/movable/thing in get_step(src, direction))
+		if(!thing.density)
+			continue
+		if((thing.atom_flags & ON_BORDER) && (thing.dir & REVERSE_DIR(direction)))
+			return FALSE
+		if(is_walkable_cover(thing))
+			cover_ahead = TRUE
+	return cover_ahead
 
 /// The working legs, if they're spider legs (they crawl), or null.
 /obj/vehicle/sealed/mecha/modular/proc/get_crawling_legs()

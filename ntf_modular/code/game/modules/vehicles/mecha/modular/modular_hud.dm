@@ -257,7 +257,7 @@
 		return
 	// Right-click, or any click on plain on/off equipment: the equipment's own control.
 	if(LAZYACCESS(modifiers, RIGHT_CLICK) || equip?.hud_instant_toggle())
-		if(equip?.can_hud_toggle() && owner.can_use_equipment(user, equip))
+		if(equip?.can_hud_toggle() && (equip.hud_always_works() || owner.can_use_equipment(user, equip)))
 			INVOKE_ASYNC(src, PROC_REF(toggle_equipment), equip, user)
 		return
 	// Hands: arm or safe.
@@ -323,12 +323,14 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 			painted.blend_mode = BLEND_MULTIPLY
 			equip_icon.overlays += painted
 	add_overlay(equip_icon)
-	var/short_name = modular_mech_short_name(equip.name)
+	var/short_name = modular_mech_short_name(equip.get_hud_name())
 	if(owner.power != MECH_POWER_ON || !owner.get_charge())
 		set_label("[tag]<br>[short_name]", "#888888")
 		return
 	var/state = equip.get_hud_state_text()
-	if(owner.uses_fixed_aim(equip))
+	if(equip.is_component_broken())
+		state = "BROKEN"
+	else if(owner.uses_fixed_aim(equip))
 		state = "AIM [owner.get_aim_text(hardpoint)]"
 	else if(is_hand_hardpoint(hardpoint))
 		state = armed ? "ARMED" : "SAFE"
@@ -575,7 +577,7 @@ GLOBAL_LIST_EMPTY(modular_mech_doll_halves)
 /atom/movable/screen/modular_mech/power_readout/update()
 	var/list/cells = owner.get_power_cells()
 	if(!length(cells))
-		set_label("NO CELL", "#ff0000")
+		set_label(!owner.is_wired() ? "NO WIRING" : (owner.body?.cell ? "CELL BROKEN" : "NO CELL"), "#ff0000")
 		return
 	var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery = owner.get_battery_in_use()
 	var/obj/item/cell/source = battery ? battery.cell : cells[1]

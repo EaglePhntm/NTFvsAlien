@@ -23,6 +23,8 @@
 	new /obj/item/mech_part/arms/heavy(here)
 	new /obj/item/cell/high(here)
 	new /obj/item/mech_software_module(here)
+	new /obj/item/mech_wiring_harness(here)
+	new /obj/item/stack/nanopaste(here)
 	new /obj/item/mech_software_board/utility(here)
 	// Equipment for hardpoint checks.
 	new /obj/item/mecha_parts/mecha_equipment/repair_droid(here)

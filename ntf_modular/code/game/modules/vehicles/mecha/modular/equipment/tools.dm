@@ -26,18 +26,24 @@
 /obj/item/mecha_parts/mecha_equipment/modular_clamp/examine(mob/user)
 	. = ..()
 	if(carrying)
-		. += span_notice("It is holding [carrying].")
+		. += span_notice("It is holding [carrying]. Right-clicking the clamp's button on the exosuit's display lets go of it, even with the clamp broken or the power off.")
 
 /obj/item/mecha_parts/mecha_equipment/modular_clamp/Exited(atom/movable/gone, direction)
 	. = ..()
 	if(gone == carrying)
 		carrying = null
+		// It came apart in the clamp: whatever it left behind falls out.
+		if(QDELING(gone))
+			drop_carried(get_turf(src))
 
 /// Can the clamp pick this up?
 /obj/item/mecha_parts/mecha_equipment/modular_clamp/proc/can_grab(atom/movable/target)
 	if(!istype(target) || !isobj(target) || target.anchored || ismob(target))
 		return FALSE
 	if(istype(target, /obj/effect) || istype(target, /obj/vehicle))
+		return FALSE
+	// Anyone buckled to it would be shut in the clamp with it.
+	if(LAZYLEN(target.buckled_mobs))
 		return FALSE
 	if(target.resistance_flags & INDESTRUCTIBLE)
 		return FALSE
@@ -54,7 +60,8 @@
 		if(!drop_turf || drop_turf.density || !chassis.Adjacent(drop_turf))
 			return FALSE
 		for(var/atom/movable/blocker in drop_turf)
-			if(blocker.density && blocker != chassis)
+			// Small things can go on top of tables and the like.
+			if(blocker.density && blocker != chassis && (carrying.density || !is_walkable_cover(blocker)))
 				to_chat(source, "[icon2html(src, source)][span_warning("There's no room to put [carrying] down there.")]")
 				return FALSE
 		chassis.visible_message(span_notice("[chassis] sets down [carrying]."))
@@ -71,14 +78,22 @@
 	grabbed.forceMove(src)
 	carrying = grabbed
 	log_message("Picked up [grabbed].", LOG_MECHA)
+	update_mech_hud()
 	return ..()
 
 /obj/item/mecha_parts/mecha_equipment/modular_clamp/proc/drop_carried(turf/where)
-	if(!carrying)
+	if(!where)
 		return
-	var/atom/movable/dropping = carrying
 	carrying = null
-	dropping.forceMove(where)
+	for(var/atom/movable/dropping as anything in contents)
+		if(!QDELING(dropping))
+			dropping.forceMove(where)
+	update_mech_hud()
+
+/obj/item/mecha_parts/mecha_equipment/modular_clamp/proc/update_mech_hud()
+	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	if(istype(mech) && !QDELING(mech))
+		mech.update_hud()
 
 /obj/item/mecha_parts/mecha_equipment/modular_clamp/get_hud_status_value()
 	return carrying ? 1 : null
@@ -88,6 +103,13 @@
 
 /obj/item/mecha_parts/mecha_equipment/modular_clamp/get_hud_control_label()
 	return "drop"
+
+// Letting go needs no power, and works with the clamp broken or the exosuit on its side.
+/obj/item/mecha_parts/mecha_equipment/modular_clamp/hud_always_works()
+	return !!carrying
+
+/obj/item/mecha_parts/mecha_equipment/modular_clamp/get_hud_name()
+	return carrying ? carrying.name : name
 
 /// Its hardpoint button sets down whatever it's carrying: in front if there's room, otherwise underfoot.
 /obj/item/mecha_parts/mecha_equipment/modular_clamp/hud_toggle(mob/user)

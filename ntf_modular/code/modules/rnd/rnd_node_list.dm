@@ -236,7 +236,7 @@
 	group = "Exosuits"
 	cost = 2000
 	prereq_ids = list("engineering_1")
-	design_ids = list("mech_powerloader_chassis", "mech_powerloader_arms", "mech_powerloader_legs", "mech_powerloader_sensors")
+	design_ids = list("mech_powerloader_chassis", "mech_powerloader_arms", "mech_powerloader_legs", "mech_powerloader_sensors", "mech_wiring_harness")
 
 /datum/rnd_node/exosuits_2
 	id = "exosuits_2"

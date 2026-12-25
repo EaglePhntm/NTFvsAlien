@@ -72,6 +72,7 @@
 #include "code\game\modules\vehicles\mecha\modular\equipment\towing.dm"
 #include "code\game\modules\vehicles\mecha\modular\equipment_compat.dm"
 #include "code\game\modules\vehicles\mecha\modular\modular_aim.dm"
+#include "code\game\modules\vehicles\mecha\modular\modular_components.dm"
 #include "code\game\modules\vehicles\mecha\modular\modular_controls.dm"
 #include "code\game\modules\vehicles\mecha\modular\modular_damage.dm"
 #include "code\game\modules\vehicles\mecha\modular\modular_flip.dm"
