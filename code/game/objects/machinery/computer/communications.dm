@@ -86,7 +86,7 @@
 	data["statusMsg2"] = stat_msg2
 
 	data["messages"] = list()
-	for(var/i in length(messagetitle))
+	for(var/i in 1 to length(messagetitle))
 		data["messages"] += list(list(
 			"id" = i,
 			"title" = messagetitle[i],
@@ -137,6 +137,8 @@
 
 	var/mob/user = ui?.user || usr
 	if(!user || !can_interact(user))
+		return FALSE
+	if(!authenticated && action != "login") // The window hides the rest, but a client can still send it.
 		return FALSE
 
 	switch(action)
@@ -448,8 +450,9 @@
 		if("viewmessage")
 			state = STATE_VIEWMESSAGE
 			if(!currmsg)
-				if(params["message-num"])
-					currmsg = text2num(params["message-num"])
+				var/message_number = round(text2num(params["message-num"]))
+				if(message_number >= 1 && message_number <= length(messagetitle))
+					currmsg = message_number
 				else
 					state = STATE_MESSAGELIST
 			return TRUE
@@ -460,10 +463,8 @@
 
 		if("delmessage2")
 			if(authenticated && currmsg)
-				var/title = messagetitle[currmsg]
-				var/text = messagetext[currmsg]
-				messagetitle.Remove(title)
-				messagetext.Remove(text)
+				messagetitle.Cut(currmsg, currmsg + 1)
+				messagetext.Cut(currmsg, currmsg + 1)
 				if(currmsg == aicurrmsg)
 					aicurrmsg = 0
 				currmsg = 0
