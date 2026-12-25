@@ -34,7 +34,7 @@ GLOBAL_VAR_INIT(geo_drills_scattered, FALSE)
 	circuit = /obj/item/circuitboard/computer/geo_survey
 	max_integrity = 500
 	integrity_failure = 250
-	interaction_flags = INTERACT_MACHINE_DEFAULT
+	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
 	resistance_flags = DROPSHIP_IMMUNE|XENO_DAMAGEABLE|PORTAL_IMMUNE|BANISH_IMMUNE|PLASMACUTTER_IMMUNE|CRUSHER_IMMUNE
 	atom_flags = NODECONSTRUCT
 	fragile = FALSE
@@ -185,6 +185,8 @@ GLOBAL_VAR_INIT(geo_drills_scattered, FALSE)
 		return "[src] isn't working."
 	if(survey_type)
 		return "A survey is already running."
+	if(!isturf(loc))
+		return "[src] has to be set down first."
 	if(other_running(faction))
 		return "Your survey arrays are busy with a survey from another station."
 	if(on_cooldown(faction))
@@ -338,7 +340,17 @@ GLOBAL_VAR_INIT(geo_drills_scattered, FALSE)
 	stop_processing()
 	update_minimap_icon()
 
+// A cargo loader can carry it while it's loose and idle. The parent refuses if it's bolted down.
+/obj/machinery/computer/geo_survey/attack_powerloader(mob/living/user, obj/item/powerloader_clamp/attached_clamp)
+	if(survey_type && !attached_clamp?.loaded)
+		to_chat(user, span_warning("[src] is running a survey."))
+		return TRUE
+	return ..()
+
 /obj/machinery/computer/geo_survey/attackby(obj/item/I, mob/user, params)
+	// Computers open their screen when clicked with an item, which would keep a claw from picking this up
+	if(!anchored && istype(I, /obj/item/powerloader_clamp) && user.a_intent != INTENT_HARM)
+		return FALSE
 	if(istype(I, /obj/item/survey_locator))
 		var/obj/item/survey_locator/locator = I
 		var/obj/effect/geo_deposit/newest
@@ -462,7 +474,6 @@ GLOBAL_VAR_INIT(geo_drills_scattered, FALSE)
 	circuit = null
 	anchored = FALSE
 	use_power = NO_POWER_USE
-	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
 	survey_range = GEO_STATION_RANGE
 	shared_arrays = TRUE
 
