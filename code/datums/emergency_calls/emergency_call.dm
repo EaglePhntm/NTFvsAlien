@@ -165,23 +165,31 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 
 /// Spawned members of a purchased ERT are dressed by their job outfit, then re-affiliated to the buyer.
 /datum/emergency_call/proc/apply_purchase_faction(mob/M)
-	var/mob/living/carbon/human/H = M
-	if(!was_purchased || !purchasing_faction || !istype(H) || H.faction == purchasing_faction)
+	if(!was_purchased || !purchasing_faction || !isliving(M))
 		return
-	if(H.faction)
-		LAZYREMOVE(GLOB.alive_human_list_faction[H.faction], H)
-		var/old_hud_type = GLOB.faction_to_squad_hud[H.faction]
+	var/mob/living/carbon/human/H = M
+	if(!istype(H))
+		if(M.faction != purchasing_faction)
+			M.faction = purchasing_faction
+		return
+	var/old_faction = H.faction
+	if(old_faction && old_faction != purchasing_faction)
+		LAZYREMOVE(GLOB.alive_human_list_faction[old_faction], H)
+		var/old_hud_type = GLOB.faction_to_squad_hud[old_faction]
 		var/new_hud_type = GLOB.faction_to_squad_hud[purchasing_faction]
 		if(old_hud_type && old_hud_type != new_hud_type && H.hud_list[old_hud_type])
 			var/image/old_holder = H.hud_list[old_hud_type]
 			old_holder.icon_state = ""
 			old_holder.overlays.Cut()
-	H.faction = purchasing_faction
-	LAZYADD(GLOB.alive_human_list_faction[purchasing_faction], H)
+	if(H.faction != purchasing_faction)
+		H.faction = purchasing_faction
+		LAZYADD(GLOB.alive_human_list_faction[purchasing_faction], H)
+	var/new_iff = GLOB.faction_to_iff[purchasing_faction] || NONE
 	if(H.wear_id)
-		H.wear_id.iff_signal = GLOB.faction_to_iff[purchasing_faction]
+		H.wear_id.iff_signal = new_iff
 	H.hud_set_job(purchasing_faction)
-	to_chat(H, span_boldnotice("You have been contracted by [purchasing_faction] to respond to their distress call. You are affiliated with them and share their IFF."))
+	if(old_faction != purchasing_faction)
+		to_chat(H, span_boldnotice("You have been contracted by [purchasing_faction] to respond to their distress call. You are affiliated with them and share their IFF."))
 
 /datum/emergency_call/proc/complete_purchase()
 	if(was_purchased && !purchase_refunded)
@@ -206,6 +214,7 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 		var/mob/living/carbon/human/body = new spawn_type(spot)
 		body.real_name = "[name] - open place [i]"
 		body.name = body.real_name
+		apply_purchase_faction(body)
 		spawned_mobs += body
 		GLOB.open_ert_bodies[body] = src
 		GLOB.offered_mob_list += body

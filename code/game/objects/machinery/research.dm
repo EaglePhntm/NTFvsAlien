@@ -286,10 +286,10 @@
 	var/export_points = 1
 
 /obj/item/research_product/supply_export(faction_selling, mob/user)
-	SSpoints.add_supply_points(faction_selling, export_points)
+	var/credited = SSpoints.add_supply_points(faction_selling, export_points, FALSE, TRUE)
 	//SSpoints.add_dropship_points(faction_selling, export_points)
-	GLOB.round_statistics.points_from_research += export_points
-	return list(new /datum/export_report(export_points, name, faction_selling))
+	GLOB.round_statistics.points_from_research += credited
+	return list(new /datum/export_report(credited, name, faction_selling))
 
 /obj/item/research_product/money/examine(user)
 	. = ..()
