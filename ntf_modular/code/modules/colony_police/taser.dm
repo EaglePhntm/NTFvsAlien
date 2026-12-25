@@ -254,7 +254,6 @@
 	ADD_TRAIT(victim, TRAIT_TASED, REF(src))
 	victim.adjust_mob_accuracy(-50)
 	victim.adjust_mob_scatter(40)
-	victim.emote("scream")
 	user.add_movespeed_modifier(REF(src), override = TRUE, multiplicative_slowdown = 1)
 	log_combat(user, victim, "started tazing", gun)
 	victim.visible_message(span_danger("[victim] convulses as [user]'s taser shocks them!"), span_userdanger("Electricity courses through you! Your muscles lock up!"))
@@ -278,15 +277,17 @@
 		draw_wires("electrodes_nozap")
 
 /datum/taser_tether/proc/pulse()
+	/* keep going if evil cop
 	if(user.incapacitated())
 		stop_tazing()
 		return
+	*/
 	if(!line_of_sight(user, victim, TASER_WIRE_LENGTH))
 		retract("The wires snag on something, and the prongs come loose.")
 		return
 	if(!gun.use_pulse_charge())
 		playsound(gun, 'sound/weapons/guns/misc/error.ogg', 40, TRUE, SHORT_SOUND_RANGE)
-		gun.balloon_alert(user, "out of charge")
+		gun.balloon_alert(user, "out of charge!")
 		stop_tazing()
 		return
 	tazed_for += TASER_PULSE_TIME
