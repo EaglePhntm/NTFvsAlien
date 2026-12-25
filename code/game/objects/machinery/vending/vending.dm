@@ -575,6 +575,7 @@
 	for(var/datum/vending_product/R AS in product_records + hidden_records + coin_records)
 		.["stock"][R.product_name] = R.amount
 
+	.["currently_vending"] = null // Or the window keeps showing the last one.
 	if(currently_vending)
 		.["currently_vending"] = MAKE_VENDING_RECORD_DATA(currently_vending)
 	.["extended"] = extended_inventory
