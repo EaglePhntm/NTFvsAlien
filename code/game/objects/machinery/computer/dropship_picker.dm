@@ -87,10 +87,10 @@
 		if("pickship")
 			current_template_ref = params["ref"]
 		if("confirm")
-			if(!current_template_ref)
+			var/datum/map_template/shuttle/template = locate(current_template_ref) in SSmapping.minidropship_templates
+			if(!template)
 				return FALSE
 			dropship_selected = TRUE
-			var/datum/map_template/shuttle/template = locate(current_template_ref) in SSmapping.minidropship_templates
 			UNTIL(!SSshuttle.loading_shuttle) // Two shuttles loading at once break each other.
 			SSshuttle.loading_shuttle = TRUE
 			var/obj/docking_port/mobile/shuttle = SSshuttle.action_load(template)

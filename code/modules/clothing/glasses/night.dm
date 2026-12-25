@@ -93,7 +93,7 @@
 /obj/item/clothing/glasses/night/activate(mob/user)
 	if(active)
 		STOP_PROCESSING(SSobj, src)
-		active_sound.stop(src)
+		active_sound?.stop(src) // Already gone if the goggles are deleted while worn.
 	else
 		if(!battery || battery.charge < active_energy_cost)
 			if(user)

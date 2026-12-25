@@ -2,12 +2,12 @@
 // Hooked from core points subsystem with uniquely named helpers.
 
 /// Credits requisitions income. Export sales pay faction_sales_tax_rate(faction) to Command.
-/// Returns the amount actually credited to the faction's requisitions fund.
+/// Returns the amount actually credited to the faction's requisitions fund, or null if this faction doesn't use one.
 /proc/points_add_supply_points(datum/controller/subsystem/points/SS, faction, amount, new_faction = FALSE, is_export = FALSE)
 	if(!SS || !faction || !amount)
-		return 0
+		return null
 	if(faction in GLOB.noncanon_factions)
-		return 0
+		return null
 
 	initialize_funds()
 	var/tax = 0

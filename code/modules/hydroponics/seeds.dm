@@ -22,6 +22,9 @@
 
 /obj/item/seeds/update_appearance()
 	. = ..()
+	if(!seed)
+		return
+	icon = seed.packet_icon_file || initial(icon)
 	icon_state = seed.packet_icon
 
 /obj/item/seeds/update_name(updates)

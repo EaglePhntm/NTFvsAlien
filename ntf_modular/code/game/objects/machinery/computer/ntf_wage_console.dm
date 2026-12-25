@@ -139,7 +139,7 @@
 				var/datum/job/J = locate(copytext(key, 6))
 				if(!istype(J) || !(J in jobs))
 					continue
-				GLOB.job_wages[J.type] = max(0, round(text2num(href_list[key]), 0.01))
+				GLOB.job_wages[J.type] = clamp(round(text2num(href_list[key]), 0.01), 0, OPERATIONAL_BUDGET_CAP)
 			to_chat(user, span_info("[label] wage settings saved."))
 			announce_wage_change(faction, "[label] wage settings for active roles were updated by [actor].")
 
@@ -217,6 +217,7 @@
 	wage_ui.render(user)
 
 /obj/machinery/computer/faction_wages/Topic(href, href_list)
-	if(wage_ui?.handle_topic(usr, href_list))
-		return TRUE
-	return ..()
+	. = ..()
+	if(.)
+		return
+	return wage_ui?.handle_topic(usr, href_list)

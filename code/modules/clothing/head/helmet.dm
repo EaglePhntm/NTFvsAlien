@@ -160,8 +160,8 @@
 	)
 
 /obj/item/clothing/head/helmet/marine/Initialize(mapload)
-	. = ..()
-	helmet_overlays = list("damage","band","item") //To make things simple.
+	helmet_overlays = list("damage","band","item") //To make things simple. Made first, since starting attachments already draw on it.
+	return ..()
 
 ///Updates the helmet_overlays list, inserting and removing images from it as necesarry
 /obj/item/clothing/head/helmet/marine/update_overlays()

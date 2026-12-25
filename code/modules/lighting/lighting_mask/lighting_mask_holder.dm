@@ -11,6 +11,17 @@
 	vis_contents += mask
 	held_mask = mask
 	mask.mask_holder = src
+	update_mask_plane()
+
+/// The mask is never on a turf itself, so it has to be told which level's lighting plane to draw on.
+/obj/effect/lighting_mask_holder/proc/update_mask_plane()
+	if(held_mask && z)
+		SET_PLANE_EXPLICIT(held_mask, PLANE_TO_TRUE(held_mask.plane), src)
+
+/obj/effect/lighting_mask_holder/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	. = ..()
+	if(!same_z_layer)
+		update_mask_plane()
 
 /obj/effect/lighting_mask_holder/Destroy(force)
 	vis_contents -= held_mask

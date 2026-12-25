@@ -1,6 +1,6 @@
 // Anchor plane: a plane master that draws nothing - its only job is to put the shared daylight source onto each
 // viewer's screen, so the source renders and publishes its render target per-client.
-#define RENDER_PLANE_DAYLIGHT 18
+#define RENDER_PLANE_DAYLIGHT 28
 
 ADMIN_VERB(set_daylight_time, R_ADMIN, "Set Daylight Time (0-1)", "Force daylight intensity or return to auto", ADMIN_CATEGORY_FUN)
 	if(!check_rights(R_ADMIN))

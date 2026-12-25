@@ -98,6 +98,9 @@
 		new_name = reject_bad_name(tgui_input_text(user, "What should the area be called?", "Create Area", max_length = MAX_NAME_LEN), TRUE)
 		if(!new_name)
 			return FALSE
+		if(!CAN_BYPASS_FILTER(user) && is_ic_filtered(new_name))
+			to_chat(user, span_warning("That name isn't allowed."))
+			return FALSE
 	if(get_turf(user) != start) // They walked off with the window open.
 		to_chat(user, span_warning("You have to stay in the room."))
 		return FALSE
