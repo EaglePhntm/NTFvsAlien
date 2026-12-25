@@ -9,7 +9,6 @@
 
 	var/list/fingerprints
 	var/blood_color
-	var/list/blood_DNA
 
 	///Things can move past this atom if they have the corrosponding flag
 	var/allow_pass_flags = NONE

@@ -221,7 +221,8 @@
 	var/wired = 0
 	var/obj/item/cell/cell = 0
 	var/clipped = 0
-	var/transfer_prints = TRUE
+	/// Whether the wearer still leaves fingerprints.
+	var/transfer_prints = FALSE
 	blood_sprite_state = "bloodyhands"
 	armor_protection_flags = HANDS
 	equip_slot_flags = ITEM_SLOT_GLOVES

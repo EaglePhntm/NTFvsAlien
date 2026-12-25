@@ -4,10 +4,10 @@
 	if(!islist(points) || ((!points[1]) && (!points[2])))
 		return FALSE
 
-	SSpoints.add_supply_points(faction_selling, points[1]*REQUISITION_COST_MULTIPLIER)
+	var/credited = SSpoints.add_supply_points(faction_selling, points[1]*REQUISITION_COST_MULTIPLIER, FALSE, TRUE)
 	/* we got money system now
 	SSpoints.add_dropship_points(faction_selling, points[2]*REQUISITION_COST_MULTIPLIER)*/
-	return list(new /datum/export_report(points[1]*REQUISITION_COST_MULTIPLIER, name, faction_selling, points[2]*REQUISITION_COST_MULTIPLIER))
+	return list(new /datum/export_report(credited, name, faction_selling, points[2]*REQUISITION_COST_MULTIPLIER))
 
 /mob/living/carbon/human/supply_export(faction_selling, mob/user)
 	if(!can_sell_human_body(src, faction_selling))

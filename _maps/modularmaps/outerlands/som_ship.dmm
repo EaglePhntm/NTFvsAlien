@@ -339,11 +339,12 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/machinery/door/airlock/multi_tile/mainship/generic{
+	name = "\improper Dormitories";
+	dir = 2
+	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/cryobay)
-"cw" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/mech_bay)
 "cF" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 4;
@@ -437,8 +438,11 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/security)
 "dA" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/office/commander)
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/upperladders)
 "dD" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 2;
@@ -901,10 +905,6 @@
 	},
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander/field)
-"gV" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
-/turf/open/floor/plating,
-/area/antag_ship/som/office/commander/field)
 "ha" = (
 /turf/open/floor/mainship/blue/corner{
 	dir = 1
@@ -1002,9 +1002,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
-"hS" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/mess/officers)
 "hV" = (
 /obj/structure/closet/secure_closet/personal,
 /turf/open/floor/mainship/mono,
@@ -1026,9 +1023,6 @@
 "ie" = (
 /turf/open/floor/carpet/side,
 /area/antag_ship/som/office/commander)
-"ii" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/bathroom/lower)
 "ij" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -1194,7 +1188,7 @@
 /area/antag_ship/som/security)
 "jv" = (
 /obj/structure/disposalpipe/segment,
-/turf/closed/wall/r_wall/kutjevo/hull,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/engi)
 "jx" = (
 /obj/structure/cable,
@@ -1222,7 +1216,7 @@
 	},
 /area/antag_ship/som/bridge)
 "jF" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/security/chief)
 "jG" = (
@@ -1299,7 +1293,10 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/hangar)
 "ka" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
+/obj/machinery/door/airlock/maintenance{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
 /area/antag_ship/som/upperladders)
 "kh" = (
 /obj/structure/cable,
@@ -1434,9 +1431,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander/field)
-"lf" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/barracks)
 "lg" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
 	dir = 8
@@ -1505,6 +1499,18 @@
 /area/antag_ship/som/security/chief)
 "lD" = (
 /obj/structure/table/reinforced,
+/obj/structure/transmitter/som_net/desk{
+	phone_category = "Combat Information Center";
+	phone_id = "SOM CIC";
+	pixel_x = -5;
+	pixel_y = -10
+	},
+/obj/structure/transmitter/colony_net/desk{
+	phone_category = "Diplomacy";
+	phone_id = "SOM";
+	pixel_x = 5;
+	pixel_y = -10
+	},
 /turf/open/floor/mainship/purple/full,
 /area/antag_ship/som/bridge)
 "lH" = (
@@ -1530,9 +1536,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/mess/officers)
-"lL" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/medbay/morgue)
 "lM" = (
 /obj/machinery/door/airlock/multi_tile/mainship/engineering/glass{
 	name = "\improper Requisitions";
@@ -1613,8 +1616,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
 "mz" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/security)
+/obj/structure/window/framed/kutjevo/reinforced/orange,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/cryobay)
 "mB" = (
 /obj/effect/ai_node,
 /turf/open/floor/carpet/blue,
@@ -1733,6 +1737,9 @@
 /area/antag_ship/som/upperladders)
 "nn" = (
 /obj/effect/ai_node,
+/obj/structure/prop/mainship/railing{
+	dir = 1
+	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/upperladders)
 "no" = (
@@ -1883,8 +1890,11 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/mess/officers)
 "oA" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/security/chief)
+/obj/structure/prop/mainship/railing{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/upperladders)
 "oB" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -2208,11 +2218,8 @@
 	},
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander)
-"qO" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/cryobay)
 "qP" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/hangar)
 "qQ" = (
@@ -2306,7 +2313,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/engi)
 "rt" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/cryobay)
 "ru" = (
@@ -2469,7 +2476,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
 "sK" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/office/commander)
 "sL" = (
@@ -2557,9 +2564,6 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/upperladders)
-"tz" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/requisition)
 "tC" = (
 /obj/machinery/light{
 	dir = 4
@@ -2595,8 +2599,9 @@
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom)
 "tI" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/bathroom)
+/obj/structure/stairs/multiz/seamless/directional/east,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/upperladders)
 "tJ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	on = 1
@@ -2618,7 +2623,7 @@
 	},
 /area/antag_ship/som/requisition)
 "tQ" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/hangar)
 "tR" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -2735,7 +2740,7 @@
 /turf/open/floor/plating,
 /area/antag_ship/som/requisition)
 "vf" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
+/turf/closed/wall/kutjevo,
 /area/template_noop)
 "vj" = (
 /obj/machinery/power/apc{
@@ -2751,9 +2756,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/requisition)
-"vm" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/office/commander/field)
 "vn" = (
 /obj/machinery/light{
 	dir = 8
@@ -2790,9 +2792,6 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/som/mech_bay)
-"vv" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/office/staff)
 "vw" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 8
@@ -2935,15 +2934,8 @@
 /area/antag_ship/som/hangar)
 "wR" = (
 /obj/structure/table/reinforced,
-/obj/structure/transmitter/colony_net/desk{
-	phone_category = "Diplomacy";
-	phone_id = "SOM";
-	pixel_x = 5
-	},
-/obj/structure/transmitter/som_net/desk{
-	phone_category = "Combat Information Center";
-	phone_id = "SOM CIC";
-	pixel_x = -5
+/obj/machinery/computer/communications/som{
+	dir = 8
 	},
 /turf/open/floor/mainship/blue/full,
 /area/antag_ship/som/bridge)
@@ -2975,7 +2967,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "xj" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/mess)
 "xl" = (
 /obj/machinery/robotic_cradle,
@@ -3050,7 +3042,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/hangar)
 "xW" = (
-/obj/structure/ladder,
 /obj/structure/cable/multilayer/multiz,
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -3078,10 +3069,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/cryobay)
-"yi" = (
-/obj/structure/disposalpipe/segment,
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/bathroom)
 "yk" = (
 /obj/structure/table/mainship,
 /obj/item/newspaper,
@@ -3192,8 +3179,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/hangar)
 "zl" = (
-/turf/closed/wall/mainship/gray,
-/area/antag_ship/som/cryobay)
+/turf/open/floor/plating/mainship,
+/area/antag_ship/som/upperladders)
 "zm" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -3595,8 +3582,9 @@
 /turf/open/floor/plating,
 /area/antag_ship/som/office/commander/field)
 "CT" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/security/cell)
+/obj/structure/stairs/multiz/seamless/directional/east,
+/turf/open/floor/mainship/mono,
+/area/antag_ship/som/hangar)
 "CV" = (
 /obj/machinery/light{
 	dir = 4
@@ -3642,9 +3630,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/carpet/blue,
 /area/antag_ship/som/office/commander/field)
-"Dl" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/medbay)
 "Dn" = (
 /obj/machinery/light,
 /turf/open/floor/plating,
@@ -3835,9 +3820,11 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/hangar)
 "Fg" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
-/turf/open/floor/plating,
-/area/antag_ship/som/mess/officers)
+/obj/structure/bed/chair/comfy{
+	dir = 8
+	},
+/turf/open/floor/mainship/blue/full,
+/area/antag_ship/som/bridge)
 "Fh" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/warning{
 	dir = 6
@@ -4004,7 +3991,7 @@
 /turf/open/floor/mainship/som/s,
 /area/antag_ship/som/upperladders)
 "GV" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/mess)
 "GZ" = (
@@ -4041,7 +4028,7 @@
 /turf/open/floor/mainship/cargo,
 /area/antag_ship/som/requisition)
 "Hn" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/bridge)
 "Hs" = (
 /obj/machinery/vending/som/lasgun,
@@ -4238,9 +4225,6 @@
 /obj/item/storage/backpack/marine/radiopack/som_net,
 /turf/open/floor/mainship/cargo,
 /area/antag_ship/som/hangar)
-"IQ" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/engi)
 "IS" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -4349,9 +4333,6 @@
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/redtwo,
 /area/antag_ship/som/security)
-"Jy" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/preparation)
 "Jz" = (
 /obj/machinery/telecomms/processor/preset_one/som,
 /turf/open/floor/bcircuit/anim,
@@ -4622,9 +4603,13 @@
 /turf/open/floor/wood,
 /area/antag_ship/som/office/staff)
 "Ll" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
-/turf/open/floor/plating,
-/area/antag_ship/som/bridge)
+/obj/docking_port/stationary/ert/target{
+	id = "som_ert_landing";
+	name = "Som ERT LZ";
+	dir = 4
+	},
+/turf/open/floor/plating/mainship,
+/area/antag_ship/som/upperladders)
 "Lm" = (
 /obj/machinery/light{
 	dir = 1
@@ -4737,8 +4722,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/mess)
 "LW" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
-/turf/open/floor/plating,
+/turf/open/openspace,
 /area/antag_ship/som/upperladders)
 "LX" = (
 /obj/structure/cable,
@@ -4896,7 +4880,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/mess)
 "Nq" = (
-/obj/structure/window/framed/kutjevo/reinforced/hull,
+/obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/plating,
 /area/antag_ship/som/requisition)
 "Nr" = (
@@ -6208,9 +6192,11 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/preparation)
 "Xz" = (
-/obj/structure/ladder,
 /obj/structure/cable,
 /obj/structure/cable/multilayer/multiz,
+/obj/structure/prop/mainship/railing{
+	dir = 4
+	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/upperladders)
 "XA" = (
@@ -6240,7 +6226,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/closed/wall/r_wall/kutjevo/hull,
+/turf/closed/wall/kutjevo,
 /area/antag_ship/som/hangar)
 "XP" = (
 /turf/closed/wall/kutjevo,
@@ -6271,9 +6257,6 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/preparation)
-"Yd" = (
-/turf/closed/wall/r_wall/kutjevo/hull,
-/area/antag_ship/som/office/officers)
 "Yh" = (
 /obj/structure/flora/pottedplant/twentyone,
 /obj/machinery/light,
@@ -6488,17 +6471,17 @@ Lc
 Lc
 Lc
 Lc
-Dl
-Dl
-Dl
-Dl
-Dl
-Dl
-Dl
-Dl
-Dl
-Dl
-Dl
+UK
+UK
+UK
+UK
+UK
+UK
+UK
+UK
+UK
+UK
+UK
 Lc
 Lc
 Lc
@@ -6522,11 +6505,11 @@ tQ
 tQ
 tQ
 tQ
-lL
-lL
-lL
-lL
-Dl
+rV
+rV
+rV
+rV
+UK
 kZ
 fv
 lX
@@ -6537,9 +6520,9 @@ RX
 je
 cQ
 UK
-Dl
-Dl
-Dl
+UK
+UK
+UK
 Lc
 Lc
 Lc
@@ -6577,13 +6560,13 @@ el
 UK
 tY
 ex
-Dl
-tz
+UK
+BO
 Nq
 Nq
 Nq
-tz
-tz
+BO
+BO
 Lc
 Lc
 "}
@@ -6621,7 +6604,7 @@ xA
 xA
 FW
 IV
-tz
+BO
 Lc
 Lc
 "}
@@ -6659,7 +6642,7 @@ xA
 xr
 xA
 xA
-tz
+BO
 Lc
 Lc
 "}
@@ -6697,7 +6680,7 @@ xA
 xA
 xA
 UT
-tz
+BO
 Lc
 Lc
 "}
@@ -6735,7 +6718,7 @@ xA
 xA
 xA
 xA
-tz
+BO
 Lc
 Lc
 "}
@@ -6773,7 +6756,7 @@ bN
 vk
 xA
 Hm
-tz
+BO
 Lc
 Lc
 "}
@@ -6811,7 +6794,7 @@ xA
 xr
 xA
 Xf
-tz
+BO
 Lc
 Lc
 "}
@@ -6849,7 +6832,7 @@ ZT
 wn
 xA
 zN
-tz
+BO
 Lc
 Lc
 "}
@@ -6887,7 +6870,7 @@ ZZ
 jy
 xA
 bR
-tz
+BO
 Lc
 Lc
 "}
@@ -6925,7 +6908,7 @@ ZZ
 jy
 xA
 UT
-tz
+BO
 Lc
 Lc
 "}
@@ -7115,7 +7098,7 @@ ZZ
 jy
 xA
 nE
-tz
+BO
 Lc
 Lc
 "}
@@ -7153,7 +7136,7 @@ dU
 jy
 xA
 mZ
-tz
+BO
 Lc
 Lc
 "}
@@ -7191,7 +7174,7 @@ tP
 it
 xA
 nE
-tz
+BO
 Lc
 Lc
 "}
@@ -7229,7 +7212,7 @@ xA
 xA
 xA
 jN
-tz
+BO
 Lc
 Lc
 "}
@@ -7267,7 +7250,7 @@ JF
 as
 xA
 xA
-tz
+BO
 Lc
 Lc
 "}
@@ -7305,7 +7288,7 @@ oS
 oS
 oS
 oS
-IQ
+oS
 Lc
 Lc
 "}
@@ -7342,7 +7325,7 @@ ho
 oS
 BI
 qc
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7380,7 +7363,7 @@ kt
 Jn
 EJ
 CX
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7418,7 +7401,7 @@ hJ
 oS
 qQ
 DY
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7456,7 +7439,7 @@ HM
 oS
 oS
 oS
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7494,7 +7477,7 @@ qQ
 HR
 qQ
 by
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7532,7 +7515,7 @@ qQ
 qQ
 qQ
 by
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7570,7 +7553,7 @@ qQ
 qQ
 qQ
 Xr
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7646,7 +7629,7 @@ lB
 lB
 Ru
 Tx
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7684,7 +7667,7 @@ Fc
 qQ
 ed
 Tx
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7722,7 +7705,7 @@ jG
 qQ
 ed
 Tx
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7760,7 +7743,7 @@ oS
 oS
 bi
 oS
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7798,7 +7781,7 @@ oK
 oK
 LP
 jU
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7811,7 +7794,7 @@ Lc
 Lc
 Lc
 tQ
-il
+Nw
 Nw
 mk
 Nw
@@ -7836,7 +7819,7 @@ oR
 sT
 oR
 jU
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7849,7 +7832,7 @@ Lc
 Lc
 Lc
 tQ
-il
+CT
 Nw
 mk
 Nw
@@ -7874,7 +7857,7 @@ oR
 MG
 oR
 MK
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7887,8 +7870,8 @@ Lc
 Lc
 Lc
 tQ
+tQ
 Ve
-Nw
 WL
 Nw
 nb
@@ -7912,7 +7895,7 @@ oR
 sT
 oR
 jU
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7950,7 +7933,7 @@ sT
 sT
 jU
 jU
-IQ
+oS
 Lc
 Lc
 Lc
@@ -7963,7 +7946,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 CE
 oN
 Jf
@@ -7988,7 +7971,7 @@ Js
 qQ
 qQ
 qQ
-IQ
+oS
 Lc
 Lc
 Lc
@@ -8001,7 +7984,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 Ua
 QK
 zt
@@ -8025,8 +8008,8 @@ UG
 UG
 UG
 UG
-lf
-IQ
+UG
+oS
 Lc
 Lc
 Lc
@@ -8039,7 +8022,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 ar
 uY
 DW
@@ -8063,7 +8046,7 @@ VU
 dD
 eL
 dH
-lf
+UG
 Lc
 Lc
 Lc
@@ -8077,7 +8060,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 hw
 Mg
 Kx
@@ -8101,7 +8084,7 @@ Uc
 Wf
 LC
 Av
-lf
+UG
 Lc
 Lc
 Lc
@@ -8115,7 +8098,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 Kx
 vr
 gD
@@ -8139,7 +8122,7 @@ Uc
 UG
 UG
 UG
-lf
+UG
 Lc
 Lc
 Lc
@@ -8153,7 +8136,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 gI
 lp
 Cm
@@ -8177,7 +8160,7 @@ VU
 dD
 eL
 dH
-lf
+UG
 Lc
 Lc
 Lc
@@ -8191,7 +8174,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 Kx
 Ko
 Fh
@@ -8215,7 +8198,7 @@ Uc
 Wf
 LC
 Av
-lf
+UG
 Lc
 Lc
 Lc
@@ -8229,7 +8212,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 Kx
 Kx
 Kx
@@ -8253,7 +8236,7 @@ Mm
 UG
 UG
 UG
-lf
+UG
 Lc
 Lc
 Lc
@@ -8267,7 +8250,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 CZ
 Kx
 Kx
@@ -8291,7 +8274,7 @@ VU
 dD
 eL
 dH
-lf
+UG
 Lc
 Lc
 Lc
@@ -8305,7 +8288,7 @@ Lc
 Lc
 Lc
 Lc
-cw
+CE
 rZ
 GI
 Kx
@@ -8329,7 +8312,7 @@ Uc
 Wf
 LC
 Av
-lf
+UG
 Lc
 Lc
 Lc
@@ -8343,7 +8326,7 @@ Lc
 Lc
 xj
 xj
-cw
+CE
 CE
 CE
 CE
@@ -8367,7 +8350,7 @@ Uc
 UG
 UG
 UG
-lf
+UG
 Lc
 Lc
 Lc
@@ -8405,7 +8388,7 @@ VU
 dD
 eL
 dH
-lf
+UG
 Lc
 Lc
 Lc
@@ -8443,7 +8426,7 @@ Uc
 Wf
 LC
 Av
-lf
+UG
 Lc
 Lc
 Lc
@@ -8481,7 +8464,7 @@ Mm
 UG
 UG
 UG
-lf
+UG
 Lc
 Lc
 Lc
@@ -8519,7 +8502,7 @@ VU
 dD
 eL
 dH
-lf
+UG
 Lc
 Lc
 Lc
@@ -8548,7 +8531,7 @@ xH
 fI
 wL
 fI
-Jy
+xH
 UG
 Uc
 Uc
@@ -8557,7 +8540,7 @@ Uc
 Wf
 LC
 Av
-lf
+UG
 Lc
 Lc
 Lc
@@ -8593,9 +8576,9 @@ UG
 UG
 UG
 UG
-lf
-lf
-lf
+UG
+UG
+UG
 Lc
 Lc
 Lc
@@ -8631,7 +8614,7 @@ Cn
 wu
 JX
 Sf
-ii
+fM
 Lc
 Lc
 Lc
@@ -8669,7 +8652,7 @@ Qx
 wu
 fM
 fM
-ii
+fM
 Lc
 Lc
 Lc
@@ -8707,7 +8690,7 @@ zC
 wu
 JX
 Sf
-ii
+fM
 Lc
 Lc
 Lc
@@ -8745,7 +8728,7 @@ zC
 wu
 fM
 fM
-ii
+fM
 Lc
 Lc
 Lc
@@ -8783,7 +8766,7 @@ zC
 wu
 JX
 Sf
-ii
+fM
 Lc
 Lc
 Lc
@@ -8821,7 +8804,7 @@ zC
 wu
 fM
 fM
-ii
+fM
 Lc
 Lc
 Lc
@@ -8859,7 +8842,7 @@ tl
 wu
 JX
 Sf
-ii
+fM
 Lc
 Lc
 Lc
@@ -8897,7 +8880,7 @@ wu
 wu
 fM
 fM
-ii
+fM
 Lc
 Lc
 Lc
@@ -8935,7 +8918,7 @@ wu
 wu
 JX
 Sf
-ii
+fM
 Lc
 Lc
 Lc
@@ -8972,8 +8955,8 @@ fM
 kW
 fM
 fM
-ii
-ii
+fM
+fM
 Lc
 Lc
 Lc
@@ -8991,18 +8974,18 @@ Lc
 Lc
 Lc
 Lc
-qO
-qO
-zl
+mm
+mm
+mm
 MU
 cr
-zl
-zl
-MU
-MU
-MU
-MU
-MU
+mm
+mm
+mz
+mz
+mz
+mz
+mz
 mm
 mm
 fM
@@ -9010,7 +8993,7 @@ wu
 wu
 bH
 bh
-ii
+fM
 Lc
 Lc
 Lc
@@ -9030,7 +9013,7 @@ Lc
 Lc
 Lc
 Lc
-qO
+mm
 AR
 MU
 Er
@@ -9048,7 +9031,7 @@ wu
 tl
 eT
 sL
-ii
+fM
 Lc
 Lc
 Lc
@@ -9068,7 +9051,7 @@ Lc
 Lc
 Lc
 Lc
-qO
+mm
 MU
 MU
 Er
@@ -9086,7 +9069,7 @@ iW
 iW
 sn
 sL
-ii
+fM
 Lc
 Lc
 Lc
@@ -9124,7 +9107,7 @@ Od
 xJ
 xJ
 Gi
-ii
+fM
 Lc
 Lc
 Lc
@@ -9156,13 +9139,13 @@ QU
 QU
 QU
 QU
-qO
-ii
-ii
-ii
-ii
-ii
-ii
+mm
+fM
+fM
+fM
+fM
+fM
+fM
 Lc
 Lc
 Lc
@@ -9182,7 +9165,7 @@ Lc
 Lc
 Lc
 Lc
-qO
+mm
 WD
 yf
 KC
@@ -9194,7 +9177,7 @@ Xg
 Xg
 Xg
 Xg
-qO
+mm
 Lc
 Lc
 Lc
@@ -9220,19 +9203,19 @@ Lc
 Lc
 Lc
 Lc
-qO
-qO
-qO
-qO
-qO
-qO
-qO
-qO
-qO
-qO
-qO
-qO
-qO
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
 Lc
 Lc
 Lc
@@ -9335,16 +9318,16 @@ Lc
 Lc
 Lc
 Hn
-Ll
-Ll
-Ll
-Ll
-Ll
-Ll
-Ll
-Ll
-Ll
-Ll
+hu
+hu
+hu
+hu
+hu
+hu
+hu
+hu
+hu
+hu
 Hn
 ga
 ga
@@ -9415,7 +9398,7 @@ ha
 aa
 ab
 nM
-Ft
+Fg
 Ft
 EZ
 Ui
@@ -9446,7 +9429,7 @@ DK
 DK
 DK
 DK
-Ll
+hu
 rW
 PM
 aa
@@ -9461,7 +9444,7 @@ aa
 aa
 XY
 cq
-Ll
+hu
 DK
 DK
 DK
@@ -9484,7 +9467,7 @@ DK
 DK
 DK
 DK
-Ll
+hu
 rb
 PT
 un
@@ -9499,7 +9482,7 @@ tR
 un
 xa
 ZP
-Ll
+hu
 DK
 DK
 DK
@@ -9522,7 +9505,7 @@ DK
 DK
 DK
 DK
-Ll
+hu
 dF
 aa
 aa
@@ -9537,7 +9520,7 @@ gq
 aa
 aa
 Dx
-Ll
+hu
 DK
 DK
 DK
@@ -9560,7 +9543,7 @@ DK
 DK
 DK
 DK
-Ll
+hu
 mg
 Rs
 aa
@@ -9575,7 +9558,7 @@ AP
 Dd
 Dd
 ah
-Ll
+hu
 DK
 DK
 DK
@@ -9632,11 +9615,11 @@ Lc
 Lc
 hD
 DK
-vm
-vm
-vm
-vm
-vm
+xz
+xz
+xz
+xz
+xz
 xz
 xz
 xz
@@ -9651,11 +9634,11 @@ EM
 EM
 EM
 EM
-dA
-dA
-dA
-dA
-dA
+EM
+EM
+EM
+EM
+EM
 DK
 DK
 DK
@@ -9670,7 +9653,7 @@ Lc
 Lc
 hD
 DK
-gV
+BB
 aF
 CF
 Df
@@ -9693,7 +9676,7 @@ VJ
 VY
 ld
 Ce
-dA
+EM
 DK
 DK
 DK
@@ -9708,7 +9691,7 @@ Lc
 Lc
 hD
 DK
-gV
+BB
 CF
 mB
 go
@@ -9746,7 +9729,7 @@ Lc
 Lc
 hD
 DK
-gV
+BB
 Ji
 qu
 tC
@@ -9784,7 +9767,7 @@ Lc
 Lc
 hD
 DK
-vm
+xz
 xz
 DH
 xz
@@ -9807,7 +9790,7 @@ Cf
 Nh
 nJ
 uk
-dA
+EM
 DK
 DK
 DK
@@ -9822,7 +9805,7 @@ Lc
 Lc
 hD
 DK
-vm
+xz
 ou
 gU
 go
@@ -9845,8 +9828,8 @@ EM
 EM
 Nr
 EM
-dA
-dA
+EM
+EM
 DK
 DK
 DK
@@ -9860,7 +9843,7 @@ Lc
 Lc
 hD
 DK
-gV
+BB
 zL
 Tn
 Lu
@@ -9884,7 +9867,7 @@ VY
 qJ
 do
 Gd
-dA
+EM
 DK
 DK
 DK
@@ -9898,7 +9881,7 @@ Lc
 Lc
 hD
 DK
-gV
+BB
 Pg
 Gy
 GA
@@ -9936,7 +9919,7 @@ Lc
 Lc
 hD
 DK
-gV
+BB
 nz
 Dj
 Jc
@@ -9974,7 +9957,7 @@ Lc
 Lc
 hD
 DK
-vm
+xz
 Xu
 lm
 Jr
@@ -10012,9 +9995,9 @@ Lc
 Lc
 LM
 DK
-vm
-gV
-vm
+xz
+BB
+xz
 xz
 xz
 xz
@@ -10052,7 +10035,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 Kg
 AK
 hf
@@ -10074,7 +10057,7 @@ GK
 JA
 tW
 Rj
-dA
+EM
 DK
 DK
 DK
@@ -10090,7 +10073,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 YC
 yk
 pv
@@ -10112,7 +10095,7 @@ Rz
 Rz
 Rz
 Rz
-tI
+Rz
 DK
 DK
 DK
@@ -10128,7 +10111,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 aU
 aU
 aU
@@ -10150,7 +10133,7 @@ AL
 tw
 YS
 mL
-tI
+Rz
 DK
 DK
 DK
@@ -10166,7 +10149,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 Kg
 AK
 hf
@@ -10188,7 +10171,7 @@ aX
 tw
 Rz
 Rz
-tI
+Rz
 DK
 DK
 DK
@@ -10204,7 +10187,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 Li
 iz
 pv
@@ -10226,7 +10209,7 @@ tw
 tw
 YS
 mL
-tI
+Rz
 DK
 DK
 DK
@@ -10242,7 +10225,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 aU
 aU
 aU
@@ -10264,7 +10247,7 @@ ol
 ol
 aT
 aT
-yi
+aT
 kH
 DK
 DK
@@ -10280,7 +10263,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 Kg
 AK
 hf
@@ -10302,7 +10285,7 @@ Fu
 tw
 YS
 mL
-tI
+Rz
 DK
 DK
 DK
@@ -10318,7 +10301,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 bD
 nL
 pv
@@ -10340,7 +10323,7 @@ tw
 tw
 Rz
 Rz
-tI
+Rz
 DK
 DK
 DK
@@ -10356,7 +10339,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 aU
 aU
 aU
@@ -10378,7 +10361,7 @@ aX
 tw
 YS
 mL
-tI
+Rz
 DK
 DK
 DK
@@ -10394,7 +10377,7 @@ Lc
 hD
 DK
 DK
-vv
+aU
 Kg
 AK
 hf
@@ -10416,7 +10399,7 @@ tw
 tw
 Rz
 Rz
-tI
+Rz
 DK
 DK
 DK
@@ -10432,7 +10415,7 @@ Lc
 LM
 DK
 DK
-vv
+aU
 Ld
 nL
 pv
@@ -10454,14 +10437,14 @@ Qq
 tw
 YS
 mL
-tI
+Rz
 DK
 DK
 DK
 DK
-Km
-Lc
-Lc
+DK
+ga
+pP
 Lc
 "}
 (32,1,2) = {"
@@ -10470,8 +10453,8 @@ Lc
 Lc
 hD
 DK
-vv
-vv
+aU
+aU
 aU
 aU
 aU
@@ -10488,18 +10471,18 @@ Gv
 Gv
 Gv
 rp
-tI
-tI
-tI
-tI
-tI
-DK
-DK
-DK
-DK
+Rz
+Rz
+Rz
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
 Km
-Lc
-Lc
 Lc
 "}
 (33,1,2) = {"
@@ -10509,7 +10492,7 @@ Lc
 hD
 DK
 DK
-ka
+XP
 rG
 Wc
 rG
@@ -10526,18 +10509,18 @@ rG
 rG
 Wc
 fE
-ka
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+XP
+rG
+rG
+rG
+rG
+zl
+Ll
+zl
+rG
+rG
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (34,1,2) = {"
@@ -10547,7 +10530,7 @@ Lc
 hD
 DK
 DK
-ka
+XP
 rG
 rG
 rG
@@ -10565,17 +10548,17 @@ rG
 rG
 fE
 ka
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+rG
+rG
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (35,1,2) = {"
@@ -10585,7 +10568,7 @@ Ac
 DK
 DK
 DK
-LW
+IC
 rG
 rG
 rG
@@ -10602,18 +10585,18 @@ HQ
 wp
 PP
 VI
-LW
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+XP
+dA
+rG
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (36,1,2) = {"
@@ -10623,7 +10606,7 @@ hD
 DK
 DK
 DK
-LW
+IC
 Xz
 pf
 pf
@@ -10640,18 +10623,18 @@ Zw
 rG
 rG
 tx
-LW
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+IC
+rG
+rG
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (37,1,2) = {"
@@ -10661,9 +10644,9 @@ hD
 DK
 DK
 DK
+IC
 LW
-Nf
-rG
+oA
 rG
 rG
 rG
@@ -10678,18 +10661,18 @@ Zw
 rG
 rG
 Nf
-LW
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+IC
+rG
+rG
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (38,1,2) = {"
@@ -10699,9 +10682,9 @@ hD
 DK
 DK
 DK
+IC
 LW
-Nf
-rG
+oA
 rG
 rG
 Rx
@@ -10716,18 +10699,18 @@ aQ
 rG
 rG
 Nf
-LW
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+IC
+rG
+rG
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+XP
 Km
-Lc
-Lc
 Lc
 "}
 (39,1,2) = {"
@@ -10737,8 +10720,8 @@ hD
 DK
 DK
 DK
-LW
-rG
+IC
+tI
 nn
 rG
 rG
@@ -10754,18 +10737,18 @@ rG
 rG
 rG
 rG
-LW
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+XP
+dA
+rG
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+XP
 Km
-Lc
-Lc
 Lc
 "}
 (40,1,2) = {"
@@ -10775,7 +10758,7 @@ hD
 DK
 DK
 DK
-ka
+XP
 rG
 rG
 rG
@@ -10793,17 +10776,17 @@ rG
 rG
 rG
 ka
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+rG
+rG
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+XP
 Km
-Lc
-Lc
 Lc
 "}
 (41,1,2) = {"
@@ -10813,7 +10796,7 @@ hD
 DK
 DK
 DK
-ka
+XP
 na
 rG
 rG
@@ -10830,18 +10813,18 @@ yU
 yU
 sA
 rG
-ka
-DK
-DK
-DK
-DK
-DK
-DK
-DK
-DK
+XP
+rG
+rG
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (42,1,2) = {"
@@ -10849,9 +10832,9 @@ Lc
 Lc
 hD
 DK
-hS
-hS
-ka
+rx
+rx
+XP
 XP
 IC
 IC
@@ -10868,18 +10851,18 @@ XP
 XP
 XP
 XP
-ka
-Yd
-Yd
-DK
-DK
-DK
-DK
-DK
-DK
+XP
+PN
+PN
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (43,1,2) = {"
@@ -10887,7 +10870,7 @@ Lc
 Lc
 hD
 DK
-hS
+rx
 Hv
 jn
 jn
@@ -10908,16 +10891,16 @@ QM
 fw
 ru
 vL
-Yd
-DK
-DK
-DK
-DK
-DK
-DK
+PN
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (44,1,2) = {"
@@ -10925,7 +10908,7 @@ Lc
 Lc
 hD
 DK
-hS
+rx
 NC
 aK
 jT
@@ -10946,16 +10929,16 @@ Cj
 Vs
 jg
 Cr
-Yd
-DK
-DK
-DK
-DK
-DK
-DK
+PN
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (45,1,2) = {"
@@ -10963,7 +10946,7 @@ Lc
 Ac
 DK
 DK
-Fg
+Ok
 jn
 aK
 jT
@@ -10984,16 +10967,16 @@ QM
 PN
 PN
 PN
-Yd
-DK
-DK
-DK
-DK
-DK
-DK
+PN
+zl
+zl
+zl
+zl
+zl
+zl
+zl
+IC
 Km
-Lc
-Lc
 Lc
 "}
 (46,1,2) = {"
@@ -11001,7 +10984,7 @@ Lc
 hD
 DK
 DK
-Fg
+Ok
 jn
 aK
 jT
@@ -11022,16 +11005,16 @@ QM
 fw
 ru
 KK
-Yd
-DK
-DK
-DK
-DK
-DK
-DK
+PN
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
 Km
-Lc
-Lc
 Lc
 "}
 (47,1,2) = {"
@@ -11039,7 +11022,7 @@ Lc
 hD
 DK
 DK
-Fg
+Ok
 jn
 Wt
 jn
@@ -11060,7 +11043,7 @@ Cj
 Vs
 jg
 Cr
-Yd
+PN
 DK
 DK
 DK
@@ -11068,8 +11051,8 @@ DK
 DK
 DK
 DK
-pP
-Lc
+DK
+Km
 Lc
 "}
 (48,1,2) = {"
@@ -11077,7 +11060,7 @@ Lc
 hD
 DK
 DK
-Fg
+Ok
 jn
 lK
 lK
@@ -11098,7 +11081,8 @@ QM
 PN
 PN
 PN
-Yd
+PN
+DK
 DK
 DK
 DK
@@ -11108,14 +11092,13 @@ DK
 DK
 Km
 Lc
-Lc
 "}
 (49,1,2) = {"
 Lc
 hD
 DK
 DK
-Fg
+Ok
 jn
 jn
 gH
@@ -11136,7 +11119,7 @@ QM
 fw
 ru
 nc
-Yd
+PN
 DK
 DK
 DK
@@ -11153,7 +11136,7 @@ Lc
 hD
 DK
 DK
-Fg
+Ok
 jn
 ox
 jT
@@ -11174,7 +11157,7 @@ Cj
 Vs
 jg
 Cr
-Yd
+PN
 DK
 DK
 DK
@@ -11191,7 +11174,7 @@ Lc
 hD
 DK
 DK
-Fg
+Ok
 jn
 ox
 jT
@@ -11212,7 +11195,7 @@ QM
 PN
 PN
 PN
-Yd
+PN
 DK
 DK
 DK
@@ -11229,7 +11212,7 @@ Lc
 LM
 DK
 DK
-hS
+rx
 jn
 ox
 jT
@@ -11250,7 +11233,7 @@ QM
 fw
 ru
 lx
-Yd
+PN
 DK
 DK
 DK
@@ -11267,7 +11250,7 @@ Lc
 Lc
 hD
 DK
-hS
+rx
 CV
 jn
 jn
@@ -11288,7 +11271,7 @@ Cj
 Vs
 jg
 Cr
-Yd
+PN
 DK
 DK
 DK
@@ -11305,7 +11288,7 @@ Lc
 Lc
 hD
 DK
-mz
+FO
 FO
 FO
 FO
@@ -11326,7 +11309,7 @@ RS
 RS
 RS
 RS
-CT
+RS
 DK
 DK
 DK
@@ -11342,8 +11325,8 @@ Lc
 Lc
 Lc
 hD
-mz
-mz
+FO
+FO
 hK
 fh
 Mf
@@ -11364,12 +11347,12 @@ Jm
 RS
 Mi
 Mi
-CT
-CT
-CT
-CT
-CT
-CT
+RS
+RS
+RS
+RS
+RS
+RS
 DK
 Km
 Lc
@@ -11380,7 +11363,7 @@ Lc
 Lc
 Lc
 hD
-mz
+FO
 Tz
 bl
 bl
@@ -11407,7 +11390,7 @@ Jm
 Hc
 Fj
 ae
-CT
+RS
 DK
 Km
 Lc
@@ -11418,7 +11401,7 @@ Lc
 Lc
 Lc
 hD
-mz
+FO
 kA
 bl
 LI
@@ -11445,7 +11428,7 @@ Jm
 BN
 Jm
 Sl
-CT
+RS
 DK
 Km
 Lc
@@ -11456,7 +11439,7 @@ Lc
 Lc
 Lc
 hD
-mz
+FO
 mt
 bl
 bl
@@ -11483,7 +11466,7 @@ Jm
 RS
 RS
 RS
-CT
+RS
 DK
 Km
 Lc
@@ -11494,7 +11477,7 @@ Lc
 Lc
 Lc
 hD
-mz
+FO
 Vj
 bl
 Ta
@@ -11521,7 +11504,7 @@ Jm
 Hc
 Fj
 ae
-CT
+RS
 DK
 Km
 Lc
@@ -11532,9 +11515,9 @@ Lc
 Lc
 Lc
 hD
-mz
-mz
-mz
+FO
+FO
+FO
 FO
 FO
 FO
@@ -11559,7 +11542,7 @@ fA
 BN
 Jm
 Sl
-CT
+RS
 DK
 Km
 Lc
@@ -11572,7 +11555,7 @@ Ac
 DK
 DK
 DK
-mz
+FO
 bl
 bl
 bl
@@ -11597,7 +11580,7 @@ fA
 RS
 RS
 RS
-CT
+RS
 DK
 Km
 Lc
@@ -11610,7 +11593,7 @@ hD
 DK
 DK
 DK
-mz
+FO
 gs
 Lx
 YJ
@@ -11635,7 +11618,7 @@ Jm
 Hc
 Fj
 ae
-CT
+RS
 DK
 Km
 Lc
@@ -11648,7 +11631,7 @@ hD
 DK
 DK
 DK
-mz
+FO
 bl
 hd
 bl
@@ -11673,7 +11656,7 @@ Jm
 BN
 Jm
 Sl
-CT
+RS
 DK
 Km
 Lc
@@ -11685,8 +11668,8 @@ Lc
 hD
 DK
 DK
-mz
-mz
+FO
+FO
 Lq
 Yl
 Lq
@@ -11694,24 +11677,24 @@ FO
 FO
 FO
 FO
-mz
-mz
+FO
+FO
 sa
-mz
-mz
-CT
-CT
-CT
+FO
+FO
+RS
+RS
+RS
 RS
 RS
 dn
 RS
 RS
-CT
-CT
-CT
-CT
-CT
+RS
+RS
+RS
+RS
+RS
 DK
 Km
 Lc
@@ -11723,7 +11706,7 @@ Lc
 hD
 DK
 DK
-oA
+hH
 lY
 oJ
 JY
@@ -11732,20 +11715,20 @@ Sy
 hH
 zm
 gO
-oA
+hH
 BH
 Pl
 BH
 gv
-mz
+FO
 vf
-CT
+RS
 ob
 Up
 Ec
 Up
 Vx
-CT
+RS
 DK
 DK
 DK
@@ -11761,7 +11744,7 @@ Lc
 LM
 DK
 DK
-oA
+hH
 pC
 QC
 Kr
@@ -11770,20 +11753,20 @@ PA
 pi
 mN
 rL
-oA
+hH
 ZB
 Jv
 BH
 uX
-mz
+FO
 Wa
-CT
+RS
 ob
 bn
 sv
 Up
 Vx
-CT
+RS
 DK
 DK
 DK
@@ -11799,7 +11782,7 @@ Lc
 Lc
 hD
 DK
-oA
+hH
 WR
 VB
 uu
@@ -11808,20 +11791,20 @@ ME
 hH
 Hd
 mR
-oA
+hH
 BH
 gt
 BH
 QB
-mz
+FO
 vf
-CT
+RS
 ps
 rh
 rh
 rh
 jH
-CT
+RS
 DK
 DK
 DK
@@ -11837,29 +11820,29 @@ Lc
 Lc
 hD
 DK
-oA
+hH
 WR
 WR
 NR
 Hw
 uA
-oA
-oA
-oA
-oA
-mz
-mz
-mz
-mz
-mz
+hH
+hH
+hH
+hH
+FO
+FO
+FO
+FO
+FO
 vf
-CT
-CT
-CT
-CT
-CT
-CT
-CT
+RS
+RS
+RS
+RS
+RS
+RS
+RS
 DK
 DK
 DK
@@ -11875,13 +11858,13 @@ Lc
 Lc
 hD
 DK
-oA
+hH
 jF
 jF
-oA
-oA
-oA
-oA
+hH
+hH
+hH
+hH
 DK
 DK
 DK

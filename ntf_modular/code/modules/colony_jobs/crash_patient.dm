@@ -301,8 +301,8 @@
 	var/buyers_want_them = faction == FACTION_NEUTRAL ? (GLOB.faction_to_alignement[user.faction] == ALIGNEMENT_HOSTILE) : can_sell_human_body(src, user.faction)
 	if(!buyers_want_them)
 		return FALSE
-	SSpoints.add_supply_points(user.faction, CAPTIVE_PRICE)
-	SSpoints.export_history += new /datum/export_report(CAPTIVE_PRICE, "[real_name] (captive)", user.faction, 0)
+	var/credited = SSpoints.add_supply_points(user.faction, CAPTIVE_PRICE, FALSE, TRUE)
+	SSpoints.export_history += new /datum/export_report(credited, "[real_name] (captive)", user.faction, 0)
 	if(transfer_between_accounts(get_requisitions_fund(user.faction), get_or_create_account(user), CAPTIVE_PRICE * SELLER_SHARE, "Seller's share for [real_name]", "Export Pad"))
 		to_chat(user, span_notice("(N-UI) Transaction: You've been paid [CAPTIVE_PRICE * SELLER_SHARE]c: Seller share."))
 		user.playsound_local(user, 'sound/effects/perk_unlock.ogg', 60)

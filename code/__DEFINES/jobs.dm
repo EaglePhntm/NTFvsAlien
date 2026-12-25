@@ -183,7 +183,7 @@ PMC_MEDIC, PMC_ENGINEER, PMC_GUNNER, PMC_STANDARD, PMC_SNIPER, PMC_LEADER,\
 "KN Standard", "KN Engineer", "KN Medic", "KN Specialist", "KN Combat Escort", "KN Synthetic", "KN Ripperdoc", "KN Squad Leader",\
 "CM Standard", "CM Medic", "CM Guardsman", "CM Squad Leader", "CM Base Technician",\
 "Prisoner", "SOM Prisoner", "Cult Prisoner",\
-"Morale Officer", "Worker", "Archercorp Liaison", "Novamed Liaison", "TRANSCo Liaison", "Kurogane Liaison", "Colonial Militia Representative", "Cult Representative", "Sons of Mars Representative", "Cult Messiah", "CM Commander", "CM Militia Captain", "Colony Department Head"))
+"Morale Officer", "Worker", "Archercorp Liaison", "Novamed Liaison", "TRANSCo Liaison", "Kurogane Liaison", "Colonial Militia Representative", "Cult Representative", "Sons of Mars Representative", "Cult Messiah", "CM Commander", "CM Militia Captain", "Colony Department Head", CMB_MARSHAL, CMB_INVESTIGATOR, CMB_DEPUTY))
 
 GLOBAL_LIST_INIT(jobs_xenos, list(ROLE_XENOMORPH, ROLE_XENO_QUEEN, ROLE_XENO_HUGGER))
 GLOBAL_LIST_INIT(jobs_fallen_marine, typecacheof(list(/datum/job/fallen/marine), TRUE))

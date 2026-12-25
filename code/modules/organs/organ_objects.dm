@@ -61,7 +61,8 @@
 			var/list/L = list()
 			if(B.data["blood_DNA"])
 				L = list(B.data["blood_DNA"] = B.data["blood_type"])
-			TU.add_blood(L, B.color)
+			TU.add_blood(B.color)
+			TU.add_blood_DNA(L)
 		//blood_splatter(src,B,1)
 
 	take_damage(rand(0,1), effects = FALSE)
@@ -213,7 +214,8 @@
 		var/list/L = list()
 		if(B.data["blood_DNA"])
 			L = list(B.data["blood_DNA"] = B.data["blood_type"])
-		TU.add_blood(L, B.color)
+		TU.add_blood(B.color)
+		TU.add_blood_DNA(L)
 
 
 	user.temporarilyRemoveItemFromInventory(src)

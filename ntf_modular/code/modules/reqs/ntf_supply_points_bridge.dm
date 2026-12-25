@@ -1,23 +1,27 @@
 // Modular bridge: requisition "points" become faction requisitions-fund money.
 // Hooked from core points subsystem with uniquely named helpers.
 
-/proc/points_add_supply_points(datum/controller/subsystem/points/SS, faction, amount, new_faction = FALSE)
+/// Credits requisitions income. Export sales pay faction_sales_tax_rate(faction) to Command.
+/// Returns the amount actually credited to the faction's requisitions fund, or null if this faction doesn't use one.
+/proc/points_add_supply_points(datum/controller/subsystem/points/SS, faction, amount, new_faction = FALSE, is_export = FALSE)
 	if(!SS || !faction || !amount)
-		return FALSE
+		return null
 	if(faction in GLOB.noncanon_factions)
-		return FALSE
+		return null
 
 	initialize_funds()
-	var/tax_rate = faction_sales_tax_rate(faction)
-	var/tax = max(0, round(amount * tax_rate, 0.01))
+	var/tax = 0
+	var/tax_rate = 0
+	if(is_export)
+		tax_rate = faction_sales_tax_rate(faction)
+		tax = max(0, round(amount * tax_rate, 0.01))
+		var/datum/money_account/command_fund = tax > 0 ? get_department_fund(faction, COMMAND_DEPARTMENT) : null
+		if(tax > 0 && (!command_fund || !deposit_to_account(command_fund, tax, "Export Sales Tax", "Sales tax on [round(amount, 0.01)]c of exports", "ASRS TAX")))
+			tax = 0
 	var/net_amount = round(amount - tax, 0.01)
-	add_requisitions_budget(faction, net_amount, "Requisitions income (after [tax_rate * 100]% export sales tax)", "ASRS")
-	if(tax > 0)
-		var/datum/money_account/command_fund = get_department_fund(faction, COMMAND_DEPARTMENT)
-		if(command_fund)
-			deposit_to_account(command_fund, tax, "Export Sales Tax", "Tax from ASRS export sales", "ASRS TAX")
+	add_requisitions_budget(faction, net_amount, is_export ? "Export income (after [tax_rate * 100]% sales tax)" : "Requisitions income", "ASRS")
 	SS.supply_points[faction] = round(get_requisitions_budget(faction), 0.01)
-	return TRUE
+	return net_amount
 
 /proc/points_approve_request(datum/controller/subsystem/points/SS, datum/supply_order/O, mob/living/user)
 	if(!SS || !O || !user)

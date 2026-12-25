@@ -195,7 +195,7 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 /obj/item/research_product/refined_ingots/supply_export(faction_selling, mob/user)
 	if(!export_points)
 		return FALSE
-	SSpoints.add_supply_points(faction_selling, export_points)
+	var/credited = SSpoints.add_supply_points(faction_selling, export_points, FALSE, TRUE)
 	//SSpoints.add_dropship_points(faction_selling, round(export_points / 2))
-	GLOB.round_statistics.points_from_mining += export_points
-	return list(new /datum/export_report(export_points, name, faction_selling, round(export_points / 2)))
+	GLOB.round_statistics.points_from_mining += credited
+	return list(new /datum/export_report(credited, name, faction_selling, round(export_points / 2)))

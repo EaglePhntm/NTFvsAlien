@@ -309,6 +309,9 @@
 	b_color = species.blood_color
 
 	..()
+	T ||= get_turf(src)
+	if(get_blood_id() == "blood")
+		T?.add_blood_DNA(get_blood_dna())
 
 /mob/living/carbon/xenomorph/add_splatter_floor(turf/T, small_drip, b_color)
 	if(!T)

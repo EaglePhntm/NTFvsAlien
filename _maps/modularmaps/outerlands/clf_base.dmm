@@ -632,6 +632,14 @@
 	},
 /turf/open/floor/kutjevo/colors/red/edge,
 /area/antag_ship/clf_base/real/armory)
+"gi" = (
+/obj/docking_port/stationary/ert/target{
+	id = "coe_ert_landing";
+	name = "CoE ERT LZ";
+	dir = 4
+	},
+/turf/open/floor/plating/mainship,
+/area/antag_ship/clf_base/facade/parklot)
 "gq" = (
 /obj/structure/largecrate/supply/generator,
 /turf/open/floor/kutjevo/colors/orange/edge,
@@ -1829,10 +1837,10 @@
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/breakroom)
 "sU" = (
-/obj/structure/cable,
-/obj/structure/cable,
-/turf/closed/mineral/smooth,
-/area/antag_ship/clf_base/caves/surface)
+/obj/effect/urban/decal/road/lines4,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/floor/grass,
+/area/antag_ship/clf_base/facade/parklot)
 "sV" = (
 /obj/effect/map_spawner/standing_pole,
 /turf/open/floor/kutjevo/colors/purple,
@@ -3660,9 +3668,8 @@
 /turf/open/floor/kutjevo/colors/yellow,
 /area/antag_ship/clf_base/real/engi)
 "Nq" = (
-/obj/structure/inflatable/wall,
-/turf/open/floor/plating/ground/drought/cave,
-/area/antag_ship/clf_base/caves/surface)
+/turf/open/floor/plating/mainship,
+/area/antag_ship/clf_base/facade/parklot)
 "Nt" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/purple/edge{
@@ -3816,6 +3823,10 @@
 /obj/structure/cable,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
+"OR" = (
+/obj/effect/urban/decal/road/lines3,
+/turf/open/floor/grass,
+/area/antag_ship/clf_base/facade/parklot)
 "OZ" = (
 /obj/machinery/light{
 	dir = 8
@@ -3839,9 +3850,8 @@
 /turf/closed/wall/wood,
 /area/antag_ship/clf_base/facade/parklot)
 "Ph" = (
-/obj/structure/inflatable/door,
 /turf/open/floor/plating/ground/drought/cave,
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/clf_base/facade/parklot)
 "Pz" = (
 /obj/structure/cable,
 /turf/open/floor/orange_edge{
@@ -4693,6 +4703,10 @@
 	dir = 4
 	},
 /area/antag_ship/clf_base/real/reedroom)
+"Yx" = (
+/obj/effect/urban/decal/road/lines4,
+/turf/open/floor/grass,
+/area/antag_ship/clf_base/facade/parklot)
 "Yy" = (
 /obj/effect/urban/decal/road/road_edge/four,
 /obj/effect/turf_decal/medical_decals/triage/edge{
@@ -7934,13 +7948,13 @@ tK
 tK
 tK
 tK
-lI
+Yx
 sU
-lI
-lI
-lI
-lI
-lI
+Nq
+gi
+Nq
+UH
+UH
 lI
 lI
 lI
@@ -7974,14 +7988,14 @@ nh
 tK
 tK
 tK
-Ht
-lI
-lI
-lI
-lI
-lI
-lI
-lI
+OR
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
 lI
 lI
 lI
@@ -8015,14 +8029,14 @@ eH
 tK
 tK
 tK
-Ht
-lI
-lI
-xC
-xC
-xC
-xC
-xC
+OR
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
 xC
 xC
 lI
@@ -8056,15 +8070,15 @@ nh
 tK
 tK
 tK
-tK
-lI
-xC
-xC
-xC
-xC
-xC
-xC
-xC
+OR
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Ph
 xC
 xC
 lI
@@ -8097,15 +8111,15 @@ dQ
 tK
 tK
 tK
-tK
+OR
 Nq
-xC
-xC
-xC
-xC
-xC
-xC
-xC
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Ph
 xC
 xC
 lI
@@ -8139,14 +8153,14 @@ oC
 oC
 oC
 ck
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
 Ph
-xC
-xC
-xC
-xC
-xC
-xC
-xC
 xC
 xC
 xC
@@ -8180,14 +8194,14 @@ Al
 Al
 Al
 gz
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
 Ph
-xC
-xC
-xC
-xC
-xC
-xC
-xC
 xC
 xC
 xC
@@ -8222,12 +8236,12 @@ Vb
 Vb
 nT
 Nq
-xC
-xC
-xC
-xC
-xC
-xC
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
 xC
 xC
 xC
@@ -8262,15 +8276,15 @@ Yn
 gA
 Yn
 fc
-lI
-xC
-xC
-xC
-xC
-xC
-xC
-xC
-xC
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Ph
+Ph
 xC
 xC
 xC
@@ -8303,15 +8317,15 @@ sH
 ev
 Vy
 WG
-lI
-xC
-xC
-xC
-xC
-xC
-xC
-xC
-xC
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Ph
+Ph
 xC
 xC
 xC
@@ -8344,14 +8358,14 @@ DV
 DV
 DV
 iJ
-lI
-xC
-xC
-xC
-xC
-xC
-xC
-xC
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Ph
 xC
 xC
 xC
@@ -8385,14 +8399,14 @@ zZ
 zZ
 zZ
 iJ
-lI
-lI
-xC
-xC
-xC
-xC
-xC
-xC
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Ph
 xC
 xC
 xC
@@ -8426,13 +8440,13 @@ zZ
 zZ
 zZ
 iJ
-lI
-lI
-xC
-xC
-xC
-xC
-xC
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
+Nq
 xC
 xC
 xC
@@ -8467,12 +8481,12 @@ zZ
 zZ
 zZ
 iJ
-lI
-lI
+Ph
+Ph
 xC
-xC
-xC
-xC
+Ph
+Ph
+Ph
 xC
 xC
 xC
@@ -8508,8 +8522,8 @@ zZ
 zZ
 zZ
 pp
-lI
-lI
+Ph
+xC
 xC
 xC
 xC
@@ -8551,7 +8565,7 @@ zZ
 iJ
 lI
 lI
-lI
+xC
 xC
 xC
 xC
