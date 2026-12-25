@@ -104,7 +104,7 @@
 	if(isnull(new_name))
 		return TRUE
 	var/new_desc = tgui_input_text(user, "Describe the evidence, or leave this empty.", name, max_length = 200)
-	if(!can_change(user) || !user.is_holding(I) || !shown || length(shown.evidence) >= MAX_CASE_EVIDENCE)
+	if(!can_change(user) || !user.is_holding(I) || !(shown in cases) || length(shown.evidence) >= MAX_CASE_EVIDENCE)
 		return TRUE
 	if(!passes_ic_filter(html_decode("[new_name] [new_desc]"), user))
 		return TRUE
