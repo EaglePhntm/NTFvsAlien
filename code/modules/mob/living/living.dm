@@ -585,6 +585,10 @@
 
 
 /mob/living/proc/take_over(mob/M, bypass)
+	if(QDELETED(src)) // Someone else was quicker.
+		to_chat(M, span_warning("That mob has already been taken."))
+		return FALSE
+
 	if(!M.mind)
 		to_chat(M, span_warning("You don't have a mind."))
 		return FALSE
