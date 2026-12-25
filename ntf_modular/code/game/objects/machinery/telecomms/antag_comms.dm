@@ -3,7 +3,7 @@
 //CM/ICC
 /obj/machinery/telecomms/bus/preset_four/cm
 	id = "Bus cm"
-	freq_listening = list(FREQ_ICC)
+	freq_listening = list(FREQ_ICC, FREQ_CMB)
 	autolinkers = list("processor4_cm", "common_cm")
 
 /obj/machinery/telecomms/processor/preset_four/cm
@@ -12,7 +12,7 @@
 
 /obj/machinery/telecomms/server/presets/common/cm
 	id = "Common Server CM"
-	freq_listening = list(FREQ_ICC)
+	freq_listening = list(FREQ_ICC, FREQ_CMB)
 	autolinkers = list("common_cm")
 
 /obj/machinery/telecomms/hub/preset/cm
@@ -23,7 +23,7 @@
 /obj/machinery/telecomms/receiver/preset_right/cm
 	id = "Receiver B cm"
 	autolinkers = list("receiverB_cm") // link to relay
-	freq_listening = list(FREQ_ICC)
+	freq_listening = list(FREQ_ICC, FREQ_CMB)
 
 /obj/machinery/telecomms/broadcaster/preset_left/cm
 	id = "Broadcaster A cm"
@@ -31,7 +31,7 @@
 	autolinkers = list("broadcasterA_cm")
 
 /obj/machinery/telecomms/allinone/cm
-	freq_listening = list(FREQ_ICC)
+	freq_listening = list(FREQ_ICC, FREQ_CMB)
 
 
 //KN

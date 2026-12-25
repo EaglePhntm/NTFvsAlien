@@ -120,6 +120,9 @@
 		/datum/job/som/civilian/liaison_som = 1,
 		/datum/job/vsd_squad/liaison_kurogane = 1,
 		/datum/job/icc/department_head = 4,
+		/datum/job/icc/security/marshal = 1,
+		/datum/job/icc/security/investigator = 2,
+		/datum/job/icc/security/deputy = 4,
 	)
 	enable_fun_tads = TRUE
 	xenorespawn_time = 2 MINUTES
@@ -622,6 +625,9 @@ alt gamemodes
 		/datum/job/terragov/civilian/liaison_transco = 1,
 		/datum/job/icc/liaison_cm = 1,
 		/datum/job/icc/department_head = 4,
+		/datum/job/icc/security/marshal = 1,
+		/datum/job/icc/security/investigator = 2,
+		/datum/job/icc/security/deputy = 4,
 		/datum/job/cult/liaison_cult = 1,
 		/datum/job/som/civilian/liaison_som = 1,
 		/datum/job/vsd_squad/liaison_kurogane = 1,

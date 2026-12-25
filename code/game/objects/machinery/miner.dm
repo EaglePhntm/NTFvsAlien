@@ -152,12 +152,12 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 			required_ticks = 35
 		if(MINER_AUTOMATED)
 			if(stored_mineral)
-				SSpoints.add_supply_points(faction, mineral_value * stored_mineral)
+				var/credited = SSpoints.add_supply_points(faction, mineral_value * stored_mineral, FALSE, TRUE)
 				//SSpoints.add_dropship_points(faction, dropship_bonus * stored_mineral)
-				GLOB.round_statistics.points_from_mining += mineral_value * stored_mineral
+				GLOB.round_statistics.points_from_mining += credited
 				do_sparks(5, TRUE, src)
 				playsound(loc,'sound/effects/phasein.ogg', 50, FALSE)
-				say("Ore shipment has been sold for [mineral_value * stored_mineral] points.")
+				say("Ore shipment has been sold for [credited] points.")
 				stored_mineral = 0
 				start_processing()
 	miner_upgrade_type = upgrade.uptype
@@ -367,14 +367,14 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 		to_chat(user, span_warning("[src] is not ready to produce a shipment yet!"))
 		return
 
-	SSpoints.add_supply_points(faction, mineral_value * stored_mineral)
+	var/credited = SSpoints.add_supply_points(faction, mineral_value * stored_mineral, FALSE, TRUE)
 
 	//SSpoints.add_dropship_points(faction, dropship_bonus * stored_mineral)
 
-	GLOB.round_statistics.points_from_mining += mineral_value * stored_mineral
+	GLOB.round_statistics.points_from_mining += credited
 	do_sparks(5, TRUE, src)
 	playsound(loc,'sound/effects/phasein.ogg', 50, FALSE)
-	say("Ore shipment has been sold for [mineral_value * stored_mineral] points.")
+	say("Ore shipment has been sold for [credited] points.")
 	stored_mineral = 0
 	start_processing()
 
@@ -398,12 +398,12 @@ GLOBAL_VAR_INIT(plat_crate_value, PLATINUM_CRATE_SELL_AMOUNT)
 				if(isopenturf(get_step(loc, direction))) //Must be open on one side to operate
 					unblocked = TRUE
 			if(unblocked)
-				SSpoints.add_supply_points(faction, mineral_value)
+				var/credited = SSpoints.add_supply_points(faction, mineral_value, FALSE, TRUE)
 				//SSpoints.add_dropship_points(faction, dropship_bonus)
-				GLOB.round_statistics.points_from_mining += mineral_value
+				GLOB.round_statistics.points_from_mining += credited
 				do_sparks(5, TRUE, src)
 				playsound(loc,'sound/effects/phasein.ogg', 50, FALSE)
-				say("Ore shipment has been sold for [mineral_value] points.")
+				say("Ore shipment has been sold for [credited] points.")
 				add_tick = 0
 				return
 			else

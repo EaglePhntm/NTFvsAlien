@@ -14,6 +14,7 @@
 
 /datum/data/record/Destroy()
 	photo_appearance = null
+	encoded_photos = null
 	return ..()
 
 /// Remembers how someone looks, for their record photos.
@@ -25,10 +26,9 @@
 	// getFlatIcon() only uses the direction it's given if this one is south. Otherwise both photos show whichever way they were facing.
 	general_record.photo_appearance.dir = SOUTH
 
-/// Sends a record's photo to the user and returns the file name to use as an img source, or null if there is none.
-/// field is "photo_front" or "photo_side".
-/proc/send_record_photo(mob/user, datum/data/record/record, field)
-	if(!user?.client || !record)
+/// A record's photo, or null if there is none. field is "photo_front" or "photo_side".
+/proc/get_record_photo(datum/data/record/record, field)
+	if(!record)
 		return null
 	if(!record.fields[field] && record.photo_appearance)
 		var/icon/flat = getFlatIcon(record.photo_appearance, field == "photo_side" ? WEST : SOUTH, no_anim = TRUE)
@@ -38,10 +38,34 @@
 	var/obj/item/photo/photo = record.fields[field]
 	if(!istype(photo) || !photo.picture?.picture_image)
 		return null
+	return photo
+
+/// Sends a record's photo to the user and returns the file name to use as an img source, or null if there is none.
+/proc/send_record_photo(mob/user, datum/data/record/record, field)
+	if(!user?.client)
+		return null
+	var/obj/item/photo/photo = get_record_photo(record, field)
+	if(!photo)
+		return null
 	// The name changes with the photo so the browser can't show somebody else's cached one.
 	var/file_name = "[field]_[ckey(REF(photo))].png"
 	DIRECT_OUTPUT(user, browse_rsc(photo.picture.picture_image, file_name))
 	return file_name
+
+/datum/data/record
+	/// Encoded photos for tgui windows, as list(field = list(photo, base64)).
+	var/list/encoded_photos
+
+/// A record's photo as base64, or null if there is none.
+/proc/get_record_photo_base64(datum/data/record/record, field)
+	var/obj/item/photo/photo = get_record_photo(record, field)
+	if(!photo)
+		return null
+	var/list/encoded = LAZYACCESS(record.encoded_photos, field)
+	if(!encoded || encoded[1] != photo)
+		encoded = list(photo, icon2base64(photo.picture.picture_image))
+		LAZYSET(record.encoded_photos, field, encoded)
+	return encoded[2]
 
 /// The img tag for a record's photo, or a placeholder.
 /proc/record_photo_html(mob/user, datum/data/record/record, field, size = 80)

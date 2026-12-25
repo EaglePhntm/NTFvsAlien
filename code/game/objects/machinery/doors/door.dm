@@ -122,6 +122,7 @@
 /obj/machinery/door/proc/bumpopen(mob/user as mob)
 	if(operating)
 		return
+	add_fingerprint(user, "bumpopen")
 
 	if(!requiresID())
 		user = null

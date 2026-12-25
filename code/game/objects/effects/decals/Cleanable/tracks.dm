@@ -10,23 +10,13 @@
 #define TRACKS_GOING_EAST 64
 #define TRACKS_GOING_WEST 128
 
-// 5 seconds
-#define TRACKS_CRUSTIFY_TIME 50
-
-// color-dir-dry
-// TODO VERY SHITCODE, USE TG CODE FOR ME PLEASE
 /datum/fluidtrack
-	var/direction=0
-	var/basecolor="#A10808"
-	var/wet=0
-	var/fresh=1
-	var/crusty=0
-	var/image/overlay
+	var/direction = 0
+	var/basecolor = "#A10808"
 
-/datum/fluidtrack/New(_direction,_color,_wet)
-	direction=_direction
-	basecolor=_color
-	wet=_wet
+/datum/fluidtrack/New(direction, basecolor)
+	src.direction = direction
+	src.basecolor = basecolor
 
 // Footprints, tire trails...
 /obj/effect/decal/cleanable/blood/tracks
@@ -37,22 +27,8 @@
 	icon_state = ""
 	var/coming_state="blood1"
 	var/going_state="blood2"
-	var/updatedtracks=0
-
-	// dir = id in stack
-	var/list/setdirs=list(
-		"1"=0,
-		"2"=0,
-		"4"=0,
-		"8"=0,
-		"16"=0,
-		"32"=0,
-		"64"=0,
-		"128"=0
-	)
-
-	// List of laid tracks and their colors.
-	var/list/datum/fluidtrack/stack=list()
+	/// The latest track for each direction bit, as "[bit]" = track.
+	var/list/datum/fluidtrack/stack = list()
 
 	/**
 	* Add tracks to an existing trail.
@@ -63,82 +39,32 @@
 	* @param bloodcolor Color of the blood when wet.
 	*/
 /obj/effect/decal/cleanable/blood/tracks/proc/AddTracks(list/DNA, comingdir, goingdir, bloodcolor="#A10808")
-	var/updated=0
 	// Shift our goingdir 4 spaces to the left so it's in the GOING bitblock.
-	var/realgoing=goingdir<<4
+	var/added = comingdir | (goingdir << 4)
+	for(var/bit in GLOB.bitflags)
+		if(bit > TRACKS_GOING_WEST)
+			break
+		if(added & bit)
+			stack["[bit]"] = new /datum/fluidtrack(bit, bloodcolor)
+	dirs |= added
+	update_icon()
 
-	// Current bit
-	var/b=0
-
-	// When tracks will start to dry out
-	var/t=world.time + TRACKS_CRUSTIFY_TIME
-
-	var/datum/fluidtrack/track
-
-	// Process 4 bits
-	for(var/bi=0;bi<4;bi++)
-		b=1<<bi
-		// COMING BIT
-		// If setting
-		if(comingdir&b)
-			// If not wet or not set
-			if(dirs&b)
-				var/sid=setdirs["[b]"]
-				track=stack[sid]
-				if(track.wet==t && track.basecolor==bloodcolor)
-					continue
-				// Remove existing stack entry
-				stack.Remove(track)
-			track=new /datum/fluidtrack(b,bloodcolor,t)
-			stack.Add(track)
-			setdirs["[b]"]=stack.Find(track)
-			updatedtracks |= b
-			updated=1
-
-		// GOING BIT (shift up 4)
-		b=b<<4
-		if(realgoing&b)
-			// If not wet or not set
-			if(dirs&b)
-				var/sid=setdirs["[b]"]
-				track=stack[sid]
-				if(track.wet==t && track.basecolor==bloodcolor)
-					continue
-				// Remove existing stack entry
-				stack.Remove(track)
-			track=new /datum/fluidtrack(b,bloodcolor,t)
-			stack.Add(track)
-			setdirs["[b]"]=stack.Find(track)
-			updatedtracks |= b
-			updated=1
-
-	dirs |= comingdir|realgoing
-	if(updated)
-		update_icon()
+/obj/effect/decal/cleanable/blood/tracks/update_icon_state()
+	. = ..()
+	// Unlike a splatter, these have to line up with where somebody walked.
+	color = null
+	pixel_x = 0
+	pixel_y = 0
+	transform = null
 
 /obj/effect/decal/cleanable/blood/tracks/update_overlays()
 	. = ..()
-	var/truedir=0
-
-	// Update ONLY the overlays that have changed.
-	for(var/datum/fluidtrack/track in stack)
-		var/stack_idx=setdirs["[track.direction]"]
-		var/state=coming_state
-		truedir=track.direction
-		if(truedir&240) // Check if we're in the GOING block
-			state=going_state
-			truedir=truedir>>4
-
-		if(track.overlay)
-			track.overlay=null //todo, not handling track overlays properly. fuck this shitcode.
-		var/image/I = image(icon, icon_state=state, dir=num2dir(truedir))
-		I.color = track.basecolor
-
-		track.fresh=0
-		track.overlay=I
-		stack[stack_idx]=track
-		. += I
-	updatedtracks=0 // Clear our memory of updated tracks.
+	for(var/key in stack)
+		var/datum/fluidtrack/track = stack[key]
+		var/is_going = track.direction >= TRACKS_GOING_NORTH
+		var/image/print = image(icon, icon_state = is_going ? going_state : coming_state, dir = is_going ? track.direction >> 4 : track.direction)
+		print.color = track.basecolor
+		. += print
 
 /obj/effect/decal/cleanable/blood/tracks/footprints
 	name = "wet footprints"

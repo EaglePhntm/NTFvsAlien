@@ -12,6 +12,7 @@
 #define STATE_RELATIONS 11
 #define STATE_LOANS 12
 #define STATE_ERT 13
+#define STATE_DISTRESS_CONFIRM 14
 
 //Note: Commented out procs are things I left alone and did not revise. Usually AI-related interactions.
 
@@ -317,9 +318,13 @@
 			state = STATE_DEFAULT
 			return TRUE
 
+		if("distressmenu")
+			state = STATE_DISTRESS
+			return TRUE
+
 		if("distress")
-			if(state != STATE_DISTRESS)
-				state = STATE_DISTRESS
+			if(state != STATE_DISTRESS_CONFIRM)
+				state = STATE_DISTRESS_CONFIRM
 				return TRUE
 
 			if(!CONFIG_GET(flag/infestation_ert_allowed))
@@ -684,3 +689,4 @@
 #undef STATE_RELATIONS
 #undef STATE_LOANS
 #undef STATE_ERT
+#undef STATE_DISTRESS_CONFIRM

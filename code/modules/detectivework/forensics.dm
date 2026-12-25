@@ -1,72 +1,169 @@
-//This is the output of the stringpercent(print) proc, and means about 80% of
-//the print must be there for it to be complete.  (Prints are 32 digits)
-#define FINGERPRINT_COMPLETE 6
-/proc/is_complete_print(print)
-	return stringpercent(print) <= FINGERPRINT_COMPLETE
+// Fingerprints, clothing fibers and blood that people leave on things by using them. Read with a forensic scanner.
+// Separate from atom.fingerprints, which records ckeys for admins.
 
-/atom/var/list/suit_fibers
-//! todo: is this entire file deprecated and should be removed?
-/atom/proc/add_fibers(mob/living/carbon/human/M)
-	if(M.gloves)
-		var/obj/item/clothing/gloves/G = M.gloves
-		if(G.transfer_blood) //bloodied gloves transfer blood to touched objects
-			if(add_blood(G.blood_color)) //only reduces the bloodiness of our gloves if the item wasn't already bloody
-				G.transfer_blood--
-	else if(M.bloody_hands)
-		if(add_blood(M.blood_color))
-			M.bloody_hands--
+/// Makes everyone's fingerprints and DNA different each round.
+GLOBAL_VAR_INIT(forensics_salt, rand(1, 1000000))
 
-	if(!suit_fibers) suit_fibers = list()
-	var/fibertext
-	var/item_multiplier = istype(src,/obj/item)?1.2:1
-	var/suit_coverage = 0
-	if(M.wear_suit)
-		fibertext = "Material from \a [M.wear_suit]."
-		if(prob(10*item_multiplier) && !(fibertext in suit_fibers))
-			suit_fibers += fibertext
-		suit_coverage = M.wear_suit.armor_protection_flags
+/atom
+	/// Evidence left on this. Null until somebody leaves some.
+	var/datum/forensics/forensics
 
-	if(M.w_uniform && (M.w_uniform.armor_protection_flags & ~suit_coverage))
-		fibertext = "Fibers from \a [M.w_uniform]."
-		if(prob(15*item_multiplier) && !(fibertext in suit_fibers))
-			suit_fibers += fibertext
+/datum/forensics
+	/// Fingerprints, by hash.
+	var/list/prints
+	/// Descriptions of clothing fibers.
+	var/list/fibers
+	/// Blood DNA hash => blood type.
+	var/list/blood
 
-	if(M.gloves && (M.gloves.armor_protection_flags & ~suit_coverage))
-		fibertext = "Material from a pair of [M.gloves.name]."
-		if(prob(20*item_multiplier) && !(fibertext in suit_fibers))
-			suit_fibers += "Material from a pair of [M.gloves.name]."
+/mob/living/carbon/human
+	/// Set the first time it's needed. Use get_fingerprint().
+	var/fingerprint_hash
+	/// Set the first time it's needed. Use get_dna_hash().
+	var/dna_hash
 
-/datum/data/record/forensic
-	name = "forensic data"
-	var/uid
+/// Their fingerprint, or null if their hands don't have any. Stays the same for a clone, and when they change name.
+/mob/living/carbon/human/proc/get_fingerprint()
+	if(isrobot(src))
+		return null
+	fingerprint_hash ||= md5("[real_name] fingerprint [GLOB.forensics_salt]")
+	return fingerprint_hash
 
-/datum/data/record/forensic/New(atom/A)
-	uid = "\ref [A]"
-	fields["name"] = sanitize(A.name)
-	fields["area"] = sanitize("[get_area(A)]")
-	fields["fprints"] = "unavailable"
-	fields["fibers"] = A.suit_fibers ? A.suit_fibers.Copy() : list()
-	fields["time"] = world.time
+/// Their DNA as it shows up in blood, or null if they have none.
+/mob/living/carbon/human/proc/get_dna_hash()
+	if(isrobot(src) || (species.species_flags & NO_BLOOD))
+		return null
+	dna_hash ||= md5("[real_name] dna [GLOB.forensics_salt]")
+	return dna_hash
 
-/datum/data/record/forensic/proc/merge(datum/data/record/other)
-	var/list/prints = fields["fprints"]
-	var/list/o_prints = other.fields["fprints"]
-	for(var/print in o_prints)
-		if(!prints[print])
-			prints[print] = o_prints[print]
-		else
-			prints[print] = stringmerge(prints[print], o_prints[print])
-	fields["fprints"] = prints
+/// Whether what they're wearing keeps their fingerprints off things.
+/mob/living/carbon/human/proc/hides_fingerprints()
+	var/obj/item/clothing/gloves/worn = gloves
+	if(!worn)
+		return FALSE
+	return !istype(worn) || !worn.transfer_prints
 
-	var/list/fibers = fields["fibers"]
-	var/list/o_fibers = other.fields["fibers"]
-	fibers |= o_fibers
-	fields["fibers"] = fibers
+/// The DNA in their blood, as list(hash = blood type).
+/mob/living/proc/get_blood_dna()
+	return null
 
-	var/list/blood = other.fields["blood"]
-	var/list/o_blood = other.fields["blood"]
-	blood |= o_blood
-	fields["blood"] = blood
+/mob/living/carbon/human/get_blood_dna()
+	var/hash = get_dna_hash()
+	return hash ? list("[hash]" = blood_type || "unknown") : null
 
-	fields["area"] = other.fields["area"]
-	fields["time"] = other.fields["time"]
+/mob/living/carbon/human/get_blood_data()
+	. = ..()
+	if(.)
+		.["blood_DNA"] = get_dna_hash()
+
+/// Adds blood DNA, as list(hash = blood type).
+/atom/proc/add_blood_DNA(list/dna)
+	if(!length(dna) || QDELETED(src))
+		return
+	forensics ||= new
+	LAZYOR(forensics.blood, dna)
+	for(var/hash in dna)
+		forensics.blood[hash] = dna[hash]
+
+/// Goes on the blood on the floor instead.
+/turf/add_blood_DNA(list/dna)
+	for(var/obj/effect/decal/cleanable/blood/stain in src)
+		if(stain.type == /obj/effect/decal/cleanable/blood/splatter || istype(stain, /obj/effect/decal/cleanable/blood/drip))
+			stain.add_blood_DNA(dna)
+
+/atom/clean_blood()
+	. = ..()
+	if(forensics?.blood)
+		forensics.blood = null
+		return TRUE
+
+/atom/wash()
+	. = ..()
+	if(forensics)
+		forensics = null
+		return TRUE
+
+/atom/add_fingerprint(mob/M, type, special)
+	. = ..()
+	if(!ishuman(M))
+		return
+	switch(type)
+		if("attack_tk", "attack_tk_grab")
+			return
+		if("bumpopen") // Vehicles do this for whoever is inside.
+			if(!isturf(M.loc))
+				return
+		if("topic") // A button in a window, or a link in the chat.
+			if(ismob(src) || !M.Adjacent(src))
+				return
+	// Collecting evidence shouldn't leave more of it.
+	if(istype(special, /obj/item/evidencebag) || istype(special, /obj/item/detective_scanner))
+		return
+	leave_evidence(M)
+	if(isitem(special))
+		var/obj/item/tool = special
+		tool.leave_evidence(M)
+
+/obj/item/equipped(mob/user, slot)
+	. = ..()
+	if(ishandslot(slot) && ishuman(user))
+		leave_evidence(user)
+
+/// Leaves the fingerprints, fibers and blood of someone touching this.
+/atom/proc/leave_evidence(mob/living/carbon/human/toucher)
+	if(QDELETED(src) || src == toucher)
+		return
+	forensics ||= new
+	forensics.add_fibers(toucher, isitem(src) ? 1.2 : 1)
+	if(!ismob(src))
+		smear_blood(toucher)
+	var/print = toucher.get_fingerprint()
+	if(!print)
+		return
+	if(!toucher.hides_fingerprints())
+		LAZYOR(forensics.prints, print)
+		return
+	// Ends up on the inside of the gloves instead, so gloves that get thrown away still point to their owner.
+	var/obj/item/worn = toucher.gloves
+	worn.forensics ||= new
+	LAZYOR(worn.forensics.prints, print)
+
+/// Transfers blood from someone's hands or gloves.
+/atom/proc/smear_blood(mob/living/carbon/human/toucher)
+	var/obj/item/clothing/gloves/worn = toucher.gloves
+	if(istype(worn))
+		if(!worn.transfer_blood || !worn.forensics?.blood || worn == src)
+			return
+		worn.transfer_blood--
+		if(!isturf(src))
+			add_blood(worn.blood_color)
+		add_blood_DNA(worn.forensics.blood)
+	else if(toucher.bloody_hands && toucher.forensics?.blood)
+		toucher.bloody_hands--
+		if(!isturf(src))
+			add_blood(toucher.blood_color)
+		add_blood_DNA(toucher.forensics.blood)
+
+/datum/forensics/proc/add_fibers(mob/living/carbon/human/toucher, multiplier)
+	var/covered = NONE
+	if(toucher.wear_suit)
+		if(prob(10 * multiplier))
+			LAZYOR(fibers, "Material from \a [toucher.wear_suit].")
+		covered = toucher.wear_suit.armor_protection_flags
+	// Wearing a suit means less of the uniform is exposed, even if it doesn't cover the chest.
+	if(toucher.w_uniform && !(covered & CHEST) && prob((toucher.wear_suit ? 12 : 15) * multiplier))
+		LAZYOR(fibers, "Fibers from \a [toucher.w_uniform].")
+	if(toucher.gloves && !(covered & HANDS) && prob(20 * multiplier))
+		LAZYOR(fibers, "Material from a pair of [toucher.gloves.name].")
+
+/// Copies the evidence on this to something made out of it.
+/atom/proc/transfer_evidence_to(atom/other)
+	if(!forensics || QDELETED(other))
+		return
+	other.forensics ||= new
+	if(forensics.prints)
+		LAZYOR(other.forensics.prints, forensics.prints)
+	if(forensics.fibers)
+		LAZYOR(other.forensics.fibers, forensics.fibers)
+	if(forensics.blood)
+		other.add_blood_DNA(forensics.blood)

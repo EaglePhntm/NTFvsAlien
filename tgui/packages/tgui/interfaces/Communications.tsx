@@ -27,6 +27,7 @@ const SCREEN = {
   RELATIONS: 11,
   LOANS: 12,
   ERT: 13,
+  DISTRESS_CONFIRM: 14,
 };
 
 type RelationEntry = {
@@ -201,13 +202,11 @@ const MainMenu = ({ act, data }: { act: ActionFn; data: CommData }) => {
           </MenuButton>
           <MenuButton
             act={act}
-            action="ert"
-            icon="people-arrows"
-            disabled={
-              !data.fullyAuthenticated || !(data.erts?.entries?.length ?? 0)
-            }
+            action="distressmenu"
+            icon="broadcast-tower"
+            color="bad"
           >
-            Purchase emergency response teams
+            Send distress beacon
           </MenuButton>
           {!!data.withdrawal?.allowed && (
             <Box mb={0.5}>
@@ -272,16 +271,6 @@ const MainMenu = ({ act, data }: { act: ActionFn; data: CommData }) => {
             {!!data.canAward && (
               <MenuButton act={act} action="award" icon="award">
                 Award a medal
-              </MenuButton>
-            )}
-            {!!data.distressAllowed && (
-              <MenuButton
-                act={act}
-                action="distress"
-                icon="broadcast-tower"
-                color="bad"
-              >
-                Send distress beacon
               </MenuButton>
             )}
             {!!data.evacuationStandingBy && (
@@ -703,6 +692,45 @@ const Loans = ({ act, data }: { act: ActionFn; data: CommData }) => (
   </Stack>
 );
 
+const DistressOptions = ({ act, data }: { act: ActionFn; data: CommData }) => (
+  <Section title="Distress Beacon">
+    <Stack vertical>
+      {!!data.distressAllowed && (
+        <Stack.Item>
+          <MenuButton
+            act={act}
+            action="distress"
+            icon="broadcast-tower"
+            color="bad"
+          >
+            Send a public distress signal
+          </MenuButton>
+          <Box mt={0.5} italic>
+            Broadcasts an untargeted, free distress call that can be answered by
+            anyone listening, friendly or hostile.
+          </Box>
+        </Stack.Item>
+      )}
+      <Stack.Item>
+        <MenuButton
+          act={act}
+          action="ert"
+          icon="people-arrows"
+          color="good"
+          disabled={!data.fullyAuthenticated}
+        >
+          Contract an emergency response team
+        </MenuButton>
+        <Box mt={0.5} italic>
+          Hire a specific response team using your Command or Security
+          department fund. Teams are equipped for their role and IFF-affiliated
+          with {data.factionName}.
+        </Box>
+      </Stack.Item>
+    </Stack>
+  </Section>
+);
+
 const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
   const erts = data.erts;
   const entries = erts?.entries ?? [];
@@ -731,8 +759,7 @@ const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
         <Box mb={1} italic>
           Contract a response team using your Command or Security department
           fund. Teams are equipped for their role and IFF-affiliated with{' '}
-          {data.factionName}. If High Command denies the request or no team
-          launches, the full cost is refunded.
+          {data.factionName}. If the beacon fails, the full cost is refunded.
         </Box>
         <LabeledList>
           <LabeledList.Item label="Command fund">
@@ -775,7 +802,9 @@ const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
             <LabeledList.Item label="Crew">
               {selectedErt.teamSize}
             </LabeledList.Item>
-            <LabeledList.Item label="Cost">${selectedErt.cost}</LabeledList.Item>
+            <LabeledList.Item label="Cost">
+              ${selectedErt.cost}
+            </LabeledList.Item>
             <LabeledList.Item label="Pay from">
               <select
                 id="ert-fund"
@@ -799,7 +828,11 @@ const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
                 id="ert-message"
                 type="text"
                 defaultValue="Stand by for operational orders."
-                style={{ backgroundColor: 'white', color: 'black', width: '100%' }}
+                style={{
+                  backgroundColor: 'white',
+                  color: 'black',
+                  width: '100%',
+                }}
               />
             </LabeledList.Item>
           </LabeledList>
@@ -899,7 +932,10 @@ export const Communications = (props) => {
                 act={act}
               />
             )}
-            {screen === SCREEN.DISTRESS && !!data.distressAllowed && (
+            {screen === SCREEN.DISTRESS && (
+              <DistressOptions act={act} data={data} />
+            )}
+            {screen === SCREEN.DISTRESS_CONFIRM && !!data.distressAllowed && (
               <Confirmation
                 title="Confirm Distress Beacon"
                 text="Are you sure you want to trigger a distress signal? The signal can be picked up by anyone listening, friendly or not."

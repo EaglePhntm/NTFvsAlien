@@ -304,6 +304,8 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 	G.fields["species"] = H.get_species()
 	G.fields["citizenship"] = H.citizenship
 	G.fields["blood_type"] = H.blood_type
+	G.fields["fingerprint"] = H.get_fingerprint() || "None"
+	G.fields["dna"] = H.get_dna_hash() || "None"
 	G.fields["religion"] = H.religion
 	if(H.gen_record)
 		G.fields["notes"] = H.gen_record
@@ -362,6 +364,7 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 	G.fields["age"] = "Unknown"
 	G.fields["ethnicity"] = "Unknown"
 	G.fields["fingerprint"] = "Unknown"
+	G.fields["dna"] = "Unknown"
 	G.fields["p_stat"] = "Active"
 	G.fields["m_stat"] = "Stable"
 	G.fields["species"] = "Human"
