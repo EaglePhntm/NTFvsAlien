@@ -11,7 +11,7 @@
 	/// What the preferences tab says about it.
 	var/description = ""
 	/// Who can be it, in words, for the preferences tab.
-	var/who_can = "Any colony or NTC job"
+	var/who_can = "Any colony or NTC job, except the police"
 	/// How likely the roll picks it over the others. 0 keeps it out of the roll.
 	var/weight = 10
 	/// The most there can be at once.
@@ -42,8 +42,14 @@
 		return FALSE
 	if(!(candidate.job.faction in list(FACTION_TERRAGOV, FACTION_ICC)))
 		return FALSE
+	if(is_police_job(candidate.job))
+		return FALSE
 	// Prisoners are watched too closely, and synthetics have roles of their own.
 	return !istype(candidate.job, /datum/job/survivor/prisoner) && !istype(candidate.job, /datum/job/survivor/synth) && !istype(candidate.job, /datum/job/terragov/silicon)
+
+/// The people who are supposed to catch antagonists, and can edit their files.
+/proc/is_police_job(datum/job/job)
+	return istype(job, /datum/job/icc/security) || istype(job, /datum/job/survivor/marshal) || istype(job, /datum/job/terragov/security)
 
 /datum/antagonist/colony/enabled_in_preferences(datum/mind/M)
 	return antag_opted_in(ckey(M.key), name)

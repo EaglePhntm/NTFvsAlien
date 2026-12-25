@@ -158,12 +158,12 @@
 	description = "A white-hot street drug that is hard to make and dangerous to take."
 	color = "#ffffff"
 	taste_description = "falling, upwards"
-	notes = "Everything at once: speed, strength and no pain at all. Two pills are one too many."
+	notes = "Everything at once: speed, endurance and no pain at all. Two pills are one too many."
 	pain_relief = PAIN_REDUCTION_VERY_HEAVY
 	slowdown = -0.35
 	stamina = 4
 	trip = 40
-	overdose_threshold = 11
+	overdose_threshold = 9 // Two pills of the usual size are too many.
 	overdose_crit_threshold = 18
 	feelings = list("You are on fire and it is WONDERFUL.", "You can see your own thoughts leaving a trail.", "Nothing can touch you.")
 	comedown = "You burn up on the way down."

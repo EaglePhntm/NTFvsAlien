@@ -3,7 +3,7 @@
 /datum/antagonist/colony/serial_killer
 	name = "Serial Killer"
 	description = "Kill people one at a time and leave a calling card on each body, without being recognised."
-	who_can = "Any colony or NTC job outside command"
+	who_can = "Any colony or NTC job outside command and the police"
 	show_in_antagpanel = TRUE
 	weight = 6
 	suspect_name = "Unidentified Serial Killer"

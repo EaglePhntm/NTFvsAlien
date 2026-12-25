@@ -37,7 +37,7 @@
 
 /// Somebody has one of the drugs in their body.
 /proc/note_drug_customer(mob/living/customer)
-	if(!customer.mind)
+	if(!customer.mind || customer.stat == DEAD)
 		return
 	for(var/datum/antagonist/colony/drug_dealer/dealer in GLOB.antagonists)
 		if(!dealer.owner || dealer.owner == customer.mind)

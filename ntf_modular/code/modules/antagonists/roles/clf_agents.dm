@@ -37,7 +37,7 @@ GLOBAL_VAR(clf_code_phrase)
 /datum/antagonist/colony/clf/sleeper
 	name = "CLF Sleeper"
 	description = "You live a normal life until you hear a code phrase, near you or over the radio. Then you remember that you work for the Liberation Force."
-	who_can = "Any colony or NTC job outside command"
+	who_can = "Any colony or NTC job outside command and the police"
 	show_in_antagpanel = TRUE
 	max_count = 2
 	weight = 8
@@ -51,6 +51,8 @@ GLOBAL_VAR(clf_code_phrase)
 		"Until you hear the right words, near you or over the radio, live your life as normal. You don't know what the words are.",
 	)
 	var/awake = FALSE
+	/// How often the numbers station has called them.
+	var/times_called = 0
 
 /datum/antagonist/colony/clf/sleeper/can_be_picked(mob/living/carbon/human/candidate)
 	return ..() && !(candidate.job.job_flags & JOB_FLAG_ISCOMMAND)
@@ -109,8 +111,12 @@ GLOBAL_VAR(clf_code_phrase)
 /datum/antagonist/colony/clf/sleeper/proc/numbers_station()
 	if(awake || !owner?.current || owner.current.stat == DEAD)
 		return
+	// They may have been out of range, or without a radio. After three calls it comes back to them on its own.
+	if(times_called >= 3)
+		wake_up()
+		return
+	times_called++
 	broadcast_anonymously("[rand(10, 99)]. [rand(10, 99)]. [rand(10, 99)]. [capitalize(get_clf_code_phrase())]. [rand(10, 99)]. End.", "Numbers Station")
-	// They may have been out of range, or without a radio.
 	addtimer(CALLBACK(src, PROC_REF(numbers_station)), 5 MINUTES)
 
 /datum/antagonist/colony/clf/sleeper/antag_panel_data()
@@ -171,7 +177,7 @@ GLOBAL_VAR(clf_code_phrase)
 /datum/antagonist/colony/clf/saboteur
 	name = "CLF Saboteur"
 	description = "You have a job here, but work for the Liberation Force. Wreck the machines the colony depends on without being found out."
-	who_can = "Colonists and NTC jobs outside command, but no Colonial Militia soldiers"
+	who_can = "Colonists and NTC jobs outside command, but no police or Colonial Militia soldiers"
 	show_in_antagpanel = TRUE
 	weight = 8
 	suspect_name = "Unidentified CLF Saboteur"
@@ -310,7 +316,7 @@ GLOBAL_LIST_INIT(sabotage_targets, typecacheof(list(
 /datum/antagonist/colony/clf/veteran
 	name = "CLF Veteran"
 	description = "You fought for the Liberation Force, and the police know your name. You still have your gun, and a way to reach the cell."
-	who_can = "Colonists only"
+	who_can = "Colonists only, except marshals"
 	show_in_antagpanel = TRUE
 	weight = 8
 	wanted = ANTAG_WANTED_NAMED
