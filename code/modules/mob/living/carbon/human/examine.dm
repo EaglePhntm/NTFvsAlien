@@ -233,7 +233,9 @@
 
 	if((!species.has_organ["brain"] || has_brain()) && stat != DEAD)
 		if(!key)
-			if(!has_ai())
+			if(is_colony_npc)
+				msg += "[span_notice("(OOC: this is an NPC. Nobody is playing [t_him].)")]\n"
+			else if(!has_ai())
 				msg += "[span_deadsay("[t_He] [t_is] totally catatonic. The stresses of life in deep-space must have been too much for [t_him]. Any recovery is unlikely.")]\n"
 		else if(!client)
 			if(isxeno(user))

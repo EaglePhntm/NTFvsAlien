@@ -150,6 +150,7 @@
 	addtimer(CALLBACK(src, PROC_REF(check_pod)), 30 SECONDS)
 
 /mob/living/carbon/human/crash_patient
+	is_colony_npc = TRUE
 	var/datum/crash_landing/landing
 	var/leaving = FALSE
 	/// Who has worked on them: human -> number of times.
@@ -262,6 +263,7 @@
 	if(get_blood_volume() < BLOOD_VOLUME_OKAY)
 		set_blood_volume(BLOOD_VOLUME_OKAY)
 	if(fully_healthy())
+		leaving = TRUE // First, so that nobody can be paid twice.
 		pay_helpers()
 		walk_off(personality.healed)
 	else if(can_give_up() && !landing?.pod?.shuttle_areas[get_area(src)]) // The pod takes them if they're still in it.

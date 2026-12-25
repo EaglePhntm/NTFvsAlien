@@ -140,7 +140,7 @@
 				to_chat(user, span_warning("Enter a valid transfer amount."))
 		if("allocate")
 			var/datum/money_account/target = get_account(text2num(url_decode(href_list["target"])))
-			var/reason = html_encode(trim(url_decode(href_list["reason"] || "Operational allocation")))
+			var/reason = bank_note(url_decode(href_list["reason"]), "Operational allocation")
 			if(!target || faction_of_account(target) != faction || is_operational_budget_account(target))
 				to_chat(user, span_warning("Select one of your faction's department funds."))
 			else if(amount <= 0)
@@ -151,7 +151,7 @@
 				to_chat(user, span_warning("Transfer failed. Check the operational budget balance."))
 		if("deposit")
 			var/datum/money_account/source = get_account(text2num(url_decode(href_list["source"])))
-			var/reason = html_encode(trim(url_decode(href_list["reason"] || "Operational budget deposit")))
+			var/reason = bank_note(url_decode(href_list["reason"]), "Operational budget deposit")
 			var/datum/money_account/budget = get_operational_budget(faction)
 			if(!budget || !source || source == budget || is_operational_budget_account(source))
 				to_chat(user, span_warning("Select a valid source account."))
@@ -165,7 +165,7 @@
 				to_chat(user, span_warning("Deposit failed. Check the source account balance."))
 		if("bonus")
 			var/mob/living/carbon/human/recipient = locate(href_list["recipient"])
-			var/reason = html_encode(trim(url_decode(href_list["reason"] || "Merit bonus")))
+			var/reason = bank_note(url_decode(href_list["reason"]), "Merit bonus")
 			if(!istype(recipient) || human_wage_faction(recipient) != faction)
 				to_chat(user, span_warning("Select a member of your faction."))
 			else if(amount <= 0)
@@ -239,6 +239,7 @@
 	liaison_ui.render(user)
 
 /obj/machinery/computer/liaison_office/Topic(href, href_list)
-	if(liaison_ui?.handle_topic(usr, href_list))
-		return TRUE
-	return ..()
+	. = ..()
+	if(.)
+		return
+	return liaison_ui?.handle_topic(usr, href_list)

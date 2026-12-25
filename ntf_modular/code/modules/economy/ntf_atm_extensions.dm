@@ -109,7 +109,7 @@
 	var/faction = url_decode(href_list["faction"])
 	var/fund_key = url_decode(href_list["fund"])
 	var/amount = round(text2num(href_list["funds_amount"]), 0.01)
-	var/purpose = href_list["purpose"] || (choice == "fund_transfer" ? "Funds transfer" : "Department withdrawal")
+	var/purpose = bank_note(href_list["purpose"], choice == "fund_transfer" ? "Funds transfer" : "Department withdrawal")
 	var/obj/item/card/id/id_card = atm.get_inserted_id(user)
 	var/user_faction = user?.faction || (id_card?.faction)
 

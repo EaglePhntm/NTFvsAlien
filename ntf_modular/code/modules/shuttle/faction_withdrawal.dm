@@ -10,7 +10,11 @@
 /// The last faction has to be the only one standing for this long, so a respawn or a rescue still counts.
 #define LAST_FACTION_GRACE (2 MINUTES)
 
+/// How long after calling one off a faction can start another, as everybody hears about it.
+#define WITHDRAWAL_COOLDOWN (5 MINUTES)
+
 GLOBAL_LIST_EMPTY(faction_withdrawals)	// faction -> /datum/faction_withdrawal
+GLOBAL_LIST_EMPTY(next_withdrawal)	// faction -> world.time when it can start another
 
 /datum/faction_withdrawal
 	var/faction
@@ -35,6 +39,7 @@ GLOBAL_LIST_EMPTY(faction_withdrawals)	// faction -> /datum/faction_withdrawal
 		return FALSE
 	priority_announce("[faction] has called off its withdrawal.", "Faction Withdrawal", "Ordered by [actor].")
 	log_game("[actor] cancelled the withdrawal of [faction].")
+	GLOB.next_withdrawal[faction] = world.time + WITHDRAWAL_COOLDOWN
 	qdel(src)
 	return TRUE
 
@@ -60,6 +65,8 @@ GLOBAL_LIST_EMPTY(faction_withdrawals)	// faction -> /datum/faction_withdrawal
 	var/datum/faction_withdrawal/withdrawal = GLOB.faction_withdrawals[faction]
 	if(withdrawal)
 		return withdrawal.cancel(actor)
+	if(world.time < GLOB.next_withdrawal[faction])
+		return FALSE
 	if(!SSticker.HasRoundStarted() || !istype(SSticker.mode, /datum/game_mode/infestation/secret_of_life))
 		return FALSE
 	new /datum/faction_withdrawal(faction, actor)
@@ -185,4 +192,5 @@ GLOBAL_LIST_EMPTY(faction_withdrawals)	// faction -> /datum/faction_withdrawal
 	return TRUE
 
 #undef WITHDRAWAL_TIME
+#undef WITHDRAWAL_COOLDOWN
 #undef LAST_FACTION_GRACE

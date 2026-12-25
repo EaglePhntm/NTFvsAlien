@@ -86,6 +86,14 @@ GLOBAL_LIST_INIT_TYPED(clone_personalities, /datum/clone_personality, init_clone
 	name = real_name
 	clone_job = pick(GLOB.clone_jobs[faction])
 	equipOutfit(GLOB.clone_jobs[faction][clone_job])
+	var/obj/item/card/id/card = wear_id
+	if(!istype(card)) // Some of them wear masks, and would show up as "Unknown" without one.
+		card = new(src)
+		equip_to_slot_or_del(card, SLOT_WEAR_ID)
+	card.registered_name = real_name
+	card.assignment = clone_job
+	card.update_label()
+	name = get_visible_name()
 
 	var/mutable_appearance/holo_tag = mutable_appearance(layer = ABOVE_MOB_LAYER, appearance_flags = RESET_COLOR|RESET_TRANSFORM|KEEP_APART)
 	holo_tag.maptext = MAPTEXT_GRAND9K("<center><font color='#7fe0ff'>[CLONE_TAG]</font></center>")

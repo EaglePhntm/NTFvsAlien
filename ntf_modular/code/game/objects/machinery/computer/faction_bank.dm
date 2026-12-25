@@ -179,7 +179,7 @@
 		return TRUE
 
 	if(action == "set_tax")
-		var/percent = text2num(href_list["amount"])
+		var/percent = clean_window_number(href_list["amount"])
 		if(isnull(percent))
 			to_chat(user, span_warning("Enter a sales tax percentage between 0 and 100."))
 			owner.interact(user)
@@ -239,7 +239,7 @@
 				to_chat(user, span_warning("Enter a valid amount."))
 		if("fine")
 			var/amount = round(text2num(href_list["amount"]), 0.01)
-			var/reason = html_encode(url_decode(href_list["reason"] || "Infraction"))
+			var/reason = bank_note(url_decode(href_list["reason"]), "Infraction")
 			if(amount <= 0)
 				to_chat(user, span_warning("That is not a valid fine amount."))
 			else if(account.money < amount)
@@ -327,6 +327,7 @@
 	bank_ui.render(user)
 
 /obj/machinery/computer/faction_bank/Topic(href, href_list)
-	if(bank_ui?.handle_topic(usr, href_list))
-		return TRUE
-	return ..()
+	. = ..()
+	if(.)
+		return
+	return bank_ui?.handle_topic(usr, href_list)
