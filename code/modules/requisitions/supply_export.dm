@@ -42,7 +42,7 @@
 	GLOB.round_statistics.points_from_ambrosia += export_report.points
 
 /**
- * Getter proc for the point value of this object
+ * Getter proc for the point value of this object, before supply_export() applies REQUISITION_COST_MULTIPLIER
  *
  * Returns:
  * * A list where the first value is the number of req points and the second number is the number of cas points.
@@ -51,7 +51,7 @@
 	. = list(0,0)
 
 /mob/living/carbon/human/get_export_value()
-	var/modifier = REQUISITION_COST_MULTIPLIER
+	var/modifier = 1
 	if(stat != DEAD)
 		modifier *= 2
 	switch(job.job_category)
@@ -66,7 +66,7 @@
 	return
 
 /mob/living/carbon/xenomorph/get_export_value()
-	var/modifier = REQUISITION_COST_MULTIPLIER
+	var/modifier = 1
 	if(stat != DEAD)
 		modifier *= 2
 	switch(tier)
@@ -86,7 +86,7 @@
 
 //I hate it but it's how it was so I'm not touching it further than this
 /mob/living/carbon/xenomorph/shrike/get_export_value()
-	var/modifier = REQUISITION_COST_MULTIPLIER
+	var/modifier = 1
 	if(stat != DEAD)
 		modifier *= 2
 	. = list(300 * modifier, 30 * modifier)
@@ -112,4 +112,4 @@
 			return TRUE
 
 /obj/item/stack/req_jelly/get_export_value()
-	return list(75 * amount * REQUISITION_COST_MULTIPLIER, 40 * amount * REQUISITION_COST_MULTIPLIER)
+	return list(75 * amount, 40 * amount)
