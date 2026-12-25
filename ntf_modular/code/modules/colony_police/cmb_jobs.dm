@@ -89,10 +89,14 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 /proc/pick_police_spawn(list/turfs)
 	if(!length(turfs))
 		return null
-	for(var/i in 1 to 100)
-		var/turf/candidate = pick(turfs)
-		if(is_free_job_turf(candidate) && !(locate(/mob/living) in candidate) && can_police_leave(candidate))
-			return candidate
+	// A Crash mode landing spot can cover the whole station, so use those if there's nowhere else in it.
+	for(var/avoid_landing_spots in list(TRUE, FALSE))
+		for(var/i in 1 to 100)
+			var/turf/candidate = pick(turfs)
+			if(avoid_landing_spots ? !is_free_job_turf(candidate) : is_blocked_turf(candidate))
+				continue
+			if(!(locate(/mob/living) in candidate) && can_police_leave(candidate))
+				return candidate
 	return null
 
 /// Whether police can walk out of here. FALSE in cells, behind shutters and in corners that are blocked off.
