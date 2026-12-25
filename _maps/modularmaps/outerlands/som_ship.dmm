@@ -789,8 +789,10 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/bridge/hall)
 "ga" = (
-/turf/open/floor/mainship_hull,
-/area/space)
+/turf/open/floor/mainship_hull/dir{
+	dir = 8
+	},
+/area/template_noop)
 "gk" = (
 /obj/structure/flora/pottedplant/two,
 /turf/open/floor/wood,
@@ -961,7 +963,7 @@
 /turf/open/floor/mainship_hull/dir{
 	dir = 1
 	},
-/area/space)
+/area/template_noop)
 "hE" = (
 /turf/open/floor/mainship/blue/corner{
 	dir = 8
@@ -1345,7 +1347,7 @@
 	layer = 10009
 	},
 /turf/open/floor/mainship_hull,
-/area/space)
+/area/template_noop)
 "kI" = (
 /obj/effect/ai_node,
 /obj/machinery/door/poddoor/railing{
@@ -2105,8 +2107,9 @@
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander/field)
 "pP" = (
-/obj/effect/step_trigger/teleporter/random,
-/turf/template_noop,
+/turf/open/floor/mainship_hull/dir{
+	dir = 10
+	},
 /area/template_noop)
 "pV" = (
 /obj/machinery/telecomms/server/presets/medical/som,
@@ -2350,11 +2353,6 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/engi)
-"rR" = (
-/turf/open/floor/mainship_hull/dir{
-	dir = 8
-	},
-/area/space)
 "rS" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -2738,7 +2736,7 @@
 /area/antag_ship/som/requisition)
 "vf" = (
 /turf/closed/wall/r_wall/kutjevo/hull,
-/area/space)
+/area/template_noop)
 "vj" = (
 /obj/machinery/power/apc{
 	dir = 8
@@ -3061,7 +3059,7 @@
 /turf/open/floor/mainship_hull/dir{
 	dir = 6
 	},
-/area/space)
+/area/template_noop)
 "ye" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -3288,7 +3286,7 @@
 /turf/open/floor/mainship_hull/dir{
 	dir = 9
 	},
-/area/space)
+/area/template_noop)
 "Ag" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	on = 1
@@ -3695,8 +3693,8 @@
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander/field)
 "DK" = (
-/turf/open/floor/mainship_hull/dir,
-/area/space)
+/turf/open/floor/mainship_hull,
+/area/template_noop)
 "DL" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -4511,10 +4509,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "Km" = (
-/turf/open/floor/mainship_hull/dir{
-	dir = 10
-	},
-/area/space)
+/turf/open/floor/mainship_hull/dir,
+/area/template_noop)
 "Ko" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/warning{
 	dir = 5
@@ -4724,7 +4720,7 @@
 /turf/open/floor/mainship_hull/dir{
 	dir = 5
 	},
-/area/space)
+/area/template_noop)
 "LP" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -5861,7 +5857,7 @@
 /turf/open/floor/mainship_hull/dir{
 	dir = 4
 	},
-/area/space)
+/area/template_noop)
 "UK" = (
 /turf/closed/wall/kutjevo,
 /area/antag_ship/som/medbay)
@@ -6032,7 +6028,7 @@
 "Wa" = (
 /obj/machinery/telecomms/relay/preset/telecomms,
 /turf/template_noop,
-/area/template_noop)
+/area/antag_ship/som/telecomms)
 "Wc" = (
 /obj/machinery/light{
 	dir = 8
@@ -6440,42 +6436,42 @@
 /area/antag_ship/som/requisition)
 
 (1,1,1) = {"
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
 "}
 (2,1,1) = {"
 Lc
@@ -6513,7 +6509,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (3,1,1) = {"
 Lc
@@ -6551,7 +6547,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (4,1,1) = {"
 Lc
@@ -6589,7 +6585,7 @@ Nq
 tz
 tz
 Lc
-pP
+Lc
 "}
 (5,1,1) = {"
 Lc
@@ -6627,7 +6623,7 @@ FW
 IV
 tz
 Lc
-pP
+Lc
 "}
 (6,1,1) = {"
 Lc
@@ -6665,7 +6661,7 @@ xA
 xA
 tz
 Lc
-pP
+Lc
 "}
 (7,1,1) = {"
 Lc
@@ -6703,7 +6699,7 @@ xA
 UT
 tz
 Lc
-pP
+Lc
 "}
 (8,1,1) = {"
 Lc
@@ -6741,7 +6737,7 @@ xA
 xA
 tz
 Lc
-pP
+Lc
 "}
 (9,1,1) = {"
 Lc
@@ -6779,7 +6775,7 @@ xA
 Hm
 tz
 Lc
-pP
+Lc
 "}
 (10,1,1) = {"
 Lc
@@ -6817,7 +6813,7 @@ xA
 Xf
 tz
 Lc
-pP
+Lc
 "}
 (11,1,1) = {"
 Lc
@@ -6855,7 +6851,7 @@ xA
 zN
 tz
 Lc
-pP
+Lc
 "}
 (12,1,1) = {"
 Lc
@@ -6893,7 +6889,7 @@ xA
 bR
 tz
 Lc
-pP
+Lc
 "}
 (13,1,1) = {"
 Lc
@@ -6931,7 +6927,7 @@ xA
 UT
 tz
 Lc
-pP
+Lc
 "}
 (14,1,1) = {"
 Lc
@@ -6969,7 +6965,7 @@ xA
 xA
 Nq
 Lc
-pP
+Lc
 "}
 (15,1,1) = {"
 Lc
@@ -7007,7 +7003,7 @@ xA
 xA
 Nq
 Lc
-pP
+Lc
 "}
 (16,1,1) = {"
 Lc
@@ -7045,7 +7041,7 @@ xA
 xA
 Nq
 Lc
-pP
+Lc
 "}
 (17,1,1) = {"
 Lc
@@ -7083,7 +7079,7 @@ xA
 ys
 Nq
 Lc
-pP
+Lc
 "}
 (18,1,1) = {"
 Lc
@@ -7121,7 +7117,7 @@ xA
 nE
 tz
 Lc
-pP
+Lc
 "}
 (19,1,1) = {"
 Lc
@@ -7159,7 +7155,7 @@ xA
 mZ
 tz
 Lc
-pP
+Lc
 "}
 (20,1,1) = {"
 Lc
@@ -7197,7 +7193,7 @@ xA
 nE
 tz
 Lc
-pP
+Lc
 "}
 (21,1,1) = {"
 Lc
@@ -7235,7 +7231,7 @@ xA
 jN
 tz
 Lc
-pP
+Lc
 "}
 (22,1,1) = {"
 Lc
@@ -7273,7 +7269,7 @@ xA
 xA
 tz
 Lc
-pP
+Lc
 "}
 (23,1,1) = {"
 Lc
@@ -7311,7 +7307,7 @@ oS
 oS
 IQ
 Lc
-pP
+Lc
 "}
 (24,1,1) = {"
 Lc
@@ -7349,7 +7345,7 @@ qc
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (25,1,1) = {"
 Lc
@@ -7387,7 +7383,7 @@ CX
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (26,1,1) = {"
 Lc
@@ -7425,7 +7421,7 @@ DY
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (27,1,1) = {"
 Lc
@@ -7463,7 +7459,7 @@ oS
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (28,1,1) = {"
 Lc
@@ -7501,7 +7497,7 @@ by
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (29,1,1) = {"
 Lc
@@ -7539,7 +7535,7 @@ by
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (30,1,1) = {"
 Lc
@@ -7577,7 +7573,7 @@ Xr
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (31,1,1) = {"
 Lc
@@ -7615,7 +7611,7 @@ xh
 jv
 Ox
 Lc
-pP
+Lc
 "}
 (32,1,1) = {"
 Lc
@@ -7653,7 +7649,7 @@ Tx
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (33,1,1) = {"
 Lc
@@ -7691,7 +7687,7 @@ Tx
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (34,1,1) = {"
 Lc
@@ -7729,7 +7725,7 @@ Tx
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (35,1,1) = {"
 Lc
@@ -7767,7 +7763,7 @@ oS
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (36,1,1) = {"
 Lc
@@ -7805,7 +7801,7 @@ jU
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (37,1,1) = {"
 Lc
@@ -7843,7 +7839,7 @@ jU
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (38,1,1) = {"
 Lc
@@ -7881,7 +7877,7 @@ MK
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (39,1,1) = {"
 Lc
@@ -7919,7 +7915,7 @@ jU
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (40,1,1) = {"
 Lc
@@ -7957,7 +7953,7 @@ jU
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (41,1,1) = {"
 Lc
@@ -7995,7 +7991,7 @@ qQ
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (42,1,1) = {"
 Lc
@@ -8033,7 +8029,7 @@ lf
 IQ
 Lc
 Lc
-pP
+Lc
 "}
 (43,1,1) = {"
 Lc
@@ -8071,7 +8067,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (44,1,1) = {"
 Lc
@@ -8109,7 +8105,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (45,1,1) = {"
 Lc
@@ -8147,7 +8143,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (46,1,1) = {"
 Lc
@@ -8185,7 +8181,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (47,1,1) = {"
 Lc
@@ -8223,7 +8219,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (48,1,1) = {"
 Lc
@@ -8261,7 +8257,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (49,1,1) = {"
 Lc
@@ -8299,7 +8295,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (50,1,1) = {"
 Lc
@@ -8337,7 +8333,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (51,1,1) = {"
 Lc
@@ -8375,7 +8371,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (52,1,1) = {"
 Lc
@@ -8413,7 +8409,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (53,1,1) = {"
 Lc
@@ -8451,7 +8447,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (54,1,1) = {"
 Lc
@@ -8489,7 +8485,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (55,1,1) = {"
 Lc
@@ -8527,7 +8523,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (56,1,1) = {"
 Lc
@@ -8565,7 +8561,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (57,1,1) = {"
 Lc
@@ -8603,7 +8599,7 @@ lf
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (58,1,1) = {"
 Lc
@@ -8641,7 +8637,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (59,1,1) = {"
 Lc
@@ -8679,7 +8675,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (60,1,1) = {"
 Lc
@@ -8717,7 +8713,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (61,1,1) = {"
 Lc
@@ -8755,7 +8751,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (62,1,1) = {"
 Lc
@@ -8793,7 +8789,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (63,1,1) = {"
 Lc
@@ -8831,7 +8827,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (64,1,1) = {"
 Lc
@@ -8869,7 +8865,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (65,1,1) = {"
 Lc
@@ -8907,7 +8903,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (66,1,1) = {"
 Lc
@@ -8945,7 +8941,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (67,1,1) = {"
 Lc
@@ -8983,7 +8979,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (68,1,1) = {"
 Lc
@@ -9021,7 +9017,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (69,1,1) = {"
 Lc
@@ -9059,7 +9055,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (70,1,1) = {"
 Lc
@@ -9097,7 +9093,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (71,1,1) = {"
 Lc
@@ -9135,7 +9131,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (72,1,1) = {"
 Lc
@@ -9173,7 +9169,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (73,1,1) = {"
 Lc
@@ -9211,7 +9207,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (74,1,1) = {"
 Lc
@@ -9249,7 +9245,7 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (75,1,1) = {"
 Lc
@@ -9287,46 +9283,46 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 
 (1,1,2) = {"
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
-pP
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
 "}
 (2,1,2) = {"
 Lc
@@ -9350,31 +9346,31 @@ Ll
 Ll
 Ll
 Hn
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
+ga
+ga
+ga
 pP
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
 "}
 (3,1,2) = {"
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
+Ac
+ga
+ga
+ga
+ga
+ga
 Hn
 Hn
 qW
@@ -9389,29 +9385,29 @@ oH
 gJ
 Hn
 Hn
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
+DK
+DK
+DK
+ga
+ga
 pP
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
 "}
 (4,1,2) = {"
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
+hD
+DK
+DK
+DK
+DK
 Hn
 Hn
 jE
@@ -9428,28 +9424,28 @@ hE
 aW
 Hn
 Hn
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
+DK
+DK
+DK
+DK
+DK
+ga
+ga
+ga
+ga
+ga
 pP
+Lc
+Lc
 "}
 (5,1,2) = {"
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
+hD
+DK
+DK
+DK
+DK
 Ll
 rW
 PM
@@ -9466,28 +9462,28 @@ aa
 XY
 cq
 Ll
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (6,1,2) = {"
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
+hD
+DK
+DK
+DK
+DK
 Ll
 rb
 PT
@@ -9504,28 +9500,28 @@ un
 xa
 ZP
 Ll
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (7,1,2) = {"
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
+hD
+DK
+DK
+DK
+DK
 Ll
 dF
 aa
@@ -9542,28 +9538,28 @@ aa
 aa
 Dx
 Ll
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (8,1,2) = {"
 Lc
 Lc
-Lc
-Ac
-rR
-rR
-rR
+hD
+DK
+DK
+DK
+DK
 Ll
 mg
 Rs
@@ -9580,28 +9576,28 @@ Dd
 Dd
 ah
 Ll
-rR
-rR
-rR
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
 Km
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (9,1,2) = {"
 Lc
 Ac
-rR
-ga
-ga
-ga
-ga
+DK
+DK
+DK
+DK
+DK
 Hn
 Rm
 lb
@@ -9618,24 +9614,24 @@ Vc
 ns
 vo
 Hn
-ga
-ga
-ga
-ga
-rR
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
 Km
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (10,1,2) = {"
 Lc
 hD
-ga
+DK
 vm
 vm
 vm
@@ -9660,20 +9656,20 @@ dA
 dA
 dA
 dA
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (11,1,2) = {"
 Lc
 hD
-ga
+DK
 gV
 aF
 CF
@@ -9698,20 +9694,20 @@ VY
 ld
 Ce
 dA
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (12,1,2) = {"
 Lc
 hD
-ga
+DK
 gV
 CF
 mB
@@ -9736,20 +9732,20 @@ iq
 TT
 ie
 sK
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (13,1,2) = {"
 Lc
 hD
-ga
+DK
 gV
 Ji
 qu
@@ -9774,20 +9770,20 @@ Dy
 CN
 MH
 sK
-ga
-ga
-rR
+DK
+DK
+DK
+DK
+DK
+DK
 Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (14,1,2) = {"
 Lc
 hD
-ga
+DK
 vm
 xz
 DH
@@ -9812,20 +9808,20 @@ Nh
 nJ
 uk
 dA
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (15,1,2) = {"
 Lc
 hD
-ga
+DK
 vm
 ou
 gU
@@ -9851,19 +9847,19 @@ Nr
 EM
 dA
 dA
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (16,1,2) = {"
 Lc
 hD
-ga
+DK
 gV
 zL
 Tn
@@ -9889,19 +9885,19 @@ qJ
 do
 Gd
 dA
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (17,1,2) = {"
 Lc
 hD
-ga
+DK
 gV
 Pg
 Gy
@@ -9927,19 +9923,19 @@ PC
 DD
 VY
 sK
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (18,1,2) = {"
 Lc
 hD
-ga
+DK
 gV
 nz
 Dj
@@ -9965,19 +9961,19 @@ NH
 rm
 mc
 sK
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (19,1,2) = {"
 Lc
 hD
-ga
+DK
 vm
 Xu
 lm
@@ -10003,19 +9999,19 @@ UF
 LL
 tj
 sK
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (20,1,2) = {"
 Lc
 LM
-ga
+DK
 vm
 gV
 vm
@@ -10041,21 +10037,21 @@ kT
 LL
 Wm
 sK
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (21,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 Kg
 AK
@@ -10079,21 +10075,21 @@ JA
 tW
 Rj
 dA
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (22,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 YC
 yk
@@ -10117,21 +10113,21 @@ Rz
 Rz
 Rz
 tI
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (23,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 aU
 aU
@@ -10155,21 +10151,21 @@ tw
 YS
 mL
 tI
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (24,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 Kg
 AK
@@ -10193,21 +10189,21 @@ tw
 Rz
 Rz
 tI
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-pP
 "}
 (25,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 Li
 iz
@@ -10231,21 +10227,21 @@ tw
 YS
 mL
 tI
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-pP
 "}
 (26,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 aU
 aU
@@ -10270,20 +10266,20 @@ aT
 aT
 yi
 kH
-ga
 DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-pP
 "}
 (27,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 Kg
 AK
@@ -10307,21 +10303,21 @@ tw
 YS
 mL
 tI
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-pP
 "}
 (28,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 bD
 nL
@@ -10345,21 +10341,21 @@ tw
 Rz
 Rz
 tI
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-pP
 "}
 (29,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 vv
 aU
 aU
@@ -10383,21 +10379,21 @@ tw
 YS
 mL
 tI
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-pP
 "}
 (30,1,2) = {"
 Lc
 Lc
-LM
-ga
-ga
+hD
+DK
+DK
 vv
 Kg
 AK
@@ -10421,21 +10417,21 @@ tw
 Rz
 Rz
 tI
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-pP
 "}
 (31,1,2) = {"
 Lc
 Lc
-Lc
-hD
-ga
+LM
+DK
+DK
 vv
 Ld
 nL
@@ -10459,21 +10455,21 @@ tw
 YS
 mL
 tI
-ga
-ga
-ya
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-pP
 "}
 (32,1,2) = {"
 Lc
 Lc
 Lc
 hD
-ga
+DK
 vv
 vv
 aU
@@ -10497,22 +10493,22 @@ tI
 tI
 tI
 tI
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (33,1,2) = {"
 Lc
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 ka
 rG
 Wc
@@ -10531,26 +10527,26 @@ rG
 Wc
 fE
 ka
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (34,1,2) = {"
 Lc
 Lc
 Lc
 hD
-ga
-ga
+DK
+DK
 ka
 rG
 rG
@@ -10569,26 +10565,26 @@ rG
 rG
 fE
 ka
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (35,1,2) = {"
 Lc
 Lc
 Ac
-ga
-ga
-ga
+DK
+DK
+DK
 LW
 rG
 rG
@@ -10607,26 +10603,26 @@ wp
 PP
 VI
 LW
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (36,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
-ga
+DK
+DK
+DK
 LW
 Xz
 pf
@@ -10645,26 +10641,26 @@ rG
 rG
 tx
 LW
-ga
-ga
-ga
-ga
-UJ
-ya
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (37,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
-ga
+DK
+DK
+DK
 LW
 Nf
 rG
@@ -10683,26 +10679,26 @@ rG
 rG
 Nf
 LW
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (38,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
-ga
+DK
+DK
+DK
 LW
 Nf
 rG
@@ -10721,26 +10717,26 @@ rG
 rG
 Nf
 LW
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (39,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
-ga
+DK
+DK
+DK
 LW
 rG
 nn
@@ -10759,26 +10755,26 @@ rG
 rG
 rG
 LW
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (40,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
-ga
+DK
+DK
+DK
 ka
 rG
 rG
@@ -10797,26 +10793,26 @@ rG
 rG
 rG
 ka
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (41,1,2) = {"
 Lc
 Lc
 hD
-ga
-ga
-ga
+DK
+DK
+DK
 ka
 na
 rG
@@ -10835,24 +10831,24 @@ yU
 sA
 rG
 ka
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (42,1,2) = {"
 Lc
 Lc
 hD
-ga
+DK
 hS
 hS
 ka
@@ -10875,22 +10871,22 @@ XP
 ka
 Yd
 Yd
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (43,1,2) = {"
 Lc
 Lc
 hD
-ga
+DK
 hS
 Hv
 jn
@@ -10913,22 +10909,22 @@ fw
 ru
 vL
 Yd
-ga
-ga
-rR
-rR
-rR
-rR
+DK
+DK
+DK
+DK
+DK
+DK
 Km
 Lc
 Lc
-pP
+Lc
 "}
 (44,1,2) = {"
 Lc
 Lc
 hD
-ga
+DK
 hS
 NC
 aK
@@ -10951,22 +10947,22 @@ Vs
 jg
 Cr
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (45,1,2) = {"
 Lc
 Ac
-ga
-ga
+DK
+DK
 Fg
 jn
 aK
@@ -10989,22 +10985,22 @@ PN
 PN
 PN
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (46,1,2) = {"
 Lc
 hD
-ga
-ga
+DK
+DK
 Fg
 jn
 aK
@@ -11027,22 +11023,22 @@ fw
 ru
 KK
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (47,1,2) = {"
 Lc
 hD
-ga
-ga
+DK
+DK
 Fg
 jn
 Wt
@@ -11065,22 +11061,22 @@ Vs
 jg
 Cr
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-Km
-Lc
+DK
+DK
+DK
+DK
+DK
+DK
+DK
 pP
+Lc
+Lc
 "}
 (48,1,2) = {"
 Lc
 hD
-ga
-ga
+DK
+DK
 Fg
 jn
 lK
@@ -11103,22 +11099,22 @@ PN
 PN
 PN
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
-pP
+Lc
 "}
 (49,1,2) = {"
 Lc
 hD
-ga
-ga
+DK
+DK
 Fg
 jn
 jn
@@ -11141,22 +11137,22 @@ fw
 ru
 nc
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
-pP
+Lc
 "}
 (50,1,2) = {"
 Lc
 hD
-ga
-ga
+DK
+DK
 Fg
 jn
 ox
@@ -11179,22 +11175,22 @@ Vs
 jg
 Cr
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
-pP
+Lc
 "}
 (51,1,2) = {"
 Lc
 hD
-ga
-ga
+DK
+DK
 Fg
 jn
 ox
@@ -11217,22 +11213,22 @@ PN
 PN
 PN
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
-pP
+Lc
 "}
 (52,1,2) = {"
 Lc
 LM
-ga
-ga
+DK
+DK
 hS
 jn
 ox
@@ -11255,22 +11251,22 @@ fw
 ru
 lx
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
-ga
+DK
+DK
+DK
+DK
+DK
+DK
+DK
 ya
 Lc
-pP
+Lc
 "}
 (53,1,2) = {"
 Lc
 Lc
 hD
-ga
+DK
 hS
 CV
 jn
@@ -11293,22 +11289,22 @@ Vs
 jg
 Cr
 Yd
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (54,1,2) = {"
 Lc
 Lc
 hD
-ga
+DK
 mz
 FO
 FO
@@ -11331,16 +11327,16 @@ RS
 RS
 RS
 CT
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (55,1,2) = {"
 Lc
@@ -11374,11 +11370,11 @@ CT
 CT
 CT
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (56,1,2) = {"
 Lc
@@ -11412,11 +11408,11 @@ Hc
 Fj
 ae
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (57,1,2) = {"
 Lc
@@ -11450,11 +11446,11 @@ BN
 Jm
 Sl
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (58,1,2) = {"
 Lc
@@ -11488,11 +11484,11 @@ RS
 RS
 RS
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (59,1,2) = {"
 Lc
@@ -11526,11 +11522,11 @@ Hc
 Fj
 ae
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (60,1,2) = {"
 Lc
@@ -11564,18 +11560,18 @@ BN
 Jm
 Sl
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (61,1,2) = {"
 Lc
 Ac
-ga
-ga
-ga
+DK
+DK
+DK
 mz
 bl
 bl
@@ -11602,18 +11598,18 @@ RS
 RS
 RS
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (62,1,2) = {"
 Lc
 hD
-ga
-ga
-ga
+DK
+DK
+DK
 mz
 gs
 Lx
@@ -11640,18 +11636,18 @@ Hc
 Fj
 ae
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (63,1,2) = {"
 Lc
 hD
-ga
-ga
-ga
+DK
+DK
+DK
 mz
 bl
 hd
@@ -11678,17 +11674,17 @@ BN
 Jm
 Sl
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (64,1,2) = {"
 Lc
 hD
-ga
-ga
+DK
+DK
 mz
 mz
 Lq
@@ -11716,17 +11712,17 @@ CT
 CT
 CT
 CT
-ga
 DK
+Km
 Lc
 Lc
-pP
+Lc
 "}
 (65,1,2) = {"
 Lc
 hD
-ga
-ga
+DK
+DK
 oA
 lY
 oJ
@@ -11750,21 +11746,21 @@ Ec
 Up
 Vx
 CT
-ga
-ga
-ga
-ga
-ga
+DK
+DK
+DK
+DK
+DK
 ya
 Lc
 Lc
-pP
+Lc
 "}
 (66,1,2) = {"
 Lc
 LM
-ga
-ga
+DK
+DK
 oA
 pC
 QC
@@ -11788,21 +11784,21 @@ sv
 Up
 Vx
 CT
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (67,1,2) = {"
 Lc
 Lc
 hD
-ga
+DK
 oA
 WR
 VB
@@ -11826,21 +11822,21 @@ rh
 rh
 jH
 CT
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (68,1,2) = {"
 Lc
 Lc
 hD
-ga
+DK
 oA
 WR
 WR
@@ -11864,21 +11860,21 @@ CT
 CT
 CT
 CT
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (69,1,2) = {"
 Lc
 Lc
 hD
-ga
+DK
 oA
 jF
 jF
@@ -11886,69 +11882,69 @@ oA
 oA
 oA
 oA
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
 ya
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (70,1,2) = {"
 Lc
 Lc
 LM
 UJ
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-UJ
-UJ
-UJ
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
 UJ
 ya
 Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
 (71,1,2) = {"
 Lc
@@ -11961,22 +11957,25 @@ UJ
 UJ
 UJ
 UJ
-UJ
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+Km
 Lc
 Lc
 Lc
@@ -11984,9 +11983,6 @@ Lc
 Lc
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (72,1,2) = {"
 Lc
@@ -11999,22 +11995,25 @@ Lc
 Lc
 Lc
 Lc
-Lc
 hD
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
-ga
 DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+UJ
+UJ
+ya
 Lc
 Lc
 Lc
@@ -12022,12 +12021,46 @@ Lc
 Lc
 Lc
 Lc
-Lc
-Lc
-pP
 "}
 (73,1,2) = {"
 Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+hD
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+DK
+UJ
+UJ
+ya
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+Lc
+"}
+(74,1,2) = {"
 Lc
 Lc
 Lc
@@ -12050,8 +12083,6 @@ UJ
 UJ
 UJ
 UJ
-UJ
-UJ
 ya
 Lc
 Lc
@@ -12062,45 +12093,10 @@ Lc
 Lc
 Lc
 Lc
-pP
-"}
-(74,1,2) = {"
 Lc
 Lc
 Lc
 Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-Lc
-pP
 "}
 (75,1,2) = {"
 Lc
@@ -12138,5 +12134,5 @@ Lc
 Lc
 Lc
 Lc
-pP
+Lc
 "}
