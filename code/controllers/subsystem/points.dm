@@ -236,7 +236,7 @@ SUBSYSTEM_DEF(points)
 /// Add requisitions points/money. Pass is_export = TRUE for sales/export income so the faction sales tax is withheld.
 /datum/controller/subsystem/points/proc/add_supply_points(faction, amount, new_faction = FALSE, is_export = FALSE)
 	var/credited = points_add_supply_points(src, faction, amount, new_faction, is_export)
-	if(credited)
+	if(!isnull(credited)) // 0 if it all went to tax.
 		return credited
 	if(!new_faction && !(faction in supply_points))
 		stack_trace("adding [faction] to supply_points via add_supply_points without new_faction set")

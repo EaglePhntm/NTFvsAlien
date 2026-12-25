@@ -675,7 +675,7 @@
 			IMG2.color = squad_color
 			holder.overlays += IMG2
 
-	else if(job.job_flags & JOB_FLAG_PROVIDES_SQUAD_HUD)
+	else if(job?.job_flags & JOB_FLAG_PROVIDES_SQUAD_HUD)
 		if(job.comm_title in modular_job_hud_states)
 			holder.overlays += image('ntf_modular/icons/mob/hud/job.dmi', src, "[job.comm_title]")
 		else if(job.comm_title in job_hud_states)

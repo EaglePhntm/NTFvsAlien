@@ -52,7 +52,7 @@
 
 /datum/map_template/shuttle/minidropship/temporary
 	display_name = "Chartered Tadpole"
-	description = "A rented Tadpole. It flies itself home a few minutes after its last landing."
+	description = "A rented Tadpole. It leaves for good a few minutes after its last landing."
 	pickable = FALSE
 	departs_after = 5 MINUTES
 
@@ -91,7 +91,7 @@
 		return
 	for(var/turf/spot AS in return_turfs())
 		for(var/mob/living/occupant in spot)
-			to_chat(occupant, span_warning("[name]'s autopilot is waiting to go home. It leaves as soon as everyone is off."))
+			to_chat(occupant, span_warning("[name]'s autopilot is waiting to leave. It takes off as soon as everyone is off."))
 	departure_timer = addtimer(CALLBACK(src, PROC_REF(depart_for_good)), DEPARTURE_RETRY, TIMER_STOPPABLE)
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/connect_to_shuttle(obj/docking_port/mobile/port, obj/docking_port/stationary/dock, idnum, override)
@@ -146,7 +146,7 @@ ADMIN_VERB(land_temporary_shuttle, R_FUN, "Land Temporary Shuttle", "Lands a shu
 /// Bought from requisitions. Put it down on open ground, and the shuttle lands next to it.
 /obj/item/shuttle_charter
 	name = "shuttle charter beacon"
-	desc = "Calls in a rented shuttle that anyone can fly. It flies itself home a few minutes after its last landing."
+	desc = "Calls in a rented shuttle that anyone can fly. It leaves for good a few minutes after its last landing."
 	icon = 'icons/obj/items/radio.dmi'
 	icon_state = "beacon"
 	w_class = WEIGHT_CLASS_SMALL
@@ -174,7 +174,7 @@ ADMIN_VERB(land_temporary_shuttle, R_FUN, "Land Temporary Shuttle", "Lands a shu
 /// Brings a shuttle of this design down near the beacon. The beacon is only used up if it lands.
 /obj/item/shuttle_charter/proc/call_shuttle(mob/living/user, design)
 	var/turf/center = get_turf(src)
-	if(!center)
+	if(!center || !is_ground_level(center.z)) // It may have been carried off while the list was open.
 		return FALSE
 	calling = TRUE
 	var/obj/docking_port/mobile/shuttle = SSshuttle.load_template_to_transit(SSmapping.shuttle_templates_by_type[design])

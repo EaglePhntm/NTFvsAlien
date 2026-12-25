@@ -96,15 +96,15 @@
 	if(!get_current_case())
 		balloon_alert(user, "no cases yet")
 		return TRUE
-	if(length(get_current_case().evidence) >= MAX_CASE_EVIDENCE)
+	var/datum/board_case/shown = get_current_case()
+	if(length(shown.evidence) >= MAX_CASE_EVIDENCE)
 		balloon_alert(user, "no room")
 		return TRUE
 	var/new_name = tgui_input_text(user, "What is this evidence called?", name, html_decode(I.name), MAX_NAME_LEN)
 	if(isnull(new_name))
 		return TRUE
 	var/new_desc = tgui_input_text(user, "Describe the evidence, or leave this empty.", name, max_length = 200)
-	var/datum/board_case/shown = get_current_case()
-	if(!can_change(user) || !user.is_holding(I) || !shown || length(shown.evidence) >= MAX_CASE_EVIDENCE)
+	if(!can_change(user) || !user.is_holding(I) || !(shown in cases) || length(shown.evidence) >= MAX_CASE_EVIDENCE)
 		return TRUE
 	if(!passes_ic_filter(html_decode("[new_name] [new_desc]"), user))
 		return TRUE
