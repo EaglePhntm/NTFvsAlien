@@ -18,10 +18,10 @@
 	sundering = 5
 
 /datum/ammo/bullet/machinegun/mob_hmg
-	damage = 35
-	penetration = 35
+	damage = 50
+	penetration = 40
 	accurate_range_min = 2
-	sundering = 3
+	sundering = 3.5
 
 /datum/ammo/bullet/minigun
 	name = "minigun bullet"
