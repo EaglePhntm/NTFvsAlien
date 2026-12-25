@@ -63,7 +63,8 @@
 
 	var/mob/living/carbon/carbon_mob = M
 	var/datum/reagent/consumable/nutriment/nutriment = reagents.get_reagent(/datum/reagent/consumable/nutriment)
-	var/bite_nutrition = nutriment.get_nutrition_gain((reagents.total_volume < bitesize) ? nutriment.volume : nutriment.volume / reagents.total_volume * bitesize)
+	//NTF edit: food without any nutriment, like the factory's metal pizza, couldn't be eaten
+	var/bite_nutrition = nutriment ? nutriment.get_nutrition_gain((reagents.total_volume < bitesize) ? nutriment.volume : nutriment.volume / reagents.total_volume * bitesize) : 0
 	nutriment = carbon_mob.reagents.get_reagent(/datum/reagent/consumable/nutriment)
 	var/fullness = carbon_mob.nutrition + nutriment?.get_nutrition_gain() + bite_nutrition //adds our next bite to our total nutrition in body and stomach
 
