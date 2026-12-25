@@ -550,6 +550,19 @@ SUBSYSTEM_DEF(outerlands_seam)
 		var/atom/movable/screen/plane_master/plate = plane_master
 		animate(plate, transform = plate.transform, time = 0)
 
+/// Rock that's only shown here can't be dug, or it would open onto rock that's still solid.
+/turf/closed/mineral/attackby(obj/item/I, mob/living/user, params)
+	if(!istype(loc, /area/outerlands/seam) || !istype(I, /obj/item/tool/pickaxe))
+		return ..()
+	balloon_alert(user, "too hard")
+	return TRUE
+
+/turf/closed/plasmacutter_act(mob/user, obj/item/tool)
+	if(!istype(loc, /area/outerlands/seam) || !isplasmacutter(tool))
+		return ..()
+	balloon_alert(user, "too hard")
+	return FALSE
+
 // ---- Speech and emotes carry over the line ----
 
 /// Everyone who can hear something, on both sides of a line if it's near one.

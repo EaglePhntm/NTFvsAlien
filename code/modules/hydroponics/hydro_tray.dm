@@ -303,7 +303,7 @@
 			if(toxic_reagents[R.type])
 				toxins += toxic_reagents[R.type]         * reagent_total
 			if(weedkiller_reagents[R.type])
-				weedlevel -= weedkiller_reagents[R.type] * reagent_total
+				weedlevel += weedkiller_reagents[R.type] * reagent_total
 			if(pestkiller_reagents[R.type])
 				pestlevel += pestkiller_reagents[R.type] * reagent_total
 
@@ -399,21 +399,21 @@
 			. += "over_lowhealth3"
 
 		if(dead)
-			. += "[seed.plant_icon]-dead"
+			. += seed.get_plant_overlay("dead")
 		else if(harvest)
-			. += "[seed.plant_icon]-harvest"
+			. += seed.get_plant_overlay("harvest")
 		else if(age < seed.maturation)
 
 			var/t_growthstate
 			if(age >= seed.maturation)
 				t_growthstate = seed.growth_stages
 			else
-				t_growthstate = round(seed.maturation / seed.growth_stages)
+				t_growthstate = seed.plant_icon_file ? clamp(ceil(age / seed.maturation * seed.growth_stages), 1, seed.growth_stages) : round(seed.maturation / seed.growth_stages)
 
-			. += "[seed.plant_icon]-grow[t_growthstate]"
+			. += seed.get_plant_overlay("grow", t_growthstate)
 			lastproduce = age
 		else
-			. += "[seed.plant_icon]-grow[seed.growth_stages]"
+			. += seed.get_plant_overlay("grow", seed.growth_stages)
 
 	//Draw the cover.
 	if(closed_system)

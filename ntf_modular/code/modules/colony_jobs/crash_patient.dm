@@ -16,6 +16,8 @@
 /// They wait at least this long after someone last worked on them, so they never walk out on an operation.
 #define PATIENT_PATIENCE (10 MINUTES)
 #define MAX_POD_PATIENTS 3
+/// The chance that they come down in the outerlands.
+#define OUTER_PATIENT_CHANCE 35
 /// How long the pod's shadow shows before it lands.
 #define POD_WARNING (3 SECONDS)
 
@@ -59,8 +61,9 @@
 	if(!pod)
 		return null
 	var/turf/site
+	var/list/landing_ground = length(SScolony_jobs.outer_turfs) && prob(OUTER_PATIENT_CHANCE) ? SScolony_jobs.outer_turfs : SScolony_jobs.ground_turfs
 	for(var/i in 1 to 5)
-		var/turf/target = SScolony_jobs.find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_crash_pod)), attempts = 3000, thorough = TRUE)
+		var/turf/target = SScolony_jobs.find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_crash_pod)), landing_ground, attempts = 3000, thorough = TRUE)
 		if(!target)
 			break
 		for(var/turf/spot AS in block(target.x - 3, target.y - 2, target.z, target.x, target.y + 2))
@@ -323,5 +326,6 @@
 #undef POD_STAY
 #undef MAX_POD_PATIENTS
 #undef POD_WARNING
+#undef OUTER_PATIENT_CHANCE
 #undef PATIENT_PATIENCE
 #undef SELLER_SHARE
