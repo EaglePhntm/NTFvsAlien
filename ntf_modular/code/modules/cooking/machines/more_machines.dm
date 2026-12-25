@@ -132,7 +132,7 @@
 /obj/machinery/food_cart/Initialize(mapload)
 	. = ..()
 	packed_things = list(
-		new /obj/structure/table/reinforced(src) = list(1, 0),
+		new /obj/structure/table/reinforced/food_cart(src) = list(1, 0),
 		new /obj/machinery/smartfridge/food/nopower(src) = list(-1, 0),
 		new /obj/machinery/griddle/nopower(src) = list(2, 0),
 		new /obj/effect/food_cart_stand(src) = list(0, 0),
@@ -215,6 +215,10 @@
 		thing.forceMove(src)
 	setAnchored(FALSE)
 	visible_message(span_notice("[src] retracts all of its unpacked components."))
+
+/// Starts out folded up in the cart, where there is nothing to connect to
+/obj/structure/table/reinforced/food_cart
+	smoothing_flags = NONE
 
 /obj/effect/food_cart_stand
 	name = "food cart tent"

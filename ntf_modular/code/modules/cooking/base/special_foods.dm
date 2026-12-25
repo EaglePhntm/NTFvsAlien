@@ -160,7 +160,8 @@
 // ---- Eggs are cracked into batter ----
 
 /obj/item/reagent_containers/food/snacks/egg
-	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/eggyolk = 2, /datum/reagent/consumable/eggwhite = 4)
+	// Without plain nutriment, or ground eggs would turn milk and flour into gravy instead of pancake batter
+	list_reagents = list(/datum/reagent/consumable/eggyolk = 2, /datum/reagent/consumable/eggwhite = 4)
 
 // ---- Pickled things ----
 

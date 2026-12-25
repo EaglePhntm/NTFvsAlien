@@ -94,7 +94,10 @@
 		if(!food.microwave_result)
 			return ..()
 		to_heat += food
-	if(!length(to_heat) || reagents.total_volume || select_recipe(available_recipes, src))
+	if(!length(to_heat) || reagents.total_volume)
+		return ..()
+	var/datum/recipe/old_recipe = select_recipe(available_recipes, src)
+	if(old_recipe && !istype(old_recipe, /datum/recipe/donkpocket/warm)) // That one forgets the flavour
 		return ..()
 	start()
 	if(!wzhzhzh(6))
