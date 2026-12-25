@@ -62,7 +62,7 @@
 		var/obj/item/reagent_containers/food/snacks/original_food = original
 		original_food.become_cooked(baked, made_by_somebody, added_reagents)
 	if(istype(tray))
-		tray.add_to_plate(baked, original.pixel_x, original.pixel_y)
+		tray.add_to_plate(baked, original.pixel_x, original.pixel_y + original.pixel_z)
 	if(positive_result)
 		used_oven.visible_message(span_notice("You smell something great coming from [used_oven]."))
 	else

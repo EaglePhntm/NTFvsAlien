@@ -255,14 +255,19 @@
 
 /// Shows something that was just put on this plate
 /obj/item/plate/proc/add_to_plate(obj/item/thing, x_offset = 0, y_offset = 0)
+	// Whatever is lower on the screen is drawn in front, and pixel_z doesn't count for that
+	var/order = length(contents)
 	thing.pixel_x = x_offset
-	thing.pixel_y = y_offset
+	thing.pixel_y = -order
+	thing.pixel_z = y_offset + order
 	thing.vis_flags |= VIS_INHERIT_PLANE|VIS_INHERIT_LAYER
 	vis_contents |= thing
 
 /obj/item/plate/Exited(atom/movable/gone, direction)
 	. = ..()
 	gone.vis_flags &= ~(VIS_INHERIT_PLANE|VIS_INHERIT_LAYER)
+	gone.pixel_y = 0
+	gone.pixel_z = 0
 	vis_contents -= gone
 
 /obj/item/plate/attack_self(mob/user)
@@ -270,7 +275,9 @@
 	if(!length(contents))
 		return
 	for(var/obj/item/thing in src)
+		var/height = thing.pixel_y + thing.pixel_z
 		thing.forceMove(user.drop_location())
+		thing.pixel_y = height
 	balloon_alert(user, "emptied")
 
 /// Feeding somebody with a plate feeds them what is on it

@@ -482,6 +482,14 @@
 	result = /obj/item/food/butter
 	steps = list("Put into grinder and mix")
 
+/datum/crafting_recipe/food/grinder/eggyolk
+	reqs = list(/obj/item/reagent_containers/food/snacks/egg = 1)
+	result = /datum/reagent/consumable/eggyolk
+
+/datum/crafting_recipe/food/grinder/eggwhite
+	reqs = list(/obj/item/reagent_containers/food/snacks/egg = 1)
+	result = /datum/reagent/consumable/eggwhite
+
 /datum/crafting_recipe/food/grinder/mayonnaise
 	reqs = list(/datum/reagent/consumable/eggyolk = 1)
 	result = /datum/reagent/consumable/mayonnaise
