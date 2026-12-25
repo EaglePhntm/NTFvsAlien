@@ -202,7 +202,7 @@
 /obj/item/pizzabox/update_overlays()
 	. = ..()
 	if(open && pizza)
-		var/image/pizzaimg = image("pizzaspaghetti.dmi", icon_state = pizza.icon_state)
+		var/image/pizzaimg = image(pizza.icon, icon_state = pizza.icon_state)
 		pizzaimg.pixel_z = -3
 		. += pizzaimg
 		return
@@ -217,7 +217,7 @@
 			doimgtag = 1
 
 	if(doimgtag)
-		var/image/tagimg = image("pizzaspaghetti.dmi", icon_state = "pizzabox_tag")
+		var/image/tagimg = image(icon, icon_state = "pizzabox_tag")
 		tagimg.pixel_z = boxes.len * 3
 		. += tagimg
 
@@ -305,9 +305,11 @@
 		if(open)
 			return
 
-		var/t = stripped_input(user, "Enter what you want to add to the tag:", "Write", "", 30)
+		var/new_tag = ask_for_label(user, src, "What do you want to write on the tag?", boxtag, 30)
+		if(isnull(new_tag) || open)
+			return
 
-		boxtag = "[boxtag][t]"
+		boxtag = new_tag
 
 		update_icon()
 

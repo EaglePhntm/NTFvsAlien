@@ -32,7 +32,7 @@ export const SmartVend = (props) => {
                 <Table.Cell>Quantity</Table.Cell>
                 <Table.Cell>{data.verb ? data.verb : 'Dispense'}</Table.Cell>
               </Table.Row>
-              {map((value, key) => {
+              {map(data.contents, (value, key) => {
                 return (
                   <Table.Row key={key}>
                     <Table.Cell>{key}</Table.Cell>
@@ -53,7 +53,7 @@ export const SmartVend = (props) => {
                     </Table.Cell>
                   </Table.Row>
                 );
-              })(data.contents)}
+              })}
             </Table>
           )}
         </Section>

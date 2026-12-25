@@ -156,6 +156,8 @@
 		if(is_beaker_ready && !is_chamber_empty && !(machine_stat & (NOPOWER|BROKEN)))
 			dat += "<A href='byond://?src=[text_ref(src)];action=grind'>Grind the reagents</a><BR>"
 			dat += "<A href='byond://?src=[text_ref(src)];action=juice'>Juice the reagents</a><BR><BR>"
+		if(is_beaker_ready && is_chamber_empty && !(machine_stat & (NOPOWER|BROKEN)))
+			dat += "<A href='byond://?src=[text_ref(src)];action=mix'>Mix the beaker</a><BR><BR>"
 		if(length(holdingitems) > 0)
 			dat += "<A href='byond://?src=[text_ref(src)];action=eject'>Eject the reagents</a><BR>"
 		if(beaker)
@@ -177,6 +179,8 @@
 			grind()
 		if("juice")
 			juice()
+		if("mix")
+			mix()
 		if("eject")
 			eject()
 		if("detach")
