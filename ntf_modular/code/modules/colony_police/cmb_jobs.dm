@@ -288,19 +288,21 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		/obj/item/cell/lasgun/taser = 2,
 		/obj/item/restraints/handcuffs = 2,
 		/obj/item/flash = 1,
-		/obj/item/tool/taperoll/police = 1,
+		/obj/item/weapon/baton = 1,
+		/obj/item/reagent_containers/spray/pepper = 1,
+		/obj/item/flash = 1,
 	)
 
 /datum/outfit/job/icc_security/deputy
-	head = /obj/item/clothing/head/soft/sec
+	head = /obj/item/clothing/head/soft/
 	suit_store = /obj/item/storage/holster/belt/pistol/m4a3/full
 
 	backpack_contents = list(
 		/obj/item/book/manual/marine_law = 1,
-		/obj/item/weapon/telebaton = 1,
 		/obj/item/evidencebag = 2,
 		/obj/item/stack/medical/heal_pack/gauze = 1,
 		/obj/item/tool/crowbar = 1,
+		/obj/item/tool/taperoll/police = 1,
 	)
 
 /datum/outfit/job/icc_security/marshal

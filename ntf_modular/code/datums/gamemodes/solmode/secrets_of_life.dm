@@ -394,31 +394,37 @@
 	if(SSevacuation.dest_status == NUKE_EXPLOSION_FINISHED)
 		message_admins("Round finished: [MODE_GENERIC_DRAW_NUKE]") //ship blows, no one wins
 		round_finished = MODE_GENERIC_DRAW_NUKE
+		to_chat(world, span_round_body("The [SSmapping.configs[SHIP_MAP].map_name] is gone and hundreds of lives in it are all lost, so is the hope of Phantom city and maybe the whole earth. Doomed to be pulled back into archomedieval age."))
 		return TRUE
 
 	switch(planet_nuked)
 		if(INFESTATION_NUKE_COMPLETED)
 			message_admins("Round finished: [MODE_INFESTATION_M_MINOR]") //marines managed to nuke the colony
+			to_chat(world, span_round_body("The [SSmapping.configs[GROUND_MAP].map_name] and anyone that may still be unfortunate enough to be hiding inside is reduced to nuclear ashfall, a huge investment and a fragment of earth's hope is lost forever, but atleast it cost the enemy more, right?"))
 			round_finished = MODE_INFESTATION_M_MINOR
 			return TRUE
 		if(INFESTATION_NUKE_COMPLETED_SHIPSIDE)
 			message_admins("Round finished: [MODE_INFESTATION_X_MAJOR]") //marines managed to nuke their own ship
 			round_finished = MODE_INFESTATION_X_MAJOR
+			to_chat(world, span_round_body("The [SSmapping.configs[SHIP_MAP].map_name] is gone and hundreds of lives in it are all lost, so is the hope of Phantom city and maybe the whole earth. Doomed to be pulled back into archomedieval age."))
 			return TRUE
 		if(INFESTATION_NUKE_COMPLETED_OTHER)
 			message_admins("Round finished: [MODE_INFESTATION_X_MINOR]") //marines managed to nuke transit or something
 			round_finished = MODE_INFESTATION_X_MINOR
+			to_chat(world, span_round_body("Well that is weird."))
 			return TRUE
 
 	if(!num_xenos)
 		if(round_stage == INFESTATION_MARINE_CRASHING)
 			message_admins("Round finished: [MODE_INFESTATION_M_MINOR]") //marines lost the ground operation but managed to wipe out Xenos on the ship at a greater cost, minor victory
 			round_finished = MODE_INFESTATION_M_MINOR
+			to_chat(world, span_round_body("The battle in [SSmapping.configs[GROUND_MAP].map_name] was lost but the war was won, at a humongous cost that far exceeds the value of this area... It is a victory nonetheless..."))
 			return TRUE
 	if(round_stage == INFESTATION_MARINE_CRASHING && !num_humans_ship)
 		if(SSevacuation.human_escaped > SSevacuation.initial_human_on_ship * 0.5)
 			message_admins("Round finished: [MODE_INFESTATION_X_MINOR]") //xenos have control of the ship, but most marines managed to flee
 			round_finished = MODE_INFESTATION_X_MINOR
+			to_chat(world, span_round_body("[SSmapping.configs[GROUND_MAP].map_name] and [SSmapping.configs[SHIP_MAP].map_name] are all lost to the enemy, not only hundreds of lives and hope for earth and phantom city is lost, it is all given to bolster humanity's enemy for generations..."))
 			return
 	return FALSE
 
