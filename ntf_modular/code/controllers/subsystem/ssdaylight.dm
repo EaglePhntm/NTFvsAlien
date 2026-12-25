@@ -145,6 +145,19 @@
 		CHECK_TICK
 	daylight_leaked = null
 
+/// How much daylight reaches this turf right now, from 0 to 1. Counts what spills into rooms from outside.
+/datum/controller/subsystem/daylight/proc/get_daylight_on(turf/spot)
+	if(QDELETED(wash_source))
+		return 0
+	var/area/spot_area = spot.loc
+	if(spot_area.daylight_lit)
+		return wash_source.alpha / 255
+	var/strength = 0
+	for(var/area/lit_area AS in daylight_areas)
+		var/mutable_appearance/spill = lit_area.daylight_leaked?[spot] // Kept by the area it comes from.
+		strength += spill?.alpha
+	return min(strength / 255, 1) * wash_source.alpha / 255
+
 /datum/daylight_phase
 	var/name = "Phase"
 	var/color = "#ffffff"
