@@ -91,7 +91,7 @@
 	else if(effective_type == EMOTE_TYPE_VISIBLE)
 		user.visible_message(msg, visible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix, vision_distance = range, ghost_visible = FALSE)
 	else // important emote—will always be visible to viewers!
-		for(var/mob/viewer AS in viewers(user))
+		for(var/mob/viewer AS in viewers(user) | viewers_across_seam(user))
 			to_chat(viewer, "<b>[user]</b> [msg]")
 			if(user.rc_vc_msg_prefs_check(viewer, EMOTE_MESSAGE))
 				viewer.create_chat_message(
