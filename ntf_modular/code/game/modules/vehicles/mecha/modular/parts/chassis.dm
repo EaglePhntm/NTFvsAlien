@@ -79,9 +79,12 @@
 	var/obj/item/cell/cell
 	/// Optional control module, for software on exosuits without sensors (or extra boards with them).
 	var/obj/item/mech_software_module/software
+	/// Carries power from the cell to everything else. New chassis come with one.
+	var/obj/item/mech_wiring_harness/harness
 
 /obj/item/mech_part/chassis/Initialize(mapload)
 	. = ..()
+	harness = new(src)
 	if(isnull(pilot_positions))
 		pilot_positions = list(
 			list("1" = list(8, 0), "2" = list(8, 0), "4" = list(8, 0), "8" = list(8, 0)),
@@ -90,6 +93,7 @@
 /obj/item/mech_part/chassis/Destroy()
 	QDEL_NULL(cell)
 	QDEL_NULL(software)
+	QDEL_NULL(harness)
 	return ..()
 
 /obj/item/mech_part/chassis/prebuild()
@@ -98,11 +102,14 @@
 /obj/item/mech_part/chassis/update_components()
 	cell = locate() in src
 	software = locate() in src
+	harness = locate() in src
 
 /obj/item/mech_part/chassis/get_missing_parts()
 	. = list()
 	if(!cell)
 		. += "a power cell"
+	if(!harness)
+		. += "a wiring harness"
 
 /obj/item/mech_part/chassis/try_install_subpart(obj/item/thing, mob/user)
 	var/existing
@@ -110,6 +117,8 @@
 		existing = cell
 	else if(istype(thing, /obj/item/mech_software_module))
 		existing = software
+	else if(istype(thing, /obj/item/mech_wiring_harness))
+		existing = harness
 	else
 		return FALSE
 	if(existing)
@@ -124,7 +133,7 @@
 		return ..()
 	. = TRUE
 	if(frame_integrity == 0)
-		to_chat(user, span_warning("[src]'s frame is broken apart. It can't be set up again."))
+		to_chat(user, span_warning("[src]'s frame is broken apart. It needs a whole tube of nanopaste before it can be set up again."))
 		return
 	var/list/missing = get_missing_parts()
 	if(length(missing))
@@ -184,14 +193,16 @@
 /obj/item/mech_part/chassis/examine(mob/user)
 	. = ..()
 	if(frame_integrity == 0)
-		. += span_warning("Its frame is broken apart: it can't be set up as an exosuit again.")
+		. += span_warning("Its frame is broken apart. It'd take a whole tube of nanopaste to make it usable again.")
 	else if(!isnull(frame_integrity) && !owner)
 		. += span_notice("Its frame is [round(100 * frame_integrity / mech_health)]% intact.")
 
 /obj/item/mech_part/chassis/get_diagnostics()
 	. = ..()
-	. += cell ? " - Power cell: [cell.name] ([round(cell.percent())]%)" : " - Power cell missing"
+	. += cell ? " - Power cell: [cell.name] ([round(cell.percent())]% charge), [cell.get_component_status()]" : " - Power cell missing"
+	. += " - Wiring harness [harness ? harness.get_component_status() : "missing"]"
 	if(software)
+		. += " - Control module [software.get_component_status()]"
 		for(var/program in software.installed_software)
 			. += " - Software: [program]"
 		if(!length(software.installed_software))
@@ -199,7 +210,7 @@
 
 /// Software from the chassis's own control module, if it has one and isn't wrecked.
 /obj/item/mech_part/chassis/proc/get_software()
-	if(!software || is_wrecked())
+	if(!software || software.is_component_broken() || is_wrecked())
 		return list()
 	return software.installed_software
 

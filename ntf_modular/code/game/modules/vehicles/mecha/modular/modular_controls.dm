@@ -46,6 +46,7 @@
 
 /obj/vehicle/sealed/mecha/modular/process(delta_time)
 	. = ..()
+	check_wiring(delta_time)
 	if(power == MECH_POWER_ON && (!is_complete() || !use_power(get_passive_drain() * delta_time)))
 		power_down("Power failure!")
 	update_hud()
@@ -56,6 +57,9 @@
 		return FALSE
 	if(!is_complete())
 		to_chat(user, "[icon2html(src, user)][span_warning("ERROR: Chassis I/O not found")]")
+		return FALSE
+	if(!is_wired())
+		to_chat(user, "[icon2html(src, user)][span_warning("ERROR: No power. Wiring harness [body.harness ? "broken" : "missing"]")]")
 		return FALSE
 	if(!has_power_to_start())
 		to_chat(user, "[icon2html(src, user)][span_warning("ERROR: Insufficient voltage, charge or replace power pack")]")
@@ -69,20 +73,24 @@
 		to_chat(occupants, "[icon2html(src, occupants)][span_warning("ERROR: Unknown error")]")
 		update_hud()
 		return FALSE
-	power = MECH_POWER_ON
-	update_all_pilot_vision()
+	switch_on()
 	if(!internal_damage)
 		SEND_SOUND(occupants, sound('sound/mecha/nominal.ogg', volume = 50))
 	log_message("Powered up by [key_name(user)].", LOG_MECHA)
+	for(var/mob/pilot as anything in occupants)
+		schedule_auto_close(pilot)
+		break
+	return TRUE
+
+/// The power comes on.
+/obj/vehicle/sealed/mecha/modular/proc/switch_on()
+	power = MECH_POWER_ON
+	update_all_pilot_vision()
 	// Batons in armed hands light up again.
 	for(var/obj/item/mecha_parts/mecha_equipment/stun_baton/baton in flat_equipment)
 		if(armed_hands[baton.mounted_hardpoint])
 			baton.set_active(TRUE)
 	update_hud()
-	for(var/mob/pilot as anything in occupants)
-		schedule_auto_close(pilot)
-		break
-	return TRUE
 
 /// TRUE if the cell can run the exosuit for a while: at least ten seconds of idle drain.
 /// Stops a nearly flat cell from starting up only to cut out a moment later.

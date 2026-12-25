@@ -274,6 +274,12 @@
 	var/pilot_share = get_pilot_share(proj)
 	if(pilot_share > 0)
 		pilot = pick_pilot()
+	// Missing the pilot, it can hit something else in there. A HEAT jet goes through both.
+	var/shaped_charge = is_shaped_charge(proj.ammo)
+	if(!pilot || shaped_charge)
+		var/component_share = get_component_share(proj, REVERSE_DIR(proj.dir))
+		if(component_share > 0)
+			hit_component(proj.damage * component_share, REVERSE_DIR(proj.dir), shaped_charge)
 	// The pilot gets their share and the exosuit the rest: never more damage in all than the shot
 	// carries.
 	var/carried = proj.damage
@@ -295,6 +301,15 @@
 	proj.damage = full_damage
 	proj.penetration = full_penetration
 	plate_penetration_left = null
+
+// NTF's mechs wear down the weapon in an arm that's hit, and blast every piece of mounted equipment.
+// On modular exosuits the parts take that damage: equipment is lost with the part it's on, and only
+// what's on the back can be hit by itself (see modular_components.dm).
+/obj/vehicle/sealed/mecha/modular/try_damage_component(damage, def_zone)
+	return
+
+/obj/vehicle/sealed/mecha/modular/contents_explosion(severity)
+	return
 
 /**
  * Where a projectile lands on the exosuit. Shots aimed at a part land on it, though the further

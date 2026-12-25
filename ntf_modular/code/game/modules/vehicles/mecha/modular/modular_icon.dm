@@ -115,6 +115,26 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	. = ..()
 	if(!paired && icon_exists(icon, icon_state))
 		icon = get_modular_mech_single_item_icon(icon, icon_state)
+	intact_icon = icon
+	update_item_icon()
+
+/obj/item/mech_part
+	/// Item icon while it isn't wrecked.
+	var/icon/intact_icon
+
+/// TRUE if the loose part should look wrecked.
+/obj/item/mech_part/proc/looks_wrecked()
+	return is_wrecked()
+
+/obj/item/mech_part/chassis/looks_wrecked()
+	return ..() || frame_integrity == 0
+
+/// Shows the wrecked sprite on the item itself, if it's wrecked and has one.
+/obj/item/mech_part/proc/update_item_icon()
+	if(!intact_icon)
+		return
+	var/static/icon/broken_icon = 'ntf_modular/icons/mecha/modular/mech_parts_held_broken.dmi'
+	icon = looks_wrecked() && icon_exists(broken_icon, icon_state) ? broken_icon : intact_icon
 
 /// Like get_modular_mech_image(), for one side of a sprite (see get_modular_mech_half_icon()).
 /proc/get_modular_mech_half_image(state, icon_file, side, paint, decal, borrowed_mask_state)
@@ -405,6 +425,15 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 	remaining--
 	if(!piece || !piece.alpha || depth >= MECH_PILOT_MAX_DEPTH)
 		return remaining
+	if(modular_mech_is_hidden_piece(piece))
+		return remaining
+	// Drawn apart from the rest, so the cut-out only trims this piece.
+	var/image/cutout = modular_mech_get_cutout(piece)
+	var/list/whole_frames = frames
+	if(cutout)
+		frames = new/list(8)
+		for(var/facing in GLOB.cardinals)
+			frames[facing] = icon('icons/blanks/32x32.dmi', "nothing")
 	var/piece_color = piece.color || parent_color
 	var/x = offset_x + piece.pixel_x
 	var/y = offset_y + piece.pixel_y
@@ -430,7 +459,36 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 		remaining = modular_mech_flatten_into(frames, over, piece_color, x, y, base_plane, depth + 1, remaining)
 		if(!remaining)
 			break
+	if(cutout)
+		for(var/facing in GLOB.cardinals)
+			var/icon/trimmed = frames[facing]
+			trimmed.AddAlphaMask(icon(cutout.icon, cutout.icon_state, facing, 1))
+			var/icon/canvas = whole_frames[facing]
+			canvas.Blend(trimmed, ICON_OVERLAY)
 	return remaining
+
+/// TRUE for pieces the game never shows as they are: hidden shapes that only trim something else, and
+/// overlays that need everything but such a shape cut out of them, which can't be done here.
+/proc/modular_mech_is_hidden_piece(image/piece)
+	// A render target starting with * is never drawn itself.
+	if(findtext(piece.render_target, "*", 1, 2))
+		return TRUE
+	// The white shape hats trim hair with, however it got here.
+	if(piece.icon_state == "Jeager_Mask")
+		return TRUE
+	for(var/cut in piece.filters)
+		if(cut:type == "alpha" && cut:render_source && (cut:flags & MASK_INVERSE))
+			return TRUE
+	return FALSE
+
+/// The hidden overlay that `piece` is trimmed to, if any. Hats use one to tuck long hair in.
+/proc/modular_mech_get_cutout(image/piece)
+	for(var/cut in piece.filters)
+		if(cut:type != "alpha" || !cut:render_source)
+			continue
+		for(var/image/over as anything in piece.overlays)
+			if(over.render_target == cut:render_source)
+				return over
 
 #undef MECH_PILOT_MAX_DEPTH
 #undef MECH_PILOT_MAX_LAYERS

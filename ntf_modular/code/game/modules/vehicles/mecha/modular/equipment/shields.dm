@@ -226,7 +226,7 @@
 /// TRUE if the exosuit can power the shield.
 /obj/item/mecha_parts/mecha_equipment/shield_generator/proc/powered()
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
-	return istype(mech) && mech.power == MECH_POWER_ON && mech.get_charge()
+	return istype(mech) && !is_component_broken() && mech.power == MECH_POWER_ON && mech.get_charge()
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator/proc/set_raised(raise)
 	if(activated == raise)

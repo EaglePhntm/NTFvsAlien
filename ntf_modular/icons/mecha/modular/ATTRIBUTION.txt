@@ -9,7 +9,7 @@ Credit: the Baystation12 contributors.
 
 From CEV-Eris (https://github.com/discordia-space/CEV-Eris), icons/mecha:
 eris_equipment.dmi, eris_weapon_overlays.dmi, mech_parts_extra.dmi (crawler and cubical chassis,
-broken part sprites)
+broken part sprites), mech_parts_held_broken.dmi (made from those broken part sprites)
 Credit: the CEV-Eris contributors.
 
 Ported to NTF from the Daedalus modular exosuit branch.

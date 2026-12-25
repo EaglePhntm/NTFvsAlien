@@ -134,34 +134,39 @@
 	var/on_backup_power = FALSE
 	COOLDOWN_DECLARE(backup_power_warning)
 
-/// Returns the main cell, then the backups. Chargers fill them in this order.
+/// Returns the working cells: the main one, then the backups. Chargers fill them in this order. None
+/// without working wiring.
 /obj/vehicle/sealed/mecha/modular/proc/get_power_cells()
 	. = list()
-	if(cell)
+	if(!is_wired())
+		return
+	if(cell && !cell.is_component_broken())
 		. += cell
 	for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
-		if(battery.cell)
+		if(battery.cell && !battery.cell.is_component_broken())
 			. |= battery.cell
 
 /// Returns the backup battery in use, or null while on the main cell.
 /obj/vehicle/sealed/mecha/modular/proc/get_battery_in_use()
-	if(chosen_battery?.cell?.charge)
+	if(chosen_battery?.cell?.charge && !chosen_battery.cell.is_component_broken())
 		return chosen_battery
 	// vehicle_move() can set `cell` to a backup's.
 	var/obj/item/cell/main = body?.cell
+	if(main?.is_component_broken())
+		main = null
 	if(main?.charge && (stay_on_main_cell || main.percent() > backup_takeover))
 		return null
 	for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
-		if(battery.cell?.charge)
+		if(battery.cell?.charge && !battery.cell.is_component_broken())
 			return battery
 
 /// Switches to `battery`, or back to the main cell if it's already in use. Returns TRUE if it switched.
 /obj/vehicle/sealed/mecha/modular/proc/toggle_backup_battery(obj/item/mecha_parts/mecha_equipment/backup_battery/battery, mob/user)
 	var/switching_back = get_battery_in_use() == battery
 	var/obj/item/cell/source = switching_back ? body?.cell : battery.cell
-	if(!source?.charge)
+	if(!source?.charge || source.is_component_broken())
 		if(user)
-			balloon_alert(user, "[switching_back ? "main" : "backup"] cell [source ? "empty" : "missing"]!")
+			balloon_alert(user, "[switching_back ? "main" : "backup"] cell [source ? (source.is_component_broken() ? "broken" : "empty") : "missing"]!")
 		return FALSE
 	chosen_battery = switching_back ? null : battery
 	stay_on_main_cell = switching_back
@@ -176,6 +181,8 @@
 /// Updates which cell is in use, and tells the pilots if it changed by itself.
 /obj/vehicle/sealed/mecha/modular/proc/update_backup_power()
 	var/obj/item/cell/main = body?.cell
+	if(main?.is_component_broken())
+		main = null
 	if(chosen_battery && !chosen_battery.cell?.charge)
 		chosen_battery = null
 		if(main?.charge)

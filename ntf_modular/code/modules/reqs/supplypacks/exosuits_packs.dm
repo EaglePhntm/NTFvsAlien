@@ -130,6 +130,11 @@
 	contains = list(/obj/item/mech_software_module)
 	cost = 5
 
+/datum/supply_packs/modular_exosuit/wiring_harness
+	name = "exosuit wiring harness"
+	contains = list(/obj/item/mech_wiring_harness)
+	cost = 5
+
 /datum/supply_packs/modular_exosuit/software_utility
 	name = "Exosuit Software (Utility) (Insert into control module)"
 	contains = list(/obj/item/mech_software_board/utility)

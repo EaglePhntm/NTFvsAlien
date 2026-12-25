@@ -262,6 +262,7 @@
 	clear_part_ref(part)
 	part.owner = null
 	part.side = null
+	part.update_item_icon()
 	part.forceMove(drop_to || drop_location())
 	refresh_parts()
 	return part
@@ -342,6 +343,8 @@
 	update_hud()
 	hud_set_mecha_health()
 	hud_set_mecha_battery()
+	if(power != MECH_POWER_OFF && body && !is_wired())
+		power_down("Wiring failure! No power!")
 
 /// Recalculates speed from the legs and the weight of the mounted equipment.
 /// Mismatched legs go at the pace of the slower one; one working leg can only hop.
@@ -472,7 +475,7 @@
 	return TRUE
 
 /**
- * Puts a sub-part from a user's hand into the right mech part: cells into the chassis, software
+ * Puts a sub-part from a user's hand into the right mech part: cells and wiring into the chassis, software
  * into the sensors (or the chassis). Capacitors, scanning modules and manipulators are refused.
  * Returns TRUE if the item was a sub-part (handled, even if refused).
  */
@@ -493,6 +496,8 @@
 					break
 				battery.install_cell(thing, user)
 				return TRUE
+	else if(istype(thing, /obj/item/mech_wiring_harness))
+		target = body
 	else if(istype(thing, /obj/item/mech_software_module))
 		// Sensors first; the chassis takes one too (the only place on exosuits without sensors).
 		if(head && !head.software)
@@ -542,6 +547,8 @@
 	// So a flat cell can be swapped without stripping the exosuit down to its chassis.
 	if(body?.cell)
 		.["[body.cell.name] (chassis)"] = body.cell
+	if(body?.harness)
+		.["[body.harness.name] (chassis)"] = body.harness
 	for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
 		if(battery.cell)
 			.["[battery.cell.name] (backup battery, [battery.mounted_hardpoint])"] = battery.cell
@@ -614,6 +621,9 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	. = list("Chassis frame: [round(100 * obj_integrity / max_integrity)]%")
 	for(var/obj/item/mech_part/part as anything in get_parts())
 		. += part.get_diagnostics()
+	var/obj/item/on_back = hardpoints[HARDPOINT_BACK]
+	if(on_back)
+		. += "[capitalize(on_back.name)]: [on_back.get_component_status()]"
 	for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
 		. += "Backup battery ([battery.mounted_hardpoint]): [battery.cell ? "[battery.cell.name] ([round(battery.cell.percent())]%)" : "no power cell"]"
 
