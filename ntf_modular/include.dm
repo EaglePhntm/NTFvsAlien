@@ -451,6 +451,7 @@
 #include "code\modules\mob\new_player\sprite_accessories.dm"
 #include "code\modules\mob\ooc_notes.dm"
 #include "code\modules\outerlands.dm"
+#include "code\modules\outerlands_sites.dm"
 #include "code\modules\paperwork\paper.dm"
 #include "code\modules\perfmon\print_perf.dm"
 #include "code\modules\perfmon\print_perf_verb.dm"
