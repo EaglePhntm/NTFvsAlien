@@ -173,6 +173,8 @@ SUBSYSTEM_DEF(outerlands_seam)
 	var/item_slice = 0
 	/// Players near the line: mob -> the plate that gives them the distant look.
 	var/list/haze_plates = list()
+	/// The levels that have a line on them, once those are in place. playsound() checks this for every sound.
+	var/list/sound_levels
 	var/area/outerlands/seam/light_area
 	var/area/outerlands/seam/dark/dark_area
 
@@ -279,6 +281,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 				copy_tile(locate(x, line.north_row + depth - 1, line.north_z), locate(x, line.south_row + depth, line.south_z), depth)
 				CHECK_TICK
 	ready = TRUE
+	sound_levels = list(ground_z, SSmapping.pass_z, outer_z)
 	log_world("Outerlands seam: ready in [(REALTIMEOFDAY - started) / 10]s, levels [ground_z], [SSmapping.pass_z] and [outer_z].")
 
 /// Fills a list with which columns of a row can be walked on, by x, and returns how many.
@@ -579,6 +582,53 @@ SUBSYSTEM_DEF(outerlands_seam)
 	if(SSouterlands_seam.ready && first_turf && second_turf && first_turf.z != second_turf.z)
 		first_turf = SSouterlands_seam.across(first_turf) || first_turf
 	return get_dist(first_turf, second_turf)
+
+/// Players on the other side of a line, as if the two levels were one piece of ground: each with how far east and north of them the source is.
+/datum/controller/subsystem/outerlands_seam/proc/listeners_across(turf/source, range)
+	if(!(source.z in sound_levels))
+		return
+	for(var/datum/seam_line/line AS in lines)
+		var/other_z
+		var/shown_y // Can be past the edge of the map, so this isn't a turf.
+		if(source.z == line.north_z && source.y - line.north_row < range)
+			other_z = line.south_z
+			shown_y = line.south_row + source.y - line.north_row + 1
+		else if(source.z == line.south_z && line.south_row - source.y < range)
+			other_z = line.north_z
+			shown_y = line.north_row + source.y - line.south_row - 1
+		else
+			continue
+		for(var/mob/listener AS in SSmobs.clients_by_zlevel[other_z] | SSmobs.dead_players_by_zlevel[other_z])
+			var/turf/listener_turf = get_turf(listener)
+			if(!listener_turf || listener_turf.z != other_z)
+				continue
+			var/east = source.x - listener_turf.x
+			var/north = shown_y - listener_turf.y
+			if(east * east + north * north <= range * range)
+				LAZYSET(., listener, list(east, north))
+
+/// Points a sound at its source for a listener across a line. It's then played without a turf.
+/proc/aim_sound(sound/heard, list/offset, falloff)
+	heard.x = offset[1]
+	heard.y = 1
+	heard.z = offset[2]
+	heard.falloff = falloff
+
+/// Plays a sound to those who'd hear it across a line. Follows the rules of playsound().
+/datum/controller/subsystem/outerlands_seam/proc/carry_sound(turf/source, soundin, vol, vary, range, falloff, is_global, frequency, channel, ambient_sound, ignore_walls, sound/heard)
+	var/list/listeners = listeners_across(source, range)
+	if(!length(listeners))
+		return
+	if(!ignore_walls)
+		var/turf/shown = across(source)
+		listeners &= shown ? get_hearers_in_view(range, shown, RECURSIVE_CONTENTS_CLIENT_MOBS) : list()
+	for(var/mob/listener AS in listeners)
+		if(ambient_sound && !(listener.client?.prefs?.toggles_sound & SOUND_AMBIENCE))
+			continue
+		if(listener.stat == DEAD && (!SSticker.mode || (SSticker.mode.round_type_flags2 & MODE_2_NO_GHOSTS_STRICT)) && !check_rights_for(listener.client, R_ADMIN))
+			continue
+		aim_sound(heard, listeners[listener], falloff || FALLOFF_SOUNDS * max(round(vol * 0.05), 1))
+		listener.playsound_local(null, soundin, vol, vary, frequency, falloff, is_global, channel, heard)
 
 /// Everyone who can see something from across the line.
 /proc/viewers_across_seam(atom/source)
