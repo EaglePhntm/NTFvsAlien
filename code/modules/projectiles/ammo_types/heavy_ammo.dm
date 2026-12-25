@@ -18,8 +18,8 @@
 	sundering = 5
 
 /datum/ammo/bullet/machinegun/mob_hmg
-	damage = 50
-	penetration = 40
+	damage = 45
+	penetration = 35
 	accurate_range_min = 2
 	sundering = 3.5
 
