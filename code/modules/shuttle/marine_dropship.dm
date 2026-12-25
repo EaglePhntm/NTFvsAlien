@@ -291,12 +291,14 @@
 	if(hijack_state != HIJACK_STATE_NORMAL)
 		return
 	cycle_timer = addtimer(CALLBACK(src, PROC_REF(go_to_previous_destination)), AUTOMATIC_DEPARTURE_GRACE_PERIOD, TIMER_STOPPABLE)
+	/*
 	minor_announce(
 		title = "[src] Automatic Departure",
 		message = "The [src] will depart towards [previous.name] in 20 seconds.",
 		receivers = (GLOB.alive_human_list + GLOB.ai_list + GLOB.observer_list),
 		should_play_sound = FALSE,
 	)
+	*/
 	addtimer(CALLBACK(src, PROC_REF(automatic_takeoff_alarm)), AUTOMATIC_DEPARTURE_GRACE_PERIOD - AUTOMATIC_DEPARTURE_WARNING_PERIOD)
 
 /obj/docking_port/mobile/marine_dropship/proc/automatic_takeoff_alarm()

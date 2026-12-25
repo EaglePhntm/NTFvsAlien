@@ -7,7 +7,7 @@
 	var/name = ""
 	var/desc = ""
 	var/call_type
-	var/cost = 10000
+	var/cost = 5000
 	var/team_size = "3-5 members"
 	var/list/allowed_factions = null // null means all canon human factions
 
@@ -24,7 +24,7 @@
 	P.name = "Trauma Response Team"
 	P.desc = "Rapid medical response team equipped with advanced trauma kits, defibrillators, and combat resuscitation supplies."
 	P.call_type = /datum/emergency_call/trauma_team
-	P.cost = 8000
+	P.cost = 4000
 	P.team_size = "1-4 medics"
 	ert_registry[P.id] = P
 
@@ -33,7 +33,7 @@
 	P.name = "Precision Marksman Team"
 	P.desc = "Elite long-range sniper unit equipped with precision scoped and anti-materiel rifles for overwatch."
 	P.call_type = /datum/emergency_call/sniper_team
-	P.cost = 10000
+	P.cost = 5000
 	P.team_size = "1-3 snipers"
 	ert_registry[P.id] = P
 
@@ -42,7 +42,7 @@
 	P.name = "Tactical Recon Fireteam"
 	P.desc = "Versatile combat squad equipped with breaching explosives, tactical carbines, and drone support."
 	P.call_type = /datum/emergency_call/recon_team
-	P.cost = 12000
+	P.cost = 6000
 	P.team_size = "2-5 operatives"
 	ert_registry[P.id] = P
 
@@ -51,7 +51,7 @@
 	P.name = "Freelancer Mercenary Squad"
 	P.desc = "Full mercenary squad providing heavy frontline weapons, medic, and veteran support."
 	P.call_type = /datum/emergency_call/freelancers
-	P.cost = 15000
+	P.cost = 7000
 	P.team_size = "5-15 mercenaries"
 	ert_registry[P.id] = P
 
@@ -60,7 +60,7 @@
 	P.name = "Local System Special Forces Unit"
 	P.desc = "Well-trained local system response force with heavy breachers and drone support."
 	P.call_type = /datum/emergency_call/special_forces
-	P.cost = 18000
+	P.cost = 9000
 	P.team_size = "5-15 operatives"
 	ert_registry[P.id] = P
 
@@ -69,7 +69,7 @@
 	P.name = "ArcherCorp Asset Protection Squad"
 	P.desc = "Heavy ArcherCorp contractor squad armed with smartguns and heavy tactical armor. (NTC only)"
 	P.call_type = /datum/emergency_call/pmc
-	P.cost = 25000
+	P.cost = 12250
 	P.team_size = "5-15 contractors"
 	P.allowed_factions = list(FACTION_TERRAGOV)
 	ert_registry[P.id] = P
@@ -79,7 +79,7 @@
 	P.name = "Sons of Mars Breacher Squad"
 	P.desc = "Elite 5th Special Assault Force breaching squad for aggressive ship boarding. (SOM only)"
 	P.call_type = /datum/emergency_call/som_breachers
-	P.cost = 25000
+	P.cost = 12250
 	P.team_size = "5-15 breachers"
 	P.allowed_factions = list(FACTION_SOM)
 	ert_registry[P.id] = P
@@ -89,7 +89,7 @@
 	P.name = "Kurogane Operative Team"
 	P.desc = "Kurogane Neuro-Kinetics heavy contractors with specialized ballistic armor. Contracted to whoever hires them."
 	P.call_type = /datum/emergency_call/vsd
-	P.cost = 22000
+	P.cost = 11000
 	P.team_size = "5-15 operatives"
 	ert_registry[P.id] = P
 
@@ -98,7 +98,7 @@
 	P.name = "Cult Cell Resistance Squad"
 	P.desc = "Heavy Cult cell armed with specialist weaponry. (CoE only)"
 	P.call_type = /datum/emergency_call/clf
-	P.cost = 15000
+	P.cost = 7000
 	P.team_size = "5-15 fighters"
 	P.allowed_factions = list(FACTION_CLF)
 	ert_registry[P.id] = P

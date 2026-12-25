@@ -233,9 +233,11 @@ SUBSYSTEM_DEF(points)
 		requestlist["[orders[i].id]"] = orders[i]
 	ckey_shopping_cart.Cut()
 
-/datum/controller/subsystem/points/proc/add_supply_points(faction, amount, new_faction = FALSE)
-	if(points_add_supply_points(src, faction, amount, new_faction))
-		return
+/// Add requisitions points/money. Pass is_export = TRUE for sales/export income so the faction sales tax is withheld.
+/datum/controller/subsystem/points/proc/add_supply_points(faction, amount, new_faction = FALSE, is_export = FALSE)
+	var/credited = points_add_supply_points(src, faction, amount, new_faction, is_export)
+	if(credited)
+		return credited
 	if(!new_faction && !(faction in supply_points))
 		stack_trace("adding [faction] to supply_points via add_supply_points without new_faction set")
 		message_admins("added new faction \"[faction]\" to supply points list.  This is okay if you meant to do that but might be a bug.  This faction will now be eligible to recive points from supply point increase events.")
@@ -259,6 +261,7 @@ SUBSYSTEM_DEF(points)
 				faction_announce("Operational requisitions budget exceeded normal maximum capacity, 85% of points over [HUMAN_FACTION_MAX_POINTS] goes towards factional goals.", title = "[faction] accounting division", should_play_sound = FALSE, to_faction = faction)
 	else
 		supply_points[faction] = simplenewamount1
+	return amount
 
 /datum/controller/subsystem/points/proc/add_dropship_points(faction, amount, new_faction = FALSE)
 	if(!new_faction && !(faction in dropship_points))
