@@ -277,11 +277,9 @@
 		draw_wires("electrodes_nozap")
 
 /datum/taser_tether/proc/pulse()
-	/* keep going if evil cop
 	if(user.incapacitated())
 		stop_tazing()
 		return
-	*/
 	if(!line_of_sight(user, victim, TASER_WIRE_LENGTH))
 		retract("The wires snag on something, and the prongs come loose.")
 		return
