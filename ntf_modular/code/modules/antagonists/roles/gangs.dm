@@ -55,6 +55,21 @@ GLOBAL_LIST_INIT(gangs, list(new /datum/gang/red, new /datum/gang/blue))
 	name = "Gang Member (Harbor Street Crew)"
 	w_uniform = /obj/item/clothing/under/suit_jacket/navy
 
+/// Holds one set of clothes, folded small enough for a full backpack.
+/obj/item/storage/box/gang_clothes
+	name = "tailor's box"
+	desc = "A flat box from an expensive shop. Something made to measure is folded up in it."
+	w_class = WEIGHT_CLASS_SMALL
+	storage_type = /datum/storage/box/gang_clothes
+
+/datum/storage/box/gang_clothes
+	storage_slots = 4
+	max_w_class = WEIGHT_CLASS_NORMAL
+
+/datum/storage/box/gang_clothes/New(atom/parent)
+	. = ..()
+	set_holdable(can_hold_list = list(/obj/item/clothing))
+
 /datum/antagonist/colony/gang_member
 	name = "Gang Member"
 	description = "You are in one of the colony's two gangs. Rob people, and fight the other gang."
@@ -102,9 +117,11 @@ GLOBAL_LIST_INIT(gangs, list(new /datum/gang/red, new /datum/gang/blue))
 	if(dressed)
 		return
 	var/datum/outfit/gang_member/clothes = gang.outfit
-	gear = clothes.backpack_contents.Copy()
+	var/obj/item/storage/box/gang_clothes/box = new(get_turf(owner.current))
 	for(var/item_type in list(clothes.w_uniform, clothes.head, clothes.shoes, clothes.gloves))
-		gear[item_type] = 1
+		new item_type(box)
+	give_item(box)
+	gear = clothes.backpack_contents.Copy()
 	return ..()
 
 /datum/antagonist/colony/gang_member/antag_panel_data()
