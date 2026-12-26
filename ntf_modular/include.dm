@@ -229,6 +229,7 @@
 #include "code\modules\mob\living\carbon\human\body_markings_splurt.dm"
 #include "code\modules\mob\living\carbon\human\carbon.dm"
 #include "code\modules\mob\living\carbon\human\fallback_icon_verb.dm"
+#include "code\modules\mob\living\carbon\human\human_cpr.dm"
 #include "code\modules\mob\living\carbon\human\human_defines.dm"
 #include "code\modules\mob\living\carbon\human\human_helpers.dm"
 #include "code\modules\mob\living\carbon\human\human_zlevel_leak.dm"

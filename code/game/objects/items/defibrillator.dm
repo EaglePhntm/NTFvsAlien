@@ -301,27 +301,7 @@
 	patient.apply_effect(10, EFFECT_EYE_BLUR)
 	patient.apply_effect(20 SECONDS, EFFECT_UNCONSCIOUS)
 
-	ghost = patient.get_ghost(TRUE) // just in case they re-entered their body
-	if(ghost) // register a signal to bring them into their body on reconnect
-		ghost.RegisterSignal(ghost, COMSIG_MOB_LOGIN, TYPE_PROC_REF(/mob/dead/observer, revived_while_away))
-
-	//Checks if the patient is wearing a camera. Then it turns it on if it's off.
-	if(istype(patient.wear_ear, /obj/item/radio/headset/mainship))
-		var/obj/item/radio/headset/mainship/cam_headset = patient.wear_ear
-		if(!(cam_headset?.camera?.camera_flags & CAMERA_TURNED_ON))
-			cam_headset.camera.toggle_cam()
-	if(user.client)
-		var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[user.ckey]
-		personal_statistics.revives++
-		personal_statistics.mission_revives++
-	GLOB.round_statistics.total_human_revives[patient.faction]++
-	SSblackbox.record_feedback("tally", "round_statistics", 1, "total_human_revives[patient.faction]")
-
-	if(CHECK_BITFIELD(patient.status_flags, XENO_HOST))
-		for(var/obj/item/alien_embryo/friend in patient)
-			START_PROCESSING(SSobj, friend)
-
-	notify_ghosts("<b>[user]</b> has brought <b>[patient.name]</b> back to life!", source = patient, action = NOTIFY_ORBIT)
+	patient.after_resuscitation(user)
 
 /obj/item/defibrillator/civi
 	name = "emergency defibrillator"
