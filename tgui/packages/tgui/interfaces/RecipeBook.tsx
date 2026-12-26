@@ -410,6 +410,12 @@ const RecipePage = ({
               Cooking and make it there.
             </li>
           )}
+          {/^raw /i.test(recipe.name) && (
+            <li>
+              It&apos;s still raw. Bake pizzas, pies and dough in the oven, and
+              fry meat on the griddle.
+            </li>
+          )}
         </ol>
       </Part>
       {!!usedIn?.length && (
