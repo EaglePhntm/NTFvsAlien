@@ -329,6 +329,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	wear_suit = /obj/item/clothing/suit/storage/det_suit/lined
 	head = /obj/item/clothing/head/det_hat
 	suit_store = /obj/item/weapon/gun/revolver/cmb
+	back = /obj/item/storage/backpack/security
 
 	backpack_contents = list(
 		/obj/item/storage/box/forensics = 1,
@@ -340,7 +341,6 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 
 	suit_contents = list(
 		/obj/item/taperecorder = 1,
-		/obj/item/clothing/tie/armband = 1,
 		/obj/item/tool/crowbar = 1,
 	)
 
