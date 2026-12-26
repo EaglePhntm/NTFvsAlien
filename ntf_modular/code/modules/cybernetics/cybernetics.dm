@@ -410,6 +410,7 @@
 	jaws = new(src)
 
 /obj/item/implant/cybernetic/pry_arm/Destroy(force)
+	retract()
 	QDEL_NULL(jaws)
 	return ..()
 
@@ -417,22 +418,46 @@
 	return jaws && jaws.loc == implant_owner
 
 /obj/item/implant/cybernetic/pry_arm/activate()
-	. = ..()
-	if(!.)
-		return
+	if(!..())
+		return FALSE
+	if(QDELETED(jaws))
+		jaws = new(src)
 	if(jaws.loc != src)
 		retract()
-	else if(part.name == BODY_ZONE_L_ARM ? implant_owner.put_in_l_hand(jaws) : implant_owner.put_in_r_hand(jaws))
-		RegisterSignal(jaws, COMSIG_ITEM_DROPPED, PROC_REF(retract))
 		playsound(implant_owner, 'sound/machines/hydraulics_1.ogg', 25, TRUE)
-	else if(implant_owner.l_hand == jaws || implant_owner.r_hand == jaws)
-		retract()
-		playsound(implant_owner, 'sound/machines/hydraulics_1.ogg', 25, TRUE)
-	else
+		return TRUE
+
+	var/mob/living/carbon/human/wearer = implant_owner
+	var/left_arm = part?.body_part == ARM_LEFT
+	var/datum/limb/hand_limb = wearer.get_limb(left_arm ? BODY_ZONE_PRECISE_L_HAND : BODY_ZONE_PRECISE_R_HAND)
+	if(!part?.is_usable() || part.is_broken() || !hand_limb?.is_usable() || hand_limb.is_broken())
+		balloon_alert(wearer, "arm can't grip")
+		return FALSE
+	if(!wearer.put_in_hand(jaws, left_arm ? 1 : 2))
 		balloon_alert(implant_owner, "hand is full")
+		return FALSE
+
+	RegisterSignal(jaws, COMSIG_ITEM_DROPPED, PROC_REF(retract))
+	playsound(wearer, 'sound/machines/hydraulics_1.ogg', 25, TRUE)
+	return TRUE
+
+/obj/item/implant/cybernetic/pry_arm/on_enable()
+	RegisterSignal(implant_owner, COMSIG_MOB_STAT_CHANGED, PROC_REF(on_stat_changed))
+	RegisterSignal(implant_owner, COMSIG_HUMAN_LIMB_FRACTURED, PROC_REF(on_limb_fractured))
 
 /obj/item/implant/cybernetic/pry_arm/on_disable()
+	UnregisterSignal(implant_owner, list(COMSIG_MOB_STAT_CHANGED, COMSIG_HUMAN_LIMB_FRACTURED))
 	retract()
+
+/obj/item/implant/cybernetic/pry_arm/proc/on_stat_changed(mob/living/source, old_stat, new_stat)
+	SIGNAL_HANDLER
+	if(new_stat != CONSCIOUS)
+		retract()
+
+/obj/item/implant/cybernetic/pry_arm/proc/on_limb_fractured(mob/living/carbon/human/source, datum/limb/limb)
+	SIGNAL_HANDLER
+	if(limb == part || limb?.parent == part)
+		retract()
 
 /obj/item/implant/cybernetic/pry_arm/proc/retract()
 	SIGNAL_HANDLER
@@ -441,8 +466,9 @@
 	UnregisterSignal(jaws, COMSIG_ITEM_DROPPED)
 	if(ismob(jaws.loc))
 		var/mob/holder = jaws.loc
-		holder.temporarilyRemoveItemFromInventory(jaws)
-	jaws.forceMove(src)
+		holder.transferItemToLoc(jaws, src, TRUE)
+	else
+		jaws.forceMove(src)
 
 /obj/item/tool/crowbar/hydraulic_jaws
 	name = "hydraulic pry jaws"
@@ -465,7 +491,7 @@
 		return
 	user.visible_message(span_warning("[user] forces [door] with hydraulic jaws."), span_notice("You start forcing [door]..."))
 	playsound(door, 'sound/machines/hydraulics_1.ogg', 30, TRUE)
-	if(!do_after(user, door.hasPower() ? 6 SECONDS : 1 SECONDS, NONE, door, BUSY_ICON_HOSTILE))
+	if(!do_after(user, door.hasPower() ? 6 SECONDS : 1 SECONDS, TRUE, door, BUSY_ICON_HOSTILE))
 		return
 	if(door.density && !door.operating && !door.locked && !door.welded)
 		playsound(door, 'sound/effects/metal_creaking.ogg', 30, TRUE)
