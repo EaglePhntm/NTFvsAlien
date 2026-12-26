@@ -9,6 +9,8 @@
 	power_use = 0.75
 	/// Night vision strength, as list(red, green, blue) out of 100. Normal goggles are list(10, 30, 10).
 	var/list/night_vision
+	/// Turns all light this colour, as list(red, green, blue) out of 1. Null leaves it alone.
+	var/list/light_tint
 	/// Sight flags given along with the night vision.
 	var/vision_flags = NONE
 	/// Adds faint static to the night vision.
@@ -66,6 +68,7 @@
 	exosuit_desc_string = "simple collision detection sensors"
 	desc = "A primitive set of sensors, good enough for a loading dock. Has a dim night vision mode."
 	night_vision = list(4, 16, 4)
+	light_tint = list(0.4, 1, 0.4)
 	has_static = TRUE
 	max_damage = 100
 	power_use = 0
@@ -89,6 +92,7 @@
 	exosuit_desc_string = "a reinforced monoeye"
 	desc = "A single sensor moves inside a recessed slit in the armour plates. Has a dim night vision mode."
 	night_vision = list(4, 16, 4)
+	light_tint = list(0.4, 1, 0.4)
 	has_static = TRUE
 	icon_state = "heavy_head"
 	max_damage = 150

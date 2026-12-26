@@ -27,6 +27,10 @@
 	var/haul_after_step = FALSE
 	/// Drag the exosuit once the load has moved out of its way.
 	var/drag_after_step = FALSE
+	/// Lines left, counting the one in use.
+	var/lines = MECH_TOW_MAX_LINES
+	/// Damage the current line can take before it breaks.
+	var/line_health = MECH_TOW_LINE_HEALTH
 	/// Damage the hook can take before it tears off.
 	var/attachment_health = 0
 	/// The hook was attached by hand, not thrown.
@@ -71,6 +75,7 @@
 /obj/item/mecha_parts/mecha_equipment/towing_winch/examine(mob/user)
 	. = ..()
 	. += span_notice("It's set to [mode] mode.")
+	. += span_notice("It has [lines] of [MECH_TOW_MAX_LINES] towlines left. [MECH_TOW_LINE_METAL] metal sheets make a new one.")
 	if(hooked)
 		. += span_notice("Its hook is on [hooked], with [line_length] tile\s of line out.")
 
@@ -98,6 +103,9 @@
 			return ..()
 		to_chat(source, "[icon2html(mech, source)][span_warning("The hook is already on [hooked]. Click it again to let go.")]")
 		return FALSE
+	if(!lines)
+		to_chat(source, "[icon2html(mech, source)][span_warning("The winch is out of line. It takes [MECH_TOW_LINE_METAL] metal sheets to make more.")]")
+		return FALSE
 	if(!thing)
 		to_chat(source, "[icon2html(mech, source)][span_warning("There's nothing there to hook onto.")]")
 		return FALSE
@@ -115,6 +123,10 @@
 	if(istype(target, /obj/hitbox))
 		var/obj/hitbox/box = target
 		target = box.root
+	// Clicking its own line counts as clicking what's on the end.
+	if(istype(target, /obj/effect/ebeam/towline))
+		var/obj/effect/ebeam/towline/piece = target
+		return piece.get_winch() == src ? hooked : null
 	if(isclosedturf(target))
 		return target
 	if(!ismovable(target) || target == chassis)
@@ -139,7 +151,7 @@
 	attachment_health = MECH_TOW_ATTACH_HEALTH
 	hand_fixed = !!user
 	hooked_limb = user && ishuman(thing) ? pick_hooked_limb(thing, user) : null
-	towline = mech.beam(thing, icon_state = "chain", max_distance = MECH_TOW_HOOK_RANGE + 2)
+	draw_line(thing)
 	RegisterSignal(mech, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_mech_pre_move))
 	RegisterSignal(mech, COMSIG_MOVABLE_MOVED, PROC_REF(on_end_moved))
 	RegisterSignal(thing, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_load_pre_move))
@@ -157,6 +169,12 @@
 	mech.log_message("Hooked its towline onto [thing][user ? " by [key_name(user)]" : ""].", LOG_MECHA)
 	START_PROCESSING(SSfastprocess, src)
 	mech.update_hud()
+
+/// Draws the line from the exosuit to `end`.
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/draw_line(atom/end, line_layer = ABOVE_ALL_MOB_LAYER)
+	towline = chassis.beam(end, icon_state = "chain", max_distance = MECH_TOW_HOOK_RANGE + 2, beam_type = /obj/effect/ebeam/towline, beam_layer = line_layer)
+	// So clicks land on the piece of line, not on the image it shows.
+	towline.visuals?.vis_flags |= VIS_INHERIT_ID
 
 /// Returns the zone `user` is aiming at, or the chest if that limb is missing.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/pick_hooked_limb(mob/living/carbon/human/victim, mob/living/user)
@@ -263,7 +281,98 @@
 	cutting = FALSE
 	if(!cut || hooked != was_hooked)
 		return
-	release("[user] cuts through [get_mech() || "the exosuit"]'s towline!")
+	chassis?.visible_message(span_danger("[user] cuts through [chassis]'s towline!"))
+	lose_line()
+
+/// Damages the line. Breaks it at 0 health.
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/damage_line(amount, mob/living/attacker)
+	if(!towline || amount <= 0)
+		return
+	line_health -= amount
+	if(line_health > 0)
+		return
+	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
+	mech.visible_message(span_danger("[mech]'s towline breaks!"), blind_message = span_hear("You hear a loud snap!"))
+	mech.log_message("Towline broken[attacker ? " by [key_name(attacker)]" : ""].", LOG_MECHA)
+	playsound(mech, 'sound/effects/snap.ogg', 60, TRUE)
+	lose_line()
+
+/// Lets go of everything and uses up the current line.
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/lose_line()
+	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
+	lines = max(lines - 1, 0)
+	line_health = MECH_TOW_LINE_HEALTH
+	stow_hook()
+	release(silent = TRUE)
+	if(!mech)
+		return
+	if(length(mech.occupants))
+		to_chat(mech.occupants, "[icon2html(mech, mech.occupants)][span_warning(lines ? "The winch has [lines] line\s left." : "The winch is out of line!")]")
+	mech.update_hud()
+
+/// Makes a new line from metal sheets. Returns TRUE if `sheets` is metal and there's room for a line.
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/restock(obj/item/stack/sheet/metal/sheets, mob/living/user)
+	if(!istype(sheets) || lines >= MECH_TOW_MAX_LINES)
+		return FALSE
+	if(sheets.get_amount() < MECH_TOW_LINE_METAL)
+		to_chat(user, span_warning("You need [MECH_TOW_LINE_METAL] metal sheets to make a new towline."))
+		return TRUE
+	to_chat(user, span_notice("You start making a new towline for [src]..."))
+	if(!do_after(user, MECH_TOW_RESTOCK_TIME, TRUE, chassis || src, BUSY_ICON_BUILD) || lines >= MECH_TOW_MAX_LINES || !sheets.use(MECH_TOW_LINE_METAL))
+		return TRUE
+	lines++
+	playsound(chassis || src, 'sound/weapons/cablecuff.ogg', 40, TRUE)
+	to_chat(user, span_notice("You wind a new towline onto [src]. It has [lines] of [MECH_TOW_MAX_LINES]."))
+	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
+	mech?.update_hud()
+	return TRUE
+
+/obj/item/mecha_parts/mecha_equipment/towing_winch/attackby(obj/item/I, mob/user, params)
+	if(istype(I, /obj/item/stack/sheet/metal))
+		if(!restock(I, user))
+			to_chat(user, span_notice("[src] already has [lines] towlines."))
+		return TRUE
+	return ..()
+
+/// A piece of towline. Damage to any piece goes to the whole line.
+/obj/effect/ebeam/towline
+	name = "towline"
+	desc = "A steel cable from an exosuit's winch. It could be broken with enough force, or cut with wirecutters."
+	mouse_opacity = MOUSE_OPACITY_ICON
+	obj_flags = CAN_BE_HIT
+	resistance_flags = RESIST_ALL | PROJECTILE_IMMUNE | XENO_DAMAGEABLE
+
+/// The winch this line belongs to, or null if the line is gone.
+/obj/effect/ebeam/towline/proc/get_winch()
+	var/obj/vehicle/sealed/mecha/modular/mech = owner?.origin
+	if(!istype(mech))
+		return null
+	var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch = mech.get_winch()
+	return winch?.towline == owner ? winch : null
+
+/obj/effect/ebeam/towline/take_damage(damage_amount, damage_type = BRUTE, armor_type = null, effects = TRUE, attack_dir, armour_penetration = 0, mob/living/blame_mob)
+	if(effects)
+		play_attack_sound(damage_amount, damage_type, armor_type)
+	get_winch()?.damage_line(damage_amount, blame_mob)
+	return damage_amount
+
+/obj/effect/ebeam/towline/attackby(obj/item/attacking_item, mob/user, params)
+	var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch = get_winch()
+	if(!winch || !iswirecutter(attacking_item))
+		return ..()
+	INVOKE_ASYNC(winch, TYPE_PROC_REF(/obj/item/mecha_parts/mecha_equipment/towing_winch, cut_line), user, attacking_item)
+	return TRUE
+
+// Bare hands work, slowly.
+/obj/effect/ebeam/towline/attack_hand(mob/living/user)
+	. = ..()
+	if(. || user.a_intent != INTENT_HARM || !user.melee_damage)
+		return
+	user.changeNext_move(CLICK_CD_MELEE)
+	user.do_attack_animation(src, ATTACK_EFFECT_PUNCH)
+	user.visible_message(span_warning("[user] hits [src]!"), span_warning("You hit [src]!"), visible_message_flags = COMBAT_MESSAGE)
+	take_damage(user.melee_damage, BRUTE, MELEE, blame_mob = user)
+	return TRUE
 
 /*
  * Forces, in move_resist units. A person or crate is 1000.
@@ -921,7 +1030,7 @@
 	mech.visible_message(span_userdanger("[mech]'s towline snaps!"), blind_message = span_hear("You hear a loud snap!"))
 	mech.log_message("Towline snapped at [last_tension] tension.", LOG_MECHA)
 	var/list/line_turfs = get_line(mech_end, hook_end)
-	release(silent = TRUE)
+	lose_line()
 	for(var/turf/along as anything in line_turfs)
 		for(var/mob/living/victim in along)
 			if(victim.loc == mech)
@@ -980,6 +1089,8 @@
 	return TRUE
 
 /obj/item/mecha_parts/mecha_equipment/towing_winch/get_hud_state_text()
+	if(!lines)
+		return "NO LINE"
 	return hooked ? "[uppertext(mode)] [line_length]" : uppertext(mode)
 
 /// Strength left in the line at its current tension.
@@ -1050,6 +1161,9 @@
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(hooked || carrier || !mech)
 		return FALSE
+	if(!lines)
+		mech.balloon_alert(user, "out of line!")
+		return FALSE
 	var/obj/item/mech_towing_hook/hook_item = new(user.loc)
 	if(!user.put_in_active_hand(hook_item) && !user.put_in_inactive_hand(hook_item))
 		qdel(hook_item)
@@ -1058,7 +1172,7 @@
 	hook_item.winch = src
 	carried_hook = hook_item
 	carrier = user
-	towline = mech.beam(user, icon_state = "chain", max_distance = MECH_TOW_HOOK_RANGE + 2, beam_layer = LOW_ITEM_LAYER)
+	draw_line(user, LOW_ITEM_LAYER)
 	RegisterSignal(user, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_carrier_pre_move))
 	RegisterSignals(user, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING), PROC_REF(check_carrier))
 	RegisterSignal(mech, COMSIG_MOVABLE_MOVED, PROC_REF(check_carrier))

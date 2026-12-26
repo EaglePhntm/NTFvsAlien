@@ -420,15 +420,39 @@
 /obj/vehicle/sealed/mecha/modular/proc/update_all_pilot_vision()
 	for(var/mob/living/occupant in occupants)
 		update_pilot_vision(occupant)
+	update_pilot_lights()
+
+// Lamps on a pilot's gear light up the exosuit's surroundings, unless they're shut in.
+/obj/vehicle/sealed/mecha/modular/shows_light_of(mob/inside)
+	return (inside in occupants) && (!hatch_closed || !body || body.transparent_cabin || !body.is_enclosed())
+
+/// Moves the lights of everyone inside, and of `leaving`, to the exosuit or back to their owners.
+/obj/vehicle/sealed/mecha/modular/proc/update_pilot_lights(mob/leaving)
+	var/list/lights = list()
+	for(var/light in affected_movable_lights)
+		lights |= light
+	for(var/mob/occupant as anything in LAZYCOPY(occupants) | leaving)
+		for(var/light in occupant?.affected_movable_lights)
+			lights |= light
+	for(var/datum/component/overlay_lighting/light as anything in lights)
+		light.check_holder()
+		light.make_luminosity_update()
+
+/obj/vehicle/sealed/mecha/modular/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(ismob(gone))
+		update_pilot_lights(gone)
 
 /obj/vehicle/sealed/mecha/modular/add_occupant(mob/M, control_flags)
 	. = ..()
 	if(.)
 		update_pilot_vision(M)
+	update_pilot_lights()
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	M.clear_fullscreen("modular_mech_blind", 0)
-	return ..()
+	. = ..()
+	update_pilot_lights(M)
 
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
 	if(!is_complete())

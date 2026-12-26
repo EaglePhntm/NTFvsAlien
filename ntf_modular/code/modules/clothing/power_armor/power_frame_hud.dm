@@ -97,6 +97,10 @@
 	SIGNAL_HANDLER
 	if(!wearer)
 		return
+	// An exosuit's diagram takes this one's place while driving it.
+	var/obj/vehicle/sealed/mecha/modular/exosuit = wearer.loc
+	if(istype(exosuit) && (wearer in exosuit.get_hud_viewers()))
+		return
 	var/datum/hud/wearer_hud = wearer.hud_used
 	if(!hud_doll)
 		hud_doll = new(null, wearer_hud, src)

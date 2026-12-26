@@ -443,6 +443,9 @@
 			loading = crossbow
 			if(crossbow.has_room())
 				break
+		// Metal makes new line for a winch, unless there's a crossbow to load first.
+		if(!loading?.has_room() && get_winch()?.restock(W, user))
+			return
 		if(loading)
 			loading.load_bolts(W, user)
 			return
@@ -806,6 +809,8 @@
 
 // Xeno slashes land on the part the xeno aims at, as a person's blows do.
 /obj/vehicle/sealed/mecha/modular/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
+	if(xeno_attacker.a_intent == INTENT_GRAB && xeno_grab(xeno_attacker))
+		return TRUE
 	pending_hit_zone = xeno_attacker.zone_selected
 	. = ..()
 	pending_hit_zone = null

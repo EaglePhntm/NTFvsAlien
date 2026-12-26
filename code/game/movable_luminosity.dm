@@ -17,3 +17,7 @@
 	set_light_range(range)
 	set_light_power(power)
 	set_light_color(color)
+
+///Whether lights worn or held by `inside`, a mob in our contents, shine out of us.
+/atom/movable/proc/shows_light_of(mob/inside)
+	return FALSE

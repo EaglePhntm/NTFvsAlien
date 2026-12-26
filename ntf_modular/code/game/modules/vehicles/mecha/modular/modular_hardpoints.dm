@@ -280,7 +280,7 @@
  * Two-piece sprites normally straddle the hull. From the sides and back, both pieces of
  * a hand tool stay on the same side of the hull as its hand.
  */
-/obj/vehicle/sealed/mecha/modular/get_equipment_overlays(behind = FALSE, under_pilot = FALSE)
+/obj/vehicle/sealed/mecha/modular/get_equipment_overlays(behind = FALSE, under_pilot = FALSE, facing = dir)
 	. = list()
 	for(var/hardpoint in hardpoints)
 		var/obj/item/mecha_parts/mecha_equipment/equip = hardpoints[hardpoint]
@@ -288,7 +288,7 @@
 			continue
 		// Head equipment (the spotlight) sits on the exosuit behind the pilot, as on Bay, and so does
 		// back equipment (the winch) unless the exosuit faces away. Everything else goes over the pilot.
-		var/sits_under_pilot = hardpoint == HARDPOINT_HEAD || (hardpoint == HARDPOINT_BACK && dir != NORTH)
+		var/sits_under_pilot = hardpoint == HARDPOINT_HEAD || (hardpoint == HARDPOINT_BACK && facing != NORTH)
 		if(!behind && (sits_under_pilot != under_pilot))
 			continue
 		var/state = "[equip.mech_overlay_state]_[hardpoint]"
@@ -300,8 +300,8 @@
 				if(!modular_mech_overlay_exists(equip.mech_overlay_icon, state))
 					continue
 		// Keep both tools. Draw the far hand behind the chassis and the near hand over it.
-		if(is_hand_hardpoint(hardpoint) && (dir != SOUTH || equip.hides_behind_on_far_side))
-			if(behind != mech_hand_is_far_side(hardpoint, dir))
+		if(is_hand_hardpoint(hardpoint) && (facing != SOUTH || equip.hides_behind_on_far_side))
+			if(behind != mech_hand_is_far_side(hardpoint, facing))
 				continue
 			if(modular_mech_overlay_exists(equip.mech_overlay_icon, "[state]_over"))
 				. += get_modular_mech_equipment_image(state, equip.mech_overlay_icon, equip.takes_paint ? get_hardpoint_paint(hardpoint) : null)

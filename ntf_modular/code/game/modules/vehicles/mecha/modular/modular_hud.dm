@@ -134,11 +134,18 @@
 	RegisterSignal(M, COMSIG_MOB_LOGIN, PROC_REF(on_pilot_login), override = TRUE)
 	if(M in get_hud_viewers())
 		show_hud(M)
+		// Powered armor shows its own diagram in the same corner.
+		if(ishuman(M))
+			var/mob/living/carbon/human/pilot = M
+			pilot.get_power_frame()?.hide_hud(M)
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	UnregisterSignal(M, COMSIG_MOB_LOGIN)
 	hide_hud(M)
 	. = ..()
+	if(ishuman(M))
+		var/mob/living/carbon/human/pilot = M
+		pilot.get_power_frame()?.show_hud()
 	M.update_sight()
 
 /obj/vehicle/sealed/mecha/modular/proc/on_pilot_login(mob/source)

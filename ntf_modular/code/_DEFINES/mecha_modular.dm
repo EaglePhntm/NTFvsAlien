@@ -20,6 +20,13 @@
 #define MECH_HATCH_PRY_TIME (2 SECONDS)
 /// Time to crowbar a locked cockpit hatch open from outside and pull the pilots out.
 #define MECH_LOCKED_HATCH_PRY_TIME (15 SECONDS)
+/// Time for a xeno to pull someone out of an open cockpit.
+#define MECH_XENO_PULL_TIME (1 SECONDS)
+/// Time for a xeno to force a shut hatch, and a locked one.
+#define MECH_XENO_FORCE_TIME (3 SECONDS)
+#define MECH_XENO_FORCE_LOCKED_TIME (6 SECONDS)
+/// How long a hatch forced by a xeno stays jammed open.
+#define MECH_XENO_JAM_TIME (10 SECONDS)
 
 /// Hits on a wrecked arm, leg or head add up; at this fraction of its max damage it's blown off.
 #define MECH_LIMB_SEVER_FRACTION 0.5
@@ -247,6 +254,13 @@
 #define MECH_TOW_WHIPLASH_DAMAGE 25
 /// Time to cut through the line with wirecutters.
 #define MECH_TOW_CUT_TIME (4 SECONDS)
+/// Towlines a winch holds, counting the one in use.
+#define MECH_TOW_MAX_LINES 2
+/// Damage a towline takes before it breaks.
+#define MECH_TOW_LINE_HEALTH 75
+/// Metal sheets and time to make a new towline.
+#define MECH_TOW_LINE_METAL 10
+#define MECH_TOW_RESTOCK_TIME (2 SECONDS)
 /// Load of a wreck other than a modular exosuit's: a dead mech dragging on its side.
 #define MECH_TOW_WRECK_LOAD 6000
 

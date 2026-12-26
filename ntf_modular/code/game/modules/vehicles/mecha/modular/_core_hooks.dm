@@ -177,8 +177,22 @@
 	if(!client || !istype(mech) || !mech.sees_through_sensors(src))
 		clear_fullscreen("modular_mech_lens", 0.3 SECONDS)
 		clear_fullscreen("modular_mech_static", 0.3 SECONDS)
+		set_light_tint(null)
 		return
 	mech.head.apply_vision(src)
+
+/// Turns all the light this mob sees the colour of `tint`, as list(red, green, blue) out of 1. Null puts it back.
+/mob/living/proc/set_light_tint(list/tint)
+	for(var/atom/movable/screen/plane_master/rendering_plate/lighting/light as anything in hud_used?.get_true_plane_masters(RENDER_PLANE_LIGHTING))
+		light.remove_filter("mech_light_tint")
+		if(!tint)
+			continue
+		var/list/matrix = list()
+		for(var/weight in list(0.3, 0.59, 0.11)) // How bright red, green and blue look.
+			matrix += list(tint[1] * weight, tint[2] * weight, tint[3] * weight, 0)
+		matrix += list(0,0,0,1, 0,0,0,0)
+		// Before the night vision filters (3 and 4), so dark areas keep their colour.
+		light.add_filter("mech_light_tint", 2, color_matrix_filter(matrix))
 
 /// Adds the sensors' vision to `pilot`'s own.
 /obj/item/mech_part/sensors/proc/apply_vision(mob/living/pilot)
@@ -190,6 +204,7 @@
 		pilot.overlay_fullscreen("modular_mech_static", /atom/movable/screen/fullscreen/flash/noise/mech_static)
 	else
 		pilot.clear_fullscreen("modular_mech_static", 0)
+	pilot.set_light_tint(light_tint)
 	pilot.lighting_color_cutoffs = blend_cutoff_colors(pilot.lighting_color_cutoffs, night_vision)
 	pilot.sync_lighting_plane_cutoff()
 

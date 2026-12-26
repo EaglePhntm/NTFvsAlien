@@ -196,14 +196,14 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 /obj/vehicle/sealed/mecha/modular/proc/get_part_image(obj/item/mech_part/part, state_suffix = "", painted = TRUE)
 	return part.get_mech_image(state_suffix, painted)
 
-/// Returns the sensors' overlay, or null if they aren't visible.
-/obj/vehicle/sealed/mecha/modular/proc/get_sensor_image()
+/// Returns the sensors' overlay, or null if they aren't visible when facing `facing`.
+/obj/vehicle/sealed/mecha/modular/proc/get_sensor_image(facing = dir)
 	if(!head || body.hides_head)
 		return
 	if(!body.sensor_viewport)
 		return get_part_image(head)
 	// The viewport is only visible from the front.
-	if(dir != SOUTH || head.is_wrecked() || body.is_wrecked())
+	if(facing != SOUTH || head.is_wrecked() || body.is_wrecked())
 		return
 	return get_modular_mech_image(replacetext(head.icon_state, "_head", "_overlay"), MECH_PARTS_EXTRA_ICON, body.color)
 
@@ -216,8 +216,110 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	// The exosuit itself has no sprite. Everything is drawn by its parts.
 	icon_state = body ? "" : "backbone"
 
+/// Overlays cut down to some facings, shared by all exosuits: appearance = list("[facings]" = the cut one).
+GLOBAL_LIST_EMPTY(modular_mech_cut_cache)
+/// The cache is emptied at this size: pilots change their looks often, and old ones are never needed again.
+#define MECH_CUT_CACHE_MAX 300
+
+/**
+ * All four facings are drawn at once, like any four-direction sprite, so turning needs no redraw and
+ * the exosuit can't be left with the layers of another facing.
+ */
 /obj/vehicle/sealed/mecha/modular/update_overlays()
 	. = ..()
+	var/list/stacks = list()
+	for(var/facing in GLOB.cardinals)
+		var/list/stack = list()
+		for(var/mutable_appearance/look as anything in get_facing_overlays(facing))
+			stack += look.appearance
+		stacks["[facing]"] = stack
+	. += merge_facing_stacks(stacks)
+
+/**
+ * Merges one stack of overlays per facing into a single one that looks right from every side.
+ * Whatever sits at the same place in all four is used as it is. Anything else is cut down to the
+ * facings it belongs to, and is blank in the others.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/merge_facing_stacks(list/stacks)
+	. = list()
+	while(TRUE)
+		var/next
+		var/next_facings = NONE
+		var/next_count = INFINITY
+		for(var/key in stacks)
+			var/list/stack = stacks[key]
+			if(!length(stack))
+				continue
+			var/look = stack[1]
+			var/facings = NONE
+			var/count = 0
+			var/wanted_later = FALSE
+			for(var/other_key in stacks)
+				var/list/other = stacks[other_key]
+				if(!length(other))
+					continue
+				if(other[1] == look)
+					facings |= text2num(other_key)
+					count++
+				else if(look in other)
+					wanted_later = TRUE
+			// Best is a layer nobody else needs further up. Failing that, split the odd one out.
+			if(!wanted_later || count < next_count)
+				next = look
+				next_facings = facings
+				next_count = count
+			if(!wanted_later)
+				break
+		if(!next)
+			break
+		for(var/key in stacks)
+			if(next_facings & text2num(key))
+				var/list/stack = stacks[key]
+				stack.Cut(1, 2)
+		if(next_facings == (NORTH|SOUTH|EAST|WEST))
+			. += next
+			continue
+		var/list/cuts = GLOB.modular_mech_cut_cache[next]
+		if(!cuts)
+			if(length(GLOB.modular_mech_cut_cache) >= MECH_CUT_CACHE_MAX)
+				GLOB.modular_mech_cut_cache.Cut()
+			cuts = list()
+			GLOB.modular_mech_cut_cache[next] = cuts
+		if(!cuts["[next_facings]"])
+			cuts["[next_facings]"] = modular_mech_cut_to_facings(next, next_facings)
+		. += cuts["[next_facings]"]
+
+#undef MECH_CUT_CACHE_MAX
+
+/// A copy of `look`, and everything on it, that only shows in `facings` (direction flags).
+/proc/modular_mech_cut_to_facings(look, facings)
+	var/mutable_appearance/result = new(look)
+	var/state = modular_mech_drawn_state(result.icon, result.icon_state)
+	if(!isnull(state))
+		// Sprites with a single direction only have a south frame.
+		var/one_direction = !length(icon_states(icon(result.icon, state, NORTH)))
+		var/icon/cut = new
+		for(var/facing in GLOB.cardinals)
+			var/icon/frame = icon(result.icon, state, one_direction ? SOUTH : facing)
+			// Turned fully transparent, not DrawBox(null, ...) over its size: BYOND says single legs
+			// (see get_modular_mech_half_icon()) are 0 wide.
+			if(!(facings & facing))
+				frame.MapColors(0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0)
+			cut.Insert(frame, "", facing)
+		result.icon = cut
+		result.icon_state = ""
+	var/list/pieces = list()
+	for(var/piece in result.overlays)
+		pieces += modular_mech_cut_to_facings(piece, facings)
+	result.overlays = pieces
+	return result.appearance
+
+/**
+ * Everything the exosuit is drawn from when it faces `facing`, back to front.
+ * This may differ between facings as much as it likes: update_overlays() sorts that out.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/get_facing_overlays(facing = dir)
+	. = list()
 	if(!body)
 		for(var/obj/item/mech_part/part as anything in get_parts())
 			var/image/part_image = get_part_image(part)
@@ -225,30 +327,30 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 				. += part_image
 		return
 	var/hatch_closed = is_hatch_closed()
-	. += get_equipment_overlays(behind = TRUE)
-	var/side_profile = body.pilot_masked_by_body && (dir == EAST || dir == WEST)
+	. += get_equipment_overlays(behind = TRUE, facing = facing)
+	var/side_profile = body.pilot_masked_by_body && (facing == EAST || facing == WEST)
 	// With the canopy shut, only the visor pass below should show the pilot.
 	if(side_profile && (!hatch_closed || body.is_wrecked()))
-		. += get_pilot_overlays(hatch_closed)
+		. += get_pilot_overlays(hatch_closed, facing = facing)
 	// With a roof hatch, the open sprite is the whole body, so it replaces the shut one.
 	var/roof_open = body.roof_hatch && !hatch_closed && !body.is_wrecked()
 	// Facing away, the raised hatch is in front of the pilot.
-	var/pilot_behind_hatch = body.roof_hatch && dir == NORTH
+	var/pilot_behind_hatch = body.roof_hatch && facing == NORTH
 	if(pilot_behind_hatch)
-		. += get_pilot_overlays(hatch_closed)
+		. += get_pilot_overlays(hatch_closed, facing = facing)
 	var/image/layer_image = get_part_image(body, roof_open ? "_overlay_open" : "")
 	if(layer_image)
 		. += layer_image
-	layer_image = get_sensor_image()
+	layer_image = get_sensor_image(facing)
 	if(layer_image)
 		. += layer_image
 	// As on Bay: head equipment, the pilot, then the legs, then the hatch (shut or open) over them,
 	// then the arms.
-	. += get_equipment_overlays(under_pilot = TRUE)
+	. += get_equipment_overlays(under_pilot = TRUE, facing = facing)
 	// From the rear the crawler rider sits in front of the handlebars and tracks.
-	var/rider_in_front = dir == NORTH && istype(body, /obj/item/mech_part/chassis/crawler)
+	var/rider_in_front = facing == NORTH && istype(body, /obj/item/mech_part/chassis/crawler)
 	if(!rider_in_front && !side_profile && !pilot_behind_hatch)
-		. += get_pilot_overlays(hatch_closed)
+		. += get_pilot_overlays(hatch_closed, facing = facing)
 	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
 		layer_image = get_part_image(leg)
 		if(layer_image)
@@ -260,18 +362,18 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 			. += layer_image
 		// Glimpsed through the visor of a shut canopy (the light chassis).
 		if(hatch_closed && body.visor_alpha)
-			. += get_pilot_overlays(hatch_closed, through_visor = TRUE)
+			. += get_pilot_overlays(hatch_closed, through_visor = TRUE, facing = facing)
 	for(var/obj/item/mech_part/arms/arm as anything in get_arm_parts())
 		layer_image = get_part_image(arm)
 		if(layer_image)
 			. += layer_image
 	if(rider_in_front)
-		. += get_pilot_overlays(hatch_closed)
-	. += get_equipment_overlays()
+		. += get_pilot_overlays(hatch_closed, facing = facing)
+	. += get_equipment_overlays(facing = facing)
 
 /// Pilots seen through open or transparent cockpits. `through_visor`: only what shows through the
 /// visor glass of the shut canopy, faintly.
-/obj/vehicle/sealed/mecha/modular/proc/get_pilot_overlays(hatch_closed, through_visor = FALSE)
+/obj/vehicle/sealed/mecha/modular/proc/get_pilot_overlays(hatch_closed, through_visor = FALSE, facing = dir)
 	. = list()
 	if(!body || !body.show_pilot || !(body.transparent_cabin || !body.is_enclosed() || !hatch_closed))
 		return
@@ -286,7 +388,7 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		seat++
 		if(seat > length(body.pilot_positions))
 			break
-		var/list/offsets = body.pilot_positions[seat]["[dir]"]
+		var/list/offsets = body.pilot_positions[seat]["[facing]"]
 		// Drawn as one flat picture: a copy of the person, with their body and clothes as nested
 		// sub-layers, ends up under the exosuit's parts in game, all but the sleeves hidden.
 		// The cockpit cut-out is baked in here too, rather than left to a filter: drawn by the client,
@@ -306,11 +408,13 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		pilot_image.plane = FLOAT_PLANE
 		pilot_image.layer = FLOAT_LAYER
 		if(!has_mask)
-			pilot_image.pixel_x = offsets[1]
-			pilot_image.pixel_y = offsets[2]
+			// Not pixel_x and pixel_y: the client sorts by those, and draws whatever is higher up
+			// behind the rest, whatever its place in the overlays.
+			pilot_image.pixel_w = offsets[1]
+			pilot_image.pixel_z = offsets[2]
 		. += pilot_image
 	// Facing south, the driver sits between the viewer and the rear passenger.
-	if(dir == SOUTH && length(.) == 2 && istype(body, /obj/item/mech_part/chassis/powerloader))
+	if(facing == SOUTH && length(.) == 2 && istype(body, /obj/item/mech_part/chassis/powerloader))
 		reverseRange(.)
 
 /obj/vehicle/sealed/mecha/modular
@@ -528,15 +632,11 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 	return sorted
 
 /// Overlays for mounted equipment. Filled in by the hardpoint system.
-/obj/vehicle/sealed/mecha/modular/proc/get_equipment_overlays(behind = FALSE, under_pilot = FALSE)
+/obj/vehicle/sealed/mecha/modular/proc/get_equipment_overlays(behind = FALSE, under_pilot = FALSE, facing = dir)
 	return list()
 
 /obj/vehicle/sealed/mecha/modular/setDir(newdir)
-	var/old_dir = dir
 	. = ..()
 	// NTF mechs turn to face dir_in (south) whenever someone gets in or out. Modular exosuits stay
 	// facing the way they are.
 	dir_in = dir
-	// Pilots and equipment are drawn differently depending on facing.
-	if(dir != old_dir)
-		update_appearance(UPDATE_OVERLAYS)

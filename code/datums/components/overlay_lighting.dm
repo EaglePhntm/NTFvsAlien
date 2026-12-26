@@ -194,6 +194,10 @@
 	if(isturf(inside.loc))
 		set_holder(inside)
 		return
+	if(ismob(inside)) //Worn or held by someone who is inside something themselves.
+		var/atom/movable/carrier = inside.loc
+		set_holder(ismovable(carrier) && isturf(carrier.loc) && carrier.shows_light_of(inside) ? carrier : inside)
+		return
 	set_holder(null)
 
 
@@ -283,6 +287,7 @@
 /datum/component/overlay_lighting/proc/on_toggle(atom/source, new_value)
 	SIGNAL_HANDLER
 	if(new_value) //Truthy value input, turn on.
+		check_holder() //Our holder may have climbed into something while we were off.
 		turn_on()
 		return
 	turn_off() //Falsey value, turn off.
