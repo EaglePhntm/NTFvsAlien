@@ -31,7 +31,6 @@
 	suit_store = /obj/item/storage/holster/belt/pistol/m4a3/full
 
 	backpack_contents = list(
-		/obj/item/book/manual/marine_law = 1,
 		/obj/item/evidencebag = 3,
 		/obj/item/tool/weldingtool = 1,
 		/obj/item/clothing/glasses/welding = 1,
@@ -93,9 +92,11 @@ Talk to the marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	back = /obj/item/storage/backpack/satchel/norm
 	l_pocket = /obj/item/healthanalyzer
 	r_pocket = /obj/item/flashlight
+	l_hand = /obj/item/storage/firstaid/adv
 
 	backpack_contents = list(
-		/obj/item/storage/firstaid/adv = 1,
+		/obj/item/stack/medical/heal_pack/advanced/bruise_pack = 1,
+		/obj/item/stack/medical/heal_pack/advanced/burn_pack = 1,
 		/obj/item/clipboard = 1,
 		/obj/item/paper = 3,
 		/obj/item/tool/pen = 1,
