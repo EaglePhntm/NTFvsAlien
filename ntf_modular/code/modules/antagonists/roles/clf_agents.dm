@@ -42,19 +42,19 @@ GLOBAL_VAR(clf_code_phrase)
 
 /datum/antagonist/colony/clf/sleeper
 	name = "CLF Sleeper"
-	description = "You live a normal life until you hear a code phrase, near you or over the radio. Then you remember that you work for the Liberation Force."
-	who_can = "Any colony or NTC job outside command and the police"
+	description = "You are undercover in your position, Once you hear your code phrase near you or over the radio. Then you will be activated."
+	who_can = "Any colony or military job outside command and the police"
 	show_in_antagpanel = TRUE
 	max_count = 2
 	weight = 8
 	knows_cell = FALSE
 	suspect_name = "Unidentified CLF Sleeper"
 	crime = "Terrorism"
-	crime_details = "An intercepted CLF message mentions an agent who will act on hearing a code phrase. They may not know it themselves."
+	crime_details = "An intercepted CLF message mentions a sleeper agent somewhere in the AO or within one of the forces."
 	gear = list(/obj/item/sleeper_box = 1)
 	briefing = list(
-		"You own a locked tin box, and can't remember where you got it.",
-		"Until you hear the right words, near you or over the radio, live your life as normal. You don't know what the words are.",
+		"You own a locked tin box with equipment you will need once you are activated.",
+		"Until you hear the right words, near you or over the radio, live your life as normal and don't draw suspicion. Once you hear them, you will know.",
 	)
 	var/awake = FALSE
 	/// How often the numbers station has called them.
@@ -104,15 +104,15 @@ GLOBAL_VAR(clf_code_phrase)
 	agent.flash_act(1, TRUE)
 	SEND_SOUND(agent, sound('sound/effects/alert.ogg', volume = 60))
 	briefing = list(
-		"<b>\"[capitalize(get_clf_code_phrase())].\"</b> You remember.",
-		"You are an agent of the Colonial Liberation Force. You know the combination of the tin box now: open it.",
+		"<b>\"[capitalize(get_clf_code_phrase())].\"</b> You are activated.",
+		"You are an agent of the Colonial Liberation Force. It is time to get your gear from the tin box: open it.",
 		"You recognise other members when you look at them. The key in the box fits any headset and reaches the cell on [RADIO_TOKEN_CLF].",
 	)
 	add_objective(/datum/objective/colony/kill_target/authority)
 	add_objective(/datum/objective/colony/sabotage/small)
 	add_objective(/datum/objective/colony/survive)
 	greet()
-	message_admins("[ADMIN_TPMONTY(agent)] heard the code phrase and woke up as a CLF sleeper.")
+	message_admins("[ADMIN_TPMONTY(agent)] heard the code phrase and are activated as a CLF sleeper.")
 
 /datum/antagonist/colony/clf/sleeper/proc/numbers_station()
 	if(awake || !owner?.current || owner.current.stat == DEAD)
@@ -161,7 +161,7 @@ GLOBAL_VAR(clf_code_phrase)
 
 /obj/item/sleeper_box
 	name = "old tin box"
-	desc = "A dented tin box with a combination lock. You have had it for as long as you can remember."
+	desc = "A dented tin box with a combination lock."
 	icon = 'ntf_modular/icons/obj/antagonists.dmi'
 	icon_state = "tin_box"
 	w_class = WEIGHT_CLASS_SMALL
@@ -170,12 +170,12 @@ GLOBAL_VAR(clf_code_phrase)
 	. = ..()
 	var/datum/antagonist/colony/clf/sleeper/agent = user.mind?.has_antag_datum(/datum/antagonist/colony/clf/sleeper)
 	if(!agent?.awake)
-		to_chat(user, span_notice("You don't know the combination."))
+		to_chat(user, span_notice("It is not the time yet..."))
 		return
-	to_chat(user, span_notice("You open the box."))
-	playsound(src, 'sound/items/zip.ogg', 25, TRUE)
+	to_chat(user, span_notice("You open the box. It is time."))
+	playsound(src, 'sound/machines/door_open.ogg', 25, TRUE)
 	var/turf/here = get_turf(src)
-	for(var/item_type in list(/obj/item/weapon/gun/pistol/m1911, /obj/item/ammo_magazine/pistol/m1911, /obj/item/ammo_magazine/pistol/m1911, /obj/item/explosive/grenade/pipe_bomb, /obj/item/sabotage_charge, /obj/item/sabotage_charge, /obj/item/encryptionkey/clf, /obj/item/clf_map))
+	for(var/item_type in list(/obj/item/weapon/gun/pistol/m1911/custom/specops, /obj/item/ammo_magazine/pistol/m1911, /obj/item/ammo_magazine/pistol/m1911, /obj/item/explosive/grenade/pipe_bomb, /obj/item/sabotage_charge, /obj/item/sabotage_charge, /obj/item/encryptionkey/clf, /obj/item/clf_map))
 		new item_type(here)
 	qdel(src)
 
@@ -184,7 +184,7 @@ GLOBAL_VAR(clf_code_phrase)
 /datum/antagonist/colony/clf/saboteur
 	name = "CLF Saboteur"
 	description = "You have a job here, but work for the Liberation Force. Turn the colony against the factions that run it: wreck what they depend on, and win people over."
-	who_can = "Colonists and NTC jobs outside command, but no police or Colonial Militia soldiers"
+	who_can = "Colonists and military jobs outside command, but no police or Colonial Militia soldiers"
 	show_in_antagpanel = TRUE
 	weight = 8
 	suspect_name = "Unidentified CLF Saboteur"
@@ -323,13 +323,13 @@ GLOBAL_LIST_INIT(sabotage_targets, typecacheof(list(
 
 /datum/antagonist/colony/clf/veteran
 	name = "CLF Veteran"
-	description = "You fought for the Liberation Force, and the police know your name. You still have your gun, and a way to reach the cell."
+	description = "You fought for the Liberation Force, and the police know your name. You still have your gun, and a way to reach the cell. You have no way back to a normal life, no choice but to keep running or fighting."
 	who_can = "Colonists only, except marshals"
 	show_in_antagpanel = TRUE
 	weight = 8
 	wanted = ANTAG_WANTED_NAMED
 	crime = "Terrorism"
-	crime_details = "Known veteran of the Colonial Liberation Force. Armed. Do not approach alone."
+	crime_details = "Known member of the Colonial Liberation Force. Armed. Do not approach alone."
 	gear = list(
 		/obj/item/weapon/gun/smg/uzi = 1,
 		/obj/item/ammo_magazine/smg/uzi = 4,

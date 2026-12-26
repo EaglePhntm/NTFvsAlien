@@ -39,7 +39,7 @@
 
 
 /datum/outfit/job/civindep/doctor
-	name = "Doctor's Assistant Colonist"
+	name = "Doctor's Colonist"
 	jobtype = /datum/job/civindep/west/doctor
 
 	w_uniform = /obj/item/clothing/under/rank/medical/blue

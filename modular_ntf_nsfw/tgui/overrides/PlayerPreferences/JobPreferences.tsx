@@ -134,7 +134,7 @@ export const JobPreferences = (props) => {
     'Kurogane Liaison',
   ];
   const ColonistJobs = [
-    'Assistant Colonist',
+    'Colonist',
     'Scientist Colonist',
     'Doctor Colonist',
     'Colony Liaison',

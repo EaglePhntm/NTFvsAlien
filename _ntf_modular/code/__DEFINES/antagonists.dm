@@ -7,3 +7,6 @@
 #define ANTAG_WANTED_UNKNOWN 1
 /// The records name them outright.
 #define ANTAG_WANTED_NAMED 2
+
+#define DRUG_TOOL_STILL "still"
+#define DRUG_TOOL_BURNER "burner"

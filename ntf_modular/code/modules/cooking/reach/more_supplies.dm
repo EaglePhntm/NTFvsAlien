@@ -211,7 +211,7 @@
 	cost = 15
 
 /datum/supply_packs/imports/restaurant
-	name = "Restaurant for robot tourists (portal, seat placer)"
+	name = "Restaurant for colonists (portal, seat placer)"
 	contains = list(
 		/obj/item/machine_kit/restaurant_portal,
 		/obj/item/restaurant_seater,
@@ -219,7 +219,7 @@
 	cost = 15
 
 /datum/supply_packs/imports/restaurant_bar
-	name = "Bar for robot tourists (portal, seat placer)"
+	name = "Bar for colonists (portal, seat placer)"
 	contains = list(
 		/obj/item/machine_kit/bar_portal,
 		/obj/item/restaurant_seater/bar,

@@ -132,7 +132,7 @@ What you lack alone, you gain standing shoulder to shoulder with the men and wom
 	name = "Cult Offering"
 	jobtype = /datum/job/cult/breeder
 
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/lewd/gear_harness
 	shoes = /obj/item/clothing/shoes/marine/clf/full

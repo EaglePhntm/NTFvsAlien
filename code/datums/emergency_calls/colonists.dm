@@ -4,7 +4,7 @@
 
 
 /datum/emergency_call/colonist/print_backstory(mob/living/carbon/human/H)
-	to_chat(H, "<B>You are a simple colonist hoping to be something else.</b>")
+	to_chat(H, "<B>You are an immigrating colonist from a destroyed colony in the planet.</b>")
 	to_chat(H, "<B>Follow all instructions assigned by the staff or your leader in-character.</b>")
 
 
@@ -26,4 +26,4 @@
 
 	var/datum/job/J = SSjob.GetJobType(/datum/job/colonist)
 	H.apply_assigned_role_to_spawn(J)
-	to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are a colonist. You... wait for further orders!")]</p>")
+	to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are a colonist. You... don't take orders from anyone?")]</p>")

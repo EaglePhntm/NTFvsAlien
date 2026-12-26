@@ -187,7 +187,7 @@
 	for(var/mob/living/carbon/human/person AS in GLOB.alive_human_list)
 		if(person == owner.current || !person.mind || !person.ckey || !person.job || (person.mind in exclude))
 			continue
-		if(person.job.faction in list(FACTION_TERRAGOV, FACTION_ICC))
+		if(person.job.faction in list(FACTION_ICC))
 			victims += person
 	return length(victims) ? pick(victims) : null
 

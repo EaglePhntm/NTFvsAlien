@@ -168,8 +168,8 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 
 /obj/machinery/restaurant_portal
 	parent_type = /obj/machinery/kitchen_machine
-	name = "restaurant portal"
-	desc = "A robot-only gate into the wonders of local cuisine!"
+	name = "restaurant door"
+	desc = "A gate into the wonders of local cuisine!"
 	icon = 'ntf_modular/icons/obj/machines/restaurant_portal.dmi'
 	icon_state = "portal"
 	density = FALSE
@@ -179,7 +179,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 	var/datum/weakref/opened_by
 
 /obj/machinery/restaurant_portal/bar
-	name = "bar portal"
+	name = "bar door"
 	linked_venue = /datum/venue/bar
 
 /obj/machinery/restaurant_portal/Initialize(mapload)

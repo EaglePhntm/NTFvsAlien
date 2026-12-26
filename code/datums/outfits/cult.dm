@@ -3,7 +3,7 @@
 	name = "Cultist"
 	jobtype = /datum/job/cult/standard
 
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist/webbing
 	shoes = /obj/item/clothing/shoes/marine/clf/full
@@ -127,7 +127,7 @@
 	name = "Cultist Mender"
 	jobtype = /datum/job/cult/medic
 
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	belt = /obj/item/storage/belt/lifesaver/full/upp
 	ears = /obj/item/radio/headset/distress/dutch
 	head = /obj/item/clothing/head/tgmcberet/bloodred
@@ -202,7 +202,7 @@
 	name = "Cultist Champion"
 	jobtype = /datum/job/cult/specialist
 
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	belt = /obj/item/storage/belt/marine
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist/webbing
@@ -274,7 +274,7 @@
 	name = "Cultist Sect Leader"
 	jobtype = /datum/job/cult/leader
 
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	belt = /obj/item/storage/belt/marine
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist/webbing
@@ -379,7 +379,7 @@
 	name = SYNTHETIC
 	jobtype = /datum/job/cult/silicon/synthetic
 
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	belt = /obj/item/storage/belt/utility/full
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/rank/synthetic
@@ -392,7 +392,7 @@
 	name = "Cultist Technomancer"
 	jobtype = /datum/job/cult/tech
 
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	belt = /obj/item/storage/belt/utility/full
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/techpriest
@@ -418,7 +418,7 @@
 	name = "Cultist Archmender"
 	jobtype = /datum/job/cult/mo
 
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	w_uniform = /obj/item/clothing/under/rank/medical/blue
 	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	shoes = /obj/item/clothing/shoes/marine/clf/full
@@ -440,7 +440,7 @@
 	)
 
 /datum/outfit/job/cult/messiah
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult
 	belt = /obj/item/storage/belt/marine
 	ears = /obj/item/radio/headset/distress/dutch
 	w_uniform = /obj/item/clothing/under/colonist/webbing

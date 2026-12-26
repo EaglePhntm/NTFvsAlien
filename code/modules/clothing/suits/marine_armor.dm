@@ -14,26 +14,41 @@
 	)
 	atom_flags = CONDUCT
 	armor_protection_flags = CHEST|GROIN|ARMS|LEGS|HANDS|FEET
-	cold_protection_flags = CHEST|GROIN|ARMS|LEGS|HANDS|FEET
-	heat_protection_flags = CHEST|GROIN|ARMS|LEGS|HANDS|FEET
-	min_cold_protection_temperature = ARMOR_MIN_COLD_PROTECTION_TEMPERATURE
-	max_heat_protection_temperature = ARMOR_MAX_HEAT_PROTECTION_TEMPERATURE
 	blood_overlay_type = "armor"
-	soft_armor = list(MELEE = 40, BULLET = 60, LASER = 60, ENERGY = 45, BOMB = 45, BIO = 45, FIRE = 45, ACID = 50)
-	siemens_coefficient = 0.7
-	permeability_coefficient = 0.8
-	slowdown = 0.5
+	soft_armor = MARINE_ARMOR_MEDIUM
+	siemens_coefficient = 0.9
+	permeability_coefficient = 1
+	gas_transfer_coefficient = 1
+	slowdown = SLOWDOWN_ARMOR_MEDIUM
 	allowed = list(
-		/obj/item/weapon/gun,
-		/obj/item/instrument,
+		/obj/item/weapon,
+		/obj/item/tank/emergency_oxygen,
+		/obj/item/flashlight,
+		/obj/item/ammo_magazine,
+		/obj/item/storage/fancy/cigarettes,
+		/obj/item/tool/lighter,
+		/obj/item/weapon/baton,
+		/obj/item/restraints/handcuffs,
+		/obj/item/explosive/grenade,
+		/obj/item/binoculars,
+		/obj/item/weapon/combat_knife,
+		/obj/item/storage/holster/belt/pistol/m4a3,
+		/obj/item/storage/holster/belt/m44,
+		/obj/item/attachable/bayonet,
 		/obj/item/storage/belt/sparepouch,
 		/obj/item/storage/holster/blade,
 		/obj/item/weapon/sword,
 		/obj/item/storage/holster/belt,
-		/obj/item/storage/belt/knifepouch,
-		/obj/item/weapon/twohanded,
-		/obj/item/tool/pickaxe/plasmacutter,
-		/obj/item/armor_module/storage/pocket,
+		/obj/item/weapon/energy/sword,
+	)
+	attachments_by_slot = list(
+		ATTACHMENT_SLOT_CHESTPLATE,
+		ATTACHMENT_SLOT_SHOULDER,
+		ATTACHMENT_SLOT_KNEE,
+		ATTACHMENT_SLOT_MODULE,
+		ATTACHMENT_SLOT_STORAGE,
+		ATTACHMENT_SLOT_BADGE,
+		ATTACHMENT_SLOT_BELT,
 	)
 	attachments_allowed = list(
 		/obj/item/armor_module/module/better_shoulder_lamp,
@@ -622,7 +637,9 @@
 	max_heat_protection_temperature = ARMOR_MAX_HEAT_PROTECTION_TEMPERATURE
 	blood_overlay_type = "armor"
 	soft_armor = MARINE_ARMOR_MEDIUM
-	siemens_coefficient = 0.7
+	siemens_coefficient = 0.9
+	permeability_coefficient = 1
+	gas_transfer_coefficient = 1
 	slowdown = SLOWDOWN_ARMOR_MEDIUM
 	allowed = list(
 		/obj/item/weapon/gun,

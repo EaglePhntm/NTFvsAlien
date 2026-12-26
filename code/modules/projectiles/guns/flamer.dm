@@ -550,7 +550,7 @@ GLOBAL_LIST_EMPTY(flamer_particles)
 
 /obj/item/weapon/gun/flamer/vsd
 	name = "\improper CC/21 flamer"
-	desc = "The CC/21 flamer, a new design made by CrashCore and is truly a sight to behold. For its heavy duty look, it makes up for it with its firepower. Canister fed and fueled by X-fuel."
+	desc = "The CC/21 flamer, a new design made by Kurogane and is truly a sight to behold. For its heavy duty look, it makes up for it with its firepower. Canister fed and fueled by X-fuel."
 	icon = 'icons/obj/items/guns/special64.dmi'
 	icon_state = "c21"
 	worn_icon_state = "c21"

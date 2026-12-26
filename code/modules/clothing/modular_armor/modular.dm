@@ -420,8 +420,8 @@
 	)
 
 /obj/item/clothing/suit/modular/vsd_exoskeleton
-	name = "\improper CrashCore MT/P modular exoskeleton"
-	desc = "CrashCore Industries modular hardsuit exoskeleton, made to lift up the 'Super-Heavy' armor system and designed for full compatiability with jaeger modules. Comes with pre-installed light armour-plating and a shoulder lamp. Mount armor pieces to it by clicking on the frame with the components. Use Alt-Click to remove any attached items."
+	name = "\improper Kurogane MT/P modular exoskeleton"
+	desc = "Kurogane Neuro-Kinetics modular hardsuit exoskeleton, made to lift up the 'Super-Heavy' armor system and designed for full compatiability with jaeger modules. Comes with pre-installed light armour-plating and a shoulder lamp. Mount armor pieces to it by clicking on the frame with the components. Use Alt-Click to remove any attached items."
 	icon_state = "exoskeleton"
 	worn_icon_state = "exoskeleton"
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/exoskeleton
@@ -483,7 +483,7 @@
 
 /obj/item/clothing/suit/modular/vsd_exoskeleton/nt
 	name = "\improper NT powered modular exoskeleton"
-	desc = "NT altered more airflow-allowing take of the CrashCore Industries modular hardsuit exoskeleton, made to lift up the 'Super-Heavy' armor systems and designed for full compatiability with jaeger modules. Comes with pre-installed light armour-plating and a shoulder lamp. Mount armor pieces to it by clicking on the frame with the components. Use Alt-Click to remove any attached items."
+	desc = "NT altered more airflow-allowing take of the Kurogane Industries modular hardsuit exoskeleton, made to lift up the 'Super-Heavy' armor systems and designed for full compatiability with jaeger modules. Comes with pre-installed light armour-plating and a shoulder lamp. Mount armor pieces to it by clicking on the frame with the components. Use Alt-Click to remove any attached items."
 	icon_state = "exoskeletonnt"
 	worn_icon_state = "exoskeletonnt"
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/exoskeleton/nt

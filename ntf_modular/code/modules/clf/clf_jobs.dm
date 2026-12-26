@@ -4,13 +4,13 @@
  * Their guns are old and few. One crate of extra weapons is hidden somewhere on the ground (clf_cache.dm).
  */
 /datum/job/clf
-	access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS)
-	minimal_access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS)
+	access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_ICC_CARGO, ACCESS_CIVILIAN_LOGISTICS) //icc cargo cause they still have colonist ids from days bygone
+	minimal_access = list(ACCESS_CLF, ACCESS_CIVILIAN_PUBLIC, ACCESS_ICC_CARGO, ACCESS_CIVILIAN_LOGISTICS)
 	paygrade = "CLNST"
 	comm_title = "CLF"
 	faction = FACTION_CLF
 	job_category = JOB_CAT_CLF
-	selection_color = "#8c1c1c"
+	selection_color = "#00ab0bbe"
 	supervisors = "your cell leader"
 	skills_type = /datum/skills/civilian/survivor/clf
 	job_traits = list(TRAIT_CLF)
@@ -24,7 +24,7 @@
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	/// What their forged ID and records say they do for a living.
-	var/list/cover_titles = list("Civilian Colonist", "Assistant Colonist", "Miner Colonist", "Technician Colonist", "Salesman Colonist")
+	var/list/cover_titles = list("Civilian Colonist")
 
 /datum/job/clf/return_spawn_turf()
 	var/list/spots = GLOB.spawns_by_job[type]
@@ -56,11 +56,13 @@
 /datum/job/clf/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"You are with the Colonial Liberation Force, a cell of ordinary colonists who want every corporation, government and militia off their home.
-You have a forged colony ID and look like anybody else. Keep it that way until it is time to strike: you have old guns, little ammunition and no armor.
+	. += {"You are with the Colonial Liberation Force, a cell of insurgent forces who want every corporation, aliens, government and militia off their home in this planet.
+You have a editable colony ID and look like anybody else. Keep it that way until it is time to strike: you have old guns, little ammunition and no armor. You and your brothers and sisters should source some gear first.
 Your headset has a private channel, <b>[RADIO_TOKEN_CLF]</b>. You recognise other members when you look at them. A crate of weapons is hidden outside, and your scrap of map leads to it.
 <b>What the cell wants done:</b> [GLOB.clf_cell.goals_text()]
-Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolution, the xenomorphs or the militia."}
+Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolution, the xenomorphs or the militia.<br><br>
+
+Your cell recently got an air-drop of unmarked supplies into the colony by a nearby cell, marked on various paper maps as pre-planned, you must hurry and recover it before it is stolen."}
 	if(length(GLOB.latejoinclfcell) && length(GLOB.outerlands_exits))
 		. += "\nYour base is underground, out in the outerlands. Up its ladders, the trail markers on your map lead to the colony, and walking off the edge of the colony takes you back."
 
@@ -88,7 +90,7 @@ Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolut
 	cover_titles = list("Doctor Colonist", "Pharmacy Technician Colonist")
 
 /datum/job/clf/tech
-	title = "CLF Bombmaker"
+	title = "CLF Technician"
 	outfit = /datum/outfit/job/clf/tech
 	skills_type = /datum/skills/civilian/survivor/clf/tech
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
@@ -103,6 +105,8 @@ Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolut
 	skills_type = /datum/skills/civilian/survivor/clf/leader
 	supervisors = "nobody but the people"
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_BOLD_NAME_ON_SELECTION|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
+	cover_titles = list("Civilian Colonist")
+
 
 /datum/skills/civilian/survivor/clf
 	name = "CLF Fighter"
@@ -112,15 +116,16 @@ Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolut
 /datum/skills/civilian/survivor/clf/medic
 	name = "CLF Medic"
 	medical = SKILL_MEDICAL_PRACTICED
-	surgery = SKILL_SURGERY_AMATEUR
+	surgery = SKILL_SURGERY_EXPERT
 
 /datum/skills/civilian/survivor/clf/tech
-	name = "CLF Bombmaker"
-	construction = SKILL_CONSTRUCTION_PLASTEEL
+	name = "CLF Technician"
+	construction = SKILL_CONSTRUCTION_EXPERT
+	engineer = SKILL_ENGINEER_EXPERT
 
 /datum/skills/civilian/survivor/clf/leader
 	name = "CLF Cell Leader"
-	leadership = SKILL_LEAD_TRAINED
+	leadership = SKILL_LEAD_EXPERT
 
 // Rooms of the CLF's base are defined with the outerlands.
 /area/antag_ship/clf_base

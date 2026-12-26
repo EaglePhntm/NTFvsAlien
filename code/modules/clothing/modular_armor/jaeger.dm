@@ -288,37 +288,37 @@
 
 /obj/item/clothing/head/modular/marine/vsd_hardsuit
 	name = "Kurogane MT/41 'Phobos' helmet"
-	desc = "Usually paired with the CrashCore MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Phobos' markings"
+	desc = "Usually paired with the Kurogane MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Phobos' markings"
 	starting_attachments = list(/obj/item/armor_module/armor/visor/marine/phobos, /obj/item/armor_module/storage/helmet)
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit
 
 /obj/item/clothing/head/modular/marine/vsd_hardsuit/clementia
 	name = "Kurogane MT/41 'Clementia' helmet"
-	desc = "Usually paired with the CrashCore MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Clementia' markings"
+	desc = "Usually paired with the Kurogane MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Clementia' markings"
 	starting_attachments = list(/obj/item/armor_module/armor/visor/marine/clementia, /obj/item/armor_module/storage/helmet)
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/alt
 
 /obj/item/clothing/head/modular/marine/vsd_hardsuit/hephaestus
 	name = "Kurogane MT/41 'Hephaestus' helmet"
-	desc = "Usually paired with the CrashCore MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Hephaestus' markings"
+	desc = "Usually paired with the Kurogane MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Hephaestus' markings"
 	starting_attachments = list(/obj/item/armor_module/armor/visor/marine/hephaestus, /obj/item/armor_module/storage/helmet)
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/alt_two
 
 
 /obj/item/clothing/head/modular/marine/vsd_hardsuit
 	name = "Kurogane MT/41 'Phobos' helmet"
-	desc = "Usually paired with the CrashCore MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Phobos' markings"
+	desc = "Usually paired with the Kurogane MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Phobos' markings"
 	starting_attachments = list(/obj/item/armor_module/armor/visor/marine/phobos, /obj/item/armor_module/storage/helmet)
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit
 
 /obj/item/clothing/head/modular/marine/vsd_hardsuit/clementia
 	name = "Kurogane MT/41 'Clementia' helmet"
-	desc = "Usually paired with the CrashCore MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Clementia' markings"
+	desc = "Usually paired with the Kurogane MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Clementia' markings"
 	starting_attachments = list(/obj/item/armor_module/armor/visor/marine/clementia, /obj/item/armor_module/storage/helmet)
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/alt
 
 /obj/item/clothing/head/modular/marine/vsd_hardsuit/hephaestus
 	name = "Kurogane MT/41 'Hephaestus' helmet"
-	desc = "Usually paired with the CrashCore MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Hephaestus' markings"
+	desc = "Usually paired with the Kurogane MT/P modular exoskeleton. Can mount utility functions on the helmet hard points. Has 'Hephaestus' markings"
 	starting_attachments = list(/obj/item/armor_module/armor/visor/marine/hephaestus, /obj/item/armor_module/storage/helmet)
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/alt_two

@@ -113,3 +113,27 @@
 	notes = "Four large floodlights, used to illuminate large areas."
 	contains = list(/obj/structure/largecrate/supply/floodlights)
 	cost = 100
+
+/datum/supply_packs/engineering/pickaxe
+	name = "pickaxe"
+	notes = "A pickaxe, it digs stuff, what do you expect?"
+	contains = list(/obj/item/tool/pickaxe)
+	cost = 10
+
+/datum/supply_packs/engineering/pickaxe/drill
+	name = "mining drill"
+	notes = "A drill used to make tunnels and mine stuff, somehow."
+	contains = list(/obj/item/tool/pickaxe/drill)
+	cost = 25
+
+/datum/supply_packs/engineering/pickaxe/drill
+	name = "sonic jackhammer"
+	notes = "A sonic jackhammer for mining."
+	contains = list(/obj/item/tool/pickaxe/jackhammer)
+	cost = 50
+
+/datum/supply_packs/engineering/pickaxe/drill
+	name = "diamond tipped drill"
+	notes = "It's like minecraft but better."
+	contains = list(/obj/item/tool/pickaxe/diamonddrill)
+	cost = 150

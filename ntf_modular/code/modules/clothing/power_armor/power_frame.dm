@@ -1,7 +1,7 @@
 /*
  * Power armor: the powered frame systems of NTF's exoskeletons.
  *
- * Every exoskeleton (the XM-02 frame, FleckTex WY-01, CrashCore MT/P, NT powered, G0-0N and the
+ * Every exoskeleton (the XM-02 frame, FleckTex WY-01, Kurogane MT/P, NT powered, G0-0N and the
  * Jaeger Mk.II family) carries a /datum/power_frame. The frame:
  * - needs a power cell (one comes fitted) and drains it while worn,
  * - gives a little armor of its own on top of whatever plating is fitted,

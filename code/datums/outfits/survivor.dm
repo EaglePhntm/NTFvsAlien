@@ -36,6 +36,7 @@
 		/obj/item/reagent_containers/hypospray/autoinjector/quickclotplus = 1,
 		/obj/item/tool/crowbar = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
+		/obj/item/clothing/tie/armband/science = 1,
 	)
 
 
@@ -58,6 +59,7 @@
 		/obj/item/flashlight = 1,
 		/obj/item/tool/crowbar = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
+		/obj/item/clothing/tie/armband/med = 1,
 	)
 
 	belt_contents = list(
@@ -116,6 +118,7 @@
 		/obj/item/stack/medical/heal_pack/ointment = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
 		/obj/item/book/manual/marine_law = 1,
+		/obj/item/clothing/tie/armband = 1,
 	)
 
 	belt_contents = list(
@@ -188,6 +191,7 @@
 		/obj/item/reagent_containers/food/snacks/grown/ambrosiavulgaris = 2,
 		/obj/item/reagent_containers/food/snacks/grown/ambrosiadeus = 2,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
+		/obj/item/clothing/tie/armband/hydro = 1,
 	)
 
 /datum/outfit/job/survivor/atmos
@@ -211,6 +215,7 @@
 		/obj/item/deployable_floodlight = 1,
 		/obj/item/explosive/grenade/chem_grenade/metalfoam = 2,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
+		/obj/item/clothing/tie/armband/engine = 1,
 	)
 
 	belt_contents = list(
@@ -272,6 +277,7 @@
 		/obj/item/reagent_containers/food/drinks/bottle/whiskey = 1,
 		/obj/item/explosive/grenade/incendiary/molotov = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
+		/obj/item/clothing/tie/armband/cargo = 1,
 	)
 
 
@@ -369,6 +375,7 @@
 		/obj/item/stack/medical/splint = 2,
 		/obj/item/defibrillator = 1,
 		/obj/item/clothing/glasses/hud/health = 1,
+		/obj/item/clothing/tie/armband/med = 1,
 	)
 
 	belt_contents = list(
@@ -413,6 +420,7 @@
 		/obj/item/stack/cable_coil = 2,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
 		/obj/item/synth_reset_key = 1,
+		/obj/item/clothing/tie/armband/science = 1,
 	)
 
 /datum/outfit/job/survivor/roboticist/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
