@@ -20,6 +20,7 @@
 	name = "Enclosed Watery Area"
 	icon_state = "blueold"
 	area_flags = NO_DROPPOD
+	daylight = TRUE // It's open sea, only the ceiling says cave.
 
 /area/riptide/caves/checkpoint
 	name = "AC Checkpoint"

@@ -78,8 +78,8 @@
 	if(!reagents.total_volume) // Last bite, the seed comes out loaded
 		trash = null
 		var/obj/item/weapon/gun/revolver/peashooter/gun = new(drop_location())
-		var/datum/seed/seedy = GLOB.seed_types[plantname]
-		gun.set_potency(seedy?.potency)
+		var/datum/seed/seed = get_plant_seed()
+		gun.set_potency(seed?.potency)
 		feeder.put_in_hands(gun)
 	return ..()
 
@@ -149,8 +149,8 @@
 	for(var/obj/item/food/grown/grass/clump in list(src) + spot.contents)
 		if(clump.type != type)
 			continue
-		var/datum/seed/seedy = GLOB.seed_types[clump]
-		amount += 1 + round(seedy?.potency / 50)
+		var/datum/seed/seed = clump.get_plant_seed()
+		amount += 1 + round(seed?.potency / 50)
 		if(clump != src)
 			qdel(clump)
 	to_chat(user, span_notice("You prepare the astroturf."))
@@ -211,8 +211,8 @@
 /obj/item/grown/snapcorn/attack_self(mob/user)
 	. = ..()
 	if(isnull(snap_pops))
-		var/datum/seed/seedy = GLOB.seed_types[src]
-		snap_pops = max(round(seedy?.potency / 8), 1)
+		var/datum/seed/seed = get_plant_seed()
+		snap_pops = max(round(seed?.potency / 8), 1)
 	to_chat(user, span_notice("You pick a snap pop from the cob."))
 	var/obj/item/toy/snappop/pop = new(user.drop_location())
 	snap_pops--
@@ -284,8 +284,8 @@
 /obj/item/grown/log/attackby(obj/item/I, mob/user, params)
 	if(plank_type == initial(/obj/item/grown/log::plank_type) || I.sharp != IS_SHARP_ITEM_BIG)
 		return ..()
-	var/datum/seed/seedy = GLOB.seed_types[src]
-	var/amount = 1 + round(seedy?.potency / 25)
+	var/datum/seed/seed = get_plant_seed()
+	var/amount = 1 + round(seed?.potency / 25)
 	to_chat(user, span_notice("You make [amount] [plank_name] out of [src]."))
 	var/obj/item/stack/planks = new plank_type(user.drop_location(), amount)
 	planks.add_to_stacks(user)
