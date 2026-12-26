@@ -120,6 +120,7 @@ GLOBAL_LIST_EMPTY(ghosts_left_behind)
 		return FALSE
 	log_game("[key_name(ghost)] went back from [arrival || "being a ghost"] to their first body, [body].")
 	stop_holding()
+	UnregisterSignal(src, COMSIG_MOB_LOGIN) // A defibrillator says "you were revived while disconnected" at the next login.
 	alpha = 127
 	mouse_opacity = initial(mouse_opacity)
 	if(get_turf(body))

@@ -87,7 +87,7 @@ SUBSYSTEM_DEF(arrivals)
 	var/needed_faction
 	/// Role types, in the order they're filled. The first member is the pilot.
 	var/list/roles = list()
-	var/shuttle_design = /datum/map_template/shuttle/minidropship/temporary/van
+	var/shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	/// Read out on the colony's radio when they're on their way. Leave it empty for people who don't want to be noticed.
 	var/radio_message
 	var/list/mob/dead/observer/volunteers = list()
@@ -115,6 +115,10 @@ SUBSYSTEM_DEF(arrivals)
 		SEND_SOUND(ghost, sound('sound/effects/alert.ogg', volume = 40))
 		window_flash(ghost.client)
 	addtimer(CALLBACK(src, PROC_REF(board)), VOLUNTEER_TIME)
+
+/// Links normally only work on things within reach. add_volunteer() checks who may join.
+/datum/arrival_group/can_interact(mob/user)
+	return isobserver(user)
 
 /datum/arrival_group/Topic(href, href_list)
 	. = ..()

@@ -20,7 +20,6 @@
 	description = "Colonists of all trades who escaped from a colony that was overrun by xenomorphs."
 	briefing = list("Your old colony was overrun by xenomorphs, and you barely made it out. You've lost everything you couldn't carry.", "Look for a place to live, find work, and warn people about what you saw.")
 	weight = 20
-	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/carrier
 	roles = list(
 		/datum/arrival_role/immigrant,
 		/datum/arrival_role/immigrant,
@@ -36,7 +35,6 @@
 	description = "One or two CMB deputies, who drop off three to five prisoners on parole."
 	briefing = list("This transport brings prisoners who served their time to their new home.")
 	min_players = 2
-	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/carrier
 	roles = list(
 		/datum/arrival_role/deputy/parole,
 		/datum/arrival_role/parolee,

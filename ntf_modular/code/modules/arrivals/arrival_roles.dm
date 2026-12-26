@@ -19,6 +19,8 @@
 	var/mob/living/member = new mob_type(spot)
 	var/left_a_body = leave_body_behind(ghost, member)
 	member.key = ghost.key
+	if(!member.mind) // Logging in makes one, but they may have lost their connection just now.
+		member.mind_initialize()
 	set_up(member, group)
 	if(left_a_body)
 		var/datum/action/return_to_first_body/action = new
