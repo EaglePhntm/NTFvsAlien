@@ -200,7 +200,7 @@
 #include "code\modules\area_creation.dm"
 #include "code\modules\arrivals\_arrivals.dm"
 #include "code\modules\arrivals\arrival_groups.dm"
-#include "code\modules\arrivals\arrival_groups_combined.dm"
+#include "code\modules\arrivals\arrival_groups_special.dm"
 #include "code\modules\arrivals\arrival_jobs.dm"
 #include "code\modules\arrivals\arrival_roles.dm"
 #include "code\modules\arrivals\left_behind.dm"
