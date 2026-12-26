@@ -16,8 +16,17 @@ export type LoadoutTabData = {
   setJob: any;
 };
 
+export type AllLoadoutData = {
+  index: number;
+  job: string;
+  name: string;
+  save_key?: string;
+  unlisted: boolean;
+};
+
 export type LoadoutManagerData = {
   loadout_list: Loadout[];
+  all_loadout_data: AllLoadoutData[];
   vendor_categories: any;
   ui_theme: string;
 };

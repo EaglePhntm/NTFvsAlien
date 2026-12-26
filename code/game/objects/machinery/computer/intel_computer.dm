@@ -261,6 +261,17 @@
 	desc += " According to the label, this disk was printed by [who_printed] in \the [where_printed]. The time stamp suggests that it was printed at [stationTimestamp("hh:mm", printed_at)]. The tactical information within it will cease to have value and soon after self destruct at [stationTimestamp("hh:mm", printed_at + duration)]."
 	addtimer(CALLBACK(src, PROC_REF(disk_warning)), duration, TIMER_STOPPABLE)
 	SSminimaps.add_marker(src, MINIMAP_FLAG_ALL, image('ntf_modular/icons/UI_icons/map_blips.dmi', null, "intel_carried[max_chain ? "_[min(max_chain, 5)]" : ""]", MINIMAP_BLIPS_LAYER))
+	RegisterSignals(SSdcs, list(COMSIG_GLOB_MOB_DEATH, COMSIG_GLOB_MOB_ON_CRIT), PROC_REF(drop_on_owner_down))
+
+///Drop the disk on the floor when the mob carrying it dies or goes critical
+/obj/item/disk/intel_disk/proc/drop_on_owner_down(datum/source, mob/owner)
+	SIGNAL_HANDLER
+	var/atom/holder = loc
+	while(holder)
+		if(holder == owner)
+			forceMove(get_turf(owner))
+			return
+		holder = holder.loc
 
 /obj/item/disk/intel_disk/proc/disk_warning()
 	SIGNAL_HANDLER
@@ -300,6 +311,7 @@
 		GLOB.round_statistics.intel_chain_sold_for_list["[max_chain]"] = "[supply_reward] credits."
 
 /obj/item/disk/intel_disk/Destroy()
+	UnregisterSignal(SSdcs, list(COMSIG_GLOB_MOB_DEATH, COMSIG_GLOB_MOB_ON_CRIT))
 	SSminimaps.remove_marker(src)
 	. = ..()
 

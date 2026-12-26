@@ -11,6 +11,7 @@ import {
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
+import { DeleteAllLoadoutsModal } from './DeleteAllLoadoutsModal';
 import { NameInputModal } from './NameInputModal';
 import {
   LoadoutItemData,
@@ -126,6 +127,7 @@ export const LoadoutManager = (props) => {
   const [job, setJob] = useState(vendor_categories[0]);
   const [saveNewLoadout, setSaveNewLoadout] = useState(false);
   const [importNewLoadout, setImportNewLoadout] = useState(false);
+  const [deleteAllLoadouts, setDeleteAllLoadouts] = useState(false);
 
   return (
     <Window title="Loadout Manager" width={800} height={400} theme={ui_theme}>
@@ -155,8 +157,19 @@ export const LoadoutManager = (props) => {
             <Flex.Item grow={1}>
               <div> </div>
             </Flex.Item>
+            <Flex.Item>
+              <Button color="bad" onClick={() => setDeleteAllLoadouts(true)}>
+                Delete from all loadouts
+              </Button>
+            </Flex.Item>
+            <Flex.Item grow={1}>
+              <div> </div>
+            </Flex.Item>
           </Flex>
         </Stack>
+        {deleteAllLoadouts && (
+          <DeleteAllLoadoutsModal onBack={() => setDeleteAllLoadouts(false)} />
+        )}
         {saveNewLoadout && (
           <NameInputModal
             label="Name of the new Loadout"

@@ -1,4 +1,7 @@
 /client/proc/ask_reclone(state_change = TRUE)
+	if(SSticker.mode.round_type_flags2 & MODE_2_DISALLOW_RECLONE)
+		to_chat(src, span_warning("Recloning is disabled."))
+		return
 	var/mob/living/carbon/human/hmob
 	if(ishuman(mob))
 		hmob = mob
@@ -42,7 +45,7 @@
 		if(hum.dead_ticks > GLOB.time_before_dnr || SSticker.mode.round_type_flags2 & MODE_2_CHILL_RULES)
 			the_cost /= 2
 	var/reclone_time_remaining = max((reclone_start_time + reclone_time) - world.time, 0)
-	var/the_question = "You can now reclone for [the_cost] supply points cost, All your equipment will be with you if you do. If you choose to stay, you can pop this up again by using the 'ghost' verb from your body, whether you are alive and nested or dead-dead. You can still freely ghost around and return to your body."
+	var/the_question = "You can now reclone for [the_cost]c cost, All your equipment will be with you if you do. If you choose to stay, you can pop this up again by using the 'ghost' verb from your body, whether you are alive and nested or dead-dead. You can still freely ghost around and return to your body."
 	if(reclone_time_remaining)
 		the_question = "A new body is growing, You will be able to reclone in [DisplayTimeText(reclone_time_remaining)], keeping your equipment, You can choose to stay for now or ghost and re-enter your body freely... You can pop this up again by using the 'ghost' verb."
 	to_chat(src, span_notice(replacetext(the_question, "'ghost' verb", "'[span_bold("ghost")]' verb")))
@@ -106,7 +109,7 @@
 				for(var/obj/structure/bed/nest/preexisting_nest in get_turf(doppleganger))
 					preexisting_nest.buckle_mob(doppleganger, TRUE, FALSE)
 			var/turf/thespot = pick(GLOB.latejoinsurvivor) //gl
-			switch(hmob.faction)
+			switch(hmob.get_true_faction())
 				if(FACTION_CULT)
 					thespot = pick(GLOB.latejoincult)
 				if(FACTION_SOM)
@@ -122,7 +125,7 @@
 			doppleganger.death(FALSE, "shudders for a moment and goes limp, something beeps at the back of their neck momentarily.")
 			reclone_start_time = null
 			reclone_time = null
-			charge_supply_budget(hmob.faction, the_cost, "Reclone", "N-UI") //cost
+			charge_supply_budget(hmob.get_true_faction(), the_cost, "[hmob.real_name] Recloned", "N-UI") //cost
 			if(ishuman(doppleganger))
 				var/mob/living/carbon/human/hdop = doppleganger
 				hdop.set_undefibbable()

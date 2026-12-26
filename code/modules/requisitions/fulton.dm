@@ -81,12 +81,11 @@
 	if(active)
 		balloon_alert(user, "Fulton not ready")
 		return FALSE
-	user.visible_message(span_notice("[user] starts attaching [src] to [spirited_away]."),\
-	span_notice("You start attaching the pack to [spirited_away]..."), null, 5)
-	if(!do_after(user, 5 SECONDS, NONE, spirited_away, BUSY_ICON_HOSTILE, BUSY_ICON_DANGER))
-		return FALSE
 	if(!isturf(spirited_away.loc))
 		balloon_alert(user, "Must extract on the ground")
+		return FALSE
+	if(istype(spirited_away, /obj/item/disk))
+		balloon_alert(user, "Disk would'nt survive a fulton.")
 		return FALSE
 	if(spirited_away.anchored)
 		balloon_alert(user, "Cannot extract anchored")
@@ -94,6 +93,10 @@
 	var/area/bathhouse = get_area(spirited_away)
 	if(bathhouse.ceiling >= CEILING_OBSTRUCTED)
 		balloon_alert(user, "Cannot extract indoors")
+		return FALSE
+	user.visible_message(span_notice("[user] starts attaching [src] to [spirited_away]."),\
+	span_notice("You start attaching the pack to [spirited_away]..."), null, 5)
+	if(!do_after(user, 5 SECONDS, NONE, spirited_away, BUSY_ICON_HOSTILE, BUSY_ICON_DANGER))
 		return FALSE
 	return TRUE
 
