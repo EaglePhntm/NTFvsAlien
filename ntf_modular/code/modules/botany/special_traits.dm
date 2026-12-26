@@ -44,8 +44,8 @@
 	if(!isliving(target))
 		return
 	to_chat(target, span_danger("You are lit on fire from the intense heat of [plant]!"))
-	var/datum/seed/seedy = GLOB.seed_types[plant]
-	target.adjust_fire_stacks(max(round(seedy?.potency / 20), 1))
+	var/datum/seed/seed = plant.get_plant_seed()
+	target.adjust_fire_stacks(max(round(seed?.potency / 20), 1))
 	INVOKE_ASYNC(target, TYPE_PROC_REF(/mob/living, IgniteMob))
 	log_combat(user, target, "set on fire", plant)
 
@@ -271,8 +271,8 @@
 	if(QDELETED(plant))
 		return
 	var/turf/epicenter = get_turf(plant)
-	var/datum/seed/seedy = GLOB.seed_types[plant]
-	var/reach = clamp(round(seedy?.potency / 20), 1, 5)
+	var/datum/seed/seed = plant.get_plant_seed()
+	var/reach = clamp(round(seed?.potency / 20), 1, 5)
 	qdel(plant)
 	explosion(epicenter, light_impact_range = 2, flame_range = reach, explosion_cause = "combustible lemon")
 
