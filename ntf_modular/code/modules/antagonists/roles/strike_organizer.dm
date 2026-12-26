@@ -2,6 +2,8 @@
 #define PLAYERS_PER_SIGNATURE 4
 #define MIN_SIGNATURES 3
 #define MAX_SIGNATURES 10
+/// How long somebody who refused or didn't answer is left alone.
+#define PETITION_ASK_AGAIN_DELAY (5 MINUTES)
 
 /datum/antagonist/colony/strike_organizer
 	name = "Strike Organizer"
@@ -48,6 +50,8 @@
 	var/used = FALSE
 	/// Minds who are looking at it right now.
 	var/list/asking = list()
+	/// Minds of the people who refused, and when they can be asked again. The same for every petition.
+	var/static/list/refused = list()
 
 /obj/item/strike_petition/Initialize(mapload)
 	. = ..()
@@ -98,6 +102,10 @@
 	if(person == user || !can_sign(person, user))
 		return TRUE
 	var/datum/mind/asked = person.mind
+	if(world.time < refused[asked])
+		balloon_alert(user, "already refused!")
+		return TRUE
+	refused[asked] = world.time + PETITION_ASK_AGAIN_DELAY // Closing the window is a no as well.
 	asking |= asked
 	user.visible_message(span_notice("[user] holds out [src] to [person]."), span_notice("You hold out [src] to [person]."))
 	var/answer = tgui_alert(person, "[user] wants you to sign a petition. With [needed] signatures it stops all purchases and exports in the region for 20 minutes.", "Strike Petition", list("Sign", "Refuse"), 30 SECONDS)
@@ -107,6 +115,7 @@
 	if(answer != "Sign")
 		user.visible_message(span_notice("[person] doesn't sign [src]."))
 		return TRUE
+	refused -= asked
 	if(loc != user || !user.Adjacent(person) || !can_sign(person, user))
 		to_chat(person, span_warning("The petition is out of reach."))
 		return TRUE
@@ -145,3 +154,4 @@
 #undef PLAYERS_PER_SIGNATURE
 #undef MIN_SIGNATURES
 #undef MAX_SIGNATURES
+#undef PETITION_ASK_AGAIN_DELAY

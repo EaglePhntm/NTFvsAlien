@@ -1,3 +1,6 @@
+/// How long somebody who refused or didn't answer is left alone.
+#define ENLIST_ASK_AGAIN_DELAY (5 MINUTES)
+
 /// What each faction hands its new soldiers, and the job they get.
 GLOBAL_LIST_INIT(enlistment_offers, list(
 	FACTION_TERRAGOV = list(
@@ -84,6 +87,8 @@ GLOBAL_LIST_INIT(enlistment_offers, list(
 	var/forms_left = 10
 	/// Whether somebody is reading one.
 	var/asking = FALSE
+	/// Minds of the people who refused, and when they can be asked again. The same for every pad of forms.
+	var/static/list/refused = list()
 
 /obj/item/enlistment_forms/examine(mob/user)
 	. = ..()
@@ -107,8 +112,12 @@ GLOBAL_LIST_INIT(enlistment_offers, list(
 /obj/item/enlistment_forms/attack(mob/living/carbon/human/person, mob/living/user)
 	if(asking || person == user || !can_enlist(person, user))
 		return TRUE
-	asking = TRUE
 	var/datum/mind/asked = person.mind
+	if(world.time < refused[asked])
+		balloon_alert(user, "already refused!")
+		return TRUE
+	refused[asked] = world.time + ENLIST_ASK_AGAIN_DELAY // Closing the window is a no as well.
+	asking = TRUE
 	user.visible_message(span_notice("[user] shows [person] a form."), span_notice("You offer [person] a contract with [faction]."), vision_distance = 3)
 	var/answer = tgui_alert(person, "[user] offers you a contract as a soldier of [faction]. If you sign, you leave your own faction and fight for them for the rest of the round.", "Enlistment", list("Sign", "Refuse"), 30 SECONDS)
 	asking = FALSE
@@ -117,6 +126,7 @@ GLOBAL_LIST_INIT(enlistment_offers, list(
 	if(answer != "Sign")
 		to_chat(user, span_warning("[person] doesn't sign."))
 		return TRUE
+	refused -= asked
 	if(loc != user || !user.Adjacent(person) || !can_enlist(person, user))
 		to_chat(person, span_warning("The form is out of reach."))
 		return TRUE
@@ -159,3 +169,5 @@ GLOBAL_LIST_INIT(enlistment_offers, list(
 		to_chat(person, span_notice("Your kit bag is at your feet."))
 	to_chat(person, "<div class='boxed_message'><b>[span_role_header("You are a [job.title] of [faction] now.")]</b><br>Put on the headset in your kit bag to hear from your new comrades. Your old faction isn't your friend any more.</div>")
 	return TRUE
+
+#undef ENLIST_ASK_AGAIN_DELAY
