@@ -347,5 +347,3 @@
 	. += "</li>"
 
 #undef MAX_PILLS_PER_RUN
-#undef DRUG_TOOL_STILL
-#undef DRUG_TOOL_BURNER

@@ -1,6 +1,3 @@
-#define DRUG_TOOL_STILL "still"
-#define DRUG_TOOL_BURNER "burner"
-
 /// One step of a cook: what goes in, which tool, what comes out. The notebook is written from these.
 /datum/drug_recipe
 	var/tool = DRUG_TOOL_BURNER
