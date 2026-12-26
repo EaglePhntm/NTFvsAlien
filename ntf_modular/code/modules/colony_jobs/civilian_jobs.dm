@@ -136,6 +136,10 @@
 	SScolony_jobs.customers += src
 	faction = FACTION_NEUTRAL
 	randomize_appearance()
+	ASYNC
+		after_spawn(other_spot)
+
+/mob/living/carbon/human/colony_customer/proc/after_spawn(turf/other_spot)
 	equipOutfit(outfit)
 	var/obj/item/card/id/card = new(src)
 	card.registered_name = real_name
