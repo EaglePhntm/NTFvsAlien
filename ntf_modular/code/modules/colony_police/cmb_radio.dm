@@ -21,7 +21,7 @@
 	name = "CMB Dispatch"
 	frequency = FREQ_CMB
 	freerange = TRUE
-	independent = TRUE
+	listening = FALSE
 
 /**
  * Puts an automatic message on the marshals' radio. Works everywhere, even without telecomms.
@@ -37,5 +37,6 @@
 	var/area/place = source ? get_area(source) : null
 	var/obj/item/radio/cmb_alert/radio = new
 	radio.name = sender
+	radio.independent = TRUE // Radios without an encryption key turn this off when they're made.
 	radio.talk_into(radio, "[message][place ? " Location: [place.name]." : ""]")
 	QDEL_IN(radio, 5 SECONDS)

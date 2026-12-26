@@ -55,6 +55,7 @@
 	health = 150
 	maxHealth = 150
 	speed = 0
+	status_flags = CANPUSH|CANSTUN|CANKNOCKDOWN
 	healable = FALSE
 	wander = FALSE
 	initial_language_holder = /datum/language_holder/k99
