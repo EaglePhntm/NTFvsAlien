@@ -25,6 +25,17 @@
 		return
 	modify_max_integrity(max_integrity + 100)
 
+/obj/structure/barricade/folding/examine(mob/user)
+	. = ..()
+	if(!linkable)
+		return
+	if(build_state != BARRICADE_FIRM)
+		return
+	if(linked)
+		. += span_notice("It's set to link with folding barricades beside it that face the same way, so they open and close together. Use a crowbar on it to unlink it.")
+	else
+		. += span_notice("Use a crowbar on it, and on the folding barricade beside it facing the same way, to link them so they open and close together.")
+
 /obj/structure/barricade/folding/add_debris_element()
 	AddElement(/datum/element/debris, DEBRIS_SPARKS, -40, 8, 1)
 

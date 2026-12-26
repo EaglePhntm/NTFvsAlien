@@ -30,6 +30,14 @@
 
 	update_action_button_icons()
 
+/obj/item/clothing/head/helmet/space/rig/on_stored()
+	if(!on)
+		return
+	on = FALSE
+	set_light(0)
+	icon_state = initial(icon_state)
+	update_action_button_icons()
+
 /obj/item/clothing/suit/space/rig
 	name = "hardsuit"
 	desc = "A special space suit for environments that might pose hazards beyond just the vacuum of space. Provides more protection than a standard space suit."
@@ -100,6 +108,17 @@
 	soft_armor = list(MELEE = 60, BULLET = 50, LASER = 30, ENERGY = 15, BOMB = 35, BIO = 100, FIRE = 15, ACID = 15)
 	allowed = list(/obj/item/flashlight,/obj/item/tank,/obj/item/suit_cooling_unit,/obj/item/weapon/gun,/obj/item/ammo_magazine,/obj/item/ammo_casing,/obj/item/weapon/baton,/obj/item/weapon/energy/sword,/obj/item/restraints/handcuffs)
 	siemens_coefficient = 0.6
+	helmet_type = /obj/item/clothing/head/helmet/space/rig/syndi
+	light_range = 5
+	actions_types = list(
+		/datum/action/item_action/toggle/suit_toggle/light,
+		/datum/action/item_action/space_helmet,
+	)
+	attachments_by_slot = list(
+		ATTACHMENT_SLOT_MODULE,
+		ATTACHMENT_SLOT_STORAGE,
+		ATTACHMENT_SLOT_BADGE,
+	)
 
 
 //Wizard Rig
