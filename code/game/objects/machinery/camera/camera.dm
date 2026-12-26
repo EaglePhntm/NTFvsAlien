@@ -99,13 +99,13 @@
 /obj/machinery/camera/examine(mob/user)
 	. = ..()
 
-	if(!(camera_flags = CAMERA_OPERATING))
+	if(!(camera_flags & CAMERA_OPERATING))
 		. += span_info("It's currently deactivated.")
 		if(!CHECK_BITFIELD(machine_stat, PANEL_OPEN) && powered())
 			. += span_notice("You'll need to open its maintenance panel with a <b>screwdriver</b> to turn it back on.")
 	if(CHECK_BITFIELD(machine_stat, PANEL_OPEN))
 		. += span_info("Its maintenance panel is currently open.")
-		if(!(camera_flags = CAMERA_OPERATING) && powered())
+		if(!(camera_flags & CAMERA_OPERATING) && powered())
 			. += span_info("It can reactivated with a <b>screwdriver</b>.")
 
 /obj/machinery/camera/setDir(newdir)
