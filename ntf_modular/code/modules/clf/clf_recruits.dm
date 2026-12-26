@@ -49,6 +49,7 @@
 
 /// Moves somebody to another faction for good: who they fight for, who their guns spare and who sees their icon.
 /proc/change_human_faction(mob/living/carbon/human/person, new_faction)
+	person.drop_disguise()
 	var/old_faction = person.faction
 	if(old_faction == new_faction)
 		return

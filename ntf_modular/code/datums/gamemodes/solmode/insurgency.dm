@@ -41,7 +41,7 @@
 	. = ..()
 	var/closed = colony_closed_time_left()
 	items += closed ? "Colony opens to outsiders in: [DisplayTimeText(closed, 1)]" : "The colony is open"
-	for(var/datum/faction_task/task AS in GLOB.faction_tasks.tasks_of(source.faction))
+	for(var/datum/faction_task/task AS in GLOB.faction_tasks.tasks_of(source.get_true_faction()))
 		items += "Task: [task.status_text()]"
 
 /// A round here isn't decided by the main factions leaving.

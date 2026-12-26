@@ -20,7 +20,7 @@
 
 /// Whether this person may not come into the colony yet. Tells whoever is trying, if given.
 /proc/is_refused_entry(mob/living/person, mob/user)
-	if(!isliving(person) || !(person.ckey || person.mind) || person.stat == DEAD || is_faction_cleared(person.faction))
+	if(!isliving(person) || !(person.ckey || person.mind) || person.stat == DEAD || is_faction_cleared(person.get_true_faction()))
 		return FALSE
 	if(user)
 		tell_not_cleared(user)

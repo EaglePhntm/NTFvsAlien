@@ -75,14 +75,14 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 	if(QDELETED(person) || !person.mind)
 		return
 	var/mob/living/carbon/human/worker = person
-	if(ishuman(worker) && worker.faction == FACTION_ICC && !is_faction_fighter(worker))
+	if(ishuman(worker) && worker.get_true_faction() == FACTION_ICC && !is_faction_fighter(worker))
 		return
 	var/list/lines = list()
-	for(var/datum/faction_task/task AS in tasks_of(person.faction))
+	for(var/datum/faction_task/task AS in tasks_of(person.get_true_faction()))
 		lines += "- [task.text]"
 	if(!length(lines))
 		return
-	var/text = "<b>What [person.faction] wants done here:</b><br>[lines.Join("<br>")]"
+	var/text = "<b>What [person.get_true_faction()] wants done here:</b><br>[lines.Join("<br>")]"
 	person.mind.store_memory(text)
 	to_chat(person, "<div class='boxed_message'>[text]<br>[span_notice("You can see how it is going in the Status tab.")]</div>")
 
@@ -133,14 +133,14 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 		return
 	progress++
 	for(var/mob/living/person in GLOB.player_list)
-		if(person.faction == faction)
+		if(person.get_true_faction() == faction)
 			to_chat(person, span_notice("<b>Task:</b> [status_text()]"))
 
 /// Everybody of a faction who is worth doing something to.
 /proc/get_faction_people(faction)
 	. = list()
 	for(var/mob/living/carbon/person AS in GLOB.alive_human_list + GLOB.alive_xeno_list)
-		if(person.faction == faction && person.mind && person.stat != DEAD && (!ishuman(person) || is_faction_fighter(person)))
+		if(person.get_true_faction() == faction && person.mind && person.stat != DEAD && (!ishuman(person) || is_faction_fighter(person)))
 			. += person
 
 // ---- Prisoners ----
@@ -162,7 +162,7 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 		if((person.mind in taken) || (!person.handcuffed && !istype(person.buckled, /obj/structure/bed/nest)))
 			continue
 		for(var/mob/living/carbon/guard in range(GUARD_DISTANCE, person))
-			if(guard.faction != faction || guard.stat != CONSCIOUS || guard.handcuffed || !guard.ckey)
+			if(guard.get_true_faction() != faction || guard.stat != CONSCIOUS || guard.handcuffed || !guard.ckey)
 				continue
 			taken += person.mind
 			add_progress()
@@ -180,10 +180,10 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 
 /datum/faction_task/kill_enemies/proc/on_death(datum/source, mob/living/carbon/human/dead)
 	SIGNAL_HANDLER
-	if(!ishuman(dead) || !dead.mind || dead.faction != enemy || !is_faction_fighter(dead))
+	if(!ishuman(dead) || !dead.mind || dead.get_true_faction() != enemy || !is_faction_fighter(dead))
 		return
 	var/mob/living/killer = dead.get_killer()
-	if(killer?.faction == faction)
+	if(killer?.get_true_faction() == faction)
 		add_progress()
 
 // ---- Somebody in charge ----
@@ -230,7 +230,7 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 	text = "Kill or capture [wanted_name], the [leader.job.title] of [enemy]."
 	short_text = "kill or capture [wanted_name]"
 	for(var/mob/living/person in GLOB.player_list)
-		if(person.faction == faction)
+		if(person.get_true_faction() == faction)
 			to_chat(person, span_notice("<b>Task:</b> [text]"))
 
 // ---- The colony's files ----

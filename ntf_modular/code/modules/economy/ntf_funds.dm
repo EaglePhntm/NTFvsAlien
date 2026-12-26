@@ -261,7 +261,7 @@
 /proc/human_wage_faction(mob/living/carbon/human/H)
 	if(!H)
 		return null
-	return H.faction || job_faction(H.job)
+	return H.get_true_faction() || job_faction(H.job)
 
 /proc/job_display_name(datum/job/J)
 	if(!J)

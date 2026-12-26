@@ -86,11 +86,11 @@ GLOBAL_LIST_EMPTY(next_withdrawal)	// faction -> world.time when it can start an
 /// TRUE, with a message, if the user's faction has withdrawn and they're trying to fly from a ship.
 /proc/withdrawal_grounds_pilot(mob/user)
 	var/turf/user_turf = get_turf(user)
-	if(!user_turf || !faction_has_withdrawn(user.faction))
+	if(!user_turf || !faction_has_withdrawn(user.get_true_faction()))
 		return FALSE
 	if(!is_mainship_level(user_turf.z) && !is_antagmainship_level(user_turf.z))
 		return FALSE
-	to_chat(user, span_warning("[user.faction] has withdrawn. Its dropships can only be flown from the ground."))
+	to_chat(user, span_warning("[user.get_true_faction()] has withdrawn. Its dropships can only be flown from the ground."))
 	return TRUE
 
 /obj/docking_port/mobile/marine_dropship
@@ -102,7 +102,7 @@ GLOBAL_LIST_EMPTY(next_withdrawal)	// faction -> world.time when it can start an
 		return FALSE
 	. = ..()
 	if(.)
-		pilot_faction = user.faction
+		pilot_faction = user.get_true_faction()
 
 /obj/machinery/computer/shuttle/marine_dropship/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(action == "automation_on" && params["automation_on"])
@@ -110,7 +110,7 @@ GLOBAL_LIST_EMPTY(next_withdrawal)	// faction -> world.time when it can start an
 			return TRUE
 		var/obj/docking_port/mobile/marine_dropship/shuttle = SSshuttle.getShuttle(shuttleId)
 		if(shuttle)
-			shuttle.pilot_faction = ui.user.faction
+			shuttle.pilot_faction = ui.user.get_true_faction()
 	return ..()
 
 /// The autopilot can't take off from a ship for a withdrawn faction either.
@@ -146,7 +146,7 @@ GLOBAL_LIST_EMPTY(next_withdrawal)	// faction -> world.time when it can start an
 	if(faction_has_withdrawn(faction))
 		return FALSE
 	for(var/mob/living/carbon/member AS in GLOB.alive_human_list + GLOB.alive_xeno_list)
-		if(!member.ckey || member.stat == DEAD || member.faction != faction)
+		if(!member.ckey || member.stat == DEAD || member.get_true_faction() != faction)
 			continue
 		if(member.handcuffed || istype(member.buckled, /obj/structure/bed/nest))
 			continue

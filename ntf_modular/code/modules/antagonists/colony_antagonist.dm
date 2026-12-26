@@ -128,16 +128,24 @@
 	if(!length(leftovers))
 		return
 	// A full bag must not leave a pile of evidence on the floor.
-	var/obj/item/storage/backpack/satchel/norm/spare_bag = new(get_turf(owner.current))
+	var/list/obj/item/storage/spare_bags = list()
 	for(var/obj/item/thing AS in leftovers)
-		if(spare_bag.storage_datum.can_be_inserted(thing, null, FALSE))
-			spare_bag.storage_datum.handle_item_insertion(thing, TRUE)
-		else
-			give_item(thing)
-	if(!length(spare_bag.contents))
-		qdel(spare_bag)
-	else if(!owner.current.equip_to_slot_if_possible(spare_bag, SLOT_BACK, TRUE, FALSE, FALSE))
-		give_item(spare_bag)
+		var/obj/item/storage/spare_bag
+		for(var/obj/item/storage/bag AS in spare_bags)
+			if(bag.storage_datum.can_be_inserted(thing, null, FALSE))
+				spare_bag = bag
+				break
+		if(!spare_bag)
+			spare_bag = new /obj/item/storage/backpack/satchel/norm(get_turf(owner.current))
+			if(!spare_bag.storage_datum.can_be_inserted(thing, null, FALSE))
+				qdel(spare_bag)
+				give_item(thing)
+				continue
+			spare_bags += spare_bag
+		spare_bag.storage_datum.handle_item_insertion(thing, TRUE)
+	for(var/obj/item/storage/spare_bag AS in spare_bags)
+		if(!owner.current.equip_to_slot_if_possible(spare_bag, SLOT_BACK, TRUE, FALSE, FALSE))
+			give_item(spare_bag)
 
 /// Hands them something: into the bag, a hand, or at their feet.
 /datum/antagonist/colony/proc/give_item(obj/item/thing)

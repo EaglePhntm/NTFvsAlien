@@ -478,7 +478,7 @@
 	if(ishuman(user))
 		. += span_notice("It reads \"[registered_name] - [assignment] - [blood_type]\"")
 
-/obj/item/card/id/disguisable/cult/cult
+/obj/item/card/id/disguisable/cult
 	name = "\improper Cult id"
 	desc = "A card used to provide ID and determine access to a large array of machinery. It has a faint mark of purple by the edge..."
 	iff_signal = CULT_IFF

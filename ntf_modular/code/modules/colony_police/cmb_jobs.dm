@@ -302,7 +302,6 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		/obj/item/stack/medical/heal_pack/gauze = 1,
 		/obj/item/tool/crowbar = 1,
 		/obj/item/tool/taperoll/police = 1,
-		/obj/item/clothing/tie/armband = 1,
 	)
 
 /datum/outfit/job/icc_security/marshal
@@ -341,6 +340,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 
 	suit_contents = list(
 		/obj/item/taperecorder = 1,
+		/obj/item/clothing/tie/armband = 1,
 		/obj/item/tool/crowbar = 1,
 	)
 

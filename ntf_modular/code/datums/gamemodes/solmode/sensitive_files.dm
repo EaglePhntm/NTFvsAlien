@@ -128,7 +128,7 @@ GLOBAL_LIST_EMPTY_TYPED(sensitive_files, /obj/item/sensitive_file)
 /obj/item/sensitive_file/equipped(mob/user, slot)
 	. = ..()
 	if(user.faction)
-		holder_faction = user.faction
+		holder_faction = user.get_true_faction()
 
 /obj/item/sensitive_file/attackby(obj/item/I, mob/user, params)
 	if(I.heat < 400)
@@ -148,7 +148,7 @@ GLOBAL_LIST_EMPTY_TYPED(sensitive_files, /obj/item/sensitive_file)
 		return FALSE
 	var/mob/living/carrier = get_carrier()
 	if(carrier)
-		return carrier.faction == faction && carrier.stat != DEAD
+		return carrier.get_true_faction() == faction && carrier.stat != DEAD
 	var/turf/here = get_turf(src)
 	return here && !is_ground_level(here.z)
 

@@ -26,7 +26,7 @@
 /proc/points_approve_request(datum/controller/subsystem/points/SS, datum/supply_order/O, mob/living/user)
 	if(!SS || !O || !user)
 		return FALSE
-	var/faction = user.faction
+	var/faction = user.get_buying_faction()
 	if(!faction || (faction in GLOB.noncanon_factions))
 		return FALSE
 
@@ -40,6 +40,8 @@
 	if(O.faction == FACTION_SOM)
 		supply_shuttle = SSshuttle.getShuttle(SHUTTLE_SOM_SUPPLY)
 	if(O.faction == FACTION_CULT)
+		supply_shuttle = SSshuttle.getShuttle("supplycult")
+	if(O.faction == FACTION_CLF)
 		supply_shuttle = SSshuttle.getShuttle("supplyclf")
 	if(O.faction == FACTION_VSD)
 		supply_shuttle = SSshuttle.getShuttle("supplykz")
@@ -77,7 +79,7 @@
 /proc/points_buy_cart(datum/controller/subsystem/points/SS, mob/living/user)
 	if(!SS || !user)
 		return FALSE
-	var/faction = user.faction
+	var/faction = user.get_buying_faction()
 	if(!faction || (faction in GLOB.noncanon_factions))
 		return FALSE
 
@@ -100,7 +102,7 @@
 	var/list/datum/supply_order/orders = SS.process_cart(user, shopping_cart)
 	for(var/i in 1 to length(orders))
 		orders[i].authorised_by = user.real_name
-		LAZYADDASSOCSIMPLE(SS.shoppinglist[user.faction], "[orders[i].id]", orders[i])
+		LAZYADDASSOCSIMPLE(SS.shoppinglist[faction], "[orders[i].id]", orders[i])
 
 	if(!personal_mode)
 		charge_supply_budget(faction, cost, "ASRS purchase by [user.real_name]", "ASRS")

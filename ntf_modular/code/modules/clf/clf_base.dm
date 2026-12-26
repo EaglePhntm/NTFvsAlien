@@ -87,13 +87,14 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 
 /datum/clf_cell/proc/count_enemies()
 	for(var/mob/living/carbon/human/person AS in GLOB.alive_human_list)
-		if(!person.ckey || !is_faction_fighter(person) || person.faction == FACTION_CLF || !(person.faction in SSticker.mode?.human_factions))
+		var/true_faction = person.get_true_faction()
+		if(!person.ckey || !is_faction_fighter(person) || true_faction == FACTION_CLF || !(true_faction in SSticker.mode?.human_factions))
 			continue
-		LAZYINITLIST(enemies[person.faction])
-		var/datum/clf_enemy/enemy = enemies[person.faction][person.ckey]
+		LAZYINITLIST(enemies[true_faction])
+		var/datum/clf_enemy/enemy = enemies[true_faction][person.ckey]
 		if(!enemy)
 			enemy = new
-			enemies[person.faction][person.ckey] = enemy
+			enemies[true_faction][person.ckey] = enemy
 		enemy.body = WEAKREF(person)
 		enemy.dead = FALSE
 	for(var/faction in enemies)
@@ -113,7 +114,7 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 		if(!enemy.dead && (!person || (!person.client && person.afk_status == MOB_DISCONNECTED)))
 			continue // They left the round.
 		total++
-		if(enemy.dead || person.stat == DEAD || person.faction != faction || HAS_TRAIT(person, TRAIT_CLF) || is_captive(person))
+		if(enemy.dead || person.stat == DEAD || person.get_true_faction() != faction || HAS_TRAIT(person, TRAIT_CLF) || is_captive(person))
 			out++
 	return list(out, total)
 

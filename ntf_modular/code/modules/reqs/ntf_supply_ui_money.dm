@@ -18,7 +18,7 @@
 
 	var/mob/living/carbon/human/H = tgui_ui.user
 	var/faction = source.faction
-	if(!H || H.faction != faction)
+	if(!H || H.get_buying_faction() != faction)
 		to_chat(tgui_ui.user, span_warning("You cannot access another faction's requisitions funds."))
 		return TRUE
 

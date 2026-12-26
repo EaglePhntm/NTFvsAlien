@@ -119,12 +119,14 @@ SUBSYSTEM_DEF(points)
 	for(var/i in O.pack)
 		var/datum/supply_packs/SP = i
 		cost += supply_pack_cost(SP)
-	if(cost > supply_points[user.faction])
+	if(cost > supply_points[user.get_buying_faction()])
 		return
 	var/obj/docking_port/mobile/supply_shuttle = SSshuttle.getShuttle(SHUTTLE_SUPPLY)
 	if(O.faction == FACTION_SOM)
 		supply_shuttle = SSshuttle.getShuttle(SHUTTLE_SOM_SUPPLY)
 	if(O.faction == FACTION_CULT)
+		supply_shuttle = SSshuttle.getShuttle("supplycult")
+	if(O.faction == FACTION_CLF)
 		supply_shuttle = SSshuttle.getShuttle("supplyclf")
 	if(O.faction == FACTION_VSD)
 		supply_shuttle = SSshuttle.getShuttle("supplykz")
@@ -140,7 +142,7 @@ SUBSYSTEM_DEF(points)
 	deniedrequests -= "[O.id]"
 	approvedrequests["[O.id]"] = O
 	O.authorised_by = user.real_name
-	supply_points[user.faction] -= cost
+	supply_points[user.get_buying_faction()] -= cost
 	LAZYADDASSOCSIMPLE(shoppinglist[O.faction], "[O.id]", O)
 	if(GLOB.directory[O.orderer])
 		to_chat(GLOB.directory[O.orderer], span_notice("Your request [O.id] has been approved!"))
@@ -171,7 +173,7 @@ SUBSYSTEM_DEF(points)
 	O.orderer_ckey = user.ckey
 	O.orderer = user.real_name
 	O.pack = list()
-	O.faction = user.faction
+	O.faction = user.get_buying_faction()
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		O.orderer_rank = H.get_assignment()
@@ -208,13 +210,13 @@ SUBSYSTEM_DEF(points)
 	for(var/i in shopping_cart)
 		var/datum/supply_packs/SP = supply_packs[i]
 		cost += supply_pack_cost(SP) * shopping_cart[i]
-	if(cost > supply_points[user.faction])
+	if(cost > supply_points[user.get_buying_faction()])
 		return
 	var/list/datum/supply_order/orders = process_cart(user, shopping_cart)
 	for(var/i in 1 to length(orders))
 		orders[i].authorised_by = user.real_name
-		LAZYADDASSOCSIMPLE(shoppinglist[user.faction], "[orders[i].id]", orders[i])
-	supply_points[user.faction] -= cost
+		LAZYADDASSOCSIMPLE(shoppinglist[user.get_buying_faction()], "[orders[i].id]", orders[i])
+	supply_points[user.get_buying_faction()] -= cost
 	shopping_cart.Cut()
 
 /datum/controller/subsystem/points/proc/submit_request(mob/living/user, reason)

@@ -232,6 +232,7 @@
 #include "code\modules\clf\clf_jobs.dm"
 #include "code\modules\clf\clf_outfits.dm"
 #include "code\modules\clf\clf_recruits.dm"
+#include "code\modules\clf\disguise.dm"
 #include "code\modules\client\client_defines.dm"
 #include "code\modules\client\client_procs.dm"
 #include "code\modules\client\preferences.dm"

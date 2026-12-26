@@ -42,7 +42,7 @@ GLOBAL_LIST_INIT(enlistment_offers, list(
 /datum/antagonist/colony/recruiter/proc/possible_employers(mob/living/carbon/human/candidate)
 	. = list()
 	for(var/faction in GLOB.enlistment_offers)
-		if(faction != candidate.faction && (faction in SSticker.mode?.human_factions))
+		if(faction != candidate.get_true_faction() && (faction in SSticker.mode?.human_factions))
 			. += faction
 
 /datum/antagonist/colony/recruiter/on_gain()
@@ -99,7 +99,7 @@ GLOBAL_LIST_INIT(enlistment_offers, list(
 		balloon_alert(user, "can't sign!")
 	else if(!user.mind?.has_antag_datum(/datum/antagonist/colony/recruiter))
 		balloon_alert(user, "you can't hire anybody!")
-	else if(person.faction == faction)
+	else if(person.get_true_faction() == faction)
 		balloon_alert(user, "already fights for them!")
 	else if(issynth(person) || istype(person.job, /datum/job/clf))
 		balloon_alert(user, "not wanted as a soldier!")
