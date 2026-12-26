@@ -219,8 +219,6 @@
 #include "code\modules\geo_survey\supply_packs.dm"
 #include "code\modules\geo_survey\survey_computer.dm"
 #include "code\modules\geo_survey\survey_locator.dm"
-#include "code\modules\geo_survey\tests\geo_survey_playthrough.dm"
-#include "code\modules\geo_survey\tests\geo_survey_tests.dm"
 #include "code\modules\geo_survey\vendor_locators.dm"
 #include "code\modules\language\language_holder.dm"
 #include "code\modules\language\telepathy.dm"
