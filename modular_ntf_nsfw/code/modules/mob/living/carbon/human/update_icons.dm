@@ -1,5 +1,9 @@
 GLOBAL_LIST_EMPTY(human_genitals_cache)
 
+/mob/living/carbon/human
+	/// While true, a bulk clothing/accessory update will refresh the genital overlay once itself.
+	var/ntf_suppress_genital_refresh = FALSE
+
 #define GENITAL_REAR_NORTH_LAYER -(BODYPARTS_LAYER - 1.5)
 #define GENITAL_LAYER_BIAS 1
 
@@ -408,6 +412,21 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 		update_genitals()
 		update_body_marking_emissives()
 
+/mob/living/carbon/human/update_inv_underwear()
+	. = ..()
+	if(!ntf_suppress_genital_refresh)
+		update_genitals(FALSE)
+
+/mob/living/carbon/human/update_inv_undershirt()
+	. = ..()
+	if(!ntf_suppress_genital_refresh)
+		update_genitals(FALSE)
+
+/mob/living/carbon/human/update_inv_bra()
+	. = ..()
+	if(!ntf_suppress_genital_refresh)
+		update_genitals(FALSE)
+
 /mob/living/carbon/human/update_inv_gloves(update_dependent_overlays = TRUE)
 	. = ..()
 	if(update_dependent_overlays)
@@ -427,7 +446,9 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	update_body_marking_emissives()
 
 /mob/living/carbon/human/update_body(update_icons, force_cache_update)
+	ntf_suppress_genital_refresh = TRUE
 	. = ..()
+	ntf_suppress_genital_refresh = FALSE
 	update_genitals()
 	update_body_marking_emissives()
 
