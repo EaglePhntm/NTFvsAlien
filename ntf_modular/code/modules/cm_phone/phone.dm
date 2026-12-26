@@ -748,3 +748,12 @@ GLOBAL_LIST_EMPTY_TYPED(transmitters, /obj/structure/transmitter)
 /obj/structure/transmitter/cm_net/desk
 	name = "wired telephone"
 	icon_state = "desk_phone"
+
+/obj/structure/transmitter/clf_net
+	color = COLOR_GREEN
+	networks_receive = list(FACTION_CLF)
+	networks_transmit = list(FACTION_CLF)
+
+/obj/structure/transmitter/clf_net/desk
+	name = "wired telephone"
+	icon_state = "desk_phone"

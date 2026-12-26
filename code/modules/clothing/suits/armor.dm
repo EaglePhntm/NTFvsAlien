@@ -77,6 +77,7 @@
 	armor_protection_flags = CHEST|GROIN
 	soft_armor = list(MELEE = 30, BULLET = 55, LASER = 0, ENERGY = 0, BOMB = 30, BIO = 0, FIRE = 0, ACID = 15)
 	hard_armor = list(MELEE = 0, BULLET = 20, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 0, FIRE = 0, ACID = 5)
+	slowdown = SLOWDOWN_ARMOR_VERY_LIGHT
 	siemens_coefficient = 0.7
 	permeability_coefficient = 0.9
 	equip_delay_self = 20

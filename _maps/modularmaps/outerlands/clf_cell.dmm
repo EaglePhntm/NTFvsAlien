@@ -3,7 +3,7 @@
 /obj/structure/prop/mainship/railing{
 	dir = 4
 	},
-/obj/machinery/vending/black_market/clf_market,
+/obj/machinery/computer/supplycomp/clf,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/requisition)
 "ah" = (
@@ -12,6 +12,15 @@
 /obj/item/stack/sheet/metal/large_stack,
 /obj/item/stack/sheet/plasteel/large_stack,
 /obj/item/stack/sheet/metal/large_stack,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
+"aj" = (
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
 "aw" = (
@@ -41,8 +50,12 @@
 	},
 /area/antag_ship/clf_base/techroom)
 "aE" = (
+/obj/machinery/microwave{
+	pixel_x = -4;
+	pixel_y = 10
+	},
 /obj/structure/table/reinforced/flipped,
-/obj/machinery/microwave,
+/obj/item/tool/kitchen/knife/butcher,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
 "aG" = (
@@ -140,6 +153,7 @@
 /obj/machinery/power/apc{
 	dir = 8
 	},
+/obj/machinery/griddle,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
 "cQ" = (
@@ -263,6 +277,12 @@
 "fC" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/prison)
+"fI" = (
+/obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
+/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
+/obj/structure/rack,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "fL" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner,
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner{
@@ -581,6 +601,10 @@
 /obj/machinery/light/small,
 /turf/open/floor/grayscale/edge,
 /area/antag_ship/clf_base/bathroom)
+"mk" = (
+/obj/machinery/vending/black_market/clf_market,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/requisition)
 "mo" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/twoside/regular{
@@ -622,6 +646,11 @@
 "mJ" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
 /area/antag_ship/clf_base/hallways/inside)
+"mO" = (
+/obj/structure/rack,
+/obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "nc" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/dirt,
@@ -714,6 +743,12 @@
 "ob" = (
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
+"oc" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "od" = (
 /obj/structure/rack,
 /obj/item/storage/belt/utility/full,
@@ -904,6 +939,7 @@
 /obj/effect/turf_decal/trimline/dark_blue/line,
 /obj/machinery/light/small,
 /obj/structure/cable,
+/obj/structure/kitchenspike,
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 6
 	},
@@ -943,6 +979,12 @@
 	dir = 1
 	},
 /area/antag_ship/clf_base/hallways/inside)
+"to" = (
+/obj/item/weapon/gun/sentry/big_sentry/premade{
+	faction = "Colonial Liberation Front"
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/clf_base/hallways/inside)
 "tt" = (
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket/raw,
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket/raw,
@@ -956,7 +998,7 @@
 /obj/item/reagent_containers/food/snacks/meat/monkey,
 /obj/item/reagent_containers/food/snacks/meat/monkey,
 /obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/structure/closet/secure_closet/freezer,
+/obj/structure/closet/secure_closet/freezer/kitchen,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
 "tu" = (
@@ -966,11 +1008,9 @@
 /turf/closed/wall/brick,
 /area/antag_ship/clf_base/requisition)
 "ty" = (
-/obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/structure/rack,
-/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/obj/docking_port/stationary/supplyclf,
+/turf/open/floor/mainship/empty,
+/area/antag_ship/clf_base/requisition)
 "tG" = (
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/mainship/mono,
@@ -986,10 +1026,7 @@
 /obj/machinery/light/small{
 	dir = 1
 	},
-/obj/structure/table/reinforced/flipped,
-/obj/structure/closet/crate/freezer/rations{
-	pixel_y = 7
-	},
+/obj/machinery/oven/range,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
 "tO" = (
@@ -1025,6 +1062,10 @@
 "un" = (
 /turf/template_noop,
 /area/template_noop)
+"uC" = (
+/obj/structure/table/reinforced/flipped,
+/turf/open/floor/plating/ground/desertdam/asphalt,
+/area/antag_ship/clf_base/kitchen)
 "uM" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
@@ -1200,6 +1241,15 @@
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/reedroom)
+"xK" = (
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "xP" = (
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
@@ -1263,6 +1313,13 @@
 /obj/item/storage/belt/shotgun/icc,
 /obj/item/ammo_magazine/shotgun/beanbag,
 /obj/item/ammo_magazine/shotgun/beanbag,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
 "zy" = (
@@ -1570,6 +1627,15 @@
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/lounge)
+"Fg" = (
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "Fh" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
 /area/antag_ship/clf_base/sleeproom)
@@ -1633,6 +1699,12 @@
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
+"FR" = (
+/obj/item/weapon/gun/sentry/big_sentry/premade{
+	faction = "Colonial Liberation Front"
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/clf_base/hallways/outside)
 "FU" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/threeside{
@@ -1773,6 +1845,12 @@
 "Iv" = (
 /turf/closed/wall,
 /area/antag_ship/clf_base/techroom)
+"ID" = (
+/obj/effect/turf_decal/trimline/dark_blue/line,
+/obj/structure/cable,
+/obj/machinery/monkey_recycler,
+/turf/open/floor/plating/ground/desertdam/asphalt/edge,
+/area/antag_ship/clf_base/hallways/inside)
 "IF" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge{
 	dir = 10
@@ -2041,7 +2119,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/clf_base/techroom)
 "OF" = (
-/obj/item/storage/backpack,
+/obj/structure/rack,
+/obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
+/obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
 "OI" = (
@@ -2052,11 +2132,8 @@
 	},
 /area/antag_ship/clf_base/techroom)
 "OP" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/turf/open/floor/mainship/empty,
+/area/antag_ship/clf_base/requisition)
 "OQ" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass,
 /turf/open/floor/mainship/mono,
@@ -2117,6 +2194,9 @@
 /obj/item/reagent_containers/food/snacks/sandwiches/toastedsandwich,
 /obj/item/reagent_containers/food/snacks/sausage,
 /obj/item/reagent_containers/food/snacks/sausage,
+/obj/machinery/reagentgrinder{
+	pixel_y = 15
+	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
 "Qe" = (
@@ -2152,6 +2232,12 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/bathroom)
+"QO" = (
+/obj/vehicle/ridden/motorbike{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/dirt,
+/area/antag_ship/clf_base/hallways/outside)
 "QP" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -2264,13 +2350,11 @@
 /turf/open/floor/grayscale/edge,
 /area/antag_ship/clf_base/bathroom)
 "TT" = (
-/obj/structure/table/reinforced/flipped{
-	dir = 8
-	},
 /obj/structure/reagent_dispensers/watertank{
 	pixel_y = 23;
 	pixel_x = 2
 	},
+/obj/machinery/deepfryer,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
 "Uf" = (
@@ -2328,6 +2412,11 @@
 /obj/structure/ladder,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/hallways/inside)
+"VC" = (
+/obj/structure/rack,
+/obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "VW" = (
 /obj/machinery/vending/engivend,
 /turf/open/floor/plating/asteroidfloor,
@@ -2486,8 +2575,8 @@
 /turf/open/floor/purptwo,
 /area/antag_ship/clf_base/reedroom)
 "Yy" = (
-/obj/machinery/griddle,
 /obj/structure/cable,
+/obj/machinery/vending/dinnerware,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
 "Yz" = (
@@ -2501,7 +2590,7 @@
 /obj/item/fulton_extraction_pack,
 /obj/item/fulton_extraction_pack,
 /obj/structure/rack,
-/turf/open/shuttle/dropship/three,
+/turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/requisition)
 "YD" = (
 /obj/structure/cable,
@@ -2535,11 +2624,13 @@
 /turf/open/floor/redone,
 /area/antag_ship/clf_base/reedroom)
 "Zb" = (
+/obj/structure/rack,
+/obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
 /obj/machinery/light/small{
-	dir = 2
+	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "Zc" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/purptwo,
@@ -2589,6 +2680,12 @@
 /obj/item/storage/box/monkeycubes,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/lounge)
+"ZY" = (
+/obj/structure/table/reinforced/flipped,
+/obj/item/storage/box/cooking_kit,
+/obj/item/reagent_containers/food/snacks/monkeycube/wrapped,
+/turf/open/floor/plating/ground/desertdam/asphalt,
+/area/antag_ship/clf_base/kitchen)
 
 (1,1,1) = {"
 un
@@ -2713,7 +2810,7 @@ QB
 QB
 QB
 QB
-QB
+to
 st
 un
 un
@@ -2876,9 +2973,9 @@ Es
 Es
 Es
 Es
-Es
-Es
-Es
+tv
+tv
+tv
 Es
 Es
 Es
@@ -2920,7 +3017,7 @@ tv
 tv
 tv
 tv
-tv
+mk
 tv
 tv
 Es
@@ -3007,7 +3104,7 @@ Cs
 Cs
 Cs
 Er
-MH
+OP
 tv
 Es
 Es
@@ -3029,7 +3126,7 @@ un
 un
 st
 QB
-Zb
+Ip
 st
 un
 un
@@ -3050,7 +3147,7 @@ Cs
 Cs
 Cs
 Er
-vZ
+ty
 tv
 Es
 Es
@@ -3093,7 +3190,7 @@ Cs
 Cs
 Cs
 Er
-MH
+OP
 tv
 Es
 Es
@@ -3133,7 +3230,7 @@ hE
 MH
 vF
 MH
-MH
+vZ
 vF
 MH
 Yz
@@ -3182,7 +3279,7 @@ MH
 Eh
 tv
 Es
-Dk
+QO
 Dk
 Dk
 Dk
@@ -3225,10 +3322,10 @@ IF
 KL
 tv
 Es
+QO
 Dk
 Dk
-Dk
-Dk
+FR
 Dk
 Os
 zE
@@ -3268,7 +3365,7 @@ IF
 Es
 Es
 Es
-Dk
+QO
 Dk
 Dk
 Dk
@@ -3479,9 +3576,9 @@ ZF
 ZF
 YD
 qO
-ZF
-ZF
-QB
+Jt
+Jt
+Jt
 Dk
 Dk
 Dk
@@ -3523,9 +3620,9 @@ ZF
 qX
 pI
 qO
-Vc
-Dk
-Dk
+oc
+OF
+Jt
 Dk
 Dk
 Dk
@@ -3559,16 +3656,16 @@ dA
 fW
 ZF
 JS
-st
+JS
 rI
 ZF
 ZF
 xd
 pI
 qO
+Us
+OF
 Jt
-Jt
-Dk
 Dk
 Dk
 Dk
@@ -3602,15 +3699,15 @@ dA
 TN
 ZF
 JS
-st
+JS
 QB
 ZF
 ZF
 qX
 FH
 qO
-ty
-Jt
+Us
+fI
 Jt
 Dk
 Dk
@@ -3652,7 +3749,7 @@ ZF
 lg
 pI
 qO
-OF
+Us
 CR
 Jt
 Jt
@@ -3682,8 +3779,8 @@ bI
 bI
 HN
 Ig
-ob
-jt
+ZY
+uC
 dA
 zM
 ZF
@@ -3695,9 +3792,9 @@ ZF
 qX
 pI
 qO
-OP
 Us
-Us
+xK
+Zb
 Jt
 Dk
 Dk
@@ -3739,8 +3836,8 @@ vH
 nr
 he
 Us
-Us
-Us
+aj
+mO
 Jt
 Dk
 Dk
@@ -3782,8 +3879,8 @@ lg
 qX
 rx
 uM
-Us
-Us
+Fg
+VC
 Jt
 Dk
 Dk
@@ -3812,7 +3909,7 @@ bI
 HN
 PV
 ob
-ob
+jt
 dA
 fW
 ZF
@@ -3857,7 +3954,7 @@ TT
 cD
 Yy
 UQ
-zM
+ID
 ZF
 JS
 QB

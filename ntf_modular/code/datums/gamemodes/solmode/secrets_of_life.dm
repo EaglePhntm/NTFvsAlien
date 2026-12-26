@@ -44,7 +44,7 @@
 		/datum/job/survivor/scientist = 2,
 		/datum/job/survivor/doctor = 6,
 		/datum/job/survivor/liaison = 1,
-		/datum/job/survivor/security = 6,
+		/datum/job/survivor/security = 3,
 		/datum/job/survivor/civilian = -1,
 		/datum/job/survivor/chef = 1,
 		/datum/job/survivor/botanist = 1,
@@ -52,7 +52,6 @@
 		/datum/job/survivor/chaplain = 1,
 		/datum/job/survivor/miner = 2,
 		/datum/job/survivor/salesman = 1,
-		/datum/job/survivor/marshal = 1,
 		/datum/job/survivor/non_deployed_operative = 2,
 		/datum/job/survivor/prisoner = 2,
 		/datum/job/survivor/maid = 3,
@@ -122,7 +121,7 @@
 		/datum/job/icc/department_head = 4,
 		/datum/job/icc/security/marshal = 1,
 		/datum/job/icc/security/investigator = 2,
-		/datum/job/icc/security/deputy = 4,
+		/datum/job/icc/security/deputy = 6,
 	)
 	enable_fun_tads = TRUE
 	xenorespawn_time = 2 MINUTES
@@ -283,6 +282,8 @@
 
 	for(var/obj/effect/landmark/spawn_marker/civilian/civneu in GLOB.spawn_civneutral)
 		civneu.trigger_now()
+	for(var/obj/effect/landmark/spawn_marker/euseparatists/unionhostile in GLOB.spawn_eusmilitia)
+		unionhostile.trigger_now()
 
 //NTF addition start
 	if(randomize_miners)

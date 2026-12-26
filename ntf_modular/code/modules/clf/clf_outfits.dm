@@ -2,24 +2,22 @@
 	name = "CLF Fighter"
 	jobtype = /datum/job/clf/standard
 
-	id = /obj/item/card/id
+	id = /obj/item/card/id/disguisable/clf
 	ears = /obj/item/radio/headset/survivor/clf
 	w_uniform = /obj/item/clothing/under/colonist
 	shoes = /obj/item/clothing/shoes/marine/clf
-	back = /obj/item/storage/backpack
+	back = /obj/item/storage/backpack/satchel
 	l_pocket = /obj/item/flashlight
 	/// Work clothes to pick from, so a cell doesn't dress alike.
 	var/list/uniforms = list(
 		/obj/item/clothing/under/colonist,
 		/obj/item/clothing/under/color/grey,
 		/obj/item/clothing/under/color/black,
-		/obj/item/clothing/under/rank/miner,
-		/obj/item/clothing/under/rank/cargotech,
-		/obj/item/clothing/under/rank/hydroponics,
 	)
 	backpack_contents = list(
 		/obj/item/clf_map = 1,
-		/obj/item/clothing/mask/bandanna/black = 1,
+		/obj/item/clothing/mask/bandanna/green = 1,
+		/obj/item/clothing/tie/armband/hydro = 1,
 		/obj/item/stack/medical/heal_pack/gauze = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
 	)
@@ -54,7 +52,7 @@
 
 /datum/outfit/job/clf/fighter/hunting_rifle/New()
 	. = ..()
-	backpack_contents[/obj/item/ammo_magazine/rifle/bolt] = 2
+	backpack_contents[/obj/item/ammo_magazine/rifle/boltclip] = 4
 
 /datum/outfit/job/clf/fighter/revolver
 	belt = /obj/item/weapon/gun/revolver/small
@@ -90,7 +88,7 @@
 	backpack_contents[/obj/item/ammo_magazine/pistol/holdout] = 2
 
 /datum/outfit/job/clf/tech
-	name = "CLF Bombmaker"
+	name = "CLF Technician"
 	jobtype = /datum/job/clf/tech
 	belt = /obj/item/storage/belt/utility/full
 	wear_suit = /obj/item/clothing/suit/storage/hazardvest
@@ -106,11 +104,15 @@
 /datum/outfit/job/clf/leader
 	name = "CLF Cell Leader"
 	jobtype = /datum/job/clf/leader
-	belt = /obj/item/weapon/gun/smg/skorpion
+	belt = /obj/item/weapon/gun/smg/icc_pdw
 	wear_suit = /obj/item/clothing/suit/storage/bomber
 
 /datum/outfit/job/clf/leader/New()
 	. = ..()
-	backpack_contents[/obj/item/ammo_magazine/smg/skorpion] = 3
+	backpack_contents[/obj/item/ammo_magazine/smg/icc_pdw] = 3
 	backpack_contents[/obj/item/binoculars] = 1
 	backpack_contents[/obj/item/encryptionkey/clf] = 2
+
+/obj/item/clothing/tie/armband/hydro/insfor
+	name = "INSFOR armband"
+	desc = "An armband, worn by CLF militants to show who is with them. They are literally hydroponics armbands in appearance..."

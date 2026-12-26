@@ -102,15 +102,15 @@
 //VSD Hardsuits
 /obj/item/armor_module/armor/legs/marine/vsd_hardsuit
 	name = "\improper Kurogane Super-Heavy MT/41 'Phobos' leg plates"
-	desc = "Designed for use with the CrashCore MT/P Exoskeleton. It provides protection and encumbrance  when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. All leg plates have the same armor and slowdown, meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Phobos' armor piece."
+	desc = "Designed for use with the Kurogane MT/P Exoskeleton. It provides protection and encumbrance  when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. All leg plates have the same armor and slowdown, meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Phobos' armor piece."
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit
 
 /obj/item/armor_module/armor/legs/marine/vsd_hardsuit/clementia
 	name = "\improper Kurogane Super-Heavy MT/41 'Clementia' leg plates"
-	desc = "Designed for use with the CrashCore MT/P Exoskeleton. It provides protection and encumbrance  when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. All leg plates have the same armor and slowdown, meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Clementia' armor piece."
+	desc = "Designed for use with the Kurogane MT/P Exoskeleton. It provides protection and encumbrance  when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. All leg plates have the same armor and slowdown, meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Clementia' armor piece."
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/alt
 
 /obj/item/armor_module/armor/legs/marine/vsd_hardsuit/hephaestus
 	name = "\improper Kurogane Super-Heavy MT/41 'Hephaestus' leg plates"
-	desc = "Designed for use with the CrashCore MT/P Exoskeleton. It provides protection and encumbrance when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. All leg plates have the same armor and slowdown, meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Hephaestus' armor piece."
+	desc = "Designed for use with the Kurogane MT/P Exoskeleton. It provides protection and encumbrance when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. All leg plates have the same armor and slowdown, meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Hephaestus' armor piece."
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/alt_two

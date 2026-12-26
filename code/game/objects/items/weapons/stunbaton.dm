@@ -288,4 +288,6 @@
 	. += span_notice("It has [charges] charges left.")
 
 /obj/item/weapon/baton/nolock
+	name = "hacked stunbaton"
+	desc = "A stun baton for incapacitating people with. It's a high tech tool with biometric lock, commonly used by Phantom City Judges to subdue people worthy of living even after defying a judge. More effective when used without harm intent. This one has the ID lock hacked in."
 	has_user_lock = FALSE

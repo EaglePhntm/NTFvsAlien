@@ -964,6 +964,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/vending/nanoammo, (-26))
 		/obj/item/ashtray/glass = -1,
 		/obj/item/frame/camera = -1,
 		/obj/item/reagent_containers/glass/bucket = -1,
+		/obj/item/synth_reset_key = 1,
 	)
 
 /obj/machinery/vending/engivend/nopower

@@ -805,15 +805,6 @@
 	},
 /turf/open/floor/plating,
 /area/mainship/hallways/hangar)
-"aJk" = (
-/obj/structure/closet/crate/freezer/rations,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/freezer,
-/area/mainship/groundhq/ntf/living/captain_mess{
-	name = "Kitchen"
-	})
 "aJp" = (
 /obj/structure/largecrate,
 /turf/open/floor/mainship/cargo,
@@ -1011,6 +1002,11 @@
 /obj/machinery/camera/autoname,
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/port_atmos)
+"aPU" = (
+/obj/structure/table/reinforced,
+/obj/machinery/reagentgrinder,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "aRf" = (
 /obj/structure/transport/linear/public{
 	icon = 'icons/turf/elevator.dmi';
@@ -1253,6 +1249,7 @@
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
+/obj/machinery/chem_master/condimaster,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -1654,6 +1651,10 @@
 /obj/structure/closet/secure_closet/staff_officer,
 /turf/open/floor/urban/wood,
 /area/mainship/living/officer_study)
+"bwh" = (
+/obj/machinery/oven/range,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "bwF" = (
 /obj/machinery/door/firedoor/multi_tile{
 	dir = 1
@@ -2098,6 +2099,10 @@
 	},
 /turf/open/floor/mainship/cargo,
 /area/mainship/hallways/hangar)
+"bRE" = (
+/obj/structure/closet/secure_closet/freezer/kitchen,
+/turf/open/floor/freezer,
+/area/mainship/hull/upper_hull)
 "bSt" = (
 /obj/machinery/light{
 	dir = 8
@@ -2806,6 +2811,7 @@
 /obj/machinery/light/small{
 	dir = 4
 	},
+/obj/machinery/monkey_recycler,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -2838,10 +2844,9 @@
 	},
 /area/mainship/hull/upper_hull)
 "cwe" = (
-/obj/machinery/light{
-	dir = 8
+/obj/machinery/camera/autoname/mainship{
+	dir = 4
 	},
-/obj/machinery/processor,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "cwf" = (
@@ -2962,6 +2967,12 @@
 "cAI" = (
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/workerprep)
+"cBa" = (
+/obj/structure/table/reinforced,
+/obj/machinery/coffeemaker/impressa,
+/obj/item/storage/box/coffeepack/robusta,
+/turf/open/floor/prison/kitchen,
+/area/mainship/groundhq/ntf/living/grunt_rnr)
 "cBj" = (
 /obj/structure/closet/secure_closet/medical3,
 /obj/machinery/light/mainship{
@@ -3382,10 +3393,8 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "cRd" = (
-/obj/structure/table/reinforced,
-/obj/item/tool/kitchen/knife/butcher,
-/obj/machinery/reagentgrinder,
-/turf/open/floor/prison/kitchen,
+/obj/machinery/oven/range,
+/turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
 	})
@@ -3618,6 +3627,10 @@
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/squads/req)
+"dbs" = (
+/obj/machinery/biogenerator,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "dbG" = (
 /obj/structure/flora/pottedplant/twentytwo,
 /obj/machinery/camera/autoname/mainship{
@@ -3987,25 +4000,19 @@
 /turf/closed/wall/mainship/outer,
 /area/mainship/hull/upper_hull)
 "dwc" = (
-/obj/machinery/light/small{
-	dir = 1
+/obj/item/reagent_containers/food/drinks/shaker{
+	pixel_x = 9;
+	pixel_y = 18
 	},
-/obj/structure/sink,
-/obj/item/reagent_containers/glass/beaker/large,
-/obj/item/reagent_containers/glass/beaker/large,
-/obj/item/reagent_containers/glass/beaker/large,
+/obj/structure/table/reinforced/fabric,
+/obj/machinery/coffeemaker/impressa,
+/obj/item/storage/box/coffeepack/robusta,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "dxx" = (
 /obj/structure/largecrate/random/barrel/white,
 /turf/open/floor/mainship/cargo,
 /area/mainship/nine_tailed_fox/cargo)
-"dxV" = (
-/obj/machinery/camera/autoname/mainship{
-	dir = 4
-	},
-/turf/open/floor/wood,
-/area/mainship/groundhq/cult/living/cafeteria)
 "dyj" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -4722,7 +4729,10 @@
 	name = "Ship Floor 3 Hallways"
 	})
 "edo" = (
-/obj/machinery/griddle,
+/obj/machinery/chem_dispenser/beer{
+	dir = 4
+	},
+/obj/structure/table/reinforced,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "edp" = (
@@ -6284,11 +6294,9 @@
 /area/mainship/nine_tailed_fox/cargo)
 "fuv" = (
 /obj/structure/table/reinforced/fabric,
-/obj/item/tool/kitchen/knife/butcher,
-/obj/item/reagent_containers/food/condiment/enzyme,
-/obj/item/reagent_containers/food/condiment/saltshaker,
-/obj/item/reagent_containers/food/condiment/saltshaker,
-/obj/item/eftpos,
+/obj/machinery/chem_dispenser/soda{
+	dir = 8
+	},
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "fvh" = (
@@ -6472,10 +6480,7 @@
 /area/mainship/hallways/hangar/droppod)
 "fAP" = (
 /obj/structure/table/reinforced,
-/obj/item/tool/kitchen/utensil/knife,
-/obj/item/reagent_containers/food/condiment/sugar,
 /obj/item/reagent_containers/glass/rag,
-/obj/item/book/manual/chef_recipes,
 /obj/structure/transmitter/desk{
 	pixel_x = 10;
 	phone_category = "Service";
@@ -6484,6 +6489,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
+/obj/item/storage/box/cooking_kit,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -6716,8 +6722,8 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
 "fIP" = (
-/obj/machinery/smartfridge,
-/turf/closed/wall/mainship,
+/obj/structure/closet/secure_closet/freezer/kitchen,
+/turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "fJb" = (
 /obj/item/weapon/gun/sentry/mini,
@@ -9081,6 +9087,10 @@
 /area/mainship/hallways/bow_hallway{
 	name = "Ship Floor 1 Hallways"
 	})
+"hAB" = (
+/obj/machinery/stove,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "hAQ" = (
 /obj/structure/transmitter{
 	pixel_y = 24;
@@ -9313,24 +9323,9 @@
 	name = "Ship Floor 3 Hallways"
 	})
 "hNA" = (
-/obj/structure/closet/secure_closet/freezer/kitchen,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
+/obj/machinery/drying_rack/dehydrator,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/ntf/living/captain_mess{
-	name = "Kitchen"
-	})
+/area/mainship/groundhq/cult/living/cafeteria)
 "hNL" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -9687,21 +9682,8 @@
 	name = "Ship Floor 3 Hallways"
 	})
 "hZx" = (
-/obj/structure/table/reinforced,
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/condiment/enzyme,
-/turf/open/floor/prison/kitchen,
+/obj/machinery/stove,
+/turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
 	})
@@ -9808,6 +9790,10 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/nine_tailed_fox/cryo)
+"icP" = (
+/obj/structure/closet/secure_closet/freezer/meat,
+/turf/open/floor/freezer,
+/area/mainship/hull/upper_hull)
 "idg" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/mainship/maint{
@@ -9911,6 +9897,12 @@
 	},
 /turf/open/floor/mainship,
 /area/mainship/groundhq/ntf/engineering/ce_room)
+"ihv" = (
+/obj/machinery/griddle,
+/turf/open/floor/prison/kitchen,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "ihL" = (
 /obj/effect/ai_node,
 /turf/open/floor/prison,
@@ -10002,20 +9994,7 @@
 /turf/open/floor/mainship/tcomms,
 /area/mainship/command/telecomms)
 "inm" = (
-/obj/structure/closet/secure_closet/freezer/kitchen,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
+/obj/machinery/deepfryer,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "inB" = (
@@ -10398,6 +10377,11 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/squads/req)
+"iCD" = (
+/obj/machinery/light,
+/obj/machinery/vending/boozeomat,
+/turf/open/floor/urban/wood,
+/area/mainship/groundhq/ntf/living/grunt_rnr)
 "iCK" = (
 /obj/structure/prop/mainship/mapping_computer,
 /turf/open/floor/mainship/red{
@@ -11194,17 +11178,8 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/hull/upper_hull)
 "jiX" = (
-/obj/structure/closet/secure_closet/freezer/kitchen,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/turf/open/floor/freezer,
+/obj/machinery/vending/dinnerware,
+/turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
 	})
@@ -12052,6 +12027,10 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/machinery/chem_dispenser/soda{
+	dir = 4
+	},
+/obj/structure/table/reinforced,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "jUx" = (
@@ -12228,6 +12207,17 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/nine_tailed_fox/cryo)
+"kam" = (
+/obj/item/tool/kitchen/knife/butcher,
+/obj/item/reagent_containers/food/condiment/enzyme,
+/obj/item/reagent_containers/food/condiment/saltshaker,
+/obj/item/reagent_containers/food/condiment/saltshaker,
+/obj/item/eftpos,
+/obj/structure/table/reinforced,
+/obj/item/book/manual/chef_recipes,
+/obj/item/book/manual/chef_recipesplus,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "kbb" = (
 /obj/structure/bed/chair/comfy{
 	dir = 8
@@ -12364,11 +12354,6 @@
 	dir = 6
 	},
 /area/mainship/groundhq/ntf/shipboard/brig_cells)
-"kiN" = (
-/obj/machinery/light/mainship/small,
-/obj/structure/cable,
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hull/upper_hull)
 "kjD" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
@@ -12744,13 +12729,6 @@
 /obj/machinery/floodlight/landing/hq,
 /turf/open/floor/mainship/cargo,
 /area/mainship/nine_tailed_fox/cargo)
-"kwm" = (
-/obj/machinery/light/mainship/small{
-	dir = 4
-	},
-/obj/structure/cable,
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/hull/upper_hull)
 "kwv" = (
 /obj/machinery/light/floor,
 /obj/machinery/door_control/mainship{
@@ -12915,6 +12893,10 @@
 	dir = 5
 	},
 /area/mainship/groundhq/ntf/shipboard/brig)
+"kEm" = (
+/obj/machinery/gibber/apc,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "kED" = (
 /obj/structure/closet/firecloset,
 /obj/item/clothing/mask/gas,
@@ -13239,6 +13221,13 @@
 	dir = 8
 	},
 /area/mainship/medical/operating_room_one)
+"kPu" = (
+/obj/structure/closet/secure_closet/freezer/meat,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "kPA" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -13586,7 +13575,7 @@
 "kZX" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave,
-/turf/open/floor/prison/kitchen,
+/turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
 	})
@@ -13787,7 +13776,9 @@
 /area/mainship/nine_tailed_fox/engineering/lower_power)
 "lhX" = (
 /obj/structure/table/reinforced/fabric,
-/obj/machinery/microwave,
+/obj/machinery/chem_dispenser/beer{
+	dir = 8
+	},
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "lik" = (
@@ -16911,6 +16902,10 @@
 "nLL" = (
 /turf/open/floor/wood,
 /area/mainship/living/tankerbunks)
+"nMJ" = (
+/obj/structure/closet/secure_closet/freezer/fridge,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "nMR" = (
 /obj/machinery/door_control/mainship/corporate,
 /obj/structure/table/wood/fancy,
@@ -16978,16 +16973,7 @@
 /turf/open/floor/mainship,
 /area/mainship/living/cafeteria_starboard)
 "nOx" = (
-/obj/structure/closet/secure_closet/freezer/kitchen,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/effect/spawner/random/food_or_drink/sugary_snack,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
-/obj/item/storage/fancy/egg_box,
+/obj/machinery/monkey_recycler,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "nPi" = (
@@ -17763,6 +17749,12 @@
 /area/mainship/hallways/bow_hallway{
 	name = "Ship Floor 1 Hallways"
 	})
+"orU" = (
+/obj/structure/extinguisher_cabinet{
+	dir = 8
+	},
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "osb" = (
 /obj/structure/largecrate/supply/supplies/plasteel,
 /turf/open/floor/mainship/cargo,
@@ -18056,11 +18048,6 @@
 	name = "Ship Floor 1 Hallways"
 	})
 "oDu" = (
-/obj/structure/table/reinforced,
-/obj/item/tool/kitchen/rollingpin,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/condiment/saltshaker,
-/obj/item/reagent_containers/food/condiment/peppermill,
 /obj/structure/cable,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
@@ -18486,10 +18473,6 @@
 /obj/item/reagent_containers/food/drinks/bottle/wine,
 /turf/open/floor/wood/variable/mosaic,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
-"oXC" = (
-/obj/machinery/vending/dinnerware,
-/turf/open/floor/freezer,
-/area/mainship/groundhq/cult/living/cafeteria)
 "oXJ" = (
 /obj/item/folder/red,
 /obj/item/taperecorder,
@@ -18756,8 +18739,8 @@
 /area/mainship/command/telecomms)
 "pje" = (
 /obj/machinery/door/airlock/mainship/generic{
-	name = "\improper Freezer";
-	dir = 2
+	dir = 1;
+	name = "\improper Kitchen"
 	},
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
@@ -19306,7 +19289,6 @@
 /area/mainship/squads/req)
 "pLc" = (
 /obj/structure/table/reinforced/fabric,
-/obj/machinery/reagentgrinder,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "pLo" = (
@@ -19421,6 +19403,11 @@
 	},
 /turf/open/floor/wood,
 /area/mainship/ntf/fcroom)
+"pPU" = (
+/obj/structure/table/reinforced,
+/obj/machinery/microwave,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "pQl" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner{
@@ -19561,6 +19548,12 @@
 	},
 /turf/open/floor/carpet/red,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
+"pWq" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "pWA" = (
 /obj/machinery/door/poddoor/shutters/mainship/selfdestruct,
 /turf/closed/wall/mainship,
@@ -20377,6 +20370,10 @@
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/hull/lower_hull)
+"qCO" = (
+/obj/machinery/space_heater,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "qCU" = (
 /obj/machinery/atmospherics/components/binary/pump,
 /obj/structure/cable,
@@ -20720,6 +20717,10 @@
 /area/mainship/hallways/starboard_hallway{
 	name = "Ship Floor 3 Hallways"
 	})
+"qPi" = (
+/obj/structure/closet/secure_closet/freezer/fridge,
+/turf/open/floor/freezer,
+/area/mainship/hull/upper_hull)
 "qPk" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/junction{
@@ -21246,26 +21247,6 @@
 /area/mainship/hallways/hangar)
 "rok" = (
 /obj/structure/closet/secure_closet/freezer/meat,
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
 /turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -22479,31 +22460,13 @@
 /area/mainship/hallways/bow_hallway{
 	name = "Ship Floor 1 Hallways"
 	})
+"sse" = (
+/obj/machinery/smartfridge/food,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "sso" = (
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/structure/closet/crate/freezer,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/structure/extinguisher_cabinet{
-	dir = 8
-	},
+/obj/structure/table/reinforced,
+/obj/item/storage/box/cooking_kit,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "ssx" = (
@@ -22837,17 +22800,10 @@
 /turf/closed/wall/mainship/outer/reinforced,
 /area/mainship/nine_tailed_fox/cargo)
 "sEn" = (
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/structure/closet/crate/freezer,
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/vending/dinnerware,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "sEt" = (
@@ -23078,6 +23034,12 @@
 	dir = 9
 	},
 /area/mainship/squads/general)
+"sNe" = (
+/obj/structure/closet/secure_closet/freezer/kitchen,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "sNt" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -23418,8 +23380,12 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/hallways/gardens)
 "taF" = (
-/obj/structure/table/reinforced/fabric,
-/obj/item/book/manual/chef_recipes,
+/obj/structure/sink{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/item/reagent_containers/glass/beaker/large,
+/obj/item/reagent_containers/glass/beaker/large,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "taH" = (
@@ -25886,30 +25852,6 @@
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
 	})
-"uYf" = (
-/obj/structure/closet/secure_closet/freezer/meat,
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/turf/open/floor/freezer,
-/area/mainship/groundhq/cult/living/cafeteria)
 "uYj" = (
 /turf/open/floor/wood/variable/mosaic,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
@@ -26924,8 +26866,8 @@
 /turf/open/floor/mainship/cargo,
 /area/mainship/nine_tailed_fox/cargo)
 "vWx" = (
-/obj/machinery/light/mainship/small,
-/turf/open/floor/plating/plating_catwalk,
+/obj/effect/ai_node,
+/turf/closed/wall/mainship,
 /area/mainship/hull/upper_hull)
 "vXZ" = (
 /turf/open/floor/step_trigger/supply_fall/row_two/two,
@@ -26933,6 +26875,12 @@
 "vYA" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/wood,
+/area/mainship/groundhq/cult/living/cafeteria)
+"vYE" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "vYS" = (
 /turf/open/floor/mainship/sterile/dark,
@@ -27699,6 +27647,12 @@
 /obj/machinery/vending/snack,
 /turf/open/floor/urban/wood,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
+"wEe" = (
+/obj/machinery/deepfryer,
+/turf/open/floor/prison/kitchen,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "wEk" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/floor,
@@ -27850,10 +27804,7 @@
 	name = "Ship Floor 2 Hallways"
 	})
 "wKX" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/machinery/gibber/apc,
+/obj/effect/ai_node,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/cult/living/cafeteria)
 "wKZ" = (
@@ -28205,27 +28156,7 @@
 /turf/open/floor/wood,
 /area/mainship/nine_tailed_fox/ceo_office)
 "wXt" = (
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/item/reagent_containers/food/snacks/grown/tomato,
-/obj/structure/closet/crate/freezer,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
-/obj/item/reagent_containers/food/snacks/grown/potato,
+/obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -28444,6 +28375,10 @@
 	},
 /turf/open/floor/urban/wood,
 /area/mainship/nine_tailed_fox/captain_room)
+"xis" = (
+/obj/machinery/processor,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "xiA" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -28806,17 +28741,7 @@
 	name = "Ship Floor 1 Hallways"
 	})
 "xtY" = (
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/meat/monkey,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/item/reagent_containers/food/snacks/flour,
-/obj/structure/closet/crate/freezer,
+/obj/machinery/biogenerator,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -56942,16 +56867,16 @@ nwr
 nwr
 nwr
 oJY
-iSM
-iSM
-iSM
-wnb
-iSM
-kwm
-iSM
-iSM
-iSM
-wnb
+fIP
+nMJ
+pPU
+aPU
+kam
+jqU
+qCO
+pWq
+hNA
+vWx
 iSM
 aBp
 baU
@@ -57061,15 +56986,15 @@ nwr
 nwr
 nwr
 oJY
-iSM
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
-aMa
+kPu
+aYG
+hAB
+aYG
+inm
+jqU
+aYG
+aYG
+ruP
 aMa
 aMa
 aMa
@@ -57180,17 +57105,17 @@ nwr
 oJY
 oJY
 oJY
-kiN
-aMa
-fFy
 xoN
-inm
-ibw
-oXC
-nOx
-uYf
+aYG
+bwh
+orU
+wqG
+sse
+aYG
+aYG
+aYG
 cwe
-dxV
+kJf
 kJf
 oqP
 jXX
@@ -57297,18 +57222,18 @@ nwr
 nwr
 oJY
 oJY
-reV
-gJN
-wnb
-aMa
-dwc
+vYE
+taF
+wKX
+aYG
+aYG
 aYG
 aYG
 pje
 aYG
 aYG
 aYG
-aYG
+pLc
 kJf
 kJf
 tBd
@@ -57415,19 +57340,19 @@ nwr
 nwr
 nwr
 oJY
-reV
-reV
 aMa
-iSM
-aMa
+dbs
+nOx
+kEm
+xis
 sEn
 sso
-wKX
-fIP
-ruP
+fFy
+ibw
+dwc
 aYG
 aYG
-wqG
+pLc
 kJf
 kJf
 tBd
@@ -57534,18 +57459,18 @@ nwr
 nwr
 nwr
 oJY
-vWx
 aMa
-aMa
-aMa
-aMa
+uXI
+uXI
+uXI
+uXI
 uXI
 uXI
 oAJ
 rzN
 lhX
 fuv
-taF
+pLc
 pLc
 kJf
 kJf
@@ -57653,12 +57578,12 @@ nwr
 nwr
 nwr
 rXt
-reV
-aMa
+qPi
+fFk
 wXt
-qjw
+sNe
 rok
-hNA
+qjw
 uXI
 trc
 jDn
@@ -57772,9 +57697,9 @@ nwr
 nwr
 eNM
 oFe
-reV
-aMa
-aJk
+bRE
+fFk
+fFk
 fFk
 fFk
 alb
@@ -57891,8 +57816,8 @@ nwr
 nwr
 eNM
 oFe
-reV
-aMa
+icP
+fFk
 xtY
 cuC
 fFk
@@ -58010,8 +57935,8 @@ iqJ
 yco
 yco
 iqJ
-aMa
-aMa
+uXI
+uXI
 uXI
 uXI
 fLj
@@ -58127,7 +58052,7 @@ nwr
 nwr
 yco
 qsx
-aNP
+cBa
 jUe
 edo
 uXI
@@ -58370,7 +58295,7 @@ aNP
 aNP
 oTP
 xkP
-xkP
+ihv
 xkP
 kZX
 uXI
@@ -58489,7 +58414,7 @@ aNP
 aNP
 vBf
 xkP
-xkP
+wEe
 xkP
 hZx
 uXI
@@ -58724,7 +58649,7 @@ vTr
 noM
 uwW
 qsx
-puz
+iCD
 tOV
 uXI
 uXI

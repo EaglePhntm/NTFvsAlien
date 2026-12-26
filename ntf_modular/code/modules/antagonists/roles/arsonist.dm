@@ -1,6 +1,6 @@
 /datum/antagonist/colony/arsonist
 	name = "Arsonist"
-	description = "Pour accelerant around the colony, set it on fire and don't get caught."
+	description = " Pour accelerant around the colony, set it on fire and don't get caught."
 	show_in_antagpanel = TRUE
 	max_count = 2
 	suspect_name = "Unidentified Arsonist"
@@ -9,7 +9,7 @@
 	gear = list(
 		/obj/item/accelerant_can = 2,
 		/obj/item/fire_timer = 3,
-		/obj/item/explosive/grenade/incendiary/molotov = 2,
+		/obj/item/explosive/grenade/incendiary/molotov = 5,
 		/obj/item/tool/lighter/zippo = 1,
 		/obj/item/clothing/gloves/black = 1,
 	)

@@ -247,8 +247,7 @@
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom/lower)
 "bJ" = (
-/obj/structure/table/reinforced/fabric,
-/obj/item/tool/kitchen/knife,
+/obj/machinery/stove,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "bL" = (
@@ -402,6 +401,11 @@
 /obj/docking_port/stationary/supply/vehicle/som,
 /turf/open/floor/mainship/empty,
 /area/antag_ship/som/hangar)
+"dh" = (
+/obj/structure/table/reinforced,
+/obj/item/reagent_containers/food/snacks/monkeycube/wrapped,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "dn" = (
 /obj/machinery/door/airlock/mainship/security{
 	name = "\improper Showers";
@@ -656,6 +660,11 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/bridge/hall)
+"eS" = (
+/obj/structure/table/reinforced,
+/obj/machinery/chem_dispenser/soda,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "eT" = (
 /obj/effect/turf_decal/siding/wideplating_new/light,
 /turf/open/floor/mainship/sterile/white,
@@ -695,6 +704,10 @@
 /obj/item/storage/belt/security,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
+"fl" = (
+/obj/machinery/vending/dinnerware,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "fm" = (
 /obj/structure/cable,
 /obj/machinery/power/apc,
@@ -723,6 +736,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/machinery/deepfryer,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "fz" = (
@@ -1035,6 +1049,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/machinery/processor,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "il" = (
@@ -1336,6 +1351,12 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
+"kF" = (
+/obj/structure/table/reinforced,
+/obj/machinery/chem_dispenser/beer,
+/obj/item/reagent_containers/food/drinks/shaker,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "kH" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 1
@@ -2121,6 +2142,10 @@
 	dir = 10
 	},
 /area/template_noop)
+"pQ" = (
+/obj/machinery/biogenerator,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "pV" = (
 /obj/machinery/telecomms/server/presets/medical/som,
 /turf/open/floor/bcircuit/anim,
@@ -2226,7 +2251,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "qV" = (
-/obj/structure/table/reinforced,
+/obj/structure/kitchenspike,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "qW" = (
@@ -2889,6 +2914,10 @@
 "wu" = (
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom/lower)
+"ww" = (
+/obj/machinery/vending/dinnerware,
+/turf/template_noop,
+/area/template_noop)
 "wy" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -3432,6 +3461,7 @@
 /area/antag_ship/som/preparation)
 "BD" = (
 /obj/machinery/light,
+/obj/machinery/drying_rack/dehydrator,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "BF" = (
@@ -3876,6 +3906,12 @@
 	},
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom)
+"Fx" = (
+/obj/structure/table/reinforced,
+/obj/machinery/coffeemaker/impressa,
+/obj/item/storage/box/coffeepack,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "FJ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -4251,6 +4287,13 @@
 	dir = 4
 	},
 /area/antag_ship/som/bridge)
+"IY" = (
+/obj/item/tool/kitchen/rollingpin,
+/obj/item/tool/kitchen/knife,
+/obj/machinery/griddle/stand,
+/obj/item/storage/box/cooking_kit,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "IZ" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -4451,10 +4494,10 @@
 /turf/open/floor/mainship/floor,
 /area/antag_ship/som/bridge)
 "Ke" = (
-/obj/structure/table/reinforced/fabric,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 8
 	},
+/obj/machinery/smartfridge/food,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "Kf" = (
@@ -4918,8 +4961,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/hangar)
 "NA" = (
-/obj/structure/table/reinforced/fabric,
 /obj/machinery/reagentgrinder,
+/obj/structure/table/reinforced,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "NC" = (
@@ -5043,8 +5086,8 @@
 /turf/open/floor/plating,
 /area/antag_ship/som/bathroom/lower)
 "Og" = (
-/obj/structure/table/reinforced/fabric,
 /obj/machinery/microwave,
+/obj/structure/table/reinforced,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "Oh" = (
@@ -5184,6 +5227,9 @@
 	dir = 8
 	},
 /obj/effect/ai_node,
+/obj/machinery/coffeemaker/impressa{
+	pixel_y = 15
+	},
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "Pg" = (
@@ -5214,8 +5260,8 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "Pr" = (
-/obj/structure/table/reinforced/fabric,
 /obj/item/reagent_containers/food/condiment/enzyme,
+/obj/machinery/oven/range,
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
 "Pt" = (
@@ -5506,6 +5552,10 @@
 "RS" = (
 /turf/closed/wall/kutjevo,
 /area/antag_ship/som/security/cell)
+"RU" = (
+/obj/machinery/vending/boozeomat,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "RX" = (
 /obj/machinery/autodoc,
 /obj/machinery/light{
@@ -5852,6 +5902,10 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
+"UP" = (
+/obj/machinery/monkey_recycler,
+/turf/open/floor/freezer,
+/area/antag_ship/som/mess)
 "US" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk,
@@ -8361,14 +8415,14 @@ Lc
 Lc
 Lc
 Lc
-Lc
+ww
 xj
 Ky
 Eq
 JG
 hL
 Si
-DB
+UP
 xH
 xH
 xH
@@ -8439,7 +8493,7 @@ Lc
 Lc
 Lc
 xj
-DB
+pQ
 DB
 EC
 Ag
@@ -8480,7 +8534,7 @@ xj
 qV
 Gw
 yo
-qV
+dh
 ua
 Aq
 xH
@@ -8559,8 +8613,8 @@ xj
 NA
 ua
 DB
-TU
-rr
+DB
+fl
 IA
 LU
 iA
@@ -8596,9 +8650,9 @@ Lc
 xj
 Og
 OX
+IY
 DB
 TU
-rr
 rr
 rr
 rr
@@ -8634,9 +8688,9 @@ Lc
 GV
 bJ
 ua
+Fx
 DB
 TU
-rr
 rr
 rr
 zI
@@ -8672,9 +8726,9 @@ Lc
 GV
 Pr
 ua
+kF
 DB
 TU
-rr
 rr
 rr
 uN
@@ -8710,10 +8764,10 @@ Lc
 GV
 fy
 sD
+eS
 DB
 TU
 rr
-iA
 KX
 pc
 EG
@@ -8749,9 +8803,9 @@ GV
 LT
 ua
 DB
+DB
 TU
 rr
-iA
 Lz
 QO
 rr
@@ -8786,10 +8840,10 @@ Lc
 GV
 DB
 Ke
+RU
 TU
 TU
 rr
-iA
 ZR
 wm
 zI

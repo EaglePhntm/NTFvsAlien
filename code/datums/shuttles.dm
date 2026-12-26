@@ -226,8 +226,12 @@
 	shuttle_id = "supplyhq"
 	name = "HQ Supply Shuttle"
 
-/datum/map_template/shuttle/supplycult
+/datum/map_template/shuttle/supplyclf
 	shuttle_id = "supplyclf"
+	name = "Clf Supply Shuttle"
+
+/datum/map_template/shuttle/supplycult
+	shuttle_id = "supplycult"
 	name = "Cult Supply Shuttle"
 
 /datum/map_template/shuttle/supplysom

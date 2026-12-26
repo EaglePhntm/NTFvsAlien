@@ -303,4 +303,4 @@ In addition, being a Synthetic gives you knowledge in every field and specializa
 	skills_type = /datum/skills/crafty
 
 /datum/outfit/job/survivor/assistant/cultagent
-	id = /obj/item/card/id/cult
+	id = /obj/item/card/id/disguisable/cult

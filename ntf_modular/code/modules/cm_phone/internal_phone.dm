@@ -187,6 +187,13 @@ GLOBAL_LIST_EMPTY(radio_packs)
 	networks_transmit = list(FACTION_VSD)
 	phone_category = PHONE_KZ
 
+/obj/item/storage/backpack/marine/radiopack/clf_net
+	name = "\improper CLF radio operator Pack"
+	color = COLOR_GREEN
+	networks_receive = list(FACTION_CLF)
+	networks_transmit = list(FACTION_CLF)
+	phone_category = PHONE_CLF
+
 /obj/item/storage/backpack/marine/radiopack/cult_net
 	name = "\improper Cult radio operator Pack"
 	color = COLOR_PURPLE

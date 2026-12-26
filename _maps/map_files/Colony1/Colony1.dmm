@@ -609,6 +609,12 @@
 /obj/structure/window/framed/colony,
 /turf/open/floor/plating,
 /area/mainship/groundhq/ntf/living/starboard_garden)
+"aKm" = (
+/obj/machinery/deepfryer,
+/turf/open/floor/prison/kitchen,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "aLB" = (
 /obj/structure/cable,
 /obj/effect/landmark/patrol_point/xeno/xeno_11,
@@ -707,10 +713,7 @@
 	name = "Ground CEO Office"
 	})
 "aRD" = (
-/obj/structure/table/reinforced,
-/obj/item/tool/kitchen/knife/butcher,
-/obj/item/reagent_containers/food/snacks/monkeysdelight,
-/obj/effect/ai_node,
+/obj/machinery/oven/range,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -2362,7 +2365,10 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/living/chapel)
 "dae" = (
-/obj/structure/mineral_door/wood,
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	name = "\improper Kitchen"
+	},
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment{
 	dir = 1
@@ -3442,7 +3448,9 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/tcomms,
-/area/mainship/groundhq/ntf/command/telecomms)
+/area/mainship/groundhq/ntf/command/telecomms{
+	ceiling = 0
+	})
 "ety" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner{
@@ -4196,11 +4204,7 @@
 	static_lighting = 1
 	})
 "ftV" = (
-/obj/structure/table/reinforced,
-/obj/item/tool/kitchen/utensil/knife,
-/obj/item/reagent_containers/food/condiment/sugar,
-/obj/item/reagent_containers/glass/rag,
-/obj/item/book/manual/chef_recipes,
+/obj/machinery/stove,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -5587,7 +5591,9 @@
 	name = "HQ Central Hallways"
 	})
 "hvY" = (
-/obj/structure/mineral_door/wood,
+/obj/machinery/door/airlock/mainship/generic{
+	name = "\improper Freezer"
+	},
 /turf/open/floor/mainship,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -5943,11 +5949,6 @@
 /area/mainship/groundhq/ntf/shipboard/brig_cells)
 "hSX" = (
 /obj/structure/disposalpipe/segment/corner{
-	dir = 8
-	},
-/obj/structure/transmitter/colony_net{
-	phone_id = "Kitchen";
-	pixel_x = 15;
 	dir = 8
 	},
 /turf/open/floor/prison/kitchen,
@@ -9172,7 +9173,7 @@
 	static_lighting = 1
 	})
 "mfo" = (
-/obj/machinery/gibber/apc,
+/obj/machinery/gibber,
 /turf/open/floor/freezer,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -10816,6 +10817,10 @@
 /obj/item/reagent_containers/food/drinks/bottle/wine,
 /obj/item/reagent_containers/food/drinks/shaker,
 /obj/item/reagent_containers/glass/rag,
+/obj/machinery/coffeemaker/impressa{
+	pixel_y = 15
+	},
+/obj/item/storage/box/coffeepack,
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "orr" = (
@@ -11666,20 +11671,7 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/living/commandbunks)
 "ptm" = (
-/obj/structure/table/reinforced,
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/condiment/enzyme,
+/obj/machinery/griddle/stand,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -12487,6 +12479,12 @@
 /obj/item/reagent_containers/jerrycan,
 /turf/open/floor/mainship/orange/full,
 /area/mainship/engineering/engineering_workshop)
+"qtw" = (
+/obj/effect/ai_node,
+/turf/open/floor/prison/kitchen,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "qtx" = (
 /obj/structure/mineral_door/wood,
 /obj/machinery/door/poddoor/shutters/mainship/open{
@@ -14846,7 +14844,7 @@
 /turf/open/floor/plating/mainship,
 /area/mainship/groundhq/ntf/command/cic)
 "tCv" = (
-/obj/machinery/power/apc{
+/obj/machinery/power/apc/hyper{
 	dir = 4
 	},
 /obj/structure/cable,
@@ -17133,12 +17131,11 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/living/chapel)
 "wBQ" = (
-/obj/structure/transmitter/colony_net{
-	phone_id = "Canteen";
-	pixel_y = 23
-	},
-/turf/open/floor/wood,
-/area/mainship/groundhq/ntf/living/grunt_rnr)
+/obj/machinery/monkey_recycler,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "wBV" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 1
@@ -17790,7 +17787,10 @@
 	static_lighting = 1
 	})
 "xsa" = (
-/obj/structure/mineral_door/wood,
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	name = "\improper Kitchen"
+	},
 /turf/open/floor/mainship/plate,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -17897,6 +17897,9 @@
 "xCU" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder,
+/obj/item/storage/box/cooking_kit,
+/obj/item/book/manual/chef_recipes,
+/obj/item/reagent_containers/glass/rag,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -18007,8 +18010,7 @@
 	},
 /area/lv624/lazarus/armory)
 "xII" = (
-/obj/structure/closet/secure_closet/freezer/kitchen,
-/obj/item/reagent_containers/food/snacks/omelette,
+/obj/structure/closet/secure_closet/freezer/meat,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -29472,7 +29474,7 @@ wnM
 ptm
 bTJ
 sED
-wBQ
+uPi
 uPi
 uPi
 uPi
@@ -29682,7 +29684,7 @@ hKj
 hKj
 sED
 rmW
-wnM
+qtw
 aRD
 jkK
 sED
@@ -29897,7 +29899,7 @@ hKj
 sED
 rKo
 wnM
-wnM
+aKm
 jkK
 sED
 gfW
@@ -30218,8 +30220,8 @@ hKj
 sED
 wWq
 dto
-dto
 rrv
+pqS
 sED
 dlz
 kwU
@@ -30325,7 +30327,7 @@ hKj
 sED
 trg
 hWv
-pqS
+dto
 pqS
 sED
 vka
@@ -30431,7 +30433,7 @@ hKj
 hKj
 sED
 mfo
-dto
+wBQ
 xOx
 jev
 sED

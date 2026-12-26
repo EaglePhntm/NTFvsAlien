@@ -1,6 +1,6 @@
 /datum/job/survivor
 	title = "Generic Colonist"
-	supervisors = "anyone who might rescue you, Colonial Militia"
+	supervisors = "Colonial Militia"
 	paygrade = "CLNST"
 	access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_ICC_CARGO)
 	minimal_access = list(ACCESS_CIVILIAN_PUBLIC, ACCESS_CIVILIAN_LOGISTICS, ACCESS_ICC_CARGO)

@@ -429,26 +429,43 @@
 	worn_icon_state = "dogtag"
 	iff_signal = CULT_IFF
 
-/obj/item/card/id/cult
-	name = "\improper Cult id"
-	desc = "A card used to provide ID and determine access to a large array of machinery. It has a faint mark of purple by the edge..."
-	iff_signal = CULT_IFF
 
-/obj/item/card/id/cult/examine(mob/user)
+/obj/item/card/id/disguisable
+	name = "\improper Agent id"
+	var/required_trait = TRAIT_CULTIST
+	var/stored_faction
+	var/faction_override = FACTION_ICC
+
+/obj/item/card/id/disguisable/equipped(mob/living/carbon/human/H, slot)
 	. = ..()
-	if(HAS_TRAIT(user, TRAIT_CULTIST))
+	if(slot == SLOT_WEAR_ID)
+		stored_faction = H.faction
+		H.faction = faction_override
+
+/obj/item/card/id/disguisable/unequipped(mob/unequipper, slot)
+	. = ..()
+	if(stored_faction)
+		unequipper.faction = stored_faction
+		stored_faction = null
+
+/obj/item/card/id/disguisable/examine(mob/user)
+	. = ..()
+	if(HAS_TRAIT(user, required_trait))
 		. += span_notice("You can alter this id by activating it in your hand.")
+	if(faction_override)
+		. += span_notice("The IFF is set to [faction_override].")
 
-/obj/item/card/id/cult/attack_self(mob/user)
+
+/obj/item/card/id/disguisable/attack_self(mob/user)
 	. = ..()
-	if(HAS_TRAIT(user, TRAIT_CULTIST))
+	if(HAS_TRAIT(user, required_trait))
 		var/choice = tgui_input_list(user, "What do you want to change?", "Alter ID", list("name", "occupation", "rank", "cancel"), "cancel")
 		switch(choice)
 			if("name")
 				registered_name = tgui_input_text(user, "Input the name. (ex: John Doe)", "Name", "[initial(registered_name)]", 40)
 				to_chat(user, span_notice("name set to [registered_name]."))
 			if("occupation")
-				assignment = tgui_input_text(user, "Input the occupation (ex: Assistant Colonist).", "Occupation", "", 40)
+				assignment = tgui_input_text(user, "Input the occupation (ex: Colonist).", "Occupation", "", 40)
 				rank = assignment
 				to_chat(user, span_notice("occupation set to [assignment]."))
 			if("rank")
@@ -461,6 +478,17 @@
 	if(ishuman(user))
 		. += span_notice("It reads \"[registered_name] - [assignment] - [blood_type]\"")
 
+/obj/item/card/id/disguisable/cult/cult
+	name = "\improper Cult id"
+	desc = "A card used to provide ID and determine access to a large array of machinery. It has a faint mark of purple by the edge..."
+	iff_signal = CULT_IFF
+	required_trait = TRAIT_CULTIST
+
+/obj/item/card/id/disguisable/clf
+	name = "\improper CLF id"
+	desc = "A card used to provide ID and determine access to a large array of machinery. It has a faint mark of green by the edge..."
+	iff_signal = CLF_IFF
+	required_trait = TRAIT_CLF
 
 /obj/item/dogtag
 	name = "information dog tag"

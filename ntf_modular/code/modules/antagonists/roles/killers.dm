@@ -85,16 +85,22 @@
 	crime_details = "Suspected of planning an abduction in the colony. Has done it before."
 	gear = list(
 		/obj/item/restraints/handcuffs/zip = 3,
-		/obj/item/clothing/glasses/sunglasses/blindfold = 1,
+		/obj/item/weapon/baton/nolock = 3,
+		/obj/item/weapon/gun/energy/taser = 1,
+		/obj/item/cell/lasgun/taser = 1,
+		/obj/item/clothing/head/head_sack = 1,
+		/obj/item/clothing/head/head_sack/light = 1,
 		/obj/item/reagent_containers/hypospray/autoinjector/sleeptoxin = 2,
 		/obj/item/hideout_kit = 1,
 		/obj/item/ransom_radio = 1,
 		/obj/item/clothing/mask/balaclava = 1,
+		/obj/item/explosive/grenade/smokebomb = 1,
 	)
 	briefing = list(
-		"You were paid to hold one particular person here for a while. If they die, you are given somebody else.",
-		"Lay out your hideout kit somewhere nobody goes. While your victim is alive and tied up next to it, the clock runs.",
-		"The voice changer reaches every civilian radio without giving you away. Use it to make your demands.",
+		"You are a kidnapper by trade, you kidnap people for ransom or whatever else you wish to do.",
+		"Lay out your hideout kit somewhere nobody goes. While your victim is alive and tied up next to it, the clock runs for your objective.",
+		"The voice changer reaches every civilian radio without giving you away. Use it to make your demands if you wish.",
+		"You may want to find a gun to protect yourself if things go bad, though."
 	)
 
 /datum/antagonist/colony/kidnapper/make_objectives()
@@ -199,7 +205,7 @@
 	if(goal.progress >= goal.target_amount)
 		to_chat(keeper_mind.current, span_greentext("Objective done: [goal.explanation_text] What happens to them now is up to you."))
 	else if(before == 0)
-		to_chat(keeper_mind.current, span_notice("Your hostage is at the hideout. The clock is running."))
+		to_chat(keeper_mind.current, span_notice("Your hostage is at the hideout."))
 		kidnapper.add_to_record("Somebody has been abducted.")
 	else if(FLOOR(before / 60, 1) != FLOOR(goal.progress / 60, 1))
 		to_chat(keeper_mind.current, span_notice("[FLOOR(goal.progress / 60, 1)] of [goal.target_amount / 60] minutes."))
@@ -250,7 +256,7 @@
 	weight = 8
 	suspect_name = "Unidentified Vigilante"
 	crime = "Assault"
-	crime_details = "Suspected of beating up criminals before the police could get to them. Extremely persistent."
+	crime_details = "Suspected of causing excessive harm to criminals before the police could get to them. Extremely persistent."
 	gear = list(
 		/obj/item/case_file = 1,
 		/obj/item/weapon/telebaton = 1,
@@ -261,7 +267,7 @@
 	briefing = list(
 		"There are criminals in this colony, and you are going to find them. The police are looking for you too.",
 		"Your case file holds everything the police know about their unknown suspects. Use it on somebody to compare them with it.",
-		"Once you have identified somebody, make sure they end up in a cell or a coffin.",
+		"Once you have identified somebody, make sure they end up in a cell or a coffin. Let justice be done.",
 	)
 
 /// There has to be somebody to hunt, so the roll never makes them the first.
