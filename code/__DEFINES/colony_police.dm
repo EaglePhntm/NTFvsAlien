@@ -25,3 +25,5 @@
 #define CMB_MARSHAL "CMB Marshal"
 #define CMB_DEPUTY "CMB Deputy"
 #define CMB_INVESTIGATOR "CMB Investigator"
+#define CMB_K99_HANDLER "CMB K-99 Handler"
+#define UFC_OBSERVER "UFC Observer"
