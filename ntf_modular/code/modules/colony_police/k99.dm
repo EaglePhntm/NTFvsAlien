@@ -217,6 +217,9 @@
 	else if(!key)
 		offer_mob()
 
+/mob/living/simple_animal/k99/death(gibbing, deathmessage = "whirrs to a stop as its visor goes dark.", silent)
+	return ..()
+
 /mob/living/simple_animal/k99/on_death()
 	. = ..()
 	update_appearance(UPDATE_OVERLAYS)
