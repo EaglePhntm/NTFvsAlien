@@ -242,6 +242,8 @@
 		GLOB.phoron_crate_value = PHORON_CRATE_SELL_AMOUNT_WAR
 	if(round_type_flags2 & MODE_2_ANTAGS)
 		GLOB.antag_roller.start()
+	if(mode_has_clf())
+		GLOB.clf_cell.start_counting()
 
 //sets NTC and SOM squads
 /datum/game_mode/infestation/secret_of_life/set_valid_squads()

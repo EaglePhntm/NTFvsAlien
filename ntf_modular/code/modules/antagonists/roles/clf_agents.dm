@@ -10,6 +10,8 @@ GLOBAL_VAR(clf_code_phrase)
 /datum/antagonist/colony/clf
 	/// Whether they start out knowing they are with the CLF.
 	var/knows_cell = TRUE
+	/// Whether they can bring colonists into the cell.
+	var/can_recruit = TRUE
 
 /datum/antagonist/colony/clf/apply_innate_effects(mob/living/mob_override)
 	var/mob/living/carbon/human/member = mob_override || owner.current
@@ -24,12 +26,16 @@ GLOBAL_VAR(clf_code_phrase)
 	if(!HAS_TRAIT(member, TRAIT_CLF))
 		var/datum/atom_hud/hud = GLOB.huds[DATA_HUD_SQUAD_CLF]
 		hud.remove_hud_from(member)
+		var/datum/action/innate/clf_recruit/button = locate() in member.actions
+		button?.remove_action(member)
 
 /// They can tell who else is in the cell, and find its cache.
 /datum/antagonist/colony/clf/proc/join_cell(mob/living/carbon/human/member)
 	ADD_TRAIT(member, TRAIT_CLF, REF(src))
 	var/datum/atom_hud/hud = GLOB.huds[DATA_HUD_SQUAD_CLF]
 	hud.add_hud_to(member)
+	if(can_recruit)
+		give_clf_recruiting(member)
 	get_clf_cache()
 
 // ---- Sleeper ----
@@ -176,7 +182,7 @@ GLOBAL_VAR(clf_code_phrase)
 
 /datum/antagonist/colony/clf/saboteur
 	name = "CLF Saboteur"
-	description = "You have a job here, but work for the Liberation Force. Wreck the machines the colony depends on without being found out."
+	description = "You have a job here, but work for the Liberation Force. Turn the colony against the factions that run it: wreck what they depend on, and win people over."
 	who_can = "Colonists and NTC jobs outside command, but no police or Colonial Militia soldiers"
 	show_in_antagpanel = TRUE
 	weight = 8
@@ -196,6 +202,7 @@ GLOBAL_VAR(clf_code_phrase)
 	. = ..()
 	briefing = list(
 		"You work for the Colonial Liberation Force. The police know there is a saboteur, but not that it is you.",
+		"Hurt the factions and win the colonists over, however you see fit. Nobody gave you a list. <b>Recruit to the CLF</b> asks a colonist next to you to join.",
 		"Fix a sabotage charge to a power controller, generator, telecomms machine, console or vendor. A minute later the machine is wrecked.",
 		"The encryption key fits any headset and reaches the cell on [RADIO_TOKEN_CLF]. Members recognise each other on sight.",
 	)
@@ -209,9 +216,9 @@ GLOBAL_VAR(clf_code_phrase)
 	briefing += "Sleeper agents wake up when they hear the words \"[get_clf_code_phrase()]\"."
 	return ..()
 
-/datum/antagonist/colony/clf/saboteur/make_objectives()
-	add_objective(/datum/objective/colony/sabotage)
-	add_objective(/datum/objective/colony/survive)
+/// They have no list of goals to pass or fail.
+/datum/antagonist/colony/clf/saboteur/roundend_report()
+	return printplayer(owner)
 
 /datum/objective/colony/sabotage
 	name = "sabotage"

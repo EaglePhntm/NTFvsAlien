@@ -16,6 +16,8 @@
 	var/weight = 10
 	/// The most there can be at once.
 	var/max_count = 1
+	/// Whether they use up one of the places the roll has. Recruits and people who arrive during the round don't.
+	var/takes_antag_slot = TRUE
 	/// Whether the authorities are looking for them, and how much they know.
 	var/wanted = ANTAG_WANTED_UNKNOWN
 	/// What the records call the suspect, when they don't know the name.

@@ -52,6 +52,8 @@ GLOBAL_DATUM_INIT(antag_roller, /datum/antag_roller, new)
 /datum/antag_roller/proc/room_left()
 	. = antag_limit()
 	for(var/datum/antagonist/colony/antag in GLOB.antagonists)
+		if(!antag.takes_antag_slot)
+			continue
 		var/mob/living/body = antag.owner?.current
 		// Somebody who died, went into cryosleep or has been disconnected for a while leaves room for another.
 		if(!body || body.stat == DEAD || (!body.client && body.afk_status == MOB_DISCONNECTED))
