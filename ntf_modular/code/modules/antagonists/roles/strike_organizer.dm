@@ -23,6 +23,9 @@
 		"How you get them to sign is your business. Some people only listen to a baseball bat.",
 	)
 
+/datum/antagonist/colony/strike_organizer/can_be_picked(mob/living/carbon/human/candidate)
+	return ..() && !(candidate.job.job_flags & JOB_FLAG_ISCOMMAND)
+
 /datum/antagonist/colony/strike_organizer/make_objectives()
 	add_objective(/datum/objective/colony/call_strike)
 	add_objective(/datum/objective/colony/survive)

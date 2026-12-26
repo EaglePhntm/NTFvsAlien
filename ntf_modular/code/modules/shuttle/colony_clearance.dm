@@ -139,6 +139,7 @@
 
 /datum/controller/subsystem/outerlands/return_to_ground(mob/living/traveller, edge)
 	if(find_refused(traveller.get_z_move_affected(ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED)))
+		tell_not_cleared(traveller)
 		return FALSE
 	return ..()
 
