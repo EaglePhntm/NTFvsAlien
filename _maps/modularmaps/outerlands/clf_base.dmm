@@ -244,9 +244,12 @@
 /obj/structure/transmitter/cult_net/desk{
 	phone_category = "Church Base";
 	pixel_x = 4;
-	pixel_y = 7;
 	phone_id = "Kitchen"
 	},
+/obj/machinery/coffeemaker/impressa{
+	pixel_y = 15
+	},
+/obj/item/storage/box/coffeepack,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "dd" = (
@@ -1176,7 +1179,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 9
 	},
-/obj/structure/closet/secure_closet/freezer/fridge,
+/obj/machinery/biogenerator,
 /turf/open/floor/freezer,
 /area/antag_ship/cult_base/facade/kitchen)
 "ml" = (
@@ -1332,15 +1335,6 @@
 "nX" = (
 /obj/effect/turf_decal/siding/white,
 /obj/structure/table/reinforced,
-/obj/item/reagent_containers/food/snacks/syndicake{
-	name = "Evo-Cakes"
-	},
-/obj/item/reagent_containers/food/snacks/syndicake{
-	name = "Evo-Cakes"
-	},
-/obj/item/reagent_containers/food/snacks/syndicake{
-	name = "Evo-Cakes"
-	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "nY" = (
@@ -1385,10 +1379,10 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
-/obj/structure/closet/secure_closet/freezer/kitchen,
 /obj/machinery/light/blue{
 	dir = 1
 	},
+/obj/structure/closet/secure_closet/freezer/meat,
 /turf/open/floor/freezer,
 /area/antag_ship/cult_base/facade/kitchen)
 "oq" = (
@@ -1622,7 +1616,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/structure/table/reinforced,
+/obj/machinery/deepfryer,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "qY" = (
@@ -1666,6 +1660,11 @@
 	dir = 4
 	},
 /area/antag_ship/cult_base/real/reedroom)
+"rl" = (
+/obj/effect/turf_decal/siding/white,
+/obj/machinery/vending/boozeomat,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/cult_base/facade/kitchen)
 "rn" = (
 /turf/open/floor/purpthree,
 /area/antag_ship/cult_base/real/reedroom)
@@ -2024,7 +2023,7 @@
 /turf/open/floor/wood,
 /area/antag_ship/cult_base/facade/breakroom)
 "vq" = (
-/obj/structure/table/reinforced,
+/obj/machinery/griddle/stand,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "vt" = (
@@ -2213,6 +2212,10 @@
 	},
 /turf/open/floor/wood,
 /area/antag_ship/cult_base/facade/breakroom)
+"wW" = (
+/obj/machinery/smartfridge/food,
+/turf/open/floor/tile/white/hall/full,
+/area/antag_ship/cult_base/facade/breakroom)
 "xd" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
@@ -2392,7 +2395,7 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 8
 	},
-/obj/structure/table/reinforced,
+/obj/machinery/vending/dinnerware,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "yZ" = (
@@ -2461,6 +2464,15 @@
 	},
 /obj/structure/table/reinforced,
 /obj/item/book/manual/chef_recipes,
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "zU" = (
@@ -2882,6 +2894,9 @@
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/condiment/peppermill,
 /obj/item/reagent_containers/food/condiment/saltshaker,
+/obj/machinery/reagentgrinder{
+	pixel_y = 9
+	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "DU" = (
@@ -3220,10 +3235,7 @@
 	},
 /area/antag_ship/cult_base/real/reedroom)
 "It" = (
-/obj/structure/table/reinforced,
-/obj/machinery/reagentgrinder{
-	pixel_y = 9
-	},
+/obj/machinery/oven/range,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "IQ" = (
@@ -3455,6 +3467,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/dark,
+/obj/machinery/monkey_recycler,
 /turf/open/floor/freezer,
 /area/antag_ship/cult_base/facade/kitchen)
 "LH" = (
@@ -3523,6 +3536,10 @@
 	dir = 8
 	},
 /turf/open/floor/freezer,
+/area/antag_ship/cult_base/facade/kitchen)
+"Mf" = (
+/obj/machinery/stove,
+/turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "Mg" = (
 /obj/effect/map_spawner/hypersleep/explo{
@@ -4092,8 +4109,10 @@
 	dir = 4
 	},
 /obj/structure/table/reinforced,
-/obj/item/storage/box/monkeycubes,
-/obj/item/storage/box/monkeycubes,
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/item/tool/kitchen/knife,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "St" = (
@@ -4222,7 +4241,7 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 10
 	},
-/obj/structure/table/reinforced,
+/obj/machinery/drying_rack/dehydrator,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "Tx" = (
@@ -4491,10 +4510,10 @@
 	dir = 1
 	},
 /obj/structure/table/reinforced,
-/obj/item/tool/kitchen/rollingpin,
 /obj/machinery/chem_dispenser/soda{
 	pixel_y = 22
 	},
+/obj/item/storage/box/cooking_kit,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "Wy" = (
@@ -4823,10 +4842,6 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/machinery/vending/boozeomat,
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
 "ZU" = (
@@ -6988,7 +7003,7 @@ hC
 hJ
 CO
 pf
-lc
+Rf
 mu
 LF
 fT
@@ -7070,13 +7085,13 @@ ha
 hJ
 hJ
 pf
-Rf
+lc
 mu
 FG
 fT
 HV
 VA
-vq
+Mf
 SD
 na
 fT
@@ -7160,7 +7175,7 @@ Wo
 VA
 SD
 SD
-vj
+rl
 fT
 pe
 eX
@@ -7240,7 +7255,7 @@ RJ
 vO
 vO
 Vh
-vO
+wW
 vO
 OF
 OF

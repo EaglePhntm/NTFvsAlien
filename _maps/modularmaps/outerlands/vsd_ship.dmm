@@ -1555,6 +1555,10 @@
 	dir = 1
 	},
 /area/antag_ship/vsd/engi)
+"PT" = (
+/obj/machinery/vending/boozeomat,
+/turf/open/floor/urban/carpet,
+/area/antag_ship/vsd/hall)
 "PX" = (
 /obj/machinery/door/airlock/mainship/generic,
 /obj/machinery/door/poddoor/shutters/mainship/open{
@@ -1895,6 +1899,7 @@
 "Xc" = (
 /obj/machinery/chem_dispenser/beer,
 /obj/structure/table/mainship,
+/obj/item/reagent_containers/food/drinks/shaker,
 /turf/open/floor/urban/carpet,
 /area/antag_ship/vsd/hall)
 "Xk" = (
@@ -2611,7 +2616,7 @@ iJ
 GI
 Lb
 IR
-IR
+PT
 AT
 Go
 AC

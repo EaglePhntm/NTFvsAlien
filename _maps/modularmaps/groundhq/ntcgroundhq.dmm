@@ -833,10 +833,7 @@
 	name = "Ground CEO Office"
 	})
 "aRD" = (
-/obj/structure/table/reinforced,
-/obj/item/tool/kitchen/knife/butcher,
-/obj/item/reagent_containers/food/snacks/monkeysdelight,
-/obj/effect/ai_node,
+/obj/machinery/oven/range,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -4771,11 +4768,7 @@
 	static_lighting = 1
 	})
 "ftV" = (
-/obj/structure/table/reinforced,
-/obj/item/tool/kitchen/utensil/knife,
-/obj/item/reagent_containers/food/condiment/sugar,
-/obj/item/reagent_containers/glass/rag,
-/obj/item/book/manual/chef_recipes,
+/obj/machinery/stove,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -9200,6 +9193,12 @@
 /obj/effect/landmark/start/job/requisitionsofficer,
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
+"kxh" = (
+/obj/effect/ai_node,
+/turf/open/floor/prison/kitchen,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "kxs" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -12505,6 +12504,10 @@
 /obj/item/reagent_containers/food/drinks/bottle/wine,
 /obj/item/reagent_containers/food/drinks/shaker,
 /obj/item/reagent_containers/glass/rag,
+/obj/machinery/coffeemaker/impressa{
+	pixel_y = 15
+	},
+/obj/item/storage/box/coffeepack,
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "oqP" = (
@@ -13448,20 +13451,7 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/living/commandbunks)
 "ptm" = (
-/obj/structure/table/reinforced,
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/snacks/meat{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/reagent_containers/food/condiment/enzyme,
+/obj/machinery/griddle/stand,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -15201,6 +15191,12 @@
 	base_lighting_alpha = 0;
 	static_lighting = 1
 	})
+"rmf" = (
+/obj/machinery/deepfryer,
+/turf/open/floor/prison/kitchen,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "rmk" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 8
@@ -15327,9 +15323,7 @@
 	always_unpowered = 0
 	})
 "rqe" = (
-/obj/structure/bed/chair{
-	dir = 1
-	},
+/obj/machinery/biogenerator,
 /turf/open/floor/tile/hydro,
 /area/sulaco/hydro{
 	outside = 0
@@ -18182,6 +18176,12 @@
 /obj/effect/ai_node,
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/lower_medical)
+"uYF" = (
+/obj/machinery/monkey_recycler,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/ntf/living/captain_mess{
+	name = "Kitchen"
+	})
 "uYL" = (
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/open/floor/mainship/mono,
@@ -20369,6 +20369,9 @@
 "xCU" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder,
+/obj/item/storage/box/cooking_kit,
+/obj/item/book/manual/chef_recipes,
+/obj/item/reagent_containers/glass/rag,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -20489,8 +20492,7 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/living/basketball)
 "xII" = (
-/obj/structure/closet/secure_closet/freezer/kitchen,
-/obj/item/reagent_containers/food/snacks/omelette,
+/obj/structure/closet/secure_closet/freezer/meat,
 /turf/open/floor/prison/kitchen,
 /area/mainship/groundhq/ntf/living/captain_mess{
 	name = "Kitchen"
@@ -32205,7 +32207,7 @@ hKj
 hKj
 sED
 rmW
-wnM
+kxh
 aRD
 jkK
 sED
@@ -32420,7 +32422,7 @@ hKj
 sED
 rKo
 wnM
-wnM
+rmf
 jkK
 sED
 gfW
@@ -32741,8 +32743,8 @@ hKj
 sED
 wWq
 dto
-dto
 rrv
+pqS
 sED
 dlz
 kwU
@@ -32848,7 +32850,7 @@ hKj
 sED
 trg
 hWv
-pqS
+dto
 pqS
 sED
 vka
@@ -32954,7 +32956,7 @@ hKj
 hKj
 sED
 mfo
-dto
+uYF
 xOx
 jev
 sED
