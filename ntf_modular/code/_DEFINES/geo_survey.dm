@@ -25,6 +25,12 @@
 #define GEO_SURVEY_COORD_ERROR 3
 /// New deposits are kept at least this far from each other.
 #define GEO_DEPOSIT_SPACING 20
+/// Surveys look for deposits at least this far from the computer, if there's any room.
+#define GEO_SURVEY_MIN_DISTANCE 25
+/// Surveys try to keep this far from every site charted earlier in the round.
+#define GEO_SURVEY_SPREAD 40
+/// How many spots a survey compares when none of them is that far away.
+#define GEO_SURVEY_CANDIDATES 30
 /// A mined vein keeps new veins this far away from it...
 #define GEO_VEIN_REGROWTH_RANGE 15
 /// ...for this long.
@@ -57,7 +63,7 @@
 /// Least time between two "drilling has started" announcements for the same deposit.
 #define DEPOSIT_DRILL_ANNOUNCE_COOLDOWN (3 MINUTES)
 
-/// Refined ingots sell for this much more than the raw ore.
+/// Refined sheets sell for this much more than the raw ore.
 #define GEO_REFINE_MULTIPLIER 1.6
 /// How long it takes to smelt one ore with a welding tool.
 #define GEO_WELD_SMELT_TIME (3 SECONDS)

@@ -273,9 +273,12 @@ GLOBAL_VAR_INIT(geo_drills_scattered, FALSE)
 			if(!lost)
 				break
 			lost_sites += lost
-		var/turf/spot = geo_find_deposit_turf(z_level, deposit_type, get_turf(src), survey_range)
+		var/turf/spot = geo_find_deposit_turf(z_level, deposit_type, get_turf(src), survey_range, GEO_SURVEY_MIN_DISTANCE)
 		if(spot)
 			found += new /obj/effect/geo_deposit(spot, deposit_type, survey_faction)
+	// Only now, so the veins of one survey can still be near each other
+	for(var/obj/effect/geo_deposit/deposit AS in found)
+		GLOB.geo_past_sites += list(list(deposit.x, deposit.y, deposit.z))
 	cooldown_until = world.time + (finished_type == GEO_SURVEY_DEEP ? GEO_SURVEY_DEEP_COOLDOWN : GEO_SURVEY_SHALLOW_COOLDOWN)
 	if(shared_arrays && survey_faction)
 		GLOB.geo_array_cooldowns[survey_faction] = list(cooldown_until, WEAKREF(src))

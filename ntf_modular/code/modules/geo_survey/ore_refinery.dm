@@ -1,51 +1,95 @@
 /*
- * Turning assayed ore from deposit drills into refined ingots. There are three ways:
- * - The ore refinery. Needs power. Feed it ore by hand or drag a crate of ore onto it, then use it
- *   to take the ingots out.
+ * Turning assayed ore from deposit drills into sheets, one for each ore. There are three ways:
+ * - The ore refinery. Needs power. Feed it ore by hand, drag a crate of ore onto it, or run a conveyor
+ *   belt into it. Fed by a belt, it drops the sheets out of the opposite side; otherwise use it to take
+ *   them out.
  * - A factory line: drag a crate of ore onto an unboxer, then run it through a heater and a former
  *   (ore_factory.dm).
  * - A lit welding tool on loose ore. Slow, one ore at a time, but needs no power.
  *
- * Ingots sell for GEO_REFINE_MULTIPLIER times the raw price at an export pad or on the requisitions
- * elevator. Using them in hand breaks them down into sheets instead, one for each ore. Sheets sell for
- * as much as the ingots, apart from the ones that are cheap or free elsewhere: see geo_sheet_value().
+ * Refined sheets sell for GEO_REFINE_MULTIPLIER times the raw price at an export pad or on the
+ * requisitions elevator. Metal, glass, plastic and phoron are cheap or free elsewhere, so those only
+ * sell for that much if they were refined from ore: see refined_amount.
  */
 
-/// Ore type -> list(refined name, sheet type the ingots break down into and look like)
+/// Ore type -> the sheet it's refined into
 GLOBAL_LIST_INIT(geo_refined_forms, list(
-	/obj/item/ore/glass = list("glass", /obj/item/stack/sheet/glass/glass),
-	/obj/item/ore/coal = list("carbon polymer", /obj/item/stack/sheet/mineral/plastic),
-	/obj/item/ore/iron = list("iron", /obj/item/stack/sheet/metal),
-	/obj/item/ore/silver = list("silver", /obj/item/stack/sheet/mineral/silver),
-	/obj/item/ore/phoron = list("phoron", /obj/item/stack/sheet/mineral/phoron),
-	/obj/item/ore/gold = list("gold", /obj/item/stack/sheet/mineral/gold),
-	/obj/item/ore/uranium = list("uranium", /obj/item/stack/sheet/mineral/uranium),
-	/obj/item/ore/osmium = list("platinum", /obj/item/stack/sheet/mineral/platinum),
-	/obj/item/ore/hydrogen = list("metallic hydrogen", /obj/item/stack/sheet/mineral/mhydrogen),
-	/obj/item/ore/diamond = list("cut diamond", /obj/item/stack/sheet/mineral/diamond),
+	/obj/item/ore/glass = /obj/item/stack/sheet/glass/glass,
+	/obj/item/ore/coal = /obj/item/stack/sheet/mineral/plastic,
+	/obj/item/ore/iron = /obj/item/stack/sheet/metal,
+	/obj/item/ore/silver = /obj/item/stack/sheet/mineral/silver,
+	/obj/item/ore/phoron = /obj/item/stack/sheet/mineral/phoron,
+	/obj/item/ore/gold = /obj/item/stack/sheet/mineral/gold,
+	/obj/item/ore/uranium = /obj/item/stack/sheet/mineral/uranium,
+	/obj/item/ore/osmium = /obj/item/stack/sheet/mineral/platinum,
+	/obj/item/ore/hydrogen = /obj/item/stack/sheet/mineral/mhydrogen,
+	/obj/item/ore/diamond = /obj/item/stack/sheet/mineral/diamond,
 ))
 
-/**
- * Supply points one sheet of this type sells for. Metal, glass and plastic are free from vendors, so
- * they're worth nothing, and phoron has to stay under what its cargo pack costs per sheet (200 for 30).
- */
-/proc/geo_sheet_value(obj/item/stack/sheet/sheet)
-	if(!istype(sheet, /obj/item/stack/sheet/mineral) || istype(sheet, /obj/item/stack/sheet/mineral/plastic))
-		return 0
-	if(istype(sheet, /obj/item/stack/sheet/mineral/phoron))
-		return 5
+/// Refines this many ores of a type: puts the sheets at the destination, where they stack up.
+/proc/geo_make_sheets(ore_type, amount, atom/destination)
+	var/obj/item/stack/sheet/sheet_type = GLOB.geo_refined_forms[ore_type]
+	while(sheet_type && amount > 0)
+		var/batch = min(amount, initial(sheet_type.max_amount))
+		var/obj/item/stack/sheet/sheets = new sheet_type(null, batch)
+		sheets.refined_amount = batch
+		sheets.forceMove(destination)
+		amount -= batch
+
+/obj/item/stack/sheet
+	/// How many of these sheets were refined from assayed ore
+	var/refined_amount = 0
+
+/obj/item/stack/sheet/merge(obj/item/stack/sheet/other)
+	var/had = refined_amount
+	. = ..()
+	if(!. || !istype(other))
+		return
+	var/moved = min(had, .)
+	other.refined_amount += moved
+	refined_amount = had - moved
+
+/obj/item/stack/sheet/on_split(obj/item/stack/sheet/new_stack)
+	new_stack.refined_amount = min(refined_amount, new_stack.amount)
+	refined_amount -= new_stack.refined_amount
+
+/obj/item/stack/sheet/use(used)
+	. = ..()
+	refined_amount = min(refined_amount, amount) // uses up the others first
+
+/// Supply points one sheet sells for if it was refined from ore.
+/obj/item/stack/sheet/proc/refined_value()
 	for(var/ore_type in GLOB.geo_refined_forms)
-		if(istype(sheet, GLOB.geo_refined_forms[ore_type][2]))
+		if(istype(src, GLOB.geo_refined_forms[ore_type]))
 			return round(GLOB.geo_ore_values[ore_type] * GEO_REFINE_MULTIPLIER)
 	return 0
 
-/obj/item/stack/sheet/mineral/get_export_value()
-	var/value = geo_sheet_value(src) * amount
+/// Supply points one sheet sells for wherever it came from. Metal, glass and plastic are free from
+/// vendors, and phoron has to stay under what its cargo pack costs per sheet (200 for 30).
+/obj/item/stack/sheet/proc/plain_value()
+	return 0
+
+/obj/item/stack/sheet/mineral/plain_value()
+	return refined_value()
+
+/obj/item/stack/sheet/mineral/plastic/plain_value()
+	return 0
+
+/obj/item/stack/sheet/mineral/phoron/plain_value()
+	return 5
+
+/obj/item/stack/sheet/get_export_value()
+	var/value = refined_amount * refined_value() + (amount - refined_amount) * plain_value()
 	return list(value, round(value / 2))
 
-/obj/item/stack/sheet/mineral/examine(mob/user)
+/obj/item/stack/sheet/supply_export(faction_selling, mob/user)
 	. = ..()
-	var/value = geo_sheet_value(src) * amount
+	if(.)
+		GLOB.round_statistics.points_from_mining += refined_amount * refined_value()
+
+/obj/item/stack/sheet/examine(mob/user)
+	. = ..()
+	var/value = get_export_value()[1]
 	if(value)
 		. += span_notice("Worth [value] supply points at a logistics export pad or on the requisitions elevator.")
 
@@ -80,7 +124,7 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 	while(ore && tool.use_tool(ore, user, GEO_WELD_SMELT_TIME, amount = 1, volume = 25))
 		if(QDELETED(ore) || ore.loc != work_turf)
 			break
-		new /obj/item/research_product/refined_ingots(work_turf, ore.type, 1, round(ore.assay_value * GEO_REFINE_MULTIPLIER))
+		geo_make_sheets(ore.type, 1, work_turf)
 		var/ore_type = ore.type
 		qdel(ore)
 		ore = null
@@ -92,7 +136,7 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 
 /obj/machinery/ore_refinery
 	name = "ore refinery"
-	desc = "A compact smelter and refining line. It turns assayed ore into refined ingots, to sell or to break down into sheets. Feed it ore, or drag a crate of ore onto it; use it to take out the ingots."
+	desc = "A compact smelter and refining line. It turns assayed ore into sheets, to sell or to build with. Feed it ore, drag a crate of ore onto it, or run a conveyor belt into it: it drops what the belt brings out of the other side."
 	icon = 'icons/obj/machines/mining_machines.dmi'
 	icon_state = "furnace"
 	density = TRUE
@@ -106,8 +150,10 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 	max_integrity = 300
 	/// Ores waiting to be refined
 	var/list/obj/item/ore/queue = list()
-	/// Refined so far: ore type -> list(count, total value)
+	/// Refined so far: ore type -> count
 	var/list/refined = list()
+	/// The side it drops sheets out of: opposite the belt that last pushed something in. 0 keeps them inside.
+	var/output_dir = 0
 	/// Time to refine one ore
 	var/refine_time = 1.5 SECONDS
 	/// world.time the next ore is done
@@ -124,7 +170,7 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 	for(var/obj/item/ore/ore AS in queue)
 		ore.forceMove(get_turf(src))
 	queue.Cut()
-	eject_ingots(get_turf(src))
+	eject_sheets(get_turf(src))
 	return ..()
 
 /obj/machinery/ore_refinery/examine(mob/user)
@@ -135,11 +181,13 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 		. += span_warning("It's not running. It needs power.")
 	if(length(queue))
 		. += span_notice("[length(queue)] ore\s waiting to be refined, about [DisplayTimeText(length(queue) * refine_time, 1)] left.")
-	var/ingot_count = 0
+	if(output_dir)
+		. += span_notice("It drops sheets out to the [dir2text(output_dir)]. Unwrench it to reset that.")
+	var/sheet_count = 0
 	for(var/ore_type in refined)
-		ingot_count += refined[ore_type][1]
-	if(ingot_count)
-		. += span_notice("[ingot_count] ingot\s ready. Use it to take them out.")
+		sheet_count += refined[ore_type]
+	if(sheet_count)
+		. += span_notice("[sheet_count] sheet\s ready. Use it to take them out.")
 
 /obj/machinery/ore_refinery/proc/can_refine(obj/item/ore/ore, mob/user)
 	if(!ore.can_smelt())
@@ -149,10 +197,11 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 	return TRUE
 
 /obj/machinery/ore_refinery/proc/queue_ore(obj/item/ore/ore)
+	if(!length(queue))
+		next_refine = max(next_refine, world.time + refine_time)
 	ore.forceMove(src)
 	queue += ore
 	if(!(datum_flags & DF_ISPROCESSING))
-		next_refine = world.time + refine_time
 		start_processing()
 		use_power = ACTIVE_POWER_USE
 
@@ -166,6 +215,42 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 		to_chat(user, span_notice("You feed [I] into [src]."))
 		return TRUE
 	return ..()
+
+/obj/machinery/ore_refinery/wrench_act(mob/living/user, obj/item/I)
+	. = ..()
+	if(!anchored)
+		output_dir = 0
+
+/// Takes ore, loose or in a crate, from a conveyor belt. Anything else goes straight through, so it doesn't clog the belt.
+/obj/machinery/ore_refinery/Bumped(atom/movable/bumper)
+	. = ..()
+	if(!is_operational() || !(locate(/obj/machinery/conveyor) in bumper.loc))
+		return
+	var/is_crate = istype(bumper, /obj/structure/closet)
+	if(!is_crate && !isitem(bumper))
+		return
+	output_dir = get_dir(bumper, src)
+	if(is_crate)
+		for(var/obj/item/ore/ore AS in geo_ore_in_crate(bumper))
+			queue_ore(ore)
+	else if(istype(bumper, /obj/item/ore))
+		var/obj/item/ore/ore = bumper
+		if(ore.can_smelt())
+			queue_ore(ore)
+			return
+	var/turf/output = output_turf()
+	if(output)
+		bumper.forceMove(output)
+
+/// Where things come out while it's fed by a belt, or null if that side is blocked.
+/obj/machinery/ore_refinery/proc/output_turf()
+	var/turf/output = output_dir && get_step(src, output_dir)
+	if(!output || output.density)
+		return null
+	for(var/atom/movable/thing in output)
+		if(thing.density && !(thing.atom_flags & ON_BORDER))
+			return null
+	return output
 
 /obj/machinery/ore_refinery/MouseDrop_T(atom/dropping, mob/user, params)
 	if(!istype(dropping, /obj/structure/closet) || !ishuman(user) || !user.Adjacent(src) || !user.Adjacent(dropping))
@@ -191,9 +276,6 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 	return TRUE
 
 /obj/machinery/ore_refinery/process()
-	if(!length(queue))
-		finish_batch()
-		return
 	if(!is_operational())
 		next_refine = world.time + refine_time
 		return
@@ -201,20 +283,20 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 		var/obj/item/ore/ore = queue[1]
 		queue.Cut(1, 2)
 		if(!QDELETED(ore))
-			var/list/entry = refined[ore.type]
-			if(!entry)
-				entry = list(0, 0)
-				refined[ore.type] = entry
-			entry[1] += 1
-			entry[2] += round(ore.assay_value * GEO_REFINE_MULTIPLIER)
+			refined[ore.type] += 1
 			qdel(ore)
 		next_refine += refine_time
-	if(!length(queue))
+	var/turf/output = length(refined) && output_turf()
+	if(output)
+		eject_sheets(output)
+	if(!length(queue) && !(output_dir && length(refined))) // with the way out blocked, it keeps trying
 		finish_batch()
 
 /obj/machinery/ore_refinery/proc/finish_batch()
 	stop_processing()
 	use_power = IDLE_POWER_USE
+	if(!length(refined))
+		return
 	playsound(src, 'sound/machines/ding.ogg', 30, FALSE)
 	say("Batch complete.")
 
@@ -227,122 +309,16 @@ GLOBAL_LIST_INIT(geo_refined_forms, list(
 	if(!length(refined))
 		to_chat(user, span_notice(length(queue) ? "[src] is still refining: [length(queue)] ore\s to go." : "[src] is empty. Feed it assayed ore."))
 		return TRUE
-	eject_ingots(get_turf(user))
-	user.visible_message(span_notice("[user] takes the ingots out of [src]."), span_notice("You take the ingots out of [src]."))
+	eject_sheets(get_turf(user))
+	user.visible_message(span_notice("[user] takes the sheets out of [src]."), span_notice("You take the sheets out of [src]."))
 	return TRUE
 
 /obj/machinery/ore_refinery/interact(mob/user)
 	return FALSE // handled in attack_hand
 
-/// Drops one bundle of ingots per ore type.
-/obj/machinery/ore_refinery/proc/eject_ingots(atom/destination)
-	for(var/ore_type in refined)
-		var/list/entry = refined[ore_type]
-		new /obj/item/research_product/refined_ingots(destination, ore_type, entry[1], entry[2])
-	refined.Cut()
-
-/obj/item/research_product/refined_ingots
-	name = "refined ingots"
-	desc = "Refined ingots, stamped with an assay mark. Sell them at a logistics export pad or on the requisitions elevator, or use them in hand to break them down into sheets."
-	icon = 'icons/obj/items/items.dmi'
-	icon_state = "coin_iron"
-	w_class = WEIGHT_CLASS_NORMAL
-	export_points = 0
-	/// The ore they were made from. Bundles of the same kind merge when they share a tile.
-	var/ore_type
-	/// How many ingots are in the bundle
-	var/count = 0
-
-/obj/item/research_product/refined_ingots/Initialize(mapload, ore_type, count, value)
-	// Set first: a bundle already on the tile merges into this one during the parent call.
-	src.ore_type = ore_type
-	src.count = count
-	export_points = value
-	. = ..()
-	var/list/form = GLOB.geo_refined_forms[ore_type]
-	if(form)
-		var/obj/item/sheet_type = form[2]
-		icon = initial(sheet_type.icon)
-		icon_state = initial(sheet_type.icon_state)
-	update_count()
-	var/static/list/connections = list(
-		COMSIG_ATOM_ENTERED = PROC_REF(on_cross),
-		COMSIG_ATOM_INITIALIZED_ON = PROC_REF(on_cross),
-	)
-	AddElement(/datum/element/connect_loc, connections)
-
-/obj/item/research_product/refined_ingots/proc/update_count()
-	var/list/form = GLOB.geo_refined_forms[ore_type]
-	if(form)
-		name = "refined [form[1]] ingots ([count])"
-
-/obj/item/research_product/refined_ingots/proc/on_cross(datum/source, obj/item/research_product/refined_ingots/other)
-	SIGNAL_HANDLER
-	if(istype(other) && !other.throwing)
-		merge_into(other)
-
-/// Adds this bundle to another one of the same kind. Returns whether it did.
-/obj/item/research_product/refined_ingots/proc/merge_into(obj/item/research_product/refined_ingots/other)
-	if(other == src || QDELETED(src) || QDELETED(other) || !ore_type || other.ore_type != ore_type)
-		return FALSE
-	other.count += count
-	other.export_points += export_points
-	other.update_count()
-	count = 0
-	export_points = 0
-	qdel(src)
-	return TRUE
-
-/obj/item/research_product/refined_ingots/attackby(obj/item/I, mob/user, params)
-	if(istype(I, /obj/item/research_product/refined_ingots))
-		var/obj/item/research_product/refined_ingots/held = I
-		if(merge_into(held))
-			to_chat(user, span_notice("You gather them up: [held]."))
-		else
-			balloon_alert(user, "different material")
-		return TRUE
-	return ..()
-
-/obj/item/research_product/refined_ingots/attack_self(mob/user)
-	. = ..()
-	if(!GLOB.geo_refined_forms[ore_type])
-		return
-	var/amount = count
-	if(count > 1 && user.client)
-		amount = tgui_input_number(user, "Break how many down into sheets?[ispath(GLOB.geo_refined_forms[ore_type][2], /obj/item/stack/sheet/mineral) && ore_type != /obj/item/ore/coal && ore_type != /obj/item/ore/phoron ? "" : " These sheets sell for little or nothing."]", "Refined ingots", count, count, 0)
-	if(!amount || QDELETED(src) || user.get_active_held_item() != src)
-		return
-	if(!do_after(user, 2 SECONDS, NONE, src, BUSY_ICON_GENERIC))
-		return
-	break_down(amount, user)
-
-/// Turns some of the ingots into the same number of sheets, dropped at the user's feet.
-/obj/item/research_product/refined_ingots/proc/break_down(amount, mob/user)
-	amount = min(amount, count)
-	var/list/form = GLOB.geo_refined_forms[ore_type]
-	if(QDELETED(src) || amount < 1 || !form)
-		return
-	var/obj/item/stack/sheet_type = form[2]
-	var/atom/destination = user ? get_turf(user) : drop_location()
-	export_points -= round(export_points * amount / count)
-	count -= amount
-	if(user)
-		to_chat(user, span_notice("You break the ingots down into [amount] [initial(sheet_type.singular_name) || "sheet"]\s."))
-	new sheet_type(destination, amount)
-	playsound(destination, 'sound/items/deconstruct.ogg', 25, TRUE)
-	if(count)
-		update_count()
-	else
-		qdel(src)
-
-/obj/item/research_product/refined_ingots/examine(mob/user)
-	. = ..()
-	. += span_notice("The assay mark values the bundle at [export_points] supply points. Or use it in hand to break it down into sheets.")
-
-/obj/item/research_product/refined_ingots/supply_export(faction_selling, mob/user)
-	if(!export_points)
-		return FALSE
-	SSpoints.add_supply_points(faction_selling, export_points)
-	SSpoints.add_dropship_points(faction_selling, round(export_points / 2))
-	GLOB.round_statistics.points_from_mining += export_points
-	return list(new /datum/export_report(export_points, name, faction_selling, round(export_points / 2)))
+/// Drops everything it has refined.
+/obj/machinery/ore_refinery/proc/eject_sheets(atom/destination)
+	var/list/ready = refined
+	refined = list()
+	for(var/ore_type in ready)
+		geo_make_sheets(ore_type, ready[ore_type], destination)

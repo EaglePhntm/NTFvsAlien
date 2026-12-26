@@ -13,6 +13,8 @@
 GLOBAL_LIST_EMPTY(geo_deposits)
 /// Mined veins, as list(x, y, z, world.time), to keep new veins from regrowing on the same spot.
 GLOBAL_LIST_EMPTY(geo_depleted_veins)
+/// Every site surveys have charted this round: list(x, y, z)
+GLOBAL_LIST_EMPTY(geo_past_sites)
 
 /// Supply points per assayed ore when sold raw. Dropship points are half that.
 GLOBAL_LIST_INIT(geo_ore_values, list(
@@ -234,9 +236,16 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 				return FALSE
 	return TRUE
 
-/// Picks a random turf for a new deposit on z level `z_level`, or null if none was found.
-/// With a `center` and `range`, only looks that many tiles around it.
-/proc/geo_find_deposit_turf(z_level, deposit_type, turf/center, range = 0)
+/// How far a turf is from the nearest site charted earlier in the round, up to GEO_SURVEY_SPREAD.
+/proc/geo_spread_score(turf/candidate)
+	. = GEO_SURVEY_SPREAD
+	for(var/list/site AS in GLOB.geo_past_sites)
+		if(site[3] == candidate.z)
+			. = min(., max(abs(site[1] - candidate.x), abs(site[2] - candidate.y)))
+
+/// Picks a random turf for a new deposit on z level `z_level`, away from earlier sites, or null if none was found.
+/// With a `center` and `range`, only looks that many tiles around it, and no closer than `min_distance` if there's room.
+/proc/geo_find_deposit_turf(z_level, deposit_type, turf/center, range = 0, min_distance = 0)
 	var/min_x = 5
 	var/min_y = 5
 	var/max_x = world.maxx - 5
@@ -246,11 +255,27 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 		min_y = max(min_y, center.y - range)
 		max_x = min(max_x, center.x + range)
 		max_y = min(max_y, center.y + range)
-	for(var/attempt in 1 to 500)
-		var/turf/candidate = locate(rand(min_x, max_x), rand(min_y, max_y), z_level)
-		if(geo_valid_deposit_turf(candidate, deposit_type))
-			return candidate
-	return null
+	if(center?.z != z_level)
+		min_distance = 0
+	while(TRUE)
+		var/turf/best
+		var/best_score = -1
+		var/compared = 0
+		for(var/attempt in 1 to 500)
+			var/turf/candidate = locate(rand(min_x, max_x), rand(min_y, max_y), z_level)
+			if(min_distance && get_dist(candidate, center) < min_distance)
+				continue
+			if(!geo_valid_deposit_turf(candidate, deposit_type))
+				continue
+			var/score = geo_spread_score(candidate)
+			if(score > best_score)
+				best = candidate
+				best_score = score
+			if(score >= GEO_SURVEY_SPREAD || ++compared >= GEO_SURVEY_CANDIDATES)
+				break
+		if(best || !min_distance)
+			return best
+		min_distance = round(min_distance / 2) // walled in: look closer
 
 /// Removes the oldest deposit of a type found by this faction that nobody has started drilling. Returns its site id, or null if there's none.
 /proc/geo_retire_oldest_deposit(deposit_type, faction)
@@ -330,7 +355,7 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 
 // The export pad only sells a few kinds of loose item, and ore isn't one. So that ore tipped out of
 // its crate can still be sold there, any loose assayed ore on the pad is boxed up when it's used.
-// The same goes for mineral sheets.
+// The same goes for sheets.
 /obj/machinery/exportpad/attack_hand(mob/living/user)
 	if(anchored && powered())
 		var/turf/pad_turf = get_turf(src)
@@ -342,12 +367,12 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 				bundle = new(pad_turf)
 				bundle.name = "loose ore bundle"
 			ore.forceMove(bundle)
-		for(var/obj/item/stack/sheet/mineral/sheets in pad_turf)
-			if(!geo_sheet_value(sheets))
+		for(var/obj/item/stack/sheet/sheets in pad_turf)
+			if(!sheets.get_export_value()[1])
 				continue
 			if(!bundle)
 				bundle = new(pad_turf)
-				bundle.name = "loose mineral bundle"
+				bundle.name = "loose sheet bundle"
 			sheets.forceMove(bundle)
 	return ..()
 

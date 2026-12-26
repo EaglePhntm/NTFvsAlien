@@ -50,7 +50,7 @@
 
 /datum/supply_packs/geo_survey/refinery
 	name = "Ore refinery"
-	notes = "Refines assayed ore into ingots, worth 60% more or broken down into sheets. Drag it somewhere with power and wrench it down."
+	notes = "Refines assayed ore into sheets, worth 60% more than the ore. Drag it somewhere with power and wrench it down. Works with conveyor belts."
 	contains = list(/obj/machinery/ore_refinery/packed)
 	containertype = null
 	cost = 100

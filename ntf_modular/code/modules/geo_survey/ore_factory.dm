@@ -1,7 +1,7 @@
 /*
  * Refining ore on a factory line: UNBOXER -> HEATER -> FORMER.
  * Drag a crate of assayed ore onto a bolted down unboxer. It feeds the ore out one at a time, and the
- * former stamps out the same ingots the ore refinery makes.
+ * former stamps out the same sheets the ore refinery makes.
  */
 
 GLOBAL_LIST_INIT(ore_factory_recipe, list(
@@ -12,23 +12,20 @@ GLOBAL_LIST_INIT(ore_factory_recipe, list(
 /obj/item/factory_part/ore
 	name = "ore charge"
 	desc = "A measured charge of ore. It needs a heater, then a former."
-	result = /obj/item/research_product/refined_ingots
+	result = /obj/item/stack/sheet/metal
 	/// The ore this was made from
 	var/ore_type = /obj/item/ore/iron
-	/// Supply points the finished ingot sells for
-	var/ingot_value = 0
 
 /obj/item/factory_part/ore/Initialize(mapload, obj/item/ore/ore)
 	. = ..()
 	recipe = GLOB.ore_factory_recipe
 	if(ore)
 		ore_type = ore.type
-		ingot_value = round(ore.assay_value * GEO_REFINE_MULTIPLIER)
 		name = "[ore.name] charge"
 
 /obj/item/factory_part/ore/advance_stage()
 	if(stage >= length(recipe))
-		new result(loc, ore_type, 1, ingot_value)
+		geo_make_sheets(ore_type, 1, loc)
 		qdel(src)
 		return
 	. = ..()
