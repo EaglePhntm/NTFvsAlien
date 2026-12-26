@@ -24,10 +24,17 @@
 	med_hud_set_status()
 	handle_regular_hud_updates()
 
-	var/health_deficiency = max(1 - (health / maxHealth) * 100, staminaloss)
+	// Wounds slow us by 0.5 at half health, up to 1 at zero health and more below that. Pain slows us separately.
+	// Robots, synthetics and zombies don't feel their wounds, so they keep their speed.
+	var/health_lost_percent = (1 - health / maxHealth) * 100
+	var/damage_slowdown = 0
+	if(health_lost_percent >= 50 && !isrobot(src) && !issynth(src) && !iszombie(src))
+		damage_slowdown = health_lost_percent / 100
+	if(staminaloss >= 50)
+		damage_slowdown = max(damage_slowdown, staminaloss / 50)
 
-	if(health_deficiency >= 50)
-		add_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN, TRUE, 0, NONE, TRUE, health_deficiency / 50)
+	if(damage_slowdown)
+		add_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN, TRUE, 0, NONE, TRUE, damage_slowdown)
 	else
 		remove_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN)
 
