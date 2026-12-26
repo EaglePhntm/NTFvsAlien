@@ -51,6 +51,8 @@
 	var/r_skin = 0
 	var/g_skin = 0
 	var/b_skin = 0
+	///Per-character blood colour override. Falls back to the species blood colour when unset.
+	var/character_blood_color = null
 
 	//Species specific
 	var/moth_wings = "Plain"

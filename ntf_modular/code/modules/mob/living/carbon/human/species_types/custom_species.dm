@@ -58,6 +58,79 @@
 
 	inherent_actions = list(/datum/action/ability/last_stand)
 
+/datum/species/resurgentis/proc/random_essence_color()
+	var/static/list/essence_colors = list(
+		"#FF00FF", // magenta
+		"#00FFFF", // cyan
+		"#39FF14", // neon green
+		"#FF3131", // neon red
+		"#FFD700", // gold
+		"#FF6EC7", // neon pink
+		"#8A2BE2", // violet
+		"#FF8C00", // orange
+		"#1E90FF", // blue
+		"#00FF7F", // spring green
+		"#FF4500", // orange red
+		"#7DF9FF", // electric blue
+	)
+	if(prob(2))
+		return "#FFFFFF" // Extremely rare white essence.
+	return pick(essence_colors)
+
+/datum/species/resurgentis/proc/apply_essence_color_to_human(mob/living/carbon/human/H, essence_color)
+	var/red = hex2num(copytext(essence_color, 2, 4))
+	var/green = hex2num(copytext(essence_color, 4, 6))
+	var/blue = hex2num(copytext(essence_color, 6, 8))
+	H.r_hair = red
+	H.g_hair = green
+	H.b_hair = blue
+	H.r_facial = red
+	H.g_facial = green
+	H.b_facial = blue
+	H.r_grad = red
+	H.g_grad = green
+	H.b_grad = blue
+	H.r_eyes = red
+	H.g_eyes = green
+	H.b_eyes = blue
+	H.hair_emissive = TRUE
+	H.eye_emissive = TRUE
+	H.allow_emissives = TRUE
+	H.character_blood_color = essence_color
+
+/datum/species/resurgentis/proc/apply_essence_color_to_preferences(datum/preferences/prefs, essence_color)
+	var/red = hex2num(copytext(essence_color, 2, 4))
+	var/green = hex2num(copytext(essence_color, 4, 6))
+	var/blue = hex2num(copytext(essence_color, 6, 8))
+	prefs.r_hair = red
+	prefs.g_hair = green
+	prefs.b_hair = blue
+	prefs.r_facial = red
+	prefs.g_facial = green
+	prefs.b_facial = blue
+	prefs.r_grad = red
+	prefs.g_grad = green
+	prefs.b_grad = blue
+	prefs.r_eyes = red
+	prefs.g_eyes = green
+	prefs.b_eyes = blue
+	prefs.blood_color = essence_color
+	prefs.hair_emissive = TRUE
+	prefs.eye_emissive = TRUE
+	prefs.allow_emissives = TRUE
+
+/datum/species/resurgentis/randomize_npc_appearance(mob/living/carbon/human/H)
+	var/essence_color = random_essence_color()
+	if(base_color)
+		H.body_color = base_color
+	apply_essence_color_to_human(H, essence_color)
+
+/datum/species/resurgentis/randomize_character_preferences(datum/preferences/prefs)
+	var/essence_color = random_essence_color()
+	if(base_color)
+		prefs.body_color = base_color
+	apply_essence_color_to_preferences(prefs, essence_color)
+
 /datum/species/resurgentis/apply_damage(damage, damagetype, def_zone, blocked, sharp, edge, updating_health, penetration, mob/living/attacker, mob/living/carbon/human/victim)
 	. = ..()
 	var/health = (victim.status_flags & GODMODE) ? victim.maxHealth : (victim.maxHealth - victim.getFireLoss() - victim.getBruteLoss())
