@@ -204,6 +204,14 @@ SUBSYSTEM_DEF(outerlands_seam)
 /datum/controller/subsystem/outerlands_seam/proc/walkable(turf/spot)
 	return isopenturf(spot) && !isspaceturf(spot) && !isopenspaceturf(spot) && !istype(spot, /turf/open/liquid)
 
+/// Whether this tile is on a strip that the copies cover, or will once the round has started. Whatever is put there is lost.
+/datum/controller/subsystem/outerlands_seam/proc/is_covered(turf/spot)
+	if(!laid_out && !building)
+		return FALSE
+	if(ground_row && spot.z == ground_z)
+		return spot.y < ground_row
+	return outer_row && spot.z == outer_z && spot.y > outer_row
+
 /datum/controller/subsystem/outerlands_seam/proc/try_build()
 	build()
 	building = FALSE

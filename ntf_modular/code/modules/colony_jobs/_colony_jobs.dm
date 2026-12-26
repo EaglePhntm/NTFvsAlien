@@ -133,6 +133,8 @@ SUBSYSTEM_DEF(colony_jobs)
 	var/area/candidate_area = candidate.loc
 	if(istype(candidate_area, /area/shuttle) || (candidate_area.area_flags & (MARINE_BASE|NEAR_FOB|NO_CONSTRUCTION)))
 		return FALSE
+	if(SSouterlands_seam?.is_covered(candidate))
+		return FALSE
 	for(var/obj/thing in candidate)
 		if(crush_plants && istype(thing, /obj/structure/flora))
 			continue
