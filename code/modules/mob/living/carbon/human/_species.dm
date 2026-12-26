@@ -265,6 +265,14 @@
 		H.visible_message(span_notice("[H] hugs [target] to make [target.p_them()] feel better!"), \
 					span_notice("You hug [target] to make [target.p_them()] feel better!"), null, 4)
 
+///Applies species-specific random appearance to an NPC.
+/datum/species/proc/randomize_npc_appearance(mob/living/carbon/human/H)
+	return
+
+///Applies species-specific random appearance preferences to a newly generated character.
+/datum/species/proc/randomize_character_preferences(datum/preferences/prefs)
+	return
+
 ///Generates a random name from namepool
 /datum/species/proc/random_name(gender)
 	return GLOB.namepool[namepool].get_random_name(gender)

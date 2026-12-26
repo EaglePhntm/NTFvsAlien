@@ -287,8 +287,9 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 
 ///fetches the damage icon part, and caches it if it made a new one
 /mob/living/carbon/human/proc/get_damage_icon_part(damage_state, body_part)
-	if(GLOB.damage_icon_parts["[damage_state]_[species.blood_color]_[body_part]"])
-		return GLOB.damage_icon_parts["[damage_state]_[species.blood_color]_[body_part]"]
+	var/blood_color = get_blood_color()
+	if(GLOB.damage_icon_parts["[damage_state]_[blood_color]_[body_part]"])
+		return GLOB.damage_icon_parts["[damage_state]_[blood_color]_[body_part]"]
 
 	var/brute_state = copytext(damage_state, 1, 2)
 	var/burn_state = copytext(damage_state, 2)
@@ -297,11 +298,11 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	var/icon/damage_mask_icon = icon(species.damage_mask_icon, get_damage_mask_state(body_part))
 	var/icon/DI = icon('icons/mob/dam_human.dmi', "00") //starts blank
 	if(species.species_flags & GREYSCALE_BLOOD)
-		DI.Blend(species.blood_color, ICON_MULTIPLY) 	//coloring with species' blood color
+		DI.Blend(blood_color, ICON_MULTIPLY) 	//coloring with species' blood color
 	DI.Blend(brute_state_icon, ICON_OVERLAY)			//add bruises
 	DI.Blend(burn_state_icon, ICON_OVERLAY)				//add burns
 	DI.Blend(damage_mask_icon, ICON_MULTIPLY)			//mask with this organ's pixels
-	GLOB.damage_icon_parts["[damage_state]_[species.blood_color]_[body_part]"] = DI
+	GLOB.damage_icon_parts["[damage_state]_[blood_color]_[body_part]"] = DI
 	return DI
 
 /mob/living/carbon/human/proc/get_damage_mask_state(body_part)

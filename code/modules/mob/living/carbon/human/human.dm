@@ -22,6 +22,8 @@
 	H.add_hud_to(usr)
 
 	randomize_appearance()
+	if(!client)
+		npc_characterise()
 
 	AddComponent(/datum/component/personal_crafting)
 	AddComponent(/datum/component/bump_attack, FALSE, FALSE)
@@ -791,6 +793,7 @@
 
 	var/datum/species/oldspecies = species
 
+	character_blood_color = null
 	species = GLOB.all_species[new_species]
 
 	if(!species)

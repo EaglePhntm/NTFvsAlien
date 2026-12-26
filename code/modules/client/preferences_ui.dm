@@ -776,7 +776,7 @@
 			if(!(digitigrade_legs in digitigrade_leg_options()))
 				digitigrade_legs = "Normal"
 			if(should_refresh_species_body_color(old_species, S))
-				body_color = S.flesh_color
+				body_color = S.base_color || S.flesh_color
 			if(!isnull(S.species_description))
 				to_chat(user, span_notice("Species information: [S.species_description]"))
 			update_preview_icon()

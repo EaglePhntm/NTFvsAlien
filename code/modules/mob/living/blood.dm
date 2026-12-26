@@ -195,7 +195,7 @@
 	return "#dffc00"
 
 /mob/living/carbon/human/get_blood_color()
-	return species.blood_color
+	return character_blood_color || species?.blood_color || "#A10808"
 
 
 //todo make these return values defines
@@ -306,7 +306,7 @@
 	if(species.species_flags & NO_BLOOD)
 		return
 
-	b_color = species.blood_color
+	b_color = get_blood_color()
 
 	..()
 
