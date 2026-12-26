@@ -48,9 +48,15 @@
 
 /datum/arrival_group/investigation
 	name = "CMB Investigation"
-	description = "CMB deputies who help the local marshals find wanted people and insurgents."
+	description = "CMB deputies, a robot dog with its handler, and an observer. They help the local marshals find wanted people and insurgents."
 	briefing = list("Headquarters sent you because too many people here are wanted, and there's talk of an insurgency.")
-	roles = list(/datum/arrival_role/deputy/investigation, /datum/arrival_role/deputy/investigation)
+	roles = list(
+		/datum/arrival_role/deputy/investigation,
+		/datum/arrival_role/k99_handler,
+		/datum/arrival_role/ufc_observer,
+		/datum/arrival_role/k99,
+		/datum/arrival_role/deputy/investigation,
+	)
 	radio_message = "A shuttle of the Colonial Marshals is coming in to land. They're here to help with an investigation."
 
 /datum/arrival_group/clf_reinforcements

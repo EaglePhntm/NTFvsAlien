@@ -132,6 +132,7 @@
 /datum/job/clf/reinforcement/after_spawn(mob/living/new_member, mob/player, latejoin = FALSE)
 	. = ..()
 	GLOB.clf_cell.members -= player.mind
+	GLOB.clf_cell.recruits |= player.mind
 
 /datum/outfit/job/clf/reinforcement
 	name = "CLF Insurgent"

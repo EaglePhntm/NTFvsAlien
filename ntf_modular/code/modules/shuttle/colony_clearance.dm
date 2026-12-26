@@ -168,3 +168,15 @@
 		return
 	log_game("[key_name(src)] was turned back from the colony, which is still closed.")
 	forceMove(back_to)
+
+/// Walking over the line is a way into a closed colony too, also inside a crate that someone else drags.
+/datum/controller/subsystem/outerlands_seam/may_cross(atom/movable/who, turf/target)
+	if(!is_ground_level(target.z) || is_ground_level(who.z))
+		return ..()
+	var/mob/living/refused = find_refused(list(who))
+	if(!refused)
+		return ..()
+	if(TIMER_COOLDOWN_FINISHED(refused, "refused_at_line")) // They may keep walking against it.
+		TIMER_COOLDOWN_START(refused, "refused_at_line", 3 SECONDS)
+		tell_not_cleared(refused)
+	return FALSE
