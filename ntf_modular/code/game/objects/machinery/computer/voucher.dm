@@ -130,9 +130,9 @@
 	faction = FACTION_ICC
 	req_access = list(ACCESS_ICC_CARGO)
 
-/obj/machinery/computer/voucher/clf
-	faction = FACTION_CLF
-	req_access = list(ACCESS_CLF_CARGO)
+/obj/machinery/computer/voucher/cult
+	faction = FACTION_CULT
+	req_access = list(ACCESS_CULT_CARGO)
 
 /obj/machinery/computer/voucher/vsd
 	faction = FACTION_VSD

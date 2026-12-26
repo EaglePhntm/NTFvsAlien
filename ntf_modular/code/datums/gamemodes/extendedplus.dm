@@ -5,8 +5,8 @@
 	round_type_flags = MODE_INFESTATION|MODE_PSY_POINTS|MODE_PSY_POINTS_ADVANCED|MODE_HIJACK_POSSIBLE|MODE_SILO_RESPAWN|MODE_ALLOW_XENO_QUICKBUILD|MODE_MUTATIONS_OBTAINABLE|MODE_XENO_GRAB_DEAD_ALLOWED
 	round_type_flags2 = MODE_2_SINGLE_USE_NUKE_DISK_GENERATOR|MODE_2_CHILL_RULES
 	shutters_drop_time = 3 MINUTES
-	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CLF, FACTION_ICC, FACTION_VSD)
-	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CLF, FACTION_ICC, FACTION_VSD)
+	factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_XENO_NORMAL, FACTION_CULT, FACTION_ICC, FACTION_VSD)
+	human_factions = list(FACTION_TERRAGOV, FACTION_SOM, FACTION_CULT, FACTION_ICC, FACTION_VSD)
 	valid_job_types = list(
 		/datum/job/terragov/command/captain = 1,
 		/datum/job/terragov/command/fieldcommander = 1,
@@ -27,7 +27,7 @@
 		/datum/job/terragov/medical/researcher = 3,
 		/datum/job/terragov/civilian/liaison = 1,
 		/datum/job/terragov/silicon/synthetic = 4,
-		/datum/job/clf/silicon/synthetic/clf = 1,
+		/datum/job/cult/silicon/synthetic/cult = 1,
 		/datum/job/som/silicon/synthetic/som = 1,
 		/datum/job/terragov/silicon/ai = 1,
 		/datum/job/terragov/squad/engineer = 8,
@@ -74,11 +74,11 @@
 		/datum/job/som/squad/leader = 4,
 		/datum/job/som/squad/veteran = 4,
 		/datum/job/other/prisonersom = 2,
-		//clf is less than som as a third major faction due being merged with xenos, they still got inf standards
-		/datum/job/clf/standard = -1,
-		/datum/job/clf/leader = 2,
-		/datum/job/clf/specialist = 2,
-		/datum/job/clf/medic = 4, //2 more than should be for benos and shit that may be healed
+		//cult is less than som as a third major faction due being merged with xenos, they still got inf standards
+		/datum/job/cult/standard = -1,
+		/datum/job/cult/leader = 2,
+		/datum/job/cult/specialist = 2,
+		/datum/job/cult/medic = 4, //2 more than should be for benos and shit that may be healed
 /* doesnt work anymore
 		/datum/job/mothellian/standard = 8,
 		/datum/job/mothellian/medic = 4,

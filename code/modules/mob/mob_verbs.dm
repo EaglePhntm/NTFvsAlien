@@ -197,7 +197,7 @@
 
 	// List of base choosable factions, taken job is a subtype of these.
 	var/list/static/base_faction_list = list(
-		/datum/job/clf,
+		/datum/job/cult,
 		/datum/job/icc,
 		/datum/job/vsd,
 		/datum/job/survivor,

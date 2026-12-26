@@ -94,6 +94,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/quick_equip = list()
 	var/list/gear
 	var/list/job_preferences = list()
+	///Names of the antagonist roles this character may be picked for. Empty means never.
+	var/list/antag_roles = list()
 
 	/*NTF removal
 	//Clothing

@@ -13,6 +13,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	RADIO_CHANNEL_DELTA = RADIO_TOKEN_DELTA,
 	RADIO_CHANNEL_PMC = RADIO_TOKEN_PMC,
 	RADIO_CHANNEL_CIV_GENERAL = RADIO_TOKEN_CIV_GENERAL,
+	RADIO_CHANNEL_CLF = RADIO_TOKEN_CLF,
 	RADIO_CHANNEL_CMB = RADIO_TOKEN_CMB,
 ))
 
@@ -205,8 +206,8 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 		camera = new /obj/machinery/camera/headset/som(src)
 	else if(faction == FACTION_VSD)
 		camera = new /obj/machinery/camera/headset/kn(src)
-	else if(faction == FACTION_CLF)
-		camera = new /obj/machinery/camera/headset/clf(src)
+	else if(faction == FACTION_CULT)
+		camera = new /obj/machinery/camera/headset/cult(src)
 	else
 		camera = new(src)
 

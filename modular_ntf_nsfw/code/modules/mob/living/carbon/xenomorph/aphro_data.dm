@@ -99,7 +99,7 @@
 		GLOB.job_specific_points_vendor[SQUAD_SLUT] = GLOB.marine_gear_listed_products
 	if(GLOB.job_specific_clothes_vendor)
 		GLOB.job_specific_clothes_vendor[SQUAD_SLUT] = GLOB.marine_clothes_listed_products
-	// Restore the adult CLF paygrade labels through the base's neutral extension list.
+	// Restore the adult CULT paygrade labels through the base's neutral extension list.
 	if(GLOB.paygrade_overrides)
 		GLOB.paygrade_overrides["CLTO"] = list("CLTO", "Cult Offering")
 	initialize_nsfw_global_integration()

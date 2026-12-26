@@ -31,7 +31,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/obj/structure/transmitter/clf_net{
+/obj/structure/transmitter/cult_net{
 	phone_category = "Church Base";
 	pixel_x = 18;
 	pixel_y = 6;
@@ -39,7 +39,7 @@
 	phone_id = "Gambling Room"
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "acM" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/stairs/seamless{
@@ -47,14 +47,14 @@
 	},
 /obj/structure/prop/mainship/railing,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "acP" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
 	pixel_y = 9
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "adK" = (
 /obj/effect/landmark/start/job/vsd,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -82,7 +82,7 @@
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "afd" = (
 /turf/open/floor/plating/ground/concrete/lines,
 /area/antag_ship/icc/hangar/east)
@@ -251,7 +251,7 @@
 /turf/open/floor/redthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "aqn" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -332,7 +332,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "avt" = (
 /obj/machinery/prop/computer/crew,
 /turf/open/floor/mainship/mono,
@@ -354,7 +354,7 @@
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "avU" = (
 /obj/machinery/bioprinter/stocked,
 /obj/item/reagent_containers/glass/beaker/biomass,
@@ -385,7 +385,7 @@
 	},
 /obj/structure/table/urban/shiny_black,
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "axK" = (
 /turf/open/floor/mainship/red{
 	dir = 6
@@ -416,13 +416,13 @@
 /obj/item/reagent_containers/blood/OMinus,
 /obj/item/tank/anesthetic,
 /turf/open/floor/whitecyanfour,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "azH" = (
 /obj/structure/table/urban/shiny_black,
 /turf/open/floor/redfour{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "azY" = (
 /obj/machinery/vending/som/armor_supply,
 /turf/open/floor/mainship/mono,
@@ -435,19 +435,19 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "aAT" = (
 /obj/effect/urban/decal/road/road_edge/seven,
 /obj/effect/urban/decal/road/lines2,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "aAY" = (
 /obj/machinery/computer/sleep_console,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
 "aBV" = (
 /turf/closed/wall/mainship/outer/reinforced,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "aBZ" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -536,7 +536,7 @@
 	pixel_y = 15
 	},
 /turf/open/floor/purpthree,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "aGI" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -558,7 +558,7 @@
 /area/antag_ship/vsd/port)
 "aGX" = (
 /turf/closed/mineral/smooth,
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "aHl" = (
 /obj/docking_port/stationary/supplyicc,
 /turf/open/floor/mainship/empty,
@@ -575,7 +575,7 @@
 /obj/structure/cable,
 /obj/machinery/door/airlock/urban/generic_solid,
 /turf/open/floor/urban/wood/darkerwood,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "aKx" = (
 /obj/structure/largecrate/supply/supplies/plasteel{
 	pixel_y = 26;
@@ -587,7 +587,7 @@
 /turf/open/floor/kutjevo/colors/yellow/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "aKI" = (
 /obj/item/flashlight/lantern,
 /turf/open/floor/plating/ground/dirt,
@@ -625,7 +625,7 @@
 /turf/open/floor/purpthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "aMY" = (
 /turf/closed/shuttle/ert{
 	icon_state = "rightengine_2";
@@ -707,7 +707,7 @@
 /area/antag_ship/som/preparation)
 "aRN" = (
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "aSI" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -744,7 +744,7 @@
 /turf/open/floor/redthree{
 	dir = 10
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "aXr" = (
 /obj/machinery/bodyscanner,
 /turf/open/floor/mainship/sterile,
@@ -752,7 +752,7 @@
 "aXU" = (
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "aZi" = (
 /obj/structure/bed/chair,
 /turf/open/floor/mainship/mono,
@@ -770,14 +770,14 @@
 /obj/effect/urban/decal/road/lines1,
 /obj/effect/urban/decal/road/road_edge,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "baC" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "baG" = (
 /obj/machinery/vending/MarineMed/Blood{
 	isshared = 0
@@ -794,7 +794,7 @@
 	dir = 4
 	},
 /turf/open/floor/urban/wood/darkerwood,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "baP" = (
 /obj/structure/cable,
 /obj/machinery/power/terminal{
@@ -831,7 +831,7 @@
 	dir = 1
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "bcF" = (
 /obj/item/flashlight/lamp,
 /obj/structure/table,
@@ -839,7 +839,7 @@
 /area/antag_ship/icc/living_area)
 "bcL" = (
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "bei" = (
 /obj/structure/closet/secure_closet/personal,
 /turf/open/floor/mainship/mono,
@@ -881,7 +881,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "bih" = (
 /obj/machinery/computer/autodoc_console,
 /turf/open/floor/mainship/mono,
@@ -904,7 +904,7 @@
 	pixel_x = -2
 	},
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "bjT" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
 /turf/open/floor/mainship/mono,
@@ -944,7 +944,7 @@
 /turf/open/floor/purpthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "blZ" = (
 /obj/structure/table/black,
 /obj/item/clothing/suit/space/syndicate,
@@ -965,7 +965,7 @@
 	pixel_y = 19
 	},
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "bmW" = (
 /obj/machinery/light{
 	dir = 1
@@ -985,7 +985,7 @@
 /obj/structure/cable,
 /obj/machinery/light,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "bnh" = (
 /obj/machinery/light{
 	dir = 1
@@ -999,7 +999,7 @@
 "bnx" = (
 /obj/structure/window/framed/urban/reinforced,
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "bnH" = (
 /obj/structure/bed/chair/dropship/pilot{
 	dir = 1
@@ -1023,7 +1023,7 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "boT" = (
 /obj/structure/table/reinforced,
 /obj/structure/paper_bin{
@@ -1050,7 +1050,7 @@
 	},
 /obj/item/reagent_containers/food/snacks/grown/harebell,
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "bpz" = (
 /obj/structure/disposalpipe/segment,
 /turf/closed/wall/r_wall/kutjevo/hull,
@@ -1074,7 +1074,7 @@
 /turf/closed/shuttle/ert/engines/right{
 	dir = 8
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "bsP" = (
 /obj/machinery/light{
 	dir = 8
@@ -1097,7 +1097,7 @@
 	id = "clfcrashland"
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "bvn" = (
 /obj/effect/map_spawner/hypersleep/explo{
 	anchored = 1
@@ -1105,12 +1105,12 @@
 /turf/open/floor/purpthree{
 	dir = 11
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "bvt" = (
 /obj/effect/urban/decal/road/road_edge/eight,
 /obj/effect/urban/decal/road/lines2,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "bvL" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -1163,7 +1163,7 @@
 	dir = 1
 	},
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "byE" = (
 /obj/machinery/light,
 /turf/open/floor/mainship/red{
@@ -1196,7 +1196,7 @@
 	pixel_y = 16
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "bAc" = (
 /turf/open/floor/mainship/blue{
 	dir = 10
@@ -1235,7 +1235,7 @@
 /turf/open/floor/orange_edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "bBZ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -1280,7 +1280,7 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "bDG" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 8
@@ -1319,7 +1319,7 @@
 /area/antag_ship/som/mess)
 "bGB" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "bGL" = (
 /obj/structure/window/reinforced/west,
 /turf/open/floor/grass,
@@ -1354,7 +1354,7 @@
 /area/antag_ship/icc/medical_room)
 "bIB" = (
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "bIC" = (
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/engineering/technology_scanner,
@@ -1368,7 +1368,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "bIZ" = (
 /obj/structure/sign/prop2{
 	dir = 4
@@ -1396,7 +1396,7 @@
 /turf/open/urban/street/sidewalkcenter{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "bKC" = (
 /obj/machinery/disposal,
 /turf/open/floor/mainship/mono,
@@ -1416,7 +1416,7 @@
 	dir = 1
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "bLJ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -1442,7 +1442,7 @@
 	pixel_y = 30
 	},
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "bNr" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -1485,12 +1485,12 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/dirt_alt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "bPu" = (
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 7
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "bPT" = (
 /obj/machinery/telecomms/receiver/preset_left/som,
 /turf/open/floor/bcircuit/anim,
@@ -1545,7 +1545,7 @@
 /obj/effect/urban/decal/road/road_edge/six,
 /obj/effect/urban/decal/road/lines3,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "bSR" = (
 /obj/effect/turf_decal/warning_stripes/smartgunner,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -1573,7 +1573,7 @@
 /obj/effect/urban/decal/road/lines3,
 /obj/effect/urban/decal/road/road_edge/eleven,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "bZo" = (
 /obj/machinery/vending/weapon/icc,
 /obj/machinery/light/mainship{
@@ -1612,7 +1612,7 @@
 	dir = 1
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "cbK" = (
 /obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/mainship/mono,
@@ -1623,7 +1623,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/mess)
 "ccR" = (
-/obj/structure/transmitter/clf_net{
+/obj/structure/transmitter/cult_net{
 	phone_category = "Church Base";
 	pixel_y = 32;
 	phone_id = "Requisitions"
@@ -1631,7 +1631,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "cde" = (
 /obj/structure/closet/secure_closet/engineering_welding,
 /turf/open/floor/mainship/mono,
@@ -1666,17 +1666,17 @@
 	},
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "cee" = (
 /turf/open/floor/mainship/empty,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "ceD" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "ceX" = (
 /obj/structure/catwalk,
 /turf/open/floor/plating,
@@ -1738,7 +1738,7 @@
 	dir = 10
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "ciZ" = (
 /obj/item/tool/soap{
 	desc = "Don't pick it up."
@@ -1753,13 +1753,13 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "cjw" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "cjR" = (
 /turf/closed/wall/mainship/outer,
 /area/antag_ship)
@@ -1772,7 +1772,7 @@
 "ckn" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/yellow/edge,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "ckA" = (
 /obj/machinery/iv_drip,
 /turf/open/floor/iron/dark/smooth_edge,
@@ -1805,7 +1805,7 @@
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/machinery/door/airlock/urban/generic,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "coq" = (
 /obj/structure/largecrate/supply/supplies/metal,
 /obj/machinery/light{
@@ -1877,15 +1877,15 @@
 "cuv" = (
 /obj/effect/turf_decal/siding/wood/corner,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "cuN" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/structure/bed/chair/sofa/right,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "cvg" = (
 /obj/machinery/light,
 /obj/structure/bed/chair{
@@ -1915,7 +1915,7 @@
 	layer = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "cvV" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 8;
@@ -1930,7 +1930,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "cwk" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -1956,7 +1956,7 @@
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/effect/mapping_helpers/airlock/free_access,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "cxs" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/living_area)
@@ -1983,7 +1983,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "cyG" = (
 /obj/item/reagent_containers/cup/glass/waterbottle/empty,
 /turf/open/floor/plating/ground/dirt,
@@ -2058,11 +2058,11 @@
 /turf/open/shuttle/dropship/three,
 /area/shuttle/transport)
 "cGC" = (
-/obj/docking_port/stationary/supplyclf,
+/obj/docking_port/stationary/supplycult,
 /turf/open/floor/mainship/empty,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "cGG" = (
-/obj/machinery/telecomms/hub/preset/clf{
+/obj/machinery/telecomms/hub/preset/cult{
 	pixel_y = 7;
 	pixel_x = 3
 	},
@@ -2074,7 +2074,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/orange/hidden/layer1,
 /turf/open/floor/mainship/tcomms,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "cHj" = (
 /obj/structure/closet/firecloset/full,
 /turf/open/floor/mainship/mono,
@@ -2097,7 +2097,7 @@
 	color = "#848484"
 	},
 /turf/open/floor/kutjevo/colors/red/edge,
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "cJg" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -2109,7 +2109,7 @@
 /area/antag_ship/som/preparation)
 "cJU" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "cKl" = (
 /obj/structure/table/mainship,
 /obj/item/storage/pouch/tools/icc/full,
@@ -2133,7 +2133,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "cLB" = (
 /obj/structure/bed,
 /obj/effect/spawner/random/misc/bedsheet,
@@ -2168,7 +2168,7 @@
 	dir = 4
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "cNQ" = (
 /obj/structure/table/wood/fancy,
 /obj/item/card/id/dogtag/som,
@@ -2187,7 +2187,7 @@
 /turf/open/floor/kutjevo/colors/red/inner_corner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "cPi" = (
 /obj/structure/rack,
 /obj/item/clothing/underwear/undies/striped_panties,
@@ -2198,7 +2198,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 9
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "cPC" = (
 /obj/structure/table/reinforced,
 /obj/item/tool/crowbar,
@@ -2207,7 +2207,7 @@
 "cPI" = (
 /obj/effect/turf_decal/siding/wood/corner,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "cQa" = (
 /obj/structure/extinguisher_cabinet,
 /turf/closed/wall/mainship/gray,
@@ -2217,7 +2217,7 @@
 /turf/open/floor/redthree{
 	dir = 3
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "cRD" = (
 /obj/structure/bed/chair,
 /obj/item/restraints/handcuffs,
@@ -2249,7 +2249,7 @@
 /obj/item/seeds/goldappleseed,
 /obj/item/book/manual/chef_recipesplus,
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "cSM" = (
 /obj/machinery/door_control{
 	id = "clfarmoury";
@@ -2258,7 +2258,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 7
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "cSO" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/plating/ground/dirt,
@@ -2323,7 +2323,7 @@
 	},
 /obj/machinery/vending/dinnerware,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "dal" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 10
@@ -2353,7 +2353,7 @@
 /obj/structure/cable,
 /obj/effect/mapping_helpers/airlock_autoname,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "ddw" = (
 /obj/machinery/door/airlock/mainship/generic/bathroom,
 /obj/structure/cable,
@@ -2422,7 +2422,7 @@
 /obj/effect/turf_decal/siding/wood/corner,
 /obj/structure/extinguisher_cabinet,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "dhn" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -2458,25 +2458,25 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "djg" = (
 /obj/effect/turf_decal/medical_decals/doc/stripe{
 	dir = 1
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "djG" = (
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 6
 	},
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "djK" = (
 /obj/machinery/vending/engivend/icc,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "djZ" = (
 /turf/open/floor/plating/ground/drought/cave/deep,
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "dkE" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 8
@@ -2500,9 +2500,9 @@
 /obj/structure/bed/chair/pew{
 	dir = 4
 	},
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "dnW" = (
 /obj/structure/window/reinforced/east,
 /obj/structure/toilet,
@@ -2513,9 +2513,9 @@
 /obj/effect/turf_decal/medical_decals/doc/three{
 	dir = 1
 	},
-/obj/effect/landmark/start/job/clf/medic,
+/obj/effect/landmark/start/job/cult/medic,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "doh" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/floor,
@@ -2649,7 +2649,7 @@
 	},
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "dyc" = (
 /obj/machinery/light{
 	dir = 1
@@ -2662,7 +2662,7 @@
 	dir = 4
 	},
 /turf/open/floor/urban/wood/darkerwood,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "dzM" = (
 /obj/structure/largecrate/supply/ammo/shotgun,
 /turf/open/floor/mainship/mono,
@@ -2759,7 +2759,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "dJe" = (
 /obj/structure/sink{
 	dir = 8
@@ -2794,7 +2794,7 @@
 /obj/structure/cable,
 /obj/structure/cable,
 /turf/closed/mineral/smooth,
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "dQm" = (
 /turf/open/floor/plating/ground/concrete/lines{
 	dir = 1
@@ -2823,7 +2823,7 @@
 /turf/open/urban/street/sidewalk{
 	dir = 8
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "dUC" = (
 /obj/structure/table/reinforced,
 /obj/structure/transmitter/colony_net/desk{
@@ -2845,7 +2845,7 @@
 /turf/open/floor/redthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "dVo" = (
 /obj/structure/table/mainship,
 /obj/structure/prop/urban/misc/coffeestuff/coffeemachine1,
@@ -2869,13 +2869,13 @@
 "dWq" = (
 /obj/machinery/light,
 /turf/open/floor/orange_edge,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "dXF" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "dYZ" = (
 /obj/structure/table/black,
 /obj/item/storage/surgical_tray,
@@ -2894,7 +2894,7 @@
 	pixel_y = -4
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "dZt" = (
 /obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
@@ -2907,7 +2907,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 8
 	},
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "ebe" = (
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/icc/medical_room)
@@ -2949,7 +2949,7 @@
 	pixel_y = 15
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "edo" = (
 /obj/structure/cable,
 /obj/effect/landmark/start/job/usl_leader,
@@ -2975,7 +2975,7 @@
 /turf/open/floor/orange_icorner{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "egU" = (
 /obj/machinery/computer/autodoc_console{
 	dir = 8
@@ -2988,7 +2988,7 @@
 	dir = 1
 	},
 /turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "ehz" = (
 /obj/machinery/vending/uniform_supply/icc,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -3068,7 +3068,7 @@
 /turf/open/floor/kutjevo/colors/yellow/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "elV" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 5
@@ -3090,7 +3090,7 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "emJ" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	name = "\improper Dormitories"
@@ -3155,7 +3155,7 @@
 /turf/open/floor/purpfour{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "epF" = (
 /obj/machinery/vending/cola,
 /turf/open/floor/mainship/mono,
@@ -3177,7 +3177,7 @@
 	dir = 4
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "eqH" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
@@ -3202,7 +3202,7 @@
 /turf/open/floor/redthree{
 	dir = 3
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "etn" = (
 /obj/structure/cable,
 /obj/structure/extinguisher_cabinet{
@@ -3211,7 +3211,7 @@
 /turf/open/floor/kutjevo/colors/yellow/inner_corner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "ety" = (
 /obj/effect/map_spawner/hypersleep/explo{
 	anchored = 1
@@ -3219,7 +3219,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "etB" = (
 /obj/effect/turf_decal/siding/wideplating_new/light{
 	dir = 6
@@ -3239,7 +3239,7 @@
 /obj/effect/urban/decal/road/lines3,
 /obj/effect/urban/decal/road/road_edge/three,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "eue" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 4
@@ -3248,7 +3248,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "euh" = (
 /turf/closed/shuttle/ert{
 	icon_state = "rightengine_1";
@@ -3323,7 +3323,7 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/light,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "eBh" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/junction{
@@ -3350,7 +3350,7 @@
 /obj/structure/cable,
 /obj/structure/bed/chair/sofa/corner,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "eCY" = (
 /obj/effect/landmark/start/job/usl,
 /turf/open/floor/iron/dark,
@@ -3363,7 +3363,7 @@
 	dir = 8
 	},
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "eDE" = (
 /obj/machinery/floodlight/outpost/oscar,
 /turf/open/floor/mainship/mono,
@@ -3396,13 +3396,13 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "eHj" = (
 /obj/structure/bed/chair/sofa/left,
 /turf/open/floor/purpthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "eHx" = (
 /obj/effect/urban/decal/warning/redandwhite_S,
 /obj/machinery/cryopod,
@@ -3475,7 +3475,7 @@
 	},
 /obj/effect/urban/decal/road/road_edge/seven,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "eOQ" = (
 /obj/effect/landmark/start/job/usl,
 /obj/structure/bed/chair/dropship/passenger{
@@ -3504,7 +3504,7 @@
 "ePX" = (
 /obj/structure/platform/urban/metalplatform4,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "eQa" = (
 /obj/machinery/vending/mech_vendor{
 	req_access = list(207)
@@ -3520,7 +3520,7 @@
 	},
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "eQm" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -3529,7 +3529,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "eQC" = (
 /obj/structure/table/black,
 /obj/machinery/power/apc{
@@ -3566,7 +3566,7 @@
 /area/antag_ship/vsd/hall)
 "eUy" = (
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "eUD" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security/chief)
@@ -3587,7 +3587,7 @@
 	name = "Evo-Cakes"
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "eWa" = (
 /turf/open/floor/mainship/som/sw,
 /area/antag_ship/som/hangar)
@@ -3607,10 +3607,10 @@
 "eYv" = (
 /obj/structure/largecrate/supply/generator,
 /turf/open/floor/kutjevo/colors/orange/edge,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "eYL" = (
 /turf/closed/wall/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "eYR" = (
 /obj/machinery/light/red{
 	dir = 1
@@ -3623,7 +3623,7 @@
 	},
 /obj/item/reagent_containers/food/snacks/grown/harebell,
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "eZh" = (
 /obj/machinery/atmospherics/components/unary/cryo_cell,
 /turf/open/floor/mainship/mono,
@@ -3643,10 +3643,10 @@
 "fbd" = (
 /obj/structure/inflatable/wall,
 /turf/open/floor/plating/ground/drought/cave,
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "fbt" = (
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "fck" = (
 /obj/structure/cable,
 /obj/machinery/dropship_part_fabricator/tadpole{
@@ -3727,7 +3727,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 9
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "fjU" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
@@ -3735,7 +3735,7 @@
 /area/antag_ship/som/upperladders)
 "fkr" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "fkB" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -3773,7 +3773,7 @@
 /turf/open/floor/redthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "fmM" = (
 /obj/effect/turf_decal/siding/wood,
 /turf/open/space/basic,
@@ -3799,7 +3799,7 @@
 	},
 /obj/item/reagent_containers/glass/bucket,
 /turf/open/floor/urban/wood/darkerwood,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "frg" = (
 /obj/machinery/atmospherics/components/unary/cryo_cell,
 /turf/open/floor/mainship/sterile,
@@ -3815,7 +3815,7 @@
 /turf/open/floor/kutjevo/colors/purple/inner_corner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "frT" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
 /area/space)
@@ -3862,7 +3862,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "fuW" = (
 /obj/machinery/door/window/right,
 /turf/open/floor/urban/carpet,
@@ -3876,7 +3876,7 @@
 "fvn" = (
 /obj/structure/cable,
 /turf/open/floor/urban/wood/darkerwood,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "fvM" = (
 /obj/item/trash/plate{
 	pixel_x = -17;
@@ -3939,7 +3939,7 @@
 	name = "picnic blanket";
 	desc = "A neatly laid out blanket for having a romantic picnic on."
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "fxk" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 2;
@@ -4016,13 +4016,13 @@
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/dark,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "fDr" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "fDt" = (
 /obj/machinery/telecomms/relay/preset/telecomms,
 /turf/open/space/basic,
@@ -4032,13 +4032,13 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "fEG" = (
 /obj/alien/egg/hugger,
 /turf/open/floor/purpthree{
 	dir = 11
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "fEI" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 10
@@ -4054,7 +4054,7 @@
 	dir = 4
 	},
 /turf/open/floor/kutjevo/colors/orange/inner_corner,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "fEP" = (
 /obj/machinery/light{
 	dir = 8
@@ -4091,7 +4091,7 @@
 /area/antag_ship/som/upperladders)
 "fHK" = (
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "fHU" = (
 /obj/machinery/light{
 	dir = 8
@@ -4107,9 +4107,9 @@
 /turf/open/floor/kutjevo/colors/yellow/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "fIr" = (
-/obj/structure/transmitter/clf_net{
+/obj/structure/transmitter/cult_net{
 	phone_category = "Church Base";
 	dir = 4;
 	pixel_x = -18;
@@ -4119,7 +4119,7 @@
 /turf/open/floor/purpfour{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "fIv" = (
 /obj/machinery/door/airlock/urban/generic,
 /obj/effect/turf_decal/siding/wood/end{
@@ -4128,7 +4128,7 @@
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "fKj" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/security)
@@ -4143,7 +4143,7 @@
 /obj/effect/turf_decal/siding/wideplating/dark/end{
 	dir = 8
 	},
-/obj/machinery/telecomms/broadcaster/preset_left/clf{
+/obj/machinery/telecomms/broadcaster/preset_left/cult{
 	pixel_x = 5;
 	pixel_y = 7
 	},
@@ -4154,7 +4154,7 @@
 	dir = 10
 	},
 /turf/open/floor/mainship/tcomms,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "fMQ" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -4163,11 +4163,11 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "fNz" = (
 /obj/effect/urban/decal/road/road_edge/eight,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "fOc" = (
 /obj/vehicle/ridden/hover_bike,
 /turf/open/floor/mainship/mono,
@@ -4177,7 +4177,7 @@
 	dir = 5
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "fPf" = (
 /obj/effect/landmark/start/latejoinsom,
 /turf/open/floor/mainship/mono,
@@ -4187,7 +4187,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "fQA" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic/canteen{
 	dir = 2
@@ -4232,7 +4232,7 @@
 	pixel_y = 10
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "fUk" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 1
@@ -4245,7 +4245,7 @@
 	pixel_x = -3
 	},
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "fVh" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
@@ -4258,7 +4258,7 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "fWO" = (
 /turf/open/floor/mainship/sterile/white,
 /area/antag_ship/som/bathroom)
@@ -4267,13 +4267,13 @@
 	dir = 1
 	},
 /obj/structure/cable,
-/obj/structure/transmitter/clf_net{
+/obj/structure/transmitter/cult_net{
 	phone_category = "Church Base";
 	phone_id = "Dining Room";
 	pixel_y = 32
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "fXj" = (
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 4
@@ -4329,7 +4329,7 @@
 /obj/item/reagent_containers/food/snacks/raw_lizard_sausage,
 /obj/item/reagent_containers/food/snacks/raw_lizard_sausage,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "gai" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -4347,7 +4347,7 @@
 /turf/open/floor/orange_edge{
 	dir = 5
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "gce" = (
 /obj/effect/step_trigger/teleporter/random,
 /obj/effect/step_trigger/teleporter/random,
@@ -4357,7 +4357,7 @@
 /turf/open/urban/street/sidewalk{
 	dir = 10
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "gdT" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -4369,7 +4369,7 @@
 	},
 /obj/structure/table/reinforced,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "gfD" = (
 /obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
@@ -4430,9 +4430,9 @@
 /obj/structure/bed/chair/pew{
 	dir = 5
 	},
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "giv" = (
 /obj/structure/toilet{
 	dir = 4
@@ -4457,7 +4457,7 @@
 "giT" = (
 /obj/effect/turf_decal/symbol/apocrune,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "gkz" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 9
@@ -4498,7 +4498,7 @@
 /turf/open/floor/orange_edge{
 	dir = 6
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "gpt" = (
 /obj/machinery/atmospherics/pipe/simple/dark/visible/layer2{
 	dir = 5
@@ -4510,7 +4510,7 @@
 	dir = 6
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "grJ" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 8
@@ -4625,11 +4625,11 @@
 	dir = 1
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "gzN" = (
-/obj/machinery/vending/uniform_supply/icc/clf,
+/obj/machinery/vending/uniform_supply/icc/cult,
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "gCp" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -4654,7 +4654,7 @@
 "gDW" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "gEe" = (
 /obj/machinery/door/airlock/mainship/generic/bathroom/toilet{
 	dir = 2
@@ -4678,7 +4678,7 @@
 /turf/open/urban/street/sidewalkcenter{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "gGu" = (
 /obj/machinery/vending/uniform_supply/icc,
 /turf/open/floor/mainship/mono,
@@ -4725,7 +4725,7 @@
 /turf/open/floor/kutjevo/colors/yellow/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "gJJ" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -4839,7 +4839,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "gTw" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 1
@@ -4861,7 +4861,7 @@
 	dir = 1
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "gUm" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 2;
@@ -4874,7 +4874,7 @@
 	dir = 1
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "gUy" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/mainship/mono,
@@ -4892,16 +4892,16 @@
 /turf/open/floor/iron/dark/textured_edge,
 /area/antag_ship/vsd/med)
 "gWT" = (
-/obj/machinery/loadout_vendor/clf,
+/obj/machinery/loadout_vendor/cult,
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "gXg" = (
 /obj/effect/urban/decal/road/road_edge/four,
 /obj/effect/turf_decal/medical_decals/triage/edge{
 	dir = 4
 	},
 /turf/open/urban/street/sidewalkcenter,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "gXx" = (
 /obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/mainship/mono,
@@ -4962,12 +4962,12 @@
 	id = clf_front_south
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "hdo" = (
 /obj/effect/urban/decal/road/lines2,
 /obj/effect/urban/decal/road/road_edge/four,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "hdw" = (
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod,
@@ -5024,7 +5024,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "hgg" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -5039,7 +5039,7 @@
 /turf/open/floor/purpfour{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "hho" = (
 /obj/machinery/vending/engivend/som,
 /turf/open/floor/mainship/mono,
@@ -5073,7 +5073,7 @@
 /area/antag_ship/som/security)
 "hiM" = (
 /turf/open/floor/redfour,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "hiY" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/open,
 /area/antag_ship/icc/hangar/west)
@@ -5103,7 +5103,7 @@
 /area/antag_ship/som/security/cell)
 "hkQ" = (
 /turf/open/floor/prison/blackfloor,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "hlP" = (
 /obj/structure/largecrate/random,
 /turf/open/floor/mainship/mono,
@@ -5142,7 +5142,7 @@
 /area/antag_ship/icc/hangar/east)
 "how" = (
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "hoR" = (
 /obj/structure/table/mainship,
 /turf/open/floor/mainship/mono,
@@ -5200,7 +5200,7 @@
 /turf/open/floor/kutjevo/colors/red/inner_corner{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "hsD" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	on = 1
@@ -5271,7 +5271,7 @@
 /turf/open/urban/street/sidewalk{
 	dir = 9
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "hxv" = (
 /obj/machinery/power/apc,
 /obj/structure/cable,
@@ -5322,7 +5322,7 @@
 /obj/effect/mapping_helpers/airlock/free_access,
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "hDG" = (
 /obj/structure/table/mainship,
 /obj/item/clothing/shoes/marine/icc/guard/knife,
@@ -5432,9 +5432,9 @@
 /obj/effect/turf_decal/medical_decals/doc{
 	dir = 1
 	},
-/obj/effect/landmark/start/job/clf/medic,
+/obj/effect/landmark/start/job/cult/medic,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "hPF" = (
 /obj/machinery/light/mainship/small{
 	dir = 1
@@ -5449,13 +5449,13 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "hPM" = (
 /obj/effect/urban/decal/road/lines3,
 /obj/effect/urban/decal/road/road_edge/three,
 /obj/effect/turf_decal/medical_decals/triage/edge,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "hQc" = (
 /obj/structure/table/mainship,
 /turf/open/floor/mainship/mono,
@@ -5473,7 +5473,7 @@
 /turf/open/floor/purpthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "hSm" = (
 /obj/structure/toilet/alternate{
 	dir = 4;
@@ -5485,7 +5485,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "hSD" = (
 /obj/machinery/light{
 	dir = 8
@@ -5508,7 +5508,7 @@
 /area/antag_ship/icc/hangar/east)
 "hTm" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "hTV" = (
 /obj/machinery/mech_bay_recharge_port{
 	dir = 8
@@ -5521,7 +5521,7 @@
 "hUx" = (
 /obj/machinery/computer,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "hUR" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 1
@@ -5543,7 +5543,7 @@
 "hVx" = (
 /obj/machinery/door/airlock/urban/generic_solid,
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "hWn" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -5601,7 +5601,7 @@
 /area/antag_ship/som/security)
 "hXE" = (
 /turf/open/floor/orange_icorner,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "hXQ" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
 	dir = 8
@@ -5626,7 +5626,7 @@
 "hZJ" = (
 /obj/structure/table/urban/shiny_black,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "hZV" = (
 /turf/open/floor/mainship/red,
 /area/antag_ship/som/upperladders)
@@ -5676,7 +5676,7 @@
 	},
 /obj/effect/mapping_helpers/airlock_autoname,
 /turf/open/floor/kutjevo/colors/orange,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "idL" = (
 /obj/structure/flora/pottedplant/eleven,
 /turf/open/floor/mainship/blue{
@@ -5711,7 +5711,7 @@
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "ifN" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -5722,7 +5722,7 @@
 /area/antag_ship/som/mech_bay)
 "ifS" = (
 /turf/open/floor/plating/icefloor/warnplate,
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "igT" = (
 /obj/structure/prop/mainship/vat/broken/bloody,
 /turf/open/floor/prison/darkpurple{
@@ -5733,7 +5733,7 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "ihB" = (
 /turf/open/floor/mainship/blue/corner{
 	dir = 8
@@ -5750,14 +5750,14 @@
 /turf/open/urban/street/sidewalk{
 	dir = 5
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "ijE" = (
 /obj/structure/cable,
 /obj/structure/bed/chair/office/dark/north{
 	pixel_y = 10
 	},
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "ijO" = (
 /obj/machinery/door/poddoor/mainship/mech{
 	id = "mech_shutterssom"
@@ -5848,7 +5848,7 @@
 	pixel_y = 7
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "isY" = (
 /obj/machinery/power/geothermal/reinforced,
 /obj/structure/prop/mainship/gelida/powerconnector{
@@ -5875,7 +5875,7 @@
 	name = "hidden compartment"
 	},
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "itp" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/warning,
 /turf/open/floor/plating,
@@ -5910,7 +5910,7 @@
 /turf/open/floor/purpthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "iwM" = (
 /obj/machinery/power/terminal{
 	dir = 8
@@ -5945,7 +5945,7 @@
 	pixel_y = 7
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "iAf" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -5961,20 +5961,20 @@
 /area/antag_ship/vsd/hall)
 "iAQ" = (
 /turf/open/urban/street/sidewalk,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "iBN" = (
 /obj/structure/prop/urban/vehicles/meridian/orange{
 	pixel_x = 3
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "iDd" = (
 /obj/machinery/power/apc/hyper,
 /obj/structure/cable,
 /turf/open/floor/orange_edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "iDf" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/edge,
 /area/antag_ship/icc/hangar/west)
@@ -6003,7 +6003,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "iEM" = (
 /obj/effect/turf_decal/warning_stripes/box,
 /obj/machinery/door/airlock/external{
@@ -6047,7 +6047,7 @@
 "iIt" = (
 /obj/structure/cable,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "iJf" = (
 /obj/item/bedsheet/medical,
 /obj/structure/bed/roller/hospital_empty/bigrollerempty,
@@ -6076,10 +6076,10 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "iMZ" = (
 /turf/open/floor/mainship/sterile/side,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "iNb" = (
 /obj/machinery/computer/sleep_console,
 /turf/open/floor/mainship/sterile,
@@ -6097,7 +6097,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "iOk" = (
 /obj/machinery/vending/MarineMed/icc,
 /turf/open/floor/mainship/mono,
@@ -6152,7 +6152,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "iRC" = (
 /turf/closed/wall/mainship/outer/reinforced,
 /area/antag_ship/icc/prisoner_holding)
@@ -6186,7 +6186,7 @@
 /turf/open/floor/kutjevo/colors/purple/inner_corner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "iTV" = (
 /obj/structure/table/black,
 /obj/item/storage/box/beakers,
@@ -6238,7 +6238,7 @@
 /area/antag_ship/vsd/hall)
 "iXe" = (
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "iXh" = (
 /obj/machinery/light/mainship,
 /turf/open/floor/tile/white/hall/full,
@@ -6250,7 +6250,7 @@
 /turf/open/floor/redthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "iXR" = (
 /obj/structure/window/reinforced/west,
 /obj/structure/rock/basalt/alt12,
@@ -6275,7 +6275,7 @@
 "iZl" = (
 /obj/effect/map_spawner/tentacle_nest,
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "iZV" = (
 /obj/structure/prop/mainship/invincibleshutter,
 /turf/open/floor/mainship/mono,
@@ -6326,7 +6326,7 @@
 /area/antag_ship/som/security/cell)
 "jev" = (
 /turf/open/floor/kutjevo/colors/orange,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "jeC" = (
 /obj/machinery/vending/coffee,
 /obj/machinery/light{
@@ -6354,10 +6354,10 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/engi)
 "jgL" = (
-/obj/item/storage/box/crate/loot/telecomm_tower_pack/clf{
+/obj/item/storage/box/crate/loot/telecomm_tower_pack/cult{
 	pixel_y = 9
 	},
-/obj/item/storage/backpack/marine/radiopack/clf_net{
+/obj/item/storage/backpack/marine/radiopack/cult_net{
 	pixel_y = 6
 	},
 /obj/structure/table/mainship{
@@ -6366,7 +6366,7 @@
 /turf/open/floor/kutjevo/colors/yellow/inner_corner{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "jhJ" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -6386,7 +6386,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "jjA" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -6424,7 +6424,7 @@
 	pixel_x = -3
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "jku" = (
 /obj/structure/bed/chair{
 	dir = 1
@@ -6447,7 +6447,7 @@
 	pixel_x = 19
 	},
 /turf/open/floor/urban/wood/darkerwood,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "jlo" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -6526,7 +6526,7 @@
 "jox" = (
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "joH" = (
 /obj/structure/table/mainship/nometal,
 /obj/machinery/recharger,
@@ -6553,7 +6553,7 @@
 	dir = 5
 	},
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "jpj" = (
 /obj/item/storage/backpack/satchel{
 	pixel_x = -5;
@@ -6584,10 +6584,10 @@
 	name = "picnic blanket";
 	desc = "A neatly laid out blanket for having a romantic picnic on."
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "jpz" = (
 /turf/open/urban/street/roadlines4,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "jpG" = (
 /obj/structure/table/reinforced/fabric,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -6623,7 +6623,7 @@
 "jtQ" = (
 /obj/structure/closet/secure_closet/hydroponics,
 /turf/open/floor/urban/wood/darkerwood,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "jub" = (
 /obj/structure/prop/urban/misc/concretestatue{
 	pixel_y = 16;
@@ -6632,13 +6632,13 @@
 	density = 0
 	},
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "juk" = (
 /turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/medbay)
 "jup" = (
 /turf/open/floor/kutjevo/colors/orange/edge,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "jwT" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -6648,9 +6648,9 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/antag_ship/som/hangar)
 "jxi" = (
-/obj/machinery/computer/supplycomp/clf,
+/obj/machinery/computer/supplycomp/cult,
 /turf/open/floor/kutjevo/colors/orange/inner_corner,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "jyy" = (
 /obj/structure/window/framed/prison/reinforced/hull,
 /turf/open/floor/iron/dark,
@@ -6699,7 +6699,7 @@
 	dir = 10
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "jAt" = (
 /obj/item/reagent_containers/food/snacks/grown/tomato,
 /obj/item/reagent_containers/food/snacks/grown/tomato,
@@ -6734,7 +6734,7 @@
 /turf/open/floor/orange_edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "jBL" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 6
@@ -6743,7 +6743,7 @@
 	dir = 8
 	},
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "jBO" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
 /turf/open/floor/freezer,
@@ -6758,7 +6758,7 @@
 	examine_thats = "That's an"
 	},
 /turf/open/floor/carpet/royalblack,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "jDL" = (
 /obj/structure/window/framed/mainship,
 /turf/open/floor/plating,
@@ -6796,7 +6796,7 @@
 /area/antag_ship/vsd/port)
 "jFj" = (
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "jFt" = (
 /obj/machinery/light{
 	dir = 8
@@ -6832,18 +6832,18 @@
 	dir = 5
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "jIB" = (
 /obj/effect/urban/decal/road/lines1,
 /obj/effect/urban/decal/road/road_edge/nine,
 /turf/open/urban/street/sidewalkcenter,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "jIJ" = (
 /obj/structure/bed/chair/pew{
 	dir = 5
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "jIP" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 9
@@ -6888,7 +6888,7 @@
 	pixel_y = 16;
 	density = 0
 	},
-/obj/structure/transmitter/clf_net{
+/obj/structure/transmitter/cult_net{
 	phone_category = "Church Base";
 	pixel_y = 32;
 	pixel_x = 7;
@@ -6897,7 +6897,7 @@
 /turf/open/floor/kutjevo/colors/yellow/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "jNe" = (
 /obj/effect/landmark/start/job/vsd_leader,
 /obj/effect/landmark/start/job/vsd_escort,
@@ -6912,7 +6912,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "jNK" = (
 /obj/machinery/light,
 /obj/machinery/telecomms/receiver/preset_right/som,
@@ -6947,7 +6947,7 @@
 /turf/open/floor/whitecyanfive{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "jQV" = (
 /turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/security/cell)
@@ -6994,7 +6994,7 @@
 /turf/open/floor/orange_edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "jWE" = (
 /obj/structure/closet/crate/freezer,
 /obj/item/storage/box/ids,
@@ -7019,7 +7019,7 @@
 /turf/open/floor/redthree{
 	dir = 5
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kam" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -7045,7 +7045,7 @@
 /turf/open/floor/redthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kbp" = (
 /obj/structure/cable,
 /obj/machinery/power/terminal{
@@ -7065,7 +7065,7 @@
 /turf/open/floor/purpthree{
 	dir = 5
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kdc" = (
 /turf/closed/shuttle/ert{
 	icon_state = "leftengine_1";
@@ -7094,7 +7094,7 @@
 	pixel_y = 4
 	},
 /turf/open/floor/purpthree,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "keV" = (
 /obj/structure/device/piano/full,
 /turf/open/floor/mainship/mono,
@@ -7140,7 +7140,7 @@
 	},
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "khz" = (
 /obj/structure/mecha_wreckage/mauler,
 /turf/open/floor/plating/platebot,
@@ -7178,7 +7178,7 @@
 /turf/open/floor/orange_edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kjC" = (
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/mainship/mono,
@@ -7189,7 +7189,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "kkM" = (
 /obj/machinery/light{
 	dir = 1
@@ -7200,11 +7200,11 @@
 /obj/structure/bed/chair/sofa/right{
 	dir = 8
 	},
-/obj/effect/landmark/start/job/clf/specialist,
+/obj/effect/landmark/start/job/cult/specialist,
 /turf/open/floor/purpthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kmu" = (
 /turf/open/floor/carpet/side{
 	dir = 9
@@ -7222,7 +7222,7 @@
 	dir = 8
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "kng" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/som/cryobay)
@@ -7251,7 +7251,7 @@
 /turf/open/floor/purpthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kri" = (
 /obj/structure/table/black,
 /obj/machinery/reagentgrinder,
@@ -7284,13 +7284,13 @@
 	dir = 8
 	},
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "kvl" = (
 /obj/structure/ladder,
 /turf/open/floor/orange_icorner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kvz" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
@@ -7300,20 +7300,20 @@
 	pixel_x = -5;
 	pixel_y = 2
 	},
-/obj/structure/transmitter/clf_net/desk{
+/obj/structure/transmitter/cult_net/desk{
 	phone_category = "Church Base";
 	phone_id = "Smoking Lounge";
 	pixel_x = 7;
 	pixel_y = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "kvE" = (
 /obj/structure/bed/chair/sofa/corner,
 /turf/open/floor/purpfour{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kvO" = (
 /turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/upperladders)
@@ -7322,7 +7322,7 @@
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "kxv" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic/canteen,
 /turf/open/floor/mainship/mono,
@@ -7333,7 +7333,7 @@
 /area/antag_ship/som/mech_bay)
 "kyd" = (
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "kzW" = (
 /obj/item/fulton_extraction_pack,
 /obj/item/fulton_extraction_pack,
@@ -7352,7 +7352,7 @@
 /turf/open/floor/kutjevo/colors/red/inner_corner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "kAX" = (
 /turf/open/floor/mainship/som/ne,
 /area/antag_ship/som/hangar)
@@ -7363,12 +7363,12 @@
 /turf/open/floor/redthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kBQ" = (
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "kBY" = (
 /obj/structure/window/framed/prison/reinforced,
 /turf/open/floor/grayscale/black,
@@ -7406,15 +7406,15 @@
 	dir = 4
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "kDu" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/bed/chair/pew{
 	dir = 6
 	},
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "kEc" = (
 /obj/structure/table/black,
 /obj/item/storage/toolbox/syndicate,
@@ -7480,13 +7480,13 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "kHj" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "kHP" = (
 /obj/structure/droppod{
 	faction = "Sons of Mars";
@@ -7497,7 +7497,7 @@
 /area/antag_ship/som/hangar)
 "kIe" = (
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "kIU" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
@@ -7514,7 +7514,7 @@
 	},
 /obj/item/explosive/plastique,
 /turf/open/floor/kutjevo/colors/red/inner_corner,
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "kJo" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -7572,7 +7572,7 @@
 "kKu" = (
 /obj/structure/table/urban/shiny_black,
 /turf/open/floor/redthree,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "kLi" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 8
@@ -7584,7 +7584,7 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "kLt" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -7593,11 +7593,11 @@
 /area/antag_ship/icc/hangar/west)
 "kLz" = (
 /obj/effect/urban/decal/road/road_edge/three,
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/urban/street/sidewalkcenter{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "kLZ" = (
 /obj/structure/closet/wardrobe/mixed,
 /turf/open/floor/mainship/mono,
@@ -7606,20 +7606,20 @@
 /turf/closed/shuttle/ert/engines/left{
 	dir = 8
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "kNl" = (
 /obj/structure/rack,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
-/obj/item/xeno_iff_tag/clf,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
+/obj/item/xeno_iff_tag/cult,
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "kNG" = (
 /turf/open/floor/mainship/som/nw,
 /area/antag_ship/som/hangar)
@@ -7635,7 +7635,7 @@
 "kQq" = (
 /obj/structure/bed/chair/office/light/east,
 /turf/open/floor/whitecyantwo,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "kQU" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -7685,7 +7685,7 @@
 	},
 /obj/effect/turf_decal/siding/wood/end,
 /turf/open/floor/plating/ground/dirt_alt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "kUy" = (
 /obj/structure/table/reinforced,
 /obj/structure/transmitter/som_net/desk{
@@ -7755,7 +7755,7 @@
 /obj/structure/cable,
 /obj/effect/mapping_helpers/airlock_autoname,
 /turf/open/floor/mainship/sterile,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "lbK" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/warning{
 	dir = 10
@@ -7783,7 +7783,7 @@
 	},
 /obj/structure/closet/swimsuit,
 /turf/open/floor/mainship/sterile/side,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "lcl" = (
 /obj/structure/largecrate/random,
 /obj/effect/turf_decal/trimline/brown/warning{
@@ -7802,7 +7802,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "ldB" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/floor,
@@ -7884,20 +7884,20 @@
 	pixel_y = 22
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "lio" = (
-/obj/effect/landmark/start/job/clf/leader,
+/obj/effect/landmark/start/job/cult/leader,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "liq" = (
 /turf/open/floor/floortwo,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "liv" = (
 /obj/structure/extinguisher_cabinet,
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "liD" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
@@ -7905,7 +7905,7 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "liZ" = (
 /obj/structure/table/reinforced,
 /obj/item/clothing/under/rank/prisoner,
@@ -7940,7 +7940,7 @@
 	name = "picnic blanket";
 	desc = "A neatly laid out blanket for having a romantic picnic on."
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "ljv" = (
 /obj/machinery/power/smes/buildable,
 /obj/structure/cable,
@@ -7955,13 +7955,13 @@
 	pixel_y = 5
 	},
 /turf/open/floor/kutjevo/colors/purple/inner_corner,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "ljV" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "lkG" = (
 /obj/structure/cable,
 /obj/structure/catwalk,
@@ -8007,10 +8007,10 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "lna" = (
 /obj/machinery/marine_selector/clothes/synth{
-	vendor_role = /datum/job/clf/silicon/synthetic/clf
+	vendor_role = /datum/job/survivor/synth
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
@@ -8063,7 +8063,7 @@
 /turf/open/floor/purpthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lqx" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 6
@@ -8075,13 +8075,13 @@
 /obj/item/reagent_containers/food/snacks/monkeycube/wrapped/stokcube,
 /obj/item/tool/kitchen/knife/butcher,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "lqE" = (
 /obj/structure/closet/swimsuit,
 /turf/open/floor/mainship/sterile/corner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "lqH" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/wood,
@@ -8124,7 +8124,7 @@
 	},
 /obj/structure/bed/chair/sofa/right,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "luh" = (
 /turf/closed/wall/mainship/gray/outer,
 /area/antag_ship/icc/hangar/east)
@@ -8158,14 +8158,14 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/medical_room)
 "lwP" = (
-/obj/machinery/computer/voucher/clf,
+/obj/machinery/computer/voucher/cult,
 /obj/structure/table/mainship{
 	color = "#848484"
 	},
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "lxY" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 1;
@@ -8180,13 +8180,13 @@
 /turf/open/floor/redthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lyD" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lzp" = (
 /obj/effect/turf_decal/trimline/yellow/filled/warning,
 /obj/effect/turf_decal/trimline/yellow/mid_joiner,
@@ -8210,7 +8210,7 @@
 	},
 /obj/effect/mapping_helpers/airlock_autoname,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "lAu" = (
 /obj/structure/largecrate/random,
 /turf/open/floor/mainship/mono,
@@ -8220,7 +8220,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "lBj" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -8245,7 +8245,7 @@
 	pixel_y = 16
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "lDV" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 8
@@ -8273,16 +8273,16 @@
 /area/antag_ship/icc/commcenter)
 "lFn" = (
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "lFo" = (
 /obj/prop/mainship/prop/news_tv,
 /turf/closed/wall/r_wall/prison_unmeltable,
 /area/antag_ship)
 "lFR" = (
 /obj/effect/urban/decal/road/road_edge/four,
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/urban/street/sidewalkcenter,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "lGh" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 1;
@@ -8300,7 +8300,7 @@
 /obj/effect/mapping_helpers/airlock/free_access,
 /obj/machinery/door/airlock/vault,
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lGZ" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 8
@@ -8310,7 +8310,7 @@
 /turf/open/floor/whitecyanfour{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "lHw" = (
 /obj/machinery/cic_maptable/droppod_maptable/icc,
 /obj/structure/catwalk,
@@ -8321,7 +8321,7 @@
 	dir = 2
 	},
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lIG" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -8366,7 +8366,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 10
 	},
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "lNm" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -8401,7 +8401,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 8
 	},
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "lOv" = (
 /obj/machinery/light{
 	dir = 8
@@ -8414,7 +8414,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "lOw" = (
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/som/telecomms)
@@ -8446,7 +8446,7 @@
 /turf/open/floor/redthree{
 	dir = 10
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lQu" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 9
@@ -8483,7 +8483,7 @@
 /turf/open/floor/orange_edge{
 	dir = 9
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lTC" = (
 /turf/closed/mineral/smooth/desertdamrockwall/indestructible,
 /area/antag_ship)
@@ -8494,7 +8494,7 @@
 /turf/open/floor/purpfour{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lUP" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -8526,7 +8526,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "lWU" = (
 /obj/structure/cable,
 /obj/effect/landmark/start/job/vsd_ripperdoc,
@@ -8560,7 +8560,7 @@
 /turf/open/floor/redthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "lYA" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -8587,7 +8587,7 @@
 	dir = 8
 	},
 /turf/open/floor/kutjevo/colors/yellow,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "lYX" = (
 /obj/structure/prop/vehicle/truck/truckcargo{
 	dir = 4
@@ -8610,7 +8610,7 @@
 "maK" = (
 /obj/structure/table/wood/gambling/urban/black,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "mbd" = (
 /turf/closed/mineral/smooth/desertdamrockwall/indestructible,
 /area/antag_ship/icc/hangar/east)
@@ -8640,11 +8640,11 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "mdB" = (
 /obj/structure/fulton_extraction_point,
 /turf/open/floor/whitecyantwo,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "meb" = (
 /obj/structure/fulton_extraction_point,
 /turf/open/floor/iron/dark/small,
@@ -8676,7 +8676,7 @@
 	dir = 1
 	},
 /obj/structure/table/urban/shiny_black,
-/obj/structure/transmitter/clf_net/desk{
+/obj/structure/transmitter/cult_net/desk{
 	phone_category = "Church Base";
 	phone_id = "Office";
 	pixel_x = -5;
@@ -8708,7 +8708,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "mjC" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -8722,13 +8722,13 @@
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/dark,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "mke" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/purple/inner_corner{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "mkC" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -8748,7 +8748,7 @@
 /turf/open/floor/orange_edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "mlW" = (
 /obj/machinery/vending/tool,
 /turf/open/floor/mainship/mono,
@@ -8760,11 +8760,11 @@
 /turf/open/floor/redthree{
 	dir = 9
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "mnc" = (
 /obj/structure/prop/urban/vehicles/meridian/purple,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "mnJ" = (
 /turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/engi)
@@ -8773,7 +8773,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 7
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "moq" = (
 /obj/machinery/vending/som/armor_supply,
 /obj/effect/turf_decal/siding/brown{
@@ -8835,7 +8835,7 @@
 	dir = 4
 	},
 /turf/open/floor/kutjevo/colors/yellow,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "muq" = (
 /obj/structure/window/framed/mainship/gray/toughened,
 /turf/open/floor/mainship/mono,
@@ -8845,7 +8845,7 @@
 	dir = 9
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "muH" = (
 /obj/structure/cable,
 /obj/structure/table/wood/fancy,
@@ -8883,12 +8883,12 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "mwL" = (
-/obj/machinery/vending/armor_supply/icc/clf,
+/obj/machinery/vending/armor_supply/icc/cult,
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "mxd" = (
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "mxJ" = (
 /obj/structure/table/mainship,
 /turf/open/floor/mainship/mono,
@@ -8902,7 +8902,7 @@
 /area/antag_ship/som/engi)
 "myG" = (
 /turf/open/floor/kutjevo/colors/yellow/edge,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "myV" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -8918,7 +8918,7 @@
 	},
 /obj/item/reagent_containers/food/snacks/grown/harebell,
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "mAI" = (
 /obj/structure/cable,
 /obj/structure/cable,
@@ -8974,7 +8974,7 @@
 	density = 0
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "mDR" = (
 /obj/machinery/door/poddoor/mainship/indestructible{
 	id = "refugee";
@@ -8998,7 +8998,7 @@
 	pixel_y = 2
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "mFK" = (
 /obj/structure/fulton_extraction_point,
 /turf/open/floor/plating/icefloor/warnplate{
@@ -9023,7 +9023,7 @@
 /obj/effect/urban/decal/road/lines2,
 /obj/effect/urban/decal/road/road_edge/nine,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "mIe" = (
 /obj/structure/table/reinforced,
 /obj/machinery/light/mainship{
@@ -9081,7 +9081,7 @@
 	dir = 4
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "mLR" = (
 /obj/structure/largecrate/supply/supplies/cloth,
 /turf/open/floor/mainship/mono,
@@ -9094,13 +9094,13 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 4
 	},
-/obj/machinery/vending/MarineMed/icc/clf{
+/obj/machinery/vending/MarineMed/icc/cult{
 	layer = 2.6
 	},
 /turf/open/floor/whitecyanfour{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "mNs" = (
 /obj/machinery/door/airlock/multi_tile/urban/generic_solid,
 /obj/effect/turf_decal/siding/wood{
@@ -9110,7 +9110,7 @@
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/effect/mapping_helpers/airlock/free_access,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "mNx" = (
 /obj/structure/cable,
 /obj/machinery/power/terminal{
@@ -9142,7 +9142,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "mOw" = (
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/grayscale/black,
@@ -9178,7 +9178,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "mRf" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -9193,11 +9193,11 @@
 /area/antag_ship/som/upperladders)
 "mSY" = (
 /obj/machinery/robotic_cradle,
-/obj/effect/landmark/start/job/synthetic/clf,
+/obj/effect/landmark/start/job/synthetic/cult,
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "mTf" = (
 /obj/machinery/light{
 	dir = 1
@@ -9216,7 +9216,7 @@
 /obj/effect/turf_decal/siding/wood/corner,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "mUC" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/freezer,
@@ -9233,7 +9233,7 @@
 	pixel_y = 16
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "mUS" = (
 /turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/office/commander/field)
@@ -9265,7 +9265,7 @@
 /obj/effect/turf_decal/siding/white,
 /obj/machinery/light,
 /turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "mZv" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1
@@ -9278,7 +9278,7 @@
 	dir = 4
 	},
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "nal" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 2;
@@ -9330,7 +9330,7 @@
 	},
 /obj/structure/bed/chair/sofa/left,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "nfP" = (
 /obj/structure/window/framed/urban/reinforced,
 /obj/structure/curtain/temple{
@@ -9340,7 +9340,7 @@
 	id = clf_front_south
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "ngf" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 8
@@ -9354,7 +9354,7 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 1
 	},
-/obj/structure/transmitter/clf_net{
+/obj/structure/transmitter/cult_net{
 	phone_category = "Church Base";
 	pixel_y = 32;
 	phone_id = "Medical"
@@ -9362,7 +9362,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "niG" = (
 /obj/structure/morgue,
 /turf/open/floor/mainship/sterile/white,
@@ -9552,7 +9552,7 @@
 /area/antag_ship/som/bridge)
 "nuU" = (
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "nvv" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -9562,7 +9562,7 @@
 "nvP" = (
 /obj/effect/urban/decal/road/road_edge/seven,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "nww" = (
 /obj/structure/bed/chair,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -9578,7 +9578,7 @@
 /turf/open/floor/orange_edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "nxb" = (
 /obj/machinery/door/airlock/multi_tile/mainship/engineering/glass{
 	name = "\improper Engineering";
@@ -9620,7 +9620,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "nzM" = (
 /obj/structure/largecrate/supply/generator,
 /turf/open/floor/mainship/mono,
@@ -9658,11 +9658,11 @@
 	pixel_y = 16
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "nBS" = (
 /obj/structure/ladder,
 /turf/open/floor/plating/icefloor,
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "nCO" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -9701,7 +9701,7 @@
 	},
 /obj/structure/rack/lectern,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "nDU" = (
 /obj/machinery/door/airlock/mainship/generic/bathroom,
 /turf/open/floor/tile/white/hall/full,
@@ -9741,7 +9741,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "nGS" = (
 /obj/structure/table/black,
 /obj/item/storage/surgical_tray,
@@ -9772,7 +9772,7 @@
 	dir = 1
 	},
 /turf/open/floor/kutjevo/colors/orange/edge,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "nIv" = (
 /obj/structure/bed/chair{
 	dir = 1
@@ -9800,12 +9800,12 @@
 "nJV" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/yellow,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "nLq" = (
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 9
 	},
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "nMf" = (
 /obj/structure/flora/pottedplant/twelve,
 /turf/open/floor/mainship/blue{
@@ -9853,7 +9853,7 @@
 	desc = "A bar of soap handmade by the Church of Evolution. Features a stylized depiction of a Xenomorph Larva and smells of Lavender."
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "nQZ" = (
 /obj/machinery/door/airlock/mainship/generic/bathroom/toilet,
 /obj/structure/cable,
@@ -9879,7 +9879,7 @@
 /obj/effect/turf_decal/siding/wideplating/dark/end{
 	dir = 4
 	},
-/obj/machinery/telecomms/receiver/preset_right/clf{
+/obj/machinery/telecomms/receiver/preset_right/cult{
 	pixel_x = -5;
 	pixel_y = 7
 	},
@@ -9887,7 +9887,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/tcomms,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "nSa" = (
 /turf/open/floor/freezer,
 /area/antag_ship/som/mess)
@@ -9932,10 +9932,10 @@
 /obj/item/reagent_containers/food/condiment/peppermill,
 /obj/item/reagent_containers/food/condiment/saltshaker,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "nUp" = (
 /turf/open/floor/orange_cover,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "nUx" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/mess)
@@ -9986,7 +9986,7 @@
 /area/antag_ship/som/hangar)
 "nWc" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "nXG" = (
 /turf/open/floor/prison/darkpurple{
 	dir = 1
@@ -10003,7 +10003,7 @@
 /obj/item/reagent_containers/food/snacks/grown/poppy,
 /obj/item/reagent_containers/food/snacks/grown/poppy,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "nYi" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -10019,13 +10019,13 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "nYP" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "nZa" = (
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/machinery/cryopod/right,
@@ -10053,13 +10053,13 @@
 "oaG" = (
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "obm" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 7
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "obq" = (
 /obj/structure/closet/radiation,
 /obj/machinery/light{
@@ -10184,7 +10184,7 @@
 /turf/open/floor/purpthree{
 	dir = 9
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "okQ" = (
 /obj/structure/window/framed/kutjevo/reinforced/hull,
 /turf/open/floor/plating,
@@ -10200,7 +10200,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/side,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "omC" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -10242,7 +10242,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 4
 	},
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "ooC" = (
 /turf/open/floor/grimy,
 /area/antag_ship/som/security/chief)
@@ -10267,7 +10267,7 @@
 	pixel_x = -3
 	},
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "orr" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -10290,7 +10290,7 @@
 "otN" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "otO" = (
 /turf/closed/shuttle/ert/engines/left{
 	dir = 1
@@ -10300,7 +10300,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 5
 	},
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "ovi" = (
 /obj/effect/turf_decal/arrows/red{
 	dir = 4
@@ -10316,7 +10316,7 @@
 /turf/open/urban/street/sidewalkcenter{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "ovM" = (
 /obj/structure/bed/chair{
 	dir = 1
@@ -10364,7 +10364,7 @@
 	},
 /obj/effect/turf_decal/siding/wood/end,
 /turf/open/floor/plating/ground/dirt_alt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "oye" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 8
@@ -10380,7 +10380,7 @@
 /obj/structure/table/urban/shiny_brown,
 /obj/item/reagent_containers/cup/glass/bottle/holywater,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "oyy" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
@@ -10389,9 +10389,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/west)
 "oAk" = (
-/obj/machinery/cic_maptable/clf,
+/obj/machinery/cic_maptable/cult,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "oAJ" = (
 /obj/structure/ship_ammo/cas/minirocket,
 /turf/open/floor/mainship/mono,
@@ -10428,7 +10428,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "oGk" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -10462,13 +10462,13 @@
 	},
 /obj/structure/closet/secure_closet/freezer/kitchen,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "oJc" = (
 /obj/effect/urban/decal/road/lines4,
 /obj/effect/urban/decal/road/lines2,
 /obj/effect/urban/decal/road/road_edge/ten,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "oJg" = (
 /obj/structure/bed,
 /obj/item/bedsheet/red,
@@ -10483,7 +10483,7 @@
 /turf/open/urban/street/sidewalk{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "oMe" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/officers)
@@ -10502,7 +10502,7 @@
 /obj/machinery/light,
 /obj/structure/largecrate/supply/generator,
 /turf/open/floor/kutjevo/colors/orange/edge,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "oMW" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -10511,7 +10511,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "oMY" = (
 /obj/structure/table/reinforced/fabric,
 /turf/open/floor/freezer,
@@ -10526,7 +10526,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "oNP" = (
 /obj/structure/cable,
 /obj/machinery/power/apc{
@@ -10557,7 +10557,7 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "oOY" = (
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/engineering/extinguisher,
@@ -10606,7 +10606,7 @@
 	dir = 4
 	},
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "oWY" = (
 /obj/machinery/light/red,
 /obj/structure/closet/coffin{
@@ -10614,7 +10614,7 @@
 	},
 /obj/item/reagent_containers/food/snacks/grown/harebell,
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "oXh" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -10638,7 +10638,7 @@
 	dir = 8
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "paW" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
@@ -10659,7 +10659,7 @@
 	pixel_y = 35
 	},
 /turf/open/floor/purpfour,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "pbi" = (
 /obj/structure/window/reinforced/east,
 /turf/open/floor/grass,
@@ -10747,7 +10747,7 @@
 	dir = 10
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "pmY" = (
 /turf/open/floor/mainship/som/nw,
 /area/antag_ship/som/mess)
@@ -10765,7 +10765,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "pnr" = (
 /obj/structure/ladder,
 /turf/open/floor/mainship/mono,
@@ -10774,7 +10774,7 @@
 /turf/open/urban/street/sidewalk{
 	dir = 6
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "pnB" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/cryobay)
@@ -10805,7 +10805,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 6
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "ppC" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 5
@@ -10829,7 +10829,7 @@
 	dir = 8
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "prL" = (
 /obj/effect/turf_decal/trimline/brown/filled/warning{
 	dir = 4
@@ -10839,7 +10839,7 @@
 "psJ" = (
 /obj/effect/map_spawner/standing_pole,
 /turf/open/floor/kutjevo/colors/purple,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "psN" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 8
@@ -10849,7 +10849,7 @@
 	},
 /obj/structure/table/reinforced,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "psV" = (
 /obj/machinery/telecomms/hub/preset/cm,
 /turf/open/floor/bcircuit/anim,
@@ -10875,7 +10875,7 @@
 /obj/effect/turf_decal/siding/wideplating/light/end,
 /obj/structure/curtain/open/shower,
 /turf/open/floor/plating,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "pwR" = (
 /obj/machinery/light{
 	dir = 1
@@ -10916,7 +10916,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "pzY" = (
 /obj/structure/cable,
 /obj/machinery/power/apc,
@@ -10933,7 +10933,7 @@
 /turf/open/floor/kutjevo/colors/red/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "pAx" = (
 /obj/effect/turf_decal/trimline/brown/warning,
 /obj/structure/largecrate/guns/merc,
@@ -10945,7 +10945,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "pBB" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 1
@@ -10955,7 +10955,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "pBY" = (
 /obj/machinery/door/airlock/multi_tile/mainship/secdoor/glass{
 	dir = 1;
@@ -10986,7 +10986,7 @@
 	dir = 5
 	},
 /turf/closed/mineral/smooth,
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "pDO" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/mainship/mono,
@@ -10994,7 +10994,7 @@
 "pEc" = (
 /obj/effect/turf_decal/siding/white,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "pEk" = (
 /obj/structure/sign/pods{
 	dir = 1
@@ -11014,7 +11014,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "pEE" = (
 /obj/structure/bookcase/manuals/engineering,
 /obj/machinery/light{
@@ -11041,7 +11041,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/plating_catwalk,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "pGI" = (
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod,
@@ -11068,7 +11068,7 @@
 /obj/structure/droppod,
 /obj/structure/droppod,
 /turf/open/floor/mainship/hexagon,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "pGJ" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -11087,13 +11087,13 @@
 	pixel_x = -3
 	},
 /obj/structure/table/urban/shiny_black,
-/obj/machinery/faxmachine/clf{
+/obj/machinery/faxmachine/cult{
 	pixel_y = 10
 	},
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "pHV" = (
 /obj/structure/bed/chair{
 	dir = 1
@@ -11140,7 +11140,7 @@
 /turf/open/floor/kutjevo/colors/purple/inner_corner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "pNw" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -11192,9 +11192,9 @@
 /obj/effect/urban/decal/road/road_stop/five{
 	dir = 4
 	},
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "pRP" = (
 /turf/open/floor/mainship/sterile/dark,
 /area/antag_ship/som/office/commander)
@@ -11209,7 +11209,7 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "pSz" = (
 /obj/machinery/quick_vendor/som,
 /turf/open/floor/mainship/mono,
@@ -11238,7 +11238,7 @@
 /turf/open/floor/whitecyanfour{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "pUN" = (
 /obj/structure/largecrate/supply/explosives/mines,
 /obj/effect/turf_decal/trimline/brown/warning{
@@ -11254,7 +11254,7 @@
 	dir = 8
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "pVT" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 8;
@@ -11282,7 +11282,7 @@
 	density = 0
 	},
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "pWT" = (
 /obj/structure/window/framed/mainship/gray/toughened,
 /turf/open/floor/plating,
@@ -11303,7 +11303,7 @@
 	verb_whisper = "hisses"
 	},
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "pZm" = (
 /obj/structure/bed/chair/dropship/passenger,
 /turf/open/shuttle/dropship/floor,
@@ -11361,7 +11361,7 @@
 	pixel_y = 18
 	},
 /turf/open/floor/mainship/sterile/corner,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "qcL" = (
 /obj/structure/window/framed/mainship/canterbury/dropship/reinforced,
 /turf/open/space/basic,
@@ -11401,9 +11401,9 @@
 /turf/closed/wall/r_wall/kutjevo/hull,
 /area/space)
 "qeR" = (
-/obj/item/plantable_flag/clf,
+/obj/item/plantable_flag/cult,
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "qeU" = (
 /obj/structure/closet/radiation,
 /turf/open/floor/mainship/mono,
@@ -11416,14 +11416,14 @@
 /obj/effect/urban/decal/road/road_edge/five,
 /obj/effect/urban/decal/road/lines3,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "qgi" = (
 /obj/structure/cable/multilayer/multiz,
 /obj/structure/ladder,
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "qgk" = (
 /obj/structure/closet/secure_closet/engineering_electrical{
 	pixel_x = 8;
@@ -11433,7 +11433,7 @@
 /turf/open/floor/kutjevo/colors/yellow/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "qgx" = (
 /obj/structure/barricade/solid{
 	dir = 1
@@ -11485,7 +11485,7 @@
 /area/antag_ship)
 "qjv" = (
 /turf/open/floor/mainship/sterile/dark,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "qjA" = (
 /obj/structure/flora/pottedplant/twentytwo,
 /obj/machinery/light{
@@ -11499,7 +11499,7 @@
 /turf/open/urban/street/sidewalkcorner{
 	dir = 8
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "qjX" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 4
@@ -11511,7 +11511,7 @@
 /area/antag_ship/icc/commcenter)
 "qkg" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "qkp" = (
 /obj/structure/closet/cabinet,
 /obj/item/tweezers_advanced,
@@ -11527,7 +11527,7 @@
 /turf/open/floor/orange_edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "qlf" = (
 /obj/item/reagent_containers/cup/glass/waterbottle/large,
 /turf/open/floor/plating/ground/dirt,
@@ -11549,13 +11549,13 @@
 /turf/open/floor/orange_edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "qma" = (
 /obj/structure/cable,
 /turf/open/urban/street/sidewalk{
 	dir = 9
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "qmb" = (
 /obj/machinery/autodoc,
 /turf/open/floor/mainship/mono,
@@ -11579,11 +11579,11 @@
 /turf/open/floor/redthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "qoB" = (
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "qoE" = (
 /obj/machinery/light,
 /turf/open/floor/mainship/mono,
@@ -11605,7 +11605,7 @@
 "qpK" = (
 /obj/machinery/exportpad,
 /turf/open/floor/prison/blackfloor,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "qqx" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -11620,7 +11620,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "qre" = (
 /obj/machinery/light/mainship{
 	dir = 8
@@ -11650,14 +11650,14 @@
 "qrv" = (
 /obj/structure/window/framed/urban/reinforced,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "qry" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 10
 	},
 /obj/structure/table/reinforced,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "qrN" = (
 /obj/structure/flora/pottedplant/twelve,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -11688,7 +11688,7 @@
 /obj/item/reagent_containers/food/snacks/grown/harebell,
 /obj/item/reagent_containers/food/snacks/grown/harebell,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "qsC" = (
 /obj/machinery/vending/som/uniform_supply,
 /obj/machinery/light{
@@ -11701,7 +11701,7 @@
 	dir = 6
 	},
 /turf/open/floor/redone,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "qtB" = (
 /obj/machinery/floodlight/outpost/oscar,
 /turf/open/floor/plating/ground/concrete/edge{
@@ -11751,7 +11751,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 10
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "qxj" = (
 /obj/machinery/washing_machine,
 /obj/item/trash/plate{
@@ -11768,22 +11768,22 @@
 /turf/open/floor/mainship/sterile/corner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "qxt" = (
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 1
 	},
 /area/antag_ship/som/requisition)
 "qxA" = (
-/obj/machinery/vending/medical/clf{
+/obj/machinery/vending/medical/cult{
 	layer = 2.6
 	},
 /turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "qyd" = (
 /obj/effect/urban/decal/road/road_edge/four,
 /turf/open/urban/street/sidewalkcenter,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "qyf" = (
 /obj/machinery/light/red,
 /obj/effect/map_spawner/hypersleep/engi,
@@ -11798,7 +11798,7 @@
 /area/antag_ship/som/security/cell)
 "qzf" = (
 /turf/open/floor/kutjevo/colors/orange/edge,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "qzh" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -11832,13 +11832,13 @@
 	pixel_y = 17;
 	density = 0
 	},
-/obj/machinery/vending/engivend/clf{
+/obj/machinery/vending/engivend/cult{
 	pixel_x = 20;
 	pixel_y = 17;
 	density = 0
 	},
 /turf/open/floor/kutjevo/colors/yellow/inner_corner,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "qBn" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -11869,7 +11869,7 @@
 	desc = "An ancient copy of an Ace of Hearts from a deck of playing cards. This one has a note scribbled in neat, flowing writing on the back: 'We hope you enjoy the church and it's accomidations."
 	},
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "qCn" = (
 /obj/machinery/door/airlock/mainship/security{
 	req_access = list(211);
@@ -11895,7 +11895,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "qCZ" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk/prison,
@@ -11926,7 +11926,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "qFb" = (
 /obj/machinery/door/airlock/command{
 	dir = 1;
@@ -12053,7 +12053,7 @@
 	id = clf_front_north
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "qNW" = (
 /obj/effect/spawner/random/engineering/assemblies,
 /turf/open/floor/mainship/mono,
@@ -12080,13 +12080,13 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 9
 	},
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "qPH" = (
 /obj/structure/platform/urban/metalplatform4{
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "qQe" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -12117,7 +12117,7 @@
 /turf/open/floor/purpthree{
 	dir = 10
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "qRI" = (
 /obj/structure/prop/mainship/mapping_computer,
 /obj/machinery/light/mainship{
@@ -12139,7 +12139,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "qUO" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 5
@@ -12151,7 +12151,7 @@
 /turf/open/floor/whitecyanfour{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "qUY" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/wood,
@@ -12207,10 +12207,10 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)
 "qXx" = (
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/structure/bed/chair/alt,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "qXP" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
@@ -12230,7 +12230,7 @@
 /obj/machinery/power/smes/buildable/empty/backup,
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/yellow,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "raY" = (
 /obj/structure/table/black,
 /obj/item/clipboard,
@@ -12255,7 +12255,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "rcc" = (
 /obj/structure/cable,
 /obj/machinery/computer/supplycomp/icc,
@@ -12273,7 +12273,7 @@
 /area/antag_ship/som/security)
 "rcN" = (
 /turf/open/floor/purpthree,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "rdi" = (
 /obj/structure/disposalpipe/segment/corner,
 /turf/open/floor/mainship/mono,
@@ -12303,7 +12303,7 @@
 /area/antag_ship/som/security/cell)
 "rfA" = (
 /turf/closed/wall/wood,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "rfG" = (
 /obj/machinery/chem_dispenser,
 /obj/item/reagent_containers/glass/beaker/bluespace,
@@ -12332,7 +12332,7 @@
 /turf/open/urban/street/sidewalkcorner{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "rhw" = (
 /obj/structure/table/reinforced,
 /obj/item/card/id/dogtag/som,
@@ -12388,7 +12388,7 @@
 	},
 /obj/machinery/door/airlock/urban/generic_solid,
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "rky" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -12404,7 +12404,7 @@
 /turf/open/floor/kutjevo/colors/yellow/inner_corner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "rlZ" = (
 /obj/item/stack/sheet/plasteel/medium_stack,
 /obj/effect/spawner/random/engineering/structure/powergenerator,
@@ -12420,7 +12420,7 @@
 	},
 /obj/structure/extinguisher_cabinet,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "rre" = (
 /obj/structure/closet/secure_closet/staff_officer{
 	req_access = list(204)
@@ -12446,7 +12446,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "rsX" = (
 /obj/structure/cable,
 /turf/open/floor/bcircuit/off,
@@ -12457,7 +12457,7 @@
 	},
 /obj/item/reagent_containers/food/snacks/grown/harebell,
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "ruz" = (
 /obj/structure/table/black,
 /obj/machinery/light/mainship{
@@ -12476,7 +12476,7 @@
 	layer = 2.81
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "ruM" = (
 /obj/machinery/vending/cargo_supply/som,
 /turf/open/floor/mainship/mono,
@@ -12491,7 +12491,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "rwT" = (
 /turf/open/floor/mainship/blue{
 	dir = 9
@@ -12510,13 +12510,13 @@
 /area/antag_ship/som/bridge/hall)
 "ryc" = (
 /obj/structure/cable,
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/structure/bed/chair/alt{
 	dir = 8;
 	pixel_x = -6
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "rys" = (
 /obj/item/reagent_containers/spray/cleaner,
 /obj/item/reagent_containers/spray/cleaner,
@@ -12546,7 +12546,7 @@
 "rzH" = (
 /obj/structure/inflatable/door,
 /turf/open/floor/plating/ground/drought/cave,
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "rAq" = (
 /turf/closed/shuttle/ert{
 	icon_state = "leftengine_1";
@@ -12578,7 +12578,7 @@
 /obj/structure/cable,
 /obj/effect/mapping_helpers/airlock_autoname,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "rBJ" = (
 /obj/structure/cable,
 /obj/structure/bed/chair/alt{
@@ -12586,7 +12586,7 @@
 	pixel_x = -6
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "rCf" = (
 /obj/machinery/telecomms/processor/preset_four/som,
 /turf/open/floor/bcircuit/anim,
@@ -12600,7 +12600,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "rDz" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -12678,7 +12678,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/red,
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "rIY" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -12711,7 +12711,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "rJV" = (
 /obj/structure/bed/chair/east,
 /obj/structure/bed/chair/east,
@@ -12729,7 +12729,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "rKR" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 9
@@ -12740,7 +12740,7 @@
 	pixel_y = 11
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "rNd" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -12763,7 +12763,7 @@
 /turf/open/floor/orange_edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "rQg" = (
 /obj/structure/table/black,
 /obj/item/clothing/head/helmet/space/syndicate,
@@ -12849,7 +12849,7 @@
 	layer = 3.11
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "rVy" = (
 /obj/effect/urban/decal/road/lines1,
 /obj/effect/urban/decal/road/road_edge/nine,
@@ -12857,7 +12857,7 @@
 	dir = 1
 	},
 /turf/open/urban/street/sidewalkcenter,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "rVN" = (
 /obj/structure/sign/security{
 	dir = 8
@@ -12872,18 +12872,18 @@
 /turf/open/urban/street/sidewalk{
 	dir = 8
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "rWL" = (
 /obj/structure/kitchenspike,
 /obj/effect/turf_decal/siding/dark,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "rXm" = (
 /obj/structure/closet/wardrobe,
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "rXo" = (
 /obj/structure/bed/urban/bunkbed4{
 	dir = 4;
@@ -12892,7 +12892,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "rXM" = (
 /obj/structure/platform_decoration/urban/metalplatformdeco4{
 	dir = 8
@@ -12902,7 +12902,7 @@
 	},
 /obj/machinery/light,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "rXP" = (
 /turf/open/floor/wood,
 /area/antag_ship/som/office/commander)
@@ -12956,7 +12956,7 @@
 /obj/effect/turf_decal/siding/wood/corner,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "sei" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 1
@@ -12978,7 +12978,7 @@
 	pixel_x = -3
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "sfe" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 8
@@ -12997,7 +12997,7 @@
 	id = "clfarmoury"
 	},
 /turf/open/floor/kutjevo/colors/red,
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "sgz" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	on = 1
@@ -13043,17 +13043,17 @@
 /area/antag_ship/vsd/armory)
 "sji" = (
 /turf/open/floor/redthree,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "sjA" = (
 /turf/open/floor/redfour{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "sjN" = (
 /turf/open/floor/redthree{
 	dir = 6
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "sjZ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -13068,11 +13068,11 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "skw" = (
 /obj/structure/bed/chair/alt,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "skH" = (
 /obj/effect/landmark/start/job/vsd_engineer,
 /obj/structure/cable,
@@ -13085,7 +13085,7 @@
 /obj/structure/table/reinforced,
 /obj/item/book/manual/chef_recipes,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "slF" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 8
@@ -13100,7 +13100,7 @@
 /obj/item/storage/box/monkeycubes,
 /obj/item/storage/box/monkeycubes,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "sma" = (
 /obj/effect/map_spawner/hypersleep/explo{
 	anchored = 1
@@ -13108,7 +13108,7 @@
 /turf/open/floor/purpthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "snp" = (
 /obj/effect/landmark/start/job/vsd,
 /obj/docking_port/stationary/crashmode{
@@ -13158,7 +13158,7 @@
 	name = "picnic blanket";
 	desc = "A neatly laid out blanket for having a romantic picnic on."
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "soi" = (
 /obj/item/stack/conveyor/thirty,
 /obj/structure/rack,
@@ -13167,7 +13167,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 7
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "soz" = (
 /turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/office/commander)
@@ -13203,18 +13203,18 @@
 	dir = 4
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "sty" = (
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "suk" = (
 /obj/machinery/vending/cola,
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/mess)
 "svD" = (
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "svO" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -13243,7 +13243,7 @@
 "sxl" = (
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "syg" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -13285,7 +13285,7 @@
 /area/antag_ship/icc/generator_room)
 "sAm" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "sBP" = (
 /obj/structure/sign/prop3,
 /turf/open/floor/plating/ground/concrete/lines{
@@ -13304,7 +13304,7 @@
 	pixel_y = 8
 	},
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "sCp" = (
 /obj/machinery/vending/marineFood/som,
 /turf/open/floor/mainship/mono,
@@ -13312,7 +13312,7 @@
 "sCV" = (
 /obj/effect/urban/decal/road/lines2,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "sDe" = (
 /obj/machinery/chem_dispenser,
 /turf/open/floor/mainship/mono,
@@ -13359,7 +13359,7 @@
 /turf/open/urban/street/sidewalkcenter{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "sGa" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/som/engi)
@@ -13371,9 +13371,9 @@
 "sHT" = (
 /obj/effect/urban/decal/road/lines3,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "sIu" = (
-/obj/machinery/telecomms/server/presets/common/clf{
+/obj/machinery/telecomms/server/presets/common/cult{
 	pixel_y = 7;
 	pixel_x = -6
 	},
@@ -13390,7 +13390,7 @@
 	dir = 5
 	},
 /turf/open/floor/mainship/tcomms,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "sJl" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 8
@@ -13409,14 +13409,14 @@
 /obj/item/storage/firstaid/adv,
 /obj/item/storage/firstaid/adv,
 /turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "sJU" = (
 /obj/structure/bed/chair/sofa/right,
-/obj/effect/landmark/start/job/clf/specialist,
+/obj/effect/landmark/start/job/cult/specialist,
 /turf/open/floor/purpthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "sKr" = (
 /obj/structure/table/urban/shiny_black,
 /obj/item/storage/surgical_tray{
@@ -13428,7 +13428,7 @@
 	dir = 5
 	},
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "sKz" = (
 /turf/closed/shuttle/dropship_regular/top_corner/alt,
 /area/shuttle/transport)
@@ -13483,7 +13483,7 @@
 /area/shuttle/transport)
 "sPf" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "sPC" = (
 /obj/structure/closet/secure_closet/freezer/kitchen,
 /turf/open/floor/freezer,
@@ -13499,7 +13499,7 @@
 	dir = 2
 	},
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "sRX" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -13507,7 +13507,7 @@
 /obj/machinery/power/apc/hyper,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "sTc" = (
 /turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
@@ -13522,12 +13522,12 @@
 /turf/open/floor/orange_icorner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "sUj" = (
 /turf/open/floor/redthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "sUB" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -13548,7 +13548,7 @@
 "sYF" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "sZE" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -13569,9 +13569,9 @@
 /obj/structure/bed{
 	layer = 3.1
 	},
-/obj/effect/landmark/start/job/clf/leader,
+/obj/effect/landmark/start/job/cult/leader,
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "tao" = (
 /turf/open/floor/mainship_hull/dir{
 	dir = 6
@@ -13579,10 +13579,10 @@
 /area/space)
 "taT" = (
 /turf/open/floor/whitecyantwo,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "tbJ" = (
 /turf/closed/mineral/smooth,
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "tcc" = (
 /obj/machinery/light,
 /turf/open/floor/mainship/blue,
@@ -13620,7 +13620,7 @@
 	pixel_y = 25
 	},
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "tfe" = (
 /obj/effect/spawner/random/engineering/glass,
 /turf/open/floor/mainship/mono,
@@ -13668,12 +13668,12 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "thO" = (
 /turf/open/floor/whitecyanthree{
 	dir = 9
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "tiY" = (
 /obj/structure/table/mainship,
 /obj/item/book/manual/engineering_construction,
@@ -13710,7 +13710,7 @@
 /area/antag_ship/som/office/commander)
 "tlc" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/real/armory)
+/area/antag_ship/cult_base/real/armory)
 "tlD" = (
 /obj/structure/sign/pods{
 	dir = 0;
@@ -13730,7 +13730,7 @@
 /obj/effect/urban/decal/road/road_edge/three,
 /obj/effect/turf_decal/medical_decals/triage/top,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "tmN" = (
 /obj/machinery/sleeper,
 /turf/open/floor/mainship/sterile,
@@ -13738,7 +13738,7 @@
 "tmU" = (
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "tnq" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/snacks/meat/monkey,
@@ -13764,14 +13764,14 @@
 	dir = 1
 	},
 /obj/structure/table/reinforced,
-/obj/structure/transmitter/clf_net/desk{
+/obj/structure/transmitter/cult_net/desk{
 	phone_category = "Church Base";
 	pixel_x = 4;
 	pixel_y = 7;
 	phone_id = "Kitchen"
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "top" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 6
@@ -13780,10 +13780,10 @@
 /turf/open/floor/whitecyanfour{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "tox" = (
 /turf/open/floor/plating/icefloor/warnplate,
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "tpo" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 9
@@ -13828,7 +13828,7 @@
 /turf/open/floor/redthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "tsx" = (
 /obj/structure/bed/chair/comfy,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -13863,7 +13863,7 @@
 "ttj" = (
 /obj/machinery/door/airlock/urban/generic_solid,
 /turf/open/floor/kutjevo/colors/purple,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "ttF" = (
 /turf/closed/shuttle/dropship_regular/backwall,
 /area/shuttle/transport)
@@ -13885,7 +13885,7 @@
 	},
 /obj/effect/urban/decal/road/road_edge/eight,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "tuL" = (
 /obj/structure/rack,
 /obj/item/storage/firstaid/adv,
@@ -13927,13 +13927,13 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/structure/bed/chair/alt{
 	dir = 4;
 	pixel_x = 6
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "txJ" = (
 /obj/structure/cable,
 /turf/open/floor/iron/dark/corner{
@@ -13967,7 +13967,7 @@
 "tAv" = (
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "tBh" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -14033,7 +14033,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "tGw" = (
 /obj/structure/table/mainship,
 /turf/open/floor/mainship/mono,
@@ -14066,7 +14066,7 @@
 /area/antag_ship/som/preparation)
 "tIL" = (
 /turf/open/floor/kutjevo/colors/purple/inner_corner,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "tIR" = (
 /obj/structure/toilet,
 /obj/structure/window/reinforced/east,
@@ -14086,14 +14086,14 @@
 	pixel_y = 17
 	},
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "tJs" = (
 /obj/structure/table/urban/shiny_brown,
 /obj/item/toy/deck{
 	pixel_y = 7
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "tJu" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 1
@@ -14104,7 +14104,7 @@
 /obj/effect/urban/decal/road/lines4,
 /obj/effect/urban/decal/road/road_edge/two,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "tKi" = (
 /obj/structure/table,
 /obj/machinery/faxmachine{
@@ -14131,7 +14131,7 @@
 	pixel_x = -6
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "tLC" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
 	dir = 4
@@ -14145,7 +14145,7 @@
 	dir = 8
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "tMz" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -14170,7 +14170,7 @@
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/effect/mapping_helpers/airlock/free_access,
 /turf/open/floor/kutjevo/colors/orange,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "tOf" = (
 /obj/machinery/power/terminal{
 	dir = 8
@@ -14186,9 +14186,9 @@
 /obj/structure/bed/chair/sofa/left{
 	dir = 4
 	},
-/obj/effect/landmark/start/job/clf/specialist,
+/obj/effect/landmark/start/job/cult/specialist,
 /turf/open/floor/purpfour,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "tPC" = (
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/mess/officers)
@@ -14227,7 +14227,7 @@
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket/raw,
 /obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket/raw,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "tSW" = (
 /obj/machinery/telecomms/server/presets/common/kn,
 /obj/structure/window/reinforced/tinted{
@@ -14254,7 +14254,7 @@
 	},
 /obj/item/reagent_containers/food/snacks/grown/harebell,
 /turf/open/floor/spiralplate,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "tUL" = (
 /obj/machinery/vending/cola,
 /obj/structure/disposalpipe/segment{
@@ -14287,7 +14287,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "tWr" = (
 /obj/structure/sink/bathroom{
 	dir = 4;
@@ -14319,7 +14319,7 @@
 /turf/open/floor/kutjevo/colors/orange/inner_corner{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "tYi" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -14373,16 +14373,16 @@
 /obj/effect/urban/decal/road/lines4,
 /obj/effect/urban/decal/road/road_edge/ten,
 /turf/open/urban/street/sidewalkcenter,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "ucj" = (
 /obj/structure/stairs/corner_seamless{
 	dir = 8
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "ucZ" = (
 /turf/open/floor/plating/ground/drought/cave,
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "uev" = (
 /obj/machinery/telecomms/bus/preset_four/kn,
 /obj/structure/window/reinforced/tinted{
@@ -14394,7 +14394,7 @@
 /area/antag_ship/vsd/hall)
 "ufb" = (
 /obj/effect/turf_decal/siding/wood,
-/obj/effect/landmark/start/job/clf/standard,
+/obj/effect/landmark/start/job/cult/standard,
 /obj/structure/bed/chair/alt{
 	dir = 1;
 	pixel_y = 12;
@@ -14402,7 +14402,7 @@
 	layer = 2.81
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "ufH" = (
 /turf/open/floor/mainship/cargo/arrow{
 	dir = 8
@@ -14436,7 +14436,7 @@
 	pixel_x = 6
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "ujE" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 8
@@ -14454,7 +14454,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "ukn" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -14479,7 +14479,7 @@
 /turf/open/floor/purpthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "ukR" = (
 /obj/structure/bed/chair/office/dark/east,
 /turf/open/floor/urban/carpet/carpetblack,
@@ -14556,19 +14556,19 @@
 /turf/open/urban/street/sidewalkcenter{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "uqH" = (
 /obj/machinery/light{
 	dir = 1
 	},
 /obj/machinery/marine_selector/clothes/synth{
-	vendor_role = /datum/job/clf/silicon/synthetic/clf;
+	vendor_role = /datum/job/cult/silicon/synthetic/cult;
 	pixel_y = 2
 	},
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "urj" = (
 /obj/structure/window/framed/kutjevo/reinforced/orange,
 /turf/open/floor/mainship/mono,
@@ -14588,7 +14588,7 @@
 	dir = 1
 	},
 /turf/open/urban/street/sidewalkcenter,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "uss" = (
 /obj/effect/landmark/start/job/usl_spec,
 /turf/open/floor/iron/dark,
@@ -14643,7 +14643,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 4
 	},
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "uws" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -14668,7 +14668,7 @@
 /turf/open/floor/redthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "uwO" = (
 /obj/machinery/cryopod/right,
 /turf/open/floor/mainship/mono,
@@ -14678,7 +14678,7 @@
 /turf/open/floor/redfour{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "uxT" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/machinery/door/airlock/mainship/generic/bathroom/toilet{
@@ -14695,7 +14695,7 @@
 /obj/structure/cable,
 /obj/structure/bed/chair/alt,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "uyK" = (
 /obj/structure/cable,
 /obj/machinery/light/small{
@@ -14745,7 +14745,7 @@
 "uBK" = (
 /obj/structure/window/reinforced/tinted,
 /turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "uCu" = (
 /obj/machinery/computer,
 /turf/open/floor/prison/redfloor,
@@ -14788,7 +14788,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/wideplating/dark,
-/obj/machinery/telecomms/bus/preset_four/clf{
+/obj/machinery/telecomms/bus/preset_four/cult{
 	pixel_y = 7
 	},
 /obj/machinery/atmospherics/pipe/simple/dark/hidden/layer2{
@@ -14796,7 +14796,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/yellow/hidden/layer3,
 /turf/open/floor/mainship/tcomms,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "uGb" = (
 /obj/structure/ship_ammo/cas/rocket/banshee,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -14816,7 +14816,7 @@
 /turf/open/floor/redthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "uHy" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 4
@@ -14826,14 +14826,14 @@
 	},
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "uHV" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 1
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "uIl" = (
 /obj/machinery/vending/marineFood/som,
 /obj/machinery/light{
@@ -14845,7 +14845,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "uID" = (
 /obj/structure/cable,
 /obj/machinery/light{
@@ -14854,7 +14854,7 @@
 /turf/open/floor/mainship/sterile/side{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "uIL" = (
 /turf/closed/wall/kutjevo,
 /area/antag_ship/som/upperladders)
@@ -14895,12 +14895,12 @@
 	},
 /obj/item/bedsheet/medical,
 /turf/open/floor/whitecyanfour,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "uKR" = (
 /obj/effect/urban/decal/road/lines2,
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "uLy" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -14924,7 +14924,7 @@
 /turf/open/floor/redfour{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "uPc" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 8
@@ -14954,11 +14954,11 @@
 	pixel_y = 16;
 	pixel_x = -4
 	},
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/urban/street/sidewalkcenter{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "uQz" = (
 /obj/structure/rack,
 /obj/item/lightreplacer,
@@ -14969,7 +14969,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "uQL" = (
 /obj/structure/urinal{
 	pixel_y = 20
@@ -15023,7 +15023,7 @@
 /turf/open/floor/redfour{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "uVO" = (
 /obj/machinery/vending/marineFood/som,
 /obj/structure/disposalpipe/segment{
@@ -15090,11 +15090,11 @@
 /area/antag_ship/icc/hangar/east)
 "vbZ" = (
 /turf/open/floor/orange_edge,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "vci" = (
 /obj/structure/prop/urban/vehicles/meridian/blue,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "vcy" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -15118,7 +15118,7 @@
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/effect/turf_decal/siding/white/end,
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "veg" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
@@ -15152,7 +15152,7 @@
 "vgi" = (
 /obj/effect/urban/decal/road/road_edge/six,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "vhb" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 8
@@ -15160,7 +15160,7 @@
 /turf/open/floor/purpthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "vhV" = (
 /obj/structure/droppod/nonmob/mech_pod,
 /obj/structure/drop_pod_launcher,
@@ -15213,7 +15213,7 @@
 	dir = 6
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "vlA" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -15243,7 +15243,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 1
 	},
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "vpS" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -15265,7 +15265,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 10
 	},
-/area/antag_ship/clf_base/caves/surface)
+/area/antag_ship/cult_base/caves/surface)
 "vsu" = (
 /turf/open/floor/mech_bay_recharge_floor,
 /area/antag_ship/som/mech_bay)
@@ -15304,7 +15304,7 @@
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "vwc" = (
 /obj/machinery/light,
 /turf/open/floor/plating,
@@ -15333,7 +15333,7 @@
 /obj/effect/turf_decal/siding/white,
 /obj/machinery/iv_drip,
 /turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "vwO" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/warning{
 	dir = 9
@@ -15358,12 +15358,12 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/dirt_alt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "vxL" = (
 /obj/structure/cable,
-/obj/effect/landmark/start/job/clf/breeder,
+/obj/effect/landmark/start/job/cult/breeder,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "vxR" = (
 /turf/open/floor/redtwo,
 /area/antag_ship/som/security)
@@ -15376,7 +15376,7 @@
 "vzZ" = (
 /obj/structure/prop/mainship/railing,
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "vAg" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/glass_command{
@@ -15392,7 +15392,7 @@
 /obj/structure/cable,
 /obj/structure/bed/chair/alt,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "vAJ" = (
 /obj/structure/table/black,
 /obj/item/clothing/mask/muzzle,
@@ -15477,7 +15477,7 @@
 /turf/open/floor/whitecyanfour{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "vHH" = (
 /obj/structure/platform/urban/metalplatform4{
 	dir = 4
@@ -15485,7 +15485,7 @@
 /obj/structure/platform/urban/metalplatform4,
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "vIp" = (
 /obj/machinery/sleeper,
 /turf/open/floor/mainship/sterile/dark,
@@ -15503,7 +15503,7 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/prisoner_holding)
 "vJq" = (
-/obj/machinery/telecomms/processor/preset_four/clf{
+/obj/machinery/telecomms/processor/preset_four/cult{
 	pixel_y = 7;
 	pixel_x = -3
 	},
@@ -15512,7 +15512,7 @@
 	},
 /obj/effect/turf_decal/siding/wideplating/dark,
 /turf/open/floor/mainship/tcomms,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "vJK" = (
 /turf/open/floor/mainship/floor,
 /area/antag_ship/som/hangar)
@@ -15598,7 +15598,7 @@
 /turf/open/floor/kutjevo/colors/yellow/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "vNB" = (
 /obj/structure/table/mainship,
 /obj/item/attachable/bayonet/som,
@@ -15645,7 +15645,7 @@
 	pixel_x = -1
 	},
 /turf/open/floor/mainship/sterile/dark,
-/area/antag_ship/clf_base/real/bathroom)
+/area/antag_ship/cult_base/real/bathroom)
 "vPy" = (
 /obj/structure/cable,
 /obj/machinery/power/apc,
@@ -15699,7 +15699,7 @@
 /area/antag_ship/som/hangar)
 "vTG" = (
 /turf/closed/wall/urban,
-/area/antag_ship/clf_base/real/requisition)
+/area/antag_ship/cult_base/real/requisition)
 "vUU" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -15737,13 +15737,13 @@
 	},
 /obj/effect/mapping_helpers/airlock_autoname,
 /turf/open/floor/kutjevo/colors/yellow,
-/area/antag_ship/clf_base/real/engi)
+/area/antag_ship/cult_base/real/engi)
 "waA" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "waJ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -15795,7 +15795,7 @@
 "weU" = (
 /obj/effect/turf_decal/siding/white,
 /turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "wfP" = (
 /turf/open/floor/carpet/side,
 /area/antag_ship/som/office/commander)
@@ -15805,7 +15805,7 @@
 	},
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/floor/freezer,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "wgt" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
@@ -15833,14 +15833,14 @@
 /obj/machinery/bioprinter,
 /obj/item/reagent_containers/glass/beaker/biomass,
 /turf/open/floor/whitecyanthree,
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "wiV" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
 	},
 /obj/structure/bed/chair/sofa/corner,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "wjW" = (
 /obj/structure/window/framed/mainship/gray/toughened,
 /turf/open/floor/mainship/mono,
@@ -15904,7 +15904,7 @@
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/effect/mapping_helpers/airlock/free_access,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "wnr" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 8
@@ -15912,7 +15912,7 @@
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/wood/corner,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "wnW" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -15928,7 +15928,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 1
 	},
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "wpQ" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -15979,7 +15979,7 @@
 /area/antag_ship/icc/hangar/center)
 "wub" = (
 /turf/open/floor/wood/fancy,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "wup" = (
 /obj/effect/turf_decal/warning_stripes/box/arrow{
 	dir = 1
@@ -16040,11 +16040,11 @@
 "wyD" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "wzT" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "wAR" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/disposalpipe/segment/corner{
@@ -16093,7 +16093,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "wGD" = (
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
@@ -16249,7 +16249,7 @@
 /turf/open/floor/whitecyanthree{
 	dir = 8
 	},
-/area/antag_ship/clf_base/real/medbay)
+/area/antag_ship/cult_base/real/medbay)
 "wQZ" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -16290,7 +16290,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "wTQ" = (
 /obj/structure/bed,
 /obj/effect/spawner/random/misc/bedsheet,
@@ -16311,7 +16311,7 @@
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 5
 	},
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "wVh" = (
 /obj/machinery/light{
 	dir = 4
@@ -16328,7 +16328,7 @@
 /turf/open/floor/kutjevo/colors/purple/edge{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "wVH" = (
 /obj/machinery/light/small{
 	dir = 1
@@ -16338,7 +16338,7 @@
 "wWa" = (
 /obj/structure/ladder,
 /turf/open/floor/plating/icefloor,
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "wWc" = (
 /obj/structure/bed/chair/east,
 /turf/open/floor/mainship/mono,
@@ -16374,7 +16374,7 @@
 	dir = 9
 	},
 /turf/open/floor/cult,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "wXC" = (
 /turf/closed/wall/r_wall/kutjevo/hull,
 /area/antag_ship/som/medbay/morgue)
@@ -16428,7 +16428,7 @@
 	layer = 2.81
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "xax" = (
 /obj/structure/table/mainship,
 /obj/structure/transmitter/cm_net/desk{
@@ -16449,13 +16449,13 @@
 /area/antag_ship/icc/commcenter)
 "xaJ" = (
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "xaL" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "xaR" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/glass_command{
@@ -16469,7 +16469,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "xbz" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/white{
@@ -16483,7 +16483,7 @@
 	dir = 1
 	},
 /turf/open/floor/tile/white/hall/full,
-/area/antag_ship/clf_base/facade/kitchen)
+/area/antag_ship/cult_base/facade/kitchen)
 "xdU" = (
 /obj/effect/landmark/start/job/vsd,
 /turf/open/floor/iron/dark,
@@ -16500,7 +16500,7 @@
 /turf/open/floor/redfour{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "xeA" = (
 /obj/effect/turf_decal/trimline/brown/warning,
 /turf/open/floor/mainship/mono,
@@ -16537,7 +16537,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "xjO" = (
 /obj/structure/sink/bathroom{
 	pixel_y = 20
@@ -16563,7 +16563,7 @@
 	info = "So, by impossible means, the power to the church has run dry. This is extremely unlikely but still completely possible in the event that the APC units fail. Within this cabinet are a pair of flares and a crowbar to light the way to the south wing of the Church, where the backup generators will be located. They will most likely need repairs, but a toolbox should be close by. If you are reading this and the lights in the entryway are on, please close this cabinet with all emergency supplies still inside, thank you."
 	},
 /turf/open/floor/grass,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "xkI" = (
 /turf/open/urban/street/asphalt,
 /area/lv624/ground/caves/rock)
@@ -16670,7 +16670,7 @@
 /turf/open/urban/street/sidewalkcenter{
 	dir = 1
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "xry" = (
 /obj/structure/barricade/folding{
 	dir = 4
@@ -16760,19 +16760,19 @@
 "xyA" = (
 /obj/structure/table/reinforced/fabric,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/canteen)
+/area/antag_ship/cult_base/facade/canteen)
 "xyI" = (
 /turf/open/floor/plating/icefloor/warnplate{
 	dir = 6
 	},
-/area/antag_ship/clf_base/caves/underground)
+/area/antag_ship/cult_base/caves/underground)
 "xyX" = (
 /obj/structure/bed/chair/sofa,
-/obj/effect/landmark/start/job/clf/specialist,
+/obj/effect/landmark/start/job/cult/specialist,
 /turf/open/floor/purpthree{
 	dir = 1
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "xzn" = (
 /obj/structure/bed/alien,
 /turf/open/floor/wood,
@@ -16791,7 +16791,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "xCf" = (
 /obj/machinery/vending/medical/som,
 /turf/open/floor/mainship/mono,
@@ -16801,9 +16801,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/office/officers)
 "xDx" = (
-/obj/machinery/vending/weapon/clf,
+/obj/machinery/vending/weapon/cult,
 /turf/open/floor/kutjevo,
-/area/antag_ship/clf_base/real/dorms)
+/area/antag_ship/cult_base/real/dorms)
 "xDC" = (
 /obj/machinery/bioprinter/stocked,
 /turf/open/floor/mainship/sterile/side,
@@ -16842,7 +16842,7 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/light,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "xHt" = (
 /obj/machinery/door/airlock/mainship/marine/general{
 	dir = 2;
@@ -16871,7 +16871,7 @@
 /obj/machinery/light,
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "xJG" = (
 /obj/effect/turf_decal/trimline/brown/warning{
 	dir = 6
@@ -16893,7 +16893,7 @@
 /area/antag_ship/vsd/armory)
 "xLj" = (
 /turf/open/urban/street/sidewalkfull,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "xLl" = (
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/open/floor/mainship/blue{
@@ -16912,7 +16912,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "xMt" = (
 /obj/machinery/light{
 	dir = 4
@@ -16944,7 +16944,7 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/light,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "xSc" = (
 /turf/open/floor/urban/carpet,
 /area/antag_ship/icc/living_area)
@@ -16970,9 +16970,9 @@
 /obj/vehicle/ridden/motorbike{
 	dir = 4
 	},
-/obj/effect/landmark/start/latejoinclf,
+/obj/effect/landmark/start/latejoincult,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "xTU" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/sterile/white,
@@ -16989,7 +16989,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/breakroom)
+/area/antag_ship/cult_base/facade/breakroom)
 "xWm" = (
 /turf/open/floor/mainship_hull/dir{
 	dir = 10
@@ -17001,7 +17001,7 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/entryway)
+/area/antag_ship/cult_base/facade/entryway)
 "xXd" = (
 /turf/open/floor/mainship_hull/dir{
 	dir = 5
@@ -17032,7 +17032,7 @@
 /area/antag_ship/icc/prisoner_holding)
 "yaV" = (
 /turf/open/floor/kutjevo/colors/purple,
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "yaW" = (
 /obj/machinery/telecomms/receiver/preset_right/kn,
 /obj/structure/window/reinforced/tinted{
@@ -17095,7 +17095,7 @@
 /turf/open/floor/purpthree{
 	dir = 4
 	},
-/area/antag_ship/clf_base/real/reedroom)
+/area/antag_ship/cult_base/real/reedroom)
 "yhd" = (
 /turf/open/floor/mainship/red{
 	dir = 5
@@ -17105,21 +17105,21 @@
 /turf/open/urban/street/sidewalk{
 	dir = 4
 	},
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "yhP" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
 	},
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "yik" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/bed/chair/pew{
 	dir = 6
 	},
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "yiD" = (
 /obj/structure/flora/pottedplant/three,
 /turf/open/floor/mainship/blue{
@@ -17140,18 +17140,18 @@
 	},
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/antag_ship/clf_base/facade/fakechapel)
+/area/antag_ship/cult_base/facade/fakechapel)
 "yiW" = (
 /obj/effect/urban/decal/road/road_edge/five,
 /turf/open/urban/street/asphalt,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "yjv" = (
 /turf/closed/wall/mainship/gray,
 /area/antag_ship/icc/requisition)
 "yjE" = (
 /obj/structure/window/framed/mainship/hull,
 /turf/open/floor/mainship/mono,
-/area/antag_ship/clf_base/facade/parklot)
+/area/antag_ship/cult_base/facade/parklot)
 "ykU" = (
 /obj/item/stool,
 /turf/open/floor/iron/dark,

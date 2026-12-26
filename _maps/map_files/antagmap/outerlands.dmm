@@ -3774,6 +3774,10 @@
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
 /area/outerlands)
+"Rs" = (
+/obj/effect/spawner/modularmap/outerlands/clf_cell,
+/turf/closed/mineral,
+/area/outerlands/underground)
 "Rt" = (
 /obj/structure/window/framed/colony,
 /obj/machinery/door/poddoor/shutters/mainship/open{
@@ -54246,7 +54250,7 @@ KH
 KH
 KH
 KH
-KH
+Rs
 KH
 "}
 (195,1,1) = {"

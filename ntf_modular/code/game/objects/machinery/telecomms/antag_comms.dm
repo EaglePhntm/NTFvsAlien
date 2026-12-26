@@ -1,4 +1,4 @@
-//i give up, this dont work, except clf for some fucking reason
+//i give up, this dont work, except cult for some fucking reason
 
 //CM/ICC
 /obj/machinery/telecomms/bus/preset_four/cm
@@ -70,36 +70,36 @@
 
 //Cult
 
-/obj/machinery/telecomms/bus/preset_four/clf
-	id = "Bus clf"
+/obj/machinery/telecomms/bus/preset_four/cult
+	id = "Bus cult"
 	freq_listening = list(FREQ_COLONIST)
-	autolinkers = list("processor4_clf", "common_clf")
+	autolinkers = list("processor4_cult", "common_cult")
 
-/obj/machinery/telecomms/processor/preset_four/clf
-	id = "Processor clf 4"
-	autolinkers = list("processor4_clf")
+/obj/machinery/telecomms/processor/preset_four/cult
+	id = "Processor cult 4"
+	autolinkers = list("processor4_cult")
 
-/obj/machinery/telecomms/server/presets/common/clf
+/obj/machinery/telecomms/server/presets/common/cult
 	id = "Common Server Cult"
 	freq_listening = list(FREQ_COLONIST)
-	autolinkers = list("common_clf")
+	autolinkers = list("common_cult")
 
-/obj/machinery/telecomms/hub/preset/clf
+/obj/machinery/telecomms/hub/preset/cult
 	id = "Hub Cult"
-	autolinkers = list("hub_clf", "relay", "s_relay", "common_clf",
-	"receiverA_clf", "receiverB_clf", "broadcasterA_clf")
+	autolinkers = list("hub_cult", "relay", "s_relay", "common_cult",
+	"receiverA_cult", "receiverB_cult", "broadcasterA_cult")
 
-/obj/machinery/telecomms/receiver/preset_right/clf
-	id = "Receiver B clf"
-	autolinkers = list("receiverB_clf") // link to relay
+/obj/machinery/telecomms/receiver/preset_right/cult
+	id = "Receiver B cult"
+	autolinkers = list("receiverB_cult") // link to relay
 	freq_listening = list(FREQ_COLONIST)
 
-/obj/machinery/telecomms/broadcaster/preset_left/clf
-	id = "Broadcaster A clf"
+/obj/machinery/telecomms/broadcaster/preset_left/cult
+	id = "Broadcaster A cult"
 	network = "tcommsat"
-	autolinkers = list("broadcasterA_clf")
+	autolinkers = list("broadcasterA_cult")
 
-/obj/machinery/telecomms/allinone/clf
+/obj/machinery/telecomms/allinone/cult
 	freq_listening = list(FREQ_COLONIST)
 
 //PMC

@@ -250,7 +250,7 @@ GLOBAL_LIST_INIT(quick_loadouts, init_quick_loadouts())
 			ui_theme = "som"
 		if(FACTION_VSD)
 			ui_theme = "syndicate"
-		if(FACTION_CLF)
+		if(FACTION_CULT)
 			ui_theme = "xeno"
 		else
 			ui_theme = "ntos"
@@ -379,9 +379,9 @@ GLOBAL_LIST_INIT(quick_loadouts, init_quick_loadouts())
 	)
 
 
-/obj/machinery/quick_vendor/clf
+/obj/machinery/quick_vendor/cult
 	desc = "An advanced vendor used by the Cult to rapidly equip their devotees"
-	faction = VENDOR_FACTION_CLF
+	faction = VENDOR_FACTION_CULT
 	categories = list(
 		"Cultist",
 		"Cultist Mender",

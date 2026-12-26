@@ -90,7 +90,7 @@ export const JobPreferences = (props) => {
     'SOM Prisoner',
     'Cult Prisoner',
   ];
-  const clfJobs = [
+  const cultJobs = [
     'Cult Offering',
     'Cultist',
     'Cultist Mender',
@@ -101,6 +101,12 @@ export const JobPreferences = (props) => {
     'Cultist Technomancer',
     'Cult Representative',
     'Cult Messiah',
+  ];
+  const clfJobs = [
+    'CLF Fighter',
+    'CLF Medic',
+    'CLF Bombmaker',
+    'CLF Cell Leader',
   ];
   const cmJobs = [
     'CM Standard',
@@ -298,7 +304,7 @@ export const JobPreferences = (props) => {
       </Stack>
       <Stack>
         <Stack.Item grow>
-          <JobList name="Cult Jobs" jobs={clfJobs} />
+          <JobList name="Cult Jobs" jobs={cultJobs} />
         </Stack.Item>
         <Stack.Item grow>
           <JobList name="AC Jobs" jobs={pmcJobs} />
@@ -311,6 +317,12 @@ export const JobPreferences = (props) => {
         <Stack.Item grow>
           <JobList name="KN Jobs" jobs={kzJobs} />
         </Stack.Item>
+      </Stack>
+      <Stack>
+        <Stack.Item grow>
+          <JobList name="CLF Jobs" jobs={clfJobs} />
+        </Stack.Item>
+        <Stack.Item grow />
       </Stack>
     </Section>
   );

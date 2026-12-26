@@ -101,7 +101,7 @@
 #define SHUTTLE_ALAMO "alamo"
 #define SHUTTLE_NORMANDY "normandy"
 #define SHUTTLE_TADPOLE "minidropship"
-#define SHUTTLE_CLFTADPOLE "minidropshipclf"
+#define SHUTTLE_CULTTADPOLE "minidropshipclf"
 #define SHUTTLE_SOMTADPOLE "minidropshipsom"
 #define SHUTTLE_CMTADPOLE "minidropshipcolmil"
 #define SHUTTLE_TEMPORARY_TADPOLE "minidropshiptemporary"

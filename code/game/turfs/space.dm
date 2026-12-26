@@ -130,6 +130,7 @@
 /turf/open/space/sea/Initialize(mapload, ...)
 	. = ..()
 	icon_state = "seadeep"
+	SET_PLANE_IMPLICIT(src, FLOOR_PLANE) // The parent puts it with the stars, which are never dark.
 
 //Same as regular space, but it applies a debuff type that doesn't hurt as much
 /turf/open/space/basic/light

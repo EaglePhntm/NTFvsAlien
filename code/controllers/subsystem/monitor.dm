@@ -18,10 +18,10 @@ SUBSYSTEM_DEF(monitor)
 	var/human_in_FOB = 0
 	///The number of humans on the ship
 	var/human_on_ship = 0
-	///The number of clf on ground
-	var/clf_on_ground = 0
-	///The number of clf on the ship
-	var/clf_on_ship = 0
+	///The number of cult on ground
+	var/cult_on_ground = 0
+	///The number of cult on the ship
+	var/cult_on_ship = 0
 	///The number of time most of humans are in FOB consecutively
 	var/humans_all_in_FOB_counter = 0
 	///TRUE if we detect a state of FOB hugging
@@ -154,17 +154,17 @@ SUBSYSTEM_DEF(monitor)
 
 	switch(gamestate)
 		if(SHUTTERS_CLOSED)
-			. -= length(GLOB.alive_human_list_faction[FACTION_CLF]) * SHIPSIDE_HUMAN_LIFE_WEIGHT
-			. -= SSpoints.supply_points[FACTION_CLF] * REQ_POINTS_WEIGHT
+			. -= length(GLOB.alive_human_list_faction[FACTION_CULT]) * SHIPSIDE_HUMAN_LIFE_WEIGHT
+			. -= SSpoints.supply_points[FACTION_CULT] * REQ_POINTS_WEIGHT
 		if(GROUNDSIDE)
-			. -= clf_on_ground * GROUNDSIDE_HUMAN_LIFE_ON_GROUND_WEIGHT
-			. -= (length(GLOB.alive_human_list_faction[FACTION_CLF]) - clf_on_ground) * GROUNDSIDE_HUMAN_LIFE_ON_SHIP_WEIGHT
-			. -= SSpoints.supply_points[FACTION_CLF] * REQ_POINTS_WEIGHT
+			. -= cult_on_ground * GROUNDSIDE_HUMAN_LIFE_ON_GROUND_WEIGHT
+			. -= (length(GLOB.alive_human_list_faction[FACTION_CULT]) - cult_on_ground) * GROUNDSIDE_HUMAN_LIFE_ON_SHIP_WEIGHT
+			. -= SSpoints.supply_points[FACTION_CULT] * REQ_POINTS_WEIGHT
 		if(SHIPSIDE)
-			. -= length(GLOB.alive_human_list_faction[FACTION_CLF]) * SHIPSIDE_HUMAN_LIFE_WEIGHT
+			. -= length(GLOB.alive_human_list_faction[FACTION_CULT]) * SHIPSIDE_HUMAN_LIFE_WEIGHT
 			// Unspent supply points during hijack aren't important as they are likely to stay unspent.
 	for(var/atom/movable/item_key in requisition_item_keys)
-		if(item_key.faction != FACTION_CLF)
+		if(item_key.faction != FACTION_CULT)
 			continue
 		. -= requisition_item_keys[item_key] * REQ_POINTS_WEIGHT
 	// Xenomorphs
@@ -212,8 +212,8 @@ SUBSYSTEM_DEF(monitor)
 	human_on_ground = 0
 	human_in_FOB = 0
 	human_on_ship = 0
-	clf_on_ground = 0
-	clf_on_ship = 0
+	cult_on_ground = 0
+	cult_on_ship = 0
 	for(var/human in (GLOB.alive_human_list_faction[FACTION_TERRAGOV] | GLOB.alive_human_list_faction[FACTION_NANOTRASEN]))
 		var/turf/TU = get_turf(human)
 		if(!istype(TU))
@@ -227,7 +227,7 @@ SUBSYSTEM_DEF(monitor)
 				human_in_FOB++
 		else if(is_mainship_level(TU.z))
 			human_on_ship++
-	for(var/human in GLOB.alive_human_list_faction[FACTION_CLF])
+	for(var/human in GLOB.alive_human_list_faction[FACTION_CULT])
 		var/turf/TU = get_turf(human)
 		if(!istype(TU))
 			continue

@@ -52,6 +52,9 @@
 		log_attack("[logdetails(user)] [message]")
 
 	if(user != target)
+		if(ismob(user) && ishuman(target))
+			var/mob/living/carbon/human/victim = target
+			victim.remember_attacker(user)
 		var/reverse_message = "was [what_done] by [ssource][postfix]"
 		target?.log_message(reverse_message, LOG_VICTIM, color="orange", log_globally=FALSE)
 

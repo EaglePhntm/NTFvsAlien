@@ -127,9 +127,9 @@
 	)
 
 
-/obj/machinery/loadout_vendor/clf
+/obj/machinery/loadout_vendor/cult
 	desc = "An advanced vendor used by the Cult to rapidly equip their devotees"
-	faction = VENDOR_FACTION_CLF
+	faction = VENDOR_FACTION_CULT
 	categories = list(
 		"Cultist",
 		"Cultist Mender",

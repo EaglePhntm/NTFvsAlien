@@ -38,7 +38,7 @@
 #define VENDOR_FACTION_SOM "SOM"
 #define VENDOR_FACTION_PMC "PMC"
 #define VENDOR_FACTION_ICC "CM"
-#define VENDOR_FACTION_CLF "Cult"
+#define VENDOR_FACTION_CULT "Cult"
 #define VENDOR_FACTION_VSD "KN"
 
 
@@ -845,17 +845,17 @@ GLOBAL_LIST_INIT(loadout_linked_vendor, list(
 		/obj/machinery/vending/tool,
 		/obj/machinery/vending/engivend/icc,
 	),
-	VENDOR_FACTION_CLF = list(
-		/obj/machinery/vending/weapon/clf,
-		/obj/machinery/vending/armor_supply/icc/clf,
-		/obj/machinery/vending/uniform_supply/icc/clf,
-		/obj/machinery/vending/MarineMed/icc/clf,
-		/obj/machinery/vending/medical/clf,
+	VENDOR_FACTION_CULT = list(
+		/obj/machinery/vending/weapon/cult,
+		/obj/machinery/vending/armor_supply/icc/cult,
+		/obj/machinery/vending/uniform_supply/icc/cult,
+		/obj/machinery/vending/MarineMed/icc/cult,
+		/obj/machinery/vending/medical/cult,
 		/obj/machinery/vending/marineFood,
 		/obj/machinery/vending/snack,
 		/obj/machinery/vending/cigarette,
 		/obj/machinery/vending/tool,
-		/obj/machinery/vending/engivend/clf,
+		/obj/machinery/vending/engivend/cult,
 	)
 ))
 

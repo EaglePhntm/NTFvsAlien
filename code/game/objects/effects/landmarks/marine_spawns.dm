@@ -102,9 +102,9 @@
 	icon_state = "Synth"
 	job = /datum/job/som/silicon/synthetic/som
 
-/obj/effect/landmark/start/job/synthetic/clf
+/obj/effect/landmark/start/job/synthetic/cult
 	icon_state = "Synth"
-	job = /datum/job/clf/silicon/synthetic/clf
+	job = /datum/job/cult/silicon/synthetic/cult
 
 /obj/effect/landmark/start/job/squadmarine
 	icon_state = "PFC"
@@ -208,23 +208,23 @@
 	icon_state = "som_staff_officer"
 	job = /datum/job/icc_squad/tech
 
-/obj/effect/landmark/start/job/clf/leader
+/obj/effect/landmark/start/job/cult/leader
 	icon_state = "Shaft Miner"
-	job = /datum/job/clf/leader
+	job = /datum/job/cult/leader
 
-/obj/effect/landmark/start/job/clf/medic
+/obj/effect/landmark/start/job/cult/medic
 	icon_state = "Shaft Miner"
-	job = /datum/job/clf/medic
+	job = /datum/job/cult/medic
 
-/obj/effect/landmark/start/job/clf/specialist
+/obj/effect/landmark/start/job/cult/specialist
 	icon_state = "Shaft Miner"
-	job = /datum/job/clf/specialist
+	job = /datum/job/cult/specialist
 
-/obj/effect/landmark/start/job/clf/standard
+/obj/effect/landmark/start/job/cult/standard
 	icon_state = "Shaft Miner"
-	job = /datum/job/clf/standard
+	job = /datum/job/cult/standard
 
-/obj/effect/landmark/start/job/clf/breeder
+/obj/effect/landmark/start/job/cult/breeder
 	icon_state = "Shaft Miner"
 
 /obj/effect/landmark/start/job/prisoner
@@ -239,9 +239,9 @@
 	icon_state = "Shaft Miner"
 	job = /datum/job/other/prisonersom
 
-/obj/effect/landmark/start/job/prisonerclf
+/obj/effect/landmark/start/job/prisonercult
 	icon_state = "Shaft Miner"
-	job = /datum/job/other/prisonerclf
+	job = /datum/job/other/prisonercult
 
 // pmc
 

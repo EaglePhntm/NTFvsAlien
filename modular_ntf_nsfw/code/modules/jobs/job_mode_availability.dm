@@ -8,10 +8,10 @@
 		if(/datum/game_mode/infestation/nuclear_war)
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
 		if(/datum/game_mode/infestation/nuclear_war/plus)
-			valid_job_types[/datum/job/clf/breeder] = -1
+			valid_job_types[/datum/job/cult/breeder] = -1
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
 		if(/datum/game_mode/infestation/secret_of_life)
-			valid_job_types[/datum/job/clf/breeder] = 2
+			valid_job_types[/datum/job/cult/breeder] = 2
 			valid_job_types[/datum/job/som/squad/slut] = 3
 			valid_job_types[/datum/job/survivor/stripper] = -1
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
@@ -20,18 +20,18 @@
 		if(/datum/game_mode/infestation/secret_of_life/alienonly/whiskey_outpost)
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
 		if(/datum/game_mode/infestation/secret_of_life/bloat)
-			valid_job_types[/datum/job/clf/breeder] = 2
+			valid_job_types[/datum/job/cult/breeder] = 2
 			valid_job_types[/datum/job/som/squad/slut] = 3
 			valid_job_types[/datum/job/survivor/stripper] = -1
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
 		if(/datum/game_mode/infestation/secret_of_life/classic)
-			valid_job_types[/datum/job/clf/breeder] = 2
+			valid_job_types[/datum/job/cult/breeder] = 2
 			valid_job_types[/datum/job/som/squad/slut] = 3
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
 		if(/datum/game_mode/infestation/sovl_war)
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
 		if(/datum/game_mode/infestation/sovl_war/plus)
-			valid_job_types[/datum/job/clf/breeder] = -1
+			valid_job_types[/datum/job/cult/breeder] = -1
 			valid_job_types[/datum/job/terragov/squad/slut] = -1
 	return ..()
 

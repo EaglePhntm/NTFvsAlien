@@ -422,24 +422,24 @@
 	)
 
 //we wont use dogtags anymore
-/obj/item/card/id/dogtag/clf
+/obj/item/card/id/dogtag/cult
 	name = "\improper Cult dogtag"
 	desc = "Used by the Cult."
 	icon_state = "dogtag"
 	worn_icon_state = "dogtag"
-	iff_signal = CLF_IFF
+	iff_signal = CULT_IFF
 
-/obj/item/card/id/clf
+/obj/item/card/id/cult
 	name = "\improper Cult id"
 	desc = "A card used to provide ID and determine access to a large array of machinery. It has a faint mark of purple by the edge..."
-	iff_signal = CLF_IFF
+	iff_signal = CULT_IFF
 
-/obj/item/card/id/clf/examine(mob/user)
+/obj/item/card/id/cult/examine(mob/user)
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_CULTIST))
 		. += span_notice("You can alter this id by activating it in your hand.")
 
-/obj/item/card/id/clf/attack_self(mob/user)
+/obj/item/card/id/cult/attack_self(mob/user)
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_CULTIST))
 		var/choice = tgui_input_list(user, "What do you want to change?", "Alter ID", list("name", "occupation", "rank", "cancel"), "cancel")

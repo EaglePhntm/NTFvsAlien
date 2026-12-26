@@ -29,7 +29,7 @@
 	power_frame = FALSE
 /obj/item/clothing/suit/modular/dermal
 	power_frame = FALSE
-/obj/item/clothing/suit/modular/clf
+/obj/item/clothing/suit/modular/cult
 	power_frame = FALSE
 /obj/item/clothing/suit/modular/pas11x
 	power_frame = FALSE

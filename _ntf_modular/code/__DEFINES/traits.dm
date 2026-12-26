@@ -9,6 +9,8 @@
 #define TRAIT_SURRENDERING "surrendering"
 #define TRAIT_FRAIL_LARVABURSTS "frail_larvabursts"
 #define TRAIT_CULTIST "cultist"
+/// Belongs to the Colonial Liberation Force, and is recognised by others who do.
+#define TRAIT_CLF "clf"
 #define TRAIT_RESEARCHER "researcher"
 /// Can only store or throw latching huggers
 #define TRAIT_LATCHING_HUGGERS_ONLY "latching_huggers_only"
