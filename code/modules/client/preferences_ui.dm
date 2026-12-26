@@ -267,6 +267,8 @@
 			data["preferred_squad_som"] = preferred_squad_som
 			data["alternate_option"] = alternate_option
 			data["special_occupation"] = be_special
+		if(ANTAG_PREFERENCES)
+			data["antag_roles"] = antag_roles
 		if(GAME_SETTINGS)
 			data["is_admin"] = user.client?.holder ? TRUE : FALSE
 			data["ui_style_color"] = ui_style_color
@@ -394,6 +396,19 @@
 				"Prefer Squad over Role" = list("flag" = BE_SQUAD_STRICT),
 				//"Use random name when taking SSD mobs" = BE_SSD_RANDOM_NAME
 			)
+		if(ANTAG_PREFERENCES)
+			.["antagonists"] = list()
+			.["antag_banned"] = is_banned_from(user.ckey, ROLE_COLONY_ANTAGONIST)
+			var/list/roles = get_colony_roles()
+			for(var/role_name in roles)
+				var/datum/antagonist/colony/role = roles[role_name]
+				.["antagonists"] += list(list(
+					"name" = role_name,
+					"description" = role.description,
+					"who" = role.who_can,
+					"wanted" = role.wanted,
+					"banned" = is_banned_from(user.ckey, role_name),
+				))
 		if(KEYBIND_SETTINGS)
 			.["all_keybindings"] = list()
 			for(var/name in GLOB.keybindings_by_name)
@@ -406,7 +421,7 @@
 				))
 
 /datum/preferences/proc/tab_needs_static_data(tab)
-	return tab == GEAR_CUSTOMIZATION || tab == JOB_PREFERENCES || tab == KEYBIND_SETTINGS
+	return tab == GEAR_CUSTOMIZATION || tab == JOB_PREFERENCES || tab == ANTAG_PREFERENCES || tab == KEYBIND_SETTINGS
 
 /datum/preferences/proc/sync_ooc_notes_to_current_mob()
 	if(!parent?.mob)
@@ -787,6 +802,21 @@
 		if("be_special")
 			var/flag = text2num(params["flag"])
 			TOGGLE_BITFIELD(be_special, flag)
+
+		if("antag_role")
+			var/role_name = params["role"]
+			if(!(role_name in get_colony_roles()))
+				return
+			if(role_name in antag_roles)
+				antag_roles -= role_name
+			else
+				antag_roles += role_name
+
+		if("antag_all")
+			antag_roles = list()
+			if(params["enable"])
+				for(var/role_name in get_colony_roles())
+					antag_roles += role_name
 
 		if("jobselect")
 			UpdateJobPreference(user, params["job"], text2num(params["level"]))

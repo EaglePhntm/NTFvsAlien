@@ -28,7 +28,7 @@ GLOBAL_DATUM_INIT(balance, /datum/balance, new())
 	switch(living.faction)
 		if(FACTION_XENO_NORMAL)
 			balance_values["xeno"]++
-		if(FACTION_CLF)
+		if(FACTION_CULT)
 			balance_values["xeno"]++
 		if (FACTION_TERRAGOV)
 			balance_values["marine"]++
@@ -49,7 +49,7 @@ GLOBAL_DATUM_INIT(balance, /datum/balance, new())
 	switch(living.faction)
 		if(FACTION_XENO_NORMAL)
 			balance_values["xeno"]--
-		if(FACTION_CLF)
+		if(FACTION_CULT)
 			balance_values["xeno"]--
 		if (FACTION_TERRAGOV)
 			balance_values["marine"]--

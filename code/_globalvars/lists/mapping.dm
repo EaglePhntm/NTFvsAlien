@@ -79,7 +79,8 @@ GLOBAL_LIST_INIT(alldirs_multiz, list(
 //Spawnpoints.
 GLOBAL_LIST_EMPTY(latejoin)
 GLOBAL_LIST_EMPTY(latejoinsom)
-GLOBAL_LIST_EMPTY(latejoinclf)
+GLOBAL_LIST_EMPTY(latejoincult)
+GLOBAL_LIST_EMPTY(latejoinclfcell)
 GLOBAL_LIST_EMPTY(latejoinsurvivor)
 GLOBAL_LIST_EMPTY(latejoinmoff)
 GLOBAL_LIST_EMPTY(latejoin_gateway)

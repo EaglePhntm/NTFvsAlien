@@ -33,7 +33,7 @@
 /turf/open/floor/plating/ground/dirt,
 /area/mainship/groundhq/som/powered)
 "fT" = (
-/obj/machinery/telecomms/broadcaster/preset_left/clf,
+/obj/machinery/telecomms/broadcaster/preset_left/cult,
 /turf/open/floor/bcircuit/anim,
 /area/mainship/groundhq/som/powered)
 "fV" = (
@@ -49,7 +49,7 @@
 /turf/open/floor/plating/ground/dirt,
 /area/mainship/groundhq/som/powered)
 "hB" = (
-/obj/machinery/telecomms/server/presets/common/clf,
+/obj/machinery/telecomms/server/presets/common/cult,
 /turf/open/floor/bcircuit/anim,
 /area/mainship/groundhq/som/powered)
 "hG" = (
@@ -98,7 +98,7 @@
 /turf/open/floor/bcircuit/anim,
 /area/mainship/groundhq/som/powered)
 "tf" = (
-/obj/machinery/telecomms/bus/preset_four/clf,
+/obj/machinery/telecomms/bus/preset_four/cult,
 /turf/open/floor/bcircuit/anim,
 /area/mainship/groundhq/som/powered)
 "tK" = (
@@ -157,11 +157,11 @@
 /turf/open/space/basic,
 /area/mainship/groundhq/som/powered)
 "HD" = (
-/obj/machinery/telecomms/processor/preset_four/clf,
+/obj/machinery/telecomms/processor/preset_four/cult,
 /turf/open/floor/bcircuit/anim,
 /area/mainship/groundhq/som/powered)
 "HE" = (
-/obj/machinery/telecomms/receiver/preset_right/clf,
+/obj/machinery/telecomms/receiver/preset_right/cult,
 /turf/open/floor/bcircuit/anim,
 /area/mainship/groundhq/som/powered)
 "HP" = (
@@ -229,7 +229,7 @@
 /turf/open/floor/plating/ground/dirt,
 /area/mainship/groundhq/som/powered)
 "YR" = (
-/obj/machinery/telecomms/hub/preset/clf,
+/obj/machinery/telecomms/hub/preset/cult,
 /turf/open/floor/bcircuit/anim,
 /area/mainship/groundhq/som/powered)
 "Zz" = (

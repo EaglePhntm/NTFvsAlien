@@ -345,7 +345,7 @@
 				to_chat(user, span_warning("The distress beacon is currently recalibrating."))
 				return TRUE
 
-			var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
+			var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CULT_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
 			var/AllMarines[] = All[1]
 			var/AllXenos[] = All[2]
 
@@ -416,7 +416,7 @@
 				E.dispatch_message = dispatch_order
 				log_game("[key_name(user)] set the dispatch order for [ert.name]: [dispatch_order]")
 
-			var/list/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
+			var/list/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CULT_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
 			SSticker.mode.distress_cancelled = FALSE
 			just_called = TRUE
 			var/admin_response = admin_approval("<span color='prefix'>PURCHASED ERT:</span> [ADMIN_TPMONTY(user)] purchased [ert.name] for [faction] ([fund_department], [ert.cost]c). Humans: [All[1]], Xenos: [All[2]].",
@@ -665,7 +665,7 @@
 	name = "coe communications console"
 	req_access = null
 	basic_comms = TRUE
-	faction = FACTION_CLF
+	faction = FACTION_CULT
 
 /obj/machinery/computer/communications/kn
 	name = "kn communications console"

@@ -2049,7 +2049,7 @@
 		),
 	)
 
-/obj/machinery/vending/uniform_supply/icc/clf
+/obj/machinery/vending/uniform_supply/icc/cult
 	products = list(
 		"Disguises" = list(
 			/obj/item/clothing/under/rank/security = 2,
@@ -2483,7 +2483,7 @@
 		),
 	)
 
-/obj/machinery/vending/armor_supply/icc/clf
+/obj/machinery/vending/armor_supply/icc/cult
 	products = list(
 		"Militia standard issue" = list(
 			/obj/item/clothing/suit/modular/xenonauten/light/bikini/neutral/icc = 3,
@@ -2491,7 +2491,7 @@
 			/obj/item/clothing/head/helmet/gimmick = 3,
 			/obj/item/clothing/head/helmet/marine = 4,
 			/obj/item/clothing/head/helmet/riot = 1,
-			/obj/item/clothing/suit/modular/clf/cultist_robe = 15,
+			/obj/item/clothing/suit/modular/cult/cultist_robe = 15,
 
 		),
 		"Combat Robot" = list(
@@ -2542,7 +2542,7 @@
 	desc = "Medical Pharmaceutical dispenser. 'Provided' by Novamed Pharmaceuticals."
 	req_access = ACCESS_VSD_MEDPREP
 
-/obj/machinery/vending/medical/clf
+/obj/machinery/vending/medical/cult
 	name = "Stolen Medicament Vendor"
 	desc = "Medical Pharmaceutical dispenser. 'Provided' by Novamed Pharmaceuticals."
 	req_access = ACCESS_CIVILIAN_MEDICAL
@@ -2556,7 +2556,7 @@
 	desc = "An ICCAF Medical drug dispenser. Provided by Novamed Pharmaceuticals Division(TM)."
 	req_one_access = null
 
-/obj/machinery/vending/MarineMed/icc/clf
+/obj/machinery/vending/MarineMed/icc/cult
 	name = "\improper Stolen MarineMed"
 	desc = "A Medical drug dispenser, just like the NTC use. 'Provided' by Novamed Pharmaceuticals Division(TM)."
 
@@ -2566,7 +2566,7 @@
 	desc = "KN Medical drug dispenser. 'Provided' by Novamed Pharmaceuticals Division(TM)."
 	req_one_access = null
 
-/obj/machinery/vending/weapon/clf
+/obj/machinery/vending/weapon/cult
 	name = "Cult weapon stash"
 	desc = "A stash filled with weapons perfect for serving our xock lords! Mostly same weapons as ICC since Cult is sort of a detachment of it."
 	icon_state = "marinearmory"
@@ -2751,7 +2751,7 @@
 			/obj/item/toy/dice = -1,
 			/obj/item/toy/dice/d20 = -1,
 			/obj/item/deployable_floodlight = 5,
-			/obj/item/plantable_flag/clf = 10,
+			/obj/item/plantable_flag/cult = 10,
 			/obj/item/quikdeploy/cade = 30,
 			/obj/item/quikdeploy/cade/plasteel = 10,
 		),
@@ -2765,9 +2765,9 @@
 	isshared = TRUE
 	faction = VENDOR_FACTION_SOM
 
-/obj/machinery/vending/engivend/clf
+/obj/machinery/vending/engivend/cult
 	isshared = TRUE
-	faction = VENDOR_FACTION_CLF
+	faction = VENDOR_FACTION_CULT
 
 /obj/machinery/vending/engivend/icc
 	isshared = TRUE

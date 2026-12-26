@@ -68,12 +68,16 @@
 #define RADIO_CHANNEL_ECHO "Echo"
 #define RADIO_CHANNEL_VSD "KN"
 #define RADIO_CHANNEL_PRANKSTERS "Pranksters"
+#define RADIO_CHANNEL_CLF "Liberation"
 #define RADIO_CHANNEL_DS1 "Alamo"
 #define RADIO_CHANNEL_DS2 "Normandy"
 #define RADIO_CHANNEL_CIV_GENERAL "Civilian"
 
 #define RADIO_KEY_CIV_GENERAL "g"
 #define RADIO_TOKEN_CIV_GENERAL ":g"
+
+#define RADIO_KEY_CLF "x"
+#define RADIO_TOKEN_CLF ":x"
 
 #define MIN_FREE_FREQ 1201 // -------------------------------------------------
 // Frequencies are always odd numbers and range from 1201 to 1599.
@@ -92,6 +96,7 @@
 #define FREQ_VSD 1329
 #define FREQ_PMC 1331
 #define FREQ_RETIRED 1333
+#define FREQ_CLF 1335
 #define FREQ_USL 1337
 #define FREQ_DEATHSQUAD 1339
 #define FREQ_IMPERIAL 1341

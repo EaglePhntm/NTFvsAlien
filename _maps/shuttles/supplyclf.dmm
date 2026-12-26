@@ -1,11 +1,11 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "a" = (
 /turf/open/floor/plating/plating_catwalk,
-/area/shuttle/supply/clf)
+/area/shuttle/supply/cult)
 "b" = (
-/obj/docking_port/mobile/supply/clf,
+/obj/docking_port/mobile/supply/cult,
 /turf/open/floor/plating/plating_catwalk,
-/area/shuttle/supply/clf)
+/area/shuttle/supply/cult)
 
 (1,1,1) = {"
 a

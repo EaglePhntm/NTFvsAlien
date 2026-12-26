@@ -51,7 +51,7 @@ ADMIN_VERB(play_warmode_action_music, R_FUN, "Quick-play War Music to Factions",
 				sound_path = sound(sommusic, channel = CHANNEL_MIDI, volume = 15)
 			if(FACTION_VSD)
 				sound_path = sound(kaimusic, channel = CHANNEL_MIDI, volume = 15)
-			if(FACTION_XENO_NORMAL,FACTION_CLF)
+			if(FACTION_XENO_NORMAL,FACTION_CULT)
 				sound_path = sound(xenomusic, channel = CHANNEL_MIDI, volume = 15)
 		if(!sound_path)
 			return

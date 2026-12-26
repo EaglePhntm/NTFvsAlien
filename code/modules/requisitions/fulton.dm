@@ -57,8 +57,8 @@
 		if(LAZYLEN(liwwie.ckey_history)) //sell ai humans or husks ig
 			var/turf/thespot = pick(GLOB.latejoinsurvivor) //gl
 			switch(liwwie.faction)
-				if(FACTION_CLF)
-					thespot = pick(GLOB.latejoinclf)
+				if(FACTION_CULT)
+					thespot = pick(GLOB.latejoincult)
 				if(FACTION_SOM)
 					thespot = pick(GLOB.latejoinsom)
 				if(FACTION_VSD)

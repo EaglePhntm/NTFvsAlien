@@ -357,9 +357,16 @@ SUBSYSTEM_DEF(job)
 			if(length(GLOB.latejoinsom))
 				SendToAtom(M, pick(GLOB.latejoinsom))
 				return
-		if(FACTION_CLF)
-			if(length(GLOB.latejoinclf))
-				SendToAtom(M, pick(GLOB.latejoinclf))
+		if(FACTION_CLF) // They pass for colonists, so without a base of their own they arrive like colonists.
+			if(length(GLOB.latejoinclfcell))
+				SendToAtom(M, pick(GLOB.latejoinclfcell))
+				return
+			if(length(GLOB.latejoinsurvivor))
+				SendToAtom(M, pick(GLOB.latejoinsurvivor))
+				return
+		if(FACTION_CULT)
+			if(length(GLOB.latejoincult))
+				SendToAtom(M, pick(GLOB.latejoincult))
 				return
 		if(FACTION_MOTHELLIAN)
 			if(length(GLOB.latejoinmoff))

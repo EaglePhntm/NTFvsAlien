@@ -3,5 +3,5 @@
 /obj/machinery/camera/headset/kn
 	network = list(KZ_CAMERA_NETWORK)
 
-/obj/machinery/camera/headset/clf
+/obj/machinery/camera/headset/cult
 	network = list() //no overwatch

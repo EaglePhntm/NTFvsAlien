@@ -86,7 +86,7 @@
 "aeS" = (
 /obj/structure/bed/chair/comfy,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "afq" = (
 /obj/machinery/camera/autoname/mainship,
 /turf/open/floor/mainship/mono,
@@ -454,7 +454,7 @@
 /obj/effect/spawner/random/food_or_drink/sugary_snack,
 /obj/structure/table/wood/fancy,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "axM" = (
 /obj/machinery/light{
 	dir = 1
@@ -1173,7 +1173,7 @@
 /area/mainship/hallways/hangar/droppod)
 "aYG" = (
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "aZs" = (
 /obj/machinery/door/poddoor/railing{
 	id = "supply_elevator_railing"
@@ -2843,7 +2843,7 @@
 	},
 /obj/machinery/processor,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "cwf" = (
 /obj/docking_port/stationary/marine_dropship/crash_target,
 /turf/open/floor/mainship/orange/full,
@@ -3995,7 +3995,7 @@
 /obj/item/reagent_containers/glass/beaker/large,
 /obj/item/reagent_containers/glass/beaker/large,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "dxx" = (
 /obj/structure/largecrate/random/barrel/white,
 /turf/open/floor/mainship/cargo,
@@ -4005,7 +4005,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "dyj" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -5786,7 +5786,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "eYJ" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
@@ -6290,7 +6290,7 @@
 /obj/item/reagent_containers/food/condiment/saltshaker,
 /obj/item/eftpos,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "fvh" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -6602,7 +6602,7 @@
 "fFy" = (
 /obj/machinery/chem_master/condimaster,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "fFz" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 6
@@ -6718,7 +6718,7 @@
 "fIP" = (
 /obj/machinery/smartfridge,
 /turf/closed/wall/mainship,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "fJb" = (
 /obj/item/weapon/gun/sentry/mini,
 /obj/item/weapon/gun/sentry/mini,
@@ -7383,7 +7383,7 @@
 	},
 /obj/machinery/camera/autoname/mainship,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "giP" = (
 /obj/structure/sign/fixedinplace/evac,
 /turf/closed/wall/mainship,
@@ -8316,7 +8316,7 @@
 	product_slogans = ""
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "gVf" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment/corner,
@@ -8703,7 +8703,7 @@
 "hih" = (
 /obj/structure/table/wood/fancy,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "hjc" = (
 /obj/structure/cable,
 /turf/open/floor/plating,
@@ -9744,7 +9744,7 @@
 "ibw" = (
 /obj/machinery/smartfridge/drinks,
 /turf/closed/wall/mainship,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "ibx" = (
 /obj/structure/rack,
 /obj/item/storage/box/stuns,
@@ -10017,7 +10017,7 @@
 /obj/item/storage/fancy/egg_box,
 /obj/item/storage/fancy/egg_box,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "inB" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 4
@@ -11367,7 +11367,7 @@
 "jqU" = (
 /obj/structure/window/framed/mainship,
 /turf/open/floor/plating,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "jrE" = (
 /obj/structure/cable,
 /obj/item/clothing/glasses/welding,
@@ -11500,7 +11500,7 @@
 	},
 /obj/docking_port/stationary/marine_dropship/crash_target,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "jxm" = (
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/surgery_hallway{
@@ -11578,7 +11578,7 @@
 "jDn" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "jDu" = (
 /obj/structure/sign/fixedinplace/medical{
 	dir = 8
@@ -12143,13 +12143,13 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "jYn" = (
 /obj/structure/bed/chair/comfy{
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "jYs" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/mainship/mono,
@@ -12187,7 +12187,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "jZt" = (
 /obj/structure/table/reinforced,
 /obj/item/folder/red,
@@ -12220,7 +12220,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "jZQ" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
@@ -13057,7 +13057,7 @@
 /area/mainship/living/evacuation/two)
 "kJf" = (
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "kJl" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	on = 1
@@ -13131,7 +13131,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "kNk" = (
 /obj/machinery/cryopod/right{
 	dir = 1
@@ -13789,7 +13789,7 @@
 /obj/structure/table/reinforced/fabric,
 /obj/machinery/microwave,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "lik" = (
 /obj/structure/cable,
 /obj/machinery/power/monitor/core,
@@ -16263,7 +16263,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "nec" = (
 /turf/open/floor/step_trigger/supply_fall/row_two,
 /area/mainship/squads/req)
@@ -16551,7 +16551,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "nsE" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -16989,7 +16989,7 @@
 /obj/item/storage/fancy/egg_box,
 /obj/item/storage/fancy/egg_box,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "nPi" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/structure/disposalpipe/segment,
@@ -17744,13 +17744,13 @@
 	},
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "oqP" = (
 /obj/structure/bed/chair/sofa/left{
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "orc" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
@@ -18004,7 +18004,7 @@
 /area/mainship/hallways/dorm3)
 "oAJ" = (
 /turf/closed/wall/mainship,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "oAK" = (
 /obj/machinery/door/poddoor/mainship/ammo{
 	dir = 2;
@@ -18020,7 +18020,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "oBL" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -18318,7 +18318,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "oRa" = (
 /obj/structure/closet/radiation,
 /turf/open/floor/mainship/cargo,
@@ -18489,7 +18489,7 @@
 "oXC" = (
 /obj/machinery/vending/dinnerware,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "oXJ" = (
 /obj/item/folder/red,
 /obj/item/taperecorder,
@@ -18541,7 +18541,7 @@
 	dir = 2
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "oZv" = (
 /obj/machinery/light{
 	dir = 8
@@ -18760,7 +18760,7 @@
 	dir = 2
 	},
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "pjg" = (
 /turf/open/floor/mainship/black/full,
 /area/mainship/groundhq/ntf/shipboard/brig)
@@ -19261,7 +19261,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "pJb" = (
 /obj/machinery/cic_maptable,
 /turf/open/floor/mainship/sterile/side{
@@ -19308,7 +19308,7 @@
 /obj/structure/table/reinforced/fabric,
 /obj/machinery/reagentgrinder,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "pLo" = (
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/bow_hallway{
@@ -19349,7 +19349,7 @@
 	},
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "pMX" = (
 /obj/machinery/light{
 	dir = 8
@@ -19665,7 +19665,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "pZX" = (
 /turf/open/space/basic,
 /area/mainship/hull/upper_hull)
@@ -21356,7 +21356,7 @@
 "ruP" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "ruW" = (
 /obj/machinery/door/poddoor/shutters/mainship/selfdestruct,
 /obj/machinery/keycard_auth,
@@ -21504,7 +21504,7 @@
 "rzN" = (
 /obj/effect/soundplayer,
 /turf/closed/wall/mainship,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "rAk" = (
 /obj/structure/closet/lawcloset{
 	name = "lawyer worker closet"
@@ -22505,7 +22505,7 @@
 	dir = 8
 	},
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "ssx" = (
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hallways/port_umbilical{
@@ -22849,7 +22849,7 @@
 /obj/item/reagent_containers/food/snacks/flour,
 /obj/structure/closet/crate/freezer,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "sEt" = (
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/plating,
@@ -23421,7 +23421,7 @@
 /obj/structure/table/reinforced/fabric,
 /obj/item/book/manual/chef_recipes,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "taH" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship,
@@ -23659,7 +23659,7 @@
 	dir = 2
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "tiV" = (
 /obj/machinery/door/poddoor/shutters/urban/biohazard{
 	id = "containmentcell_1";
@@ -23950,7 +23950,7 @@
 "trc" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "tro" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -24092,7 +24092,7 @@
 /obj/effect/spawner/random/food_or_drink/sugary_snack,
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "tzm" = (
 /turf/open/floor/mainship/orange/corner{
 	dir = 1
@@ -24144,7 +24144,7 @@
 "tBd" = (
 /obj/structure/table/urban/shiny_brown,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "tBv" = (
 /obj/machinery/telecomms/server/presets/alpha,
 /turf/open/floor/mainship/tcomms,
@@ -24286,7 +24286,7 @@
 	},
 /obj/machinery/light,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "tIk" = (
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/hangar)
@@ -25909,7 +25909,7 @@
 	pixel_y = 2
 	},
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "uYj" = (
 /turf/open/floor/wood/variable/mosaic,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
@@ -26933,7 +26933,7 @@
 "vYA" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "vYS" = (
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/upper_medical{
@@ -27132,7 +27132,7 @@
 	dir = 4
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "wgw" = (
 /obj/structure/morgue{
 	dir = 8
@@ -27446,7 +27446,7 @@
 "wqG" = (
 /obj/machinery/griddle,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "wqO" = (
 /obj/structure/transport/linear/public{
 	icon = 'icons/turf/elevator.dmi';
@@ -27558,7 +27558,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "wxV" = (
 /obj/machinery/atm,
 /turf/closed/wall/mainship,
@@ -27855,7 +27855,7 @@
 	},
 /obj/machinery/gibber/apc,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "wKZ" = (
 /obj/structure/bed/chair/nometal{
 	dir = 1
@@ -28340,7 +28340,7 @@
 	dir = 1
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "xbI" = (
 /obj/structure/table/mainship,
 /obj/machinery/computer/station_alert{
@@ -28692,7 +28692,7 @@
 /obj/structure/kitchenspike,
 /obj/item/storage/box/monkeycubes,
 /turf/open/floor/freezer,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "xoO" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/black{
@@ -29474,7 +29474,7 @@
 	dir = 8
 	},
 /turf/open/floor/wood,
-/area/mainship/groundhq/clf/living/cafeteria)
+/area/mainship/groundhq/cult/living/cafeteria)
 "xSY" = (
 /obj/structure/table/mainship/nometal,
 /obj/effect/spawner/random/misc/paperbin,

@@ -6,6 +6,7 @@
 #include "code\__DEFINES\is_helpers.dm"
 #include "code\__DEFINES\mapping.dm"
 #include "code\__DEFINES\mobs.dm"
+#include "code\__DEFINES\antagonists.dm"
 #include "code\__DEFINES\mode.dm"
 #include "code\__DEFINES\span.dm"
 #include "code\__DEFINES\species.dm"

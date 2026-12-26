@@ -1,5 +1,5 @@
-// Restore the adult Cult Offering job category in the CLF loadout/quick vendors.
-/obj/machinery/loadout_vendor/clf
+// Restore the adult Cult Offering job category in the CULT loadout/quick vendors.
+/obj/machinery/loadout_vendor/cult
 	categories = list(
 		"Cultist",
 		"Cultist Mender",
@@ -8,7 +8,7 @@
 		"Cult Synthetic",
 	)
 
-/obj/machinery/quick_vendor/clf
+/obj/machinery/quick_vendor/cult
 	categories = list(
 		"Cultist",
 		"Cultist Mender",

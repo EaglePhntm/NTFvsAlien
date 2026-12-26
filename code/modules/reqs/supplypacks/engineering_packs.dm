@@ -174,3 +174,10 @@ ENGINEERING
 		/obj/item/clothing/glasses/meson,
 	)
 	cost = 20
+
+/datum/supply_packs/engineering/synth_reset_key
+	name = "Synthetic reset key"
+	contains = list(
+		/obj/item/synth_reset_key,
+	)
+	cost = 100

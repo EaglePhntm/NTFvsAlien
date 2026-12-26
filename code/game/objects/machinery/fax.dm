@@ -225,6 +225,6 @@
 	department = "CM"
 	faction = FACTION_ICC
 
-/obj/machinery/faxmachine/clf
+/obj/machinery/faxmachine/cult
 	department = "Cult"
-	faction = FACTION_CLF
+	faction = FACTION_CULT

@@ -772,7 +772,7 @@ GLOBAL_LIST_EMPTY(map_model_default)
 			// Alright, if we've gotten to this point, our string is a path
 			// Oh and we don't trim it, because we require no padding for these
 			// Saves like 1.5 deciseconds
-			var/atom_def = text2path(path_to_init) //path definition, e.g /obj/foo/bar
+			var/atom_def = renamed_text2path(path_to_init) //path definition, e.g /obj/foo/bar
 
 			if(!ispath(atom_def, /atom)) // Skip the item if the path does not exist.  Fix your crap, mappers!
 				if(bad_paths)
@@ -841,7 +841,7 @@ GLOBAL_LIST_EMPTY(map_model_default)
 				variables_start = findtext(member_string, "{")
 
 			var/path_text = trim(copytext(member_string, 1, variables_start))
-			var/atom_def = text2path(path_text) //path definition, e.g /obj/foo/bar
+			var/atom_def = renamed_text2path(path_text) //path definition, e.g /obj/foo/bar
 
 			if(!ispath(atom_def, /atom)) // Skip the item if the path does not exist.  Fix your crap, mappers!
 				if(bad_paths)
@@ -1048,7 +1048,7 @@ GLOBAL_LIST_EMPTY(map_model_default)
 		return readlist(copytext(text, 6, -1))
 
 	// typepath
-	var/path = text2path(text)
+	var/path = renamed_text2path(text)
 	if(ispath(path))
 		return path
 
