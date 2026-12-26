@@ -886,12 +886,12 @@ Note that this means that snipers will have a slowdown of 3, due to the scope
 
 /obj/item/weapon/gun/launcher/rocket/oneuse
 	name = "\improper RL-72 disposable rocket launcher"
-	desc = "This is the premier disposable rocket launcher used throughout the galaxy, it cannot be reloaded or unloaded on the field. This one fires an 84mm explosive rocket. Spacebar to shorten or extend it to make it storeable or fireable, respectively."
+	desc = "This is the premier disposable rocket launcher used throughout the galaxy, it cannot be reloaded or unloaded on the field. This one fires a 68mm explosive rocket. Spacebar to shorten or extend it to make it storeable or fireable, respectively."
 	icon = 'icons/obj/items/guns/special64.dmi'
 	icon_state = "t72"
 	worn_icon_state = "t72"
 	max_shells = 1 //codex
-	caliber = CALIBER_84MM //codex
+	caliber = CALIBER_68MM //codex
 	load_method = SINGLE_CASING //codex
 	w_class = WEIGHT_CLASS_NORMAL
 	default_ammo_type = /obj/item/ammo_magazine/rocket/oneuse
@@ -947,7 +947,7 @@ Note that this means that snipers will have a slowdown of 3, due to the scope
 			human_user.update_inv_r_hand()
 
 /obj/item/weapon/gun/launcher/rocket/oneuse/anti_tank
-	desc = "This is the premier disposable rocket launcher used throughout the galaxy, it cannot be reloaded or unloaded on the field. This one fires an 84mm AT rocket. Spacebar to shorten or extend it to make it storeable or fireable, respectively."
+	desc = "This is the premier disposable rocket launcher used throughout the galaxy, it cannot be reloaded or unloaded on the field. This one fires a 68mm AT rocket. Spacebar to shorten or extend it to make it storeable or fireable, respectively."
 	default_ammo_type = /obj/item/ammo_magazine/rocket/oneuse/anti_tank
 	allowed_ammo_types = list(/obj/item/ammo_magazine/rocket/oneuse/anti_tank)
 
