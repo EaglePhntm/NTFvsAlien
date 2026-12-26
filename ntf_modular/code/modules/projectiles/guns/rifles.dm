@@ -1739,7 +1739,7 @@
 //SG-249 Smart Machine Gun (It's more of a rifle than the SG.)
 
 /obj/item/weapon/gun/rifle/rapid_smartmachinegun
-	name = "\improper SG-249 Raummetall-KT smart machine gun"
+	name = "\improper FN SG-249 smart machine gun"
 	desc = "The FN SG-249 is an alternative IFF-capable light machine gun. It's known for its ability to lay down rapid suppressive fire to support advancing troops very well. The light variant carries 200 round magazines and fires much faster than its medium counterpart at the expense of stopping power per round, requiring the operator to be mindful of their ammo. Requires special training and it cannot turn off IFF. It uses specialized 5.56 smart ammunition."
 	icon_state = "sg249"
 	worn_icon_state = "sg249"
