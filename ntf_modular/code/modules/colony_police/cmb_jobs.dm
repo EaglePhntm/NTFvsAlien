@@ -236,7 +236,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 // The badges in their own icon file, on top of what the usual job badges draw.
 /mob/living/carbon/human/hud_set_job(faction)
 	. = ..()
-	if(!istype(job, /datum/job/icc/security))
+	if(!istype(job, /datum/job/icc/security) && !istype(job, /datum/job/ufc_observer))
 		return
 	var/image/holder = hud_list[GLOB.faction_to_squad_hud[faction || src.faction]]
 	holder?.overlays += image('ntf_modular/icons/colony_police.dmi', src, job.comm_title)
@@ -287,14 +287,13 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		/obj/item/weapon/gun/energy/taser = 1,
 		/obj/item/cell/lasgun/taser = 2,
 		/obj/item/restraints/handcuffs = 2,
-		/obj/item/flash = 1,
 		/obj/item/weapon/baton = 1,
 		/obj/item/reagent_containers/spray/pepper = 1,
 		/obj/item/flash = 1,
 	)
 
 /datum/outfit/job/icc_security/deputy
-	head = /obj/item/clothing/head/soft/
+	head = /obj/item/clothing/head/soft
 	suit_store = /obj/item/storage/holster/belt/pistol/m4a3/full
 
 	backpack_contents = list(
