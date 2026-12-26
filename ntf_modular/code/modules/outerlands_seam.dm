@@ -215,7 +215,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 			continue
 		var/turf/target = across(spot)
 		if(!target || is_blocked_turf(target))
-			person.forceMove(pass_landing(spot.z == ground_z || (spot.z == SSmapping.pass_z && target?.z == ground_z)) || target)
+			person.forceMove(pass_landing(spot.z == ground_z || (spot.z == SSmapping.pass_z && target?.z == ground_z), spot.x) || target)
 			continue
 		cross(person)
 
@@ -381,6 +381,15 @@ SUBSYSTEM_DEF(outerlands_seam)
 	var/mob/living/walker = isliving(arrived) ? arrived : null
 	var/atom/movable/pulled = walker?.pulling
 	var/list/group = walker ? walker.get_z_move_affected(ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED) : list(arrived)
+	for(var/atom/movable/member AS in group)
+		var/list/everyone = list(member)
+		if(isvehicle(member))
+			var/obj/vehicle/carrier = member
+			everyone += carrier.occupants
+		for(var/atom/movable/one AS in everyone)
+			if(!may_cross(one, target))
+				turn_back(arrived)
+				return
 	var/slide = 32 // Going south.
 	for(var/datum/seam_line/line AS in lines)
 		if(arrived.z == line.south_z && target.z == line.north_z)
@@ -415,11 +424,30 @@ SUBSYSTEM_DEF(outerlands_seam)
 			rider.client.pixel_y = view_y + slide
 			animate(rider.client, pixel_y = view_y, time = slide_time)
 	if(walker && pulled && !QDELETED(pulled) && walker.pulling != pulled)
+		usr = walker // Nothing can be pulled without one.
 		walker.start_pulling(pulled)
 	for(var/mob/viewer AS in haze_plates)
 		for(var/speaker in viewer.client?.seen_messages)
 			for(var/datum/chatmessage/chat AS in viewer.client.seen_messages[speaker])
 				place_message(chat)
+
+/// Whether something may go over a line to this tile. Checked for whoever or whatever steps over, and all it pulls, rides or carries as a vehicle.
+/// One of them being refused stops them all. For rules of a mode to build on.
+/datum/controller/subsystem/outerlands_seam/proc/may_cross(atom/movable/who, turf/target)
+	return TRUE
+
+/// Puts something that stepped on a copy back on the last real tile of its own level.
+/datum/controller/subsystem/outerlands_seam/proc/turn_back(atom/movable/arrived)
+	for(var/datum/seam_line/line AS in lines)
+		if(!line.across(arrived.loc))
+			continue
+		var/mob/living/walker = isliving(arrived) ? arrived : null
+		var/atom/movable/pulled = walker?.pulling
+		arrived.forceMove(locate(arrived.x, arrived.z == line.north_z ? line.north_row : line.south_row, arrived.z))
+		if(pulled && !QDELETED(pulled) && walker.pulling != pulled)
+			usr = walker
+			walker.start_pulling(pulled)
+		return
 
 /// Finishes the step something was taking when it was moved across, so it glides instead of jumping.
 /datum/controller/subsystem/outerlands_seam/proc/slide_in(atom/movable/thing, from_x, from_y, time)
@@ -657,15 +685,15 @@ SUBSYSTEM_DEF(outerlands_seam)
 
 // ---- Ropes from the other edges and the trail markers lead to the pass, so everyone crosses the mountain ----
 
-/// A clear spot in the foothills of the pass, on the ground map's side or the outerlands' side.
-/datum/controller/subsystem/outerlands_seam/proc/pass_landing(ground_side)
+/// The clear spot nearest to this x in the foothills of the pass, on the ground map's side or the outerlands' side.
+/datum/controller/subsystem/outerlands_seam/proc/pass_landing(ground_side, near_x = world.maxx / 2)
 	var/datum/seam_line/line = ground_side ? lines[1] : lines[length(lines)]
 	var/row = ground_side ? line.south_row - 5 : line.north_row + 4 // The two rows that join the openings up.
-	var/list/landings = list()
+	var/turf/nearest
 	for(var/turf/spot AS in block(locate(1, row, SSmapping.pass_z), locate(world.maxx, row + 1, SSmapping.pass_z)))
-		if(walkable(spot) && !is_blocked_turf(spot))
-			landings += spot
-	return length(landings) ? pick(landings) : null
+		if((!nearest || abs(spot.x - near_x) < abs(nearest.x - near_x)) && walkable(spot) && !is_blocked_turf(spot))
+			nearest = spot
+	return nearest
 
 /datum/controller/subsystem/outerlands/leave_ground(mob/living/traveller, edge)
 	if(!SSouterlands_seam.building)
@@ -674,18 +702,20 @@ SUBSYSTEM_DEF(outerlands_seam)
 	travellers[traveller] = null // They're asked again if they stay.
 	return FALSE
 
-/datum/controller/subsystem/outerlands/find_arrival(edge)
-	return (SSouterlands_seam.ready && SSouterlands_seam.pass_landing(TRUE)) || ..()
+/datum/controller/subsystem/outerlands/find_arrival(edge, near_x)
+	if(!SSouterlands_seam.ready || length(GLOB.outerlands_arrivals))
+		return ..()
+	return SSouterlands_seam.pass_landing(TRUE, near_x) || ..()
 
 /obj/structure/outerlands_exit/leave(mob/living/user)
 	if(SSouterlands_seam.building)
 		to_chat(user, span_warning("The way over the mountain is still closed. It should open within a minute."))
 		return
-	if(!SSouterlands_seam.ready)
+	if(!SSouterlands_seam.ready || length(GLOB.ground_arrivals))
 		return ..()
 	if(user.do_actions || !do_after(user, 3 SECONDS, NONE, src, BUSY_ICON_GENERIC))
 		return
-	var/turf/landing = SSouterlands_seam.pass_landing(FALSE)
+	var/turf/landing = SSouterlands_seam.pass_landing(FALSE, user.x)
 	if(!landing)
 		return
 	log_game("[key_name(user)] left the outerlands for the mountain pass from [AREACOORD(user)].")
@@ -693,7 +723,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 
 /obj/structure/outerlands_exit/examine(mob/user)
 	. = ..()
-	if(SSouterlands_seam.ready)
+	if(SSouterlands_seam.ready && !length(GLOB.ground_arrivals))
 		. += span_notice("The ropes lead to the foot of the mountain pass. The colony is on its other side.")
 
 
