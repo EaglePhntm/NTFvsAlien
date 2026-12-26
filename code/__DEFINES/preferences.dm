@@ -116,6 +116,8 @@
 #define GAME_SETTINGS 6
 #define KEYBIND_SETTINGS 7
 #define DRAW_ORDER 8
+// 9 is the sex preferences tab.
+#define ANTAG_PREFERENCES 10
 
 #define USE_GENDER "use_gender"
 

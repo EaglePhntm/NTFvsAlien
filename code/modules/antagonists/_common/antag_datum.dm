@@ -82,9 +82,8 @@ GLOBAL_LIST_EMPTY(antagonists)
 	if(!owner)
 		CRASH("Antag datum with no owner.")
 
-	for(var/datum/action/A AS in usr.actions) //remove all objective buttons
-		if(istype(A, /datum/action/objectives))
-			A.remove_action(usr)
+	for(var/datum/action/objectives/button in owner.current?.actions) //remove all objective buttons
+		button.remove_action(owner.current)
 
 	remove_innate_effects()
 	LAZYREMOVE(owner.antag_datums, src)
@@ -160,10 +159,7 @@ GLOBAL_LIST_EMPTY(antagonists)
 
 /datum/antagonist/proc/enabled_in_preferences(datum/mind/M)
 	if(job_rank)
-		if(M.current && M.current.client && (job_rank in M.current.client.prefs.be_special))
-			return TRUE
-		else
-			return FALSE
+		return FALSE
 	return TRUE
 
 // List if ["Command"] = CALLBACK(), user will be appeneded to callback arguments on execution

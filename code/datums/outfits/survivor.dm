@@ -318,7 +318,10 @@
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
 	)
 
-	backpack_contents = list(/obj/item/book/manual/marine_law = 1,)
+	backpack_contents = list(
+		/obj/item/book/manual/marine_law = 1,
+		/obj/item/synth_reset_key = 1,
+	)
 
 /datum/outfit/job/survivor/bartender
 	name = "Bartender Colonist"
@@ -409,6 +412,7 @@
 		/obj/item/cell/high = 1,
 		/obj/item/stack/cable_coil = 2,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
+		/obj/item/synth_reset_key = 1,
 	)
 
 /datum/outfit/job/survivor/roboticist/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)

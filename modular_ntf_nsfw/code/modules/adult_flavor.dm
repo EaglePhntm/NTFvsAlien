@@ -55,7 +55,7 @@
 		<b>Duty</b>: Create good relations, ensure safety of survivors and your faction. do paperwork, have sex during meetings...? Reply if you’re called.
 	"}
 
-/datum/job/clf/liaison_clf
+/datum/job/cult/liaison_cult
 	html_description = {"
 		<b>Difficulty</b>: Hard (varies)<br /><br />
 		<b>You answer to the</b> Cult of Evolution High Command.<br /><br />
@@ -64,7 +64,7 @@
 		<b>Duty</b>: Create good relations, ensure safety of xenomorphs and your cult. try to convert people and fail, have sex during meetings...? Reply if you’re called.
 	"}
 
-/datum/job/clf/silicon/synthetic/clf
+/datum/job/cult/silicon/synthetic/cult
 	html_description = {"
 		<b>Difficulty</b>: Soul Crushing<br /><br />
 		<b>You answer to the</b> acting Command Staff and the human crew<br /><br />

@@ -27,7 +27,7 @@
 		reclone_time = SSticker.mode.respawn_time
 		if(the_area.ceiling >= CEILING_UNDERGROUND || embryo_present || hmob.getCloneLoss() >= 40)
 			reclone_time /= 2
-		var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES | COUNT_IGNORE_ALIVE_SSD)
+		var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CULT_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES | COUNT_IGNORE_ALIVE_SSD)
 		var/AllMarines[] = All[1]
 		var/AllXenos[] = All[2]
 		if(AllMarines < AllXenos * XENO_MARINE_RATIO)
@@ -107,8 +107,8 @@
 					preexisting_nest.buckle_mob(doppleganger, TRUE, FALSE)
 			var/turf/thespot = pick(GLOB.latejoinsurvivor) //gl
 			switch(hmob.faction)
-				if(FACTION_CLF)
-					thespot = pick(GLOB.latejoinclf)
+				if(FACTION_CULT)
+					thespot = pick(GLOB.latejoincult)
 				if(FACTION_SOM)
 					thespot = pick(GLOB.latejoinsom)
 				if(FACTION_VSD)
@@ -166,7 +166,7 @@
 			theoritical_reclone_time = SSticker.mode.respawn_time
 			if(recalc_area.ceiling >= CEILING_UNDERGROUND || theoritical_embryo_present || hmob.getCloneLoss() >= 40)
 				theoritical_reclone_time /= 2
-			var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES | COUNT_IGNORE_ALIVE_SSD)
+			var/All[] = SSticker.mode.count_humans_and_xenos(null, COUNT_CULT_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES | COUNT_IGNORE_ALIVE_SSD)
 			var/AllMarines[] = All[1]
 			var/AllXenos[] = All[2]
 			if(AllMarines < AllXenos * XENO_MARINE_RATIO)

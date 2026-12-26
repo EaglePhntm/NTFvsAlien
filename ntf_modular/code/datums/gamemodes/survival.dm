@@ -4,8 +4,8 @@
 	round_type_flags = MODE_INFESTATION|MODE_DISALLOW_RAILGUN|MODE_PSY_POINTS|MODE_XENO_GRAB_DEAD_ALLOWED|MODE_MUTATIONS_OBTAINABLE
 	round_type_flags2 = MODE_2_SURVIVAL
 	xeno_abilities_flags = ABILITY_ALL_GAMEMODE
-	factions = list(FACTION_ICC, FACTION_XENO_NORMAL, FACTION_CLF)
-	human_factions = list(FACTION_ICC, FACTION_CLF)
+	factions = list(FACTION_ICC, FACTION_XENO_NORMAL, FACTION_CULT)
+	human_factions = list(FACTION_ICC, FACTION_CULT)
 	valid_job_types = list(
 		/datum/job/survivor/admin = 1,
 		/datum/job/survivor/assistant = 2,
@@ -27,7 +27,7 @@
 		/datum/job/survivor/synth = 1,
 		/datum/job/survivor/bartender = 1,
 		/datum/job/survivor/chemist = 1,
-		/datum/job/clf/traitor = 3,
+		/datum/job/cult/traitor = 3,
 		/datum/job/xenomorph = 2,//two so they dont wipe by a mistake or maybe duo.
 	)
 	evo_requirements = list(
@@ -106,7 +106,7 @@
 	if(world.time < (SSticker.round_start_time + 5 MINUTES))
 		return FALSE
 
-	var/list/living_player_list = count_humans_and_xenos(count_flags = COUNT_IGNORE_HUMAN_SSD|COUNT_IGNORE_XENO_SSD| COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
+	var/list/living_player_list = count_humans_and_xenos(count_flags = COUNT_IGNORE_HUMAN_SSD|COUNT_IGNORE_XENO_SSD| COUNT_CULT_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
 	var/num_humans = living_player_list[1]
 	var/datum/job/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
 	var/num_xenos = xeno_job.total_positions

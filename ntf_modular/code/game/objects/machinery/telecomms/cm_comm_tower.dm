@@ -7,7 +7,7 @@
 #define SOM_FREQS list(FREQ_SOM, FREQ_COMMAND_SOM, FREQ_MEDICAL_SOM, FREQ_ENGINEERING_SOM, FREQ_ZULU, FREQ_YANKEE, FREQ_XRAY, FREQ_WHISKEY)
 #define KZ_FREQS list(FREQ_VSD)
 #define CM_FREQS list(FREQ_CIV_GENERAL, FREQ_ICC, FREQ_CMB)
-#define CLF_FREQS list(FREQ_COLONIST)
+#define CULT_FREQS list(FREQ_COLONIST)
 
 /obj/item/circuitboard/machine/telecomms/relay/tower
 	name = "\improper TC-4T Telecommunications Circuit Board"
@@ -29,9 +29,9 @@
 	name = "\improper TC-4T Telecommunications SOM Circuit Board"
 	build_path = /obj/machinery/telecomms/relay/preset/tower/faction/som
 
-/obj/item/circuitboard/machine/telecomms/relay/tower/faction/clf
+/obj/item/circuitboard/machine/telecomms/relay/tower/faction/cult
 	name = "\improper TC-4T Telecommunications Cult Circuit Board"
-	build_path = /obj/machinery/telecomms/relay/preset/tower/faction/clf
+	build_path = /obj/machinery/telecomms/relay/preset/tower/faction/cult
 
 /obj/item/circuitboard/machine/telecomms/relay/tower/faction/icc
 	name = "\improper TC-4T Telecommunications CM Circuit Board"
@@ -71,12 +71,12 @@
 	. = ..()
 	new /obj/item/circuitboard/machine/telecomms/relay/tower/faction/som(src)
 
-/obj/item/storage/box/crate/loot/telecomm_tower_pack/clf
-	name = parent_type::name +" (" + FACTION_CLF + ")"
+/obj/item/storage/box/crate/loot/telecomm_tower_pack/cult
+	name = parent_type::name +" (" + FACTION_CULT + ")"
 
-/obj/item/storage/box/crate/loot/telecomm_tower_pack/clf/Initialize(mapload)
+/obj/item/storage/box/crate/loot/telecomm_tower_pack/cult/Initialize(mapload)
 	. = ..()
-	new /obj/item/circuitboard/machine/telecomms/relay/tower/faction/clf(src)
+	new /obj/item/circuitboard/machine/telecomms/relay/tower/faction/cult(src)
 
 /obj/item/storage/box/crate/loot/telecomm_tower_pack/cm
 	name = parent_type::name +" (" + FACTION_ICC + ")"
@@ -300,8 +300,8 @@
 	freq_listening = CM_FREQS
 	faction_shorthand = "CM"
 
-/obj/machinery/telecomms/relay/preset/tower/faction/clf
-	freq_listening = CLF_FREQS
+/obj/machinery/telecomms/relay/preset/tower/faction/cult
+	freq_listening = CULT_FREQS
 	faction_shorthand = "Cult"
 
 /obj/machinery/telecomms/relay/preset/tower/faction/Initialize(mapload, ...)
@@ -415,9 +415,9 @@
 						if(FACTION_VSD)
 							freq_listening -= KZ_FREQS
 							freq_listening += KZ_FREQS
-						if(FACTION_CLF)
-							freq_listening -= CLF_FREQS
-							freq_listening += CLF_FREQS
+						if(FACTION_CULT)
+							freq_listening -= CULT_FREQS
+							freq_listening += CULT_FREQS
 					to_chat(user, span_notice("You add your faction's communication frequencies to \the [src]'s comm list."))
 					return
 				else
@@ -504,4 +504,4 @@
 #undef SOM_FREQS
 #undef KZ_FREQS
 #undef CM_FREQS
-#undef CLF_FREQS
+#undef CULT_FREQS

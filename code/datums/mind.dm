@@ -125,6 +125,8 @@
 /datum/mind/proc/show_memory(mob/recipient)
 	var/output = "<b>[current.real_name]'s Memory</b><hr>"
 	output += memory
+	for(var/datum/antagonist/antag AS in antag_datums)
+		output += "<hr><b>[antag.name]</b><br>[antag.antag_memory]<br>[antag.printed_objectives()]"
 
 	recipient << browse(HTML_SKELETON(output), "window=memory")
 

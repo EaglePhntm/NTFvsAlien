@@ -175,7 +175,7 @@
 			return structure["value"]
 		if("jatum\\path")
 			var/string_path = structure["path"]
-			var/path = text2path(string_path)
+			var/path = renamed_text2path(string_path)
 			if(!path)
 				CRASH("Invalid path: [string_path]")
 			return path
@@ -205,7 +205,7 @@
 		else
 			// everything else is a /datum and instantiates via reflection
 			var/list/jatum_arglist = structure["jatum\\new_arglist"]
-			var/full_type = text2path(entry_type)
+			var/full_type = renamed_text2path(entry_type)
 			if(!full_type)
 				CRASH("Invalid type: [entry_type]")
 			if(jatum_arglist)

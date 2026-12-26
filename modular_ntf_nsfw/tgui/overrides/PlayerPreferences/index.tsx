@@ -3,6 +3,7 @@ import { Button, Flex, Section, Tabs } from 'tgui-core/components';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { SexPrefsContent } from '../SexPrefs';
+import { AntagPreferences } from './AntagPreferences';
 import { BackgroundInformation } from './BackgroundInformation';
 import { CharacterCustomization } from './CharacterCustomization';
 import { DrawOrder } from './DrawOrder';
@@ -52,6 +53,10 @@ export const PlayerPreferences = (props) => {
       break;
     case 9:
       CurrentTab = SexPrefsContent;
+      break;
+    case 10:
+      CurrentTab = AntagPreferences;
+      affectsSave = true;
       break;
     default:
   }
@@ -130,6 +135,12 @@ const NavigationSelector = (props) => {
         onClick={() => act('tab_change', { tabIndex: 5 })}
       >
         Job Preferences
+      </Tabs.Tab>
+      <Tabs.Tab
+        selected={tabIndex === 10}
+        onClick={() => act('tab_change', { tabIndex: 10 })}
+      >
+        Antagonists
       </Tabs.Tab>
       <Tabs.Tab
         selected={tabIndex === 6}

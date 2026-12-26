@@ -267,11 +267,11 @@
 						0,   0, 0, 1,
 						0,   0,-2, 0)
 
-/obj/item/plantable_flag/clf
-	name = "\improper " + FACTION_CLF + " flag"
-	desc = "A flag bearing the symbol of the "+ FACTION_CLF + ". It flutters in the breeze heroically. This one looks ready to be planted into the ground."
+/obj/item/plantable_flag/cult
+	name = "\improper " + FACTION_CULT + " flag"
+	desc = "A flag bearing the symbol of the "+ FACTION_CULT + ". It flutters in the breeze heroically. This one looks ready to be planted into the ground."
 	icon_state = "flag_tgmc"
-	faction = FACTION_CLF
+	faction = FACTION_CULT
 	filtercolor = list(0.5, 1,-3, 0,
 					   1.2, 0, 0, 0,
 					   0.8, 0, 3, 0,

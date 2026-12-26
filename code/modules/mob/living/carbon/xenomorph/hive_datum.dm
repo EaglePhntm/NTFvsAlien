@@ -1036,7 +1036,7 @@ to_chat will check for valid clients itself already so no need to double check f
 
 /datum/hive_status/normal/add_xeno(mob/living/carbon/xenomorph/X)
 	. = ..()
-	X.AddComponent(/datum/component/xeno_iff, FACTION_CLF)
+	X.AddComponent(/datum/component/xeno_iff, FACTION_CULT)
 	orphan_hud_timer?.apply_to(X)
 	siloless_hud_timer?.apply_to(X)
 
@@ -1225,7 +1225,7 @@ to_chat will check for valid clients itself already so no need to double check f
 	UnregisterSignal(source, COMSIG_SHUTTLE_SETMODE)
 
 	// Add extra xenos based on the difference of xenos / marines
-	var/players = SSticker.mode.count_humans_and_xenos(null, COUNT_CLF_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
+	var/players = SSticker.mode.count_humans_and_xenos(null, COUNT_CULT_TOWARDS_XENOS | COUNT_GREENOS_TOWARDS_MARINES)
 	var/difference = round(players[2] - (players[1] * 0.5)) // no of xenos - half the no of players
 
 	var/left_behind = 0

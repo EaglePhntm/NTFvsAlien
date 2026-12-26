@@ -56,6 +56,8 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 
 	// sort mobs
 	for(var/datum/data/record/t in GLOB.datacore.general)
+		if(t.fields["suspect"]) // Not a person anybody knows, only a police file.
+			continue
 		var/name = t.fields["name"]
 		var/rank = t.fields["rank"]
 		var/squad_name = t.fields["squad"]
@@ -104,12 +106,12 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 			non_empty_squad_exists = TRUE
 			department = 1
 		if(!department && !(name in heads))
-			if(istype(mobjob, /datum/job/survivor))
-				if(viewfaction == FACTION_CLF)
+			if(istype(mobjob, /datum/job/survivor) || istype(mobjob, /datum/job/clf)) // The CLF would be given away by showing up here.
+				if(viewfaction == FACTION_CULT)
 					misc[name] = rank
 			else
-				if(mobfaction == FACTION_CLF)
-					if(viewfaction == FACTION_CLF)
+				if(mobfaction == FACTION_CULT)
+					if(viewfaction == FACTION_CULT)
 						cult[name] = rank
 				else
 					if(rank in GLOB.jobs_regular_all)
@@ -119,12 +121,12 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 							other[name] = rank
 
 	//Xenomorphs
-	if(ooc || viewfaction == FACTION_CLF || viewfaction == FACTION_TERRAGOV)
+	if(ooc || viewfaction == FACTION_CULT || viewfaction == FACTION_TERRAGOV)
 		for(var/mob/living/carbon/xenomorph/X in GLOB.xeno_mob_list)
 			if(X.tier == XENO_TIER_MINION)
 				continue
 			if(!ooc)
-				if((viewfaction == FACTION_CLF) == (X.get_xeno_hivenumber() == XENO_HIVE_CORRUPTED)) //clf can see everyone but corrupted, NTC can only see corrupted
+				if((viewfaction == FACTION_CULT) == (X.get_xeno_hivenumber() == XENO_HIVE_CORRUPTED)) //cult can see everyone but corrupted, NTC can only see corrupted
 					continue
 			var/name = X.real_name
 			var/rank = X.xeno_caste.caste_name
@@ -174,7 +176,7 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 			dat += "<tr[even ? " class='alt'" : ""]><td>[med[name]]</td><td>[name]</td><td>[isactive[name]]</td><td>[isactiveooc[name]]</td></tr>"
 			even = !even
 	if(length(cult) > 0)
-		dat += "<tr><th colspan=4>[FACTION_CLF]</th></tr>"
+		dat += "<tr><th colspan=4>[FACTION_CULT]</th></tr>"
 		for(var/name in cult)
 			dat += "<tr[even ? " class='alt'" : ""]><td>[cult[name]]</td><td>[name]</td><td>[isactive[name]]</td><td>[isactiveooc[name]]</td></tr>"
 			even = !even
@@ -283,7 +285,7 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 
 	var/assignment
 	if(H.job)
-		assignment = H.job.title
+		assignment = H.cover_title || H.job.title
 	else
 		assignment = "Unassigned"
 

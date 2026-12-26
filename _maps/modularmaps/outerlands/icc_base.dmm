@@ -1725,7 +1725,7 @@
 /area/antag_ship/icc/living_area)
 "BF" = (
 /obj/machinery/marine_selector/clothes/synth{
-	vendor_role = /datum/job/clf/silicon/synthetic/clf
+	vendor_role = /datum/job/survivor/synth
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/warehouse)

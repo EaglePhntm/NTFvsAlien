@@ -1576,7 +1576,7 @@
 	pixel_y = 6
 	},
 /obj/item/portable_vendor/corporate{
-	req_role = /datum/job/terragov/civilian/liaison_som;
+	req_role = /datum/job/som/civilian/liaison_som;
 	name = "\improper Novamed Automated Storage Briefcase"
 	},
 /obj/item/eftpos,

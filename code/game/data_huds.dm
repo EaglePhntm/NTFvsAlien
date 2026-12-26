@@ -626,6 +626,9 @@
 /datum/atom_hud/squad_som
 	hud_icons = list(SQUAD_HUD_SOM, MACHINE_HEALTH_HUD, MACHINE_AMMO_HUD)
 
+/datum/atom_hud/squad_cult
+	hud_icons = list(SQUAD_HUD_CULT, MACHINE_HEALTH_HUD, MACHINE_AMMO_HUD)
+
 /datum/atom_hud/squad_clf
 	hud_icons = list(SQUAD_HUD_CLF, MACHINE_HEALTH_HUD, MACHINE_AMMO_HUD)
 

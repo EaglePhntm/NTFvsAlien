@@ -207,8 +207,8 @@ GLOBAL_LIST_EMPTY(goal_nodes)
 /obj/effect/ai_node/goal/som
 	faction = FACTION_SOM
 
-/obj/effect/ai_node/goal/clf
-	faction = FACTION_CLF
+/obj/effect/ai_node/goal/cult
+	faction = FACTION_CULT
 
 /obj/effect/ai_node/goal/freelancers
 	faction = FACTION_FREELANCERS

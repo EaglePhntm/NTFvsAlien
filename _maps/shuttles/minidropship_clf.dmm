@@ -20,7 +20,7 @@
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
-/obj/docking_port/mobile/marine_dropship/minidropship/clf,
+/obj/docking_port/mobile/marine_dropship/minidropship/cult,
 /turf/open/floor/mainship/mono,
 /area/shuttle/minidropship)
 "i" = (
@@ -126,7 +126,7 @@
 /turf/open/floor/mainship/plate,
 /area/shuttle/minidropship)
 "D" = (
-/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/clf,
+/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/cult,
 /turf/open/floor/mainship/plate/outline,
 /area/shuttle/minidropship)
 "E" = (
