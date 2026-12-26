@@ -2,7 +2,7 @@
  * Which suits are powered frames, and the hooks from the suit into its /datum/power_frame.
  *
  * The exoskeletons are powered: the XM-02 jaeger frame (/obj/item/clothing/suit/modular itself), the
- * FleckTex and CrashCore/NT hardsuit exoskeletons, NTF's G0-0N, and the Jaeger Mk.II family (whose
+ * FleckTex and Kurogane/NT hardsuit exoskeletons, NTF's G0-0N, and the Jaeger Mk.II family (whose
  * plating is built in). The other modular suits (vests, SOM, TDF, robot armor and so on) aren't.
  */
 

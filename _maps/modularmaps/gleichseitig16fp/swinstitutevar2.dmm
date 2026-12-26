@@ -97,35 +97,35 @@
 /obj/structure/closet,
 /obj/item/clothing/suit/storage/marine/vsd_two{
 	color = "#64e6cd";
-	desc = "The Ehrman Steadfast Republics equip the majority of their national military with CrashCore body armor. This protects the user from most bullet calibers."
+	desc = "The Ehrman Steadfast Republics equip the majority of their national military with Kurogane body armor. This protects the user from most bullet calibers."
 	},
 /obj/item/clothing/suit/storage/marine/vsd_two{
 	color = "#64e6cd";
-	desc = "The Ehrman Steadfast Republics equip the majority of their national military with CrashCore body armor. This protects the user from most bullet calibers."
+	desc = "The Ehrman Steadfast Republics equip the majority of their national military with Kurogane body armor. This protects the user from most bullet calibers."
 	},
 /obj/item/clothing/suit/storage/marine/vsd_two{
 	color = "#64e6cd";
-	desc = "The Ehrman Steadfast Republics equip the majority of their national military with CrashCore body armor. This protects the user from most bullet calibers."
+	desc = "The Ehrman Steadfast Republics equip the majority of their national military with Kurogane body armor. This protects the user from most bullet calibers."
 	},
 /obj/item/clothing/suit/storage/marine/vsd_two{
 	color = "#64e6cd";
-	desc = "The Ehrman Steadfast Republics equip the majority of their national military with CrashCore body armor. This protects the user from most bullet calibers."
+	desc = "The Ehrman Steadfast Republics equip the majority of their national military with Kurogane body armor. This protects the user from most bullet calibers."
 	},
 /obj/item/clothing/suit/storage/marine/vsd_two{
 	color = "#64e6cd";
-	desc = "The Ehrman Steadfast Republics equip the majority of their national military with CrashCore body armor. This protects the user from most bullet calibers."
+	desc = "The Ehrman Steadfast Republics equip the majority of their national military with Kurogane body armor. This protects the user from most bullet calibers."
 	},
 /obj/item/clothing/suit/storage/marine/vsd_two{
 	color = "#64e6cd";
-	desc = "The Ehrman Steadfast Republics equip the majority of their national military with CrashCore body armor. This protects the user from most bullet calibers."
+	desc = "The Ehrman Steadfast Republics equip the majority of their national military with Kurogane body armor. This protects the user from most bullet calibers."
 	},
 /obj/item/clothing/suit/storage/marine/vsd_two{
 	color = "#64e6cd";
-	desc = "The Ehrman Steadfast Republics equip the majority of their national military with CrashCore body armor. This protects the user from most bullet calibers."
+	desc = "The Ehrman Steadfast Republics equip the majority of their national military with Kurogane body armor. This protects the user from most bullet calibers."
 	},
 /obj/item/clothing/suit/storage/marine/vsd_two{
 	color = "#64e6cd";
-	desc = "The Ehrman Steadfast Republics equip the majority of their national military with CrashCore body armor. This protects the user from most bullet calibers."
+	desc = "The Ehrman Steadfast Republics equip the majority of their national military with Kurogane body armor. This protects the user from most bullet calibers."
 	},
 /obj/item/clothing/head/modular/m10x{
 	color = "#4b9b9b"
@@ -482,7 +482,7 @@
 /obj/item/clothing/head/vsd/beret_alt{
 	color = "#64b4ff";
 	name = "\improper crasher ERH-MIL beret";
-	desc = "CrashCore sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
+	desc = "Kurogane sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
 	},
 /obj/item/armor_module/module/pt_belt,
 /obj/item/clothing/under/shorts/black{
@@ -893,7 +893,7 @@
 /obj/item/clothing/head/vsd/beret_alt{
 	color = "#64b4ff";
 	name = "\improper crasher ERH-MIL beret";
-	desc = "CrashCore sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
+	desc = "Kurogane sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
 	},
 /obj/item/armor_module/module/pt_belt,
 /obj/item/clothing/under/shorts/black{
@@ -1386,7 +1386,7 @@
 /obj/item/clothing/head/vsd/beret_alt{
 	color = "#64b4ff";
 	name = "\improper crasher ERH-MIL beret";
-	desc = "CrashCore sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
+	desc = "Kurogane sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
 	},
 /obj/item/armor_module/module/pt_belt,
 /obj/item/clothing/under/shorts/black{
@@ -1983,7 +1983,7 @@
 /obj/item/clothing/head/vsd/beret_alt{
 	color = "#64b4ff";
 	name = "\improper crasher ERH-MIL beret";
-	desc = "CrashCore sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
+	desc = "Kurogane sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
 	},
 /obj/item/armor_module/module/pt_belt,
 /obj/item/clothing/under/shorts/black{
@@ -2127,7 +2127,7 @@
 /obj/item/clothing/head/vsd/beret_alt{
 	color = "#64b4ff";
 	name = "\improper crasher ERH-MIL beret";
-	desc = "CrashCore sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
+	desc = "Kurogane sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
 	},
 /obj/item/armor_module/module/pt_belt,
 /obj/item/clothing/under/shorts/black{
@@ -2348,7 +2348,7 @@
 /obj/item/clothing/head/vsd/beret_alt{
 	color = "#64b4ff";
 	name = "\improper crasher ERH-MIL beret";
-	desc = "CrashCore sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
+	desc = "Kurogane sponsored beret with kevlar fabric, seen on armed forces of EHR-MIL."
 	},
 /obj/item/armor_module/module/pt_belt,
 /obj/item/clothing/under/shorts/black{

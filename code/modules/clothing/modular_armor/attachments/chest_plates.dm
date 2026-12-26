@@ -114,7 +114,7 @@
 //VSD Hardsuits
 /obj/item/armor_module/armor/chest/marine/vsd_hardsuit
 	name = "\improper Kurogane Super-Heavy MT/41 'Phobos' chestplate"
-	desc = "Designed for use with the CrashCore MT/P Exoskeleton. It provides a very good amount protection, with the cost of encumbrance when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. Meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Phobos' armor piece."
+	desc = "Designed for use with the Kurogane MT/P Exoskeleton. It provides a very good amount protection, with the cost of encumbrance when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. Meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Phobos' armor piece."
 	soft_armor = list(MELEE = 40, BULLET = 60, LASER = 60, ENERGY = 50, BOMB = 45, BIO = 45, FIRE =	45, ACID = 50)
 	slowdown = SLOWDOWN_ARMOR_VERY_HEAVY
 	stamina_regen_mod = - 0.2
@@ -123,13 +123,13 @@
 
 /obj/item/armor_module/armor/chest/marine/vsd_hardsuit/clementia
 	name = "\improper Kurogane Super-Heavy MT/41 'Clementia' chestplate"
-	desc = "Designed for use with the CrashCore MT/P Exoskeleton. It provides a very good amount protection, with the cost of encumbrance when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. Meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Clementia' armor piece."
+	desc = "Designed for use with the Kurogane MT/P Exoskeleton. It provides a very good amount protection, with the cost of encumbrance when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. Meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Clementia' armor piece."
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/alt
 	starting_attachments = list(/obj/item/armor_module/armor/secondary_color/chest)
 
 /obj/item/armor_module/armor/chest/marine/vsd_hardsuit/hephaestus
 	name = "\improper Kurogane Super-Heavy MT/41 'Hephaestus' chestplate"
-	desc = "Designed for use with the CrashCore MT/P Exoskeleton. It provides a very good amount protection, with the cost of encumbrance when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. Meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Hephaestus' armor piece."
+	desc = "Designed for use with the Kurogane MT/P Exoskeleton. It provides a very good amount protection, with the cost of encumbrance when attached and is fairly easy to attach and remove from armor. Click on the armor frame to attach it. Meaning that only changing the chestplate makes significant armor difference. This armor appears to be marked as a 'Hephaestus' armor piece."
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit/alt_two
 	starting_attachments = list(/obj/item/armor_module/armor/secondary_color/chest)
 

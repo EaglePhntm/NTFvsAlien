@@ -476,7 +476,7 @@
 
 /obj/item/clothing/head/vsd
 	name = "\improper Kurogane MT/45 armored cap"
-	desc = "CrashCore sponsored caps with kevlar fabric, comes with a headset."
+	desc = "Kurogane sponsored caps with kevlar fabric, comes with a headset."
 	worn_icon_list = list(
 		slot_head_str = 'icons/mob/clothing/headwear/ert_headwear.dmi',
 		slot_l_hand_str = 'icons/mob/inhands/items/items_left.dmi',
@@ -489,7 +489,7 @@
 
 /obj/item/clothing/head/vsd/beret
 	name = "\improper Kurogane MT/45 Kurogane armored beret"
-	desc = "CrashCore sponsored beret with kevlar fabric, seen on Kurogane's Squad Leaders and Officers."
+	desc = "Kurogane sponsored beret with kevlar fabric, seen on Kurogane's Squad Leaders and Officers."
 	icon_state = "vsd_beret"
 	worn_icon_state = "vsd_beret"
 	icon = 'icons/mob/clothing/headwear/ert_headwear.dmi'
@@ -501,7 +501,7 @@
 
 /obj/item/clothing/head/vsd/beret_alt
 	name = "\improper Kurogane MT/45/A Kurogane armored beret"
-	desc = "CrashCore sponsored beret with kevlar fabric, seen on Kurogane Squad Leaders and Officers."
+	desc = "Kurogane sponsored beret with kevlar fabric, seen on Kurogane Squad Leaders and Officers."
 	icon_state = "usl_beret"
 	worn_icon_state = "usl_beret"
 	icon = 'icons/mob/clothing/headwear/ert_headwear.dmi'
