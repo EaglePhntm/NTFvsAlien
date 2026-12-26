@@ -734,7 +734,7 @@
 	blood_type = pick(7;"O-", 38;"O+", 6;"A-", 34;"A+", 2;"B-", 9;"B+", 1;"AB-", 3;"AB+")
 	if(species?.base_color)
 		body_color = species.base_color
-	else if(!species || (species.species_flags & HAS_SKIN_COLOR) || istype(species, /datum/species/human) || istype(species, /datum/species/lizard))
+	else
 		body_color = pick(38;"#F1D0B5",34;"#E6B98F",9;"#C8895A",6;"#A66A43",2;"#7A4A2E",1;"#4A2C1F") //ghetto npc skin randomiser
 	species?.randomize_npc_appearance(src)
 	update_body()

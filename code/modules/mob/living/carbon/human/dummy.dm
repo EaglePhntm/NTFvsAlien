@@ -73,6 +73,7 @@ GLOBAL_LIST_EMPTY(dummy_mob_list)
 		// Clear out their species abilities.
 		species.remove_inherent_abilities(src)
 	var/datum/species/oldspecies = species
+	character_blood_color = null
 	species = GLOB.all_species[new_species]
 	if(oldspecies)
 		//additional things to change when we're no longer that species

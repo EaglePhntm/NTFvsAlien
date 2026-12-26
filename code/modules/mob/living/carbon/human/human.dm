@@ -793,6 +793,7 @@
 
 	var/datum/species/oldspecies = species
 
+	character_blood_color = null
 	species = GLOB.all_species[new_species]
 
 	if(!species)

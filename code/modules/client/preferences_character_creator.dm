@@ -347,7 +347,14 @@
 /datum/preferences/proc/should_refresh_species_body_color(datum/species/old_species, datum/species/new_species)
 	if(!new_species)
 		return FALSE
-	var/new_species_color = new_species.base_color || (new_species.name == "Moth" ? new_species.flesh_color : null)
+	var/new_species_color
+	switch(new_species.name)
+		if("Moth")
+			new_species_color = new_species.flesh_color
+		if("Resurgentis")
+			new_species_color = new_species.base_color || new_species.flesh_color
+		else
+			return FALSE
 	if(!new_species_color)
 		return FALSE
 	if(!body_color || body_color == initial(body_color))
