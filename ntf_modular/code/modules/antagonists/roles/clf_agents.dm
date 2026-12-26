@@ -133,14 +133,15 @@ GLOBAL_VAR(clf_code_phrase)
 	if(!awake)
 		.["Wake them up"] = CALLBACK(src, PROC_REF(wake_up))
 
-/// Says something to every civilian radio, from nobody in particular.
-/proc/broadcast_anonymously(message, voice_name)
+/// Says something to every radio on a frequency, from nobody in particular.
+/proc/broadcast_anonymously(message, voice_name, frequency = FREQ_CIV_GENERAL)
 	var/obj/item/radio/anonymous/transmitter = new
+	transmitter.set_frequency(frequency)
 	transmitter.name = voice_name
 	transmitter.talk_into(transmitter, message)
 	QDEL_IN(transmitter, 10 SECONDS)
 
-/// Transmits to every radio tuned to the civilian frequency, towers or no towers.
+/// Transmits to every radio on its frequency, towers or no towers.
 /obj/item/radio/anonymous
 	frequency = FREQ_CIV_GENERAL
 

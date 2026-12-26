@@ -73,7 +73,7 @@
 
 /// Whether the cell could ask this person at all.
 /proc/can_ask_to_join_clf(mob/living/carbon/human/person)
-	return ishuman(person) && person.client && person.mind && person.stat == CONSCIOUS && !HAS_TRAIT(person, TRAIT_CLF) && istype(person.job, /datum/job/survivor) && !is_police_job(person.job)
+	return ishuman(person) && person.ckey && person.mind && person.stat == CONSCIOUS && !HAS_TRAIT(person, TRAIT_CLF) && istype(person.job, /datum/job/survivor) && !is_police_job(person.job)
 
 /// Every original member and agent has this. Recruits don't.
 /datum/action/innate/clf_recruit

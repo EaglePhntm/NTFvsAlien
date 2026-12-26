@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useState } from 'react';
-import { Stack } from 'tgui-core/components';
+import { NoticeBox, Stack } from 'tgui-core/components';
 import { fetchRetry } from 'tgui-core/http';
 
 import { resolveAsset } from '../../assets';
@@ -65,6 +65,9 @@ function InnerCargo(props: { readOnly: boolean }) {
         </Stack.Item>
         <Stack.Item position="relative" grow height="100%">
           <Window.Content scrollable>
+            {!!data.trade_stopped && (
+              <NoticeBox danger>{data.trade_stopped}</NoticeBox>
+            )}
             <CargoDisplay
               readOnly={readOnly}
               selectedMenu={selectedMenu}

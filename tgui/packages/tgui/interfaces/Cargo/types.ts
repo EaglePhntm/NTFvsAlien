@@ -40,6 +40,8 @@ export type ExportEntry = {
 export type CargoData = {
   is_xeno_only: BooleanLike;
   currentpoints: number;
+  /** Why nothing can be bought or exported right now. Empty if it can. */
+  trade_stopped?: string;
   personal_purchase?: BooleanLike;
   personal_balance?: number;
   personal_purchase_tax?: number;
