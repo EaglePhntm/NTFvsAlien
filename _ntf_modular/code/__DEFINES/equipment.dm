@@ -1,6 +1,7 @@
 #define PHONE_MARINE "NTC"
 #define PHONE_SOM "SOM"
 #define PHONE_KZ "KN"
+#define PHONE_CLF "CLF"
 #define PHONE_CULT "Cult"
 #define PHONE_CM "CM"
 

@@ -90,6 +90,7 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 			/obj/item/weapon/gun/rifle/mpi_km = 10,
 			/obj/item/weapon/gun/rifle/garand = 5,
 			/obj/item/weapon/gun/rifle/m16 = 10,
+			/obj/item/weapon/gun/smg/m25 = 15,
 		),
 		"Ammunition" = list(
 			/obj/item/ammo_magazine/pistol/holdout = 12,
@@ -101,6 +102,7 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 			/obj/item/ammo_magazine/rifle/mpi_km/carbine/plum = 15,
 			/obj/item/ammo_magazine/rifle/mpi_km/rubber = 10,
 			/obj/item/ammo_magazine/rifle/boltclip = 50,
+			/obj/item/ammo_magazine/smg/m25 = 50
 		),
 		"Trouble" = list(
 			/obj/item/sabotage_charge = 6,
@@ -184,6 +186,8 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 		/obj/item/attachable/scope/mini = 20,
 		/obj/item/attachable/heavy_barrel = 40,
 		/obj/item/tool/pickaxe = 10,
+		/obj/item/weapon/gun/smg/m25 = 40,
+		/obj/item/ammo_magazine/smg/m25 = 2
 	)
 
 /obj/machinery/vending/black_market/clf_market/is_customer(mob/user)

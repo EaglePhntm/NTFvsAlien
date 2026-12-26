@@ -14,6 +14,15 @@
 /obj/item/stack/sheet/metal/large_stack,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
+"aj" = (
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/obj/item/clothing/under/marine/camo/woodland,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "aw" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -592,6 +601,10 @@
 /obj/machinery/light/small,
 /turf/open/floor/grayscale/edge,
 /area/antag_ship/clf_base/bathroom)
+"mk" = (
+/obj/machinery/vending/black_market/clf_market,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/requisition)
 "mo" = (
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/twoside/regular{
@@ -733,9 +746,6 @@
 "oc" = (
 /obj/machinery/light/small{
 	dir = 8
-	},
-/obj/machinery/vending/black_market/clf_market{
-	density = 0
 	},
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
@@ -1231,6 +1241,15 @@
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/reedroom)
+"xK" = (
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/obj/item/clothing/under/marine/camo/desert,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "xP" = (
 /obj/structure/cable,
 /turf/open/floor/plating/asteroidfloor,
@@ -1294,6 +1313,13 @@
 /obj/item/storage/belt/shotgun/icc,
 /obj/item/ammo_magazine/shotgun/beanbag,
 /obj/item/ammo_magazine/shotgun/beanbag,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
+/obj/item/storage/belt/marine,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
 "zy" = (
@@ -1601,6 +1627,15 @@
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/lounge)
+"Fg" = (
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/obj/item/clothing/under/marine/camo/snow,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "Fh" = (
 /turf/closed/mineral/smooth/desertdamrockwall,
 /area/antag_ship/clf_base/sleeproom)
@@ -2938,9 +2973,9 @@ Es
 Es
 Es
 Es
-Es
-Es
-Es
+tv
+tv
+tv
 Es
 Es
 Es
@@ -2982,7 +3017,7 @@ tv
 tv
 tv
 tv
-tv
+mk
 tv
 tv
 Es
@@ -3621,7 +3656,7 @@ dA
 fW
 ZF
 JS
-st
+JS
 rI
 ZF
 ZF
@@ -3664,7 +3699,7 @@ dA
 TN
 ZF
 JS
-st
+JS
 QB
 ZF
 ZF
@@ -3758,7 +3793,7 @@ qX
 pI
 qO
 Us
-Us
+xK
 Zb
 Jt
 Dk
@@ -3801,7 +3836,7 @@ vH
 nr
 he
 Us
-Us
+aj
 mO
 Jt
 Dk
@@ -3844,7 +3879,7 @@ lg
 qX
 rx
 uM
-Us
+Fg
 VC
 Jt
 Dk
