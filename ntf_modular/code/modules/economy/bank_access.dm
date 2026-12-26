@@ -91,7 +91,7 @@
 	var/mob/living/carbon/human/H = L
 	initialize_funds()
 
-	var/faction = H.faction || J.faction
+	var/faction = H.get_true_faction() || J.faction
 	if(!faction || (faction in GLOB.noncanon_factions))
 		return
 

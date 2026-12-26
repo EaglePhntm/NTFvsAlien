@@ -154,7 +154,10 @@ SUBSYSTEM_DEF(colony_jobs)
 /datum/controller/subsystem/colony_jobs/proc/report_new_work()
 	if(!length(new_work))
 		return
-	colony_radio("Colony Works Dispatch", "New jobs: [english_list(new_work)]. They're marked on your map.")
+	var/list/told = new_work.Copy(1, min(length(new_work), 6) + 1) // A longer message would be cut off.
+	if(length(new_work) > length(told))
+		told += "[length(new_work) - length(told)] more"
+	colony_radio("Colony Works Dispatch", "New jobs: [english_list(told)]. They're marked on your map.")
 	new_work.Cut()
 
 /// Puts a new job in the next radio report.

@@ -54,7 +54,7 @@ GLOBAL_LIST_INIT(freqtospan, list(
 /atom/movable/proc/send_speech(message, range = 7, obj/source = src, bubble_type, list/spans, datum/language/message_language, message_mode, tts_message, list/tts_filter)
 	var/found_client = FALSE
 	var/rendered = compose_message(src, message_language, message, , spans, message_mode)
-	var/list/listeners = get_hearers_in_view(range, source)
+	var/list/listeners = get_hearers_over_seam(range, source)
 	var/list/listened = list()
 	for(var/atom/movable/hearing_movable as anything in listeners)
 		if(!hearing_movable)//theoretically this should use as anything because it shouldnt be able to get nulls but there are reports that it does.

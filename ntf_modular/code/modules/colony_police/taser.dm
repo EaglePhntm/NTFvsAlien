@@ -17,6 +17,10 @@
 #define TASER_HEART_DAMAGE_GROWTH 0.2
 #define TASER_MISFIRE_CHANCE 25
 #define TASER_REMOVE_TIME (1.5 SECONDS)
+/// Pain added per pulse, the most it can add up to, and how much of it fades every second afterwards.
+#define TASER_PULSE_PAIN 5
+#define TASER_MAX_PAIN 100
+#define TASER_PAIN_FADE 8
 /// Bullet armor that prongs can't get through.
 #define TASER_ARMOR_IMMUNE 75
 /// Shocks weaken between these amounts of bullet armor, down to TASER_ARMOR_WORST.
@@ -303,6 +307,7 @@
 		if(!victim.IsParalyzed())
 			victim.visible_message(span_danger("[victim] collapses, twitching!"), span_userdanger("Your body gives out and you collapse!"))
 		victim.Paralyze(TASER_COLLAPSE_TIME)
+	hurt(strength)
 
 	if(tazed_for > TASER_HEART_TIME)
 		strain_heart(strength)
@@ -320,6 +325,45 @@
 
 	if(prob(TASER_MISFIRE_CHANCE))
 		misfire()
+
+/// The longer it goes on, the more it hurts. Painkillers help, and those who can't feel pain don't notice.
+/datum/taser_tether/proc/hurt(strength)
+	var/mob/living/carbon/human/human_victim = victim
+	if(!istype(human_victim) || (human_victim.species.species_flags & NO_PAIN))
+		return
+	var/datum/status_effect/taser_pain/pain = human_victim.has_status_effect(/datum/status_effect/taser_pain) || human_victim.apply_status_effect(/datum/status_effect/taser_pain)
+	var/before = pain.amount
+	pain.amount = min(before + TASER_PULSE_PAIN * strength, TASER_MAX_PAIN)
+	// Pain normally takes a while to sink in. This doesn't.
+	human_victim.updateshock()
+	human_victim.adjustShock_Stage(human_victim.traumatic_shock)
+	if(before < 25 && pain.amount >= 25)
+		human_victim.custom_pain("Your muscles burn as the current runs through them!", 0)
+	else if(before < 50 && pain.amount >= 50)
+		human_victim.custom_pain("It feels like your nerves are on fire!", 1)
+	else if(before < 75 && pain.amount >= 75)
+		human_victim.custom_pain("The pain is unbearable! Make it stop!", 1)
+
+/datum/status_effect/taser_pain
+	id = "taser_pain"
+	tick_interval = 1 SECONDS
+	alert_type = null
+	var/amount = 0
+
+/datum/status_effect/taser_pain/tick(delta_time)
+	if(HAS_TRAIT(owner, TRAIT_TASED))
+		return
+	amount -= TASER_PAIN_FADE
+	if(amount <= 0)
+		qdel(src)
+
+/mob/living/carbon/human/updateshock()
+	. = ..()
+	var/datum/status_effect/taser_pain/pain = has_status_effect(/datum/status_effect/taser_pain)
+	if(!pain || stat == DEAD || (species?.species_flags & NO_PAIN))
+		return
+	traumatic_shock += pain.amount
+	return traumatic_shock
 
 /datum/taser_tether/proc/strain_heart(strength)
 	var/mob/living/carbon/human/human_victim = victim
@@ -469,6 +513,9 @@
 #undef TASER_HEART_DAMAGE_GROWTH
 #undef TASER_MISFIRE_CHANCE
 #undef TASER_REMOVE_TIME
+#undef TASER_PULSE_PAIN
+#undef TASER_MAX_PAIN
+#undef TASER_PAIN_FADE
 #undef TASER_ARMOR_IMMUNE
 #undef TASER_ARMOR_MIN
 #undef TASER_ARMOR_MAX

@@ -69,6 +69,11 @@ mode Secret of Life - Faction Bloat
 	default
 endmode
 
+mode Insurgency
+	requiredplayers 0
+	votable 1
+endmode
+
 mode Secret of Life - Classic
 	requiredplayers 0
 	votable 1

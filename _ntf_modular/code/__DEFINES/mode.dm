@@ -31,3 +31,5 @@
 #define MODE_2_ANTAGS (1<<9)
 ///People can leave the ground map by its edges, and travel to the outerlands and back.
 #define MODE_2_OUTERLANDS_TRAVEL (1<<10)
+///Groups of new people fly in now and then, played by ghosts. See SSarrivals.
+#define MODE_2_ARRIVALS (1<<11)
