@@ -40,10 +40,16 @@
 	gloves = /obj/item/clothing/gloves/black
 	head = /obj/item/clothing/head/soft/red
 	r_pocket = /obj/item/radio
-	l_pocket = /obj/item/reagent_containers/food/drinks/cans/dr_gibb
-	back = /obj/item/storage/backpack/satchel
+	l_pocket = /obj/item/ammo_magazine/pistol/holdout
+	back = /obj/item/storage/backpack/lightpack
 	r_hand = /obj/item/pizzabox/random
 
+	backpack_contents = list(
+		/obj/item/pizzabox/random = 4,
+		/obj/item/reagent_containers/food/drinks/cans/dr_gibb = 1,
+		/obj/item/reagent_containers/food/drinks/cans/cola = 1,
+		/obj/item/reagent_containers/food/drinks/cans/space_mountain_wind = 1,
+	)
 
 //Spatial Agent
 /datum/job/spatial_agent

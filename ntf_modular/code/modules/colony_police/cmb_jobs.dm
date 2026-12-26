@@ -295,7 +295,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 
 /datum/outfit/job/icc_security/deputy
 	head = /obj/item/clothing/head/soft/
-	suit_store = /obj/item/storage/holster/belt/pistol/m4a3/full
+	suit_store = /obj/item/storage/holster/belt/pistol/g22
 
 	backpack_contents = list(
 		/obj/item/book/manual/marine_law = 1,
@@ -303,6 +303,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		/obj/item/stack/medical/heal_pack/gauze = 1,
 		/obj/item/tool/crowbar = 1,
 		/obj/item/tool/taperoll/police = 1,
+		/obj/item/clothing/tie/armband = 1,
 	)
 
 /datum/outfit/job/icc_security/marshal
@@ -319,6 +320,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		/obj/item/weapon/telebaton = 1,
 		/obj/item/stack/medical/heal_pack/gauze = 1,
 		/obj/item/tool/crowbar = 1,
+		/obj/item/clothing/tie/armband = 1,
 	)
 
 /datum/outfit/job/icc_security/investigator
@@ -328,13 +330,14 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	w_uniform = /obj/item/clothing/under/rank/det
 	wear_suit = /obj/item/clothing/suit/storage/det_suit/lined
 	head = /obj/item/clothing/head/det_hat
-	suit_store = /obj/item/weapon/gun/pistol/m1911
+	suit_store = /obj/item/weapon/gun/revolver/cmb
 
 	backpack_contents = list(
 		/obj/item/storage/box/forensics = 1,
 		/obj/item/evidence_board = 1,
-		/obj/item/ammo_magazine/pistol/m1911 = 2,
+		/obj/item/ammo_magazine/revolver/cmb = 3,
 		/obj/item/camera = 1,
+		/obj/item/clothing/tie/armband = 1,
 	)
 
 	suit_contents = list(

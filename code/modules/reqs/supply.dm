@@ -53,8 +53,16 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	dheight = 0
 	height = 1
 
-/obj/docking_port/stationary/supplycult
+/obj/docking_port/stationary/supplyclf
 	id = "supply_clf"
+	roundstart_template = /datum/map_template/shuttle/supplyclf
+	width = 3
+	dwidth = 1
+	dheight = 0
+	height = 1
+
+/obj/docking_port/stationary/supplycult
+	id = "supply_cult"
 	roundstart_template = /datum/map_template/shuttle/supplycult
 	width = 3
 	dwidth = 1
@@ -682,10 +690,16 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	home_id = "supply_som"
 	req_access = list(ACCESS_SOM_REQUESITIONS)
 
-/obj/machinery/computer/supplycomp/cult
+/obj/machinery/computer/supplycomp/clf
 	shuttle_id = "supplyclf"
-	faction = FACTION_CULT
+	faction = FACTION_CLF
 	home_id = "supply_clf"
+	req_access = list(ACCESS_CLF)
+
+/obj/machinery/computer/supplycomp/cult
+	shuttle_id = "supplycult"
+	faction = FACTION_CULT
+	home_id = "supply_cult"
 	req_access = list(ACCESS_CULT_CARGO)
 
 /obj/machinery/computer/supplycomp/icc
@@ -722,17 +736,29 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	faction = FACTION_SOM
 	railing_gear_name = "supply_som"
 
-/obj/docking_port/mobile/supply/cult
+/obj/docking_port/mobile/supply/clf
 	dir = 1
 	height = 1
 	home_id = "supply_clf"
 	id = "supplyclf"
+	name = "cLF supply shuttle"
+	dheight = 0
+	dwidth = 0
+	width = 3
+	faction = FACTION_CLF
+	railing_gear_name = "supply_clf"
+
+/obj/docking_port/mobile/supply/cult
+	dir = 1
+	height = 1
+	home_id = "supply_cult"
+	id = "supplycult"
 	name = "cult supply shuttle"
 	dheight = 0
 	dwidth = 0
 	width = 3
 	faction = FACTION_CULT
-	railing_gear_name = "supply_clf"
+	railing_gear_name = "supply_cult"
 
 /obj/docking_port/mobile/supply/kn
 	dir = 1

@@ -3,7 +3,7 @@
 /obj/structure/prop/mainship/railing{
 	dir = 4
 	},
-/obj/machinery/vending/black_market/clf_market,
+/obj/machinery/computer/supplycomp/clf,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/requisition)
 "ah" = (
@@ -263,6 +263,12 @@
 "fC" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/cement_sunbleached,
 /area/antag_ship/clf_base/prison)
+"fI" = (
+/obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
+/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
+/obj/structure/rack,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "fL" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner,
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner{
@@ -622,6 +628,11 @@
 "mJ" = (
 /turf/open/floor/plating/ground/desertdam/asphalt/tile,
 /area/antag_ship/clf_base/hallways/inside)
+"mO" = (
+/obj/structure/rack,
+/obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "nc" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/dirt,
@@ -714,6 +725,15 @@
 "ob" = (
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/kitchen)
+"oc" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/machinery/vending/black_market/clf_market{
+	density = 0
+	},
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "od" = (
 /obj/structure/rack,
 /obj/item/storage/belt/utility/full,
@@ -966,11 +986,9 @@
 /turf/closed/wall/brick,
 /area/antag_ship/clf_base/requisition)
 "ty" = (
-/obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/structure/rack,
-/obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/obj/docking_port/stationary/supplyclf,
+/turf/open/floor/mainship/empty,
+/area/antag_ship/clf_base/requisition)
 "tG" = (
 /obj/effect/map_spawner/human_fluid_alt,
 /turf/open/floor/mainship/mono,
@@ -2041,7 +2059,9 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/clf_base/techroom)
 "OF" = (
-/obj/item/storage/backpack,
+/obj/structure/rack,
+/obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
+/obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
 /turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/armory)
 "OI" = (
@@ -2052,11 +2072,8 @@
 	},
 /area/antag_ship/clf_base/techroom)
 "OP" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
-/area/antag_ship/clf_base/armory)
+/turf/open/floor/mainship/empty,
+/area/antag_ship/clf_base/requisition)
 "OQ" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass,
 /turf/open/floor/mainship/mono,
@@ -2328,6 +2345,11 @@
 /obj/structure/ladder,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/antag_ship/clf_base/hallways/inside)
+"VC" = (
+/obj/structure/rack,
+/obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "VW" = (
 /obj/machinery/vending/engivend,
 /turf/open/floor/plating/asteroidfloor,
@@ -2501,7 +2523,7 @@
 /obj/item/fulton_extraction_pack,
 /obj/item/fulton_extraction_pack,
 /obj/structure/rack,
-/turf/open/shuttle/dropship/three,
+/turf/open/floor/plating/asteroidfloor,
 /area/antag_ship/clf_base/requisition)
 "YD" = (
 /obj/structure/cable,
@@ -2535,11 +2557,13 @@
 /turf/open/floor/redone,
 /area/antag_ship/clf_base/reedroom)
 "Zb" = (
+/obj/structure/rack,
+/obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
 /obj/machinery/light/small{
-	dir = 2
+	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
-/area/antag_ship/clf_base/hallways/inside)
+/turf/open/floor/plating/asteroidfloor,
+/area/antag_ship/clf_base/armory)
 "Zc" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/purptwo,
@@ -3007,7 +3031,7 @@ Cs
 Cs
 Cs
 Er
-MH
+OP
 tv
 Es
 Es
@@ -3029,7 +3053,7 @@ un
 un
 st
 QB
-Zb
+Ip
 st
 un
 un
@@ -3050,7 +3074,7 @@ Cs
 Cs
 Cs
 Er
-vZ
+ty
 tv
 Es
 Es
@@ -3093,7 +3117,7 @@ Cs
 Cs
 Cs
 Er
-MH
+OP
 tv
 Es
 Es
@@ -3133,7 +3157,7 @@ hE
 MH
 vF
 MH
-MH
+vZ
 vF
 MH
 Yz
@@ -3479,9 +3503,9 @@ ZF
 ZF
 YD
 qO
-ZF
-ZF
-QB
+Jt
+Jt
+Jt
 Dk
 Dk
 Dk
@@ -3523,9 +3547,9 @@ ZF
 qX
 pI
 qO
-Vc
-Dk
-Dk
+oc
+OF
+Jt
 Dk
 Dk
 Dk
@@ -3566,9 +3590,9 @@ ZF
 xd
 pI
 qO
+Us
+OF
 Jt
-Jt
-Dk
 Dk
 Dk
 Dk
@@ -3609,8 +3633,8 @@ ZF
 qX
 FH
 qO
-ty
-Jt
+Us
+fI
 Jt
 Dk
 Dk
@@ -3652,7 +3676,7 @@ ZF
 lg
 pI
 qO
-OF
+Us
 CR
 Jt
 Jt
@@ -3695,9 +3719,9 @@ ZF
 qX
 pI
 qO
-OP
 Us
 Us
+Zb
 Jt
 Dk
 Dk
@@ -3740,7 +3764,7 @@ nr
 he
 Us
 Us
-Us
+mO
 Jt
 Dk
 Dk
@@ -3783,7 +3807,7 @@ qX
 rx
 uM
 Us
-Us
+VC
 Jt
 Dk
 Dk
