@@ -1234,6 +1234,22 @@
 	return manager
 
 
+///Delete a raw loadout entry from the savefile by its key, for unlisted or broken loadouts
+/datum/preferences/proc/delete_loadout_save_key(save_key)
+	if(!path || !fexists(path) || !istext(save_key))
+		return FALSE
+	var/static/list/reserved_keys = list("loadouts_list", "loadout_version", "loadouts_manager")
+	if(save_key in reserved_keys)
+		return FALSE
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return FALSE
+	S.cd = "/loadouts"
+	if(!islist(S.dir) || !(save_key in S.dir))
+		return FALSE
+	S.dir.Remove(save_key)
+	return TRUE
+
 ///Erase all loadouts that could be saved on the savefile
 /datum/preferences/proc/reset_loadouts_file()
 	if(!path)

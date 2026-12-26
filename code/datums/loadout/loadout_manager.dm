@@ -47,10 +47,55 @@ GLOBAL_LIST_INIT(loadout_renamed_jobs, list(
 /datum/loadout_manager/proc/delete_loadout(mob/user, loadout_name, loadout_job)
 	var/list/new_loadouts_data = list()
 	for(var/loadout_data in loadouts_data)
-		if(loadout_data[1] != loadout_job || loadout_data[2] != loadout_name)
+		if(!islist(loadout_data) || length(loadout_data) < 2 || loadout_data[1] != loadout_job || loadout_data[2] != loadout_name)
 			new_loadouts_data += list(loadout_data)
 	loadouts_data = new_loadouts_data
 	user.client?.prefs.save_loadout_list(loadouts_data, CURRENT_LOADOUT_VERSION)
+	user.client?.prefs.delete_loadout(loadout_name, loadout_job)
+
+/**
+ * Collect every loadout entry belonging to the user, including entries with
+ * unknown jobs or malformed data, plus any orphaned savefile entries that are
+ * no longer referenced by loadouts_data. Used to clean up broken loadouts.
+ */
+/datum/loadout_manager/proc/collect_all_loadout_data(mob/user)
+	var/list/entries = list()
+	var/list/known_keys = list()
+
+	for(var/i = 1 to length(loadouts_data))
+		var/loadout_data = loadouts_data[i]
+		var/loadout_job = islist(loadout_data) && length(loadout_data) >= 1 ? "[loadout_data[1]]" : "Unknown"
+		var/loadout_name = islist(loadout_data) && length(loadout_data) >= 2 ? "[loadout_data[2]]" : "[loadout_data]"
+		if(islist(loadout_data) && length(loadout_data) >= 2 && istext(loadout_data[1]) && istext(loadout_data[2]))
+			known_keys["[loadout_data[2] + loadout_data[1]]"] = TRUE
+		entries += list(list(
+			"index" = i,
+			"job" = loadout_job,
+			"name" = loadout_name,
+			"unlisted" = FALSE,
+		))
+
+	var/datum/preferences/prefs = user.client?.prefs
+	if(!prefs?.path || !fexists(prefs.path))
+		return entries
+	var/savefile/S = new /savefile(prefs.path)
+	if(!S)
+		return entries
+	S.cd = "/loadouts"
+	if(!islist(S.dir))
+		return entries
+	var/static/list/reserved_keys = list("loadouts_list", "loadout_version", "loadouts_manager")
+	for(var/save_key in S.dir)
+		if(save_key in reserved_keys || known_keys[save_key])
+			continue
+		entries += list(list(
+			"index" = 0,
+			"job" = "Unlisted",
+			"name" = "[save_key]",
+			"save_key" = "[save_key]",
+			"unlisted" = TRUE,
+		))
+	return entries
 
 ///Add the name and the job of a datum/loadout into the list of all loadout data
 /datum/loadout_manager/proc/add_loadout(datum/loadout/next_loadout)
@@ -83,11 +128,14 @@ GLOBAL_LIST_INIT(loadout_renamed_jobs, list(
 	var/list/data = list()
 	data["loadout_list"] = list()
 
-	for(var/list/loadout_data as anything in loadouts_data)
+	for(var/loadout_data in loadouts_data)
+		if(!islist(loadout_data) || length(loadout_data) < 2)
+			continue
 		data["loadout_list"] += list(list(
-			"job" = loadout_data[1],
-			"name" = loadout_data[2],
+			"job" = "[loadout_data[1]]",
+			"name" = "[loadout_data[2]]",
 		))
+	data["all_loadout_data"] = collect_all_loadout_data(user)
 	var/ui_theme
 	switch(loadout_vendor.faction)
 		if(VENDOR_FACTION_SOM)
@@ -197,6 +245,28 @@ GLOBAL_LIST_INIT(loadout_renamed_jobs, list(
 			update_static_data(ui.user, ui)
 			loadout.loadout_vendor = loadout_vendor
 			loadout.ui_interact(ui.user)
+		if("deleteAllLoadoutsEntry")
+			var/datum/preferences/prefs = ui.user.client?.prefs
+			if(!prefs)
+				return
+			var/save_key = params["save_key"]
+			if(save_key)
+				prefs.delete_loadout_save_key(save_key)
+				return TRUE
+			var/entry_index = params["index"]
+			if(!isnum(entry_index))
+				return
+			entry_index = round(entry_index)
+			if(entry_index < 1 || entry_index > length(loadouts_data))
+				return
+			var/loadout_data = loadouts_data[entry_index]
+			var/loadout_job = islist(loadout_data) && length(loadout_data) >= 1 ? "[loadout_data[1]]" : null
+			var/loadout_name = islist(loadout_data) && length(loadout_data) >= 2 ? "[loadout_data[2]]" : null
+			loadouts_data.Cut(entry_index, entry_index + 1)
+			prefs.save_loadout_list(loadouts_data, CURRENT_LOADOUT_VERSION)
+			if(loadout_job && loadout_name)
+				prefs.delete_loadout(loadout_name, loadout_job)
+			return TRUE
 
 
 /datum/loadout_manager/ui_close(mob/user)

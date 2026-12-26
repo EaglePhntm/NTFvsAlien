@@ -31,3 +31,4 @@
 #define MODE_2_ANTAGS (1<<9)
 ///People can leave the ground map by its edges, and travel to the outerlands and back.
 #define MODE_2_OUTERLANDS_TRAVEL (1<<10)
+#define MODE_2_DISALLOW_RECLONE (1<<11)
