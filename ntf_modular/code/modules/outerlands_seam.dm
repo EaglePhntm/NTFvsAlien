@@ -371,42 +371,53 @@ SUBSYSTEM_DEF(outerlands_seam)
 
 /// Moves something that stepped on a copy to the real tile, with whatever it pulls or carries.
 /datum/controller/subsystem/outerlands_seam/proc/cross(atom/movable/arrived)
-	if(!ready || !isturf(arrived.loc) || istype(arrived, /obj/effect) || istype(arrived, /obj/docking_port) || istype(arrived, /atom/movable/lighting_mask) || isdead(arrived))
+	if(!ready || !isturf(arrived.loc) || istype(arrived, /obj/effect) || istype(arrived, /obj/hitbox) || istype(arrived, /obj/docking_port) || istype(arrived, /atom/movable/lighting_mask) || isdead(arrived))
+		return
+	if(HAS_TRAIT(arrived, TRAIT_TANK_DESANT)) // Goes along with the hull they stand on.
 		return
 	if(arrived.pulledby && arrived.pulledby.z != arrived.z) // Whoever pulls it is taking it along.
 		return
 	var/turf/target = across(arrived.loc)
 	if(!target || istype(target.loc, /area/outerlands/seam))
 		return
-	var/mob/living/walker = isliving(arrived) ? arrived : null
-	var/atom/movable/pulled = walker?.pulling
-	var/list/group = walker ? walker.get_z_move_affected(ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED) : list(arrived)
-	for(var/atom/movable/member AS in group)
-		var/list/everyone = list(member)
-		if(isvehicle(member))
-			var/obj/vehicle/carrier = member
-			everyone += carrier.occupants
-		for(var/atom/movable/one AS in everyone)
-			if(!may_cross(one, target))
-				turn_back(arrived)
-				return
+	if(istype(arrived, /atom/movable/projectile))
+		carry_projectile(arrived, target)
+		return
+	var/list/group = crossing_group(arrived)
+	if(!may_all_cross(group, target) || !hull_fits(arrived, target))
+		tell_stopped(arrived)
+		turn_back(arrived)
+		return
 	var/slide = 32 // Going south.
 	for(var/datum/seam_line/line AS in lines)
 		if(arrived.z == line.south_z && target.z == line.north_z)
 			slide = -32
 	var/slide_time = max(world.icon_size / max(arrived.glide_size, 1) * world.tick_lag, world.tick_lag)
 	var/turf/left = arrived.loc
+	var/list/pulls = list()
+	for(var/mob/living/puller in group)
+		if(puller.pulling)
+			pulls[puller.pulling] = puller
+	var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch = get_towing_winch(arrived)
+	var/atom/movable/towed = winch?.hooked
+	if(towed)
+		winch.release(silent = TRUE)
+		pulls[towed] = null
+	var/list/aboard = clear_hull_way(arrived, target, slide > 0 ? SOUTH : NORTH)
 	for(var/atom/movable/member AS in group)
 		var/from_x = 0
 		var/from_y = slide
 		var/time = slide_time
-		if(member == pulled) // Still a step behind. It ends up on the same tile, so it gets the next step's time to close up too.
+		if(member in pulls) // Still a step behind. It ends up on the same tile, so it gets the next step's time to close up too.
 			from_x = (member.x - left.x) * world.icon_size
 			from_y = (member.y - left.y) * world.icon_size
 			time *= 2
 		stop_copy(member)
 		crossing = TRUE
+		var/was_z_moving = member.currently_z_moving
+		member.currently_z_moving = CURRENTLY_Z_MOVING_GENERIC // Or riders would fall off and grips break.
 		member.forceMove(target)
+		member.currently_z_moving = was_z_moving
 		crossing = FALSE
 		slide_in(member, from_x, from_y, time)
 		if(!member.invisibility) // Whoever watches from the side they left sees them walk on.
@@ -416,22 +427,36 @@ SUBSYSTEM_DEF(outerlands_seam)
 		var/list/riders = list(member)
 		if(isvehicle(member))
 			var/obj/vehicle/vehicle = member
-			riders += vehicle.occupants
+			if(vehicle.occupants)
+				riders += vehicle.occupants
 		for(var/mob/rider in riders)
-			if(!rider.client)
+			if(!rider.client || get_turf(rider.client.eye) != target) // Passengers looking at the inside of a tank see nothing move.
 				continue
 			var/view_y = rider.client.pixel_y
 			rider.client.pixel_y = view_y + slide
 			animate(rider.client, pixel_y = view_y, time = slide_time)
-	if(walker && pulled && !QDELETED(pulled) && walker.pulling != pulled)
-		usr = walker // Nothing can be pulled without one.
-		walker.start_pulling(pulled)
+	keep_aboard(arrived, aboard)
+	for(var/atom/movable/member AS in group)
+		if(QDELETED(member))
+			continue
+		if(member.pulledby && member.pulledby.z != member.z) // Somebody who isn't coming along.
+			member.pulledby.stop_pulling()
+		if(member.pulling && member.pulling.z != member.z)
+			member.stop_pulling()
+	for(var/atom/movable/pulled AS in pulls)
+		var/mob/living/puller = pulls[pulled]
+		if(!puller || QDELETED(pulled) || QDELETED(puller) || puller.pulling == pulled || pulled.loc != puller.loc)
+			continue
+		usr = puller // Nothing can be pulled without one.
+		puller.start_pulling(pulled)
+	if(towed && !QDELETED(towed) && towed.z == arrived.z)
+		winch.hook(towed)
 	for(var/mob/viewer AS in haze_plates)
 		for(var/speaker in viewer.client?.seen_messages)
 			for(var/datum/chatmessage/chat AS in viewer.client.seen_messages[speaker])
 				place_message(chat)
 
-/// Whether something may go over a line to this tile. Checked for whoever or whatever steps over, and all it pulls, rides or carries as a vehicle.
+/// Whether something may go over a line to this tile. Checked for whoever or whatever steps over, and all it pulls, tows, rides or carries as a vehicle.
 /// One of them being refused stops them all. For rules of a mode to build on.
 /datum/controller/subsystem/outerlands_seam/proc/may_cross(atom/movable/who, turf/target)
 	return TRUE

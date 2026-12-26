@@ -486,6 +486,7 @@
 #include "code\modules\outerlands.dm"
 #include "code\modules\outerlands_pass.dm"
 #include "code\modules\outerlands_seam.dm"
+#include "code\modules\outerlands_seam_vehicles.dm"
 #include "code\modules\outerlands_sites.dm"
 #include "code\modules\paperwork\paper.dm"
 #include "code\modules\perfmon\print_perf.dm"

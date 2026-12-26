@@ -146,6 +146,8 @@ SUBSYSTEM_DEF(explosions)
 	epicenter = get_turf(epicenter)
 	if(!epicenter)
 		return
+	if(istype(epicenter.loc, /area/outerlands/seam)) // Only a copy of the tile across a map crossing.
+		epicenter = SSouterlands_seam.across(epicenter) || epicenter
 
 	if(isnull(flash_range))
 		flash_range = devastation_range
