@@ -3,9 +3,12 @@
  * Stay within a few tiles of the ground map's edge and you travel there. To come back, use an outerlands exit and pick an edge.
  * If the mountain pass was made (outerlands_seam.dm), both lead to the pass instead.
  *
- * For mappers, in outerlands.dmm:
- * - /obj/structure/outerlands_exit is where people leave from. They also arrive next to one, unless there are arrival landmarks.
- * - /obj/effect/landmark/outerlands_arrival is where people arrive. Set its dir to only use it for people who left by that edge.
+ * For mappers:
+ * - /obj/structure/outerlands_exit, in outerlands.dmm, is where people leave from.
+ * - /obj/effect/landmark/outerlands_arrival, in outerlands.dmm, is an entrance to the outerlands.
+ * - /obj/effect/landmark/ground_arrival, on a ground map, is an entrance back into it. People can only pick sides that have one.
+ *   For both, dir is the side of the ground map it's for. A side without any in the outerlands uses all of them.
+ *   Placed entrances always win, even over the mountain pass. Without them, the game settles on a clear spot away from bases.
  * - /obj/effect/spawner/modularmap/outerlands/... places one of the bases, with its bottom left corner on the marker.
  *   The bases are in _maps/modularmaps/outerlands. The SOM ship, the cult's church (clf_base) and the CLF base (clf_cell) have two levels, and use the marker's level and the one above.
  *   The upper level of the CLF base is only the ladders out of it, so what is there has to be open ground.
@@ -76,9 +79,16 @@
 #define EDGE_DISTANCE 5
 #define TRAVEL_TIME (8 SECONDS)
 #define RAPPEL_TIME (1.5 SECONDS)
+/// How far from any base or defences people land, in tiles.
+#define LANDING_GAP 8
+/// How many clear spots to check for that. Checking one is slow.
+#define LANDING_TRIES 100
+/// How far from an outerlands exit they can land.
+#define LANDING_RANGE 12
 
 GLOBAL_LIST_EMPTY(outerlands_exits)
 GLOBAL_LIST_EMPTY(outerlands_arrivals)
+GLOBAL_LIST_EMPTY(ground_arrivals)
 
 SUBSYSTEM_DEF(outerlands)
 	name = "Outerlands Travel"
@@ -90,6 +100,8 @@ SUBSYSTEM_DEF(outerlands)
 	var/list/edges
 	/// Everyone seen so far: mob -> when they leave, 0 if they have to step away from the edge first, or null if they aren't by it.
 	var/list/travellers = list()
+	/// The entrance that was settled on for each side without a placed one: "ground" or "outer" and the dir -> turf.
+	var/list/entrances = list()
 
 /datum/controller/subsystem/outerlands/stat_entry(msg)
 	msg = "Travellers:[length(travellers)]"
@@ -156,38 +168,86 @@ SUBSYSTEM_DEF(outerlands)
 	travellers -= traveller
 
 /datum/controller/subsystem/outerlands/proc/leave_ground(mob/living/traveller, edge)
-	var/turf/arrival = find_arrival(edge)
+	var/turf/arrival = find_arrival(edge, traveller.x)
 	if(!arrival)
 		return FALSE
 	log_game("[key_name(traveller)] travelled to the outerlands from [AREACOORD(traveller)].")
 	return rappel_travel(traveller, arrival)
 
 /// Where someone who left by this edge arrives.
-/datum/controller/subsystem/outerlands/proc/find_arrival(edge)
-	var/list/matching = list()
-	for(var/obj/effect/landmark/outerlands_arrival/arrival AS in GLOB.outerlands_arrivals)
-		if(arrival.dir == edge)
-			matching += arrival
-	if(length(matching))
-		return get_turf(pick(matching))
+/datum/controller/subsystem/outerlands/proc/find_arrival(edge, near_x)
+	var/turf/placed = placed_entrance(GLOB.outerlands_arrivals, edge) || placed_entrance(GLOB.outerlands_arrivals)
+	if(placed)
+		return placed
 	if(!length(GLOB.outerlands_exits))
 		return null
-	return find_landing_near(get_turf(pick(GLOB.outerlands_exits)))
+	var/list/spots = list()
+	for(var/obj/structure/outerlands_exit/way AS in GLOB.outerlands_exits)
+		for(var/turf/open/spot in RANGE_TURFS(LANDING_RANGE, way))
+			if(istype(spot.loc, /area/outerlands))
+				spots += spot
+	return settle_entrance("outer[edge]", spots) || find_landing_near(get_turf(pick(GLOB.outerlands_exits)))
+
+/// A clear spot at a placed entrance, for one side or for any. Null if there isn't one.
+/datum/controller/subsystem/outerlands/proc/placed_entrance(list/placed, edge)
+	var/list/matching = list()
+	for(var/obj/effect/landmark/entrance AS in placed)
+		if(!edge || entrance.dir == edge)
+			matching += entrance
+	return length(matching) ? find_landing_near(get_turf(pick(matching))) : null
+
+/// Picks a safe one of these spots and keeps using it for as long as it stays safe. If it finds none, a clear one has to do, outdoors if possible.
+/datum/controller/subsystem/outerlands/proc/settle_entrance(key, list/spots)
+	var/turf/settled = entrances[key]
+	if(settled && is_safe_place(settled)) // Somebody may still be standing there.
+		return find_landing_near(settled)
+	var/tries = LANDING_TRIES
+	var/turf/clear
+	var/turf/outdoors
+	for(var/turf/spot AS in shuffle(spots))
+		if(!isopenturf(spot) || !can_land_on(spot))
+			continue
+		clear ||= spot
+		var/area/place = spot.loc
+		if(!place.outside)
+			continue
+		outdoors ||= spot
+		if(is_safe_place(spot))
+			entrances[key] = spot
+			return spot
+		if(!--tries)
+			break
+	entrances["unsafe [key]"] ||= outdoors || clear
+	return entrances["unsafe [key]"] && find_landing_near(entrances["unsafe [key]"])
+
+/// TRUE outdoors, away from bases and from defences people put up.
+/datum/controller/subsystem/outerlands/proc/is_safe_place(turf/spot)
+	var/area/outside_area = spot.loc
+	if(!outside_area.outside)
+		return FALSE
+	for(var/turf/nearby AS in RANGE_TURFS(LANDING_GAP, spot))
+		if(istype(nearby.loc, /area/antag_ship))
+			return FALSE
+		for(var/obj/thing in nearby)
+			if(istype(thing, /obj/structure/barricade/handrail) || istype(thing, /obj/structure/barricade/guardrail) || istype(thing, /obj/structure/barricade/railing))
+				continue // Part of the scenery.
+			if(istype(thing, /obj/structure/barricade) || istype(thing, /obj/machinery/deployable/mounted/sentry) || istype(thing, /obj/structure/xeno/silo))
+				return FALSE
+	return TRUE
 
 /// Brings someone back to a clear spot by this edge of the ground map. Returns FALSE if there isn't one.
 /datum/controller/subsystem/outerlands/proc/return_to_ground(mob/living/traveller, edge)
 	if(!edges)
 		find_edges()
-	var/list/landings = list()
-	for(var/turf/open/spot in edge_turfs(edge))
-		if(can_land_on(spot))
-			landings += spot
-	if(!length(landings))
+	var/turf/landing = placed_entrance(GLOB.ground_arrivals, edge)
+	if(!landing && !length(GLOB.ground_arrivals))
+		landing = settle_entrance("ground[edge]", edge_turfs(edge))
+	if(!landing)
 		return FALSE
 	travellers[traveller] = 0 // Don't send them straight back.
 	RegisterSignal(traveller, COMSIG_QDELETING, PROC_REF(stop_tracking), override = TRUE)
 	log_game("[key_name(traveller)] came back from the outerlands by the [dir2text(edge)] edge.")
-	return rappel_travel(traveller, pick(landings))
+	return rappel_travel(traveller, landing)
 
 /datum/controller/subsystem/outerlands/proc/edge_turfs(edge)
 	var/west = edges["[WEST]"]
@@ -215,7 +275,9 @@ SUBSYSTEM_DEF(outerlands)
 	for(var/turf/open/spot in RANGE_TURFS(2, center))
 		if(spot != center && can_land_on(spot))
 			landings += spot
-	return length(landings) ? pick(landings) : center
+	if(can_land_on(center) || !length(landings))
+		return center
+	return pick(landings)
 
 /// Climbs away on a rope and comes down on another at the destination, along with whatever they're pulling or riding.
 /proc/rappel_travel(mob/living/traveller, turf/destination)
@@ -241,6 +303,7 @@ SUBSYSTEM_DEF(outerlands)
 		if(!QDELETED(member))
 			member.notransform = FALSE
 	if(!QDELETED(traveller) && !QDELETED(pulled) && !traveller.pulling)
+		usr = traveller // Nothing can be pulled without one.
 		traveller.start_pulling(pulled)
 	return !QDELETED(traveller)
 
@@ -259,8 +322,9 @@ SUBSYSTEM_DEF(outerlands)
 
 // ---- Coming back ----
 
+/// An entrance to the outerlands. See the top of this file.
 /obj/effect/landmark/outerlands_arrival
-	name = "outerlands arrival"
+	name = "entrance to the outerlands"
 	icon_state = "x2"
 
 /obj/effect/landmark/outerlands_arrival/Initialize(mapload)
@@ -269,6 +333,19 @@ SUBSYSTEM_DEF(outerlands)
 
 /obj/effect/landmark/outerlands_arrival/Destroy()
 	GLOB.outerlands_arrivals -= src
+	return ..()
+
+/// An entrance from the outerlands back into a ground map. See the top of this file.
+/obj/effect/landmark/ground_arrival
+	name = "entrance from the outerlands"
+	icon_state = "x2"
+
+/obj/effect/landmark/ground_arrival/Initialize(mapload)
+	. = ..()
+	GLOB.ground_arrivals += src
+
+/obj/effect/landmark/ground_arrival/Destroy()
+	GLOB.ground_arrivals -= src
 	return ..()
 
 /obj/structure/outerlands_exit
@@ -301,6 +378,10 @@ SUBSYSTEM_DEF(outerlands)
 	if(user.do_actions)
 		return
 	var/list/choices = list("North" = NORTH, "East" = EAST, "South" = SOUTH, "West" = WEST)
+	if(length(GLOB.ground_arrivals)) // Only the sides with a placed entrance.
+		for(var/side in choices)
+			if(!SSouterlands.placed_entrance(GLOB.ground_arrivals, choices[side]))
+				choices -= side
 	var/choice = tgui_input_list(user, "Which side of the area do you want to come back to?", "Head Back", choices)
 	if(!choice || !Adjacent(user) || user.incapacitated())
 		return
@@ -349,3 +430,6 @@ OUTERLANDS_BASE(usl_ship, 9, 29)
 #undef EDGE_DISTANCE
 #undef TRAVEL_TIME
 #undef RAPPEL_TIME
+#undef LANDING_GAP
+#undef LANDING_RANGE
+#undef LANDING_TRIES
