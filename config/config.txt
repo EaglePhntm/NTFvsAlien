@@ -322,12 +322,17 @@ WEBHOOK_ENABLED_PUBLIC
 ## Do not put real webhook urls on the github, anyone can use them
 DISCORD_WEBHOOK_PUBLIC
 
-## Use the webhook for admin status updates
+## Use the webhook for admin status updates and adminhelps.
+## Without a url below, adminhelps go through the TGS bot to its admin channels instead (if the server runs under TGS).
 WEBHOOK_ENABLED_ADMIN
 ## URL of the webhook for admin status updates. Should look like:
 ## DISCORD_WEBHOOK_ADMIN https://discord.com/api/webhooks/blahblahblah
-## Do not put real webhook urls on the github, anyone can use them
+## Do not put real webhook urls on the github, anyone can use them. Set it in config/dev_overrides.txt, which git ignores.
 DISCORD_WEBHOOK_ADMIN
+
+## ID of the Discord role to ping when a ticket comes in with no staff on. Leave it blank for no ping.
+## To get it: turn on Developer Mode in Discord, then right click the role and pick Copy Role ID.
+DISCORD_ADMIN_PING_ROLE 1582067636823527515
 
 ## Only let in players listed in config/whitelist.txt (admins always get in). Comment out to let anyone in.
 USEWHITELIST
