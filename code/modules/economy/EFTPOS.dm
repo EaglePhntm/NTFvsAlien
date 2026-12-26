@@ -36,13 +36,13 @@
 		R.info += "6. If done correctly, the transaction will be logged to both accounts with the reference you have entered, the terminal ID of your EFTPOS device and the money transferred across accounts.<br>"
 		*/
 		//Temptative new manual:
-		R.info += {"<b>First EFTPOS setup:</b><br>"
-		1. Memorise your EFTPOS command code (provided with all EFTPOS devices).<br>"
-		2. Connect the EFTPOS to the account in which you want to receive the funds.<br><br>"
-		<b>When starting a new transaction:</b><br>"
-		1. Enter the amount of money you want to charge and a purpose message for the new transaction.<br>"
-		2. Lock the new transaction. If you want to modify or cancel the transaction, you simply have to reset your EFTPOS device.<br>"
-		3. Give the EFTPOS device to your customer, he/she must finish the transaction by swiping their ID card or a charge card with enough funds.<br>"
+		R.info += {"<b>First EFTPOS setup:</b><br>
+		1. Memorise your EFTPOS command code (provided with all EFTPOS devices).<br>
+		2. Connect the EFTPOS to the account in which you want to receive the funds.<br><br>
+		<b>When starting a new transaction:</b><br>
+		1. Enter the amount of money you want to charge and a purpose message for the new transaction.<br>
+		2. Lock the new transaction. If you want to modify or cancel the transaction, you simply have to reset your EFTPOS device.<br>
+		3. Give the EFTPOS device to your customer, he/she must finish the transaction by swiping their ID card or a charge card with enough funds.<br>
 		4. If everything is done correctly, the money will be transferred. To unlock the device you will have to reset the EFTPOS device.<br>"}
 
 
@@ -65,9 +65,9 @@
 /obj/item/eftpos/proc/print_reference()
 	var/obj/item/paper/R = new(src.loc)
 	R.name = "Reference: [eftpos_name]"
-	R.info = {"<b>[eftpos_name] reference</b><br><br>"
-	"Access code: [access_code]<br><br>"
-	"<b>Do not lose or misplace this code.</b><br>"}
+	R.info = {"<b>[eftpos_name] reference</b><br><br>
+	Access code: [access_code]<br><br>
+	<b>Do not lose or misplace this code.</b><br>"}
 
 	//stamp the paper
 	var/image/stampoverlay = image('icons/obj/items/paper.dmi')
