@@ -38,7 +38,7 @@
 /// Makes somebody a member of the CLF who isn't one of its originals. Returns the antagonist datum, or null.
 /// With join_faction they also leave their old faction, for people who come from outside and have no cover to keep.
 /proc/make_clf_recruit(mob/living/carbon/human/person, join_faction = FALSE, mob/living/recruiter)
-	if(!ishuman(person) || !person.mind || GLOB.clf_cell.is_original(person.mind))
+	if(!ishuman(person) || !person.mind || GLOB.clf_cell.is_original(person.mind) || person.mind.has_antag_datum(/datum/antagonist/colony/clf/recruit))
 		return null
 	var/datum/antagonist/colony/clf/recruit/membership = new
 	membership.recruiter_name = recruiter?.real_name
