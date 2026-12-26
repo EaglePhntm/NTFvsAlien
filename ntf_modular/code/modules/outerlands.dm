@@ -1,6 +1,7 @@
 /*
  * Outerlands: a map outside the ground map, for modes with MODE_2_OUTERLANDS_TRAVEL.
  * Stay within a few tiles of the ground map's edge and you travel there. To come back, use an outerlands exit and pick an edge.
+ * If the mountain pass was made (outerlands_seam.dm), both lead to the pass instead.
  *
  * For mappers, in outerlands.dmm:
  * - /obj/structure/outerlands_exit is where people leave from. They also arrive next to one, unless there are arrival landmarks.
