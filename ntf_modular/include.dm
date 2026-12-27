@@ -181,6 +181,7 @@
 #include "code\modules\clothing\modular_armor\attachments\chest_plates.dm"
 #include "code\modules\clothing\modular_armor\attachments\modules.dm"
 #include "code\modules\clothing\modular_armor\attachments\uniform.dm"
+#include "code\modules\clothing\modular_armor\factory_plates.dm"
 #include "code\modules\clothing\modular_armor\modular.dm"
 #include "code\modules\clothing\power_armor\power_frame.dm"
 #include "code\modules\clothing\power_armor\power_frame_alarms.dm"

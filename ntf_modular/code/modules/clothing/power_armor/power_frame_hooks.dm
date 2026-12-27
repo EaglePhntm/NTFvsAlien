@@ -44,7 +44,7 @@
 		armor_type = damagetype == BURN ? FIRE : MELEE
 	else
 		armored = modify_by_armor(damage, blocked, penetration, organ)
-	var/leaked = section.absorb(armored, armor_type, damage)
+	var/leaked = section.absorb(armored, armor_type, damage, attacker)
 	if(leaked <= 0)
 		return 0
 	return ..(leaked, damagetype, organ, 0, sharp, edge, updating_health, 0, attacker)

@@ -24,6 +24,8 @@
 		item_type = suit_to_copy.parent_type
 	qdel(parent)
 	for(var/key in suit_to_copy.attachments_by_slot)
+		if(istype(suit_to_copy.attachments_by_slot[key], /obj/item/armor_module/armor/factory)) //Comes with the suit.
+			continue
 		if(!isitem(suit_to_copy.attachments_by_slot[key]))
 			continue
 		if(istype(suit_to_copy.attachments_by_slot[key], /obj/item/armor_module/storage))
@@ -209,6 +211,9 @@
 	var/obj/item/armor_module/module = instantiate_object(seller, null, user)
 	if(!module)
 		return
+	var/obj/item/clothing/suit/modular/modular_suit = thing_to_install_on
+	if(istype(modular_suit) && istype(module, /obj/item/armor_module/armor))
+		modular_suit.discard_factory_plate(module.slot)
 	if(thing_to_install_on.attachments_by_slot[module.slot])
 		qdel(module)
 		return

@@ -913,7 +913,7 @@
 			//not as sharp but macey penetration.
 			penetration *= 1.2
 			damage *= 0.8
-			apply_damage(damage, BRUTE, selectedlimb, MELEE, IS_NOT_SHARP_ITEM, FALSE, TRUE, penetration)
+			apply_damage(damage, BRUTE, selectedlimb, MELEE, IS_NOT_SHARP_ITEM, FALSE, TRUE, penetration, xeno)
 		else
 			if(xeno.fiery_stab)
 				//fire tail burns but not much penetration
@@ -923,10 +923,10 @@
 					debuff.add_stacks(PYROGEN_TORNADO_MELTING_FIRE_STACKS)
 				else
 					carbon_victim.apply_status_effect(STATUS_EFFECT_MELTING_FIRE, PYROGEN_TORNADO_MELTING_FIRE_STACKS)
-				apply_damage(damage, BURN, selectedlimb, MELEE, IS_NOT_SHARP_ITEM, TRUE, TRUE, penetration)
+				apply_damage(damage, BURN, selectedlimb, MELEE, IS_NOT_SHARP_ITEM, TRUE, TRUE, penetration, xeno)
 			else
 				//basic bitch stab
-				apply_damage(damage, BRUTE, selectedlimb, MELEE, IS_SHARP_ITEM_ACCURATE, TRUE, TRUE, penetration)
+				apply_damage(damage, BRUTE, selectedlimb, MELEE, IS_SHARP_ITEM_ACCURATE, TRUE, TRUE, penetration, xeno)
 	else
 		apply_damage(damage, BRUTE, blocked = MELEE)
 

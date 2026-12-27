@@ -18,8 +18,8 @@
  * suit's slowdown), the steadier it stands, the slower it gets up, the clumsier it is on bad footing
  * and the more power it uses.
  *
- * Body sections (torso, arms, legs) take their plating from the jaeger chest, arm and leg plates, or
- * have it built in on the Jaeger Mk.II. Plating soaks hits up to a damage threshold and wears down
+ * Body sections (torso, arms, legs) take their plating from the jaeger chest, arm and leg plates
+ * (the Jaeger Mk.II comes with its own fitted). Plating soaks hits up to a damage threshold and wears down
  * as it does; damaged plating can malfunction and broken plating protects less. See power_frame_sections.dm.
  *
  * It goes on and off like any armor, with a POWER_ARMOR_SEAL_TIME delay. Double-clicking a frame or
@@ -79,11 +79,10 @@
 	suit.wires = new /datum/wires/power_frame(suit)
 	cell = new /obj/item/cell/high(suit)
 	RegisterSignal(suit, COMSIG_ATOM_EXITED, PROC_REF(on_cell_exit))
-	var/datum/armor/built_in = suit.power_integrated ? suit.soft_armor : null
 	set_enabled(TRUE)
-	sections[POWER_ARMOR_TORSO] = new /datum/power_section(src, POWER_ARMOR_TORSO, CHEST|GROIN, ATTACHMENT_SLOT_CHESTPLATE, built_in, 1)
-	sections[POWER_ARMOR_ARMS] = new /datum/power_section(src, POWER_ARMOR_ARMS, ARMS|HANDS, ATTACHMENT_SLOT_SHOULDER, built_in, 0.4)
-	sections[POWER_ARMOR_LEGS] = new /datum/power_section(src, POWER_ARMOR_LEGS, LEGS|FEET, ATTACHMENT_SLOT_KNEE, built_in, 0.4)
+	sections[POWER_ARMOR_TORSO] = new /datum/power_section(src, POWER_ARMOR_TORSO, CHEST|GROIN, ATTACHMENT_SLOT_CHESTPLATE)
+	sections[POWER_ARMOR_ARMS] = new /datum/power_section(src, POWER_ARMOR_ARMS, ARMS|HANDS, ATTACHMENT_SLOT_SHOULDER)
+	sections[POWER_ARMOR_LEGS] = new /datum/power_section(src, POWER_ARMOR_LEGS, LEGS|FEET, ATTACHMENT_SLOT_KNEE)
 	RegisterSignal(suit, COMSIG_ITEM_SECONDARY_COLOR, PROC_REF(paintable_plates))
 	RegisterSignals(suit, list(COMSIG_ATTACHMENT_ATTACHED_TO_ITEM, COMSIG_ATTACHMENT_DETACHED_FROM_ITEM), PROC_REF(on_attachments_changed))
 	refresh_sections()

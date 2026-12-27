@@ -3,14 +3,12 @@
  *
  * The exoskeletons are powered: the XM-02 jaeger frame (/obj/item/clothing/suit/modular itself), the
  * FleckTex and CrashCore/NT hardsuit exoskeletons, NTF's G0-0N, and the Jaeger Mk.II family (whose
- * plating is built in). The other modular suits (vests, SOM, TDF, robot armor and so on) aren't.
+ * plates come fitted). The other modular suits (vests, SOM, TDF, robot armor and so on) aren't.
  */
 
 /obj/item/clothing/suit/modular
 	/// Whether powered mechanics are enabled. Only exoskeletons have a frame to toggle.
 	var/power_frame = TRUE
-	/// Whether its plating is built in rather than made of fitted plates (Jaeger Mk.II).
-	var/power_integrated = FALSE
 	/// The frame systems, if it's a powered frame.
 	var/datum/power_frame/power
 
@@ -34,12 +32,12 @@
 /obj/item/clothing/suit/modular/pas11x
 	power_frame = FALSE
 
-// Jaeger Mk.II exoskeletons: armor built in, no plate slots.
-/obj/item/clothing/suit/modular/jaeger
-	power_integrated = TRUE
-
 /obj/item/clothing/suit/modular/Initialize(mapload)
+	if(factory_kind)
+		attachments_allowed = attachments_allowed + factory_plates_allowed()
 	. = ..()
+	if(factory_kind)
+		fit_factory_plates()
 	if(power_frame)
 		power = new(src)
 
