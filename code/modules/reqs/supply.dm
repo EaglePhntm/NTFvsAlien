@@ -393,12 +393,13 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 
 /datum/supply_ui/ui_data(mob/living/user)
 	. = list()
-	.["currentpoints"] = round(SSpoints.supply_points[user.faction])
+	var/buying_faction = user.get_buying_faction()
+	.["currentpoints"] = round(SSpoints.supply_points[buying_faction])
 	supply_ui_augment_data(src, user, .)
 	.["requests"] = list()
 	for(var/key in SSpoints.requestlist)
 		var/datum/supply_order/SO = SSpoints.requestlist[key]
-		if(SO.faction != user.faction)
+		if(SO.faction != buying_faction)
 			continue
 		var/list/packs = list()
 		for(var/P in SO.pack)
@@ -411,7 +412,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	.["deniedrequests"] = list()
 	for(var/i in length(SSpoints.deniedrequests) to 1 step -1)
 		var/datum/supply_order/SO = SSpoints.deniedrequests[SSpoints.deniedrequests[i]]
-		if(SO.faction != user.faction)
+		if(SO.faction != buying_faction)
 			continue
 		var/list/packs = list()
 		for(var/P in SO.pack)
@@ -424,7 +425,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	.["approvedrequests"] = list()
 	for(var/i in length(SSpoints.approvedrequests) to 1 step -1)
 		var/datum/supply_order/SO = SSpoints.approvedrequests[SSpoints.approvedrequests[i]]
-		if(SO.faction != user.faction)
+		if(SO.faction != buying_faction)
 			continue
 		var/list/packs = list()
 		for(var/P in SO.pack)
@@ -458,7 +459,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	var/id = 0
 	var/lastexport = ""
 	for(var/datum/export_report/report AS in SSpoints.export_history)
-		if(report.faction != user.faction)
+		if(report.faction != buying_faction)
 			continue
 		if((report.points == 0) && (report.dropship_points == 0))
 			continue
@@ -472,7 +473,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 			lastexport = report.export_name
 	.["shopping_history"] = list()
 	for(var/datum/supply_order/SO AS in SSpoints.shopping_history)
-		if(SO.faction != user.faction)
+		if(SO.faction != buying_faction)
 			continue
 		var/list/packs = list()
 		for(var/P in SO.pack)
@@ -531,7 +532,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 					else
 						shopping_cart -= P.type
 				if("addone")
-					if(P.faction_lock && !(ui.user.faction in P.faction_lock))
+					if(P.faction_lock && !(ui.user.get_buying_faction() in P.faction_lock))
 						to_chat(ui.user, span_warning("You cannot order this supply pack due to faction restrictions."))
 						return
 					if(shopping_cart[P.type])
@@ -545,9 +546,9 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 					for(var/i in shopping_cart)
 						var/datum/supply_packs/SP = SSpoints.supply_packs[i]
 						cart_cost += supply_pack_cost(SP) * shopping_cart[SP.type]
-					var/excess_points = SSpoints.supply_points[ui_user.faction] - cart_cost
+					var/excess_points = SSpoints.supply_points[ui_user.get_buying_faction()] - cart_cost
 					var/number_to_buy = min(round(excess_points / pack_cost), 20) //hard cap at 20
-					if(P.faction_lock && !(ui.user.faction in P.faction_lock))
+					if(P.faction_lock && !(ui.user.get_buying_faction() in P.faction_lock))
 						to_chat(ui.user, span_warning("You cannot order this supply pack due to faction restrictions."))
 						return
 					if(shopping_cart[P.type])
@@ -741,7 +742,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	height = 1
 	home_id = "supply_clf"
 	id = "supplyclf"
-	name = "cLF supply shuttle"
+	name = "CLF supply shuttle"
 	dheight = 0
 	dwidth = 0
 	width = 3

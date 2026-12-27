@@ -245,7 +245,7 @@ GLOBAL_LIST_INIT(department_radio_keys_som, list(
 	var/eavesdrop_range = 0
 	if(eavesdropping_modes[message_mode])
 		eavesdrop_range = EAVESDROP_EXTRA_RANGE
-	var/list/listening = get_hearers_in_view(message_range+eavesdrop_range, source)
+	var/list/listening = get_hearers_over_seam(message_range+eavesdrop_range, source)
 	var/turf/src_turf = get_turf(src)
 	for(var/mob/player_mob AS in SSmobs.dead_players_by_zlevel[src_turf.z])
 		if(!client || isnull(player_mob)) //client is so that ghosts don't have to listen to mice
@@ -271,7 +271,7 @@ GLOBAL_LIST_INIT(department_radio_keys_som, list(
 			stack_trace("somehow theres a null returned from get_hearers_in_view() in send_speech!")
 			continue
 		var/heard
-		if(eavesdrop_range && get_dist(source, listening_movable) > eavesdrop_range && !isobserver(listening_movable))
+		if(eavesdrop_range && get_dist_over_seam(source, listening_movable) > eavesdrop_range && !isobserver(listening_movable))
 			heard = listening_movable.Hear(eavesrendered, src, message_language, eavesdropping, null, spans, message_mode)
 		else
 			heard = listening_movable.Hear(rendered, src, message_language, message_raw, null, spans, message_mode)

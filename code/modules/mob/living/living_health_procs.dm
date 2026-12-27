@@ -247,7 +247,7 @@
 /mob/living/carbon/human/on_revive()
 	. = ..()
 	GLOB.alive_human_list += src
-	LAZYADD(GLOB.alive_human_list_faction[faction], src)
+	LAZYADD(GLOB.alive_human_list_faction[get_true_faction()], src)
 	GLOB.dead_human_list -= src
 	LAZYADD(GLOB.humans_by_zlevel["[z]"], src)
 	RegisterSignal(src, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(human_z_changed))

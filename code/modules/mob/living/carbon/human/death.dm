@@ -72,7 +72,7 @@
 
 	GLOB.dead_human_list += src
 	GLOB.alive_human_list -= src
-	LAZYREMOVE(GLOB.alive_human_list_faction[faction], src)
+	LAZYREMOVE(GLOB.alive_human_list_faction[get_true_faction()], src)
 	LAZYREMOVE(GLOB.humans_by_zlevel["[z]"], src)
 	UnregisterSignal(src, COMSIG_MOVABLE_Z_CHANGED)
 

@@ -109,7 +109,7 @@
 				for(var/obj/structure/bed/nest/preexisting_nest in get_turf(doppleganger))
 					preexisting_nest.buckle_mob(doppleganger, TRUE, FALSE)
 			var/turf/thespot = pick(GLOB.latejoinsurvivor) //gl
-			switch(hmob.faction)
+			switch(hmob.get_true_faction())
 				if(FACTION_CULT)
 					thespot = pick(GLOB.latejoincult)
 				if(FACTION_SOM)
@@ -125,7 +125,7 @@
 			doppleganger.death(FALSE, "shudders for a moment and goes limp, something beeps at the back of their neck momentarily.")
 			reclone_start_time = null
 			reclone_time = null
-			charge_supply_budget(hmob.faction, the_cost, "[hmob.real_name] Recloned", "N-UI") //cost
+			charge_supply_budget(hmob.get_true_faction(), the_cost, "[hmob.real_name] Recloned", "N-UI") //cost
 			if(ishuman(doppleganger))
 				var/mob/living/carbon/human/hdop = doppleganger
 				hdop.set_undefibbable()

@@ -28,6 +28,8 @@ type RecordRow = {
   fingerprint: string;
   dna: string;
   status: string | null;
+  // Whether they have the kind of record this window is for.
+  on_file: BooleanLike;
   // Only sent for wanted people.
   photo?: string | null;
   reason?: string | null;
@@ -84,13 +86,15 @@ const STATUS_COLORS: Record<string, string> = {
   Released: 'blue',
 };
 
+type ListTab = 'everyone' | 'wanted' | 'unfiled';
+
 const statusName = (status: string, wanted_status: string) =>
   status === wanted_status ? 'Wanted' : status;
 
 export const CrewRecords = () => {
   const { act, data } = useBackend<Data>();
   const { authorized, mode, portable, selected } = data;
-  const [wantedOnly, setWantedOnly] = useState(!!portable);
+  const [tab, setTab] = useState<ListTab>(portable ? 'wanted' : 'everyone');
 
   return (
     <Window
@@ -107,10 +111,10 @@ export const CrewRecords = () => {
           <Stack fill>
             <Stack.Item basis="250px">
               <RecordList
-                wantedOnly={wantedOnly}
-                setWantedOnly={(value) => {
-                  setWantedOnly(value);
-                  if (value) {
+                tab={tab}
+                setTab={(value) => {
+                  setTab(value);
+                  if (value === 'wanted') {
                     act('deselect');
                   }
                 }}
@@ -119,7 +123,7 @@ export const CrewRecords = () => {
             <Stack.Item grow basis={0}>
               {selected ? (
                 <RecordView key={selected.ref} record={selected} />
-              ) : wantedOnly && mode === 'security' ? (
+              ) : tab === 'wanted' && mode === 'security' ? (
                 <WantedBoard />
               ) : (
                 <Section fill title="Records">
@@ -135,19 +139,23 @@ export const CrewRecords = () => {
 };
 
 type RecordListProps = {
-  wantedOnly: boolean;
-  setWantedOnly: (value: boolean) => void;
+  tab: ListTab;
+  setTab: (value: ListTab) => void;
 };
 
 const RecordList = (props: RecordListProps) => {
   const { act, data } = useBackend<Data>();
   const { mode, portable, records = [], selected, wanted_status } = data;
-  const { wantedOnly, setWantedOnly } = props;
+  const { tab, setTab } = props;
   const [search, setSearch] = useState('');
 
-  const wanted = records.filter((row) => row.status === wanted_status);
+  const lists: Record<ListTab, RecordRow[]> = {
+    everyone: records.filter((row) => row.on_file),
+    wanted: records.filter((row) => row.status === wanted_status),
+    unfiled: records.filter((row) => !row.on_file),
+  };
   const query = search.trim().toLowerCase();
-  const shown = (wantedOnly && mode === 'security' ? wanted : records)
+  const shown = lists[tab]
     .filter((row) =>
       [row.name, row.id, row.rank, row.fingerprint, row.dna].some((value) =>
         `${value ?? ''}`.toLowerCase().includes(query),
@@ -161,18 +169,26 @@ const RecordList = (props: RecordListProps) => {
         <Stack.Item>
           <Tabs fluid mb={0}>
             <Tabs.Tab
-              selected={!wantedOnly}
-              onClick={() => setWantedOnly(false)}
+              selected={tab === 'everyone'}
+              onClick={() => setTab('everyone')}
             >
               Everyone
             </Tabs.Tab>
             <Tabs.Tab
               color="bad"
-              selected={wantedOnly}
-              onClick={() => setWantedOnly(true)}
+              selected={tab === 'wanted'}
+              onClick={() => setTab('wanted')}
             >
-              Wanted ({wanted.length})
+              Wanted ({lists.wanted.length})
             </Tabs.Tab>
+            {(lists.unfiled.length > 0 || tab === 'unfiled') && (
+              <Tabs.Tab
+                selected={tab === 'unfiled'}
+                onClick={() => setTab('unfiled')}
+              >
+                No record ({lists.unfiled.length})
+              </Tabs.Tab>
+            )}
           </Tabs>
         </Stack.Item>
       )}
@@ -492,11 +508,12 @@ const RecordView = (props: RecordViewProps) => {
           >
             {printing ? 'Printing...' : 'Print'}
           </Button>
-          {!portable && mode === 'security' && (
+          {!portable && (
             <Button.Confirm
               icon="trash"
               color="bad"
               confirmContent="Delete for good?"
+              tooltip="Their security, employment and medical records"
               onClick={() => act('delete_all', { ref: record.ref })}
             >
               Delete all records

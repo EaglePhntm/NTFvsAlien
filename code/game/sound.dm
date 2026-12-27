@@ -73,6 +73,8 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 		frequency = GET_RANDOM_FREQ
 	var/sound/S = isdatum(soundin) ? soundin : sound(get_sfx(soundin))
 	var/source_z = turf_source.z
+	if(source_z in SSouterlands_seam?.sound_levels) // Null without a map crossing.
+		SSouterlands_seam.carry_sound(turf_source, soundin, vol, vary, sound_range, falloff, is_global, frequency, channel, ambient_sound, ignore_walls, S)
 
 	var/list/listeners
 

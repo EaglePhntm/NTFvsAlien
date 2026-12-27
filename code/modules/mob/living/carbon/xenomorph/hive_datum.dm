@@ -1965,7 +1965,7 @@ to_chat will check for valid clients itself already so no need to double check f
 	// such as the monkey behavior can report FALSE here.
 	if(ishuman(A) && (src_hive in GLOB.hives)) //prioritise faction relations atp
 		var/mob/living/carbon/human/humie = A
-		if(factions_are_allied(GLOB.hives_to_factions[src_hive], humie.faction))
+		if(factions_are_allied(GLOB.hives_to_factions[src_hive], humie.get_true_faction()))
 			return TRUE
 	if(isxeno(A) && (src_hive in GLOB.hives))
 		var/mob/living/carbon/xenomorph/xumie = A

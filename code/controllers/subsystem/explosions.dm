@@ -146,6 +146,8 @@ SUBSYSTEM_DEF(explosions)
 	epicenter = get_turf(epicenter)
 	if(!epicenter)
 		return
+	if(istype(epicenter.loc, /area/outerlands/seam)) // Only a copy of the tile across a map crossing.
+		epicenter = SSouterlands_seam.across(epicenter) || epicenter
 
 	if(isnull(flash_range))
 		flash_range = devastation_range
@@ -197,9 +199,20 @@ SUBSYSTEM_DEF(explosions)
 			continue
 		listeners += ai_eye
 
-	for(var/mob/listener AS in listeners|SSmobs.dead_players_by_zlevel[epicenter.z])
+	var/list/over_seam = SSouterlands_seam?.listeners_across(epicenter, far_dist) || list()
+	for(var/mob/listener AS in listeners|SSmobs.dead_players_by_zlevel[epicenter.z]|over_seam)
 		var/turf/listener_turf = get_turf(listener)
-		var/dist = get_dist_euclidean(listener_turf, epicenter)
+		var/turf/heard_from = epicenter
+		var/dist
+		var/list/offset = over_seam[listener]
+		if(offset) // On the other side of a map crossing.
+			heard_from = null
+			dist = sqrt(offset[1] ** 2 + offset[2] ** 2)
+			if(!silent)
+				for(var/sound/heard AS in list(explosion_sound, far_explosion_sound, creak_sound))
+					aim_sound(heard, offset, 5)
+		else
+			dist = get_dist_euclidean(listener_turf, epicenter)
 		if(dist > far_dist)
 			continue
 
@@ -212,9 +225,9 @@ SUBSYSTEM_DEF(explosions)
 			if(baseshakeamount > 0)
 				shake_camera(listener, 15, clamp(baseshakeamount, 0, 5))
 			if(!silent)
-				listener.playsound_local(epicenter, explosion_sound, 75, 1, frequency, falloff = 5)
+				listener.playsound_local(heard_from, explosion_sound, 75, 1, frequency, falloff = 5, sound_to_use = offset ? explosion_sound : null)
 				if(is_mainship_level(epicenter.z))
-					listener.playsound_local(epicenter, creak_sound, 40, 1, frequency, falloff = 5)//ship groaning under explosion effect
+					listener.playsound_local(heard_from, creak_sound, 40, 1, frequency, falloff = 5, sound_to_use = offset ? creak_sound : null)//ship groaning under explosion effect
 			continue
 
 		if(baseshakeamount > 0)
@@ -222,9 +235,9 @@ SUBSYSTEM_DEF(explosions)
 		if(!silent)
 			var/far_volume = clamp(far_dist, 30, 60)
 			far_volume += (dist <= far_dist * 0.5 ? 50 : 0) // add 50 volume if the mob is pretty close to the explosion
-			listener.playsound_local(epicenter, far_explosion_sound, far_volume, 1, frequency, falloff = 5)
+			listener.playsound_local(heard_from, far_explosion_sound, far_volume, 1, frequency, falloff = 5, sound_to_use = offset ? far_explosion_sound : null)
 			if(is_mainship_level(epicenter.z))
-				listener.playsound_local(epicenter, creak_sound, far_volume*3, 1, frequency, falloff = 5)//ship groaning under explosion effect
+				listener.playsound_local(heard_from, creak_sound, far_volume*3, 1, frequency, falloff = 5, sound_to_use = offset ? creak_sound : null)//ship groaning under explosion effect
 
 	if(devastation_range > 0)
 		new /obj/effect/temp_visual/explosion(epicenter, max_range, color, FALSE, TRUE)

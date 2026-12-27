@@ -43,6 +43,7 @@
 	mini.give_action(member)
 	var/datum/atom_hud/hud = GLOB.huds[DATA_HUD_SQUAD_CLF]
 	hud.add_hud_to(member)
+	give_clf_recruiting(member)
 	if(!M.mind)
 		return
 	GLOB.clf_cell.members |= M.mind

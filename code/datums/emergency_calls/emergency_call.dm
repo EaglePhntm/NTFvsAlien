@@ -172,6 +172,7 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 		if(M.faction != purchasing_faction)
 			M.faction = purchasing_faction
 		return
+	H.drop_disguise()
 	var/old_faction = H.faction
 	if(old_faction && old_faction != purchasing_faction)
 		LAZYREMOVE(GLOB.alive_human_list_faction[old_faction], H)

@@ -10,7 +10,7 @@
 	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	gloves = /obj/item/clothing/gloves/black
 	r_pocket = /obj/item/storage/pouch/medical_injectors/firstaid
-	back = /obj/item/storage/backpack/satchel
+	back = /obj/item/storage/backpack/satchel/clf
 
 	backpack_contents = list(
 		/obj/item/tool/crowbar/red = 1,

@@ -126,7 +126,7 @@
 	if(visible_message_flags & EMOTE_MESSAGE)
 		message = "[emote_prefix]<b>[src]</b> [message]"
 
-	for(var/mob/M in get_hearers_in_view(range, src))
+	for(var/mob/M in get_hearers_over_seam(range, src))
 		if(!M.client)
 			continue
 
@@ -200,7 +200,7 @@
 		range = hearing_distance
 	if(audible_message_flags & EMOTE_MESSAGE)
 		message = "[emote_prefix]<b>[src]</b> [message]"
-	for(var/mob/M in get_hearers_in_view(range, src))
+	for(var/mob/M in get_hearers_over_seam(range, src))
 		// Make sure that if this isn't meant to be heard by ghosts it's not.
 		if(!ghost_visible && isdead(M))
 			continue
@@ -231,7 +231,7 @@
 		range = hearing_distance
 	if(audible_message_flags & EMOTE_MESSAGE)
 		message = "[emote_prefix]<b>[src]</b> [message]"
-	for(var/mob/M in get_hearers_in_view(range, src))
+	for(var/mob/M in get_hearers_over_seam(range, src))
 		// Make sure that if this isn't meant to be heard by ghosts it's not.
 		if(!ghost_visible && isdead(M))
 			continue

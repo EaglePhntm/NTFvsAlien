@@ -64,6 +64,11 @@
 	suffix = "_factorio"
 	display_name = "Chartered Hauler"
 
+/// Seats for eight, and nothing aboard to fight with.
+/datum/map_template/shuttle/minidropship/temporary/passenger
+	suffix = "_col"
+	display_name = "Chartered Passenger Shuttle"
+
 /datum/map_template/shuttle/minidropship/temporary/van
 	suffix = "_clf"
 	display_name = "Unmarked Van"

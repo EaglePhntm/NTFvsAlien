@@ -109,6 +109,10 @@
 
 #define FREQ_COLONIST 1352
 
+/// What everyone on TV says. See /obj/item/broadcast_camera.
+#define RADIO_CHANNEL_NEWS "TV"
+#define FREQ_NEWS 1325
+
 #define FREQ_AI 1351
 #define FREQ_COMMAND 1353
 #define FREQ_REQUISITIONS 1327

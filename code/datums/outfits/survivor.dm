@@ -358,7 +358,7 @@
 
 	w_uniform = /obj/item/clothing/under/rank/chemist
 	wear_suit = /obj/item/clothing/suit/storage/labcoat/chemist
-	back = /obj/item/storage/backpack/satchel/chem
+	back = /obj/item/storage/backpack/chemistry
 	belt = /obj/item/storage/belt/hypospraybelt
 	gloves = /obj/item/clothing/gloves/latex
 	shoes = /obj/item/clothing/shoes/marine/clf/full

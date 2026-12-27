@@ -141,6 +141,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 			"fingerprint" = plain(record.fields["fingerprint"]),
 			"dna" = plain(record.fields["dna"]),
 			"status" = status,
+			"on_file" = mode != RECORDS_SECURITY || !!security_record,
 		)
 		if(status == CRIMINAL_STATUS_WANTED)
 			row["photo"] = get_record_photo_base64(record, "photo_front")
@@ -310,6 +311,21 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 		if("print")
 			INVOKE_ASYNC(src, PROC_REF(print_record), record)
 			return TRUE
+		if("delete_all")
+			if(portable)
+				return FALSE
+			log_game("[key_name(user)] deleted all of [record.fields["name"]]'s records.")
+			var/datum/data/record/medical = find_matching_record(GLOB.datacore.medical, record)
+			var/datum/data/record/security = find_security_record(record)
+			GLOB.datacore.medical -= medical
+			GLOB.datacore.security -= security
+			GLOB.datacore.general -= record
+			selected -= REF(user)
+			qdel(medical)
+			qdel(security)
+			qdel(record)
+			update_wanted_huds()
+			return TRUE
 
 	if(mode != RECORDS_SECURITY)
 		return FALSE
@@ -349,19 +365,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 			log_game("[key_name(user)] deleted [record.fields["name"]]'s security record.")
 			GLOB.datacore.security -= security_record
 			qdel(security_record)
-			update_wanted_huds()
-			return TRUE
-		if("delete_all")
-			if(portable)
-				return FALSE
-			log_game("[key_name(user)] deleted all of [record.fields["name"]]'s records.")
-			var/datum/data/record/medical = find_matching_record(GLOB.datacore.medical, record)
-			GLOB.datacore.medical -= medical
-			GLOB.datacore.security -= security_record
-			GLOB.datacore.general -= record
-			qdel(medical)
-			qdel(security_record)
-			qdel(record)
+			selected -= REF(user)
 			update_wanted_huds()
 			return TRUE
 
@@ -480,7 +484,7 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 	name = "wanted list tablet"
 	desc = "Shows who is wanted, and edits security records. Use it on someone to open their record."
 	icon = 'ntf_modular/icons/colony_police.dmi'
-	icon_state = "tablet"
+	icon_state = "tablet_off"
 	equip_slot_flags = ITEM_SLOT_POCKET
 	w_class = WEIGHT_CLASS_SMALL
 	item_flags = NOBLUDGEON
@@ -518,6 +522,20 @@ GLOBAL_LIST_INIT(criminal_statuses, list(CRIMINAL_STATUS_NONE, CRIMINAL_STATUS_W
 
 /obj/item/wanted_tablet/ui_interact(mob/user, datum/tgui/ui)
 	browser.open_window(user, ui)
+	update_appearance(UPDATE_ICON_STATE)
+
+// Called just before the window is taken off the list of open ones.
+/obj/item/wanted_tablet/ui_close(mob/user)
+	. = ..()
+	for(var/datum/tgui/ui as anything in open_uis)
+		if(!ui.closing)
+			return
+	icon_state = "tablet_off"
+
+/// Flipped open while someone has its window up.
+/obj/item/wanted_tablet/update_icon_state()
+	. = ..()
+	icon_state = length(open_uis) ? "tablet" : "tablet_off"
 
 /obj/item/wanted_tablet/ui_static_data(mob/user)
 	return browser.get_static_data(user)

@@ -61,6 +61,7 @@
 	set_job_wage_if_exists(/datum/job/icc/security/marshal, 150, faction, jobs)
 	set_job_wage_if_exists(/datum/job/icc/security/investigator, 100, faction, jobs)
 	set_job_wage_if_exists(/datum/job/icc/security/deputy, 90, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/k99_handler, 90, faction, jobs)
 
 /proc/set_job_wage_if_exists(job_type, amount, faction = null, list/jobs = null)
 	if(!ispath(job_type, /datum/job))

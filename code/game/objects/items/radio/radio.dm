@@ -343,7 +343,7 @@
 
 /obj/item/radio/Hear(message, atom/movable/speaker, message_language, raw_message, radio_freq, list/spans, message_mode)
 	. = ..()
-	if(radio_freq || !broadcasting || get_dist(src, speaker) > canhear_range)
+	if(radio_freq || !broadcasting || get_dist_over_seam(src, speaker) > canhear_range)
 		return FALSE
 
 	if(message_mode == MODE_WHISPER || message_mode == MODE_WHISPER_CRIT)
