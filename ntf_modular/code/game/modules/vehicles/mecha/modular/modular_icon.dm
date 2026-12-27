@@ -70,6 +70,11 @@ GLOBAL_LIST_EMPTY(modular_mech_mask_cache)
 
 GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 
+/// TRUE if `state` only animates while moving, as tracks and wheels do. Insert() forgets this about
+/// the frames it's given, so copies have to pass it on, or they never stop animating.
+/proc/modular_mech_animates_on_move(icon_file, state)
+	return !length(icon_states(icon(icon_file, state, moving = FALSE)))
+
 /**
  * `state` from `icon_file` with one side of the exosuit cut away, for single legs. Facing south,
  * the exosuit's left is on the viewer's right; facing north, on the left. Side views keep the
@@ -80,6 +85,7 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 	if(key in GLOB.modular_mech_half_icon_cache)
 		return GLOB.modular_mech_half_icon_cache[key]
 	var/icon/result = new
+	var/on_move = modular_mech_animates_on_move(icon_file, state)
 	for(var/dir in GLOB.cardinals)
 		var/icon/frame = icon(icon_file, state, dir)
 		if(dir == NORTH || dir == SOUTH)
@@ -90,7 +96,7 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 				frame.DrawBox(null, 1, 1, half, frame.Height())
 			else
 				frame.DrawBox(null, half + 1, 1, width, frame.Height())
-		result.Insert(frame, "", dir)
+		result.Insert(frame, "", dir, moving = on_move)
 	GLOB.modular_mech_half_icon_cache[key] = result
 	return result
 
@@ -298,6 +304,7 @@ GLOBAL_LIST_EMPTY(modular_mech_cut_cache)
 	if(!isnull(state))
 		// Sprites with a single direction only have a south frame.
 		var/one_direction = !length(icon_states(icon(result.icon, state, NORTH)))
+		var/on_move = modular_mech_animates_on_move(result.icon, state)
 		var/icon/cut = new
 		for(var/facing in GLOB.cardinals)
 			var/icon/frame = icon(result.icon, state, one_direction ? SOUTH : facing)
@@ -305,7 +312,7 @@ GLOBAL_LIST_EMPTY(modular_mech_cut_cache)
 			// (see get_modular_mech_half_icon()) are 0 wide.
 			if(!(facings & facing))
 				frame.MapColors(0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0)
-			cut.Insert(frame, "", facing)
+			cut.Insert(frame, "", facing, moving = on_move)
 		result.icon = cut
 		result.icon_state = ""
 	var/list/pieces = list()
