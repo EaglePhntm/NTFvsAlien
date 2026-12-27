@@ -13,17 +13,111 @@
 	/// The side that is winning right now, and since when.
 	var/leading_side
 	var/leading_since = 0
-
-/datum/game_mode/infestation/secret_of_life/insurgency/New()
-	valid_job_types = valid_job_types.Copy()
-	valid_job_types[/datum/job/clf/standard] = 6
-	valid_job_types[/datum/job/clf/medic] = 2
-	valid_job_types[/datum/job/clf/tech] = 2
-	return ..()
+	//unaltered job list before colony governing faction slot alterations and auto balance due pop
+	valid_job_types = list(
+		/datum/job/terragov/command/ceo = 1,
+		// /datum/job/terragov/command/nm_ceo = 1,
+		/datum/job/terragov/command/captain = 1,
+		/datum/job/terragov/command/fieldcommander = 1,
+		/datum/job/terragov/command/corpseccommander = 1,
+		/datum/job/terragov/command/staffofficer = 4,
+		/datum/job/terragov/command/vanguard = 2,
+		/datum/job/terragov/command/pilot = 1,
+		/datum/job/terragov/command/transportofficer = 2,
+		/datum/job/terragov/command/assault_crewman = 2,
+		/datum/job/terragov/command/transport_crewman = 2,
+		/datum/job/terragov/command/mech_pilot = 1,
+		/datum/job/terragov/engineering/chief = 1,
+		/datum/job/terragov/engineering/tech = 2,
+		/datum/job/terragov/requisitions/officer = 1,
+		/datum/job/terragov/medical/professor = 1,
+		/datum/job/terragov/medical/medicalofficer = 3,
+		/datum/job/terragov/security/security_officer = 4,
+		/datum/job/terragov/medical/researcher = 2,
+		/datum/job/terragov/civilian/liaison = 1,
+		/datum/job/terragov/silicon/synthetic = 2,
+		/datum/job/terragov/silicon/ai = 1,
+		/datum/job/terragov/squad/engineer = 2,
+		/datum/job/terragov/squad/corpsman = 2,
+		/datum/job/terragov/squad/leader = 2,
+		/datum/job/terragov/squad/specialist = 2,
+		/datum/job/terragov/squad/smartgunner = 2,
+		/datum/job/terragov/squad/standard = 6,
+		/datum/job/moraleofficer = 2,
+		/datum/job/worker = 5,
+		/datum/job/survivor/colonist = -1,
+		/datum/job/survivor/scientist = 2,
+		/datum/job/survivor/doctor = 6,
+		/datum/job/survivor/liaison = 1,
+		/datum/job/survivor/security = 3,
+		/datum/job/survivor/civilian = -1,
+		/datum/job/survivor/chef = 1,
+		/datum/job/survivor/botanist = 1,
+		/datum/job/survivor/atmos = 2,
+		/datum/job/survivor/chaplain = 1,
+		/datum/job/survivor/miner = 2,
+		/datum/job/survivor/salesman = 1,
+		/datum/job/survivor/non_deployed_operative = 2,
+		/datum/job/survivor/prisoner = 2,
+		/datum/job/survivor/maid = 3,
+		/datum/job/survivor/bartender = 1,
+		/datum/job/survivor/chemist = 1,
+		/datum/job/survivor/roboticist = 1,
+		/datum/job/survivor/synth = 2,
+		/datum/job/som/silicon/synthetic/som = 2,
+		/datum/job/som/command/commander = 1,
+		/datum/job/som/command/fieldcommander = 1,
+		/datum/job/som/command/staffofficer = 2,
+		/datum/job/som/command/pilot = 1,
+		/datum/job/som/command/chiefmp = 1,
+		/datum/job/som/security/militarypolice = 4,
+		/datum/job/som/command/assault_crewman = 2,
+		/datum/job/som/command/mech_pilot = 1,
+		/datum/job/som/requisitions/officer = 1,
+		/datum/job/som/engineering/chief = 1,
+		/datum/job/som/engineering/tech = 2,
+		/datum/job/som/medical/professor = 1,
+		/datum/job/som/medical/medicalofficer = 2,
+		/datum/job/som/squad/standard = 6,
+		/datum/job/som/squad/medic = 2,
+		/datum/job/som/squad/engineer = 2,
+		/datum/job/som/squad/leader = 2,
+		/datum/job/som/squad/veteran = 2,
+		/datum/job/clf/standard = 4,
+		/datum/job/clf/medic = 1,
+		/datum/job/clf/tech = 1,
+		/datum/job/clf/leader = 1,
+		/datum/job/vsd_squad/standard = 2,
+		/datum/job/vsd_squad/medic = 1,
+		/datum/job/vsd_squad/engineer = 1,
+		/datum/job/vsd_squad/spec = 1,
+		/datum/job/vsd_squad/escort = 1,
+		/datum/job/vsd_squad/silicon/synthetic = 1,
+		/datum/job/vsd_squad/leader = 1,
+		/datum/job/vsd_squad/medical/ripperdoc = 1,
+		/datum/job/icc_squad/standard = 4,
+		/datum/job/icc_squad/medic = 2,
+		/datum/job/icc_squad/tech = 2,
+		/datum/job/icc_squad/spec = 2,
+		/datum/job/icc_squad/leader = 2,
+		/datum/job/icc/commander = 1,
+		/datum/job/icc/fieldcommander = 1,
+		/datum/job/terragov/civilian/liaison_archercorp = 1,
+		/datum/job/terragov/civilian/liaison_novamed = 1,
+		/datum/job/terragov/civilian/liaison_transco = 1,
+		/datum/job/icc/liaison_cm = 1,
+		/datum/job/cult/liaison_cult = 1,
+		/datum/job/som/civilian/liaison_som = 1,
+		/datum/job/vsd_squad/liaison_kurogane = 1,
+		/datum/job/icc/department_head = 4,
+		/datum/job/icc/security/marshal = 1,
+		/datum/job/icc/security/investigator = 2,
+		/datum/job/icc/security/deputy = 6,
+	)
 
 /datum/game_mode/infestation/secret_of_life/insurgency/announce()
 	to_chat(world, "<b>The current game mode is - Insurgency!</b>")
-	to_chat(world, "<b>[get_governing_faction()] runs this colony. The Colonial Liberation Force wants it, and everybody else, gone.</b>")
+	to_chat(world, "<b>[get_governing_faction()] is affiliated to this colony, surely it is another peaceful week...</b>")
 
 /datum/game_mode/infestation/secret_of_life/insurgency/post_setup()
 	. = ..()
@@ -35,7 +129,21 @@
 	priority_announce("Insurgents are active in [SSmapping.configs[GROUND_MAP].map_name]. The colony is closed to everybody but its residents and the Colonial Militia for the next [DisplayTimeText(colony_closed_time_left(), 60)].", "Colony Traffic Control", "By order of [get_governing_faction()].")
 
 /datum/game_mode/infestation/secret_of_life/insurgency/proc/open_colony()
-	priority_announce("[SSmapping.configs[GROUND_MAP].map_name] is open to all traffic.", "Colony Traffic Control", "By order of [get_governing_faction()].")
+	for(var/factionsies in SSticker.mode.human_factions)
+		faction_announce("[factionsies] is now authorized to deploy into the [SSmapping.configs[GROUND_MAP].map_name].", "[factionsies] High Command", "Operation is a go.", to_faction = factionsies)
+	var/sound/sound = sound(get_sfx(SFX_QUEEN), channel = CHANNEL_ANNOUNCEMENTS, volume = 50)
+	for(var/mob/hearer in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
+		SEND_SOUND(hearer, sound)
+		to_chat(hearer, assemble_alert(
+			title = "Queen Mother Report",
+			subtitle = "The Queen Mother reaches into your mind...",
+
+			message = "To my children and their Queen,<br>The path is clear now towards the nearby tall nest.",
+
+			color_override = "purple"
+		))
+	toggle_pop_locks()
+
 
 /datum/game_mode/infestation/secret_of_life/insurgency/get_status_tab_items(datum/dcs, mob/source, list/items)
 	. = ..()

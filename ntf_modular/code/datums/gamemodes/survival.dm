@@ -8,7 +8,6 @@
 	human_factions = list(FACTION_ICC, FACTION_CULT)
 	valid_job_types = list(
 		/datum/job/survivor/admin = 1,
-		/datum/job/survivor/assistant = 2,
 		/datum/job/survivor/scientist = 1,
 		/datum/job/survivor/doctor = 2,
 		/datum/job/survivor/liaison = 1,
@@ -141,7 +140,6 @@
 	human_factions = list(FACTION_ICC)
 	valid_job_types = list(
 		/datum/job/survivor/admin = 1,
-		/datum/job/survivor/assistant = 1,
 		/datum/job/survivor/scientist = 2,
 		/datum/job/survivor/doctor = 3,
 		/datum/job/survivor/liaison = 1,

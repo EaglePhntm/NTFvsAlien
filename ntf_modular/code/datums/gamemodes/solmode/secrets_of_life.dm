@@ -168,7 +168,7 @@
 	if(loadout)
 		loadout.remove_action(new_member)
 
-/datum/game_mode/infestation/secret_of_life/proc/toggle_pop_locks()
+/datum/game_mode/infestation/secret_of_life/proc/toggle_pop_locks(quiet = FALSE)
 	// Apply Evolution Xeno Population Locks:
 	pop_lock = !pop_lock
 	var/sound_to_play = pop_lock ? pick('ntf_modular/sound/music/war_mode/hell_march_noearrape.ogg') : pick('ntf_modular/sound/music/war_mode/conflicttensionaltnoearrape.ogg', 'ntf_modular/sound/music/war_mode/konami-intro-metal-gear-solid.ogg')
@@ -225,13 +225,14 @@
 
 	for(var/datum/xeno_caste/caste AS in evo_requirements)
 		GLOB.xeno_caste_datums[caste][XENO_UPGRADE_BASETYPE].evolve_min_xenos = evo_requirements[caste]
-	send_ooc_announcement(
-		sender_override = "[pop_lock ? "Heats of conflict are rising." : "Heat of conflict is likely dying out."]",
-		title = "[pop_lock ? "It's so over." : "Back to typefucking."]",
-		text = "Pop locks for xeno castes, DNR time, recloning rate, dead dragging, respawn timers, bioscans, destructability of teleporters and possibly other things will be affected.",
-		sound_override = sound_to_play,
-		style = OOC_ALERT_GAME,
-	)
+	if(!quiet)
+		send_ooc_announcement(
+			sender_override = "[pop_lock ? "Heats of conflict are rising." : "Heat of conflict is likely dying out."]",
+			title = "[pop_lock ? "It's so over." : "Back to typefucking."]",
+			text = "Pop locks for xeno castes, DNR time, recloning rate, dead dragging, respawn timers, bioscans, destructability of teleporters and possibly other things will be affected.",
+			sound_override = sound_to_play,
+			style = OOC_ALERT_GAME,
+		)
 
 //have to have this late
 /datum/game_mode/post_setup()
@@ -557,7 +558,6 @@ alt gamemodes
 		/datum/job/moraleofficer = -1,
 		/datum/job/worker = -1,
 		/datum/job/terragov/offduty = -1,
-		/datum/job/survivor/assistant = -1,
 		/datum/job/survivor/scientist = 2,
 		/datum/job/survivor/doctor = 6,
 		/datum/job/survivor/liaison = 1,

@@ -18,7 +18,6 @@
 		/datum/job/som/squad/medic = 1,
 		/datum/job/som/squad/engineer = 1,
 		/datum/job/other/prisonersom = 2,
-		/datum/job/survivor/assistant = -1,
 		/datum/job/survivor/scientist = -1,
 		/datum/job/survivor/doctor = -1,
 		/datum/job/survivor/liaison = -1,

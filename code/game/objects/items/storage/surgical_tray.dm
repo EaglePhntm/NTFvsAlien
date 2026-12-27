@@ -35,7 +35,7 @@
 	w_class = WEIGHT_CLASS_BULKY //Should not fit in backpacks
 	storage_type = /datum/storage/surgical_tray
 
-/obj/item/storage/surgical_tray/PopulateContents()
+/obj/item/storage/surgical_tray/coe/PopulateContents()
 	new /obj/item/tool/surgery/scalpel/manager/coe(src)
 	new /obj/item/tool/surgery/hemostat/coe(src)
 	new /obj/item/tool/surgery/retractor/coe(src)

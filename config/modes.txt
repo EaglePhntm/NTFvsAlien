@@ -70,7 +70,7 @@ mode Secret of Life - Faction Bloat
 endmode
 
 mode Insurgency
-	requiredplayers 0
+	requiredplayers 20
 	votable 1
 endmode
 

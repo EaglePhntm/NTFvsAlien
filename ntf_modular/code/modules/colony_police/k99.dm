@@ -46,7 +46,7 @@
 
 /mob/living/simple_animal/k99
 	name = "\improper K-99"
-	desc = "A robot police dog with a chemical sensor for a nose. It understands what you say, but only its handler and other machines understand its beeps."
+	desc = "A cyborg-police-dog, all the good parts of a dog and none of the bad parts of a dog."
 	icon = 'ntf_modular/icons/colony_police.dmi'
 	icon_state = "k99"
 	icon_living = "k99"
@@ -68,9 +68,9 @@
 	response_harm = "kicks"
 	attacktext = "clamps its jaws on"
 	attack_sound = 'sound/weapons/bite.ogg'
-	melee_damage = 12
+	melee_damage = 25
 	obj_damage = 5
-	damage_coeff = list(BRUTE = 1, BURN = 1, TOX = 0, CLONE = 0, STAMINA = 0, OXY = 0)
+	damage_coeff = list(BRUTE = 0.8, BURN = 1, TOX = 0, CLONE = 0, STAMINA = 0, OXY = 0)
 	/// The CMB radio in its head.
 	var/obj/item/radio/headset/k99/radio
 
@@ -78,11 +78,13 @@
 	. = ..()
 	radio = new(src)
 	access_card = new(src)
-	access_card.access = SSjob.GetJobType(/datum/job/icc/security/deputy)?.get_access()
+	var/datum/job/icc/security/deputy/depjob = SSjob.GetJobType(/datum/job/icc/security/deputy)
+	access_card.access = depjob?.get_access()
 	if(name == initial(name))
 		name = "K-99 \"[pick("Rex", "Ranger", "Sarge", "Bolt", "Diesel", "Ace", "Scout", "Rusty", "Gizmo", "Tracker")]\""
 		real_name = name
-	GLOB.huds[DATA_HUD_SECURITY_ADVANCED].add_hud_to(src)
+	var/datum/atom_hud/hudmaxx = GLOB.huds[DATA_HUD_SECURITY_ADVANCED]
+	hudmaxx.add_hud_to(src)
 	update_appearance(UPDATE_OVERLAYS)
 
 /mob/living/simple_animal/k99/Destroy()
@@ -99,7 +101,7 @@
 	. = ..()
 	if(!client)
 		return
-	to_chat(src, span_notice("<b>You are a K-99, a robot police dog of the Colonial Marshals.</b><br>\
+	to_chat(src, span_notice("<b>You are a K-99, a cyborg police dog of the Colonial Marshals.</b><br>\
 		Click someone or something next to you to sniff it for drugs. Right-click to bite.<br>\
 		You understand people, but only your handler and other machines understand you. Everyone else hears beeps.<br>\
 		Say <b>[RADIO_TOKEN_CMB]</b> first to talk on the marshals' radio. You can see who is wanted, and your ID opens the doors a deputy's does."))

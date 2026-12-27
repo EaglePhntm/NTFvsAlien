@@ -28,7 +28,6 @@
 		/datum/job/terragov/squad/smartgunner = 4,
 		/datum/job/terragov/squad/leader = 4,
 		/datum/job/terragov/squad/standard = -1,
-		/datum/job/survivor/assistant = 5,
 		/datum/job/survivor/scientist = 4,
 		/datum/job/survivor/doctor = 6,
 		/datum/job/survivor/liaison = 1,

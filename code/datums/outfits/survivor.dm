@@ -141,7 +141,7 @@
 	backpack_contents = list(
 		/obj/item/tool/crowbar = 1,
 		/obj/item/flashlight = 1,
-		/obj/item/weapon/combat_knife/upp = 1,
+		/obj/item/spacecash/c20 = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
 	)
 
