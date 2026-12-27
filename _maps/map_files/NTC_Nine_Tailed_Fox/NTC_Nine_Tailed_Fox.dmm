@@ -853,26 +853,8 @@
 /turf/open/floor/plating,
 /area/mainship/hallways/hangar)
 "aKU" = (
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "tele_ground1";
-	teleport_x = 180;
-	teleport_x_offset = 200;
-	teleport_y = 50;
-	teleport_y_offset = 80;
-	teleport_z = 1;
-	teleport_z_offset = 1
-	},
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "tele_ground1";
-	teleport_x = 180;
-	teleport_x_offset = 200;
-	teleport_y = 50;
-	teleport_y_offset = 80;
-	teleport_z = 1;
-	teleport_z_offset = 1
-	},
+/obj/effect/forcefield,
+/obj/effect/forcefield,
 /turf/open/space/basic,
 /area/space)
 "aLs" = (
@@ -1050,6 +1032,10 @@
 "aTq" = (
 /turf/open/floor/mainship/mono,
 /area/mainship/hull/lower_hull)
+"aTB" = (
+/obj/machinery/restaurant_portal/bar,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/hallways/gardens)
 "aTV" = (
 /obj/machinery/computer/cryopod,
 /turf/open/floor/mainship/mono,
@@ -1469,9 +1455,11 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/shipboard/brig)
 "bnE" = (
-/obj/docking_port/stationary/marine_dropship/crash_target,
-/turf/open/space/basic,
-/area/space)
+/obj/effect/robot_seat{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/mainship/groundhq/cult/living/cafeteria)
 "bnG" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -2421,6 +2409,10 @@
 /obj/item/storage/firstaid/regular,
 /turf/open/floor/mainship/white,
 /area/mainship/living/pilotbunks)
+"cdu" = (
+/obj/machinery/restaurant_portal,
+/turf/open/floor/wood,
+/area/mainship/groundhq/cult/living/cafeteria)
 "ceH" = (
 /obj/structure/table/mainship,
 /obj/machinery/computer/liaison_office{
@@ -10148,6 +10140,13 @@
 /obj/structure/window/framed/mainship/toughened,
 /turf/open/floor/plating,
 /area/mainship/shipboard/firing_range)
+"iud" = (
+/obj/item/stool,
+/obj/effect/robot_seat/bar{
+	dir = 4
+	},
+/turf/open/floor/urban/wood/blackwood,
+/area/mainship/groundhq/ntf/crimsonveil)
 "iue" = (
 /obj/machinery/door/firedoor/mainship{
 	dir = 2
@@ -17540,16 +17539,7 @@
 /area/mainship/hallways/dorm3)
 "ofB" = (
 /obj/structure/cable,
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "tele_ground1";
-	teleport_x = 180;
-	teleport_x_offset = 200;
-	teleport_y = 50;
-	teleport_y_offset = 80;
-	teleport_z = 1;
-	teleport_z_offset = 1
-	},
+/obj/effect/forcefield,
 /turf/open/space/basic,
 /area/space)
 "ogz" = (
@@ -19710,7 +19700,12 @@
 	})
 "qbG" = (
 /obj/machinery/computer/mecha{
-	pixel_y = -10
+	pixel_y = -10;
+	pixel_x = -10
+	},
+/obj/machinery/computer/funds{
+	pixel_y = -10;
+	pixel_x = 10
 	},
 /turf/closed/wall/mainship,
 /area/mainship/command/cic)
@@ -22509,36 +22504,9 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/engineering/engine_core)
 "suD" = (
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "tele_ground1";
-	teleport_x = 180;
-	teleport_x_offset = 200;
-	teleport_y = 50;
-	teleport_y_offset = 80;
-	teleport_z = 1;
-	teleport_z_offset = 1
-	},
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "tele_ground1";
-	teleport_x = 180;
-	teleport_x_offset = 200;
-	teleport_y = 50;
-	teleport_y_offset = 80;
-	teleport_z = 1;
-	teleport_z_offset = 1
-	},
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "tele_ground1";
-	teleport_x = 180;
-	teleport_x_offset = 200;
-	teleport_y = 50;
-	teleport_y_offset = 80;
-	teleport_z = 1;
-	teleport_z_offset = 1
-	},
+/obj/effect/forcefield,
+/obj/effect/forcefield,
+/obj/effect/forcefield,
 /turf/open/space/basic,
 /area/space)
 "suW" = (
@@ -26258,16 +26226,7 @@
 /turf/closed/wall/mainship,
 /area/mainship/groundhq/ntf/crimsonveil)
 "vpE" = (
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "tele_ground1";
-	teleport_x = 180;
-	teleport_x_offset = 200;
-	teleport_y = 50;
-	teleport_y_offset = 80;
-	teleport_z = 1;
-	teleport_z_offset = 1
-	},
+/obj/effect/forcefield,
 /obj/structure/cable,
 /turf/open/space/basic,
 /area/space)
@@ -28230,16 +28189,7 @@
 	},
 /area/mainship/ntf/fcroom)
 "xak" = (
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "tele_ground1";
-	teleport_x = 180;
-	teleport_x_offset = 200;
-	teleport_y = 50;
-	teleport_y_offset = 80;
-	teleport_z = 1;
-	teleport_z_offset = 1
-	},
+/obj/effect/forcefield,
 /turf/open/space/basic,
 /area/space)
 "xaI" = (
@@ -31081,7 +31031,7 @@ nwr
 nwr
 nwr
 nwr
-bnE
+nwr
 nwr
 nwr
 nwr
@@ -53435,7 +53385,7 @@ xak
 xak
 xak
 xak
-vpE
+xak
 xak
 xak
 xak
@@ -56582,8 +56532,8 @@ wgC
 wgC
 wgC
 knB
-pZX
-pZX
+nwr
+nwr
 nwr
 nwr
 nwr
@@ -56701,8 +56651,8 @@ wgC
 wgC
 wgC
 knB
-pZX
-pZX
+nwr
+nwr
 nwr
 nwr
 nwr
@@ -56821,7 +56771,7 @@ oJY
 oJY
 oJY
 tsF
-pZX
+nwr
 nwr
 nwr
 nwr
@@ -57226,7 +57176,7 @@ aYG
 aYG
 aYG
 pLc
-kJf
+bnE
 kJf
 tBd
 xbu
@@ -57345,7 +57295,7 @@ dwc
 aYG
 aYG
 pLc
-kJf
+bnE
 kJf
 tBd
 xbu
@@ -57464,7 +57414,7 @@ lhX
 fuv
 pLc
 pLc
-kJf
+bnE
 kJf
 nss
 xSQ
@@ -57585,7 +57535,7 @@ kJf
 kJf
 kJf
 kJf
-kJf
+cdu
 cFu
 tMv
 tMv
@@ -58477,7 +58427,7 @@ kXK
 nkP
 nkP
 nkP
-nkP
+iud
 aMa
 iSM
 aMa
@@ -59543,7 +59493,7 @@ yjg
 yjg
 sBE
 loc
-gYb
+aTB
 fEV
 joK
 eRf
@@ -62176,7 +62126,7 @@ oJY
 wgC
 wgC
 iNP
-pZX
+nwr
 nwr
 nwr
 nwr
@@ -62294,8 +62244,8 @@ oJY
 oJY
 wgC
 knB
-pZX
-pZX
+nwr
+nwr
 nwr
 nwr
 nwr

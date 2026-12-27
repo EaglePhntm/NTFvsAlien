@@ -168,8 +168,8 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 
 /obj/machinery/restaurant_portal
 	parent_type = /obj/machinery/kitchen_machine
-	name = "restaurant door"
-	desc = "A gate into the wonders of local cuisine!"
+	name = "restaurant delivery drone hatch"
+	desc = "A frosted glass box with an elevator underneath for delivery drones only. A gate into the wonders of local cuisine!"
 	icon = 'ntf_modular/icons/obj/machines/restaurant_portal.dmi'
 	icon_state = "portal"
 	density = FALSE
@@ -179,7 +179,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 	var/datum/weakref/opened_by
 
 /obj/machinery/restaurant_portal/bar
-	name = "bar door"
+	name = "bar delivery hatch"
 	linked_venue = /datum/venue/bar
 
 /obj/machinery/restaurant_portal/Initialize(mapload)
@@ -255,8 +255,8 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 	balloon_alert(user, "seat placed")
 
 /obj/effect/robot_seat
-	name = "restaurant seating"
-	desc = "Used to indicate a place to sit for a robot delivery droid. I better be careful."
+	name = "restaurant delivery spot"
+	desc = "Used to indicate a place to wait for a robot delivery drone. I better be careful."
 	icon = 'ntf_modular/icons/mob/customer_effects.dmi'
 	icon_state = "eating_zone"
 	layer = BELOW_MOB_LAYER
@@ -264,7 +264,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 	var/datum/venue/linked_venue = /datum/venue/restaurant
 
 /obj/effect/robot_seat/bar
-	name = "bar seating"
+	name = "bar delivery spot"
 	linked_venue = /datum/venue/bar
 
 /obj/effect/robot_seat/Initialize(mapload)
@@ -408,7 +408,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 // ---- The customers ----
 
 /mob/living/simple_animal/robot_customer
-	name = "delivery droid"
+	name = "delivery drone"
 	desc = "I wonder what they'll order..."
 	icon = 'ntf_modular/icons/mob/tourists.dmi'
 	icon_state = "amerifat"
