@@ -155,6 +155,8 @@
 	// Synthetics inherit command flags on some maps but are not bank command staff.
 	if(findtext("[J.type]", "/silicon/"))
 		return FALSE
+	if(findtext("[J.type]", "/survivor/"))
+		return FALSE
 	return TRUE
 
 /proc/is_faction_command_user(mob/user)

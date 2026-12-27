@@ -81,9 +81,7 @@
 	ceiling = 2
 	})
 "jx" = (
-/obj/machinery/computer/shuttle/marine_dropship/two{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;normandy;alamo"
-	},
+/obj/machinery/computer/shuttle/marine_dropship/two,
 /obj/structure/transmitter/desk{
 	pixel_x = 13;
 	pixel_y = -10;

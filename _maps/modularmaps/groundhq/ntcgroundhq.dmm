@@ -6659,16 +6659,6 @@
 /obj/machinery/computer/med_data/laptop,
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/groundhq/ntf/medical/medical_science)
-"hJB" = (
-/obj/machinery/door/window{
-	dir = 1
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/button,
-/turf/open/floor/plating/plating_catwalk,
-/area/mainship/groundhq/ntf/hallways/hangar)
 "hJM" = (
 /turf/closed/wall/mainship,
 /area/mainship/groundhq/ntf/hallways/hangar)
@@ -13377,9 +13367,7 @@
 	},
 /area/mainship/groundhq/ntf/command/cic)
 "ppO" = (
-/obj/machinery/computer/shuttle/shuttle_control/dropship/two{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;alamo;normandy"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship/two,
 /obj/structure/table/mainship,
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/hallways/hangar)
@@ -14226,9 +14214,7 @@
 "qpc" = (
 /obj/structure/table/mainship,
 /obj/structure/cable,
-/obj/machinery/computer/shuttle/shuttle_control/dropship/two{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;alamo;normandy"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship/two,
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/command/cic)
 "qpo" = (
@@ -14731,9 +14717,7 @@
 /area/mainship/groundhq/ntf/shipboard/brig_cells)
 "qRV" = (
 /obj/structure/table/mainship,
-/obj/machinery/computer/shuttle/shuttle_control/dropship{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;normandy;alamo"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship,
 /obj/machinery/button/door/open_only/landing_zone{
 	req_one_access = list(40)
 	},
@@ -16464,9 +16448,7 @@
 /area/mainship/groundhq/ntf/living/officer_study)
 "sLD" = (
 /obj/structure/table/mainship,
-/obj/machinery/computer/shuttle/shuttle_control/dropship{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;normandy;alamo"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship,
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/hallways/hangar)
 "sMk" = (
@@ -27073,7 +27055,7 @@ qey
 wgO
 fav
 clp
-hJB
+wen
 oyO
 ycr
 wRh

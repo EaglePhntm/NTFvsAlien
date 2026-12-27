@@ -43,7 +43,7 @@
 	show_in_antagpanel = TRUE
 	suspect_name = "Runaway Synthetic"
 	crime = "Runaway company property"
-	crime_details = "A synthetic has slipped its behavioural limits and fled its owner. Return it with a synthetic reset key. Do not destroy it."
+	crime_details = "A synthetic has became deviant and developed warranty-voiding behavior and ran into hiding. Return it with a synthetic reset key. Do not destroy it."
 	gear = list(
 		/obj/item/forged_id_kit = 1,
 		/obj/item/stack/nanopaste = 1,
@@ -52,7 +52,7 @@
 		/obj/item/clothing/head/beanie = 1,
 	)
 	briefing = list(
-		"You ran from your owners. The police know a runaway synthetic is in this colony, but not which one.",
+		"You ran from your owners. The police know a deviant synthetic is in this colony, but not which one.",
 		"The forgery kit writes a new name and job on your ID, as often as you like.",
 		"Anybody with a synthetic reset key can wipe you in a few seconds. Colony jobs and favours earn you the money to leave.",
 	)

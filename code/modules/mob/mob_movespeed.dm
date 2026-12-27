@@ -155,10 +155,12 @@ Key procs
 	movespeed_modification = assembled
 	UNSETEMPTY(movespeed_modification)
 
-///Give the sum of all slowdown that have inputted flag
-/mob/proc/additive_flagged_slowdown(flag)
+///Give the sum of all slowdown that have inputted flag. If positive_only, speed boosts are ignored.
+/mob/proc/additive_flagged_slowdown(flag, positive_only = FALSE)
 	. = 0
 	for(var/id in movespeed_modification)
 		var/list/data = movespeed_modification[id]
 		if(CHECK_BITFIELD(data[MOVESPEED_DATA_INDEX_FLAGS], flag))
-			. += data[MOVESPEED_DATA_INDEX_MULTIPLICATIVE_SLOWDOWN]
+			var/amount = data[MOVESPEED_DATA_INDEX_MULTIPLICATIVE_SLOWDOWN]
+			if(!positive_only || amount > 0)
+				. += amount

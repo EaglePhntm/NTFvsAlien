@@ -447,9 +447,9 @@ GLOBAL_LIST(cable_radial_layer_list)
 		"Layer 1" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-red"),
 		"Layer 2" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-yellow"),
 		"Layer 3" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-blue"),
-		"Layer 4" = image(icon = 'icons/obj/power.dmi', icon_state = "coil", color = COLOR_GREEN),
+		"Layer 4" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-green"),
 		"Multilayer cable hub" = image(icon = 'icons/obj/power.dmi', icon_state = "cable_bridge"),
-		"L3/L4 multilayer cable hub" = image(icon = 'icons/obj/power.dmi', icon_state = "cable_bridge", color = COLOR_GREEN),
+		"L3/L4 multilayer cable hub" = image(icon = 'icons/obj/power.dmi', icon_state = "cable_bridge"),
 		"Multi Z layer cable hub" = image(icon = 'icons/obj/power.dmi', icon_state = "cablerelay-broken-cable")
 		)
 	var/layer_result = show_radial_menu(user, src, GLOB.cable_radial_layer_list, custom_check = CALLBACK(src, PROC_REF(check_menu), user), require_near = TRUE, tooltips = TRUE)
@@ -735,7 +735,7 @@ GLOBAL_LIST(hub_radial_layer_list)
 			"Layer 1" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-red"),
 			"Layer 2" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-yellow"),
 			"Layer 3" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-blue"),
-			"Layer 4" = image(icon = 'icons/obj/power.dmi', icon_state = "coil", color = COLOR_GREEN),
+			"Layer 4" = image(icon = 'icons/obj/power.dmi', icon_state = "coil-green"),
 			"Machinery" = image(icon = 'icons/obj/power.dmi', icon_state = "smes")
 			)
 

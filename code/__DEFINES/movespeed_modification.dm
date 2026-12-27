@@ -75,3 +75,4 @@
 
 //Specific slowdown bitfield
 #define SLOWDOWN_IMPEDE_JETPACK (1<<0) //Reduce the range of jetpack
+#define SLOWDOWN_ARMOR (1<<1) //Slowdown from worn armor/equipment; can be negated by the Move order

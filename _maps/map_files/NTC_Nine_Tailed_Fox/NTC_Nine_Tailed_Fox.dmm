@@ -11270,9 +11270,7 @@
 /area/mainship/groundhq/ntf/hallways/gardens)
 "jmW" = (
 /obj/structure/table/mainship,
-/obj/machinery/computer/shuttle/shuttle_control/dropship/two{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;alamo;normandy"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship/two,
 /turf/open/floor/mainship/emerald{
 	dir = 4
 	},
@@ -19493,9 +19491,7 @@
 /area/mainship/squads/req)
 "pUN" = (
 /obj/structure/table/mainship,
-/obj/machinery/computer/shuttle/shuttle_control/dropship{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;normandy;alamo"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship,
 /turf/open/floor/mainship/orange{
 	dir = 8
 	},
@@ -20471,9 +20467,7 @@
 /turf/open/space/basic,
 /area/mainship/hull/lower_hull)
 "qFB" = (
-/obj/machinery/computer/shuttle/shuttle_control/dropship/two{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;alamo;normandy"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship/two,
 /obj/structure/table/mainship,
 /obj/machinery/light{
 	dir = 1
@@ -23198,9 +23192,7 @@
 /turf/open/floor/wood/alt_one,
 /area/mainship/groundhq/ntf/crimsonveil)
 "sTO" = (
-/obj/machinery/computer/shuttle/shuttle_control/dropship{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;normandy;alamo"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship,
 /obj/structure/table/mainship,
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/port_umbilical{

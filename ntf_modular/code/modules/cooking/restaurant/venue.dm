@@ -256,7 +256,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 
 /obj/effect/robot_seat
 	name = "restaurant seating"
-	desc = "Used to indicate a place to sit for a robot tourist. I better be careful."
+	desc = "Used to indicate a place to sit for a robot delivery droid. I better be careful."
 	icon = 'ntf_modular/icons/mob/customer_effects.dmi'
 	icon_state = "eating_zone"
 	layer = BELOW_MOB_LAYER
@@ -408,7 +408,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 // ---- The customers ----
 
 /mob/living/simple_animal/robot_customer
-	name = "tourist bot"
+	name = "delivery droid"
 	desc = "I wonder what they'll order..."
 	icon = 'ntf_modular/icons/mob/tourists.dmi'
 	icon_state = "amerifat"
@@ -620,7 +620,7 @@ GLOBAL_LIST_INIT(restaurant_customers, init_restaurant_customers())
 	var/turf/table = isturf(given.loc) ? given.loc : drop_location()
 	var/datum/custom_order/custom_order = order
 	if(!istype(custom_order) || !custom_order.consume(src, given))
-		visible_message(span_notice("[src] pushes [given] into their mouth-shaped hole!"))
+		visible_message(span_notice("[src] pushes [given] into their storage compartment!"))
 		playsound(src, 'sound/items/eatfood.ogg', 30, TRUE)
 		chef?.temporarilyRemoveItemFromInventory(given)
 		qdel(given)

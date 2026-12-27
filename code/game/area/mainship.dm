@@ -825,6 +825,16 @@
 	icon_state = "livingspace"
 	minimap_color = MINIMAP_AREA_COMMAND
 
+/area/mainship/groundhq/ntf/hydro
+	name = "Groundside Hydroponics"
+	icon_state = "garden"
+	minimap_color = MINIMAP_AREA_LIVING
+
+/area/mainship/groundhq/ntf/sec
+	name = "Groundside Security"
+	icon_state = "security"
+	minimap_color = MINIMAP_AREA_SEC
+
 /area/mainship/hallways/ntf/dorm1
 	name = "Dormitories 1"
 	icon_state = "livingspace"

@@ -11,7 +11,7 @@
 	/// What the preferences tab says about it.
 	var/description = ""
 	/// Who can be it, in words, for the preferences tab.
-	var/who_can = "Any colony or NTC, SOM, KN job, except the police"
+	var/who_can = "Any colony or NTC, SOM, KN job, except the marshals"
 	/// How likely the roll picks it over the others. 0 keeps it out of the roll.
 	var/weight = 10
 	/// The most there can be at once.

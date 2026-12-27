@@ -73,7 +73,7 @@ GLOBAL_LIST_INIT(gangs, list(new /datum/gang/red, new /datum/gang/blue))
 /datum/antagonist/colony/gang_member
 	name = "Gang Member"
 	description = "You are in one of the colony's two gangs. Rob people, and fight the other gang."
-	who_can = "Colonists only, except the police"
+	who_can = "Colonists only, except the marshals"
 	show_in_antagpanel = TRUE
 	max_count = MAX_ROLLED_GANGSTERS
 	weight = 14

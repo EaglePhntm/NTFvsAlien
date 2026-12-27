@@ -28,10 +28,21 @@
 		return
 	. = TRUE
 	mobility_aura = new_aura
-	if(mobility_aura)
-		add_movespeed_modifier(MOVESPEED_ID_MOBILITY_AURA, TRUE, 0, NONE, TRUE, -(0.1 + 0.1 * mobility_aura))
+	if(!mobility_aura)
+		remove_movespeed_modifier(MOVESPEED_ID_MOBILITY_AURA)
 		return
-	remove_movespeed_modifier(MOVESPEED_ID_MOBILITY_AURA)
+	update_movespeed()
+
+///The Move order negates armor slowdown rather than granting a flat speed boost.
+///Each point of aura strength negates a third of the slowdown from worn armor/equipment, fully negating it at strength 3,
+///plus a small flat speed boost.
+/mob/living/carbon/human/update_movespeed(resort = TRUE)
+	if(mobility_aura)
+		var/negated_slowdown = additive_flagged_slowdown(SLOWDOWN_ARMOR, TRUE) * min(1, mobility_aura / 3)
+		// Small flat speed boost: 0.1 per level, capped at 0.3
+		var/flat_speed_boost = 0.1 * mobility_aura
+		add_movespeed_modifier(MOVESPEED_ID_MOBILITY_AURA, FALSE, 0, NONE, TRUE, -(negated_slowdown + flat_speed_boost))
+	return ..()
 
 ///Updates the protection aura if it is actually changing
 /mob/living/carbon/human/proc/set_protection_aura(new_aura)

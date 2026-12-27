@@ -1,12 +1,12 @@
 /datum/arrival_group/news_team
 	name = "9T News Team"
 	description = "A camera crew that broadcasts live from the colony."
-	briefing = list("You work for <b>9T News</b>. Find out what's going on in the colony, talk to people from every side, and put it on the air.", "You're not part of any fight. Act like it, and most people will leave you alone.")
+	briefing = list("You work for <b>9T News</b>. Find out what's going on in the colony, talk to people from every side and put it on the air. try to publish only what benefits the corporate or else you'll have more than your job in the line.", "You're not part of any fight. Act like it, and most people will leave you alone.")
 	once = TRUE
 	weight = 15
 	min_players = 2
 	roles = list(/datum/arrival_role/news_camera, /datum/arrival_role/reporter, /datum/arrival_role/news_producer)
-	radio_message = "A 9T News shuttle is coming in to land. Please be nice to them, they have a camera."
+	radio_message = "A 9T News team is coming to land, expect cameras."
 
 /datum/arrival_group/journalists
 	name = "Freelance Journalists"
@@ -57,7 +57,7 @@
 		/datum/arrival_role/k99,
 		/datum/arrival_role/deputy/investigation,
 	)
-	radio_message = "A shuttle of the Colonial Marshals is coming in to land. They're here to help with an investigation."
+	radio_message = "A shuttle of the Colonial Marshal investigators are coming in to land."
 
 /datum/arrival_group/clf_reinforcements
 	name = "CLF Reinforcements"

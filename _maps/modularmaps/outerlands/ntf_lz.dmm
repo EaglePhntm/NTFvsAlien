@@ -1,0 +1,8909 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"ac" = (
+/obj/structure/disposalpipe/segment/corner{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"ag" = (
+/obj/machinery/telecomms/relay/preset/tower/faction,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"ap" = (
+/obj/machinery/conveyor{
+	dir = 4;
+	id = "lower_garbage"
+	},
+/turf/open/floor/plating/mainship/striped,
+/area/mainship/hallways/ntf/dorm1)
+"aB" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/surgical_tray,
+/obj/item/storage/firstaid/adv,
+/turf/open/floor/mainship/sterile/corner{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"aJ" = (
+/obj/structure/cable,
+/obj/structure/flora/pottedplant,
+/obj/machinery/firealarm{
+	dir = 8
+	},
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"aW" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/barricade/railing{
+	dir = 4
+	},
+/obj/machinery/floodlight/landing/hq,
+/turf/open/floor/grass,
+/area/template_noop)
+"aY" = (
+/obj/structure/disposalpipe/segment,
+/obj/effect/ai_node,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"bc" = (
+/obj/structure/table/mainship,
+/obj/structure/paper_bin,
+/obj/item/storage/fancy/cigar,
+/obj/item/tool/lighter/zippo,
+/obj/item/tool/pen,
+/obj/item/tool/hand_labeler,
+/obj/item/tool/stamp/qm,
+/obj/item/tool/stamp/denied,
+/obj/item/folder/black_random,
+/obj/structure/transmitter/desk{
+	pixel_x = 6;
+	pixel_y = 6;
+	phone_id = "GB Requisitions";
+	phone_category = "Base Logistics"
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"bk" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/door_control{
+	id = 1000
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"bE" = (
+/obj/structure/table/urban/shiny_black,
+/obj/machinery/computer/camera_advanced{
+	dir = 1
+	},
+/turf/open/floor/mainship/red{
+	dir = 6
+	},
+/area/template_noop)
+"bJ" = (
+/obj/item/reagent_containers/glass/bucket,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"bL" = (
+/obj/structure/table/mainship,
+/obj/item/tool/pen,
+/obj/item/flashlight/lamp,
+/obj/item/roller,
+/obj/item/roller,
+/obj/item/roller,
+/obj/item/tweezers,
+/obj/item/tweezers,
+/turf/open/floor/mainship/sterile{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"bU" = (
+/obj/effect/urban/decal/road/road_edge/two,
+/obj/effect/urban/decal/road/lines4,
+/turf/open/urban/street/asphalt,
+/area/template_noop)
+"cb" = (
+/obj/machinery/seed_extractor,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"cl" = (
+/obj/structure/window/framed/mainship,
+/turf/open/floor/plating,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"cu" = (
+/obj/structure/window/framed/mainship,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"cv" = (
+/obj/structure/disposalpipe/segment/corner{
+	dir = 1
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"cD" = (
+/obj/structure/closet/emcloset,
+/turf/open/floor/mainship/cargo,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"cE" = (
+/obj/structure/window/framed/kutjevo/reinforced,
+/turf/open/floor/plating,
+/area/template_noop)
+"cK" = (
+/turf/open/floor/plating/ground/desertdam/cave,
+/area/template_noop)
+"cW" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"cZ" = (
+/turf/open/floor/mainship/red{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/sec)
+"di" = (
+/obj/machinery/light/small,
+/obj/structure/largecrate/guns/russian,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"dn" = (
+/obj/effect/ai_node,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"dy" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	id = 3;
+	name = "\improper Quarters 3"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = 1000;
+	name = "\improper Privacy Shutters"
+	},
+/obj/structure/cable,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"dB" = (
+/obj/machinery/vending/medical,
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/side{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"dH" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 8
+	},
+/obj/machinery/vending/weapon,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"dJ" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"ea" = (
+/obj/structure/catwalk,
+/turf/open/openspace,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"ey" = (
+/obj/effect/urban/decal/road/lines4,
+/turf/open/urban/street/asphalt,
+/area/template_noop)
+"eZ" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 4
+	},
+/obj/structure/closet/secure_closet/shiptech,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"fe" = (
+/obj/structure/table/wood,
+/obj/item/pizzabox/meat{
+	pixel_y = 8
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"fj" = (
+/obj/structure/barricade/railing{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"fn" = (
+/obj/structure/table/mainship,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"fH" = (
+/obj/structure/rack,
+/obj/item/tool/pickaxe/plasmacutter,
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/item/tool/pickaxe/plasmacutter,
+/obj/item/storage/belt/utility/full,
+/obj/item/storage/belt/utility/full,
+/obj/item/tool/weldpack,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"fJ" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/side{
+	dir = 1
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"fN" = (
+/obj/structure/bed,
+/obj/item/bedsheet/medical,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/mainship/sterile{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"fY" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/effect/landmark/start/job/researcher,
+/obj/item/bodybag/cryobag,
+/obj/item/bodybag/cryobag,
+/obj/item/bodybag/cryobag,
+/turf/open/floor/mainship/sterile/side{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"ga" = (
+/obj/structure/barricade/railing,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"gm" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1
+	},
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"gx" = (
+/obj/machinery/computer/sleep_console,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"gI" = (
+/obj/vehicle/sealed/armored/multitile/mrap,
+/turf/open/urban/street/asphalt,
+/area/template_noop)
+"gK" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"gS" = (
+/obj/machinery/photocopier,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"hf" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"hk" = (
+/obj/structure/window/framed/mainship/bulletproof,
+/turf/open/floor/mainship/black/full,
+/area/mainship/groundhq/ntf/sec)
+"hG" = (
+/obj/effect/ai_node,
+/obj/structure/cable/multilayer/layer34,
+/turf/open/floor/mainship/cargo,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"hJ" = (
+/obj/structure/cable,
+/obj/structure/cable/multilayer/layer34,
+/turf/closed/mineral/smooth/desertdamrockwall,
+/area/template_noop)
+"hY" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"hZ" = (
+/obj/machinery/door/airlock/mainship/medical/glass{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"if" = (
+/turf/open/floor/mainship/black/full,
+/area/mainship/groundhq/ntf/sec)
+"ij" = (
+/obj/structure/noticeboard,
+/turf/closed/wall/mainship,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"it" = (
+/turf/open/floor/mainship/red{
+	dir = 9
+	},
+/area/mainship/groundhq/ntf/sec)
+"iu" = (
+/obj/structure/table/mainship,
+/obj/item/storage/box/MRE{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"iD" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	id = 3;
+	name = "\improper Quarters 3"
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"iN" = (
+/obj/structure/cable,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"jb" = (
+/obj/structure/bed/chair/sofa/right{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"jh" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"jj" = (
+/obj/structure/bed/chair/sofa/right{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"jp" = (
+/obj/effect/ai_node,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"js" = (
+/obj/structure/bed/chair/office/dark{
+	dir = 1
+	},
+/obj/effect/landmark/start/job/requisitionsofficer,
+/obj/item/whistle,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"jw" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"jJ" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"jL" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment/corner,
+/turf/open/floor/mainship/mono,
+/area/mainship/hallways/ntf/dorm1)
+"jS" = (
+/obj/machinery/door/poddoor/railing{
+	dir = 2;
+	id = "supply_elevator_railing"
+	},
+/turf/open/floor/mainship/floor,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"jT" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/layer1{
+	dir = 1;
+	on = 1
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"jV" = (
+/obj/structure/cable,
+/obj/machinery/camera/autoname/mainship,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"kr" = (
+/obj/machinery/vending/cargo_supply,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"kA" = (
+/obj/machinery/holopad,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"kE" = (
+/obj/structure/largecrate/supply/supplies/flares,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"la" = (
+/obj/machinery/power/apc/hyper,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"lc" = (
+/obj/structure/disposalpipe/junction{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"ld" = (
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"lk" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/door_control{
+	id = 999;
+	pixel_y = 8
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"lz" = (
+/obj/structure/flora/pottedplant/twentytwo,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"lF" = (
+/turf/open/floor/mainship/empty,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"lM" = (
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"lZ" = (
+/obj/machinery/computer/body_scanconsole,
+/turf/open/floor/mainship/sterile/side{
+	dir = 1
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"mi" = (
+/obj/item/storage/pill_bottle/imidazoline,
+/obj/structure/table/mainship,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"mr" = (
+/obj/structure/bed/chair/comfy{
+	dir = 8
+	},
+/obj/machinery/power/apc/hyper{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/side,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"my" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 4
+	},
+/turf/closed/wall/mainship,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"mD" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/machinery/power/apc/hyper{
+	dir = 1
+	},
+/turf/open/floor/mainship/sterile/corner{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"mS" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"mX" = (
+/turf/open/floor/mainship/sterile/side{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"mY" = (
+/obj/machinery/recharger,
+/obj/item/storage/box/stuns,
+/obj/item/storage/box/stuns{
+	pixel_y = 10
+	},
+/obj/item/storage/box/handcuffs,
+/obj/item/taperecorder,
+/obj/machinery/door_control/old{
+	name = "Checkpoint Shutters";
+	id = "security_office";
+	pixel_y = -2;
+	pixel_x = -7
+	},
+/obj/machinery/door_control/old{
+	name = "Lower Ship Checkpoint shutters";
+	id = "Lowershipcheck";
+	pixel_y = 6;
+	pixel_x = -7
+	},
+/obj/structure/table/urban/shiny_brown,
+/turf/open/floor/mainship/red{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/sec)
+"nf" = (
+/obj/machinery/vending/uniform_supply,
+/turf/open/floor/mainship/red{
+	dir = 5
+	},
+/area/template_noop)
+"ng" = (
+/obj/machinery/vending/nanomed,
+/turf/closed/wall/mainship,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"ni" = (
+/obj/structure/table/mainship,
+/obj/item/stack/sheet/glass{
+	amount = 50;
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/storage/briefcase/inflatable,
+/obj/item/tool/screwdriver,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"nk" = (
+/obj/structure/bed/chair/office/dark,
+/turf/open/floor/mainship/red{
+	dir = 4
+	},
+/area/template_noop)
+"nm" = (
+/obj/machinery/exportpad,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"nq" = (
+/obj/machinery/firealarm,
+/turf/open/floor/mainship/orange{
+	dir = 5
+	},
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"nr" = (
+/obj/structure/table/reinforced,
+/obj/machinery/door/poddoor/shutters/mainship/req/ro{
+	dir = 2
+	},
+/obj/machinery/door/firedoor/mainship{
+	dir = 2
+	},
+/obj/item/tool/hand_labeler,
+/obj/item/tool/hand_labeler,
+/obj/item/tool/hand_labeler,
+/obj/machinery/door/window/secure{
+	req_access = list(2,42);
+	dir = 2
+	},
+/obj/machinery/door/window/secure{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"nw" = (
+/obj/effect/ai_node,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"ny" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/disposalpipe/segment/corner{
+	dir = 1
+	},
+/obj/machinery/conveyor_switch{
+	id = "lower_garbage"
+	},
+/obj/machinery/button{
+	id = "lower_garbageshutter";
+	name = "garbage shutter button"
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/hallways/ntf/dorm1)
+"nA" = (
+/obj/effect/ai_node,
+/obj/structure/cable,
+/turf/open/floor/mainship/red,
+/area/mainship/groundhq/ntf/sec)
+"nM" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/turf/open/floor/grass,
+/area/template_noop)
+"nO" = (
+/turf/open/floor/mainship/mono,
+/area/template_noop)
+"nS" = (
+/turf/closed/wall/mainship,
+/area/mainship/groundhq/ntf/hydro)
+"og" = (
+/obj/effect/urban/decal/road/road_edge,
+/obj/effect/urban/decal/road/lines1,
+/turf/open/urban/street/asphalt,
+/area/template_noop)
+"op" = (
+/obj/structure/bed,
+/obj/item/bedsheet/medical,
+/obj/effect/landmark/start/job/medicalofficer,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/turf/open/floor/mainship/sterile{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"oq" = (
+/obj/machinery/power/monitor/grid,
+/obj/structure/cable,
+/obj/machinery/camera/autoname/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"os" = (
+/turf/closed/wall/kutjevo,
+/area/template_noop)
+"ou" = (
+/obj/structure/toilet,
+/obj/structure/window/reinforced/tinted{
+	dir = 4
+	},
+/turf/open/floor/mainship/black/full,
+/area/mainship/groundhq/ntf/sec)
+"oy" = (
+/obj/machinery/autodoc{
+	active_power_usage = 20000
+	},
+/turf/open/floor/mainship/sterile/corner{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"oG" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/effect/ai_node,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"oL" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	id = 2;
+	name = "\improper Quarters 2"
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"pe" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"ph" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"pj" = (
+/obj/structure/cable,
+/obj/machinery/power/terminal,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"po" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	id = 1;
+	name = "\improper Quarters 1"
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"pI" = (
+/obj/structure/bed/chair/sofa/corner{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"pW" = (
+/obj/structure/table/reinforced,
+/obj/machinery/door/firedoor/mainship{
+	dir = 2
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/machinery/door/window/secure/engineering{
+	dir = 2
+	},
+/obj/machinery/door/window/secure/engineering{
+	dir = 1;
+	req_access = null
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"pX" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	name = "\improper Bathroom"
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/hallways/ntf/dorm1)
+"qf" = (
+/obj/machinery/bodyscanner,
+/turf/open/floor/mainship/sterile/corner{
+	dir = 1
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"qp" = (
+/obj/machinery/keycard_auth,
+/turf/closed/wall/mainship,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"qx" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/reagent_dispensers/watertank,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"qB" = (
+/obj/structure/reagent_dispensers/fueltank,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"qC" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 9
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"qF" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment/corner{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"qO" = (
+/turf/closed/wall/mainship,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"qS" = (
+/obj/machinery/power/monitor/core,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"qU" = (
+/obj/structure/disposalpipe/segment/corner,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"qY" = (
+/obj/effect/ai_node,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"ri" = (
+/obj/machinery/gear{
+	id = "supply_elevator_gear"
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"rm" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/hyper{
+	dir = 8
+	},
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"rn" = (
+/obj/structure/cable/multilayer/layer34,
+/turf/open/floor/mainship/cargo,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"rp" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"rw" = (
+/obj/structure/barricade/railing{
+	dir = 8
+	},
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/turf/open/floor/plating/ground/desertdam/cave,
+/area/template_noop)
+"rH" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"rI" = (
+/obj/structure/cable,
+/obj/machinery/power/terminal,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"rN" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/layer1,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"rX" = (
+/obj/machinery/door/window{
+	dir = 1
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/hallways/ntf/dorm1)
+"sr" = (
+/obj/machinery/atm,
+/turf/closed/wall/kutjevo,
+/area/mainship/groundhq/ntf/sec)
+"sy" = (
+/obj/machinery/hydroponics,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"sN" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/layer1{
+	dir = 4;
+	on = 1
+	},
+/obj/structure/barricade/railing,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"sT" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/vending/hydronutrients,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"tk" = (
+/obj/machinery/vending/MarineMed/Blood,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"tr" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/side{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"tE" = (
+/obj/structure/closet/secure_closet/evidence,
+/turf/open/floor/mainship/red{
+	dir = 9
+	},
+/area/mainship/groundhq/ntf/sec)
+"tJ" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	id = 998;
+	name = "\improper Quarters 1"
+	},
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = 998;
+	name = "\improper Quarters Privacy Shutters"
+	},
+/obj/structure/cable,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"tT" = (
+/obj/machinery/firealarm{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"tV" = (
+/obj/structure/table/mainship,
+/obj/item/stack/sheet/wood/large_stack,
+/obj/item/stack/sheet/cardboard{
+	amount = 30
+	},
+/obj/item/stack/sheet/glass/reinforced{
+	amount = 30
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"tY" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
+	dir = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"ua" = (
+/obj/machinery/door/poddoor/railing{
+	dir = 2;
+	id = "supply_elevator_railing"
+	},
+/turf/open/floor/mainship/cargo/arrow{
+	dir = 1
+	},
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"uh" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/sink,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"uD" = (
+/obj/machinery/camera/autoname/mainship,
+/obj/structure/barricade/railing,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"uW" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/structure/table/mainship,
+/obj/structure/sign/ROsign{
+	dir = 1
+	},
+/obj/machinery/door_control/old{
+	id = "ROlobby";
+	name = "Requisitions lockdown";
+	pixel_x = 6;
+	pixel_y = 2
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"uZ" = (
+/obj/structure/table/mainship,
+/obj/item/tool/extinguisher,
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/item/radio,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"vb" = (
+/turf/closed/wall,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"vf" = (
+/turf/open/openspace,
+/area/template_noop)
+"vk" = (
+/obj/structure/prop/mainship/railing/corner{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/template_noop)
+"vl" = (
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1;
+	id = 2;
+	name = "\improper Quarters 2"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = 999;
+	name = "\improper Quarters Privacy Shutters"
+	},
+/obj/structure/cable,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"vn" = (
+/turf/open/floor/glass,
+/area/template_noop)
+"vt" = (
+/obj/machinery/light/small,
+/obj/structure/largecrate/guns,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"vx" = (
+/obj/structure/window/framed/mainship/requisitions,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"vy" = (
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"vB" = (
+/obj/structure/closet/firecloset,
+/obj/item/clothing/mask/gas,
+/turf/open/floor/mainship/cargo,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"vL" = (
+/obj/machinery/computer/supplycomp{
+	home_id = "supply_hq";
+	shuttle_id = "supplyhq";
+	req_access = null
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"vR" = (
+/obj/item/storage/firstaid/regular{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/structure/closet/secure_closet/personal/cabinet,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"vU" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/turf/open/floor/mainship/red{
+	dir = 1
+	},
+/area/template_noop)
+"vW" = (
+/obj/machinery/power/terminal,
+/obj/structure/cable,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"wh" = (
+/obj/structure/barricade/railing{
+	dir = 8
+	},
+/turf/open/floor/plating/ground/desertdam/cave,
+/area/template_noop)
+"wl" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/red{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/sec)
+"wr" = (
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"wy" = (
+/obj/structure/rack,
+/obj/item/storage/firstaid/fire{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/storage/firstaid/regular,
+/obj/item/storage/firstaid/adv,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"wF" = (
+/obj/structure/largecrate/supply/supplies/mre,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"wH" = (
+/obj/structure/cable,
+/obj/machinery/holopad,
+/obj/structure/disposalpipe/segment/corner{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"wK" = (
+/obj/structure/table/urban/shiny_black,
+/obj/machinery/computer/secure_data{
+	dir = 1
+	},
+/turf/open/floor/mainship/red,
+/area/template_noop)
+"wL" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 6
+	},
+/obj/structure/largecrate/supply/ammo/standard_ammo,
+/obj/structure/disposalpipe/segment/corner{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"xh" = (
+/obj/machinery/computer/guestpass,
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/structure/table/urban/shiny_brown,
+/turf/open/floor/mainship/red{
+	dir = 1
+	},
+/area/mainship/groundhq/ntf/sec)
+"xi" = (
+/turf/open/floor/mainship/red/corner{
+	dir = 1
+	},
+/area/template_noop)
+"xv" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"xz" = (
+/obj/structure/table/mainship,
+/obj/machinery/computer/station_alert,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"xF" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/turf/open/openspace,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"xO" = (
+/obj/structure/table/mainship,
+/obj/item/pizzabox/meat,
+/obj/item/storage/box/monkeycubes,
+/obj/item/storage/box/monkeycubes,
+/obj/item/storage/box/monkeycubes,
+/obj/item/storage/box/monkeycubes,
+/obj/item/storage/box/monkeycubes,
+/obj/item/paper{
+	pixel_x = 5
+	},
+/obj/item/clipboard,
+/obj/item/tool/pen,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"xP" = (
+/obj/machinery/door/poddoor/shutters/mainship/req/ro{
+	dir = 2
+	},
+/obj/structure/window/framed/mainship/requisitions,
+/turf/open/floor/plating,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"xW" = (
+/obj/machinery/door/airlock/mainship/security{
+	name = "\improper Corpsec Office"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/sec)
+"xY" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/ai_node,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"ym" = (
+/obj/machinery/vending/weapon{
+	pixel_y = 27;
+	density = 0
+	},
+/turf/open/floor/mainship/red{
+	dir = 1
+	},
+/area/template_noop)
+"yq" = (
+/obj/machinery/door/airlock/multi_tile/mainship/personalglass{
+	dir = 2
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"ys" = (
+/obj/structure/table/mainship,
+/obj/item/tool/wrench,
+/obj/item/storage/firstaid/rad,
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"yv" = (
+/obj/structure/window/reinforced/tinted/frosted{
+	dir = 8
+	},
+/obj/machinery/door/window{
+	dir = 2
+	},
+/obj/machinery/shower{
+	pixel_y = 15
+	},
+/obj/item/tool/soap,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/hallways/ntf/dorm1)
+"yw" = (
+/turf/open/floor/plating,
+/area/template_noop)
+"yy" = (
+/obj/structure/stairs/multiz/directional{
+	icon = 'icons/turf/prison.dmi';
+	icon_state = "ramptop";
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/space/basic,
+/area/template_noop)
+"yz" = (
+/obj/machinery/vending/nanomed,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"yA" = (
+/obj/docking_port/stationary/ert/target{
+	id = "starboard_target";
+	name = "Groundside Landing zone."
+	},
+/turf/open/floor/plating/mainship,
+/area/template_noop)
+"yK" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/firealarm,
+/obj/effect/landmark/start/job/synthetic,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"yL" = (
+/obj/machinery/vending/MarineMed,
+/turf/open/floor/mainship/sterile/corner,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"yW" = (
+/obj/machinery/door/airlock/mainship/engineering/engine{
+	dir = 2
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"zh" = (
+/obj/machinery/computer/autodoc_console,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"zi" = (
+/obj/structure/cable,
+/obj/machinery/power/terminal,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"zH" = (
+/obj/structure/table,
+/obj/item/pizzabox/meat{
+	pixel_y = 8
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"zM" = (
+/turf/closed/wall,
+/area/mainship/hallways/ntf/dorm1)
+"zQ" = (
+/obj/machinery/door/poddoor/railing{
+	id = "supply_elevator_railing"
+	},
+/turf/open/floor/mainship/cargo/arrow{
+	dir = 8
+	},
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"zT" = (
+/obj/machinery/atmospherics/pipe/simple/yellow/hidden{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
+	dir = 4
+	},
+/obj/machinery/door/airlock/mainship/generic,
+/obj/machinery/door/firedoor,
+/obj/machinery/door/poddoor/shutters/opened{
+	id = "mfshydroponics";
+	name = "Hydropnics Lockdown"
+	},
+/obj/structure/cable,
+/turf/open/floor/prison/bright_clean,
+/area/mainship/groundhq/ntf/hydro)
+"Ad" = (
+/obj/structure/stairs/seamless/platform{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Ae" = (
+/obj/structure/barricade/railing{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk/prison,
+/area/template_noop)
+"Ar" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/black/full,
+/area/mainship/groundhq/ntf/sec)
+"At" = (
+/obj/vehicle/sealed/armored/multitile/mrap/logi,
+/obj/effect/urban/decal/road/lines4,
+/turf/open/urban/street/asphalt,
+/area/template_noop)
+"Ay" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/red/corner{
+	dir = 1
+	},
+/area/mainship/groundhq/ntf/sec)
+"AD" = (
+/obj/machinery/door/airlock/mainship/engineering/engine{
+	name = "\improper Primary SMESs"
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"AF" = (
+/obj/effect/landmark/start/job/security_officer,
+/obj/structure/bed/chair/office/dark{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/sec)
+"AG" = (
+/obj/structure/disposaloutlet{
+	dir = 4
+	},
+/obj/structure/disposalpipe/trunk,
+/turf/open/floor/plating/mainship/striped,
+/area/mainship/hallways/ntf/dorm1)
+"AI" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/cargo/arrow{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"AL" = (
+/obj/docking_port/stationary/marine_dropship/crash_target,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"AN" = (
+/obj/effect/ai_node,
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/turf/open/openspace,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Be" = (
+/obj/structure/reagent_dispensers/fueltank,
+/obj/item/tool/extinguisher,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Bs" = (
+/turf/open/floor/mainship/red{
+	dir = 10
+	},
+/area/template_noop)
+"Bw" = (
+/obj/machinery/sleeper,
+/turf/open/floor/mainship/sterile/side{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"BJ" = (
+/obj/structure/bed,
+/obj/item/bedsheet/ce,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"BL" = (
+/obj/structure/bed,
+/obj/item/bedsheet/brown,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"BP" = (
+/obj/machinery/power/fusion_engine/preset,
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"BQ" = (
+/obj/structure/closet/secure_closet/req_officer,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"BS" = (
+/obj/structure/cable,
+/obj/item/storage/toolbox/mechanical,
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/turf/open/openspace,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"BY" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/cargo/arrow{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Cv" = (
+/obj/structure/bed/chair{
+	dir = 1
+	},
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"CC" = (
+/obj/effect/landmark/start/job/shiptech,
+/obj/structure/bed/chair/office/dark{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"CI" = (
+/obj/machinery/vending/nanomed,
+/turf/closed/wall/mainship,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"CR" = (
+/obj/machinery/vending/uniform_supply,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"CX" = (
+/obj/machinery/fuelcell_recycler,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Dd" = (
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/obj/machinery/door/airlock/mainship/engineering{
+	dir = 1;
+	name = "\improper Disposals"
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/hallways/ntf/dorm1)
+"Di" = (
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk/prison,
+/area/template_noop)
+"Dq" = (
+/obj/machinery/power/apc/hyper{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"DI" = (
+/obj/structure/table/urban/shiny_brown,
+/obj/machinery/computer/camera_advanced,
+/turf/open/floor/mainship/red{
+	dir = 5
+	},
+/area/mainship/groundhq/ntf/sec)
+"DP" = (
+/obj/structure/rack,
+/obj/item/fulton_extraction_pack,
+/obj/item/fulton_extraction_pack,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"DY" = (
+/obj/machinery/camera/autoname,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"Ew" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/red,
+/area/mainship/groundhq/ntf/sec)
+"EF" = (
+/turf/template_noop,
+/area/template_noop)
+"Fd" = (
+/turf/open/floor/mainship/cargo,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Fg" = (
+/obj/machinery/vending/armor_supply,
+/turf/open/floor/mainship/red{
+	dir = 4
+	},
+/area/template_noop)
+"Fp" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"Fv" = (
+/obj/machinery/floodlight/landing/hq,
+/turf/open/floor/grass,
+/area/template_noop)
+"Fx" = (
+/obj/machinery/door/poddoor/railing{
+	dir = 1;
+	id = "supply_elevator_railing"
+	},
+/turf/open/floor/mainship/floor,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"FD" = (
+/obj/effect/ai_node,
+/turf/open/floor/plating/mainship,
+/area/template_noop)
+"FJ" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/machinery/door_control{
+	id = 1006
+	},
+/turf/closed/wall,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"FL" = (
+/obj/structure/barricade/railing,
+/turf/open/floor/mainship/mono,
+/area/template_noop)
+"Gg" = (
+/obj/structure/table/mainship,
+/obj/machinery/computer/med_data/laptop{
+	dir = 8
+	},
+/turf/open/floor/mainship/sterile{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"Gs" = (
+/obj/structure/cable,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Gu" = (
+/obj/machinery/door/airlock/mainship/engineering/engine,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"GC" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/closed/wall/mainship,
+/area/mainship/groundhq/ntf/hydro)
+"GD" = (
+/obj/structure/closet/cabinet,
+/obj/item/reagent_containers/spray/cleaner,
+/turf/open/floor/mainship/sterile{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"GG" = (
+/obj/machinery/disposal,
+/obj/structure/disposalpipe/trunk,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"GO" = (
+/obj/structure/rack,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"GS" = (
+/obj/structure/largecrate/supply/supplies/water,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"GV" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/mainship/generic{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"GX" = (
+/obj/structure/stairs/multiz/directional{
+	icon = 'icons/turf/prison.dmi';
+	icon_state = "ramptop";
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/template_noop,
+/area/template_noop)
+"Hc" = (
+/obj/structure/closet/radiation,
+/turf/open/floor/mainship/cargo,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Hg" = (
+/obj/machinery/power/apc/hyper,
+/obj/structure/cable,
+/obj/effect/landmark/start/job/synthetic,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Hw" = (
+/obj/machinery/power/terminal,
+/obj/structure/cable,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"HE" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/barricade/railing{
+	dir = 4
+	},
+/turf/open/floor/grass,
+/area/template_noop)
+"HI" = (
+/obj/structure/bed/chair/office/light,
+/obj/effect/landmark/start/job/shiptech,
+/obj/structure/cable,
+/obj/effect/ai_node,
+/obj/effect/ai_node,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"HO" = (
+/obj/item/weapon/gun/sentry/big_sentry/premade/radial,
+/turf/open/floor/plating/ground/dirt_desert,
+/area/template_noop)
+"HP" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 9
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"HS" = (
+/obj/machinery/vending/security,
+/turf/open/floor/mainship/red{
+	dir = 4
+	},
+/area/template_noop)
+"HX" = (
+/obj/structure/stairs/multiz/directional{
+	icon = 'icons/turf/prison.dmi';
+	icon_state = "ramptop";
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"Id" = (
+/obj/structure/filingcabinet,
+/obj/machinery/camera/autoname/mainship,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Ip" = (
+/obj/structure/window/framed/mainship,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"It" = (
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"IB" = (
+/obj/machinery/floodlight/landing/hq,
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"IE" = (
+/obj/structure/cable,
+/turf/closed/wall/mainship,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"IF" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/barricade/railing{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/template_noop)
+"IJ" = (
+/obj/item/clothing/glasses/welding,
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/turf/open/openspace,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"IN" = (
+/obj/machinery/door/airlock/mainship/marine/requisitions{
+	dir = 2
+	},
+/turf/open/floor/plating,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Jf" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
+/turf/open/floor/mainship/cargo/arrow{
+	dir = 4
+	},
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Jk" = (
+/obj/structure/largecrate/guns/merc,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Jm" = (
+/turf/open/floor/mainship/red{
+	dir = 1
+	},
+/area/mainship/groundhq/ntf/sec)
+"Jp" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/obj/structure/cable,
+/turf/open/openspace,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Jr" = (
+/obj/structure/cable,
+/obj/machinery/power/terminal,
+/obj/machinery/power/terminal,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Jv" = (
+/obj/machinery/door/poddoor/railing{
+	dir = 8;
+	id = "supply_elevator_railing"
+	},
+/turf/open/floor/mainship/floor,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"JK" = (
+/obj/structure/cable,
+/obj/machinery/power/smes{
+	output_level = 200000
+	},
+/turf/open/floor/mainship/tcomms,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Kd" = (
+/obj/structure/noticeboard,
+/turf/closed/wall/mainship,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Kh" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/mainship{
+	dir = 1
+	},
+/turf/open/floor/mainship/red,
+/area/mainship/groundhq/ntf/sec)
+"Ki" = (
+/turf/open/floor/mainship/cargo/arrow{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Kx" = (
+/obj/structure/table,
+/obj/item/camera,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"Kz" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/machinery/floodlight/landing/hq,
+/turf/open/floor/grass,
+/area/template_noop)
+"KN" = (
+/obj/structure/toilet,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/hallways/ntf/dorm1)
+"Lt" = (
+/obj/machinery/light,
+/turf/open/floor/mainship/red,
+/area/mainship/groundhq/ntf/sec)
+"LF" = (
+/obj/structure/stairs/seamless/platform{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"LQ" = (
+/obj/item/frame/table,
+/obj/item/frame/table,
+/obj/item/frame/table,
+/obj/structure/rack,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"LX" = (
+/obj/structure/bed,
+/obj/item/bedsheet/green,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"LZ" = (
+/obj/machinery/door/poddoor/railing{
+	id = "supply_elevator_railing"
+	},
+/turf/open/floor/mainship/floor,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Mb" = (
+/obj/structure/bed,
+/obj/item/bedsheet/hos,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"Mf" = (
+/obj/structure/disposalpipe/segment/corner{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Ml" = (
+/obj/docking_port/stationary/marine_dropship/hangar{
+	id = "hqlz1";
+	name = "HQ LZ1"
+	},
+/turf/open/floor/plating,
+/area/template_noop)
+"Mr" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Mv" = (
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"MF" = (
+/obj/structure/cable,
+/obj/machinery/power/fusion_engine/preset,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"MG" = (
+/obj/machinery/door/poddoor/shutters/opened{
+	id = "mfsouterhallwayshutters";
+	name = "Lower Foreship Lockdown Shutters"
+	},
+/obj/machinery/door/firedoor/mainship,
+/obj/structure/window/framed/mainship/toughened{
+	name = "kevlar-weave infused bulletproof window"
+	},
+/turf/open/floor/plating/platebotc,
+/area/mainship/groundhq/ntf/hydro)
+"MM" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/template_noop)
+"MN" = (
+/obj/structure/table,
+/obj/item/reagent_containers/food/drinks/bottle/whiskey{
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/cup/glass/drinkingglass{
+	pixel_x = -5
+	},
+/obj/item/reagent_containers/cup/glass/drinkingglass{
+	pixel_x = 5
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"MT" = (
+/obj/item/reagent_containers/spray/pepper,
+/obj/item/megaphone,
+/obj/item/binoculars,
+/obj/item/tool/taperoll/police,
+/obj/item/taperecorder,
+/obj/item/weapon/baton/stunprod,
+/obj/item/storage/box/stuns,
+/obj/item/flash,
+/obj/item/clothing/glasses/sunglasses/sechud,
+/obj/structure/closet/secure_closet/military_police,
+/turf/open/floor/mainship/red/full,
+/area/template_noop)
+"MV" = (
+/obj/effect/ai_node,
+/turf/open/floor/plating,
+/area/template_noop)
+"MY" = (
+/obj/item/reagent_containers/spray/cleaner,
+/obj/item/reagent_containers/spray/cleaner,
+/obj/item/tool/extinguisher,
+/obj/item/tool/extinguisher/mini,
+/obj/structure/rack,
+/obj/item/flashlight,
+/obj/item/flashlight,
+/obj/item/lightreplacer,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Nb" = (
+/obj/structure/window/framed/colony,
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = 999;
+	name = "\improper Quarters Privacy Shutters"
+	},
+/obj/structure/curtain/open/temple,
+/turf/open/floor/plating,
+/area/mainship/hallways/ntf/dorm1)
+"Ng" = (
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"Nh" = (
+/obj/structure/curtain/medical,
+/obj/structure/cable,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"Nk" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/turf/open/floor/mainship/red{
+	dir = 9
+	},
+/area/template_noop)
+"Nw" = (
+/obj/structure/bed,
+/obj/item/bedsheet/blue,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"NC" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"NM" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/door_control{
+	id = 998;
+	pixel_y = 8
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"NU" = (
+/obj/machinery/door/firedoor/mainship,
+/obj/machinery/door/airlock/mainship/engineering/engine,
+/turf/open/floor/mainship/orange,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Ob" = (
+/obj/effect/ai_node,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"Oi" = (
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	name = "\improper Security Office Shutters";
+	id = "security_office"
+	},
+/obj/structure/window/framed/kutjevo/reinforced,
+/turf/open/floor/plating,
+/area/mainship/groundhq/ntf/sec)
+"Oo" = (
+/turf/open/floor/mainship/red,
+/area/template_noop)
+"OA" = (
+/obj/machinery/disposal,
+/obj/structure/disposalpipe/trunk,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"OH" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/floor,
+/area/mainship/groundhq/ntf/sec)
+"OJ" = (
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"OQ" = (
+/obj/docking_port/stationary/supplyhq{
+	name = "hqdock"
+	},
+/turf/open/floor/mainship/empty,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"OX" = (
+/obj/structure/table/mainship,
+/obj/structure/paper_bin{
+	pixel_x = -4;
+	pixel_y = 5
+	},
+/obj/item/clipboard{
+	pixel_x = 5
+	},
+/obj/item/tool/pen,
+/obj/structure/cable,
+/obj/machinery/firealarm{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Pd" = (
+/obj/structure/table/reinforced,
+/obj/item/healthanalyzer,
+/obj/machinery/light,
+/obj/structure/sink{
+	dir = 1;
+	pixel_y = -10
+	},
+/turf/open/floor/mainship/sterile/side,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"Pq" = (
+/turf/closed/wall/mainship,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Pv" = (
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/sec)
+"PI" = (
+/turf/open/floor/plating/mainship,
+/area/template_noop)
+"PS" = (
+/obj/structure/reagent_dispensers/water_cooler,
+/turf/open/floor/mainship/red{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/sec)
+"Qm" = (
+/obj/structure/stairs/multiz/seamless/directional/west,
+/turf/open/floor/mainship/red,
+/area/mainship/groundhq/ntf/sec)
+"QO" = (
+/turf/open/floor/mainship/orange,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"QW" = (
+/obj/structure/window/framed/kutjevo/reinforced,
+/turf/open/floor/plating,
+/area/mainship/groundhq/ntf/sec)
+"QX" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Re" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 5
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Rg" = (
+/turf/open/floor/mainship/red{
+	dir = 8
+	},
+/area/template_noop)
+"Rl" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"RA" = (
+/obj/structure/table/mainship,
+/obj/machinery/computer/atmos_alert,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"RC" = (
+/obj/machinery/vending/MarineMed,
+/obj/structure/barricade/railing{
+	dir = 8
+	},
+/turf/open/floor/mainship/red,
+/area/template_noop)
+"RF" = (
+/obj/structure/cable,
+/obj/structure/disposalpipe/junction{
+	dir = 4
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"RI" = (
+/obj/machinery/door/poddoor/railing{
+	dir = 1;
+	id = "supply_elevator_railing"
+	},
+/obj/effect/ai_node,
+/turf/open/floor/mainship/cargo/arrow,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"RJ" = (
+/obj/machinery/holopad{
+	active_power_usage = 130;
+	desc = "It's a floor-mounted device for projecting holographic images. This one appears to have a larger lense.";
+	holo_range = 7;
+	name = "modfied holopad"
+	},
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"RM" = (
+/turf/closed/wall/kutjevo,
+/area/mainship/groundhq/ntf/sec)
+"RQ" = (
+/obj/machinery/door/poddoor/shutters/mainship/cell/brig/cell1{
+	dir = 1;
+	name = "\improper Brig Cell"
+	},
+/obj/machinery/door/airlock/prison/cell1{
+	dir = 1
+	},
+/turf/open/floor/mainship/stripesquare,
+/area/mainship/groundhq/ntf/sec)
+"RU" = (
+/obj/machinery/botany/extractor,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"Sd" = (
+/obj/structure/table/mainship,
+/obj/item/stock_parts/matter_bin,
+/obj/item/reagent_containers/spray/cleaner,
+/obj/item/tool/wirecutters,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Sx" = (
+/obj/structure/barricade/railing,
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"SA" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"SB" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/effect/landmark/start/job/cmo,
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"SI" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/layer1{
+	dir = 8;
+	on = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"SN" = (
+/obj/structure/bed,
+/obj/item/bedsheet/hop,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"SP" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/mainship/engineering/engine{
+	name = "\improper Primary SMESs"
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"SS" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 6
+	},
+/obj/structure/cable,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"SU" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Td" = (
+/obj/item/weapon/gun/sentry/big_sentry/premade/radial,
+/turf/open/floor/grass,
+/area/template_noop)
+"Tt" = (
+/turf/open/urban/street/asphalt,
+/area/template_noop)
+"Tu" = (
+/obj/structure/table/urban/shiny_brown,
+/obj/machinery/computer/secure_data{
+	dir = 4
+	},
+/obj/structure/window,
+/turf/open/floor/mainship/red{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/sec)
+"TA" = (
+/obj/structure/bed,
+/obj/item/bedsheet/hos,
+/turf/open/floor/mainship/black/full,
+/area/mainship/groundhq/ntf/sec)
+"TB" = (
+/obj/machinery/door/airlock/mainship/engineering/engine{
+	dir = 2
+	},
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"TC" = (
+/obj/structure/barricade/railing{
+	dir = 8
+	},
+/turf/open/floor/grass,
+/area/template_noop)
+"TD" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/machinery/flasher/brig/cell1,
+/turf/open/floor/mainship/black/full,
+/area/mainship/groundhq/ntf/sec)
+"TG" = (
+/obj/structure/rack,
+/obj/item/xeno_iff_tag,
+/obj/item/xeno_iff_tag,
+/obj/item/xeno_iff_tag,
+/obj/item/xeno_iff_tag,
+/obj/item/xeno_iff_tag,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"TH" = (
+/obj/structure/bed/chair/office/light{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"TJ" = (
+/obj/effect/ai_node,
+/obj/machinery/bioprinter,
+/turf/open/floor/mainship/sterile/corner{
+	dir = 4
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"TK" = (
+/obj/structure/cable,
+/obj/machinery/camera/autoname/mainship{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"TS" = (
+/obj/machinery/door/airlock/mainship/medical/glass{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = 1006;
+	name = "\improper Privacy Shutters"
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"TT" = (
+/turf/open/openspace,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Ub" = (
+/obj/machinery/vending/lasgun,
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Uh" = (
+/obj/machinery/door/firedoor/mainship,
+/obj/structure/cable,
+/obj/machinery/door/airlock/mainship/engineering/engine,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Ur" = (
+/obj/structure/barricade/railing{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Uz" = (
+/turf/open/floor/mainship/red{
+	dir = 6
+	},
+/area/mainship/groundhq/ntf/sec)
+"UH" = (
+/obj/structure/table/mainship,
+/obj/structure/paper_bin{
+	pixel_y = 5
+	},
+/obj/item/folder/yellow,
+/obj/item/tool/pen,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"UO" = (
+/obj/machinery/camera/autoname/mainship{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"US" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/hallways/ntf/dorm1)
+"UT" = (
+/obj/machinery/botany/editor,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"Vc" = (
+/obj/structure/table/mainship,
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/item/fuel_cell/full,
+/obj/item/fuel_cell/full,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Vm" = (
+/obj/structure/window/framed/colony,
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = 998;
+	name = "\improper Quarters Privacy Shutters"
+	},
+/obj/structure/curtain/open/temple,
+/turf/open/floor/plating,
+/area/mainship/hallways/ntf/dorm1)
+"Vv" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/power/apc/hyper,
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/mainship/hallways/ntf/dorm1)
+"VI" = (
+/obj/machinery/optable,
+/obj/item/tank/anesthetic,
+/obj/item/clothing/mask/breath/medical,
+/turf/open/floor/mainship/sterile/side{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"VP" = (
+/obj/structure/cable,
+/turf/open/floor/plating/ground/desertdam/asphalt/cement,
+/area/template_noop)
+"VW" = (
+/obj/structure/window/framed/colony,
+/obj/machinery/door/poddoor/shutters/mainship/open{
+	dir = 2;
+	id = 1000;
+	name = "\improper Quarters Privacy Shutters"
+	},
+/obj/structure/curtain/open/temple,
+/turf/open/floor/plating,
+/area/mainship/hallways/ntf/dorm1)
+"VY" = (
+/obj/structure/table/mainship,
+/obj/item/fuel_cell/full,
+/obj/item/fuel_cell/full,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Wc" = (
+/obj/machinery/robotic_cradle,
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Wi" = (
+/obj/structure/table/mainship,
+/obj/machinery/cell_charger,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Wv" = (
+/obj/machinery/vending/armor_supply,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Wz" = (
+/obj/structure/cable,
+/obj/effect/ai_node,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"WI" = (
+/obj/structure/barricade/railing{
+	dir = 1
+	},
+/obj/structure/barricade/railing{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk/prison,
+/area/template_noop)
+"Xe" = (
+/obj/effect/ai_node,
+/obj/structure/rack,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"Xj" = (
+/obj/vehicle/sealed/armored/multitile/mrap/logi,
+/turf/open/urban/street/asphalt,
+/area/template_noop)
+"Xl" = (
+/obj/machinery/door_display/research_cell/brig/cell1,
+/turf/open/floor/mainship/red{
+	dir = 1
+	},
+/area/mainship/groundhq/ntf/sec)
+"Xm" = (
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Xv" = (
+/turf/open/floor/grass,
+/area/template_noop)
+"Xw" = (
+/obj/machinery/disposal,
+/obj/structure/disposalpipe/trunk{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"Xy" = (
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/mainship/mono,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"XC" = (
+/turf/open/floor/mainship/red{
+	dir = 1
+	},
+/area/template_noop)
+"XJ" = (
+/obj/structure/sink/bathroom{
+	dir = 1
+	},
+/obj/structure/mirror{
+	dir = 1
+	},
+/turf/open/floor/mainship/sterile/dark,
+/area/mainship/hallways/ntf/dorm1)
+"XK" = (
+/obj/machinery/iv_drip,
+/turf/open/floor/mainship/sterile{
+	dir = 8
+	},
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"XR" = (
+/obj/effect/ai_node,
+/turf/open/floor/mainship/orange,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"Yb" = (
+/turf/closed/mineral/smooth,
+/area/template_noop)
+"Yg" = (
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
+	dir = 1
+	},
+/turf/closed/wall,
+/area/mainship/groundhq/ntf/medical/upper_medical{
+	name = "Groundside Medical"
+	})
+"Ym" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/engineering/engine_core{
+	name = "Groundside Reactor Core Room"
+	})
+"YI" = (
+/obj/machinery/door/poddoor/railing{
+	dir = 8;
+	id = "supply_elevator_railing"
+	},
+/turf/open/floor/mainship/cargo/arrow{
+	dir = 4
+	},
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"YT" = (
+/obj/machinery/recycler{
+	dir = 8
+	},
+/obj/machinery/door/poddoor/shutters/barren{
+	id = "lower_garbageshutter"
+	},
+/turf/open/floor/plating/mainship/striped,
+/area/mainship/hallways/ntf/dorm1)
+"YV" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/emails,
+/turf/open/floor/wood,
+/area/mainship/hallways/ntf/dorm1)
+"YZ" = (
+/obj/structure/disposalpipe/segment/corner{
+	dir = 8
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+"ZB" = (
+/obj/structure/cable,
+/obj/machinery/vending/hydronutrients,
+/turf/open/floor/tile/hydro,
+/area/mainship/groundhq/ntf/hydro)
+"ZJ" = (
+/obj/structure/disposalpipe/segment/corner{
+	dir = 4
+	},
+/obj/structure/disposaloutlet/retrieval{
+	dir = 4
+	},
+/turf/open/floor/mainship/cargo,
+/area/mainship/squads/req{
+	name = "Groundside Requisitions"
+	})
+
+(1,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(2,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(3,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+Pq
+Pq
+Pq
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(4,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+vy
+jp
+Xm
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(5,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+vy
+Fd
+Xm
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(6,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+LF
+rn
+MF
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(7,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+Pq
+Pq
+Pq
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(8,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+Ad
+hG
+BP
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(9,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+vy
+Fd
+Xm
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(10,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+vy
+Ym
+Xm
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(11,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Pq
+Pq
+Pq
+Pq
+Pq
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(12,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(13,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(14,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(15,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(16,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+RM
+RM
+RM
+RM
+RM
+RM
+RM
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(17,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+RM
+ou
+Ar
+hk
+tE
+RM
+RM
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(18,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+RM
+TD
+if
+RQ
+Jm
+Qm
+RM
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(19,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+RM
+TA
+if
+hk
+Jm
+Lt
+QW
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(20,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+RM
+RM
+RM
+RM
+Xl
+Kh
+sr
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(21,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+HO
+EF
+QW
+it
+cZ
+PS
+Ay
+nA
+QW
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(22,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+QW
+xh
+AF
+Pv
+OH
+Ew
+QW
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(23,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+QW
+DI
+mY
+Tu
+wl
+Uz
+QW
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(24,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+RM
+QW
+QW
+QW
+xW
+Oi
+RM
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(25,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+ld
+ld
+ld
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+yy
+hJ
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(26,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+og
+og
+og
+og
+og
+og
+og
+og
+og
+og
+og
+og
+og
+GX
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(27,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+GX
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(28,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+bU
+bU
+bU
+bU
+bU
+bU
+bU
+bU
+bU
+bU
+bU
+bU
+bU
+GX
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(29,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+VP
+HX
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(30,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+nM
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(31,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+nM
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(32,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+Kz
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(33,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+nM
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(34,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+HE
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(35,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+vf
+vf
+nM
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(36,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+vf
+vf
+vf
+vf
+nM
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(37,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+vf
+vf
+rw
+wh
+TC
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(38,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+vf
+vf
+rw
+Xv
+cK
+cK
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+VP
+Xv
+Xv
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(39,1,1) = {"
+EF
+EF
+EF
+EF
+WI
+Ae
+Ae
+Di
+Di
+Di
+Di
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+ld
+ld
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(40,1,1) = {"
+nS
+GC
+nS
+nS
+zT
+nS
+nS
+MG
+MG
+nS
+ld
+IB
+ld
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(41,1,1) = {"
+nS
+sT
+iN
+iN
+iN
+It
+NC
+It
+RU
+nS
+ld
+ld
+ld
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(42,1,1) = {"
+nS
+uh
+bJ
+sy
+sy
+sy
+sy
+It
+UT
+nS
+ld
+ld
+PI
+PI
+FD
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(43,1,1) = {"
+nS
+qx
+It
+It
+Ob
+It
+RJ
+It
+It
+gm
+ld
+ld
+yA
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(44,1,1) = {"
+nS
+SI
+It
+sy
+sy
+sy
+sy
+It
+Cv
+nS
+EF
+ld
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+FD
+PI
+PI
+PI
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(45,1,1) = {"
+nS
+ZB
+aJ
+rm
+DY
+It
+It
+Fp
+cb
+nS
+EF
+ld
+ld
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(46,1,1) = {"
+nS
+nS
+nS
+nS
+nS
+nS
+nS
+nS
+nS
+nS
+EF
+EF
+ld
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+PI
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(47,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(48,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(49,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(50,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(51,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(52,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(53,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(54,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(55,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(56,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(57,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(58,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+(59,1,1) = {"
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+EF
+"}
+
+(1,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+zM
+zM
+zM
+zM
+Yb
+Pq
+IE
+qp
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+"}
+(2,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+zM
+AG
+ny
+zM
+Yb
+Pq
+OX
+Xm
+qS
+cu
+CX
+VY
+Vc
+CX
+Pq
+JK
+SA
+Ip
+Hw
+JK
+Pq
+"}
+(3,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+zM
+ap
+rX
+zM
+Yb
+Pq
+ys
+HI
+xz
+cl
+vy
+Ur
+Ki
+qB
+Pq
+JK
+pe
+Ip
+vW
+JK
+Pq
+"}
+(4,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+zM
+ap
+rX
+zM
+Yb
+Pq
+RA
+mS
+oq
+cu
+ga
+TT
+AN
+ea
+Pq
+JK
+ph
+Ip
+pj
+JK
+Pq
+"}
+(5,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+Yb
+Yb
+Yb
+Yb
+Yb
+zM
+YT
+jL
+Dd
+cv
+Pq
+Pq
+Uh
+Pq
+Pq
+uD
+TT
+xF
+ea
+Pq
+Ip
+AD
+Pq
+zi
+JK
+Pq
+"}
+(6,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+Yb
+zM
+zM
+zM
+zM
+zM
+zM
+zM
+zM
+Vv
+Pq
+OA
+Mf
+uZ
+CI
+sN
+TT
+Jp
+ea
+Pq
+jV
+BY
+Pq
+SP
+Ip
+Pq
+"}
+(7,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+zM
+KN
+XJ
+zM
+vR
+MN
+Xw
+zM
+hf
+Pq
+Id
+jw
+mS
+GV
+wr
+wr
+Wz
+wr
+yW
+wr
+wr
+Wz
+wr
+wr
+Pq
+"}
+(8,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+zM
+yv
+US
+pX
+Mv
+Mv
+qU
+tJ
+lc
+Kd
+UH
+xY
+lz
+cl
+Sx
+TT
+BS
+ea
+Pq
+mS
+AI
+Pq
+SP
+Ip
+Pq
+"}
+(9,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+zM
+zM
+zM
+zM
+NM
+dn
+Mv
+zM
+hf
+pW
+TH
+jw
+gS
+Pq
+Sx
+TT
+IJ
+ea
+Pq
+Ip
+SP
+Pq
+zi
+JK
+Pq
+"}
+(10,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+zM
+Mv
+dJ
+po
+Mv
+fe
+jj
+zM
+RF
+TB
+jh
+wH
+ni
+Pq
+Sx
+TT
+xF
+ea
+Pq
+JK
+ph
+Ip
+zi
+JK
+Pq
+"}
+(11,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Vm
+Nw
+BL
+zM
+Mv
+jb
+pI
+zM
+hf
+Pq
+yz
+mS
+Sd
+Pq
+la
+fj
+nw
+vy
+Pq
+JK
+pe
+Ip
+Jr
+JK
+Pq
+"}
+(12,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+zM
+zM
+zM
+zM
+zM
+zM
+zM
+hf
+Pq
+Hg
+mS
+cD
+Pq
+nq
+Ym
+fn
+mi
+Pq
+JK
+Rl
+Ip
+rI
+JK
+Pq
+"}
+(13,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+KN
+XJ
+zM
+vR
+Kx
+Xw
+zM
+hf
+Pq
+yK
+mS
+vB
+Pq
+NU
+Pq
+cl
+cl
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+Pq
+"}
+(14,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+yv
+US
+pX
+Mv
+Mv
+qU
+vl
+lc
+Pq
+Wc
+TK
+vy
+vy
+QO
+Pq
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+Yb
+Yb
+Yb
+"}
+(15,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+zM
+zM
+zM
+lk
+dn
+Mv
+zM
+hf
+Pq
+Pq
+Hc
+Hc
+vy
+XR
+Pq
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+Yb
+Yb
+"}
+(16,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+os
+os
+os
+os
+os
+os
+os
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Nb
+Mv
+dJ
+oL
+Mv
+fe
+jj
+zM
+hf
+ld
+Pq
+Pq
+Pq
+Pq
+Gu
+Pq
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+Yb
+Yb
+"}
+(17,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+os
+vn
+vn
+Nk
+Rg
+Bs
+cE
+vf
+vf
+vf
+vf
+vf
+vf
+Xv
+zM
+LX
+BJ
+zM
+Mv
+jb
+pI
+zM
+hf
+ld
+vy
+vy
+vy
+ld
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+Yb
+"}
+(18,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+os
+vn
+vn
+vU
+FL
+vf
+cE
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+zM
+zM
+zM
+zM
+zM
+zM
+zM
+hf
+ld
+vy
+ag
+vy
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+Yb
+"}
+(19,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+os
+vn
+vn
+vU
+FL
+vf
+cE
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+KN
+XJ
+zM
+vR
+zH
+Xw
+zM
+hf
+ld
+vy
+vy
+vy
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+Yb
+"}
+(20,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+os
+cE
+cE
+ym
+nO
+RC
+os
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+yv
+US
+pX
+Mv
+Mv
+qU
+dy
+ac
+ld
+ld
+ld
+ld
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+Yb
+"}
+(21,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+cE
+MT
+MT
+xi
+nO
+Oo
+cE
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+zM
+zM
+zM
+bk
+dn
+Mv
+zM
+VP
+Xv
+Xv
+Fv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+"}
+(22,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+cE
+XC
+nO
+nO
+nO
+wK
+cE
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+VW
+Mv
+dJ
+iD
+Mv
+YV
+jj
+zM
+VP
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+"}
+(23,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+cE
+nf
+Fg
+HS
+nk
+bE
+cE
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+zM
+SN
+Mb
+zM
+Mv
+jb
+pI
+zM
+VP
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+"}
+(24,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+os
+cE
+cE
+os
+cE
+cE
+os
+vf
+vf
+vf
+vf
+vf
+vf
+Td
+zM
+zM
+zM
+zM
+zM
+zM
+zM
+zM
+VP
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+"}
+(25,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+VP
+ld
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+"}
+(26,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+og
+og
+og
+og
+og
+og
+og
+og
+og
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yb
+"}
+(27,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+vb
+vb
+vb
+vb
+vb
+vb
+vb
+vb
+"}
+(28,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+bU
+bU
+bU
+bU
+bU
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+vb
+qf
+fY
+oy
+Bw
+VI
+aB
+vb
+"}
+(29,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+ld
+ld
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+vb
+lZ
+qY
+zh
+gx
+Ng
+Pd
+vb
+"}
+(30,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+nM
+ld
+ey
+At
+ey
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+hZ
+hY
+hY
+hY
+tr
+mX
+TJ
+vb
+"}
+(31,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+nM
+ld
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+vb
+yL
+dB
+mD
+vb
+vb
+vb
+vb
+"}
+(32,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+nM
+ld
+Tt
+Xj
+Tt
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+vb
+vb
+vb
+Nh
+vb
+bL
+Gg
+vb
+"}
+(33,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+nM
+ld
+ey
+ey
+ey
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+vb
+tk
+Ng
+hY
+TS
+fJ
+mr
+vb
+"}
+(34,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+aW
+ld
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+Yg
+op
+oG
+op
+FJ
+jT
+qY
+vb
+"}
+(35,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+Tt
+gI
+Tt
+Tt
+Tt
+Tt
+Tt
+ld
+Xv
+Xv
+Xv
+Xv
+Xv
+Xv
+vb
+XK
+SB
+XK
+vb
+GD
+fN
+vb
+"}
+(36,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+ey
+ey
+ey
+Tt
+Tt
+Tt
+Tt
+ld
+Fv
+Xv
+Xv
+Xv
+Xv
+Xv
+vb
+vb
+vb
+vb
+vb
+vb
+vb
+vb
+"}
+(37,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+ld
+Yb
+Yb
+"}
+(38,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(39,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(40,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(41,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(42,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(43,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+MV
+yw
+yw
+yw
+yw
+yw
+Ml
+yw
+yw
+yw
+yw
+MV
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(44,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(45,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(46,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(47,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(48,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+yw
+Yb
+"}
+(49,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+jJ
+ld
+qO
+qO
+qO
+qO
+qO
+qO
+qO
+qO
+qO
+vx
+Gs
+yq
+vx
+qO
+qO
+qO
+qO
+qO
+qO
+qO
+Yb
+"}
+(50,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+IF
+vk
+xP
+bc
+xO
+iu
+eZ
+fH
+Wi
+kr
+ZJ
+wL
+qF
+cW
+Mr
+UO
+tT
+Dq
+cW
+Re
+Ub
+qO
+Yb
+"}
+(51,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+MM
+IN
+lM
+js
+lM
+lM
+rN
+rp
+Jf
+Jf
+HP
+ri
+LZ
+LZ
+zQ
+LZ
+LZ
+ri
+QX
+kE
+qO
+Yb
+"}
+(52,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+MM
+xP
+GG
+Xy
+Xy
+Xy
+aY
+Xy
+Xy
+Xy
+YZ
+jS
+lF
+lF
+lF
+lF
+lF
+Fx
+QX
+Jk
+qO
+Yb
+"}
+(53,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+MM
+ij
+uW
+vL
+lM
+BQ
+lM
+DP
+TG
+GO
+OJ
+jS
+lF
+lF
+lF
+lF
+lF
+Fx
+QX
+di
+qO
+Yb
+"}
+(54,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+MM
+nr
+CC
+AL
+lM
+lM
+lM
+lM
+lM
+lM
+OJ
+ua
+lF
+lF
+OQ
+lF
+lF
+RI
+tY
+gK
+qO
+Yb
+"}
+(55,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+MM
+qO
+lM
+lM
+lM
+kA
+lM
+GO
+GO
+Xe
+OJ
+jS
+lF
+lF
+lF
+lF
+lF
+Fx
+QX
+vt
+qO
+Yb
+"}
+(56,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+qO
+lM
+lM
+tV
+nm
+lM
+lM
+lM
+lM
+OJ
+jS
+lF
+lF
+lF
+lF
+lF
+Fx
+QX
+GS
+qO
+Yb
+"}
+(57,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+qO
+lM
+lM
+lM
+lM
+lM
+lM
+lM
+lM
+OJ
+ri
+Jv
+Jv
+YI
+Jv
+Jv
+ri
+QX
+wF
+qO
+Yb
+"}
+(58,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+qO
+wy
+MY
+LQ
+lM
+dH
+CR
+Wv
+SS
+xv
+SU
+cW
+cW
+cW
+cW
+cW
+rH
+qC
+Be
+qO
+Yb
+"}
+(59,1,2) = {"
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+vf
+Yb
+qO
+qO
+qO
+qO
+qO
+qO
+qO
+ng
+qO
+qO
+qO
+qO
+qO
+qO
+qO
+my
+qO
+qO
+qO
+qO
+Yb
+"}

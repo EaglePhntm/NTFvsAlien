@@ -2372,9 +2372,7 @@
 /area/mainship/hallways/hangar)
 "bZU" = (
 /obj/structure/table/mainship,
-/obj/machinery/computer/shuttle/shuttle_control/dropship{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;normandy;alamo"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship,
 /turf/open/floor/mainship/mono,
 /area/mainship/command/cic)
 "cab" = (
@@ -8978,9 +8976,7 @@
 	})
 "igc" = (
 /obj/structure/table/mainship,
-/obj/machinery/computer/shuttle/shuttle_control/dropship/two{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;alamo;normandy"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship/two,
 /turf/open/floor/mainship/mono,
 /area/mainship/command/cic)
 "ihe" = (
@@ -18156,9 +18152,7 @@
 /turf/open/space/basic,
 /area/mainship/hull/lower_hull)
 "qFB" = (
-/obj/machinery/computer/shuttle/shuttle_control/dropship/two{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;alamo;normandy"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship/two,
 /obj/structure/table/mainship,
 /obj/machinery/light{
 	dir = 1
@@ -20516,9 +20510,7 @@
 	name = "Ship Floor 1 Hallways"
 	})
 "sTO" = (
-/obj/machinery/computer/shuttle/shuttle_control/dropship{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;normandy;alamo"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship,
 /obj/structure/table/mainship,
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/port_umbilical{

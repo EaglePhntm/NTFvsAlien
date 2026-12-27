@@ -180,9 +180,7 @@
 	pixel_x = 12;
 	pixel_y = -5
 	},
-/obj/machinery/computer/shuttle/shuttle_control/dropship{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;normandy;alamo"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury{
 	name = "The Eagle"
@@ -212,9 +210,7 @@
 /area/testroom)
 "uq" = (
 /obj/structure/table/mainship,
-/obj/machinery/computer/shuttle/shuttle_control/dropship/two{
-	possible_destinations = "lz1;lz2;hqlz1;hqlz2;alamo;normandy"
-	},
+/obj/machinery/computer/shuttle/shuttle_control/dropship/two,
 /turf/open/floor/mainship,
 /area/shuttle/canterbury{
 	name = "The Eagle"

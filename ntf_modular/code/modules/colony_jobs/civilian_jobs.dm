@@ -51,11 +51,13 @@
 	return find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_have_indoor_job)), attempts = 1500)
 
 /datum/controller/subsystem/colony_jobs/proc/make_civilian_work()
+	/* eh we got portal things...
 	if(prob(35) && length(customers) < MAX_CUSTOMERS)
 		var/turf/spot = find_indoor_turf()
 		if(spot)
 			var/customer_type = pick(subtypesof(/mob/living/carbon/human/colony_customer))
 			new customer_type(spot, find_indoor_turf())
+	*/
 	if(prob(45) && length(chores) < MAX_CHORES)
 		var/turf/spot = find_indoor_turf()
 		if(spot)
@@ -559,7 +561,7 @@
 
 /obj/structure/maintenance_fault/chore/checkpoint
 	name = "patrol checkpoint"
-	desc = "Guards check in here on their rounds. It takes police training."
+	desc = "Security and CMB check in here on their rounds. It takes police training."
 	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "checkpoint"
 	pay = PATROL_PAY
@@ -569,7 +571,7 @@
 	if(user.do_actions)
 		return
 	if(user.skills.getRating(SKILL_POLICE) < SKILL_POLICE_FLASH)
-		balloon_alert(user, "guards only")
+		balloon_alert(user, "police only")
 		return
 	if(do_after(user, 3 SECONDS, NONE, src, BUSY_ICON_GENERIC) && !QDELETED(src))
 		finish(user)

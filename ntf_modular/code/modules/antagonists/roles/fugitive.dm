@@ -1,7 +1,7 @@
 /datum/antagonist/colony/fugitive
 	name = "Fugitive"
 	description = "The police know your name, your face and what you did. You have a forgery kit for a new ID, a gun that fits in a bag, and some ammunition."
-	who_can = "Colonists only, except the police and prisoners"
+	who_can = "Colonists only, except the marshals and prisoners"
 	show_in_antagpanel = TRUE
 	weight = 10
 	max_count = 2

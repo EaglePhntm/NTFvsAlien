@@ -3,6 +3,7 @@
 	description = " Pour accelerant around the colony, set it on fire and don't get caught."
 	show_in_antagpanel = TRUE
 	max_count = 2
+	who_can = "Colonists only, except the marshals and prisoners"
 	suspect_name = "Unidentified Arsonist"
 	crime = "Arson"
 	crime_details = "Suspected of a string of fires in the colony. An accelerant was found at every scene."
@@ -18,6 +19,9 @@
 		"Pour accelerant from your cans onto the floor, tile by tile. Anything burning sets it off, and the fire runs along the trail.",
 		"A fire timer lights what it lies on after a delay, so you can be somewhere else. Only fires fed by your accelerant count.",
 	)
+
+/datum/antagonist/colony/arsonist/can_be_picked(mob/living/carbon/human/candidate)
+	return ..() && istype(candidate.job, /datum/job/survivor)
 
 /datum/antagonist/colony/arsonist/make_objectives()
 	add_objective(/datum/objective/colony/burn)
