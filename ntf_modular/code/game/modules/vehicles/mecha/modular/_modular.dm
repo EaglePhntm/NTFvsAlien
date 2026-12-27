@@ -534,7 +534,8 @@
 		if(!parts_accessible())
 			to_chat(user, span_warning("Open [src]'s maintenance panel first."))
 			return TRUE
-		// Into whichever control module has a free slot: the sensors' first, then the chassis's.
+		// Into whichever control module has a free slot: the sensors' first, then the chassis's. One that
+		// already runs the software is passed over, so a second copy goes in the other as a backup.
 		var/list/modules = list()
 		if(head?.software)
 			modules += head.software
@@ -546,6 +547,11 @@
 		var/obj/item/mech_software_module/module = modules[1]
 		for(var/obj/item/mech_software_module/candidate as anything in modules)
 			if(length(candidate.get_boards()) < candidate.max_boards)
+				module = candidate
+				break
+		var/obj/item/mech_software_board/board = thing
+		for(var/obj/item/mech_software_module/candidate as anything in modules)
+			if(length(candidate.get_boards()) < candidate.max_boards && length(board.contains_software - candidate.installed_software))
 				module = candidate
 				break
 		module.install_board(thing, user)

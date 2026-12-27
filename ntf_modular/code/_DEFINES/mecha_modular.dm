@@ -273,6 +273,13 @@
 #define MECH_SPOTLIGHT_BEAM_RANGE 4
 #define MECH_SPOTLIGHT_BEAM_POWER 1.5
 
+/// Exosuit binoculars (equipment/binoculars.dm): how much wider the view gets, as a view radius, and how
+/// many tiles ahead it's shifted.
+#define MECH_BINOCULARS_RADIUS 4.5
+#define MECH_BINOCULARS_OFFSET 8
+/// Time the view takes to swing round.
+#define MECH_BINOCULARS_SWING_TIME (0.3 SECONDS)
+
 /// Gravitational catapult modes (equipment/foundation_equipment.dm).
 #define MECH_CATAPULT_SINGLE "single"
 #define MECH_CATAPULT_AREA "area"

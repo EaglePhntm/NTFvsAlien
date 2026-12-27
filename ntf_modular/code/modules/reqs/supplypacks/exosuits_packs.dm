@@ -175,6 +175,12 @@
 	contains = list(/obj/item/mecha_parts/mecha_equipment/spotlight)
 	cost = 5
 
+/datum/supply_packs/modular_exosuit/binoculars
+	name = "exosuit binoculars"
+	notes = "Shoulder-mounted. Weapons and sensor vision work through them. The exosuit can't walk while they're in use."
+	contains = list(/obj/item/mecha_parts/mecha_equipment/binoculars)
+	cost = 10
+
 /datum/supply_packs/modular_exosuit/backup_battery
 	name = "Exosuit Backup Battery"
 	notes = "Shoulder-mounted. Comes with a high-capacity power cell."

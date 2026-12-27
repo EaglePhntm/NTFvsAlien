@@ -56,6 +56,7 @@
 	if(!software)
 		. += " - Control module missing"
 		return
+	. += " - Control module [is_functional() ? software.get_component_status() : "offline: sensors too damaged"]"
 	if(!length(software.installed_software))
 		. += " - No software installed"
 	for(var/program in software.installed_software)

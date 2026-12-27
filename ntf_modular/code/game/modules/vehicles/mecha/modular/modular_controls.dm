@@ -125,6 +125,8 @@
 		spotlight.set_lit(FALSE)
 	for(var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/plate in flat_equipment)
 		plate.set_raised(FALSE)
+	for(var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars in flat_equipment)
+		binoculars.stop_zoom()
 	for(var/obj/item/mecha_parts/mecha_equipment/shield_generator/field in flat_equipment)
 		field.set_raised(FALSE)
 	for(var/obj/item/mecha_parts/mecha_equipment/stun_baton/baton in flat_equipment)

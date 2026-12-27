@@ -41,6 +41,7 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	"arm_right" = "arm/safe right hand",
 	"spotlight" = "spotlights",
 	"shield" = "energy shield",
+	"binoculars" = "binoculars",
 	"power" = "power",
 	"hatch" = "hatch",
 	"hatch_lock" = "hatch lock",
@@ -260,6 +261,12 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 				balloon_alert(pilot, "no energy shield!")
 			else if(can_use_equipment(pilot, generator))
 				generator.hud_toggle(pilot)
+		if("binoculars")
+			var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars = locate() in flat_equipment
+			if(!binoculars)
+				to_chat(pilot, "[icon2html(src, pilot)][span_warning("No binoculars fitted.")]")
+			else if(can_use_equipment(pilot, binoculars))
+				binoculars.hud_toggle(pilot)
 		if("power")
 			if(power == MECH_POWER_OFF)
 				power_up(pilot)

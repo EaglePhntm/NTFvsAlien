@@ -67,10 +67,11 @@
 		reset_fire()
 	UnregisterSignal(source, list(COMSIG_MOB_MOUSEDRAG, COMSIG_MOB_MOUSEUP))
 
-// Shoulder weapons keep to their set aim: dragging the mouse doesn't steer them.
+// The exosuit steers weapons itself while their trigger is held (see modular_trigger.dm). Shoulder
+// weapons keep to their set aim: dragging the mouse doesn't steer them.
 /obj/item/mecha_parts/mecha_equipment/weapon/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
-	if(istype(mech) && mech.uses_fixed_aim(src))
+	if(istype(mech) && (mech.uses_fixed_aim(src) || LAZYACCESS(mech.held_triggers, src)))
 		return
 	return ..()
 
@@ -82,6 +83,8 @@
  */
 /obj/item/mecha_parts/mecha_equipment/weapon/fire()
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	if(istype(mech) && fire_mode != GUN_FIREMODE_SEMIAUTO && !mech.uses_fixed_aim(src))
+		follow_cursor()
 	if(!istype(mech) || !current_target || !mech.uses_fixed_aim(src))
 		return ..()
 	var/turf/aim = mech.get_aim_target(mounted_hardpoint)
@@ -163,6 +166,9 @@
 // Wind-ups on shoulder weapons don't break off for being outside the normal firing cone either.
 /obj/item/mecha_parts/mecha_equipment/weapon/do_after_checks(atom/target)
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	// Letting go of the trigger stops an automatic weapon winding up.
+	if(istype(mech) && is_automatic() && !LAZYACCESS(mech.held_triggers, src))
+		return FALSE
 	if(istype(mech) && mech.uses_fixed_aim(src))
 		return TRUE
 	return ..()
@@ -255,10 +261,14 @@
 
 /// The base mech's click handling, with the modular hooks. `modifiers` is a list.
 /obj/vehicle/sealed/mecha/modular/proc/modular_mouseclick(mob/user, atom/target, turf/location, control, list/modifiers)
-	if(isnull(location) && target?.plane == CLICKCATCHER_PLANE) //Checks if the intended target is in deep darkness and adjusts target based on params.
-		target = params2turf(modifiers["screen-loc"], get_turf(user), user.client)
+	// Ground hidden by smoke, darkness or walls. NTF goes by the click catcher's plane here, but that's
+	// different on maps with more than one level.
+	if(istype(target, /atom/movable/screen/click_catcher))
+		target = get_mech_cursor_target(target, location, user, modifiers)
 		modifiers["icon-x"] = num2text(ABS_PIXEL_TO_REL(text2num(modifiers["icon-x"])))
 		modifiers["icon-y"] = num2text(ABS_PIXEL_TO_REL(text2num(modifiers["icon-y"])))
+	else if(target && !isturf(target.loc) && !isturf(target) && isturf(location))
+		target = location // Drawn there, but not on a tile itself.
 	if(!target)
 		return
 	if(LAZYACCESS(modifiers, SHIFT_CLICK)) //Allows things to be examined.
@@ -288,8 +298,9 @@
 		return
 	var/dir_to_target = get_dir(src, target)
 	if(!(mecha_flags & OMNIDIRECTIONAL_ATTACKS) && dir_to_target && !(dir_to_target & dir))//wrong direction
-		var/obj/item/mecha_parts/mecha_equipment/aimed = flipped && get_click_equipment(user, modifiers)
-		if(!aimed?.usable_while_down)
+		var/obj/item/mecha_parts/mecha_equipment/aimed = get_click_equipment(user, modifiers)
+		// An automatic weapon can be held ready while the exosuit turns to face the target.
+		if(!(flipped && aimed?.usable_while_down) && !can_hold_fire_for(aimed, target))
 			return
 	var/mob/living/livinguser = user
 	if(!is_equipment_controller(user))

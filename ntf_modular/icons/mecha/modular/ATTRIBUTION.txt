@@ -8,7 +8,7 @@ From Foundation-19's exosuits (Baystation12-derived, same licence): ballistic_sh
 Credit: the Baystation12 contributors.
 
 From CEV-Eris (https://github.com/discordia-space/CEV-Eris), icons/mecha:
-eris_equipment.dmi, eris_weapon_overlays.dmi, mech_parts_extra.dmi (crawler and cubical chassis,
+eris_equipment.dmi, eris_weapon_overlays.dmi (binoculars included), mech_parts_extra.dmi (crawler and cubical chassis,
 broken part sprites), mech_parts_held_broken.dmi (made from those broken part sprites)
 Credit: the CEV-Eris contributors.
 

@@ -100,6 +100,7 @@
 	if(flipped)
 		return FALSE
 	set_legs_locked(FALSE)
+	get_binoculars_in_use()?.stop_zoom()
 	flipped = side
 	flip_dir = mech_flip_side_to_dir(side, dir)
 	facing_before_flip = dir

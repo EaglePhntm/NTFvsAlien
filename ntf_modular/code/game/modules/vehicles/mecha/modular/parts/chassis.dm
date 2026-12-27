@@ -202,7 +202,7 @@
 	. += cell ? " - Power cell: [cell.name] ([round(cell.percent())]% charge), [cell.get_component_status()]" : " - Power cell missing"
 	. += " - Wiring harness [harness ? harness.get_component_status() : "missing"]"
 	if(software)
-		. += " - Control module [software.get_component_status()]"
+		. += " - Control module [is_wrecked() ? "offline: chassis wrecked" : software.get_component_status()]"
 		for(var/program in software.installed_software)
 			. += " - Software: [program]"
 		if(!length(software.installed_software))
