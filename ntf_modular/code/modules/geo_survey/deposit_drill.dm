@@ -234,8 +234,28 @@ GLOBAL_LIST_EMPTY(deposit_drills)
 	visible_message(span_warning("[src] locks onto site [deposit.site_id], clamps itself to the ground and roars to life!"))
 	report_scan(user, "Deposit locked. Drilling site [deposit.site_id]. Estimated time: [DisplayTimeText(time_left(), 1)].")
 	log_game("[key_name(user)] started drilling [deposit.deposit_type] deposit [deposit.site_id] for [faction] at [AREACOORD(src)]")
-	if(deposit.deposit_type == DEPOSIT_MAJOR)
-		announce_drilling(TRUE)
+	try_announce_start()
+
+/// Tells everyone that a large deposit is being drilled, unless they already know or were told moments ago.
+/obj/machinery/deposit_drill/proc/try_announce_start()
+	if(target_deposit?.deposit_type != DEPOSIT_MAJOR || target_deposit.announced_drilling)
+		return
+	if(!COOLDOWN_FINISHED(target_deposit, announce_cooldown))
+		return // process() tries again
+	COOLDOWN_START(target_deposit, announce_cooldown, DEPOSIT_DRILL_ANNOUNCE_COOLDOWN)
+	target_deposit.announced_drilling = TRUE
+	announce_drilling(TRUE)
+
+/// Tells everyone that drilling was cut short, if they'd been told that it started.
+/obj/machinery/deposit_drill/proc/try_announce_interrupted()
+	if(QDELETED(target_deposit) || !target_deposit.announced_drilling)
+		return
+	target_deposit.announced_drilling = FALSE
+	var/area/drill_area = get_area(src)
+	var/where = "\the [drill_area?.name || "colony"]"
+	minor_announce("The deep drilling around [where] was cut short. The deposit is still in the ground.", title = "Survey Division")
+	for(var/hivenumber in GLOB.hive_datums)
+		GLOB.hive_datums[hivenumber].xeno_message("The trembling around [where] was cut short. The talls have not dug anything up.", size = 3)
 
 /// Time left on the current deposit at this drill's speed.
 /obj/machinery/deposit_drill/proc/time_left()
@@ -271,6 +291,7 @@ GLOBAL_LIST_EMPTY(deposit_drills)
 	var/elapsed = world.time - last_tick
 	last_tick = world.time
 	target_deposit.drill_fraction += elapsed / drill_time_for(target_deposit)
+	try_announce_start()
 	if(world.time >= next_shake)
 		next_shake = world.time + DEPOSIT_DRILL_SHAKE_INTERVAL
 		shake_surroundings()
@@ -318,6 +339,7 @@ GLOBAL_LIST_EMPTY(deposit_drills)
 		return
 	if(target_deposit?.drill == src)
 		target_deposit.drill = null
+	try_announce_interrupted()
 	target_deposit = null
 	drill_state = DRILL_STATE_IDLE
 	stop_processing()

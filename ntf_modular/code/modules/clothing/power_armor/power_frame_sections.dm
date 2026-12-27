@@ -1,9 +1,10 @@
 /*
  * Body sections of a powered frame: torso, arms and legs.
  *
- * A section's plating is the jaeger plate in its slot (chest, shoulder or knee), or built in on the
- * Jaeger Mk.II. Plating:
+ * A section's plating is the jaeger plate in its slot (chest, shoulder or knee).
+ * Plating:
  * - soaks hits up to a damage threshold, after armor, and loses integrity for it,
+ * - soaks no fire or acid, which wear it by the whole hit rather than what gets past its armor,
  * - keeps its normal rating until broken, then loses half the plating on that section,
  * - misbehaves when badly damaged (power_frame_effects.dm, power_frame_terrain.dm).
  * A bare section (no plate fitted) has nothing to soak or wear out.
@@ -11,16 +12,40 @@
  * A plate keeps its damage when taken off. Weld a loose plate to repair it, or nanopaste the frame.
  */
 
+/// Xeno slash soak: the share of a plate's melee rating it takes off a xeno's melee hits, whose claws
+/// rend it. Everyone else's use POWER_ARMOR_FLAT_FACTOR (0.4). 0 soaks nothing. Admins can change it mid-round.
+GLOBAL_VAR_INIT(power_armor_xeno_slash_soak, 0.1)
+/// The same for Super-Heavy plates.
+GLOBAL_VAR_INIT(power_armor_xeno_slash_soak_superheavy, 0.15)
+/// Stamina damage from a xeno's melee hit that the plates stop completely.
+GLOBAL_VAR_INIT(power_armor_blocked_slash_stamina, 5)
+
 /obj/item/armor_module/armor
 	/// Plating integrity on a powered frame. Null means undamaged.
 	var/pa_integrity
 
-/// Shared by detachable plates and the Mk.II's built-in sections.
 /datum/armor/proc/power_plate_integrity(scale = 1)
 	return min(POWER_ARMOR_MAX_INTEGRITY, 40 + round(getRating(BULLET) * scale, 1) * 3)
 
 /obj/item/armor_module/armor/proc/pa_max_integrity()
 	return soft_armor.power_plate_integrity()
+
+/// The armor that decides how big a hit the plate soaks.
+/obj/item/armor_module/armor/proc/pa_armor()
+	return soft_armor
+
+/// Share of its melee rating the plate takes off a xeno's melee hits.
+/obj/item/armor_module/armor/proc/xeno_slash_soak()
+	return GLOB.power_armor_xeno_slash_soak
+
+/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/xeno_slash_soak()
+	return GLOB.power_armor_xeno_slash_soak_superheavy
+
+/obj/item/armor_module/armor/arms/marine/vsd_hardsuit/xeno_slash_soak()
+	return GLOB.power_armor_xeno_slash_soak_superheavy
+
+/obj/item/armor_module/armor/legs/marine/vsd_hardsuit/xeno_slash_soak()
+	return GLOB.power_armor_xeno_slash_soak_superheavy
 
 /obj/item/armor_module/armor/proc/pa_current_integrity()
 	return isnull(pa_integrity) ? pa_max_integrity() : pa_integrity
@@ -61,23 +86,17 @@
 	var/plate_slot
 	/// The plate fitted, if any.
 	var/obj/item/armor_module/armor/plate
-	/// Built-in plating's armor (Jaeger Mk.II). Null for plate frames.
-	var/datum/armor/built_in_armor
 	var/integrity = 0
 	var/max_integrity = 0
 	/// The armor penalty for wear currently on the wearer's limbs.
 	var/datum/armor/applied_penalty
 
-/datum/power_section/New(datum/power_frame/new_frame, new_name, new_parts, new_slot, datum/armor/built_in, built_in_scale)
+/datum/power_section/New(datum/power_frame/new_frame, new_name, new_parts, new_slot)
 	. = ..()
 	frame = new_frame
 	name = new_name
 	covered_parts = new_parts
 	plate_slot = new_slot
-	if(built_in)
-		built_in_armor = built_in
-		max_integrity = built_in.power_plate_integrity(built_in_scale)
-		integrity = max_integrity
 
 /datum/power_section/Destroy()
 	remove_penalty()
@@ -87,7 +106,7 @@
 	return ..()
 
 /datum/power_section/proc/has_plating()
-	return plate || built_in_armor
+	return !!plate
 
 /datum/power_section/proc/integrity_fraction()
 	if(!has_plating() || !max_integrity)
@@ -116,7 +135,7 @@
 	if(plate)
 		max_integrity = plate.pa_max_integrity()
 		integrity = plate.pa_current_integrity()
-	else if(!built_in_armor)
+	else
 		max_integrity = 0
 		integrity = 0
 
@@ -126,24 +145,29 @@
 		return
 	plate.pa_integrity = integrity >= max_integrity ? null : integrity
 
+/datum/power_section/proc/is_xeno_attacker(atom/attacker)
+	return isxeno(attacker) || isfacehugger(attacker)
+
 /// Flat protection is independent of hit size and remaining integrity until the plate breaks.
-/datum/power_section/proc/get_threshold(armor_type)
+/datum/power_section/proc/get_threshold(armor_type, atom/attacker)
 	if(!has_plating() || is_broken())
 		return 0
 	if(!(armor_type in list(BULLET, LASER, MELEE, BOMB, ENERGY)))
 		return 0
-	var/datum/armor/plating = plate ? plate.soft_armor : built_in_armor
-	return clamp(plating.getRating(armor_type) * POWER_ARMOR_FLAT_FACTOR, 0, POWER_ARMOR_MAX_REDUCTION)
+	var/datum/armor/plating = plate.pa_armor()
+	var/factor = POWER_ARMOR_FLAT_FACTOR
+	if(armor_type == MELEE && is_xeno_attacker(attacker))
+		factor = plate.xeno_slash_soak()
+	return clamp(plating.getRating(armor_type) * factor, 0, POWER_ARMOR_MAX_REDUCTION)
 
 /// Armor and penetration have already been resolved. Never apply the percentage twice.
-/datum/power_section/proc/absorb(damage, armor_type)
-	if(damage <= 0)
-		return 0
+/// `raw_damage` is the hit before armor: fire and acid eat at the plates themselves.
+/datum/power_section/proc/absorb(damage, armor_type, raw_damage = damage, atom/attacker)
+	. = max(0, damage)
 	if(!has_plating() || is_broken())
-		return damage
-	var/leaked = max(0, damage - get_threshold(armor_type))
-	take_damage(damage * POWER_ARMOR_WEAR_RATE)
-	return leaked
+		return
+	. = max(0, damage - get_threshold(armor_type, attacker))
+	take_damage((armor_type == FIRE || armor_type == ACID ? raw_damage : damage) * POWER_ARMOR_WEAR_RATE)
 
 /datum/power_section/proc/take_damage(amount)
 	if(amount <= 0 || !has_plating() || is_broken())
@@ -164,25 +188,28 @@
 		apply_penalty()
 	frame.update_effects()
 
-/// Limit stacked bullet and laser protection. A broken section
-/// also loses half the combined Jaeger plating. Other clothing is unaffected.
+/// Limit stacked bullet and laser protection, and lower fire and acid protection for the gaps
+/// between plates (a Mimir seals them against acid). A broken section also loses half the combined Jaeger plating. Other clothing is unaffected.
 /datum/power_section/proc/apply_penalty()
 	remove_penalty()
 	var/datum/armor/ratings = frame.suit.soft_armor
 	var/bullet = min(0, POWER_ARMOR_BALLISTIC_CAP - ratings.getRating(BULLET))
 	var/laser = min(0, POWER_ARMOR_BALLISTIC_CAP - ratings.getRating(LASER))
-	if(!bullet && !laser && !is_broken())
-		return
 	applied_penalty = getArmor(bullet = bullet, laser = laser)
 	if(is_broken())
-		var/datum/armor/basis = built_in_armor
-		if(!basis)
-			basis = getArmor()
-			for(var/key in frame.sections)
-				var/datum/power_section/other = frame.sections[key]
-				if(other.plate)
-					basis = basis.attachArmor(other.plate.soft_armor)
+		var/datum/armor/basis = getArmor()
+		for(var/key in frame.sections)
+			var/datum/power_section/other = frame.sections[key]
+			if(other.plate)
+				basis = basis.attachArmor(other.plate.soft_armor)
 		applied_penalty = applied_penalty.attachArmor(basis.scaleAllRatings(POWER_ARMOR_BROKEN_FRACTION - 1))
+	// Of whatever fire and acid armor is left.
+	var/fire = ratings.getRating(FIRE) + applied_penalty.getRating(FIRE)
+	var/acid = ratings.getRating(ACID) + applied_penalty.getRating(ACID)
+	var/sealed_acid = acid * POWER_ARMOR_GAP_FACTOR
+	if(istype(frame.suit.attachments_by_slot[ATTACHMENT_SLOT_MODULE], /obj/item/armor_module/module/mimir_environment_protection))
+		sealed_acid = min(acid - POWER_ARMOR_FRAME_RATING, POWER_ARMOR_SEALED_ACID_CAP) // As if it weren't powered.
+	applied_penalty = applied_penalty.modifyRating(fire = round(fire * (POWER_ARMOR_GAP_FACTOR - 1), 1), acid = round(sealed_acid - acid, 1))
 	for(var/datum/limb/limb AS in frame.wearer.limbs)
 		if(limb.body_part & covered_parts)
 			limb.add_limb_soft_armor(applied_penalty)

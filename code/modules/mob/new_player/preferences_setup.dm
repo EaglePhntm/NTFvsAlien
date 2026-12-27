@@ -171,6 +171,9 @@
 		digitigrade_legs = pick(leg_options)
 	else
 		digitigrade_legs = "Normal"
+	var/datum/species/selected_species = GLOB.all_species[species]
+	if(selected_species)
+		selected_species.randomize_character_preferences(src)
 
 /datum/preferences/proc/character_debug_summary()
 	var/marking_summary = islist(body_markings) ? length(body_markings) : "invalid"
@@ -368,7 +371,7 @@
 
 	character.citizenship = citizenship
 	character.blood_type = blood_type
-	character.species.blood_color = blood_color
+	character.character_blood_color = blood_color
 	character.religion = religion
 
 	character.voice = tts_voice
@@ -473,6 +476,7 @@
 	real_name = S.random_name(gender)
 	age = rand(AGE_MIN, AGE_MAX)
 	h_style = pick("Crewcut", "Bald", "Short Hair")
+	S.randomize_character_preferences(src)
 
 ///Create a random character of the specified species
 /datum/preferences/proc/random_character_set_species(datum/species/selected)
@@ -482,3 +486,4 @@
 	real_name = S.random_name(gender)
 	age = rand(AGE_MIN, AGE_MAX)
 	h_style = pick("Crewcut", "Bald", "Short Hair")
+	S.randomize_character_preferences(src)

@@ -948,7 +948,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(!affecting) //Still nothing??
 		affecting = BODY_ZONE_CHEST //Gotta have a torso?!
 	the_damage = victim.check_shields(COMBAT_MELEE_ATTACK, the_damage, MELEE, shield_flags = SHIELD_FLAG_XENOMORPH)
-	victim.apply_damage(the_damage, BRUTE, affecting, MELEE) //Crap base damage after armour...
+	victim.apply_damage(the_damage, BRUTE, affecting, MELEE, attacker = src) //Crap base damage after armour...
 	victim.visible_message(span_danger("[src] frantically claws at [victim]!"),span_danger("[src] frantically claws at you!"))
 	leaping = FALSE
 	if(!gangbang)

@@ -49,7 +49,6 @@ const status = (data: Data): [string, string] => {
   return data.mains_power ? ['Running', 'good'] : ['On battery', 'average'];
 };
 
-/** The R&D server, in CEV Eris's NanoUI style. */
 export const RndServer = () => {
   const { act, data } = useBackend<Data>();
   const { web, disk } = data;

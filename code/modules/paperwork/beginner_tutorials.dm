@@ -675,7 +675,7 @@
 	<BR>
 	Marines will "go cold" after five minutes of being dead, rendering them permanently unrevivable. \
 	This timer can be extended via your stasis bag or with CPR, which other marines can perform while you work by left-clicking the corpse on help intent \
-	while neither of them are wearing a mask.<BR>
+	while neither of them are wearing a mask. CPR repeats by itself until they move, and has a small chance to revive someone who died recently.<BR>
 	<BR>
 	Accidentally overdose a marine? They're full of deadly neurotoxin? Don't panic - use Hypervene. \
 	While uncomfortable for the marine, this medication (located in your medical belt) will rapidly purge their system.<BR>
@@ -719,7 +719,7 @@
 	<BR>
 	Marines will "go cold" after five minutes of being dead, rendering them permanently unrevivable. \
 	This timer can be extended via your stasis bag or with CPR, which other marines can perform while you work by left-clicking the corpse \
-	on help intent while neither of them are wearing a mask.<BR>
+	on help intent while neither of them are wearing a mask. CPR repeats by itself until they move, and has a small chance to revive someone who died recently.<BR>
 	<BR>
 	Accidentally overdose a marine? They're full of deadly neurotoxin? Don't panic - use Hypervene. \
 	While uncomfortable for the marine, this medication (located in your medical belt) will rapidly purge their system.<BR>

@@ -235,7 +235,10 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	var/client/initiator	//the person who ahelped/was bwoinked
 	var/initiator_ckey
 	var/initiator_key_name
+	/// The ticket went to Discord with no staff on to answer it. Cleared when someone does.
 	var/heard_by_no_admins = FALSE
+	/// Stops follow-up messages on one ticket from pinging the Discord admin role every time.
+	COOLDOWN_DECLARE(discord_ping_cooldown)
 
 	var/marked = FALSE
 	var/tier
@@ -290,21 +293,12 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	else
 		MessageNoRecipient(msg_raw)
 
-		/*//send it to TGS if nobody is on and tell us how many were on
-		var/ticket_type = (tier == TICKET_ADMIN) ? "Admin" : "Mentor"
-		var/admin_number_present = send2tgs_adminless_only(initiator_ckey, "[ticket_type] Ticket #[id]: [sanitizediscord(name)]")
-		log_admin_private("Ticket #[id]: [key_name(initiator)]: [name] - heard by [admin_number_present] non-AFK staff.")
-		if(admin_number_present <= 0)
-			to_chat(C, span_notice("No active admins are online, your adminhelp was sent through TGS to admins who are available. This may use IRC or Discord."))
-			heard_by_no_admins = TRUE*/
-		var/list/admemes = get_admin_counts(0)["present"]
-		if(admemes.len <= 0)
-			log_admin_private("No readminned admemes are present...")
-			if(CONFIG_GET(flag/webhook_enabled_admin))
-				log_admin_private("Webhook is enabled, sending their whines to discord.")
-				to_chat(C, span_notice("No active admins are online. Your ahelp will try to be relayed to the admin channel now. Thank you for your patience."))
+		if(!staff_present())
+			log_admin_private("Ticket #[id]: no active staff are present. [heard_by_no_admins ? "Relayed to Discord." : "Discord isn't set up, so it wasn't relayed."]")
+			if(heard_by_no_admins)
+				to_chat(C, span_notice("No active admins are online. Your ahelp has been sent to the admin channel on Discord. Thank you for your patience."))
 			else
-				to_chat(C, span_notice("No active admins are online and webhook seems disabled, you will have to wait for an admin to come online or reach out in discord."))
+				to_chat(C, span_notice("No active admins are online and the Discord relay isn't set up, you will have to wait for an admin to come online or reach out in discord."))
 
 	GLOB.ahelp_tickets.active_tickets += src
 
@@ -318,7 +312,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 /datum/admin_help/proc/AddInteraction(formatted_message, player_message)
 	if(heard_by_no_admins && usr && usr.ckey != initiator_ckey)
 		heard_by_no_admins = FALSE
-		send2adminchat(initiator_ckey, "Ticket #[id]: Answered by [key_name(usr)]")
+		send_admin_discord_message("Ticket #[id] (`[initiator_ckey]`): picked up in game by [sanitizediscord(key_name(usr))]")
 
 	_interactions += "[stationTimestamp()]: [formatted_message]"
 	if (!isnull(player_message))
@@ -410,6 +404,26 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		type = MESSAGE_TYPE_ADMINPM,
 		html = span_adminnotice("PM to-<b>[tier == TICKET_ADMIN ? "Admins" : "Mentors"]</b>: [span_linkify("[msg]")]"))
 
+	relay_to_discord(msg)
+
+/// The active staff who can see this ticket: mentors only see mentor tickets.
+/datum/admin_help/proc/staff_present()
+	return length(get_admin_counts(tier == TICKET_ADMIN ? R_ADMINTICKET : NONE)["present"])
+
+/// Sends a message on this ticket to the Discord admin channel, pinging the admin role if no staff are on.
+/// Mentor tickets are only sent when nobody is on to answer them.
+/datum/admin_help/proc/relay_to_discord(msg)
+	var/unattended = !staff_present()
+	if(tier == TICKET_MENTOR && !unattended)
+		return
+	var/ping = unattended && COOLDOWN_FINISHED(src, discord_ping_cooldown)
+	if(!ahelprelay(src, msg, ping))
+		return
+	if(ping)
+		COOLDOWN_START(src, discord_ping_cooldown, 5 MINUTES)
+	if(unattended)
+		heard_by_no_admins = TRUE
+
 //Reopen a closed ticket
 /datum/admin_help/proc/Reopen(irc)
 	if(!irc && tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
@@ -466,6 +480,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		AddInteraction("<font color='#ff8c8c'>Made admin ticket by: [key_name_admin(usr)].</font>", player_message = "<font color='#ff8c8c'>Ticket made adminhelp!</font>")
 		message_admins("Ticket [TicketHref("#[id]")] has been made [msg] by [ref].")
 		to_chat(initiator, span_adminhelp("Your ticket has been tiered to an adminhelp."))
+		relay_to_discord("(raised from a mentor ticket) [name]")
 		for(var/client/admin_client in GLOB.admins)
 			if(is_mentor(admin_client))
 				continue
@@ -1115,16 +1130,26 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		admins_to_ping[ADMINSAY_PING_UNDERLINE_NAME_INDEX] = jointext(msglist, " ") // without tuples, we must make do!
 		return admins_to_ping
 
-#define PINGID_ADMIN_PING "1582067636823527515"
+/// Discord refuses messages over 2000 characters, and the rest of the relayed message needs room too.
+#define AHELP_RELAY_MAX_LENGTH 1500
 
-/proc/ahelprelay(ticketid, initckey, msg)
+/// Sends a ticket message to the Discord admin channel. Returns FALSE if Discord isn't set up. msg is the html encoded text shown in game.
+/proc/ahelprelay(datum/admin_help/ticket, msg, ping = FALSE)
 	SHOULD_NOT_SLEEP(TRUE)
-	var/roundid = replacetext(GLOB.log_directory, "data/logs/", "")
-	var/roundtime
-	if (SSticker.HasRoundStarted())
-		roundtime = time2text((world.time - SSticker.round_start_time), "hh:mm", 0)
-	else
-		roundtime = "Pregame"
-	if(CONFIG_GET(flag/webhook_enabled_admin))
-		ASYNC
-			send_webhook_message_admin("New ahelp from [initckey]\nRound:[roundid]\nRound duration:[roundtime]\nTicket #[ticketid]:\n[msg]", PINGID_ADMIN_PING)
+	var/roundid = GLOB.round_id || replacetext(GLOB.log_directory, "data/logs/", "")
+	var/roundtime = SSticker.HasRoundStarted() ? time2text(world.time - SSticker.round_start_time, "hh:mm", 0) : "Pregame"
+
+	msg = sanitizediscord(msg)
+	if(length_char(msg) > AHELP_RELAY_MAX_LENGTH)
+		msg = "[copytext_char(msg, 1, AHELP_RELAY_MAX_LENGTH + 1)]... (cut off, the rest is in game)"
+
+	var/character = ticket.initiator?.mob?.real_name
+	var/list/lines = list()
+	lines += "**[ticket.tier == TICKET_ADMIN ? "Admin" : "Mentor"] ticket #[ticket.id]** from `[ticket.initiator_ckey]`[character ? " ([sanitizediscord(character)])" : ""]"
+	lines += "Round: [roundid] | Round duration: [roundtime] | Active staff: [ticket.staff_present()]"
+	lines += "> [msg]"
+	if(world.TgsAvailable()) // The bot's commands only work under TGS.
+		lines += "Reply with the bot command `ahelp [ticket.id] <message>`, or `ahelp [ticket.id] ticket <resolve|close|reject|icissue>`"
+	return send_admin_discord_message(lines.Join("\n"), ping)
+
+#undef AHELP_RELAY_MAX_LENGTH

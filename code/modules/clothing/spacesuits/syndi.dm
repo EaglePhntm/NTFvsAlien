@@ -3,6 +3,7 @@
 	name = "red space helmet"
 	desc = "Has a tag: Totally not property of an enemy corporation, honest."
 	icon_state = "syndicate"
+	worn_item_state_slots = list(slot_head_str = "syndicate-helm")
 	soft_armor = list(MELEE = 60, BULLET = 50, LASER = 30, ENERGY = 15, BOMB = 30, BIO = 30, FIRE = 15, ACID = 15)
 	siemens_coefficient = 0.6
 
@@ -15,10 +16,22 @@
 	slowdown = 1
 	soft_armor = list(MELEE = 60, BULLET = 50, LASER = 30, ENERGY = 15, BOMB = 30, BIO = 30, FIRE = 15, ACID = 15)
 	siemens_coefficient = 0.6
+	helmet_type = /obj/item/clothing/head/helmet/space/syndicate
+	light_range = 5
+	actions_types = list(
+		/datum/action/item_action/toggle/suit_toggle/light,
+		/datum/action/item_action/space_helmet,
+	)
+	attachments_by_slot = list(
+		ATTACHMENT_SLOT_MODULE,
+		ATTACHMENT_SLOT_STORAGE,
+		ATTACHMENT_SLOT_BADGE,
+	)
 
 /obj/item/clothing/head/helmet/space/syndicate/green
 	name = "Green Space Helmet"
 	icon_state = "syndicate-helm-green"
+	worn_item_state_slots = null
 
 /obj/item/clothing/suit/space/syndicate/green
 	name = "Green Space Suit"
@@ -35,6 +48,7 @@
 /obj/item/clothing/head/helmet/space/syndicate/orange
 	name = "Orange Space Helmet"
 	icon_state = "syndicate-helm-orange"
+	worn_item_state_slots = null
 
 /obj/item/clothing/suit/space/syndicate/orange
 	name = "Orange Space Suit"
@@ -43,6 +57,7 @@
 /obj/item/clothing/head/helmet/space/syndicate/blue
 	name = "Blue Space Helmet"
 	icon_state = "syndicate-helm-blue"
+	worn_item_state_slots = null
 
 /obj/item/clothing/suit/space/syndicate/blue
 	name = "Blue Space Suit"
@@ -51,6 +66,7 @@
 /obj/item/clothing/head/helmet/space/syndicate/black
 	name = "Black Space Helmet"
 	icon_state = "syndicate-helm-black"
+	worn_item_state_slots = null
 
 /obj/item/clothing/suit/space/syndicate/black
 	name = "Black Space Suit"

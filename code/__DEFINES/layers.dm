@@ -292,8 +292,11 @@
 /// Misc things that draw on the turf lighting plane
 /// Space, solar beams, etc
 #define LIGHTING_PRIMARY_LAYER 15
+/// Hybrid light masks, which are bigger than the tile they sit on.
+/// SIDE_MAP draws row by row, so without EFFECTS_LAYER the turf underlays of every row further south cover the light
+#define LIGHTING_HYBRID_LAYER (EFFECTS_LAYER + 10)
 /// Stuff that needs to draw above everything else on this plane
-#define LIGHTING_ABOVE_ALL 20
+#define LIGHTING_ABOVE_ALL (EFFECTS_LAYER + 20)
 
 //---------- EMISSIVES -------------
 //Layering order of these is not particularly meaningful.

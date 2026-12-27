@@ -400,8 +400,14 @@
 		stack_trace("[src] tried to change_stack() by [new_amount] amount for [user] user, while having [amount] amount itself.")
 		return
 	var/obj/item/stack/S = new type(user, new_amount)
+	on_split(S) //NTF edit: sheets remember how many of them were refined from ore
 	use(new_amount)
 	user.put_in_hands(S)
+
+
+/// Called on the old stack when some of it is split off into a new one, before that amount is used up
+/obj/item/stack/proc/on_split(obj/item/stack/new_stack) //NTF edit
+	return
 
 
 /obj/item/stack/attackby(obj/item/I, mob/user)

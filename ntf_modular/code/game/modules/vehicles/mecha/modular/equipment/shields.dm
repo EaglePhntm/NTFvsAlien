@@ -131,9 +131,71 @@
 		to_chat(mech?.occupants, span_userdanger("The ballistic shield breaks apart!"))
 	return list(passed, rating)
 
+/**
+ * The energy shield's visuals. A separate object so its animations don't restart when the exosuit's overlays update.
+ */
+/obj/effect/abstract/mech_energy_field
+	name = "energy shield"
+	icon = 'ntf_modular/icons/mecha/modular/shield.dmi'
+	icon_state = "shield_raise"
+	pixel_y = 4
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_PLANE
+	var/obj/vehicle/sealed/mecha/modular/mech
+	/// The drop animation is playing.
+	var/collapsing = FALSE
+
+/obj/effect/abstract/mech_energy_field/Initialize(mapload, obj/vehicle/sealed/mecha/modular/new_mech)
+	. = ..()
+	if(!new_mech)
+		return INITIALIZE_HINT_QDEL
+	mech = new_mech
+	mech.vis_contents += src
+	RegisterSignal(mech, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_mech_turned))
+	RegisterSignal(mech, COMSIG_QDELETING, PROC_REF(on_mech_deleted))
+	set_facing(mech.dir)
+	addtimer(CALLBACK(src, PROC_REF(settle)), MECH_ENERGY_FIELD_RAISE_TIME, TIMER_UNIQUE|TIMER_OVERRIDE)
+
+/obj/effect/abstract/mech_energy_field/Destroy()
+	if(mech)
+		mech.vis_contents -= src
+		mech = null
+	return ..()
+
+/obj/effect/abstract/mech_energy_field/proc/on_mech_turned(datum/source, old_dir, new_dir)
+	SIGNAL_HANDLER
+	set_facing(new_dir)
+
+/obj/effect/abstract/mech_energy_field/proc/on_mech_deleted(datum/source)
+	SIGNAL_HANDLER
+	qdel(src)
+
+/// Draws it behind the exosuit when facing north, in front otherwise.
+/obj/effect/abstract/mech_energy_field/proc/set_facing(facing)
+	layer = mech.layer + (facing == NORTH ? -0.01 : 0.01)
+
+/// Plays the hit animations.
+/obj/effect/abstract/mech_energy_field/proc/take_hit()
+	if(collapsing)
+		return
+	icon_state = "damaged"
+	flick("shield_impact", src)
+	addtimer(CALLBACK(src, PROC_REF(settle)), MECH_ENERGY_FIELD_DAMAGED_TIME, TIMER_UNIQUE|TIMER_OVERRIDE)
+
+/// Back to the idle state.
+/obj/effect/abstract/mech_energy_field/proc/settle()
+	if(!collapsing)
+		icon_state = "shield"
+
+/// Plays the drop animation, then deletes it.
+/obj/effect/abstract/mech_energy_field/proc/collapse()
+	collapsing = TRUE
+	icon_state = "shield_drop"
+	QDEL_IN(src, MECH_ENERGY_FIELD_DROP_TIME)
+
 /obj/item/mecha_parts/mecha_equipment/shield_generator
 	name = "exosuit energy shield"
-	desc = "A back-mounted shield projector. Absorbs most incoming damage while raised, at the cost of a lot of power."
+	desc = "A back-mounted shield projector. Projects a curved shield to cover the entirety of a exosuit's front, absorbing most of a attack's impact before it impacts. Does not provide complete blocking and consumes a lot of energy."
 	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
 	icon_state = "shield_droid"
 	mech_overlay_state = "shield_droid"
@@ -146,12 +208,15 @@
 	var/energy_per_damage = 20
 	/// Energy drained per second while raised.
 	var/idle_drain = 10
+	/// Visuals, while raised.
+	var/obj/effect/abstract/mech_energy_field/field
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
 	return FALSE
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator/Destroy()
 	STOP_PROCESSING(SSobj, src)
+	QDEL_NULL(field)
 	return ..()
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator/detach(atom/moveto)
@@ -161,13 +226,15 @@
 /// TRUE if the exosuit can power the shield.
 /obj/item/mecha_parts/mecha_equipment/shield_generator/proc/powered()
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
-	return istype(mech) && mech.power == MECH_POWER_ON && mech.get_charge()
+	return istype(mech) && !is_component_broken() && mech.power == MECH_POWER_ON && mech.get_charge()
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator/proc/set_raised(raise)
 	if(activated == raise)
 		return
 	activated = raise
 	mech_overlay_state = raise ? "shield_droid_a" : "shield_droid"
+	field?.collapse()
+	field = (raise && chassis) ? new(null, chassis) : null
 	if(raise)
 		START_PROCESSING(SSobj, src)
 	else
@@ -208,6 +275,7 @@
 	var/absorbed = min(wanted, affordable)
 	chassis.use_power(absorbed * energy_per_damage)
 	playsound(chassis, 'sound/effects/shieldbash.ogg', 40, TRUE)
+	field?.take_hit()
 	if(absorbed < wanted)
 		to_chat(chassis.occupants, "[icon2html(src, chassis.occupants)][span_danger("Energy shield overloaded!")]")
 		set_raised(FALSE)

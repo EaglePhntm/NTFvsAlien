@@ -274,6 +274,12 @@
 	var/pilot_share = get_pilot_share(proj)
 	if(pilot_share > 0)
 		pilot = pick_pilot()
+	// Missing the pilot, it can hit something else in there. A HEAT jet goes through both.
+	var/shaped_charge = is_shaped_charge(proj.ammo)
+	if(!pilot || shaped_charge)
+		var/component_share = get_component_share(proj, REVERSE_DIR(proj.dir))
+		if(component_share > 0)
+			hit_component(proj.damage * component_share, REVERSE_DIR(proj.dir), shaped_charge)
 	// The pilot gets their share and the exosuit the rest: never more damage in all than the shot
 	// carries.
 	var/carried = proj.damage
@@ -295,6 +301,15 @@
 	proj.damage = full_damage
 	proj.penetration = full_penetration
 	plate_penetration_left = null
+
+// NTF's mechs wear down the weapon in an arm that's hit, and blast every piece of mounted equipment.
+// On modular exosuits the parts take that damage: equipment is lost with the part it's on, and only
+// what's on the back can be hit by itself (see modular_components.dm).
+/obj/vehicle/sealed/mecha/modular/try_damage_component(damage, def_zone)
+	return
+
+/obj/vehicle/sealed/mecha/modular/contents_explosion(severity)
+	return
 
 /**
  * Where a projectile lands on the exosuit. Shots aimed at a part land on it, though the further
@@ -428,6 +443,9 @@
 			loading = crossbow
 			if(crossbow.has_room())
 				break
+		// Metal makes new line for a winch, unless there's a crossbow to load first.
+		if(!loading?.has_room() && get_winch()?.restock(W, user))
+			return
 		if(loading)
 			loading.load_bolts(W, user)
 			return
@@ -442,16 +460,51 @@
 	. = ..()
 	pending_hit_zone = null
 
-/// Asks for a new name (plain BYOND input, no tgui).
-/obj/vehicle/sealed/mecha/modular/proc/rename_exosuit(mob/user)
-	var/new_name = reject_bad_name(input(user, "Choose a new exosuit name", "Rename [src]", name) as text|null, allow_numbers = TRUE)
-	if(!new_name || !user.modular_mech_can_reach(src) || !parts_accessible())
+/// TRUE if `user` can rename it, from the controls or with a pen on the open maintenance panel.
+/obj/vehicle/sealed/mecha/modular/proc/can_rename(mob/living/user)
+	if(QDELETED(src) || QDELETED(user) || user.incapacitated(TRUE))
+		return FALSE
+	if(user in occupants)
+		return user in return_controllers_with_flag(VEHICLE_CONTROL_SETTINGS)
+	return parts_accessible() && !LAZYLEN(occupants) && user.modular_mech_can_reach(src) && istype(user.get_active_held_item(), /obj/item/tool/pen)
+
+/// Asks `user` for a new name.
+/obj/vehicle/sealed/mecha/modular/proc/rename_exosuit(mob/living/user)
+	if(!user.client || !can_rename(user))
+		return FALSE
+	// Not encoded, as clean_player_name() removes unsafe characters.
+	var/new_name = tgui_input_text(user, "Choose a new name for the exosuit (up to [MECH_MAX_PLAYER_NAME] characters).", "Rename exosuit", strip_improper(name), MECH_MAX_PLAYER_NAME, encode = FALSE)
+	// They may have climbed out or walked off while typing.
+	if(isnull(new_name) || !can_rename(user))
+		return FALSE
+	return set_player_name(new_name, user)
+
+/**
+ * Like reject_bad_name(), but keeps the case as typed. Strips anything that isn't a letter, number, space or
+ * HTML-safe symbol, and anything before the first letter. Returns null if the result isn't a valid name.
+ */
+/proc/clean_player_name(text, max_length = MAX_NAME_LEN)
+	var/static/regex/unsafe = regex(@"[^A-Za-z0-9 '.~|@:#$%*+-]", "g")
+	var/static/regex/lead_in = regex(@"^[^A-Za-z]+")
+	var/static/regex/spaces = regex(@" {2,}", "g")
+	text = lead_in.Replace(unsafe.Replace("[text]", ""), "")
+	text = trim(copytext(spaces.Replace(text, " "), 1, max_length + 1))
+	// Rejects names that are too short or reserved.
+	return reject_bad_name(text, allow_numbers = TRUE, max_length = max_length) ? text : null
+
+/// Renames it after cleaning and filtering `new_name`. Returns TRUE if it was renamed.
+/obj/vehicle/sealed/mecha/modular/proc/set_player_name(new_name, mob/living/user)
+	new_name = clean_player_name(new_name, MECH_MAX_PLAYER_NAME)
+	if(!new_name)
+		to_chat(user, span_warning("That isn't a valid name. Use letters, numbers and basic punctuation, with at least two letters or numbers."))
 		return FALSE
 	if(is_ic_filtered(new_name) || is_soft_ic_filtered(new_name))
 		to_chat(user, span_warning("That name contains a prohibited word."))
 		return FALSE
+	var/old_name = name
 	name = new_name
-	to_chat(user, span_notice("You write \"[new_name]\" on [src]'s maintenance plate."))
+	log_game("[key_name(user)] renamed the exosuit [old_name] to [new_name] at [AREACOORD(src)].")
+	to_chat(user, span_notice("The exosuit is now called \"[new_name]\"."))
 	update_hud()
 	return TRUE
 
@@ -635,7 +688,7 @@
 		return
 	var/obj/item/thing = modular_mech_pick(user, src, choices)
 	var/atom/holder = thing?.loc
-	if(!thing || !(holder == src || (holder in get_parts())) || !user.modular_mech_can_reach(src))
+	if(!thing || !(holder == src || (holder in get_parts()) || (holder in flat_equipment)) || !user.modular_mech_can_reach(src))
 		return
 	user.visible_message(span_notice("[user] starts removing [thing] from [src]."), span_notice("You start removing [thing] from [src]."))
 	if(!tool.use_tool(src, user, 3 SECONDS, volume = 50) || thing.loc != holder || LAZYLEN(occupants))
@@ -645,6 +698,9 @@
 	else if(istype(thing, /obj/item/mecha_parts/mecha_equipment))
 		var/obj/item/mecha_parts/mecha_equipment/equip = thing
 		equip.detach(drop_location())
+	else if(istype(holder, /obj/item/mecha_parts/mecha_equipment/backup_battery))
+		thing.forceMove(drop_location())
+		thing.update_appearance()
 	else
 		// A sub-part inside one of the mech parts.
 		var/obj/item/mech_part/part = holder
@@ -753,6 +809,8 @@
 
 // Xeno slashes land on the part the xeno aims at, as a person's blows do.
 /obj/vehicle/sealed/mecha/modular/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
+	if(xeno_attacker.a_intent == INTENT_GRAB && xeno_grab(xeno_attacker))
+		return TRUE
 	pending_hit_zone = xeno_attacker.zone_selected
 	. = ..()
 	pending_hit_zone = null

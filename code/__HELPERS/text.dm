@@ -384,13 +384,13 @@ GLOBAL_PROTECT(sanitize)
 		text = replacetext(text, i, "")
 	return text
 
+/// Makes in-game text safe to post on Discord: undoes the html encoding, and stops it from pinging anyone.
 /proc/sanitizediscord(text)
 	text = replacetext(text, "\improper", "")
 	text = replacetext(text, "\proper", "")
-	text = replacetext(text, "<@", "")
-	text = replacetext(text, "@here", "")
-	text = replacetext(text, "@everyone", "")
-	return text
+	text = html_decode(text)
+	// A zero-width space after every @ breaks all mentions. Cutting mentions out instead can leave a new one behind ("<<@@").
+	return replacetext(text, "@", "@\u200B")
 
 
 GLOBAL_LIST_INIT(zero_character_only, list("0"))

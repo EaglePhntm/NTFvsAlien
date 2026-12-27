@@ -1,8 +1,4 @@
-/**
- * Pictures of what each design builds, for the lathe lists (shown like Eris's R&D console).
- * Sprite names are the designs' hashed `icon_key`s; every design is in the sheet, rolled or not,
- * so the sheet says nothing about this round's hidden techs.
- */
+/// Design icons for the lathe UI. Includes every design so it doesn't give away this round's hidden techs.
 /datum/asset/spritesheet/rnd_designs
 	name = "rnddesigns"
 
@@ -19,7 +15,7 @@
 			continue
 		Insert(design.icon_key, icon(icon_file, icon_state, SOUTH))
 
-/// All pictures at 32x32, so the UI needs one size class.
+/// Scales everything to 32x32
 /datum/asset/spritesheet/rnd_designs/ModifyInserted(icon/pre_asset)
 	if(pre_asset.Width() != 32 || pre_asset.Height() != 32)
 		pre_asset.Scale(32, 32)

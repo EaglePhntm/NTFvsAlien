@@ -39,19 +39,27 @@
 	var/visor_alpha = 0
 	/// The sensors aren't drawn: the chassis's own sprite has them built in (the pod).
 	var/hides_head = FALSE
+	/// Draws the sensors' "_overlay" sprite on the front instead of the whole head.
+	var/sensor_viewport = FALSE
 	/// Pilots are drawn on the exosuit when they can be seen. Only for chassis whose sprites have
 	/// a "[icon_state]_pilot_mask" state to cut the pilot to the cockpit; other sprites don't fit a pilot.
 	var/show_pilot = FALSE
+	/// Set if the pilot sticks out of an open roof hatch. An assoc list of "[dir]" = list(left, right), the
+	/// opening's columns in the open sprite. There's no entry for north, where the hatch covers them.
+	var/list/roof_hatch
 	/// What to call the cockpit door in messages.
 	var/hatch_descriptor = "cockpit"
 	/// Which side the cockpit opens on (MECH_FLIP_*), or null for a cockpit open all round.
 	/// Pilots of an exosuit toppled onto this side have a hard time getting out.
+	/// MECH_HATCH_TOP can't be pinned, but floods on any side.
 	var/cockpit_side = MECH_FLIP_FRONT
 	/// How wide and top-heavy the chassis is, 1-3. A chassis wider than its legs' footprint is unstable.
 	var/width = 2
 	/// Pixel offsets for each seat. A list of seats, each an assoc list of "[dir]" = list(x, y) (dir as a number string).
-	/// The number of seats is the number of pilots the exosuit can carry.
+	/// Only for visible seats. passenger_seats adds more.
 	var/list/pilot_positions
+	/// Extra seats where the passenger isn't drawn.
+	var/passenger_seats = 0
 	/// Time to climb into the cockpit.
 	var/climb_time = 2.5 SECONDS
 	var/damage_sound = 'sound/effects/bang.ogg'
@@ -71,9 +79,12 @@
 	var/obj/item/cell/cell
 	/// Optional control module, for software on exosuits without sensors (or extra boards with them).
 	var/obj/item/mech_software_module/software
+	/// Carries power from the cell to everything else. New chassis come with one.
+	var/obj/item/mech_wiring_harness/harness
 
 /obj/item/mech_part/chassis/Initialize(mapload)
 	. = ..()
+	harness = new(src)
 	if(isnull(pilot_positions))
 		pilot_positions = list(
 			list("1" = list(8, 0), "2" = list(8, 0), "4" = list(8, 0), "8" = list(8, 0)),
@@ -82,6 +93,7 @@
 /obj/item/mech_part/chassis/Destroy()
 	QDEL_NULL(cell)
 	QDEL_NULL(software)
+	QDEL_NULL(harness)
 	return ..()
 
 /obj/item/mech_part/chassis/prebuild()
@@ -90,11 +102,14 @@
 /obj/item/mech_part/chassis/update_components()
 	cell = locate() in src
 	software = locate() in src
+	harness = locate() in src
 
 /obj/item/mech_part/chassis/get_missing_parts()
 	. = list()
 	if(!cell)
 		. += "a power cell"
+	if(!harness)
+		. += "a wiring harness"
 
 /obj/item/mech_part/chassis/try_install_subpart(obj/item/thing, mob/user)
 	var/existing
@@ -102,6 +117,8 @@
 		existing = cell
 	else if(istype(thing, /obj/item/mech_software_module))
 		existing = software
+	else if(istype(thing, /obj/item/mech_wiring_harness))
+		existing = harness
 	else
 		return FALSE
 	if(existing)
@@ -116,7 +133,7 @@
 		return ..()
 	. = TRUE
 	if(frame_integrity == 0)
-		to_chat(user, span_warning("[src]'s frame is broken apart. It can't be set up again."))
+		to_chat(user, span_warning("[src]'s frame is broken apart. It needs a whole tube of nanopaste before it can be set up again."))
 		return
 	var/list/missing = get_missing_parts()
 	if(length(missing))
@@ -176,14 +193,16 @@
 /obj/item/mech_part/chassis/examine(mob/user)
 	. = ..()
 	if(frame_integrity == 0)
-		. += span_warning("Its frame is broken apart: it can't be set up as an exosuit again.")
+		. += span_warning("Its frame is broken apart. It'd take a whole tube of nanopaste to make it usable again.")
 	else if(!isnull(frame_integrity) && !owner)
 		. += span_notice("Its frame is [round(100 * frame_integrity / mech_health)]% intact.")
 
 /obj/item/mech_part/chassis/get_diagnostics()
 	. = ..()
-	. += cell ? " - Power cell: [cell.name] ([round(cell.percent())]%)" : " - Power cell missing"
+	. += cell ? " - Power cell: [cell.name] ([round(cell.percent())]% charge), [cell.get_component_status()]" : " - Power cell missing"
+	. += " - Wiring harness [harness ? harness.get_component_status() : "missing"]"
 	if(software)
+		. += " - Control module [is_wrecked() ? "offline: chassis wrecked" : software.get_component_status()]"
 		for(var/program in software.installed_software)
 			. += " - Software: [program]"
 		if(!length(software.installed_software))
@@ -191,7 +210,7 @@
 
 /// Software from the chassis's own control module, if it has one and isn't wrecked.
 /obj/item/mech_part/chassis/proc/get_software()
-	if(!software || is_wrecked())
+	if(!software || software.is_component_broken() || is_wrecked())
 		return list()
 	return software.installed_software
 
@@ -251,6 +270,7 @@
 	max_damage = 150
 	power_use = POWER_USAGE_LOW
 	has_hardpoints = list(HARDPOINT_BACK)
+	passenger_seats = 3
 	width = 1
 	pilot_positions = list(
 		list("1" = list(8, 3), "2" = list(8, 2), "4" = list(4, 3), "8" = list(12, 3)),
@@ -270,6 +290,7 @@
 	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
 	has_hardpoints = list(HARDPOINT_BACK)
+	passenger_seats = 2
 	width = 3
 	pilot_positions = list(
 		list("1" = list(8, 8), "2" = list(9, 2), "4" = list(4, 8), "8" = list(12, 8)),
@@ -288,23 +309,12 @@
 	mech_health = 500
 	power_use = POWER_USAGE_MED
 	climb_time = 1.5 SECONDS
+	passenger_seats = 2
 	width = 2
 	pilot_positions = list(
 		list("1" = list(8, 8), "2" = list(8, 8), "4" = list(4, 8), "8" = list(12, 8)),
 	)
 
-
-/*
- * Chassis with sprites from mech_parts_extra.dmi. Unpainted sprites without paint masks of their
- * own get one made from their bare metal (see get_modular_mech_mask()).
- */
-
-/**
- * Crawler: CEV-Eris's "walker" chassis. A low, heavily armoured frame with its own pair of claws
- * built in, so it takes no arm parts, and no sensors either: the pilot sits out in the open and
- * looks around for themselves, fully covered from the front, a little from the sides and not at all
- * from behind. Its software comes from a control module fitted in the chassis itself.
- */
 /obj/item/mech_part/chassis/crawler
 	part_armor = list(MELEE = 90, BULLET = 75, LASER = 75, ENERGY = 15, BOMB = 50)
 	name = "crawler chassis"
@@ -321,7 +331,6 @@
 	integrated_arms_type = /obj/item/mech_part/arms/integrated/crawler
 	has_hardpoints = list()
 	pilot_coverage = 30
-	// Front 120, clamped to full cover; sides 45; behind nothing.
 	coverage_multipliers = list(4, 1.5, 0)
 	cockpit_side = null
 	max_damage = 400
@@ -348,17 +357,25 @@
  */
 /obj/item/mech_part/chassis/cubical
 	cockpit_armor = COCKPIT_ARMORED
-	part_armor = list(MELEE = 85, BULLET = 70, LASER = 60, ENERGY = 15, BOMB = 40)
+	part_armor = list(MELEE = 85, BULLET = 75, LASER = 60, ENERGY = 15, BOMB = 40)
 	name = "cubical exosuit chassis"
 	desc = "A boxy, sealed cockpit built like a strongbox: thick walls on every side and one cramped hatch. Slow to climb into, hard to crack."
 	icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
 	icon_state = "cubical_body"
+	show_pilot = TRUE
+	roof_hatch = list("2" = list(20, 29), "4" = list(26, 33), "8" = list(16, 23))
+	pilot_positions = list(
+		list("1" = list(8, 15), "2" = list(8, 11), "4" = list(12, 12), "8" = list(4, 12)),
+	)
 	on_mech_icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
 	exosuit_desc_string = "a boxy, sealed chassis"
 	hatch_descriptor = "hatch"
+	cockpit_side = MECH_HATCH_TOP
+	sensor_viewport = TRUE
 	max_damage = 250
 	mech_health = 750 // gotta aim for the limbs
 	power_use = POWER_USAGE_MED
 	climb_time = 2 SECONDS
+	passenger_seats = 2
 	width = 2
 

@@ -53,6 +53,14 @@
 /obj/item/mecha_parts/mecha_equipment/shield_generator/hud_instant_toggle()
 	return TRUE
 
+/// TRUE if hud_toggle() works even when the equipment itself can't be used (broken, no power...).
+/obj/item/mecha_parts/mecha_equipment/proc/hud_always_works()
+	return FALSE
+
+/// Name shown on its hardpoint button.
+/obj/item/mecha_parts/mecha_equipment/proc/get_hud_name()
+	return name
+
 /// Switches the equipment on or off from the modular HUD.
 /obj/item/mecha_parts/mecha_equipment/proc/hud_toggle(mob/user)
 	return
@@ -207,13 +215,16 @@
 	if(repaired && exosuit.use_power(energy_drain))
 		exosuit.hud_set_mecha_health()
 		return
-	// Nothing left to fix, or no power: switch off.
-	activated = FALSE
-	exosuit.cut_overlay(droid_overlay)
-	droid_overlay = image(icon, icon_state = "repair_droid")
-	exosuit.add_overlay(droid_overlay)
+	// Nothing left to fix, or no power.
+	switch_off()
 	exosuit.update_hud()
 	return PROCESS_KILL
+
+/obj/item/mecha_parts/mecha_equipment/repair_droid/proc/switch_off()
+	activated = FALSE
+	chassis.cut_overlay(droid_overlay)
+	droid_overlay = image(icon, icon_state = "repair_droid")
+	chassis.add_overlay(droid_overlay)
 
 // Ballistic weapons reload from their ammo cache.
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/can_hud_toggle()

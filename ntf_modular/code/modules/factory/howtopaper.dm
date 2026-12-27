@@ -21,6 +21,9 @@
 	PIZZA:<br>
 	UNBOXER -> CUTTER -> HEATER<br>
 	<br>
+	ASSAYED ORE (drag the crate onto the unboxer):<br>
+	UNBOXER -> HEATER -> FORMER<br>
+	<br>
 	ALL SADAR AMMO TYPES --- V71 RPG rockets:<br>
 	UNBOXER -> CUTTER -> HEATER -> FLATTER -> ATOMIC RECONSTRUCTOR<br>
 	<br>

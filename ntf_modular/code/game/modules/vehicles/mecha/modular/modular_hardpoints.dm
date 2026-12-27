@@ -36,14 +36,15 @@
 	return
 
 /// TRUE if `hardpoint` (a hand) is on the side of the exosuit away from the viewer when it faces `facing`.
+/// Facing east, the right side is towards the viewer.
 /proc/mech_hand_is_far_side(hardpoint, facing)
 	switch(facing)
 		if(NORTH)
 			return TRUE
 		if(EAST)
-			return hardpoint == HARDPOINT_RIGHT_HAND
-		if(WEST)
 			return hardpoint == HARDPOINT_LEFT_HAND
+		if(WEST)
+			return hardpoint == HARDPOINT_RIGHT_HAND
 	return FALSE
 
 /// Hardpoints a piece of equipment can go on.
@@ -255,16 +256,17 @@
 	var/problem
 	if(power != MECH_POWER_ON)
 		problem = "Power is off!"
-	else if(flipped && equip.equipment_slot != MECHA_WEAPON)
-		// Lying down, only the weapons still bear.
-		problem = "Only weapons can be used while the exosuit is down!"
+	else if(equip.is_component_broken())
+		problem = "[capitalize(equip.name)] is broken!"
+	else if(flipped && equip.equipment_slot != MECHA_WEAPON && !equip.usable_while_down)
+		problem = "Only weapons and winches can be used while the exosuit is down!"
 	else if(is_hand_hardpoint(equip.mounted_hardpoint))
 		var/obj/item/mech_part/arms/arm = get_arm_for_hand(equip.mounted_hardpoint)
 		if(!arm?.is_functional())
 			problem = "[capitalize(equip.mounted_hardpoint == HARDPOINT_LEFT_HAND ? MECH_SIDE_LEFT : MECH_SIDE_RIGHT)] arm is not responding!"
 	else if(equip.mounted_hardpoint == HARDPOINT_HEAD && !head?.is_functional())
 		problem = "Sensors are not responding!"
-	else if(equip.required_software && !(equip.required_software in get_software()))
+	if(!problem && equip.required_software && !(equip.required_software in get_software()))
 		problem = "Missing software: [equip.required_software]."
 	if(!problem)
 		return TRUE
@@ -278,7 +280,7 @@
  * Two-piece sprites normally straddle the hull. From the sides and back, both pieces of
  * a hand tool stay on the same side of the hull as its hand.
  */
-/obj/vehicle/sealed/mecha/modular/get_equipment_overlays(behind = FALSE, under_pilot = FALSE)
+/obj/vehicle/sealed/mecha/modular/get_equipment_overlays(behind = FALSE, under_pilot = FALSE, facing = dir)
 	. = list()
 	for(var/hardpoint in hardpoints)
 		var/obj/item/mecha_parts/mecha_equipment/equip = hardpoints[hardpoint]
@@ -286,7 +288,7 @@
 			continue
 		// Head equipment (the spotlight) sits on the exosuit behind the pilot, as on Bay, and so does
 		// back equipment (the winch) unless the exosuit faces away. Everything else goes over the pilot.
-		var/sits_under_pilot = hardpoint == HARDPOINT_HEAD || (hardpoint == HARDPOINT_BACK && dir != NORTH)
+		var/sits_under_pilot = hardpoint == HARDPOINT_HEAD || (hardpoint == HARDPOINT_BACK && facing != NORTH)
 		if(!behind && (sits_under_pilot != under_pilot))
 			continue
 		var/state = "[equip.mech_overlay_state]_[hardpoint]"
@@ -298,8 +300,8 @@
 				if(!modular_mech_overlay_exists(equip.mech_overlay_icon, state))
 					continue
 		// Keep both tools. Draw the far hand behind the chassis and the near hand over it.
-		if(is_hand_hardpoint(hardpoint) && (dir != SOUTH || equip.hides_behind_on_far_side))
-			if(behind != mech_hand_is_far_side(hardpoint, dir))
+		if(is_hand_hardpoint(hardpoint) && (facing != SOUTH || equip.hides_behind_on_far_side))
+			if(behind != mech_hand_is_far_side(hardpoint, facing))
 				continue
 			if(modular_mech_overlay_exists(equip.mech_overlay_icon, "[state]_over"))
 				. += get_modular_mech_equipment_image(state, equip.mech_overlay_icon, equip.takes_paint ? get_hardpoint_paint(hardpoint) : null)
@@ -314,17 +316,6 @@
 		// Equipment takes the paint of the part it's mounted on, but not the decal. Sprites without a
 		// mask of their own are painted on their bare-metal pixels (see get_modular_mech_auto_mask).
 		. += get_modular_mech_equipment_image(state, equip.mech_overlay_icon, equip.takes_paint ? get_hardpoint_paint(hardpoint) : null)
-	// Energy shield bubble. It's projected in front of the exosuit, so facing away from the viewer
-	// (north) it goes behind the exosuit instead of over it.
-	if(!under_pilot && behind == (dir == NORTH))
-		for(var/obj/item/mecha_parts/mecha_equipment/shield_generator/generator in flat_equipment)
-			if(generator.activated)
-				var/mutable_appearance/bubble = mutable_appearance('ntf_modular/icons/mecha/modular/shield.dmi', "shield")
-				bubble.pixel_x = 8
-				bubble.pixel_y = 4
-				bubble.appearance_flags = RESET_COLOR
-				. += bubble
-				break
 
 /// Paint colour of the part `hardpoint` belongs to, or null.
 /obj/vehicle/sealed/mecha/modular/proc/get_hardpoint_paint(hardpoint)

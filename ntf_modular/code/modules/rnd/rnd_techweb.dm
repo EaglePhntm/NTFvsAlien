@@ -1,10 +1,5 @@
-/*
- * A faction's research: points, researched nodes, known designs and experiment progress.
- *
- * The data lives here, not in any one server: servers make points and keep the web "online". If
- * every server loses power or is destroyed the faction keeps what it has learned, but can't
- * research anything, and its lathes can't print, until a server is running again.
- */
+// A faction's research. Kept here instead of on the servers so it isn't lost with them.
+
 /datum/rnd_techweb
 	var/faction
 	var/points = RND_STARTING_POINTS
@@ -16,17 +11,16 @@
 	var/list/experiment_progress = list()
 	/// Experiment id -> TRUE.
 	var/list/completed_experiments = list()
-	/// Types scanned so far ("[type]" -> TRUE), for discovery points.
+	/// "[type]" -> TRUE for types already scanned
 	var/list/scanned_types = list()
-	/// Types deconstructed so far ("[type]" -> TRUE): an item kind's points come once.
+	/// "[type]" -> TRUE for types already deconstructed
 	var/list/deconstructed_types = list()
 	/// Hidden tech id -> TRUE once revealed.
 	var/list/revealed = list()
-	/// Hidden tech id -> insight gathered toward revealing it.
+	/// Hidden tech id -> insight gathered
 	var/list/insight = list()
-	/// Servers that belong to this web.
 	var/list/obj/machinery/rnd/server/servers = list()
-	/// Recent events, newest first.
+	/// Newest first
 	var/list/research_log = list()
 	var/total_points_earned = 0
 
@@ -45,7 +39,7 @@
 			return TRUE
 	return FALSE
 
-/// Points per second all its servers make together.
+/// Total points per second
 /datum/rnd_techweb/proc/point_rate()
 	var/list/rates = list()
 	for(var/obj/machinery/rnd/server/server AS in servers)
@@ -62,8 +56,9 @@
 	points += amount
 	total_points_earned += amount
 
+/// Adds to the log shown in the UI
 /datum/rnd_techweb/proc/log_event(text)
-	research_log.Insert(1, "[worldtime2text()]: [text]")
+	research_log.Insert(1, "[worldtime2text()]: [rnd_plain_text(text)]")
 	if(length(research_log) > 30)
 		research_log.Cut(31)
 
@@ -80,7 +75,7 @@
 			return RND_NODE_LOCKED
 	return RND_NODE_AVAILABLE
 
-/// Everything stopping a node from being researched right now, as text. Empty if it can be.
+/// List of reasons a node can't be researched, empty if it can
 /datum/rnd_techweb/proc/research_blockers(id)
 	. = list()
 	var/datum/rnd_registry/registry = get_rnd_registry()
@@ -119,7 +114,7 @@
 		log_game("[key_name(user)] researched [node.name] for [faction] at [AREACOORD(user)].")
 	return TRUE
 
-/// Marks a node researched and learns its designs. Doesn't check or charge anything.
+/// Unlocks a node and its designs for free
 /datum/rnd_techweb/proc/unlock_node(datum/rnd_node/node)
 	if(node.hidden)
 		revealed[node.id] = TRUE
@@ -127,12 +122,10 @@
 	for(var/design_id in node.design_ids)
 		designs[design_id] = TRUE
 
-/**
- * Scans something for every unfinished experiment it counts toward, and gives discovery points the
- * first time a kind of thing is scanned. Returns a list of what happened, as text.
- */
+/// Scans something for experiments and discovery points. Returns the results as unencoded text.
 /datum/rnd_techweb/proc/scan_target(atom/target)
 	. = list()
+	var/target_name = rnd_plain_text(target.name)
 	var/datum/rnd_registry/registry = get_rnd_registry()
 	for(var/experiment_id in registry.experiments)
 		if(completed_experiments[experiment_id])
@@ -161,28 +154,25 @@
 		scanned_types[type_key] = TRUE
 		var/value = discovery_value(target)
 		add_points(value)
-		. += "New discovery: [target.name]. +[value] points."
+		. += "New discovery: [target_name]. +[value] points."
 	if(!length(.))
-		. += "Nothing new learned from [target.name]."
+		. += "Nothing new learned from [target_name]."
 
-/**
- * Takes an item apart for research: its points the first time its kind is deconstructed, and
- * insight toward this round's hidden techs if it's an artifact. Doesn't delete the item.
- * Returns what happened, as text.
- */
+/// Gives an item's points and insight, doesn't delete it. Returns the results as unencoded text.
 /datum/rnd_techweb/proc/deconstruct_item(obj/item/item)
 	. = list()
+	var/item_name = rnd_plain_text(item.name)
 	var/list/value = rnd_item_value(item)
 	if(!value)
-		. += "[item.name] has no research value."
+		. += "[item_name] has no research value."
 		return
 	var/type_key = "[item.type]"
 	if(!deconstructed_types[type_key])
 		deconstructed_types[type_key] = TRUE
 		add_points(value[1])
-		. += "New data from [item.name]: +[value[1]] points."
+		. += "New data from [item_name]: +[value[1]] points."
 	else
-		. += "Nothing new in [item.name]."
+		. += "Nothing new in [item_name]."
 	var/kind = value[2]
 	var/amount = value[3]
 	if(!kind || !amount)
@@ -199,12 +189,12 @@
 			. += "Insight into an unknown technology: [insight[id]] of [node.reveal_insight]."
 			continue
 		revealed[id] = TRUE
-		. += "Breakthrough! Revealed: [node.name]."
-		log_event("Breakthrough: [node.name] revealed.")
+		. += "Discovered [node.name]!"
+		log_event("[node.name] discovered.")
 	if(!fed)
-		. += "Its [GLOB.rnd_artifact_kinds[kind]] data leads nowhere this time."
+		. += "No unknown technology uses [GLOB.rnd_artifact_kinds[kind]] data."
 
-/// Points for scanning a kind of thing for the first time.
+/// Points for the first scan of a type
 /datum/rnd_techweb/proc/discovery_value(atom/target)
 	if(isxeno(target))
 		var/mob/living/carbon/xenomorph/xeno = target
@@ -213,14 +203,14 @@
 		return 50
 	return RND_DISCOVERY_POINTS
 
-/// Copies everything known onto a disk, replacing what was on it.
+/// Overwrites a disk with everything known
 /datum/rnd_techweb/proc/copy_to_disk(obj/item/disk/rnd_data/disk)
 	disk.stored_revealed = revealed.Copy()
 	disk.stored_nodes = researched.Copy()
 	disk.stored_designs = designs.Copy()
 	disk.source_faction = faction
 
-/// Learns everything on a disk this web doesn't know yet. Returns list(new nodes, new designs).
+/// Learns everything on a disk. Returns list(new nodes, new designs).
 /datum/rnd_techweb/proc/load_from_disk(obj/item/disk/rnd_data/disk)
 	var/datum/rnd_registry/registry = get_rnd_registry()
 	var/new_nodes = 0
@@ -248,7 +238,7 @@
 		log_event("Loaded [new_nodes] research node\s and [new_designs] design\s from a disk[disk.source_faction ? " made by [disk.source_faction]" : ""].")
 	return list(new_nodes, new_designs)
 
-/// The web's changing data for the UIs. Kept small: screens work out node states and blockers themselves.
+/// UI data, node states are worked out client side
 /datum/rnd_techweb/proc/get_ui_data()
 	var/datum/rnd_registry/registry = get_rnd_registry()
 	var/list/researched_ids = list()
@@ -281,7 +271,7 @@
 		if(registry.hidden_design_ids[id] && !extra_designs[id])
 			var/datum/rnd_design/design = registry.designs[id]
 			if(design)
-				extra_designs[id] = design.ui_entry() // Learned from a disk.
+				extra_designs[id] = design.ui_entry() // From a disk
 		known += id
 	var/list/progress = list()
 	for(var/id in experiment_progress)

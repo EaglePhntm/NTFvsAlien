@@ -262,6 +262,7 @@
 	clear_part_ref(part)
 	part.owner = null
 	part.side = null
+	part.update_item_icon()
 	part.forceMove(drop_to || drop_location())
 	refresh_parts()
 	return part
@@ -318,13 +319,15 @@
 	// Cockpit.
 	if(body)
 		enclosed = body.is_enclosed()
-		max_occupants = max(1, length(body.pilot_positions))
+		max_occupants = max(1, length(body.pilot_positions) + body.passenger_seats)
 	if(enclosed)
 		mecha_flags |= IS_ENCLOSED
 	else
 		mecha_flags &= ~IS_ENCLOSED
 
 	refresh_movement()
+	if(legs_locked && !can_lock_legs())
+		set_legs_locked(FALSE)
 
 	// Arms: the strongest working arm punches.
 	force = 0
@@ -340,6 +343,8 @@
 	update_hud()
 	hud_set_mecha_health()
 	hud_set_mecha_battery()
+	if(power != MECH_POWER_OFF && body && !is_wired())
+		power_down("Wiring failure! No power!")
 
 /// Recalculates speed from the legs and the weight of the mounted equipment.
 /// Mismatched legs go at the pace of the slower one; one working leg can only hop.
@@ -415,15 +420,39 @@
 /obj/vehicle/sealed/mecha/modular/proc/update_all_pilot_vision()
 	for(var/mob/living/occupant in occupants)
 		update_pilot_vision(occupant)
+	update_pilot_lights()
+
+// Lamps on a pilot's gear light up the exosuit's surroundings, unless they're shut in.
+/obj/vehicle/sealed/mecha/modular/shows_light_of(mob/inside)
+	return (inside in occupants) && (!hatch_closed || !body || body.transparent_cabin || !body.is_enclosed())
+
+/// Moves the lights of everyone inside, and of `leaving`, to the exosuit or back to their owners.
+/obj/vehicle/sealed/mecha/modular/proc/update_pilot_lights(mob/leaving)
+	var/list/lights = list()
+	for(var/light in affected_movable_lights)
+		lights |= light
+	for(var/mob/occupant as anything in LAZYCOPY(occupants) | leaving)
+		for(var/light in occupant?.affected_movable_lights)
+			lights |= light
+	for(var/datum/component/overlay_lighting/light as anything in lights)
+		light.check_holder()
+		light.make_luminosity_update()
+
+/obj/vehicle/sealed/mecha/modular/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(ismob(gone))
+		update_pilot_lights(gone)
 
 /obj/vehicle/sealed/mecha/modular/add_occupant(mob/M, control_flags)
 	. = ..()
 	if(.)
 		update_pilot_vision(M)
+	update_pilot_lights()
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	M.clear_fullscreen("modular_mech_blind", 0)
-	return ..()
+	. = ..()
+	update_pilot_lights(M)
 
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
 	if(!is_complete())
@@ -470,7 +499,7 @@
 	return TRUE
 
 /**
- * Puts a sub-part from a user's hand into the right mech part: cells into the chassis, software
+ * Puts a sub-part from a user's hand into the right mech part: cells and wiring into the chassis, software
  * into the sensors (or the chassis). Capacitors, scanning modules and manipulators are refused.
  * Returns TRUE if the item was a sub-part (handled, even if refused).
  */
@@ -481,6 +510,17 @@
 		to_chat(user, span_warning("[src] doesn't use [thing.name]s."))
 		return TRUE
 	if(istype(thing, /obj/item/cell))
+		target = body
+		// Main slot first, then an empty backup battery.
+		if(!body || body.cell)
+			for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
+				if(battery.cell)
+					continue
+				if(!parts_accessible())
+					break
+				battery.install_cell(thing, user)
+				return TRUE
+	else if(istype(thing, /obj/item/mech_wiring_harness))
 		target = body
 	else if(istype(thing, /obj/item/mech_software_module))
 		// Sensors first; the chassis takes one too (the only place on exosuits without sensors).
@@ -494,7 +534,8 @@
 		if(!parts_accessible())
 			to_chat(user, span_warning("Open [src]'s maintenance panel first."))
 			return TRUE
-		// Into whichever control module has a free slot: the sensors' first, then the chassis's.
+		// Into whichever control module has a free slot: the sensors' first, then the chassis's. One that
+		// already runs the software is passed over, so a second copy goes in the other as a backup.
 		var/list/modules = list()
 		if(head?.software)
 			modules += head.software
@@ -506,6 +547,11 @@
 		var/obj/item/mech_software_module/module = modules[1]
 		for(var/obj/item/mech_software_module/candidate as anything in modules)
 			if(length(candidate.get_boards()) < candidate.max_boards)
+				module = candidate
+				break
+		var/obj/item/mech_software_board/board = thing
+		for(var/obj/item/mech_software_module/candidate as anything in modules)
+			if(length(candidate.get_boards()) < candidate.max_boards && length(board.contains_software - candidate.installed_software))
 				module = candidate
 				break
 		module.install_board(thing, user)
@@ -531,6 +577,11 @@
 	// So a flat cell can be swapped without stripping the exosuit down to its chassis.
 	if(body?.cell)
 		.["[body.cell.name] (chassis)"] = body.cell
+	if(body?.harness)
+		.["[body.harness.name] (chassis)"] = body.harness
+	for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
+		if(battery.cell)
+			.["[battery.cell.name] (backup battery, [battery.mounted_hardpoint])"] = battery.cell
 
 /// The base mech's examine lines for its integrity. Modular exosuits describe their chassis's frame instead.
 GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "It's slightly damaged.", "It's badly damaged.", "It's heavily damaged.", "It's falling apart."))
@@ -600,6 +651,11 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	. = list("Chassis frame: [round(100 * obj_integrity / max_integrity)]%")
 	for(var/obj/item/mech_part/part as anything in get_parts())
 		. += part.get_diagnostics()
+	var/obj/item/on_back = hardpoints[HARDPOINT_BACK]
+	if(on_back)
+		. += "[capitalize(on_back.name)]: [on_back.get_component_status()]"
+	for(var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery in flat_equipment)
+		. += "Backup battery ([battery.mounted_hardpoint]): [battery.cell ? "[battery.cell.name] ([round(battery.cell.percent())]%)" : "no power cell"]"
 
 /obj/vehicle/sealed/mecha/modular/can_use_hands(mob/living/user)
 	// During a click, only the arm on the clicked button's side counts (see on_mouseclick()).
@@ -617,6 +673,8 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 			to_chat(occupants, span_warning("Error: propulsion unit is not responding!"))
 			TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
 		return FALSE
+	if(check_legs_locked(user))
+		return FALSE
 	var/atom/old_loc = loc
 	var/old_dir = dir
 	pivot_step = uses_pivot_turn()
@@ -624,9 +682,15 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 	// exosuits have neither: the exosuit fills them itself for the move only.
 	scanmod = src
 	capacitor = src
+	// The parent needs a cell to move, so use a backup if there's no main one.
+	if(!cell)
+		var/list/backups = get_power_cells()
+		if(length(backups))
+			cell = backups[1]
 	. = ..()
 	scanmod = null
 	capacitor = null
+	cell = body?.cell
 	// Turning on the spot uses the legs' turn delay instead of the step delay.
 	if(loc == old_loc && dir != old_dir)
 		COOLDOWN_START(src, cooldown_vehicle_move, turn_delay)

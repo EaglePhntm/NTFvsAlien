@@ -44,7 +44,7 @@ const LATHES: {
   },
 ];
 
-/** Asks the console for live data of one linked machine (null: none) while a screen shows it. */
+/** Requests live data for one linked machine while mounted. */
 const useViewMachine = (ref: string | null) => {
   const { act } = useBackend();
   useEffect(() => {
@@ -53,10 +53,6 @@ const useViewMachine = (ref: string | null) => {
   }, [ref]);
 };
 
-/**
- * The R&D console, laid out like CEV Eris's: a main menu with the destructive analyzer and the
- * research summary, then the research tree and each lathe on their own screens.
- */
 export const RndConsole = () => {
   const { data } = useBackend<Data>();
   const [screen, setScreen] = useState<Screen>('main');
@@ -81,7 +77,7 @@ export const RndConsole = () => {
           {(data.log || []).map((entry, index) => (
             <div key={index}>{entry}</div>
           ))}
-          {!data.log?.length && 'Nothing yet.'}
+          {!data.log?.length && 'No entries.'}
         </div>
       </>
     );
@@ -100,12 +96,12 @@ export const RndConsole = () => {
     <NanoWindow title="R&D Console" width={1000} height={700}>
       {!data.online && (
         <div className="notice">
-          No research server running: research and printing are paused.
+          No research server online. Research and printing are unavailable.
         </div>
       )}
       {!!data.is_rival && (
         <div className="notice">
-          Read-only: this is {data.faction}&apos;s network.
+          Read-only. This network belongs to {data.faction}.
         </div>
       )}
       {content}
@@ -190,7 +186,7 @@ const MainMenu = (props: { go: (screen: Screen, ref?: string) => void }) => {
             )}
             <div className="item">
               <span className="unimportant">
-                Data disks are copied and loaded at the R&amp;D servers.
+                Data disks are used at an R&amp;D server.
               </span>
             </div>
             <div className="item">
@@ -245,7 +241,6 @@ const MachineLinkRow = (props: { machine: LinkedMachine }) => {
   );
 };
 
-/** The right column: points, each field's progress, and the servers. */
 const ResearchSummary = () => {
   const { data } = useBackend<Data>();
   const nodes = mergeNodes(data.nodes, data.revealed || {});
@@ -414,8 +409,7 @@ const ExperimentsMenu = (props: { onBack: () => void }) => {
       <BackLink onClick={props.onBack} />
       <h2>Experiments</h2>
       <p>
-        Scan these with the destructive analyzer. Each different thing scanned
-        counts once.
+        Scan these in the destructive analyzer. Duplicates don&apos;t count.
       </p>
       <ExperimentList
         experiments={data.experiments}

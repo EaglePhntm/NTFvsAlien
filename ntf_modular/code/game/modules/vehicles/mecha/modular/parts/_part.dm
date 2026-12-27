@@ -147,6 +147,7 @@
 
 	if(damage_state == prev_state)
 		return
+	update_item_icon()
 	if(damage_state > prev_state)
 		if(damage_state == MECH_PART_DAMAGED_BAD)
 			playsound(src, 'sound/machines/warning-buzzer.ogg', 40, TRUE)

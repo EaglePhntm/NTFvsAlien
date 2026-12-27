@@ -37,6 +37,10 @@
 /obj/vehicle/sealed/mecha/proc/use_power(amount)
 	return (get_charge() && cell.use(amount))
 
+/// Charge needed to fill it.
+/obj/vehicle/sealed/mecha/proc/get_recharge_room()
+	return QDELETED(cell) ? 0 : max(cell.maxcharge - cell.charge, 0)
+
 /obj/vehicle/sealed/mecha/proc/give_power(amount)
 	if(!isnull(get_charge()))
 		cell.give(amount)

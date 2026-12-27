@@ -78,9 +78,23 @@
 	SIGNAL_HANDLER
 	return
 
+///Speeds up a xeno that walks onto these weeds, by its caste's weeds_speed_mod
+/obj/alien/weeds/proc/speed_up_xeno(mob/living/carbon/xenomorph/crosser)
+	if(crosser.throwing || crosser.buckled)
+		return
+	if(crosser.status_flags & INCORPOREAL) // Not touching the weeds, such as a flying dragon
+		return
+	if(HAS_TRAIT(crosser, TRAIT_TANK_DESANT))
+		return
+	if(CHECK_MULTIPLE_BITFIELDS(crosser.allow_pass_flags, HOVERING))
+		return
+	crosser.next_move_slowdown += crosser.xeno_caste?.weeds_speed_mod * xeno_speed_multiplier
+
 ///Slows down non xeno crossers
 /obj/alien/weeds/proc/slow_down_crosser(atom/movable/crosser, slow_amount = cross_slowdown)
 	SIGNAL_HANDLER
+	if(isxeno(crosser)) // Xenos get a speed bonus instead, see speed_up_xeno()
+		return
 	if(crosser.throwing || crosser.buckled)
 		return
 	if(crosser.pass_flags & PASS_LOW_STRUCTURE)
@@ -88,11 +102,6 @@
 	if(HAS_TRAIT(crosser, TRAIT_TANK_DESANT))
 		return
 	if(CHECK_MULTIPLE_BITFIELDS(crosser.allow_pass_flags, HOVERING))
-		return
-	//if(issamexenohive(crosser))
-	if(isxeno(crosser))
-		var/mob/living/carbon/xenomorph/xeno = crosser
-		xeno.next_move_slowdown += xeno?.xeno_caste?.weeds_speed_mod
 		return
 	if(issealedvehicle(crosser) || ismecha(crosser) || istype(crosser, /obj/vehicle/unmanned))
 		var/obj/vehicle/vehicle = crosser

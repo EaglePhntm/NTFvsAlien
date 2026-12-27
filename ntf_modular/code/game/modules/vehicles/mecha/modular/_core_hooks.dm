@@ -17,6 +17,8 @@
 	var/mech_overlay_state
 	/// Icon holding the overlay states.
 	var/mech_overlay_icon = 'ntf_modular/icons/mecha/modular/mech_weapon_overlays.dmi'
+	/// Can be used while a modular exosuit is toppled, in any direction.
+	var/usable_while_down = FALSE
 	/// Hardpoint this is mounted on, when on a modular exosuit.
 	var/mounted_hardpoint
 
@@ -65,10 +67,11 @@
 		reset_fire()
 	UnregisterSignal(source, list(COMSIG_MOB_MOUSEDRAG, COMSIG_MOB_MOUSEUP))
 
-// Shoulder weapons keep to their set aim: dragging the mouse doesn't steer them.
+// The exosuit steers weapons itself while their trigger is held (see modular_trigger.dm). Shoulder
+// weapons keep to their set aim: dragging the mouse doesn't steer them.
 /obj/item/mecha_parts/mecha_equipment/weapon/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
-	if(istype(mech) && mech.uses_fixed_aim(src))
+	if(istype(mech) && (mech.uses_fixed_aim(src) || LAZYACCESS(mech.held_triggers, src)))
 		return
 	return ..()
 
@@ -80,6 +83,8 @@
  */
 /obj/item/mecha_parts/mecha_equipment/weapon/fire()
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	if(istype(mech) && fire_mode != GUN_FIREMODE_SEMIAUTO && !mech.uses_fixed_aim(src))
+		follow_cursor()
 	if(!istype(mech) || !current_target || !mech.uses_fixed_aim(src))
 		return ..()
 	var/turf/aim = mech.get_aim_target(mounted_hardpoint)
@@ -161,6 +166,9 @@
 // Wind-ups on shoulder weapons don't break off for being outside the normal firing cone either.
 /obj/item/mecha_parts/mecha_equipment/weapon/do_after_checks(atom/target)
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	// Letting go of the trigger stops an automatic weapon winding up.
+	if(istype(mech) && is_automatic() && !LAZYACCESS(mech.held_triggers, src))
+		return FALSE
 	if(istype(mech) && mech.uses_fixed_aim(src))
 		return TRUE
 	return ..()
@@ -172,13 +180,47 @@
 /mob/living/carbon/human/update_sight()
 	. = ..()
 	var/obj/vehicle/sealed/mecha/modular/mech = loc
-	if(!client || stat == DEAD || !istype(mech) || !mech.sensors_working())
+	if(!client || !istype(mech) || !mech.sees_through_sensors(src))
+		clear_fullscreen("modular_mech_lens", 0.3 SECONDS)
+		clear_fullscreen("modular_mech_static", 0.3 SECONDS)
+		set_light_tint(null)
 		return
-	set_sight(sight | (mech.head.vision_flags & (SEE_MOBS|SEE_TURFS|SEE_OBJS)))
-	if(mech.head.vision_flags & SEE_MOBS)
-		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_MEDIUM)
-		see_in_dark = max(see_in_dark, 8)
-	sync_lighting_plane_cutoff()
+	mech.head.apply_vision(src)
+
+/// Turns all the light this mob sees the colour of `tint`, as list(red, green, blue) out of 1. Null puts it back.
+/mob/living/proc/set_light_tint(list/tint)
+	for(var/atom/movable/screen/plane_master/rendering_plate/lighting/light as anything in hud_used?.get_true_plane_masters(RENDER_PLANE_LIGHTING))
+		light.remove_filter("mech_light_tint")
+		if(!tint)
+			continue
+		var/list/matrix = list()
+		for(var/weight in list(0.3, 0.59, 0.11)) // How bright red, green and blue look.
+			matrix += list(tint[1] * weight, tint[2] * weight, tint[3] * weight, 0)
+		matrix += list(0,0,0,1, 0,0,0,0)
+		// Before the night vision filters (3 and 4), so dark areas keep their colour.
+		light.add_filter("mech_light_tint", 2, color_matrix_filter(matrix))
+
+/// Adds the sensors' vision to `pilot`'s own.
+/obj/item/mech_part/sensors/proc/apply_vision(mob/living/pilot)
+	pilot.set_sight(pilot.sight | vision_flags)
+	// Darkens the edges to a fifth of the night vision colour.
+	var/atom/movable/screen/fullscreen/lens = pilot.overlay_fullscreen("modular_mech_lens", /atom/movable/screen/fullscreen/damage/brute/nvg/mech_lens, 4)
+	lens.color = list(0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, night_vision[1] / 500, night_vision[2] / 500, night_vision[3] / 500, 0)
+	if(has_static)
+		pilot.overlay_fullscreen("modular_mech_static", /atom/movable/screen/fullscreen/flash/noise/mech_static)
+	else
+		pilot.clear_fullscreen("modular_mech_static", 0)
+	pilot.set_light_tint(light_tint)
+	pilot.lighting_color_cutoffs = blend_cutoff_colors(pilot.lighting_color_cutoffs, night_vision)
+	pilot.sync_lighting_plane_cutoff()
+
+/// Dark rim around the view while sensor night vision is on.
+/atom/movable/screen/fullscreen/damage/brute/nvg/mech_lens
+	alpha = 190
+
+/// Static for basic sensors. Goggles start at 20.
+/atom/movable/screen/fullscreen/flash/noise/mech_static
+	alpha = 12
 
 /*
  * Helpers.
@@ -219,10 +261,14 @@
 
 /// The base mech's click handling, with the modular hooks. `modifiers` is a list.
 /obj/vehicle/sealed/mecha/modular/proc/modular_mouseclick(mob/user, atom/target, turf/location, control, list/modifiers)
-	if(isnull(location) && target?.plane == CLICKCATCHER_PLANE) //Checks if the intended target is in deep darkness and adjusts target based on params.
-		target = params2turf(modifiers["screen-loc"], get_turf(user), user.client)
+	// Ground hidden by smoke, darkness or walls. NTF goes by the click catcher's plane here, but that's
+	// different on maps with more than one level.
+	if(istype(target, /atom/movable/screen/click_catcher))
+		target = get_mech_cursor_target(target, location, user, modifiers)
 		modifiers["icon-x"] = num2text(ABS_PIXEL_TO_REL(text2num(modifiers["icon-x"])))
 		modifiers["icon-y"] = num2text(ABS_PIXEL_TO_REL(text2num(modifiers["icon-y"])))
+	else if(target && !isturf(target.loc) && !isturf(target) && isturf(location))
+		target = location // Drawn there, but not on a tile itself.
 	if(!target)
 		return
 	if(LAZYACCESS(modifiers, SHIFT_CLICK)) //Allows things to be examined.
@@ -252,7 +298,10 @@
 		return
 	var/dir_to_target = get_dir(src, target)
 	if(!(mecha_flags & OMNIDIRECTIONAL_ATTACKS) && dir_to_target && !(dir_to_target & dir))//wrong direction
-		return
+		var/obj/item/mecha_parts/mecha_equipment/aimed = get_click_equipment(user, modifiers)
+		// An automatic weapon can be held ready while the exosuit turns to face the target.
+		if(!(flipped && aimed?.usable_while_down) && !can_hold_fire_for(aimed, target))
+			return
 	var/mob/living/livinguser = user
 	if(!is_equipment_controller(user))
 		balloon_alert(user, "wrong seat for equipment!")

@@ -1,28 +1,18 @@
-/*
- * The R&D registry: every design, tech node and experiment, built once from their subtypes.
- *
- * Nobody arranges the tech tree by hand. Each node lists the nodes it needs (`prereq_ids`), and the
- * registry works out the layout from that:
- * - A node's column (`depth`) is one more than the deepest node it needs, so a node always sits to
- *   the right of everything it needs. Nodes that need nothing are in column 0.
- * - Inside a column, nodes are ordered by the average row of the nodes they need (so they sit near
- *   their parents), then by tech group, then by name.
- * Missing prerequisites, designs or experiments, and prerequisite loops, are reported in `problems`
- * (and as runtime errors) instead of breaking the tree.
- */
+// Holds every design, tech node and experiment, and lays out the tech tree.
+// Columns are ordered by prerequisite depth. Rows follow the average row of the prerequisites, then group and name.
 
 GLOBAL_DATUM(rnd_registry, /datum/rnd_registry)
 /// Techwebs by faction name.
 GLOBAL_LIST_EMPTY(rnd_techwebs)
 
-/// The registry, built the first time anything asks for it.
+/// Returns the registry, building it if needed
 /proc/get_rnd_registry()
 	RETURN_TYPE(/datum/rnd_registry)
 	if(!GLOB.rnd_registry)
 		GLOB.rnd_registry = new /datum/rnd_registry
 	return GLOB.rnd_registry
 
-/// A faction's techweb, made the first time it's needed. Null for no faction.
+/// Returns a faction's techweb, creating it if needed
 /proc/get_rnd_techweb(faction)
 	RETURN_TYPE(/datum/rnd_techweb)
 	if(!faction)
@@ -33,7 +23,7 @@ GLOBAL_LIST_EMPTY(rnd_techwebs)
 		GLOB.rnd_techwebs[faction] = web
 	return web
 
-/// Colours of the tech groups in the UI. A group not listed here gets grey.
+/// Tech group UI colours, defaults to grey
 GLOBAL_LIST_INIT(rnd_group_colors, list(
 	"Basics" = "#8a9199",
 	"Engineering" = "#d89b2b",
@@ -57,13 +47,13 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 	var/list/node_order = list()
 	/// Number of nodes in each column (index 1 is column 0).
 	var/list/column_sizes = list()
-	/// Everything wrong with the definitions, as text. Empty when all is well.
+	/// Errors found while loading
 	var/list/problems = list()
 	/// Public id -> real id, for the hidden techs' "unknown_N" ids.
 	var/list/real_ids = list()
-	/// Design ids only hidden techs unlock. Kept off players' screens until revealed.
+	/// Design ids only unlocked by hidden techs, not sent to the UI until revealed
 	var/list/hidden_design_ids = list()
-	/// The UI's static data, built once.
+	/// Cached static UI data
 	var/list/ui_static_cache
 
 /datum/rnd_registry/New()
@@ -124,13 +114,12 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 		var/datum/rnd_node/node = hidden_pool[id]
 		for(var/design_id in node.design_ids)
 			hidden_design_ids[design_id] = TRUE
-	// This round's hidden techs, and what reveals them.
 	var/list/hidden_ids = shuffle(hidden_pool.Copy())
 	for(var/i in 1 to min(RND_HIDDEN_PER_ROUND, length(hidden_ids)))
 		var/datum/rnd_node/node = hidden_pool[hidden_ids[i]]
 		roll_hidden_node(node)
 		nodes[node.id] = node
-	// A design a normal tech also unlocks isn't secret.
+	// Not secret if a normal tech unlocks it too
 	for(var/id in nodes)
 		var/datum/rnd_node/node = nodes[id]
 		if(node.hidden)
@@ -153,7 +142,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 		node.insight_sources += pick_n_take(sources)
 	node.reveal_insight = rand(node.reveal_min, node.reveal_max)
 
-/// Hidden techs get "unknown_N" ids on players' screens, so even their ids don't give them away.
+/// Gives hidden techs "unknown_N" ids for the UI so they can't be read from it
 /datum/rnd_registry/proc/assign_public_ids()
 	var/count = 0
 	for(var/id in node_order)
@@ -164,7 +153,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 		else
 			node.public_id = id
 
-/// The real id for an id from a player's screen, or null.
+/// Converts a UI id to the real id
 /datum/rnd_registry/proc/real_id(public_id)
 	if(!istext(public_id))
 		return null
@@ -172,10 +161,10 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 		return real_ids[public_id]
 	var/datum/rnd_node/node = nodes[public_id]
 	if(!node || node.hidden)
-		return null // Hidden techs are only known by their public ids.
+		return null
 	return public_id
 
-/// A node's full entry for players' screens.
+/// UI data for a node
 /datum/rnd_registry/proc/node_ui_entry(datum/rnd_node/node)
 	var/list/prereqs = list()
 	for(var/prereq_id in node.prereq_ids)
@@ -201,7 +190,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 		"icon" = node.ui_icon,
 	)
 
-/// What players see of a hidden tech before it's revealed: its place in the tree, nothing else.
+/// UI data for an unrevealed hidden tech
 /datum/rnd_registry/proc/node_ui_placeholder(datum/rnd_node/node)
 	var/list/entry = node_ui_entry(node)
 	entry["name"] = "Unknown"
@@ -213,7 +202,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 	entry["experiments"] = list()
 	return entry
 
-/// Drops references to things that don't exist and fills in each node's list of the nodes it unlocks.
+/// Removes invalid references and fills in what each node unlocks
 /datum/rnd_registry/proc/check_nodes()
 	for(var/id in nodes)
 		var/datum/rnd_node/node = nodes[id]
@@ -241,7 +230,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 				problems += "Tech node \"[id]\" needs the hidden tech \"[prereq_id]\"; only hidden techs may."
 			prereq.unlock_ids |= id
 
-/// TRUE if a design id belongs to an optional design that was left out because its item doesn't exist here.
+/// TRUE if the id belongs to an optional design that was skipped
 /datum/rnd_registry/proc/is_optional_design(design_id)
 	for(var/path in subtypesof(/datum/rnd_design))
 		var/datum/rnd_design/design = path
@@ -256,10 +245,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 			return initial(experiment.optional)
 	return FALSE
 
-/**
- * Sets `depth` and `row` on every node in `node_map` (id -> node) and fills `node_order` and
- * `column_sizes`. Works on any set of nodes, so the unit tests can lay out a made-up tree.
- */
+/// Sets each node's `depth` and `row`, and fills `node_order` and `column_sizes`
 /datum/rnd_registry/proc/layout_nodes(list/node_map)
 	var/list/depths = list()
 	for(var/id in node_map)
@@ -297,7 +283,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 			node_order += node.id
 		column_sizes += length(column)
 
-/// Depth of a node: 0 with no prerequisites, else one more than its deepest prerequisite.
+/// One more than the deepest prerequisite, or 0
 /datum/rnd_registry/proc/find_depth(id, list/node_map, list/depths, list/visiting)
 	if(!isnull(depths[id]))
 		return depths[id]
@@ -315,7 +301,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 	depths[id] = deepest + 1
 	return deepest + 1
 
-/// Insertion sort: by weight, then group, then name. Columns are small.
+/// Insertion sort by weight, group, then name
 /datum/rnd_registry/proc/sort_column(list/column)
 	for(var/i in 2 to length(column))
 		var/datum/rnd_node/current = column[i]
@@ -332,7 +318,7 @@ GLOBAL_LIST_INIT(rnd_group_colors, list(
 		return sorttext(first.group, second.group) < 0
 	return sorttext(first.name, second.name) < 0
 
-/// Data every R&D UI shares: the tree (hidden techs as placeholders), the designs and the experiments.
+/// Static data shared by the R&D UIs
 /datum/rnd_registry/proc/ui_static()
 	if(ui_static_cache)
 		return ui_static_cache

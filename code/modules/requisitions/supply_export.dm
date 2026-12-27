@@ -25,9 +25,12 @@
 	GLOB.round_statistics.points_from_xenos += points[1]
 
 /obj/structure/closet/supply_export(faction_selling, mob/user)
-	. = ..()
+	//NTF edit: a crate is worth nothing itself, so ..() returns FALSE. Adding a list to that crashed after the first item, and the rest sold for nothing
+	. = ..() || list()
 	for(var/atom/movable/AM in contents)
-		. += AM.supply_export(faction_selling)
+		var/list/reports = AM.supply_export(faction_selling)
+		if(islist(reports))
+			. += reports
 		qdel(AM)
 
 /obj/item/stack/req_jelly/supply_export(faction_selling, mob/user)

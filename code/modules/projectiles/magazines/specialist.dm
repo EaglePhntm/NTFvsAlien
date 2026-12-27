@@ -228,13 +228,15 @@
 	name = "\improper 68mm high-explosive shell"
 	desc = "A rocket used to reload a one use rocket once returned to an armory."
 	caliber = CALIBER_68MM
-	icon_state = "rocket"
+	icon_state = "rocket_he"
 	w_class = WEIGHT_CLASS_BULKY
 	max_rounds = 1
 	default_ammo = /datum/ammo/rocket/oneuse
 	reload_delay = 30
 
 /obj/item/ammo_magazine/rocket/oneuse/anti_tank
+	name = "\improper 68mm anti-tank shell"
+	icon_state = "rocket_ap"
 	default_ammo = /datum/ammo/rocket/recoilless/heat/mech
 
 //RPO Thermobaric
@@ -243,7 +245,7 @@
 	name = "\improper 93mm thermobaric Rocket"
 	desc = "A rocket used to reload a one use rocket once returned to an armory."
 	caliber = CALIBER_93MM
-	icon_state = "rocket"
+	icon_state = "rpg_thermobaric"
 	w_class = WEIGHT_CLASS_BULKY
 	max_rounds = 1
 	default_ammo = /datum/ammo/rocket/oneuse/thermobaric

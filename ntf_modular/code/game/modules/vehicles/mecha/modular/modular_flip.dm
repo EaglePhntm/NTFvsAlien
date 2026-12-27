@@ -11,11 +11,11 @@
  *
  * A toppled exosuit can't move or turn, and can only use its weapons. It can't get itself up:
  * someone outside has to lever it upright with a crowbar, or another exosuit pulls it up with a
- * clamp (much faster).
+ * clamp (much faster). It can also winch itself upright (see equipment/towing.dm).
  *
  * Pilots: a locked cockpit keeps them in. Otherwise they might be fine, might fall out, or might
  * fall out and have the exosuit land on them. Getting out of an exosuit lying on its cockpit side
- * is a long struggle.
+ * takes repeated attempts that can fail. In water the cockpit also floods (see modular_flooding.dm).
  */
 
 /obj/vehicle/sealed/mecha/modular
@@ -26,6 +26,10 @@
 	/// The way the exosuit faced when it went over, given back when it's set upright. While it's
 	/// down it may be turned to show a sprite that lies flat convincingly (see update_flip_transform()).
 	var/facing_before_flip
+	/// Percent chance each attempt to squeeze out of a pinned cockpit works.
+	var/pinned_escape_chance = MECH_PINNED_ESCAPE_CHANCE
+	/// Mobs climbing out while toppled. Set to FALSE when they give up.
+	var/list/escaping
 
 /// Percent chance the exosuit stays upright when something tries to topple it.
 /obj/vehicle/sealed/mecha/modular/proc/get_stability()
@@ -95,6 +99,8 @@
 /obj/vehicle/sealed/mecha/modular/proc/fall_over(side, cause = "topples")
 	if(flipped)
 		return FALSE
+	set_legs_locked(FALSE)
+	get_binoculars_in_use()?.stop_zoom()
 	flipped = side
 	flip_dir = mech_flip_side_to_dir(side, dir)
 	facing_before_flip = dir
@@ -141,8 +147,8 @@
  */
 /obj/vehicle/sealed/mecha/modular/proc/update_flip_transform()
 	var/matrix/lying = matrix()
+	var/turn_by = 0
 	if(flipped)
-		var/turn_by = 0
 		switch(flip_dir)
 			if(EAST)
 				turn_by = 90
@@ -160,7 +166,10 @@
 					turn_by = flipped == MECH_FLIP_LEFT ? 90 : -90
 		lying.Turn(turn_by)
 		lying.Translate(0, -8)
-	animate(src, transform = lying, time = flipped ? 0.3 SECONDS : 0.6 SECONDS, easing = flipped ? (BOUNCE_EASING | EASE_OUT) : SINE_EASING)
+	var/turn_time = flipped ? 0.3 SECONDS : 0.6 SECONDS
+	animate(src, transform = lying, time = turn_time, easing = flipped ? (BOUNCE_EASING | EASE_OUT) : SINE_EASING)
+	lying_turn = turn_by
+	update_submerge_mask(turn_time)
 
 /**
  * What happens to a pilot when the exosuit topples. With a locked cockpit, nothing much.
@@ -224,6 +233,12 @@
 	if(loc != old_loc && isturf(loc))
 		check_step_topple(loc)
 
+// Moving cancels climbing out. Passengers never reach vehicle_move(), so it's checked here.
+/obj/vehicle/sealed/mecha/modular/relaymove(mob/living/user, direction)
+	if(flipped && (user in escaping))
+		escaping[user] = FALSE
+	return ..()
+
 /obj/vehicle/sealed/mecha/modular/can_use_hands(mob/living/user)
 	if(flipped)
 		if(user && !TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_MESSAGE))
@@ -242,6 +257,18 @@
 		return FALSE
 	return ..()
 
+// Loading someone else in needs an open hatch that isn't pinned.
+/obj/vehicle/sealed/mecha/modular/MouseDrop_T(mob/living/passenger, mob/user)
+	if(ishuman(passenger) && passenger != user && (hatch_closed || cockpit_is_pinned()))
+		to_chat(user, span_warning("[src]'s [body?.hatch_descriptor || "hatch"] is [hatch_closed ? "closed" : "pinned against the ground"]."))
+		return
+	return ..()
+
+/obj/vehicle/sealed/mecha/modular/moved_inside(mob/living/newoccupant, is_passenger = FALSE)
+	if(is_passenger && (hatch_closed || cockpit_is_pinned()))
+		return FALSE
+	return ..()
+
 /obj/vehicle/sealed/mecha/modular/enter_checks(mob/entering_mob, loc_override = FALSE)
 	return !cockpit_is_pinned() && ..()
 
@@ -251,20 +278,50 @@
 	if(hatch_locked)
 		to_chat(user, span_warning("The [body?.hatch_descriptor || "hatch"] is locked. Unlock it first."))
 		return FALSE
-	if(is_currently_ejecting)
+	if(user in escaping)
 		return FALSE
-	var/pinned = cockpit_is_pinned()
-	if(pinned)
-		to_chat(user, span_warning("The [body.hatch_descriptor] is pinned against the ground! You start forcing it open and squeezing through the gap..."))
+	LAZYSET(escaping, user, TRUE)
+	// Passengers climbing out don't stop the pilot from using the exosuit.
+	var/was_pilot = is_driver(user)
+	if(was_pilot)
+		is_currently_ejecting = TRUE
+	var/got_out
+	if(cockpit_is_pinned())
+		got_out = struggle_out(user)
 	else
 		to_chat(user, span_notice("You start clambering out of the toppled exosuit..."))
-	is_currently_ejecting = TRUE
-	if(do_after(user, pinned ? 25 SECONDS : 4 SECONDS, NONE, src, BUSY_ICON_GENERIC))
+		got_out = do_after(user, 4 SECONDS, NONE, src, BUSY_ICON_GENERIC)
+	LAZYREMOVE(escaping, user)
+	if(was_pilot)
+		is_currently_ejecting = FALSE
+	if(got_out)
 		to_chat(user, span_notice("You crawl out of [src]."))
 		mob_exit(user, TRUE)
-	else
+	else if(flipped)
 		to_chat(user, span_notice("You stop trying to get out."))
-	is_currently_ejecting = FALSE
+	else
+		to_chat(user, span_notice("[src] is upright again. You can get out normally now."))
+
+/**
+ * Repeatedly tries to get out of a pinned cockpit until it works, the user moves or something stops them.
+ * Returns TRUE if they got out.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/struggle_out(mob/living/user)
+	to_chat(user, span_warning("The [body.hatch_descriptor] is pinned against the ground! You start trying to force it open and squeeze through the gap. Move to give up."))
+	while(do_after(user, MECH_PINNED_ESCAPE_TIME, NONE, src, BUSY_ICON_GENERIC, extra_checks = CALLBACK(src, PROC_REF(can_struggle_out), user)))
+		if(prob(pinned_escape_chance))
+			return TRUE
+		to_chat(user, span_warning(pick(
+			"The [body.hatch_descriptor] opens a little, then slams shut. You keep trying...",
+			"You get an arm through the gap, but nothing else fits. You keep trying...",
+			"The [body.hatch_descriptor] won't budge under the weight of the exosuit. You keep trying...",
+		)))
+		playsound(src, 'sound/effects/metal_creaking.ogg', 30, TRUE)
+	return FALSE
+
+/// TRUE while the user can keep trying.
+/obj/vehicle/sealed/mecha/modular/proc/can_struggle_out(mob/living/user)
+	return LAZYACCESS(escaping, user) && !hatch_locked && cockpit_is_pinned()
 
 /obj/vehicle/sealed/mecha/modular/examine(mob/user)
 	. = ..()

@@ -124,6 +124,10 @@
 		buckled_mob.setDir(dir)
 
 /obj/vehicle/ridden/powerloader/deconstruct(disassembled)
+	//NTF edit: cargo is kept inside the loader, so it was deleted along with it. Put it down first
+	for(var/atom/movable/cargo in contents)
+		if(!istype(cargo, /obj/item/powerloader_clamp))
+			cargo.forceMove(loc)
 	new /obj/structure/powerloader_wreckage(loc)
 	playsound(loc, 'sound/effects/metal_crash.ogg', 75)
 	return ..()

@@ -204,7 +204,7 @@
 		log_message("Deactivated.", LOG_MECHA)
 		return PROCESS_KILL
 	var/use_fuel = fuelrate_idle
-	if(cur_charge < chassis.cell.maxcharge)
+	if(chassis.get_recharge_room() > 0)
 		use_fuel = fuelrate_active
 		chassis.give_power(rechargerate * delta_time)
 	fuel.amount -= min(delta_time * use_fuel / MINERAL_MATERIAL_AMOUNT, fuel.amount)

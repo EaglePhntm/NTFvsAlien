@@ -83,7 +83,7 @@
 	desc = "A heavy-duty industrial manipulator that lets you poke untold dangers from the relative safety of your cockpit. Fits either side of an exosuit."
 	action_delay = 15
 	melee_damage = 20
-	max_damage = 50
+	max_damage = 75
 	power_use = POWER_USAGE_MED
 	single_state = "loader_arms"
 
@@ -95,7 +95,7 @@
 	icon_state = "light_arms"
 	action_delay = 10
 	melee_damage = 30 // make it do less structural
-	max_damage = 25
+	max_damage = 50
 	power_use = POWER_USAGE_LOW
 	single_state = "light_arms"
 
@@ -107,7 +107,7 @@
 	icon_state = "heavy_arms"
 	action_delay = 20
 	melee_damage = 30
-	max_damage = 75
+	max_damage = 150
 	power_use = POWER_USAGE_MED
 	single_state = "heavy_arms"
 
@@ -119,6 +119,6 @@
 	icon_state = "combat_arms"
 	action_delay = 10
 	melee_damage = 20
-	max_damage = 50
+	max_damage = 100
 	power_use = POWER_USAGE_MED
 	single_state = "combat_arm"

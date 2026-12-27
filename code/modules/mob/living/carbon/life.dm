@@ -110,9 +110,6 @@
 
 	else if(stat == UNCONSCIOUS)
 		set_stat(CONSCIOUS)
-		if(in_healthcrit_since)
-			log_message("left healthcrit (lasted [DisplayTimeText(world.time - in_healthcrit_since)])", LOG_ATTACK, color="orange")
-			in_healthcrit_since = NONE
 
 ///called just after this mob goes unconscious due to taking too much dmg
 /mob/living/carbon/proc/on_crit()

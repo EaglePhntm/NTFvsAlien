@@ -1,7 +1,7 @@
 /**
  * Exosuit legs. Set speed, turning and footstep sounds.
  * Ordinary legs come one at a time and go on whichever side they're fitted to, so an exosuit has
- * a left and a right leg (they needn't match). Quadlegs and tracks are one stiff two-in-one unit
+ * a left and a right leg (they needn't match). Quadlegs, tracks and wheels are one stiff two-in-one unit
  * that fills both sides. One working leg can only hop (slow and unsteady); with none the exosuit
  * sits where it is. Legs are optional.
  */
@@ -30,6 +30,8 @@
 	var/tow_traction = 1
 	/// Braced wide enough that being dragged by a towline doesn't knock the exosuit over.
 	var/tow_braced = FALSE
+	/// Can be locked in place from the settings menu.
+	var/can_lock = FALSE
 	/// Heavy equipment doesn't slow these legs down (tracks).
 	var/ignores_load = FALSE
 	/// Supports stepping in the new direction on the same step it turns.
@@ -76,9 +78,9 @@
 	part_armor = list(MELEE = 50, BULLET = 15, LASER = 15, ENERGY = 10, BOMB = 10)
 	name = "exosuit leg"
 	exosuit_desc_string = "a reinforced hydraulic leg"
-	desc = "Wide-set and stable, but not particularly fast. Fits either side of an exosuit."
+	desc = "Wide and stable, but not particularly fast. Fits either side of an exosuit."
 	power_use = POWER_USAGE_MED
-	max_damage = 75
+	max_damage = 80
 	move_delay = 4.5
 	turn_delay = 4.5
 	power_use = POWER_USAGE_LOW
@@ -95,7 +97,7 @@
 	icon_state = "light_legs"
 	move_delay = 1.5
 	turn_delay = 3
-	max_damage = 25
+	max_damage = 50
 	power_use = POWER_USAGE_TINY
 	max_fall_damage = 0
 	turn_sound = 'sound/mecha/mechmove01.ogg'
@@ -110,9 +112,9 @@
 	exosuit_desc_string = "a heavy hydraulic leg"
 	desc = "An oversized actuator struggles to move this armoured leg. Fits either side of an exosuit."
 	icon_state = "heavy_legs"
-	move_delay = 7.5
-	turn_delay = 6
-	max_damage = 100
+	move_delay = 5
+	turn_delay = 4
+	max_damage = 175
 	power_use = POWER_USAGE_MED
 	stability = 60
 	footprint = 2
@@ -123,9 +125,9 @@
 	exosuit_desc_string = "a sleek hydraulic leg"
 	desc = "A fast, sure-footed leg for front-line exosuits. Fits either side of an exosuit."
 	icon_state = "combat_legs"
-	move_delay = 4.5
+	move_delay = 4
 	turn_delay = 3
-	max_damage = 75
+	max_damage = 125
 	power_use = POWER_USAGE_MED
 	turn_sound = 'sound/mecha/mechmove03.ogg'
 	stability = 40
@@ -144,7 +146,7 @@
 	desc = "Four hydraulic legs on one rigid frame. More leg per leg than anything else on the market. Takes up both sides of an exosuit."
 	icon_state = "spiderlegs"
 	paired = TRUE
-	max_damage = 100
+	max_damage = 125
 	move_delay = 4.5
 	turn_delay = 1.5
 	power_use = POWER_USAGE_LOW
@@ -157,18 +159,19 @@
 	footprint = 3
 	tow_traction = 1.5
 	tow_braced = TRUE
+	can_lock = TRUE
 
 /obj/item/mech_part/legs/tracks
 	part_armor = list(MELEE = 90, BULLET = 70, LASER = 60, ENERGY = 15, BOMB = 50)
 	name = "tracks"
 	gender = PLURAL
 	exosuit_desc_string = "armored tracks"
-	desc = "A classic brought back. These armoured tracks shrug off most damage and keep top speed under any load. Watch out for corners. Takes up both sides of an exosuit."
+	desc = "A classic brought back. These armoured tracks shrug off most damage and keep top speed under any load. Watch out for corners."
 	icon_state = "tracks"
 	paired = TRUE
-	max_damage = 200
+	max_damage = 225
 	move_delay = 1.5
-	turn_delay = 7.5
+	turn_delay = 6
 	power_use = POWER_USAGE_MED
 	step_sound = 'sound/mecha/engine.ogg'
 	turn_sound = 'sound/mecha/mechmove04.ogg'
@@ -177,4 +180,32 @@
 	trips_when_damaged = FALSE
 	tow_traction = 2
 	tow_braced = TRUE
+	can_lock = TRUE
+	ignores_load = TRUE
+
+/obj/item/mech_part/legs/wheels
+	part_armor = list(MELEE = 60, BULLET = 40, LASER = 35, ENERGY = 10, BOMB = 30)
+	name = "wheels"
+	gender = PLURAL
+	exosuit_desc_string = "a wheeled truck base"
+	desc = "Four ruggedized wheels, mounted to a rigid frame. Has good responsiveness and efficiency, but is lightly protected."
+	icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
+	icon_state = "wheels"
+	on_mech_icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
+	pixel_x = -8
+	pixel_y = 0
+	paired = TRUE
+	max_damage = 120
+	move_delay = 1
+	turn_delay = 3
+	power_use = POWER_USAGE_LOW
+	step_sound = 'sound/mecha/engine.ogg'
+	turn_sound = 'sound/mecha/mechmove04.ogg'
+	stability = 80
+	footprint = 3
+	trips_when_damaged = FALSE
+	pivot_turn = TRUE
+	tow_traction = 1.2
+	tow_braced = TRUE
+	can_lock = TRUE
 	ignores_load = TRUE

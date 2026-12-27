@@ -16,11 +16,11 @@ type Data = RndStaticData & RndWebData;
 
 const ALL = 'All';
 
-/** The tab a tech sits in. Hidden techs sit with their first prerequisite, revealed or not. */
+/** Hidden techs use the tab of their first prerequisite. */
 export const tabOf = (node: TechNode, byId: Record<string, TechNode>) =>
   node.hidden ? byId[node.prereqs[0]]?.group || 'Unknown' : node.group;
 
-/** Positions in percent of the map, Eris-style (x from the left, y from the bottom). */
+/** Positions in percent, from the bottom left. */
 const layout = (nodes: TechNode[]) => {
   const depths = Array.from(new Set(nodes.map((node) => node.depth))).sort(
     (a, b) => a - b,
@@ -169,7 +169,7 @@ export const TechTreeScreen = (props: { onBack: () => void }) => {
               {selected ? (
                 <TechDetails node={selected} nameOf={nameOf} />
               ) : tab === ALL ? (
-                'Every field of research. Pick a tab to see one field, or a technology for its details.'
+                'Select a technology for details.'
               ) : (
                 `Research in the ${tab} field.`
               )}
@@ -181,7 +181,6 @@ export const TechTreeScreen = (props: { onBack: () => void }) => {
   );
 };
 
-/** The right-hand column: the selected tech, as Eris lays it out. */
 const TechDetails = (props: {
   node: TechNode;
   nameOf: (id: string) => string;

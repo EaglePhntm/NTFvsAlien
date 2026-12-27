@@ -12,7 +12,7 @@ export type AnalyzerData = {
   } | null;
   last_target: string | null;
   last_results: string[];
-  /** Experiments unresearched techs still need. */
+  /** Experiments needed by unresearched techs */
   needed: Record<string, boolean>;
   progress: Record<string, number>;
   completed: string[];
@@ -20,10 +20,7 @@ export type AnalyzerData = {
 
 type Act = (action: string, params?: Record<string, unknown>) => void;
 
-/**
- * Eris's destructive analyzer box (from the R&D console's main screen): what's loaded, what it's
- * worth, and Deconstruct / Eject (plus our Scan). `data` null: no analyzer linked.
- */
+/** `data` is null if no analyzer is linked. */
 export const AnalyzerBox = (props: { data: AnalyzerData | null; act: Act }) => {
   const { data, act } = props;
   return (
@@ -100,7 +97,7 @@ export const AnalyzerBox = (props: { data: AnalyzerData | null; act: Act }) => {
   );
 };
 
-/** The experiments: what to scan, needed ones first. */
+/** Sorted with needed ones first. */
 export const ExperimentList = (props: {
   experiments: Record<string, Experiment>;
   needed: Record<string, boolean>;

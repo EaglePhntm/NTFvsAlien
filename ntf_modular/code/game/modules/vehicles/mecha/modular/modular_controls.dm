@@ -18,6 +18,8 @@
 	var/power_up_time = 1.5 SECONDS
 	var/hatch_closed = FALSE
 	var/hatch_locked = FALSE
+	/// The hatch was forced by a xeno and can't be shut yet.
+	COOLDOWN_DECLARE(hatch_jam)
 
 /*
  * Where power goes. Each part's power_use is cell charge, like equipment's energy_drain:
@@ -46,6 +48,7 @@
 
 /obj/vehicle/sealed/mecha/modular/process(delta_time)
 	. = ..()
+	check_wiring(delta_time)
 	if(power == MECH_POWER_ON && (!is_complete() || !use_power(get_passive_drain() * delta_time)))
 		power_down("Power failure!")
 	update_hud()
@@ -56,6 +59,9 @@
 		return FALSE
 	if(!is_complete())
 		to_chat(user, "[icon2html(src, user)][span_warning("ERROR: Chassis I/O not found")]")
+		return FALSE
+	if(!is_wired())
+		to_chat(user, "[icon2html(src, user)][span_warning("ERROR: No power. Wiring harness [body.harness ? "broken" : "missing"]")]")
 		return FALSE
 	if(!has_power_to_start())
 		to_chat(user, "[icon2html(src, user)][span_warning("ERROR: Insufficient voltage, charge or replace power pack")]")
@@ -69,20 +75,24 @@
 		to_chat(occupants, "[icon2html(src, occupants)][span_warning("ERROR: Unknown error")]")
 		update_hud()
 		return FALSE
-	power = MECH_POWER_ON
-	update_all_pilot_vision()
+	switch_on()
 	if(!internal_damage)
 		SEND_SOUND(occupants, sound('sound/mecha/nominal.ogg', volume = 50))
 	log_message("Powered up by [key_name(user)].", LOG_MECHA)
+	for(var/mob/pilot as anything in occupants)
+		schedule_auto_close(pilot)
+		break
+	return TRUE
+
+/// The power comes on.
+/obj/vehicle/sealed/mecha/modular/proc/switch_on()
+	power = MECH_POWER_ON
+	update_all_pilot_vision()
 	// Batons in armed hands light up again.
 	for(var/obj/item/mecha_parts/mecha_equipment/stun_baton/baton in flat_equipment)
 		if(armed_hands[baton.mounted_hardpoint])
 			baton.set_active(TRUE)
 	update_hud()
-	for(var/mob/pilot as anything in occupants)
-		schedule_auto_close(pilot)
-		break
-	return TRUE
 
 /// TRUE if the cell can run the exosuit for a while: at least ten seconds of idle drain.
 /// Stops a nearly flat cell from starting up only to cut out a moment later.
@@ -115,6 +125,8 @@
 		spotlight.set_lit(FALSE)
 	for(var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/plate in flat_equipment)
 		plate.set_raised(FALSE)
+	for(var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars in flat_equipment)
+		binoculars.stop_zoom()
 	for(var/obj/item/mecha_parts/mecha_equipment/shield_generator/field in flat_equipment)
 		field.set_raised(FALSE)
 	for(var/obj/item/mecha_parts/mecha_equipment/stun_baton/baton in flat_equipment)
@@ -154,6 +166,10 @@
 	if(hatch_locked)
 		if(user)
 			to_chat(user, span_warning("[src]'s [body?.hatch_descriptor || "hatch"] is locked."))
+		return FALSE
+	if(closed && !COOLDOWN_FINISHED(src, hatch_jam))
+		if(user)
+			to_chat(user, span_warning("[src]'s [body?.hatch_descriptor || "hatch"] is jammed open! It'll take another [CEILING(COOLDOWN_TIMELEFT(src, hatch_jam) / 10, 1)] second\s to work free."))
 		return FALSE
 	hatch_closed = closed
 	playsound(src, 'sound/machines/windowdoor.ogg', 50, TRUE)
@@ -217,7 +233,7 @@
 	set category = "Object"
 	set src = usr.loc
 	var/mob/living/pilot = usr
-	if(!istype(pilot) || !(pilot in occupants) || is_currently_ejecting)
+	if(!istype(pilot) || !(pilot in occupants) || (is_currently_ejecting && !flipped))
 		return
 	resisted_against(pilot)
 
@@ -278,8 +294,77 @@
 /obj/vehicle/sealed/mecha/modular/proc/can_pry_open()
 	return (LAZYLEN(occupants) || hatch_locked) && !flipped && (construction_state == MECHA_LOCKED || construction_state == MECHA_SECURE_BOLTS)
 
+/*
+ * Xenos grabbing the exosuit, by ctrl-clicking it or clicking it on grab intent.
+ */
+
+/obj/vehicle/sealed/mecha/modular/CtrlClick(mob/user)
+	if(isxeno(user) && xeno_grab(user))
+		return
+	return ..()
+
+/// Pulls someone out if the hatch is open, or forces it if it's shut. Returns FALSE if there's nothing to grab.
+/obj/vehicle/sealed/mecha/modular/proc/xeno_grab(mob/living/carbon/xenomorph/xeno)
+	if(!can_xeno_grab(xeno) || (!hatch_closed && !get_grabbed_occupant()))
+		return FALSE
+	if(xeno.do_actions)
+		return TRUE
+	if(cockpit_is_pinned())
+		balloon_alert(xeno, "pinned against the ground!")
+		return TRUE
+	if(hatch_closed)
+		INVOKE_ASYNC(src, PROC_REF(xeno_force_hatch), xeno)
+	else
+		INVOKE_ASYNC(src, PROC_REF(xeno_pull_out), xeno)
+	return TRUE
+
+/obj/vehicle/sealed/mecha/modular/proc/can_xeno_grab(mob/living/carbon/xenomorph/xeno)
+	return Adjacent(xeno) && !isxenolarva(xeno) && !xeno.handcuffed && !(xeno.status_flags & INCORPOREAL) && !xeno.incapacitated()
+
+/// The pilot, or a passenger if there's no pilot.
+/obj/vehicle/sealed/mecha/modular/proc/get_grabbed_occupant()
+	for(var/mob/living/carbon/pilot in return_drivers())
+		return pilot
+	return locate(/mob/living/carbon) in occupants
+
+/obj/vehicle/sealed/mecha/modular/proc/xeno_pull_out(mob/living/carbon/xenomorph/xeno)
+	var/mob/living/carbon/victim = get_grabbed_occupant()
+	xeno.visible_message(span_danger("[xeno] reaches into [src] and grabs [victim]!"), span_danger("We reach into [src] and grab [victim]!"))
+	to_chat(victim, span_userdanger("[xeno] grabs you!"))
+	playsound(src, 'sound/weapons/thudswoosh.ogg', 25, TRUE, 7)
+	// No target, as do_after() stops if the target moves. The checks only need the two adjacent.
+	if(!do_after(xeno, MECH_XENO_PULL_TIME, NONE, null, BUSY_ICON_HOSTILE, extra_checks = CALLBACK(src, PROC_REF(can_xeno_pull_out), xeno, victim), ignore_turf_checks = TRUE))
+		return
+	mob_exit(victim, TRUE, TRUE)
+	if(isturf(xeno.loc))
+		victim.forceMove(xeno.loc)
+	victim.Knockdown(1 SECONDS)
+	xeno.visible_message(span_danger("[xeno] drags [victim] out of [src]!"), span_danger("We drag [victim] out of [src]!"))
+	log_combat(xeno, victim, "pulled out of an exosuit", src)
+
+/obj/vehicle/sealed/mecha/modular/proc/can_xeno_pull_out(mob/living/carbon/xenomorph/xeno, mob/living/carbon/victim)
+	return can_xeno_grab(xeno) && !hatch_closed && (victim in occupants) && !cockpit_is_pinned()
+
+/obj/vehicle/sealed/mecha/modular/proc/xeno_force_hatch(mob/living/carbon/xenomorph/xeno)
+	var/hatch_word = body?.hatch_descriptor || "hatch"
+	xeno.visible_message(span_danger("[xeno] digs its claws into [src]'s [hatch_word] and starts forcing it open!"), span_danger("We dig our claws into [src]'s [hatch_word] and start forcing it open."))
+	to_chat(occupants, "[icon2html(src, occupants)][span_userdanger("[xeno] is forcing the [hatch_word] open! Get away from it!")]")
+	playsound(src, 'sound/effects/metal_creaking.ogg', 50, TRUE)
+	if(!do_after(xeno, hatch_locked ? MECH_XENO_FORCE_LOCKED_TIME : MECH_XENO_FORCE_TIME, NONE, null, BUSY_ICON_HOSTILE, extra_checks = CALLBACK(src, PROC_REF(can_xeno_force_hatch), xeno), ignore_turf_checks = TRUE))
+		return
+	hatch_locked = FALSE
+	set_hatch(FALSE)
+	COOLDOWN_START(src, hatch_jam, MECH_XENO_JAM_TIME)
+	xeno.visible_message(span_danger("[xeno] tears [src]'s [hatch_word] open and bends it out of shape!"), span_danger("We tear [src]'s [hatch_word] open!"))
+	log_message("Hatch forced open by [key_name(xeno)].", LOG_MECHA)
+
+/obj/vehicle/sealed/mecha/modular/proc/can_xeno_force_hatch(mob/living/carbon/xenomorph/xeno)
+	return can_xeno_grab(xeno) && hatch_closed && !cockpit_is_pinned()
+
 /obj/vehicle/sealed/mecha/modular/examine(mob/user)
 	. = ..()
+	if(!COOLDOWN_FINISHED(src, hatch_jam))
+		. += span_warning("Its [body?.hatch_descriptor || "hatch"] is jammed open.")
 	if(hatch_locked)
 		. += span_notice("Its [body?.hatch_descriptor || "hatch"] is locked. It could be forced open with a crowbar[construction_state == MECHA_LOCKED || construction_state == MECHA_SECURE_BOLTS ? "" : ", once the maintenance panel is bolted shut"].")
 

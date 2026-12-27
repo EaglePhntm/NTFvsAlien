@@ -10,6 +10,7 @@
 
 	anchored = TRUE
 	plane = LIGHTING_PLANE
+	layer = LIGHTING_HYBRID_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	invisibility = INVISIBILITY_LIGHTING
 	blend_mode = BLEND_ADD

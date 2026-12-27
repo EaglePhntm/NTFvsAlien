@@ -15,6 +15,7 @@ export const category_icon = {
   Imports: 'boxes',
   Vehicles: 'road',
   Factory: 'industry',
+  Mining: 'gem',
   'Pending Order': 'shopping-cart',
 };
 

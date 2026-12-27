@@ -55,7 +55,7 @@ GLOBAL_LIST_INIT(panther_toxin_type_list, list(
 			var/affecting = human_target.get_limb(ran_zone(null, 0))
 			if(!affecting) //Still nothing??
 				affecting = human_target.get_limb("chest") //Gotta have a torso?!
-			human_target.apply_damage(damage, BRUTE, affecting, MELEE)
+			human_target.apply_damage(damage, BRUTE, affecting, MELEE, attacker = xeno_owner)
 			xeno_owner.plasma_stored += 25
 			xeno_owner.heal_overall_damage(25, 25, updating_health = TRUE)
 			if(human_target.can_sting())

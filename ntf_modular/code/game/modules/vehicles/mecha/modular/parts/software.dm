@@ -81,16 +81,12 @@
 	icon_state = "mcontroller"
 	contains_software = list(MECH_SOFTWARE_UTILITY)
 
-/obj/item/mech_software_board/engineering
-	name = "exosuit software (engineering systems)"
-	contains_software = list(MECH_SOFTWARE_ENGINEERING)
-
 /obj/item/mech_software_board/medical
 	name = "exosuit software (medical systems)"
 	icon_state = "mcontroller"
 	contains_software = list(MECH_SOFTWARE_MEDICAL)
 
 /obj/item/mech_software_board/weapons
-	name = "exosuit software (basic weapon systems)"
+	name = "exosuit software (weapon systems)"
 	icon_state = "mainboard"
 	contains_software = list(MECH_SOFTWARE_WEAPONS)

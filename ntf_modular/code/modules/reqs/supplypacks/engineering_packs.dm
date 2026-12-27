@@ -113,3 +113,85 @@
 	notes = "Four large floodlights, used to illuminate large areas."
 	contains = list(/obj/structure/largecrate/supply/floodlights)
 	cost = 100
+
+/datum/supply_packs/engineering/nuclear_cell
+	name = "Nuclear power cell"
+	notes = "A large, high-capacity cell that recharges itself."
+	contains = list(/obj/item/cell/nuclear)
+	cost = 1500
+
+/*
+ * Materials. Priced at about twice what the same amount of refined ore sells for, so mining them
+ * (see code/modules/geo_survey/ore_refinery.dm) is always the better deal.
+ * Metal, glass, plasteel, plastic, phoron and larger amounts of uranium have packs of their own.
+ */
+/datum/supply_packs/engineering/material
+	notes = "Imported at a steep markup. Mining and refining your own is far cheaper."
+
+/datum/supply_packs/engineering/material/iron
+	name = "20 iron sheets"
+	contains = list(/obj/item/stack/sheet/mineral/iron/cargo_stack)
+	cost = 250
+
+/datum/supply_packs/engineering/material/silver
+	name = "10 silver ingots"
+	contains = list(/obj/item/stack/sheet/mineral/silver/cargo_stack)
+	cost = 250
+
+/datum/supply_packs/engineering/material/gold
+	name = "10 gold ingots"
+	contains = list(/obj/item/stack/sheet/mineral/gold/cargo_stack)
+	cost = 400
+
+/datum/supply_packs/engineering/material/uranium
+	name = "10 uranium rods"
+	contains = list(/obj/item/stack/sheet/mineral/uranium/small_stack)
+	cost = 400
+
+/datum/supply_packs/engineering/material/platinum
+	name = "10 platinum ingots"
+	contains = list(/obj/item/stack/sheet/mineral/platinum/cargo_stack)
+	cost = 500
+
+/datum/supply_packs/engineering/material/osmium
+	name = "10 osmium ingots"
+	contains = list(/obj/item/stack/sheet/mineral/osmium/cargo_stack)
+	cost = 500
+
+/datum/supply_packs/engineering/material/mhydrogen
+	name = "10 metallic hydrogen ingots"
+	contains = list(/obj/item/stack/sheet/mineral/mhydrogen/cargo_stack)
+	cost = 650
+
+/datum/supply_packs/engineering/material/diamond
+	name = "10 diamonds"
+	contains = list(/obj/item/stack/sheet/mineral/diamond/cargo_stack)
+	cost = 750
+
+/obj/item/stack/sheet/mineral/iron/cargo_stack
+	amount = 20
+	merge_type = /obj/item/stack/sheet/mineral/iron
+
+/obj/item/stack/sheet/mineral/silver/cargo_stack
+	amount = 10
+	merge_type = /obj/item/stack/sheet/mineral/silver
+
+/obj/item/stack/sheet/mineral/gold/cargo_stack
+	amount = 10
+	merge_type = /obj/item/stack/sheet/mineral/gold
+
+/obj/item/stack/sheet/mineral/platinum/cargo_stack
+	amount = 10
+	merge_type = /obj/item/stack/sheet/mineral/platinum
+
+/obj/item/stack/sheet/mineral/osmium/cargo_stack
+	amount = 10
+	merge_type = /obj/item/stack/sheet/mineral/osmium
+
+/obj/item/stack/sheet/mineral/mhydrogen/cargo_stack
+	amount = 10
+	merge_type = /obj/item/stack/sheet/mineral/mhydrogen
+
+/obj/item/stack/sheet/mineral/diamond/cargo_stack
+	amount = 10
+	merge_type = /obj/item/stack/sheet/mineral/diamond

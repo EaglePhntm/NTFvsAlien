@@ -34,9 +34,14 @@
 	///If these weeds are not destroyed but just swapped
 	var/swapped = FALSE
 	var/cross_slowdown = SLOWDOWN_NORMAL
+	///Multiplies the speed bonus xenos get from walking on this weed
+	var/xeno_speed_multiplier = 1
 
 /obj/alien/weeds/on_loc_entered(datum/source, atom/movable/crosser)
 	. = ..()
+	if(isxeno(crosser))
+		speed_up_xeno(crosser)
+		return
 	slow_down_crosser(crosser, cross_slowdown)
 
 /obj/alien/weeds/deconstruct(disassembled = TRUE, mob/living/blame_mob)
@@ -378,6 +383,7 @@
 	node_icon = "weednodegreen"
 	ability_cost_mult = 3
 	cross_slowdown = SLOWDOWN_STICKY
+	xeno_speed_multiplier = 2
 
 /obj/alien/weeds/node/sticky/on_loc_entered(datum/source, atom/movable/crosser)
 	. = ..()

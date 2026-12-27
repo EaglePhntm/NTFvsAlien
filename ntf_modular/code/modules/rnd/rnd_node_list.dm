@@ -1,16 +1,10 @@
-/*
- * The tech tree. Each node only says what it needs (`prereq_ids`); the registry lays the tree out
- * from that. See /datum/rnd_node.
- *
- * Tiers: the first techs after Basic Research cost points only. Later ones add experiments. The
- * hidden techs at the end are rolled into the tree some rounds and must be revealed with artifacts.
- */
+// The tech tree. The layout is worked out from `prereq_ids`.
 
 /datum/rnd_node/basic_research
 	id = "basic_research"
 	ui_icon = "rd"
 	name = "Basic Research"
-	desc = "The groundwork: standard machine parts, R&D machine boards and basic tools."
+	desc = "Standard machine parts, R&D machine boards and basic tools."
 	group = "Basics"
 	starting = TRUE
 	design_ids = list(
@@ -46,7 +40,7 @@
 	id = "engineering_3"
 	ui_icon = "rped"
 	name = "Engineering Design Mk III"
-	desc = "Phoron-driven tools: the plasma cutter and the experimental welder."
+	desc = "The plasma cutter and experimental welder."
 	group = "Engineering"
 	cost = 6000
 	prereq_ids = list("engineering_2", "phoron_2")
@@ -58,7 +52,7 @@
 	id = "power_1"
 	ui_icon = "cell"
 	name = "Power Storage I"
-	desc = "Denser power cells and a handheld charger."
+	desc = "Better power cells and a handheld charger."
 	group = "Power"
 	cost = 1500
 	prereq_ids = list("engineering_1")
@@ -69,11 +63,21 @@
 	id = "power_2"
 	ui_icon = "supercell"
 	name = "Power Storage II"
-	desc = "Phoron-doped hyper-capacity cells."
+	desc = "Hyper-capacity power cells."
 	group = "Power"
 	cost = 4000
 	prereq_ids = list("power_1", "phoron_1")
 	design_ids = list("cell_hyper")
+
+/datum/rnd_node/power_3
+	id = "power_3"
+	ui_icon = "rignuclearreactor"
+	name = "Nuclear Power Cells"
+	desc = "Large power cells that recharge themselves."
+	group = "Power"
+	cost = 8000
+	prereq_ids = list("power_2")
+	design_ids = list("cell_nuclear")
 
 // Materials
 
@@ -81,7 +85,7 @@
 	id = "phoron_1"
 	ui_icon = "plasmablock"
 	name = "Phoron Research I"
-	desc = "Handling phoron safely, and larger lab glassware."
+	desc = "Large beakers."
 	group = "Materials"
 	cost = 1500
 	prereq_ids = list("basic_research")
@@ -91,7 +95,7 @@
 	id = "phoron_2"
 	ui_icon = "diamond"
 	name = "Phoron Research II"
-	desc = "Phoron-stabilised containment, such as bluespace beakers."
+	desc = "Bluespace beakers."
 	group = "Materials"
 	cost = 4000
 	prereq_ids = list("phoron_1", "parts_2")
@@ -146,7 +150,7 @@
 	id = "combat_implants"
 	ui_icon = "binarykey"
 	name = "Combat Implants"
-	desc = "Implants built on what the xenomorphs taught us."
+	desc = "Combat implants based on xenomorph research."
 	group = "Biotech"
 	cost = 10000
 	prereq_ids = list("biotech_2", "xenobiology_2")
@@ -232,7 +236,7 @@
 	group = "Exosuits"
 	cost = 2000
 	prereq_ids = list("engineering_1")
-	design_ids = list("mech_powerloader_chassis", "mech_powerloader_arms", "mech_powerloader_legs", "mech_powerloader_sensors")
+	design_ids = list("mech_powerloader_chassis", "mech_powerloader_arms", "mech_powerloader_legs", "mech_powerloader_sensors", "mech_wiring_harness")
 
 /datum/rnd_node/exosuits_2
 	id = "exosuits_2"
@@ -265,8 +269,7 @@
 	prereq_ids = list("exosuits_3", "parts_3")
 	design_ids = list("mech_heavy_chassis", "mech_heavy_arms", "mech_heavy_legs", "mech_heavy_sensors")
 
-// Hidden techs. RND_HIDDEN_PER_ROUND of these are rolled into the tree each round, shown as
-// "Unknown" until revealed by deconstructing artifacts of the kinds rolled for them.
+// Hidden techs, RND_HIDDEN_PER_ROUND of these are picked each round
 
 /datum/rnd_node/hidden
 	group = "Prototype"
@@ -276,7 +279,7 @@
 	id = "plasma_weapons"
 	ui_icon = "tempgun"
 	name = "Plasma Weaponry"
-	desc = "Magnetically contained plasma rifles and SMGs."
+	desc = "Plasma rifles and SMGs."
 	cost = 15000
 	prereq_ids = list("weapons_2", "phoron_2")
 	possible_sources = list(RND_ARTIFACT_INTEL, RND_ARTIFACT_SALVAGE, RND_ARTIFACT_EXCAVATION)
@@ -286,7 +289,7 @@
 	id = "volkite_arms"
 	ui_icon = "stunrevolver"
 	name = "Volkite Arms"
-	desc = "Deflagrating heat-ray weapons, reverse-engineered."
+	desc = "Reverse-engineered volkite weapons."
 	cost = 15000
 	prereq_ids = list("weapons_2", "power_2")
 	possible_sources = list(RND_ARTIFACT_INTEL, RND_ARTIFACT_SALVAGE)
@@ -296,7 +299,7 @@
 	id = "tesla_weapons"
 	ui_icon = "teslagun"
 	name = "Arc Weaponry"
-	desc = "A rifle that throws chained lightning."
+	desc = "A rifle that fires chain lightning."
 	cost = 12000
 	prereq_ids = list("weapons_1", "power_2")
 	possible_sources = list(RND_ARTIFACT_SALVAGE, RND_ARTIFACT_EXCAVATION)
@@ -316,7 +319,7 @@
 	id = "jump_propulsion"
 	ui_icon = "booster"
 	name = "Jump Propulsion"
-	desc = "Back-mounted jump jets."
+	desc = "Jetpacks."
 	cost = 12000
 	prereq_ids = list("exosuits_2", "power_2")
 	possible_sources = list(RND_ARTIFACT_SALVAGE, RND_ARTIFACT_INTEL)
@@ -326,7 +329,7 @@
 	id = "active_camouflage"
 	ui_icon = "chamelion"
 	name = "Active Camouflage"
-	desc = "Light-bending implants and armour."
+	desc = "Cloaking implants and armour modules."
 	cost = 16000
 	prereq_ids = list("optics_2", "xenobiology_2")
 	possible_sources = list(RND_ARTIFACT_ALIEN, RND_ARTIFACT_INTEL)
@@ -336,7 +339,7 @@
 	id = "resin_synthesis"
 	ui_icon = "toxincoater"
 	name = "Resin Synthesis"
-	desc = "Fire-proofing jelly grown from xenomorph resin, still only works on xenomorphs."
+	desc = "Fireproof resin jelly. Only works on xenomorphs."
 	cost = 10000
 	prereq_ids = list("xenobiology_2", "phoron_2")
 	possible_sources = list(RND_ARTIFACT_ALIEN, RND_ARTIFACT_EXCAVATION)
@@ -346,7 +349,7 @@
 	id = "autodoc_armor"
 	ui_icon = "traumateam"
 	name = "Autodoc Armour"
-	desc = "Armour module that treats its wearer."
+	desc = "An armour module that automatically treats its wearer."
 	cost = 12000
 	prereq_ids = list("biotech_2", "parts_3")
 	possible_sources = list(RND_ARTIFACT_ALIEN, RND_ARTIFACT_INTEL)

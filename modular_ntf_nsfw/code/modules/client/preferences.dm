@@ -245,3 +245,15 @@
 		character.testicles_color_secondary = genitalia_testicles_color_secondary
 		character.testicles_emissive = genitalia_testicles_emissive ? genitalia_testicles_emissive.Copy() : list(FALSE, FALSE, FALSE)
 		character.update_genitals(FALSE)
+
+/datum/species/resurgentis/randomize_character_preferences(datum/preferences/prefs)
+	. = ..()
+	prefs.genitalia_ass_color = prefs.body_color
+	prefs.genitalia_boobs_color = prefs.body_color
+	prefs.genitalia_boobs_color_secondary = prefs.blood_color
+	prefs.genitalia_boobs_emissive = list(FALSE, TRUE, FALSE)
+	prefs.genitalia_cock_color = prefs.body_color
+	prefs.genitalia_testicles_color = prefs.body_color
+	prefs.genitalia_vagina_color = prefs.blood_color
+	prefs.genitalia_vagina_emissive = list(TRUE, FALSE, FALSE)
+	prefs.genitalia_belly_color = prefs.body_color

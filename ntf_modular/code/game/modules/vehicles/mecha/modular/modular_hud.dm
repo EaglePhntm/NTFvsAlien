@@ -134,11 +134,18 @@
 	RegisterSignal(M, COMSIG_MOB_LOGIN, PROC_REF(on_pilot_login), override = TRUE)
 	if(M in get_hud_viewers())
 		show_hud(M)
+		// Powered armor shows its own diagram in the same corner.
+		if(ishuman(M))
+			var/mob/living/carbon/human/pilot = M
+			pilot.get_power_frame()?.hide_hud(M)
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	UnregisterSignal(M, COMSIG_MOB_LOGIN)
 	hide_hud(M)
 	. = ..()
+	if(ishuman(M))
+		var/mob/living/carbon/human/pilot = M
+		pilot.get_power_frame()?.show_hud()
 	M.update_sight()
 
 /obj/vehicle/sealed/mecha/modular/proc/on_pilot_login(mob/source)
@@ -163,7 +170,7 @@
 		if(!head?.is_functional())
 			balloon_alert(user, "sensors offline!")
 			return FALSE
-		if(!head.vision_flags)
+		if(!head.night_vision)
 			balloon_alert(user, "no vision modes!")
 			return FALSE
 	sensors_active = !sensors_active
@@ -175,7 +182,11 @@
 
 /// TRUE if the sensors' vision modes are currently working.
 /obj/vehicle/sealed/mecha/modular/proc/sensors_working()
-	return sensors_active && power == MECH_POWER_ON && head?.is_functional() && head.vision_flags
+	return sensors_active && power == MECH_POWER_ON && head?.is_functional() && head.night_vision
+
+/// TRUE if `pilot` is using the sensors' vision modes.
+/obj/vehicle/sealed/mecha/modular/proc/sees_through_sensors(mob/living/pilot)
+	return pilot.stat != DEAD && (pilot in occupants) && sensors_working()
 
 /*
  * Screen objects.
@@ -253,7 +264,7 @@
 		return
 	// Right-click, or any click on plain on/off equipment: the equipment's own control.
 	if(LAZYACCESS(modifiers, RIGHT_CLICK) || equip?.hud_instant_toggle())
-		if(equip?.can_hud_toggle() && owner.can_use_equipment(user, equip))
+		if(equip?.can_hud_toggle() && (equip.hud_always_works() || owner.can_use_equipment(user, equip)))
 			INVOKE_ASYNC(src, PROC_REF(toggle_equipment), equip, user)
 		return
 	// Hands: arm or safe.
@@ -300,8 +311,9 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 	var/armed = is_hand_hardpoint(hardpoint) && owner.armed_hands[hardpoint]
 	var/selected = armed || owner.selected_hardpoint == hardpoint
 	icon_state = selected ? "hardpoint_selected" : "hardpoint"
-	// Bright outline around the button: green for an armed hand, amber for the selected hardpoint.
-	set_glow(selected ? (armed ? "#33ff33" : "#ffb000") : null)
+	// Green outline for an armed hand or the backup battery in use, amber for the selected hardpoint.
+	var/powering = equip && owner.power == MECH_POWER_ON && owner.get_battery_in_use() == equip
+	set_glow(armed || powering ? "#33ff33" : (selected ? "#ffb000" : null))
 	cut_overlays()
 	var/tag = GLOB.modular_mech_hardpoint_tags[hardpoint] || uppertext(hardpoint)
 	if(!equip)
@@ -318,12 +330,14 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 			painted.blend_mode = BLEND_MULTIPLY
 			equip_icon.overlays += painted
 	add_overlay(equip_icon)
-	var/short_name = modular_mech_short_name(equip.name)
+	var/short_name = modular_mech_short_name(equip.get_hud_name())
 	if(owner.power != MECH_POWER_ON || !owner.get_charge())
 		set_label("[tag]<br>[short_name]", "#888888")
 		return
 	var/state = equip.get_hud_state_text()
-	if(owner.uses_fixed_aim(equip))
+	if(equip.is_component_broken())
+		state = "BROKEN"
+	else if(owner.uses_fixed_aim(equip))
 		state = "AIM [owner.get_aim_text(hardpoint)]"
 	else if(is_hand_hardpoint(hardpoint))
 		state = armed ? "ARMED" : "SAFE"
@@ -568,12 +582,15 @@ GLOBAL_LIST_EMPTY(modular_mech_doll_halves)
 	maptext_y = 0
 
 /atom/movable/screen/modular_mech/power_readout/update()
-	if(!owner.cell)
-		set_label("NO CELL", "#ff0000")
+	var/list/cells = owner.get_power_cells()
+	if(!length(cells))
+		set_label(!owner.is_wired() ? "NO WIRING" : (owner.body?.cell ? "CELL BROKEN" : "NO CELL"), "#ff0000")
 		return
-	var/percent = round(owner.cell.percent())
+	var/obj/item/mecha_parts/mecha_equipment/backup_battery/battery = owner.get_battery_in_use()
+	var/obj/item/cell/source = battery ? battery.cell : cells[1]
+	var/percent = round(source.percent())
 	var/state_text = owner.power == MECH_POWER_ON ? "ON" : (owner.power == MECH_POWER_TRANSITION ? "BOOT" : "OFF")
-	set_label("PWR [percent]% [state_text]", percent > 25 ? "#ffffff" : "#ff6666")
+	set_label("[battery ? "BKP" : "PWR"] [percent]% [state_text]", percent > 25 ? "#ffffff" : "#ff6666")
 
 #undef MECH_HUD_BAR_SEGMENTS
 #undef MECH_HUD_BUTTON_BOTTOM

@@ -7,10 +7,14 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	has_hardpoints = list(HARDPOINT_HEAD)
 	power_use = 0.75
-	/// sight flags given to pilots while the sensor mode is active.
+	/// Night vision strength, as list(red, green, blue) out of 100. Normal goggles are list(10, 30, 10).
+	var/list/night_vision
+	/// Turns all light this colour, as list(red, green, blue) out of 1. Null leaves it alone.
+	var/list/light_tint
+	/// Sight flags given along with the night vision.
 	var/vision_flags = NONE
-	/// see_invisible given to pilots while the sensor mode is active.
-	var/see_invisible = 0
+	/// Adds faint static to the night vision.
+	var/has_static = FALSE
 	/// Software boards installed when prebuilt.
 	var/list/prebuilt_software = list()
 	/// Holds software boards.
@@ -43,7 +47,7 @@
 
 /// The software classes these sensors can run.
 /obj/item/mech_part/sensors/proc/get_software()
-	if(!software || !is_functional())
+	if(!software || software.is_component_broken() || !is_functional())
 		return list()
 	return software.installed_software
 
@@ -52,6 +56,7 @@
 	if(!software)
 		. += " - Control module missing"
 		return
+	. += " - Control module [is_functional() ? software.get_component_status() : "offline: sensors too damaged"]"
 	if(!length(software.installed_software))
 		. += " - No software installed"
 	for(var/program in software.installed_software)
@@ -62,21 +67,23 @@
 	name = "exosuit sensors"
 	gender = PLURAL
 	exosuit_desc_string = "simple collision detection sensors"
-	desc = "A primitive set of sensors, good enough for a loading dock."
+	desc = "A primitive set of sensors, good enough for a loading dock. Has a dim night vision mode."
+	night_vision = list(4, 16, 4)
+	light_tint = list(0.4, 1, 0.4)
+	has_static = TRUE
 	max_damage = 100
 	power_use = 0
-	prebuilt_software = list(/obj/item/mech_software_board/utility, /obj/item/mech_software_board/engineering)
+	prebuilt_software = list(/obj/item/mech_software_board/utility)
 
 /obj/item/mech_part/sensors/light
 	part_armor = list(MELEE = 25, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0)
 	name = "light sensors"
 	gender = PLURAL
 	exosuit_desc_string = "advanced sensor array"
-	desc = "High resolution optical sensors. They overlay several images to give the pilot a sense of place even in total darkness."
+	desc = "High resolution optical sensors with strong night vision."
+	night_vision = list(40, 45, 55)
 	icon_state = "light_head"
 	max_damage = 50
-	vision_flags = SEE_TURFS
-	see_invisible = SEE_INVISIBLE_LIVING
 	power_use = POWER_USAGE_MED
 	prebuilt_software = list(/obj/item/mech_software_board/medical, /obj/item/mech_software_board/utility)
 
@@ -84,7 +91,10 @@
 	part_armor = list(MELEE = 65, BULLET = 50, LASER = 50, ENERGY = 15, BOMB = 25)
 	name = "heavy sensors"
 	exosuit_desc_string = "a reinforced monoeye"
-	desc = "A single sensor moves inside a recessed slit in the armour plates."
+	desc = "A single sensor moves inside a recessed slit in the armour plates. Has a dim night vision mode."
+	night_vision = list(4, 16, 4)
+	light_tint = list(0.4, 1, 0.4)
+	has_static = TRUE
 	icon_state = "heavy_head"
 	max_damage = 150
 	power_use = 0
@@ -95,10 +105,11 @@
 	name = "combat sensors"
 	gender = PLURAL
 	exosuit_desc_string = "high-resolution thermal sensors"
+	desc = "Thermal sensors with strong night vision. They can see people through walls."
+	night_vision = list(40, 45, 55)
+	vision_flags = SEE_MOBS
 	icon_state = "combat_head"
 	max_damage = 100
-	vision_flags = SEE_MOBS
-	see_invisible = SEE_INVISIBLE_LIVING
 	power_use = POWER_USAGE_HIGH
 	prebuilt_software = list(/obj/item/mech_software_board/weapons)
 

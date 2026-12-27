@@ -217,6 +217,12 @@
 	var/zap_stamina_damage = 80
 	/// How long a zap knocks someone down.
 	var/knockdown_time = 6 SECONDS
+	/// The same for xenomorphs out of plasma. They only take a fifth of it, so this is 3 seconds.
+	var/xeno_knockdown_time = 15 SECONDS
+	/// Fraction of a xenomorph's max plasma drained per zap. They're stunned if they have less than that.
+	var/xeno_plasma_drain = 0.35
+	/// Slowdown per zap on xenomorphs. Doesn't stack.
+	var/xeno_slowdown = 1
 
 /obj/item/mecha_parts/mecha_equipment/stun_baton/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
 	return FALSE // Needs a modular exosuit's hand hardpoints.
@@ -282,12 +288,28 @@
 /obj/item/mecha_parts/mecha_equipment/stun_baton/proc/zap(mob/living/victim, mob/living/user)
 	playsound(chassis, 'sound/weapons/egloves.ogg', 60, TRUE)
 	chassis.visible_message(span_danger("[chassis] jams [src] into [victim]!"), blind_message = span_hear("You hear a loud electrical crack."))
-	if(!HAS_TRAIT(victim, TRAIT_BATONIMMUNE))
+	if(isxeno(victim))
+		zap_xeno(victim)
+	else if(!HAS_TRAIT(victim, TRAIT_BATONIMMUNE))
 		victim.apply_effects(stutter = 10, eye_blur = 5, stamloss = zap_stamina_damage)
 		victim.ParalyzeNoChain(knockdown_time)
 		victim.Confused(10 SECONDS)
 	if(user)
 		log_combat(user, victim, "stunned", src, "(exosuit [chassis])")
+
+/// Slows a xenomorph and drains its plasma, stunning it if it runs out. Castes immune to plasma drain are only slowed.
+/obj/item/mecha_parts/mecha_equipment/stun_baton/proc/zap_xeno(mob/living/carbon/xenomorph/victim)
+	victim.slowdown(xeno_slowdown)
+	var/drain = xeno_plasma_drain * victim.xeno_caste.plasma_max * victim.xeno_caste.plasma_regen_limit
+	if(!drain || (victim.xeno_caste.caste_flags & CASTE_PLASMADRAIN_IMMUNE))
+		return
+	var/drained_dry = victim.plasma_stored <= 0 || victim.plasma_stored < drain
+	victim.use_plasma(drain)
+	if(!drained_dry)
+		to_chat(victim, span_xenowarning("The shock burns away some of our plasma!"))
+		return
+	to_chat(victim, span_xenodanger("We have no plasma left to resist the shock!"))
+	victim.ParalyzeNoChain(xeno_knockdown_time)
 
 #define MECH_CROSSBOW_MAX_BOLTS 7
 #define MECH_CROSSBOW_PER_BOLT 5

@@ -23,6 +23,8 @@
 	new /obj/item/mech_part/arms/heavy(here)
 	new /obj/item/cell/high(here)
 	new /obj/item/mech_software_module(here)
+	new /obj/item/mech_wiring_harness(here)
+	new /obj/item/stack/nanopaste(here)
 	new /obj/item/mech_software_board/utility(here)
 	// Equipment for hardpoint checks.
 	new /obj/item/mecha_parts/mecha_equipment/repair_droid(here)
@@ -35,6 +37,7 @@
 	new /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter(here)
 	new /obj/item/mecha_parts/mecha_equipment/modular_clamp(here)
 	new /obj/item/mecha_parts/mecha_equipment/towing_winch(here)
+	new /obj/item/mecha_parts/mecha_equipment/binoculars(here)
 	new /obj/item/mecha_parts/mecha_equipment/gravity_catapult(here)
 	new /obj/item/mecha_parts/mecha_equipment/mech_machete(here)
 	new /obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark(here)
