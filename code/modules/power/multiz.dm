@@ -3,7 +3,7 @@
 	desc = "A flexible, superconducting insulated multi Z layer hub for heavy-duty multi Z power transfer."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "gsensor1"
-	cable_layer = CABLE_LAYER_1|CABLE_LAYER_2|CABLE_LAYER_3
+	cable_layer = CABLE_LAYER_1|CABLE_LAYER_2|CABLE_LAYER_3|CABLE_LAYER_4
 	machinery_layer = null
 	resistance_flags = RESIST_ALL //deleting multi-z connectors causes problems, so we don't
 

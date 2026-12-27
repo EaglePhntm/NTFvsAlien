@@ -5,6 +5,7 @@
 	name = "Gun Smuggler"
 	description = "Call in a stash of guns with a small radio, buy them with money and sell them on at your own price."
 	show_in_antagpanel = TRUE
+	who_can = "Colonists only, except marshals"
 	suspect_name = "Unidentified Gun Smuggler"
 	crime = "Arms trafficking"
 	crime_details = "Militia rifles with filed-off serial numbers keep turning up in the colony. Somebody here brings them in."
@@ -14,6 +15,9 @@
 		/obj/item/clothing/gloves/black = 1,
 		/obj/item/storage/backpack/satchel/norm = 1,
 	)
+
+/datum/antagonist/colony/gun_smuggler/can_be_picked(mob/living/carbon/human/candidate)
+	return ..() && istype(candidate.job, /datum/job/survivor)
 
 /datum/antagonist/colony/gun_smuggler/New()
 	. = ..()

@@ -107,7 +107,7 @@ GLOBAL_LIST_EMPTY(spawn_evzcivneutral)
 
 //Civilian
 /datum/job/civindep/west/civilian
-	title = "Civilian Colonist"
+	title = "Colonist"
 	outfit = /datum/outfit/job/civindep/civilian
 
 //Chef

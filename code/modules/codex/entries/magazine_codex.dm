@@ -24,7 +24,7 @@
 		traits += "Wielded movement speed modifier: [aim_speed_mod]<br>"
 
 	if(wield_delay_mod)
-		traits += "Wield delay modifier: [wield_delay_mod] seconds<br>"
+		traits += "Draw delay modifier: [wield_delay_mod] seconds<br>"
 
 	if(magazine_flags & MAGAZINE_WORN)
 		traits += "This magazine is worn instead of inserted into a gun.<br>"

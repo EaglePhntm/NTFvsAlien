@@ -111,7 +111,7 @@ Good luck, but do not expect to survive."}
 
 //Civilian
 /datum/job/survivor/civilian
-	title = "Civilian Colonist"
+	title = "Colonist"
 	outfit = /datum/outfit/job/survivor/civilian
 
 //Chef

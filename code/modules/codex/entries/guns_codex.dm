@@ -101,7 +101,7 @@
 	if(fire_delay)
 		trait_list += "Time between single-fire: [fire_delay / 10] seconds"
 	if(wield_delay)
-		trait_list += "Wield delay: [wield_delay / 10] seconds"
+		trait_list += "Draw delay: [wield_delay / 10] seconds"
 	if(burst_amount > 1)
 		trait_list += "Shots fired on burst mode: [burst_amount]"
 		trait_list += "Time between burst-fire: [(min((burst_delay * 2), (fire_delay * 3))) / 10] seconds"

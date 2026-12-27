@@ -90,12 +90,29 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 		return TRUE
 	to_chat(user, span_warning("[src] flashes a warning sign indicating unauthorized use!"))
 
-/obj/item/weapon/gun/proc/do_wield(mob/user, wdelay) //*shrugs*
-	if(wield_time > 0 && !do_mob(user, user, wdelay, BUSY_ICON_HOSTILE, null, PROGRESS_CLOCK, IGNORE_LOC_CHANGE, CALLBACK(src, PROC_REF(is_wielded))))
-		return FALSE
+///Completes wielding instantly; the time cost of a weapon is paid when it is pulled into hand.
+/obj/item/weapon/gun/proc/do_wield(mob/user)
 	item_flags |= FULLY_WIELDED
 	setup_bullet_accuracy()
 	return TRUE
+
+///How long pulling this gun into hand blocks wielding it, factoring in user skill and attachments.
+/obj/item/weapon/gun/proc/get_draw_delay(mob/user)
+	var/delay = wield_delay
+	if(user?.skills)
+		if(user.skills.getRating(SKILL_COMBAT) < SKILL_COMBAT_DEFAULT)
+			delay += wield_penalty
+		else
+			var/skill_value = user.skills.getRating(gun_skill_category)
+			if(skill_value < 0)
+				delay += wield_penalty
+			if(skill_value > 0)
+				delay -= skill_value * 2
+	return max(0, delay)
+
+///Starts the window during which this gun cannot be wielded after entering a hand.
+/obj/item/weapon/gun/proc/begin_draw_delay(mob/user)
+	wield_time = world.time + get_draw_delay(user)
 
 /obj/item/weapon/gun/attack_self(mob/user)
 	. = ..()

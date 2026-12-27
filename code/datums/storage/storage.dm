@@ -741,7 +741,11 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
  * Should return true if the access delay is completed successfully.
  */
 /datum/storage/proc/handle_access_delay(obj/item/accessed, mob/user, taking_out = TRUE, alert_user = TRUE)
-	if(!access_delay || !should_access_delay(accessed, user, taking_out))
+	//Guns apply their own delay when pulled into hand, so don't stack the container's draw delay on top.
+	if(taking_out && istype(accessed, /obj/item/weapon/gun))
+		return TRUE
+	var/delay = access_delay
+	if(!delay || !should_access_delay(accessed, user, taking_out) || !user)
 		return TRUE
 
 	if(LAZYLEN(user.do_actions))
@@ -749,10 +753,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		return FALSE
 
 	if(!alert_user)
-		return do_after(user, access_delay, IGNORE_USER_LOC_CHANGE, parent)
+		return do_after(user, delay, FALSE, parent)
 
 	to_chat(user, "<span class='notice'>You begin to [taking_out ? "take" : "put"] [accessed] [taking_out ? "out of" : "into"] \the [parent.name]")
-	if(!do_after(user, access_delay, IGNORE_USER_LOC_CHANGE, parent))
+	if(!do_after(user, delay, FALSE, parent))
 		to_chat(user, span_warning("You fumble [accessed]!"))
 		return FALSE
 	return TRUE

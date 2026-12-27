@@ -145,7 +145,7 @@
 	)
 
 /datum/outfit/job/civindep/civilian
-	name = "Civilian Colonist"
+	name = "Colonist"
 	jobtype = /datum/job/civindep/west/civilian
 
 	w_uniform = /obj/item/clothing/under/colonist

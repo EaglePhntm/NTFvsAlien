@@ -222,11 +222,16 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 			/obj/item/ammo_magazine/handful/buckshot = 12,
 			/obj/item/ammo_magazine/rifle/bolt = 8,
 			/obj/item/ammo_magazine/smg/skorpion = 6,
-			/obj/item/ammo_magazine/rifle/mpi_km/plum = 15,
-			/obj/item/ammo_magazine/rifle/mpi_km/carbine/plum = 15,
+			/obj/item/ammo_magazine/rifle/mpi_km = 20,
+			/obj/item/ammo_magazine/rifle/mpi_km/carbine = 20,
 			/obj/item/ammo_magazine/rifle/mpi_km/rubber = 10,
 			/obj/item/ammo_magazine/rifle/boltclip = 50,
-			/obj/item/ammo_magazine/smg/m25 = 50
+			/obj/item/ammo_magazine/smg/m25 = 50,
+			/obj/item/ammo_magazine/rifle/m16 = 40,
+			/obj/item/ammo_magazine/rifle/m16_quadstack = 20,
+			/obj/item/ammo_magazine/rifle/m16_cmag = 10,
+			/obj/item/ammo_magazine/packet/pnato = 15,
+			/obj/item/ammo_magazine/packet/pwarsaw = 15,
 		),
 		"Trouble" = list(
 			/obj/item/sabotage_charge = 6,
@@ -287,8 +292,8 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 		/obj/item/encryptionkey/clf = 5,
 		/obj/item/clothing/head/head_sack = 1,
 		/obj/item/clothing/head/head_sack/light = 1,
-		/obj/item/ammo_magazine/rifle/mpi_km/plum = 8,
-		/obj/item/ammo_magazine/rifle/mpi_km/carbine/plum = 5,
+		/obj/item/ammo_magazine/rifle/mpi_km = 8,
+		/obj/item/ammo_magazine/rifle/mpi_km/carbine = 5,
 		/obj/item/ammo_magazine/rifle/mpi_km/rubber = 3,
 		/obj/item/weapon/gun/rifle/som_carbine = 100,
 		/obj/item/weapon/gun/rifle/mpi_km = 75,
@@ -311,7 +316,12 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 		/obj/item/attachable/heavy_barrel = 40,
 		/obj/item/tool/pickaxe = 10,
 		/obj/item/weapon/gun/smg/m25 = 40,
-		/obj/item/ammo_magazine/smg/m25 = 2
+		/obj/item/ammo_magazine/smg/m25 = 2,
+		/obj/item/ammo_magazine/rifle/m16 = 5,
+		/obj/item/ammo_magazine/rifle/m16_quadstack = 12,
+		/obj/item/ammo_magazine/rifle/m16_cmag = 25,
+		/obj/item/ammo_magazine/packet/pnato = 30,
+		/obj/item/ammo_magazine/packet/pwarsaw = 30,
 	)
 
 /obj/machinery/vending/black_market/clf_market/is_customer(mob/user)

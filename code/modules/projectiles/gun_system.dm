@@ -129,7 +129,7 @@
 	var/current_chamber_position = 1
 
 	///Flags to determin guns ammo/operation.
-	var/reciever_flags = AMMO_RECIEVER_MAGAZINES|AMMO_RECIEVER_AUTO_EJECT
+	var/reciever_flags = AMMO_RECIEVER_MAGAZINES
 
 	///Types of casing it ejects.
 	var/type_of_casings = null
@@ -259,11 +259,11 @@
 
 	///Slowdown for wielding
 	var/aim_slowdown = 0
-	///How long between wielding and firing in tenths of seconds
+	///How long pulling this weapon into your hand blocks wielding it, in deciseconds
 	var/wield_delay = 0.6 SECONDS
-	///Extra wield delay for untrained operators
+	///Extra draw delay for untrained operators
 	var/wield_penalty = 0.2 SECONDS
-	///Storing value for above
+	///World.time until this gun can be wielded after entering a hand
 	var/wield_time = 0
 
 
@@ -458,6 +458,7 @@
 	unwield(user)
 	if(ishandslot(slot))
 		set_gun_user(user)
+		begin_draw_delay(user)
 	else
 		set_gun_user(null)
 	return ..()
@@ -662,6 +663,9 @@
 	if(CHECK_BITFIELD(gun_features_flags, GUN_DEPLOYED_FIRE_ONLY))
 		to_chat(user, span_notice("[src] cannot be fired by hand and must be deployed."))
 		return
+	if(world.time < wield_time)
+		to_chat(user, span_warning("You need a moment to steady [src]!"))
+		return FALSE
 
 	. = ..()
 
@@ -670,18 +674,7 @@
 
 	user.add_movespeed_modifier(MOVESPEED_ID_AIM_SLOWDOWN, TRUE, 0, NONE, TRUE, aim_slowdown)
 
-	var/wdelay = wield_delay
-	//slower or faster wield delay depending on skill.
-	if(user.skills.getRating(SKILL_COMBAT) < SKILL_COMBAT_DEFAULT)
-		wdelay += wield_penalty
-	else
-		var/skill_value = user.skills.getRating(gun_skill_category)
-		if(skill_value < 0)
-			wdelay += wield_penalty
-		if(skill_value > 0)
-			wdelay -= skill_value * 2
-	wield_time = world.time + wdelay
-	do_wield(user, wdelay)
+	do_wield(user)
 	if(HAS_TRAIT(src, TRAIT_GUN_AUTO_AIM_MODE))
 		toggle_aim_mode(user)
 
@@ -1375,9 +1368,11 @@
 		return FALSE
 
 	if(CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_MAGAZINES))
+		/* we shant not stop someone from loading empty mags
 		if(!get_current_rounds(new_mag) && !force)
 			to_chat(user, span_notice("[new_mag] is empty!"))
 			return FALSE
+		*/
 		var/magazine_features_flags = get_magazine_features_flags(new_mag)
 		if(magazine_features_flags && CHECK_BITFIELD(magazine_features_flags, MAGAZINE_WORN) && \
 		(!((loc == user) || (master_gun?.loc == user)) || (new_mag.loc != user)))

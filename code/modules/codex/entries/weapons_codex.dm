@@ -55,7 +55,7 @@
 	if(melee_mod)
 		attach_strings += "Melee damage: [melee_mod]."
 	if(wield_delay_mod)
-		attach_strings += "Wield delay: [wield_delay_mod / 10] seconds."
+		attach_strings += "Draw delay: [wield_delay_mod / 10] seconds."
 	if(attach_shell_speed_mod)
 		attach_strings += "Bullet speed: [attach_shell_speed_mod * 100]%"
 	if(aim_mode_movement_mult)

@@ -27,16 +27,16 @@ GLOBAL_LIST_INIT(enlistment_offers, list(
 
 /datum/antagonist/colony/recruiter
 	name = "Faction Recruiter"
-	description = "You are secretly paid by one of the other factions, picked at random, to sign people up as its soldiers."
+	description = "You are employed by a random faction as a civilian to sign people up as its soldiers. You may get arrested if the governing faction is an enemy of that faction however."
+	who_can = "Colonists only, except marshals"
 	show_in_antagpanel = TRUE
 	weight = 9
-	suspect_name = "Unidentified Recruiter"
-	crime = "Enemy recruitment"
+	wanted = ANTAG_NOT_WANTED
 	/// The faction they work for.
 	var/employer
 
 /datum/antagonist/colony/recruiter/can_be_picked(mob/living/carbon/human/candidate)
-	return ..() && length(possible_employers(candidate))
+	return ..() && istype(candidate.job, /datum/job/survivor)
 
 /// Factions in this round that take soldiers, other than the one they are in themselves.
 /datum/antagonist/colony/recruiter/proc/possible_employers(mob/living/carbon/human/candidate)
@@ -51,7 +51,7 @@ GLOBAL_LIST_INIT(enlistment_offers, list(
 		employer = length(employers) ? pick(employers) : FACTION_SOM
 	crime_details = "Somebody here signs people up to fight for [employer]."
 	briefing = list(
-		"<b>[employer]</b> pays you to find it soldiers here. It would rather nobody knew that.",
+		"<b>[employer]</b> pays you to find it soldiers here..",
 		"Use one of your enlistment forms on somebody to offer them the job. If they sign, they fight for [employer] from then on, and get a bag with a uniform, a headset and a gun.",
 		"You may promise them anything. Nobody has to sign.",
 	)

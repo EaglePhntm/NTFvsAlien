@@ -66,6 +66,7 @@
 		/obj/item/clothing/tie/armband/hydro,
 		/obj/item/clothing/tie/armband/med,
 		/obj/item/clothing/tie/armband/medgreen,
+		/obj/item/clothing/tie/armband/insfor,
 		/obj/item/clothing/tie/holobadge,
 		/obj/item/clothing/tie/holobadge/cord,
 	)

@@ -24,7 +24,7 @@
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 	/// What their forged ID and records say they do for a living.
-	var/list/cover_titles = list("Civilian Colonist")
+	var/list/cover_titles = list("Colonist")
 
 /datum/job/clf/return_spawn_turf()
 	var/list/spots = GLOB.spawns_by_job[type]
@@ -105,7 +105,7 @@ Your cell recently got an air-drop of unmarked supplies into the colony by a nea
 	skills_type = /datum/skills/civilian/survivor/clf/leader
 	supervisors = "nobody but the people"
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_BOLD_NAME_ON_SELECTION|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
-	cover_titles = list("Civilian Colonist")
+	cover_titles = list("Colonist")
 
 
 /datum/skills/civilian/survivor/clf

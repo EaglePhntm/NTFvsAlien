@@ -45,7 +45,7 @@
 		/datum/job/terragov/squad/standard = 6,
 		/datum/job/moraleofficer = 2,
 		/datum/job/worker = 5,
-		/datum/job/survivor/colonist = -1,
+		/datum/job/survivor/civilian = -1,
 		/datum/job/survivor/scientist = 2,
 		/datum/job/survivor/doctor = 6,
 		/datum/job/survivor/liaison = 1,

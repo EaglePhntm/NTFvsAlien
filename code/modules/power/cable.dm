@@ -25,6 +25,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(/obj/structure/gri
 	var/node = FALSE //used for sprites display
 	var/cable_layer = CABLE_LAYER_2			//bitflag
 	var/machinery_layer = MACHINERY_LAYER_1 //bitflag
+	var/cable_icon_prefix = "l2"			//icon state prefix for this layer's sprites
 	var/datum/powernet/powernet
 
 /obj/structure/cable/layer1
@@ -33,6 +34,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(/obj/structure/gri
 	machinery_layer = null
 	layer = WIRE_LAYER - 0.01
 	icon_state = "l1-1-2-4-8-node"
+	cable_icon_prefix = "l1"
 
 /obj/structure/cable/layer3
 	color = COLOR_BLUE
@@ -40,6 +42,16 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(/obj/structure/gri
 	machinery_layer = null
 	layer = WIRE_LAYER + 0.01
 	icon_state = "l4-1-2-4-8-node"
+	cable_icon_prefix = "l4"
+
+//Reuses the l1 sprite shape (tinted green) since layer_cable.dmi only has three shape sets
+/obj/structure/cable/layer4
+	color = COLOR_GREEN
+	cable_layer = CABLE_LAYER_4
+	machinery_layer = null
+	layer = WIRE_LAYER + 0.02
+	icon_state = "l1-1-2-4-8-node"
+	cable_icon_prefix = "l1"
 
 /obj/structure/cable/Initialize(mapload)
 	. = ..()
@@ -126,7 +138,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(/obj/structure/gri
 /obj/structure/cable/update_icon_state()
 	. = ..()
 	if(!linked_dirs)
-		icon_state = "l[cable_layer]-noconnection"
+		icon_state = "[cable_icon_prefix]-noconnection"
 	else
 		var/list/dir_icon_list = list()
 		for(var/check_dir in GLOB.cardinals)
@@ -143,7 +155,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(/obj/structure/gri
 					if(P.should_have_node())
 						dir_string = "[dir_string]-node"
 						break
-		dir_string = "l[cable_layer]-[dir_string]"
+		dir_string = "[cable_icon_prefix]-[dir_string]"
 		icon_state = dir_string
 
 
@@ -377,7 +389,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(/obj/structure/gri
 // Definitions
 ////////////////////////////////
 
-GLOBAL_LIST_INIT(cable_coil_recipes, list(new/datum/stack_recipe("cable restraints", /obj/item/restraints/handcuffs/cable, 15), new/datum/stack_recipe("multilayer cable", /obj/structure/cable/multilayer, 1), new/datum/stack_recipe("multiZ cable", /obj/structure/cable/multilayer/multiz, 1)))
+GLOBAL_LIST_INIT(cable_coil_recipes, list(new/datum/stack_recipe("cable restraints", /obj/item/restraints/handcuffs/cable, 15), new/datum/stack_recipe("multilayer cable", /obj/structure/cable/multilayer, 1), new/datum/stack_recipe("L3/L4 multilayer cable hub", /obj/structure/cable/multilayer/layer34, 1), new/datum/stack_recipe("multiZ cable", /obj/structure/cable/multilayer/multiz, 1)))
 
 /obj/item/stack/cable_coil
 	name = "cable coil"
@@ -435,7 +447,9 @@ GLOBAL_LIST(cable_radial_layer_list)
 		"Layer 1" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-red"),
 		"Layer 2" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-yellow"),
 		"Layer 3" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-blue"),
+		"Layer 4" = image(icon = 'icons/obj/power.dmi', icon_state = "coil", color = COLOR_GREEN),
 		"Multilayer cable hub" = image(icon = 'icons/obj/power.dmi', icon_state = "cable_bridge"),
+		"L3/L4 multilayer cable hub" = image(icon = 'icons/obj/power.dmi', icon_state = "cable_bridge", color = COLOR_GREEN),
 		"Multi Z layer cable hub" = image(icon = 'icons/obj/power.dmi', icon_state = "cablerelay-broken-cable")
 		)
 	var/layer_result = show_radial_menu(user, src, GLOB.cable_radial_layer_list, custom_check = CALLBACK(src, PROC_REF(check_menu), user), require_near = TRUE, tooltips = TRUE)
@@ -460,12 +474,26 @@ GLOBAL_LIST(cable_radial_layer_list)
 			color = COLOR_BLUE
 			target_type = /obj/structure/cable/layer3
 			target_layer = CABLE_LAYER_3
+		if("Layer 4")
+			name = "cable coil"
+			icon = 'icons/obj/power.dmi'
+			icon_state = "coil"
+			color = COLOR_GREEN
+			target_type = /obj/structure/cable/layer4
+			target_layer = CABLE_LAYER_4
 		if("Multilayer cable hub")
 			name = "multilayer cable hub"
 			icon_state = "cable_bridge"
 			color = COLOR_VERY_LIGHT_GRAY
 			target_type = /obj/structure/cable/multilayer
 			target_layer = CABLE_LAYER_2
+		if("L3/L4 multilayer cable hub")
+			name = "multilayer cable hub"
+			icon = 'icons/obj/power.dmi'
+			icon_state = "cable_bridge"
+			color = COLOR_VERY_LIGHT_GRAY
+			target_type = /obj/structure/cable/multilayer/layer34
+			target_layer = CABLE_LAYER_3 | CABLE_LAYER_4
 		if("Multi Z layer cable hub")
 			name = "multi z layer cable hub"
 			icon = 'icons/obj/stationobjs.dmi'
@@ -614,6 +642,7 @@ GLOBAL_LIST(cable_radial_layer_list)
 	var/obj/effect/node/layer1/cable_node_1
 	var/obj/effect/node/layer2/cable_node_2
 	var/obj/effect/node/layer3/cable_node_3
+	var/obj/effect/node/layer4/cable_node_4
 
 /obj/effect/node
 	icon = 'icons/obj/power_cond/layer_cable.dmi'
@@ -636,6 +665,11 @@ GLOBAL_LIST(cable_radial_layer_list)
 	icon_state = "l4-1-2-4-8-node"
 	vis_flags = VIS_INHERIT_ID|VIS_INHERIT_PLANE|VIS_INHERIT_LAYER|VIS_UNDERLAY
 
+/obj/effect/node/layer4
+	color = COLOR_GREEN
+	icon_state = "l1-1-2-4-8-node"
+	vis_flags = VIS_INHERIT_ID|VIS_INHERIT_PLANE|VIS_INHERIT_LAYER|VIS_UNDERLAY
+
 /obj/structure/cable/multilayer/update_icon_state()
 	return
 
@@ -648,6 +682,8 @@ GLOBAL_LIST(cable_radial_layer_list)
 	cable_node_2?.alpha = cable_layer & CABLE_LAYER_2 ? 255 : 0
 
 	cable_node_3?.alpha = cable_layer & CABLE_LAYER_3 ? 255 : 0
+
+	cable_node_4?.alpha = cable_layer & CABLE_LAYER_4 ? 255 : 0
 
 	return ..()
 
@@ -669,6 +705,8 @@ GLOBAL_LIST(cable_radial_layer_list)
 	vis_contents += cable_node_2
 	cable_node_3 = new /obj/effect/node/layer3()
 	vis_contents += cable_node_3
+	cable_node_4 = new /obj/effect/node/layer4()
+	vis_contents += cable_node_4
 	update_icon()
 
 /obj/structure/cable/multilayer/Destroy()					// called when a cable is deleted
@@ -676,6 +714,7 @@ GLOBAL_LIST(cable_radial_layer_list)
 	QDEL_NULL(cable_node_1)
 	QDEL_NULL(cable_node_2)
 	QDEL_NULL(cable_node_3)
+	QDEL_NULL(cable_node_4)
 	return ..()									// then go ahead and delete the cable
 
 /obj/structure/cable/multilayer/examine(mob/user)
@@ -683,6 +722,7 @@ GLOBAL_LIST(cable_radial_layer_list)
 	. += span_notice("L1:[cable_layer & CABLE_LAYER_1 ? "Connect" : "Disconnect"].")
 	. += span_notice("L2:[cable_layer & CABLE_LAYER_2 ? "Connect" : "Disconnect"].")
 	. += span_notice("L3:[cable_layer & CABLE_LAYER_3 ? "Connect" : "Disconnect"].")
+	. += span_notice("L4:[cable_layer & CABLE_LAYER_4 ? "Connect" : "Disconnect"].")
 	. += span_notice("M:[machinery_layer & MACHINERY_LAYER_1 ? "Connect" : "Disconnect"].")
 
 GLOBAL_LIST(hub_radial_layer_list)
@@ -695,6 +735,7 @@ GLOBAL_LIST(hub_radial_layer_list)
 			"Layer 1" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-red"),
 			"Layer 2" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-yellow"),
 			"Layer 3" = image(icon = 'icons/mob/radial.dmi', icon_state = "coil-blue"),
+			"Layer 4" = image(icon = 'icons/obj/power.dmi', icon_state = "coil", color = COLOR_GREEN),
 			"Machinery" = image(icon = 'icons/obj/power.dmi', icon_state = "smes")
 			)
 
@@ -712,6 +753,9 @@ GLOBAL_LIST(hub_radial_layer_list)
 		if("Layer 3")
 			CL = CABLE_LAYER_3
 			to_chat(user, span_warning("You toggle the L3 connection."))
+		if("Layer 4")
+			CL = CABLE_LAYER_4
+			to_chat(user, span_warning("You toggle the L4 connection."))
 		if("Machinery")
 			machinery_layer ^= MACHINERY_LAYER_1
 			to_chat(user, span_warning("You toggle the machinery connection."))
@@ -754,3 +798,6 @@ GLOBAL_LIST(hub_radial_layer_list)
 
 /obj/structure/cable/multilayer/layer23
 	cable_layer = CABLE_LAYER_2 | CABLE_LAYER_3
+
+/obj/structure/cable/multilayer/layer34
+	cable_layer = CABLE_LAYER_3 | CABLE_LAYER_4

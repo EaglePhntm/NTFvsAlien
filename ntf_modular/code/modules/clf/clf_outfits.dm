@@ -17,7 +17,7 @@
 	backpack_contents = list(
 		/obj/item/clf_map = 1,
 		/obj/item/clothing/mask/bandanna/green = 1,
-		/obj/item/clothing/tie/armband/hydro = 1,
+		/obj/item/clothing/tie/armband/insfor = 1,
 		/obj/item/stack/medical/heal_pack/gauze = 1,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
 	)
@@ -113,6 +113,7 @@
 	backpack_contents[/obj/item/binoculars] = 1
 	backpack_contents[/obj/item/encryptionkey/clf] = 2
 
-/obj/item/clothing/tie/armband/hydro/insfor
+/obj/item/clothing/tie/armband/insfor
 	name = "INSFOR armband"
-	desc = "An armband, worn by CLF militants to show who is with them. They are literally hydroponics armbands in appearance..."
+	desc = "An armband, worn by CLF Insurgent Forces to show who is with them. They are literally hydroponics armbands in appearance..."
+	icon_state = "hydro"

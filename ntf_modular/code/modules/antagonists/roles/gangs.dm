@@ -18,7 +18,7 @@ GLOBAL_LIST_INIT(gangs, list(new /datum/gang/red, new /datum/gang/blue))
 	outfit = /datum/outfit/gang_member/red
 
 /datum/gang/blue
-	name = "Harbor Street Crew"
+	name = "Rebel Path Crew"
 	outfit = /datum/outfit/gang_member/blue
 
 /// The gang that needs a new member the most.

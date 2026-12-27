@@ -7,12 +7,13 @@
 
 /datum/antagonist/colony/strike_organizer
 	name = "Strike Organizer"
-	description = "Get enough people to sign your petition, by asking or by force, and call a strike that stops all purchases and exports."
+	description = "Get enough people to sign your petition, by asking or by force, and call a strike that stops all purchases and exports. This is completely illegal however."
 	show_in_antagpanel = TRUE
 	weight = 9
+	who_can = "Colonists only, except marshals"
 	suspect_name = "Unidentified Agitator"
 	crime = "Incitement"
-	crime_details = "Somebody is going around with a petition for a general strike. If they get their signatures, nobody buys or sells anything."
+	crime_details = "Somebody is going around with a petition for a general strike. This is completely unlawful and will seriously damage the colony and government."
 	gear = list(
 		/obj/item/strike_petition = 1,
 		/obj/item/tool/pen = 1,
@@ -26,7 +27,7 @@
 	)
 
 /datum/antagonist/colony/strike_organizer/can_be_picked(mob/living/carbon/human/candidate)
-	return ..() && !(candidate.job.job_flags & JOB_FLAG_ISCOMMAND)
+	return ..() && istype(candidate.job, /datum/job/survivor)
 
 /datum/antagonist/colony/strike_organizer/make_objectives()
 	add_objective(/datum/objective/colony/call_strike)

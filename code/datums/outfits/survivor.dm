@@ -130,7 +130,7 @@
 	)
 
 /datum/outfit/job/survivor/civilian
-	name = "Civilian Colonist"
+	name = "Colonist"
 	jobtype = /datum/job/survivor/civilian
 
 	w_uniform = /obj/item/clothing/under/colonist
