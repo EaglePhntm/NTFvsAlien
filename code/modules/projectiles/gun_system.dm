@@ -1355,11 +1355,24 @@
 			to_chat(user, span_warning("You cannot reload [src]!"))
 		return FALSE
 
+	if(CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_MAGAZINES))
+		var/magazine_features_flags = get_magazine_features_flags(new_mag)
+		if(magazine_features_flags && CHECK_BITFIELD(magazine_features_flags, MAGAZINE_WORN) && \
+		(!((loc == user) || (master_gun?.loc == user)) || (new_mag.loc != user)))
+			to_chat(user, span_warning("You need to be carrying both [src] and [new_mag] to connect them!"))
+			return FALSE
+
+	var/instant_swap = FALSE
 	if((length(chamber_items) >= max_chamber_items) && max_chamber_items)
 		if(!CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_ROTATES_CHAMBER))
-			to_chat(user, span_warning("There is no room for [new_mag]!"))
-			return FALSE
-		if(rounds >= max_chamber_items)
+			//Clicking a magazine into a single-magazine gun that already has one instantly swaps them.
+			if(CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_MAGAZINES) && max_chamber_items == 1 && (isammomagazine(new_mag) || islascell(new_mag)) && user && !force)
+				instant_swap = TRUE
+				unload(user)
+			else
+				to_chat(user, span_warning("There is no room for [new_mag]!"))
+				return FALSE
+		else if(rounds >= max_chamber_items)
 			to_chat(user, span_warning("There is no room for [new_mag]!"))
 			return FALSE
 
@@ -1374,12 +1387,8 @@
 			return FALSE
 		*/
 		var/magazine_features_flags = get_magazine_features_flags(new_mag)
-		if(magazine_features_flags && CHECK_BITFIELD(magazine_features_flags, MAGAZINE_WORN) && \
-		(!((loc == user) || (master_gun?.loc == user)) || (new_mag.loc != user)))
-			to_chat(user, span_warning("You need to be carrying both [src] and [new_mag] to connect them!"))
-			return FALSE
 		var/reload_delay = get_magazine_reload_delay(new_mag)
-		if(reload_delay > 0 && user && !force)
+		if(!instant_swap && reload_delay > 0 && user && !force)
 			reload_delay -= reload_delay * 0.25 * min(user.skills.getRating(gun_skill_category), 2)
 			to_chat(user, span_notice("You begin reloading [src] with [new_mag]."))
 			ADD_TRAIT(user, TRAIT_IS_RELOADING, REF(src))
@@ -1409,7 +1418,7 @@
 			cycle(user, FALSE)
 		update_ammo_count()
 		update_icon()
-		to_chat(user, span_notice("You reload [src] with [new_mag]."))
+		to_chat(user, instant_swap ? span_notice("You swap the magazine in [src] for [new_mag].") : span_notice("You reload [src] with [new_mag]."))
 		RegisterSignals(new_mag, list(COMSIG_CELL_SELF_RECHARGE, COMSIG_ATOM_EMP_ACT), PROC_REF(update_ammo_count))
 		RegisterSignal(new_mag, COMSIG_ITEM_REMOVED_INVENTORY, PROC_REF(drop_connected_mag))
 		return TRUE

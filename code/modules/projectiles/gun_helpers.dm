@@ -145,16 +145,17 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 		to_chat(user, span_warning("You don't know how to do tactical reloads."))
 		return
 	to_chat(user, span_notice("You start a tactical reload."))
+	var/reload_delay = max(0.5 SECONDS, 1.5 SECONDS - user.skills.getRating(SKILL_COMBAT) * 5)
+	if(!do_after(user, reload_delay, FALSE, new_magazine) || loc != user)
+		return
 	if(length(chamber_items))
 		unload(user)
-	if(!do_mob(user, new_magazine, max(0.5 SECONDS, 1.5 SECONDS - user.skills.getRating(SKILL_COMBAT) * 5), ignore_flags = IGNORE_USER_LOC_CHANGE) && loc == user)
-		return
 	if(new_magazine.item_flags & IN_STORAGE)
 		var/obj/item/storage/S = new_magazine.loc
 		S.storage_datum.remove_from_storage(new_magazine, get_turf(user), user)
 	if(!CHECK_BITFIELD(get_magazine_features_flags(new_magazine), MAGAZINE_WORN))
 		user.put_in_any_hand_if_possible(new_magazine)
-	reload(new_magazine, user)
+	reload(new_magazine, user, TRUE)
 
 /// Occurs whenever the holder of the gun is attempted to be disarmed. Returns true if successful.
 /obj/item/weapon/gun/proc/handle_disarm_misfire(mob/living/carbon/human/disarmed, mob/living/carbon/human/disarmer)
