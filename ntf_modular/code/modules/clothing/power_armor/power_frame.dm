@@ -66,8 +66,12 @@
 	var/stood_on = FALSE
 	/// The turf being watched for xenos stepping on and off a downed wearer.
 	var/turf/watched_turf
-	/// Tries made at breaking a grip.
+	/// Seconds spent struggling against a grip.
 	var/drag_struggles = 0
+	/// The timer that keeps the wearer struggling after one press of resist.
+	var/struggle_timer
+	/// Whether the xeno holding the wearer got them with a lunge.
+	var/held_by_lunge = FALSE
 #ifdef UNIT_TESTS
 	var/last_alarm
 	var/last_trip_cause
@@ -135,8 +139,10 @@
 /datum/power_frame/proc/blast_knockdown_chance()
 	return clamp(round(25 - 25 * get_weight()), 5, 25)
 
-/// Tries it takes to break a xeno's grip while down.
+/// Seconds of struggling it takes to break a xeno's grip while down.
 /datum/power_frame/proc/drag_resists_needed()
+	if(held_by_lunge)
+		return POWER_ARMOR_LUNGE_RESISTS
 	. = POWER_ARMOR_DRAG_RESISTS + 4 * get_weight()
 	if(wearer?.pulledby)
 		. += 2 * wearer.pulledby.grab_state

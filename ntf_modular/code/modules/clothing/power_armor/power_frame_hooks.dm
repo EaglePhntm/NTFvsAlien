@@ -46,6 +46,8 @@
 		armored = modify_by_armor(damage, blocked, penetration, organ)
 	var/leaked = section.absorb(armored, armor_type, damage, attacker)
 	if(leaked <= 0)
+		if(armor_type == MELEE && section.is_xeno_attacker(attacker)) // It still knocks the wind out of them.
+			..(GLOB.power_armor_blocked_slash_stamina, STAMINA, organ, 0, FALSE, FALSE, updating_health, 0, attacker)
 		return 0
 	return ..(leaked, damagetype, organ, 0, sharp, edge, updating_health, 0, attacker)
 
@@ -149,8 +151,17 @@
 /*
  * Grabs: you can pull someone in a powered frame around (and they break a pull instantly, as anyone
  * does), but its servos won't let you get an aggressive grip. Without power, they're fair game, and
- * so they are to big xenos, or to any xeno once they're down.
+ * so they are to big xenos, to Warriors from the side or behind, or to any xeno once they're down.
  */
+/mob/living/carbon/xenomorph
+	/// Whether it can get a tight grip on someone in a powered frame from the side or behind. Those of MOB_SIZE_BIG can from anywhere.
+	var/grips_power_frames = FALSE
+	/// Whether it took hold of whoever it's pulling from their front. Being pulled turns them to face it.
+	var/pulling_from_front = FALSE
+
+/mob/living/carbon/xenomorph/warrior
+	grips_power_frames = TRUE
+
 /mob/living/proc/power_frame_resists_grab(mob/living/victim)
 	if(!ishuman(victim))
 		return FALSE
@@ -158,9 +169,19 @@
 	var/datum/power_frame/frame = human_victim.get_power_frame()
 	if(!frame?.gyros_work())
 		return FALSE
-	return !isxeno(src) || (mob_size < MOB_SIZE_BIG && !human_victim.lying_angle)
+	if(!isxeno(src))
+		return TRUE
+	var/mob/living/carbon/xenomorph/xeno = src
+	if(xeno.mob_size >= MOB_SIZE_BIG || human_victim.lying_angle)
+		return FALSE
+	if(!xeno.grips_power_frames)
+		return TRUE
+	return xeno.pulling == human_victim ? xeno.pulling_from_front : frame.facing_side(get_dir(human_victim, xeno)) == POWER_ARMOR_FROM_FRONT
 
 /mob/living/carbon/xenomorph/start_pulling(atom/movable/AM, force = move_force, suppress_message = TRUE, bypass_crit_delay = FALSE)
+	if(ishuman(AM) && AM != pulling)
+		var/mob/living/carbon/human/target = AM
+		pulling_from_front = target.get_power_frame()?.facing_side(get_dir(target, src)) == POWER_ARMOR_FROM_FRONT
 	. = ..()
 	if(ishuman(pulling))
 		var/mob/living/carbon/human/victim = pulling
@@ -174,7 +195,7 @@
 
 /mob/living/carbon/human/resist_grab()
 	var/datum/power_frame/frame = get_power_frame()
-	return frame?.dragged_down ? frame.struggle_free() : ..()
+	return frame?.is_held() ? frame.struggle_free() : ..()
 
 /// Trying to stand up counts as struggling, instead of ending with the wearer still on the floor.
 /mob/living/carbon/human/get_up()
@@ -228,13 +249,20 @@
 			return FALSE
 	return ..()
 
-/// Lunge disarms and paralyzes even if setGrabState refuses the neck grab.
-/// Finish the lunge before those effects. Ordinary pulling is still available.
+/// A lunge knocks them down from range, so it's quicker to break than being dragged off once down.
+/// From the front they can't grip it, so stop before the lunge disarms and trips the wearer.
 /datum/action/ability/activable/xeno/warrior/lunge/lunge_grab(atom/A)
-	if(!ishuman(A) || !xeno_owner.power_frame_resists_grab(A))
-		return ..()
-	clean_lunge_target()
-	xeno_owner.balloon_alert(xeno_owner, "can't grip the exoskeleton")
+	if(xeno_owner.power_frame_resists_grab(A))
+		clean_lunge_target()
+		to_chat(xeno_owner, span_warning("We can't get a grip on [A]'s exoskeleton from the front!"))
+		return
+	. = ..()
+	if(!ishuman(A) || xeno_owner.pulling != A)
+		return
+	var/mob/living/carbon/human/victim = A
+	var/datum/power_frame/frame = victim.get_power_frame()
+	if(frame)
+		frame.held_by_lunge = TRUE
 
 /// Toxic clouds normally apply intoxication even when contact damage was fully blocked.
 /// Require both complete skin coverage and breathing protection. Acid mist is separate.

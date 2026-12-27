@@ -176,11 +176,13 @@
 	watch_turf(wearer.lying_angle && isturf(wearer.loc) ? wearer.loc : null)
 	var/was_dragged = dragged_down
 	var/was_stood_on = stood_on
+	if(!isxeno(wearer.pulledby))
+		held_by_lunge = FALSE
 	dragged_down = (wearer.lying_angle && isxeno(wearer.pulledby)) ? TRUE : FALSE
 	var/mob/living/carbon/xenomorph/topper = watched_turf && find_xeno_on_top()
 	stood_on = topper ? TRUE : FALSE
-	if(was_dragged != dragged_down)
-		drag_struggles = 0
+	if(!is_held())
+		stop_struggling()
 	if(dragged_down && !was_dragged)
 		to_chat(wearer, span_userdanger("[wearer.pulledby] drags you by [suit]! You can't get up until you break free."))
 	if(stood_on && !was_stood_on)
@@ -205,18 +207,38 @@
 		if(xeno.mob_size > MOB_SIZE_SMALL && !xeno.lying_angle && !xeno.incapacitated(TRUE) && !(xeno.status_flags & INCORPOREAL))
 			return xeno
 
-/// One try at breaking the grip. Returns TRUE once the wearer is free.
+/// Whether a xeno has a hold on the wearer that takes a while to break.
+/datum/power_frame/proc/is_held()
+	return wearer && isxeno(wearer.pulledby) && (dragged_down || held_by_lunge)
+
+/// Starts struggling against the grip. One press is enough: it goes on until they're free or let go.
 /datum/power_frame/proc/struggle_free()
-	var/atom/movable/dragger = wearer.pulledby
-	var/needed = drag_resists_needed()
+	if(struggle_timer)
+		return FALSE
+	to_chat(wearer, span_warning("You struggle against [wearer.pulledby]'s grip..."))
+	struggle_timer = addtimer(CALLBACK(src, PROC_REF(keep_struggling)), 1 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
+	return FALSE
+
+/datum/power_frame/proc/keep_struggling()
+	if(!is_held())
+		stop_struggling()
+		return
+	if(wearer.incapacitated(TRUE))
+		return
 	drag_struggles++
 	playsound(wearer, 'sound/mecha/hydraulic.ogg', 20, TRUE)
-	if(drag_struggles < needed)
-		wearer.balloon_alert(wearer, "struggling ([drag_struggles]/[needed])")
-		return FALSE
+	if(drag_struggles < drag_resists_needed())
+		return
+	var/atom/movable/dragger = wearer.pulledby
 	wearer.visible_message(span_danger("[wearer] wrenches free of [dragger]'s grip!"), null, null, 5)
+	stop_struggling()
 	dragger.stop_pulling()
-	return TRUE
+
+/datum/power_frame/proc/stop_struggling()
+	drag_struggles = 0
+	if(struggle_timer)
+		deltimer(struggle_timer)
+		struggle_timer = null
 
 // EMPs.
 

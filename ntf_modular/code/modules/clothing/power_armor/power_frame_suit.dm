@@ -40,6 +40,8 @@
 		fit_factory_plates()
 	if(power_frame)
 		power = new(src)
+	else if(factory_kind)
+		RegisterSignal(src, COMSIG_ITEM_SECONDARY_COLOR, PROC_REF(offer_plates_for_paint))
 
 /obj/item/clothing/suit/modular/Destroy()
 	QDEL_NULL(power)

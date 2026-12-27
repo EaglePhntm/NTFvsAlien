@@ -15,6 +15,10 @@
 /// Xeno slash soak: the share of a plate's melee rating it takes off a xeno's melee hits, whose claws
 /// rend it. Everyone else's use POWER_ARMOR_FLAT_FACTOR (0.4). 0 soaks nothing. Admins can change it mid-round.
 GLOBAL_VAR_INIT(power_armor_xeno_slash_soak, 0.1)
+/// The same for Super-Heavy plates.
+GLOBAL_VAR_INIT(power_armor_xeno_slash_soak_superheavy, 0.15)
+/// Stamina damage from a xeno's melee hit that the plates stop completely.
+GLOBAL_VAR_INIT(power_armor_blocked_slash_stamina, 5)
 
 /obj/item/armor_module/armor
 	/// Plating integrity on a powered frame. Null means undamaged.
@@ -29,6 +33,19 @@ GLOBAL_VAR_INIT(power_armor_xeno_slash_soak, 0.1)
 /// The armor that decides how big a hit the plate soaks.
 /obj/item/armor_module/armor/proc/pa_armor()
 	return soft_armor
+
+/// Share of its melee rating the plate takes off a xeno's melee hits.
+/obj/item/armor_module/armor/proc/xeno_slash_soak()
+	return GLOB.power_armor_xeno_slash_soak
+
+/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/xeno_slash_soak()
+	return GLOB.power_armor_xeno_slash_soak_superheavy
+
+/obj/item/armor_module/armor/arms/marine/vsd_hardsuit/xeno_slash_soak()
+	return GLOB.power_armor_xeno_slash_soak_superheavy
+
+/obj/item/armor_module/armor/legs/marine/vsd_hardsuit/xeno_slash_soak()
+	return GLOB.power_armor_xeno_slash_soak_superheavy
 
 /obj/item/armor_module/armor/proc/pa_current_integrity()
 	return isnull(pa_integrity) ? pa_max_integrity() : pa_integrity
@@ -128,6 +145,9 @@ GLOBAL_VAR_INIT(power_armor_xeno_slash_soak, 0.1)
 		return
 	plate.pa_integrity = integrity >= max_integrity ? null : integrity
 
+/datum/power_section/proc/is_xeno_attacker(atom/attacker)
+	return isxeno(attacker) || isfacehugger(attacker)
+
 /// Flat protection is independent of hit size and remaining integrity until the plate breaks.
 /datum/power_section/proc/get_threshold(armor_type, atom/attacker)
 	if(!has_plating() || is_broken())
@@ -136,8 +156,8 @@ GLOBAL_VAR_INIT(power_armor_xeno_slash_soak, 0.1)
 		return 0
 	var/datum/armor/plating = plate.pa_armor()
 	var/factor = POWER_ARMOR_FLAT_FACTOR
-	if(armor_type == MELEE && (isxeno(attacker) || isfacehugger(attacker)))
-		factor = GLOB.power_armor_xeno_slash_soak
+	if(armor_type == MELEE && is_xeno_attacker(attacker))
+		factor = plate.xeno_slash_soak()
 	return clamp(plating.getRating(armor_type) * factor, 0, POWER_ARMOR_MAX_REDUCTION)
 
 /// Armor and penetration have already been resolved. Never apply the percentage twice.

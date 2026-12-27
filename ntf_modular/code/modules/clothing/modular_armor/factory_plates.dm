@@ -9,6 +9,7 @@
  *
  * The suits are drawn as one sprite. While all of its own plates are on, that sprite is used as it is.
  * With any missing, the bare frame is drawn, and each plate gets its part of the sprite.
+ * Painting the suit paints them either way.
  */
 
 #define FACTORY_KIND_JAEGER "jaeger"
@@ -88,6 +89,14 @@
 		plate.name = "[name] [plate.name]"
 		SEND_SIGNAL(src, COMSIG_LOADOUT_VENDOR_VENDED_ARMOR_ATTACHMENT, plate)
 
+/// Offers vendor plates for painting when the suit is right clicked with paint, as powered frames do.
+/obj/item/clothing/suit/modular/proc/offer_plates_for_paint(datum/source, mob/user, list/secondaries)
+	SIGNAL_HANDLER
+	for(var/key in attachments_by_slot)
+		var/obj/item/armor_module/armor/plate = attachments_by_slot[key]
+		if(istype(plate) && (key in list(ATTACHMENT_SLOT_CHESTPLATE, ATTACHMENT_SLOT_SHOULDER, ATTACHMENT_SLOT_KNEE)) && plate.colorable_allowed && !plate.secondary_color)
+			secondaries |= plate
+
 /// Bins one of the plates it came with, for a loadout that has another in its place.
 /obj/item/clothing/suit/modular/proc/discard_factory_plate(slot)
 	var/obj/item/armor_module/armor/factory/plate = attachments_by_slot[slot]
@@ -107,27 +116,52 @@
 /obj/item/clothing/suit/modular/proc/show_bare_frame(obj/item/armor_module/armor/factory/leaving)
 	if(factory_look)
 		return
-	var/look_key = factory_look_key()
-	for(var/obj/item/armor_module/armor/factory/plate as anything in factory_plates_fitted() | leaving)
-		plate.take_look(icon, icon_state, look_key)
 	factory_look = list(
-		"key" = look_key,
+		"key" = factory_look_key(),
 		"icon" = icon,
 		"icon_state" = icon_state,
 		"worn_icon_state" = worn_icon_state,
 		"worn_icon" = worn_icon_list[slot_wear_suit_str],
-		"greyscale_config" = greyscale_config,
-		"colorable_allowed" = colorable_allowed,
-		"current_variant" = current_variant,
 	)
-	greyscale_config = null
-	colorable_allowed = NONE
-	current_variant = null
+	worn_icon_list = worn_icon_list.Copy()
+	wear_bare_frame()
+	for(var/obj/item/armor_module/armor/factory/plate as anything in factory_plates_fitted() | leaving)
+		if(!plate.look_key)
+			plate.take_look(src)
+
+/obj/item/clothing/suit/modular/proc/wear_bare_frame()
 	icon = 'icons/mob/modular/modular_armor.dmi'
 	icon_state = "underarmor"
 	worn_icon_state = "underarmor"
-	worn_icon_list = worn_icon_list.Copy()
 	worn_icon_list[slot_wear_suit_str] = 'icons/mob/modular/modular_armor.dmi'
+
+/// After painting: moves the new look off the bare frame and onto the plates made for this kind of suit.
+/obj/item/clothing/suit/modular/proc/repaint_factory_plates()
+	if(icon != 'icons/mob/modular/modular_armor.dmi')
+		factory_look["icon"] = icon
+		factory_look["worn_icon"] = worn_icon_list[slot_wear_suit_str]
+	if(icon_state != "underarmor")
+		factory_look["icon_state"] = icon_state
+		factory_look["worn_icon_state"] = worn_icon_state
+	wear_bare_frame()
+	var/new_key = factory_look_key()
+	if(factory_look["key"] == new_key)
+		return
+	factory_look["key"] = new_key
+	for(var/obj/item/armor_module/armor/factory/plate as anything in factory_plates_fitted())
+		if(plate.look_type == type)
+			plate.take_look(src)
+	check_factory_set()
+
+/obj/item/clothing/suit/modular/update_greyscale()
+	. = ..()
+	if(factory_look)
+		repaint_factory_plates()
+
+/obj/item/clothing/suit/modular/update_icon_state()
+	. = ..()
+	if(factory_look)
+		repaint_factory_plates()
 
 /// Goes back to the suit's own sprite if a matching set of its own plates is on.
 /obj/item/clothing/suit/modular/proc/check_factory_set()
@@ -143,9 +177,6 @@
 	icon_state = factory_look["icon_state"]
 	worn_icon_state = factory_look["worn_icon_state"]
 	worn_icon_list[slot_wear_suit_str] = factory_look["worn_icon"]
-	greyscale_config = factory_look["greyscale_config"]
-	colorable_allowed = factory_look["colorable_allowed"]
-	current_variant = factory_look["current_variant"]
 	factory_look = null
 	for(var/obj/item/armor_module/armor/factory/plate as anything in plates)
 		plate.blend_in()
@@ -167,6 +198,8 @@
 	var/factory_kind
 	/// Which suit's sprite its own is cut from. Null while it's drawn as part of the suit.
 	var/look_key
+	/// The type of that suit. Painting another of that type repaints this too.
+	var/look_type
 	/// The state of the sprite sheet with this plate's part of the body.
 	var/mask_state
 	/// The armor of the whole suit it was made for.
@@ -214,14 +247,14 @@
 	return ..()
 
 /// Cuts its part out of the suit's sprite.
-/obj/item/armor_module/armor/factory/proc/take_look(icon/suit_icon, suit_icon_state, new_key)
-	if(look_key)
-		return
-	look_key = new_key
+/obj/item/armor_module/armor/factory/proc/take_look(obj/item/clothing/suit/modular/suit)
+	var/list/look = suit.factory_look
+	look_key = look["key"]
+	look_type = suit.type
 	var/static/list/cut_icons = list()
-	var/cache_key = "[new_key]-[mask_state]"
+	var/cache_key = "[look_key]-[mask_state]"
 	if(!cut_icons[cache_key])
-		var/icon/cut = icon(suit_icon, suit_icon_state)
+		var/icon/cut = icon(look["icon"], look["icon_state"])
 		cut.AddAlphaMask(icon('ntf_modular/icons/mob/modular/factory_plate_masks.dmi', mask_state))
 		cut_icons[cache_key] = fcopy_rsc(cut)
 	icon = cut_icons[cache_key]
