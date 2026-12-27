@@ -436,6 +436,61 @@
 	contains = list(/obj/item/weapon/gun/rifle/icc_assaultcarbine/exportautorifle)
 	cost = 360
 
+/datum/supply_packs/imports/mfsmg
+	name = "MF-Express SMG"
+	contains = list(/obj/item/weapon/gun/smg/huf_mfsmg)
+	cost = 100
+
+/datum/supply_packs/imports/mfsmgmag
+	name = "MF-Express SMG magazine"
+	contains = list(/obj/item/ammo_magazine/smg/mfsmg)
+	cost = 3
+
+/datum/supply_packs/imports/mfsmgextmag
+	name = "MF-Express SMG extended magazine"
+	contains = list(/obj/item/ammo_magazine/smg/mfsmg/extended)
+	cost = 5
+
+/datum/supply_packs/imports/sagr11
+	name = "SAGR11 Autorifle"
+	contains = list(/obj/item/weapon/gun/rifle/sagr11)
+	cost = 300
+
+/datum/supply_packs/imports/sagr11mag
+	name = "SAGR11 Autorifle magazine"
+	contains = list(/obj/item/ammo_magazine/rifle/sagr11)
+	cost = 5
+
+/datum/supply_packs/imports/sagr11rubbermag
+	name = "SAGR11 Autorifle Rubber magazine"
+	contains = list(/obj/item/ammo_magazine/rifle/sagr11/rubber)
+	cost = 5
+
+/datum/supply_packs/imports/pp98
+	name = "PP98 Pistol"
+	contains = list(/obj/item/weapon/gun/pistol/huf_pp98)
+	cost = 35
+
+/datum/supply_packs/imports/pp98mag
+	name = "PP98 Magazine"
+	contains = list(/obj/item/ammo_magazine/pistol/standard_pistol/huf_pp98)
+	cost = 3
+
+/datum/supply_packs/imports/pp98extmag
+	name = "PP98 Extended Magazine"
+	contains = list(/obj/item/ammo_magazine/pistol/standard_pistol/huf_pp98/extended)
+	cost = 6
+
+/datum/supply_packs/imports/mf45
+	name = "MF45 Pistol"
+	contains = list(/obj/item/weapon/gun/pistol/huf_mf45)
+	cost = 35
+
+/datum/supply_packs/imports/mf45mag
+	name = "MF45 Magazine"
+	contains = list(/obj/item/ammo_magazine/pistol/standard_pistol/huf_mf45)
+	cost = 3
+
 /datum/supply_packs/imports/apssmartpistol
 	name = "APS Smartpistol"
 	contains = list(/obj/item/weapon/gun/pistol/apsmart_pistol)
@@ -784,55 +839,67 @@
 	cost = 600
 
 /datum/supply_packs/imports/kzflamethrower
-	name = "KN CC/21 flamethrower (Kurogane Supply)"
+	name = "GSW CC/21 flamethrower (Kurogane Supply Supply)"
 	contains = list(/obj/item/weapon/gun/flamer/vsd)
 	faction_lock = list(FACTION_VSD)
 	cost = 300
 
 /datum/supply_packs/imports/kzfuelreg
-	name = "KN CC/21 fuel tank (Kurogane Supply)"
+	name = "GSW CC/21 fuel tank (Kurogane Supply Supply)"
 	contains = list(/obj/item/ammo_magazine/flamer_tank/vsd)
 	faction_lock = list(FACTION_VSD)
 	cost = 50
 
 /datum/supply_packs/imports/kzfuelx
-	name = "KN CC/21 X fuel tank (Kurogane upply)"
+	name = "GSW CC/21 X fuel tank (Kurogane Supply upply)"
 	contains = list(/obj/item/ammo_magazine/flamer_tank/vsd/blue)
 	faction_lock = list(FACTION_VSD)
 	cost = 150
 
 /datum/supply_packs/imports/kzrocketlauncher
-	name = "KN C153 shoulder launcher (Kurogane Supply)"
+	name = "GSW C153 shoulder launcher (Kurogane Supply Supply)"
 	contains = list(/obj/item/weapon/gun/launcher/rocket/vsd)
 	faction_lock = list(FACTION_VSD)
 	cost = 800
 
 /datum/supply_packs/imports/kzrockethe
-	name = "KN C153 shoulder launcher he rocket (Kurogane Supply)"
+	name = "GSW C153 shoulder launcher he rocket (Kurogane Supply Supply)"
 	contains = list(/obj/item/ammo_magazine/rocket/vsd/he)
 	faction_lock = list(FACTION_VSD)
 	cost = 25
 
 /datum/supply_packs/imports/kzrocketincend
-	name = "KN C153 shoulder launcher incendiary rocket (Kurogane Supply)"
+	name = "GSW C153 shoulder launcher incendiary rocket (Kurogane Supply Supply)"
 	contains = list(/obj/item/ammo_magazine/rocket/vsd/incendiary)
 	faction_lock = list(FACTION_VSD)
 	cost = 50
 
 /datum/supply_packs/imports/kzrocketchem
-	name = "KN C153 shoulder launcher chemical rocket (Kurogane Supply)"
+	name = "GSW C153 shoulder launcher chemical rocket (Kurogane Supply Supply)"
 	contains = list(/obj/item/ammo_magazine/rocket/vsd/chemical)
 	faction_lock = list(FACTION_VSD)
 	cost = 50
 
 /datum/supply_packs/imports/kzrocketheat
-	name = "KN C153 shoulder launcher HEAT rocket (Kurogane Supply)"
+	name = "GSW C153 shoulder launcher HEAT rocket (Kurogane Supply Supply)"
 	contains = list(/obj/item/ammo_magazine/rocket/vsd/heat)
 	faction_lock = list(FACTION_VSD)
 	cost = 50
 
+/datum/supply_packs/imports/autocannonat
+	name = "GSW CC/AT32 Autocannon AT (Kurogane Supply Supply)"
+	contains = list(/obj/item/ammo_magazine/rifle/vsd_autocannon/at)
+	faction_lock = list(FACTION_VSD)
+	cost = 40
+
+/datum/supply_packs/imports/autocannonhe
+	name = "GSW CC/AT32 Autocannon HE (Kurogane Supply Supply)"
+	contains = list(/obj/item/ammo_magazine/rifle/vsd_autocannon/explosive)
+	faction_lock = list(FACTION_VSD)
+	cost = 40
+
 /datum/supply_packs/imports/antiballisticshieldfs
-	name = "KN Anti Ballsitic Shield (Kurogane Supply)"
+	name = "GSW Anti Ballsitic Shield (Kurogane Supply Supply)"
 	contains = list(/obj/item/armor_module/module/eshield/absorbant/ballistic)
 	faction_lock = list(FACTION_VSD)
 	cost = 600
@@ -855,11 +922,41 @@
 	faction_lock = list(FACTION_SOM)
 	cost = 200
 
+/datum/supply_packs/imports/vx16nachtreiher
+	name = "VX-16 Nachtreiher (Sons of Mars Supply)"
+	contains = list(/obj/item/weapon/gun/shotgun/pump/nachtreiher)
+	faction_lock = list(FACTION_SOM)
+	cost = 250
+
 /datum/supply_packs/imports/vx33caliver
 	name = "VX-33 Caliver (Sons of Mars Supply)"
 	contains = list(/obj/item/weapon/gun/energy/lasgun/lasrifle/volkite/caliver)
 	faction_lock = list(FACTION_SOM)
 	cost = 325
+
+/datum/supply_packs/imports/v35battlerifle
+	name = "V-35 battle rifle (Sons of Mars Supply)"
+	contains = list(/obj/item/weapon/gun/rifle/som_big)
+	faction_lock = list(FACTION_SOM)
+	cost = 350
+
+/datum/supply_packs/imports/v35at
+	name = "V-35 AT magazine (Sons of Mars Supply)"
+	contains = list(/obj/item/ammo_magazine/rifle/som_big/anti_armour)
+	faction_lock = list(FACTION_SOM)
+	cost = 20
+
+/datum/supply_packs/imports/v35inc
+	name = "V-35 incendiary magazine (Sons of Mars Supply)"
+	contains = list(/obj/item/ammo_magazine/rifle/som_big/incendiary)
+	faction_lock = list(FACTION_SOM)
+	cost = 20
+
+/datum/supply_packs/imports/volkitegrenadebox
+	name = "VX-30 Volkite grenade box (Sons of Mars Supply)"
+	contains = list(/obj/item/storage/box/visual/grenade/volkite)
+	faction_lock = list(FACTION_SOM)
+	cost = 500
 
 /datum/supply_packs/imports/somsmgammo
 	name = "V-21 AP submachinegun magazine (10x20mm) (Sons of Mars Supply)"

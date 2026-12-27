@@ -45,6 +45,15 @@
 			/obj/item/weapon/gun/energy/lasgun/lasrifle/volkite/serpenta = 2,
 			/obj/item/cell/lasgun/volkite/small = -1,
 			/obj/item/cell/lasgun/volkite = -1,
+			/obj/item/cell/lasgun/lasrifle = -1,
+			/obj/item/cell/lasgun/volkite/powerpack/marine = -1,
+			/obj/item/cell/lasgun/volkite/powerpack/marine/backpack = -1,
+			/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_rifle = -1,
+			/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_sniper = -1,
+			/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_carbine = -1,
+			/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_mlaser = -1,
+			/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_pistol = -1,
+			/obj/item/weapon/gun/energy/lasgun/lasrifle/tesla = 2,
 		),
 		"SMGs" = list(
 			/obj/item/weapon/gun/smg/som = -1,
@@ -58,6 +67,7 @@
 			/obj/item/ammo_magazine/smg/uzi = -1,
 			/obj/item/weapon/gun/smg/mp7 = -1,
 			/obj/item/ammo_magazine/smg/mp7 = -1,
+			/obj/item/ammo_magazine/smg/mfsmg = -1,
 			/obj/item/weapon/gun/smg/skorpion = -1,
 			/obj/item/ammo_magazine/smg/skorpion = -1,
 			/obj/item/weapon/gun/smg/standard_smg = -1,
@@ -105,6 +115,8 @@
 			/obj/item/weapon/gun/shotgun/som/burst = 2,
 			/obj/item/weapon/gun/shotgun/double/sawn = 5,
 			/obj/item/weapon/gun/shotgun/pump/trenchgun = 5,
+			/obj/item/ammo_magazine/shotgun/volkite = -1,
+			/obj/item/ammo_magazine/handful/volkite = -1,
 		),
 		"Machinegun" = list(
 			/obj/item/weapon/gun/rifle/standard_lmg = -1,
@@ -129,6 +141,11 @@
 			/obj/item/weapon/gun/pistol/som = -1,
 			/obj/item/ammo_magazine/pistol/som = -1,
 			/obj/item/ammo_magazine/pistol/som/extended = 40,
+			/obj/item/weapon/gun/pistol/huf_pp98 = -1,
+			/obj/item/ammo_magazine/pistol/standard_pistol/huf_pp98 = -1,
+			/obj/item/ammo_magazine/pistol/standard_pistol/huf_pp98/extended = 20,
+			/obj/item/weapon/gun/pistol/huf_mf45 = -1,
+			/obj/item/ammo_magazine/pistol/standard_pistol/huf_mf45 = -1,
 			/obj/item/weapon/gun/pistol/plasma_pistol = -1,
 			/obj/item/ammo_magazine/pistol/plasma_pistol = -1,
 			/obj/item/weapon/gun/pistol/standard_pistol = -1,
@@ -161,9 +178,11 @@
 			/obj/item/explosive/grenade/smokebomb/neuro = 5,
 			/obj/item/explosive/grenade/smokebomb/neuro/alt = 3,
 			/obj/item/explosive/grenade/smokebomb/acid = 5,
+			/obj/item/explosive/grenade/smokebomb/aphrotoxin = 5,
 			/obj/item/explosive/grenade/smokebomb/sleep = 10,
 			/obj/item/explosive/grenade/chem_grenade/teargas = 10,
 			/obj/item/explosive/grenade/bullet/laser = 30,
+			/obj/item/explosive/grenade/bullet/volkite = 10,
 			/obj/item/explosive/grenade/bullet/hefa = 5,
 			/obj/item/explosive/grenade/emp = 5,
 			/obj/item/explosive/grenade/cagenade = 3,
@@ -454,6 +473,7 @@
 			/obj/item/storage/pill_bottle/paracetamol = -1,
 			/obj/item/storage/pill_bottle/isotonic = -1,
 			/obj/item/storage/pill_bottle = -1,
+			/obj/item/storage/pill_bottle/aphrotoxin = 5,
 		),
 		"Auto Injector" = list(
 			/obj/item/reagent_containers/hypospray/autoinjector/bicaridine = -1,
@@ -472,6 +492,7 @@
 			/obj/item/reagent_containers/hypospray/autoinjector/quickclot = 10,
 			/obj/item/reagent_containers/hypospray/autoinjector/medicalnanites = 20,
 			/obj/item/reagent_containers/hypospray/autoinjector/russian_red = 10,
+			/obj/item/reagent_containers/hypospray/autoinjector/aphrotoxin = 10,
 		),
 		"Heal Pack" = list(
 			/obj/item/stack/medical/heal_pack/gauze = -1,
@@ -499,6 +520,7 @@
 			/obj/item/storage/pill_bottle/dylovene = -1,
 			/obj/item/storage/pill_bottle/paracetamol = -1,
 			/obj/item/storage/pill_bottle/isotonic = -1,
+			/obj/item/storage/pill_bottle/aphrotoxin = 5,
 			/obj/item/storage/pill_bottle = -1,
 		),
 		"Auto Injector" = list(
@@ -518,6 +540,7 @@
 			/obj/item/reagent_containers/hypospray/autoinjector/quickclot = 10,
 			/obj/item/reagent_containers/hypospray/autoinjector/medicalnanites = 20,
 			/obj/item/reagent_containers/hypospray/autoinjector/russian_red = 10,
+			/obj/item/reagent_containers/hypospray/autoinjector/aphrotoxin = 10,
 		),
 		"Heal Pack" = list(
 			/obj/item/stack/medical/heal_pack/gauze = -1,
@@ -536,7 +559,7 @@
 /obj/machinery/vending/som/armor_supply
 	name = "\improper High Quality Mining Equipment"
 	faction = FACTION_SOM
-	desc = "An automated equipment rack hooked up to a colossal storage of armor and accessories. Ninetails designed a new vendor that utilizes bluespace technology to send surplus equipment from outer colonies' sweatshops to your hands! Be grateful."
+	desc = "An automated equipment rack hooked up to a colossal storage of armor and accessories. SFMC designed a new vendor that utilizes bluespace technology to send surplus equipment from outer colonies' sweatshops to your hands! Be grateful."
 	icon_state = "surplus_armor"
 	icon_vend = "surplus_armor_vend"
 	icon_deny = "surplus_armor_deny"
@@ -602,7 +625,6 @@
 			/obj/item/armor_module/module/binoculars = -1,
 			/obj/item/armor_module/module/artemis = -1,
 			/obj/item/armor_module/module/antenna = -1,
-			/obj/item/armor_module/module/helmet_iff = -1,
 			/obj/item/armor_module/module/welding/som = 2,
 			/obj/item/armor_module/module/fire_proof/som = 2,
 			/obj/item/armor_module/module/fire_proof_helmet = 2,
@@ -624,6 +646,7 @@
 			/obj/item/armor_module/armor/arms/marine/vsd_hardsuit/clementia = -1,
 			/obj/item/armor_module/armor/legs/marine/vsd_hardsuit/clementia = -1,
 			/obj/item/clothing/head/modular/marine/vsd_hardsuit/clementia = -1,
+			/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/aphrodite = -1,
 			/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/hephaestus = -1,
 			/obj/item/armor_module/armor/arms/marine/vsd_hardsuit/hephaestus = -1,
 			/obj/item/armor_module/armor/legs/marine/vsd_hardsuit/hephaestus = -1,
@@ -651,6 +674,7 @@
 			/obj/item/armor_module/armor/arms/marine/vsd_hardsuit/clementia = -1,
 			/obj/item/armor_module/armor/legs/marine/vsd_hardsuit/clementia = -1,
 			/obj/item/clothing/head/modular/marine/vsd_hardsuit/clementia = -1,
+			/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/aphrodite = -1,
 			/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/hephaestus = -1,
 			/obj/item/armor_module/armor/arms/marine/vsd_hardsuit/hephaestus = -1,
 			/obj/item/armor_module/armor/legs/marine/vsd_hardsuit/hephaestus = -1,
@@ -663,7 +687,7 @@
 /obj/machinery/vending/som/uniform_supply
 	name = "\improper SOMdrobe"
 	faction = FACTION_SOM
-	desc = "An automated equipment rack hooked up to a colossal storage of clothing and accessories. Ninetails designed a new vendor that utilizes bluespace technology to send surplus equipment from outer colonies' sweatshops to your hands! Be grateful."
+	desc = "An automated equipment rack hooked up to a colossal storage of clothing and accessories. SFMC designed a new vendor that utilizes bluespace technology to send surplus equipment from outer colonies' sweatshops to your hands! Be grateful."
 	icon_state = "surplus_clothes"
 	icon_vend = "surplus_clothes_vend"
 	icon_deny = "surplus_clothes_deny"
@@ -831,6 +855,15 @@
 			/obj/item/clothing/under/marine/shortsblack = -1,
 			/obj/item/clothing/under/marine/shortsred = -1,
 			/obj/item/clothing/under/marine/shortsblue = -1,
+			/obj/item/clothing/under/lewd/panties = -1,
+			/obj/item/clothing/under/lewd/chaps = -1,
+			/obj/item/clothing/under/lewd/corset = -1,
+			/obj/item/clothing/under/lewd/stripper = -1,
+			/obj/item/clothing/under/lewd/stripper/string = -1,
+			/obj/item/clothing/under/lewd/stripper/green = -1,
+			/obj/item/clothing/under/lewd/gear_harness = -1,
+			/obj/item/clothing/under/lewd/keyholesweater = -1,
+			/obj/item/clothing/under/lewd/stripper/mankini = -1,
 			/obj/item/clothing/under/swimsuit/black = -1,
 			/obj/item/clothing/under/swimsuit/blue = -1,
 			/obj/item/clothing/under/swimsuit/green = -1,
@@ -874,6 +907,7 @@
 			/obj/item/clothing/under/shorts/blue = -1,
 			/obj/item/clothing/under/shorts/green = -1,
 			/obj/item/clothing/under/dress/maid = -1,
+			/obj/item/clothing/under/dress/maid/sexy = -1,
 			/obj/item/clothing/shoes/high_heels = -1,
 			/obj/item/clothing/shoes/high_heels/red = -1,
 			/obj/item/clothing/head/bunny_ears = -1,
@@ -914,6 +948,7 @@
 			/obj/item/clothing/underwear/socks/socks_knee_stir = -1,
 			/obj/item/clothing/underwear/socks/socks_knee_m = -1,
 			/obj/item/clothing/underwear/socks/socks_norm_stir = -1,
+			/obj/item/clothing/underwear/socks/socks_latex = -1,
 			/obj/item/clothing/underwear/socks/fishnet = -1,
 			/obj/item/clothing/underwear/socks/fishnet_gags = -1,
 
@@ -922,6 +957,7 @@
 			/obj/item/clothing/underwear/undies/male_stripe = -1,
 			/obj/item/clothing/underwear/undies/male_midway = -1,
 			/obj/item/clothing/underwear/undies/male_longjohns = -1,
+			/obj/item/clothing/underwear/undies/male_kinky = -1,
 			/obj/item/clothing/underwear/undies/male_mankini = -1,
 			/obj/item/clothing/underwear/undies/male_hearts = -1,
 			/obj/item/clothing/underwear/undies/male_commie = -1,
@@ -941,12 +977,16 @@
 			/obj/item/clothing/underwear/undies/panties_neko = -1,
 			/obj/item/clothing/underwear/undies/striped_panties = -1,
 			/obj/item/clothing/underwear/undies/lizared = -1,
+			/obj/item/clothing/underwear/undies/female_kinky = -1,
 			/obj/item/clothing/underwear/undies/panties_commie = -1,
 			/obj/item/clothing/underwear/undies/panties_usa = -1,
 			/obj/item/clothing/underwear/undies/panties_uk = -1,
 			/obj/item/clothing/underwear/undies/panties_cow = -1,
 			/obj/item/clothing/underwear/undies/panties_fisnhet = -1,
 			/obj/item/clothing/underwear/undies/panties_fisnhet_alt = -1,
+			/obj/item/clothing/underwear/undies/panties_latex = -1,
+			/obj/item/clothing/underwear/undies/panties_chastbelt = -1,
+			/obj/item/clothing/underwear/undies/panties_chastcage = -1,
 			/obj/item/clothing/underwear/undies/loincloth = -1,
 			/obj/item/clothing/underwear/undies/loincloth_alt = -1,
 
@@ -968,6 +1008,7 @@
 			/obj/item/clothing/underwear/bra/bandages = -1,
 			/obj/item/clothing/underwear/bra/striped_bra = -1,
 			/obj/item/clothing/underwear/bra/lizared = -1,
+			/obj/item/clothing/underwear/bra/bra_kinky = -1,
 			/obj/item/clothing/underwear/bra/bra_commie = -1,
 			/obj/item/clothing/underwear/bra/bra_assblastusa = -1,
 			/obj/item/clothing/underwear/bra/bra_uk = -1,
@@ -978,6 +1019,12 @@
 			/obj/item/clothing/underwear/bra/fishnet_base = -1,
 			/obj/item/clothing/underwear/bra/fishnet_sleeves_alt = -1,
 			/obj/item/clothing/underwear/bra/fishnet_base_alt = -1,
+			/obj/item/clothing/underwear/bra/latex = -1,
+			/obj/item/clothing/underwear/bra/chastbra = -1,
+			/obj/item/clothing/underwear/bra/pasties = -1,
+			/obj/item/clothing/underwear/bra/pasties_alt = -1,
+			/obj/item/clothing/underwear/bra/shibari = -1,
+			/obj/item/clothing/underwear/bra/shibari_sleeves = -1,
 			/obj/item/clothing/underwear/bra/sports = -1,
 			/obj/item/clothing/underwear/bra/sports_alt = -1,
 

@@ -206,10 +206,16 @@ GLOBAL_LIST_INIT(commander_gear_listed_products, list(
 GLOBAL_LIST_INIT(smartgunner_gear_listed_products, list(
 	/obj/effect/vendor_bundle/smartgunner_pistol = list(CAT_ESS, "SP-13 Smart Machinepistol", 0, "white"),
 	/obj/effect/vendor_bundle/smartgunner_autopistol = list(CAT_ESS, "SP-28 Smart Autopistol", 0, "white"),
+	/obj/effect/vendor_bundle/smartgunner_impactpistol = list(CAT_ESS, "SP-45 Smart Pistol", 0, "white"),
+	/obj/effect/vendor_bundle/smartgunner_appistol = list(CAT_ESS, "SP-57 Smart Pistol", 0, "white"),
 	/obj/item/ammo_magazine/pistol/standard_pistol/smart_pistol = list(CAT_SGSUP, "SP-13 Smart Pistol Ammo", 1, "black"),
 	/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol = list(CAT_SGSUP, "SP-28 Smart Pistol Ammo", 1, "black"),
+	/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol = list(CAT_SGSUP, "SP-45 Smart Pistol Ammo", 1, "black"),
+	/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol = list(CAT_SGSUP, "SP-57 Smart Pistol Ammo", 1, "black"),
 	/obj/item/weapon/gun/rifle/standard_smartmachinegun = list(CAT_SGSUP, "SG-29 Smart Machine Gun", 21, "orange"), //If a smartgunner buys a SG-29, then they will have points to purchase 6 SG-29 drums
 	/obj/item/ammo_magazine/standard_smartmachinegun = list(CAT_SGSUP, "SG-29 Ammo Drum", 4, "black"),
+	/obj/item/weapon/gun/rifle/rapid_smartmachinegun = list(CAT_SGSUP, "SG-249 Smart Light Machine Gun", 21, "orange"), //If a smartgunner buys a SG-249, then they will have points to purchase 6 SG-249 boxes
+	/obj/item/ammo_magazine/rapid_smartmachinegun = list(CAT_SGSUP, "SG-249 Ammo Box", 4, "black"),
 	/obj/item/weapon/gun/rifle/standard_smartcarbine = list(CAT_SGSUP, "SG-30 Smart Carbine", 21, "orange"), //If a smartgunner buys a SG-30, then they will have points to purchase 12 SG-30 magazines
 	/obj/item/ammo_magazine/rifle/standard_smartcarbine = list(CAT_SGSUP, "SG-30 Smart Carbine Magazine", 2, "black"),
 	/obj/item/weapon/gun/minigun/smart_minigun = list(CAT_SGSUP, "SG-85 Smart Handheld Gatling Gun", 27, "orange"), //If a smartgunner buys a SG-85, then they should be able to buy only 1 powerpack and 2 ammo bins

@@ -15,6 +15,16 @@ SMARTGUNS
 	contains = list(/obj/item/ammo_magazine/standard_smartmachinegun)
 	cost = 50
 
+/datum/supply_packs/smartguns/smartgun
+	name = "SG-249 smart light machine gun"
+	contains = list(/obj/item/weapon/gun/rifle/rapid_smartmachinegun)
+	cost = 400
+
+/datum/supply_packs/smartguns/smartgun_ammo
+	name = "SG-249 ammo box"
+	contains = list(/obj/item/ammo_magazine/rapid_smartmachinegun)
+	cost = 50
+
 /datum/supply_packs/smartguns/smart_carbine
 	name = "SG-30 smart carbine"
 	contains = list(/obj/item/weapon/gun/rifle/standard_smartcarbine)

@@ -28,6 +28,36 @@
 	contains = list(/obj/item/ammo_magazine/rifle/boltclip/dragoon/pox)
 	cost = 100
 
+/datum/supply_packs/weapons/smart_ap_pistol
+	name = "TX57 smart pistol"
+	contains = list(/obj/item/weapon/gun/pistol/smart_ap_pistol)
+	cost = 100
+
+/datum/supply_packs/weapons/smart_ap_pistol_mag
+	name = "TX57 smart pistol ammo"
+	contains = list(/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol)
+	cost = 5
+
+/datum/supply_packs/weapons/smart_impact_pistol
+	name = "TX45 smart autopistol"
+	contains = list(/obj/item/weapon/gun/pistol/smart_impact_pistol)
+	cost = 125
+
+/datum/supply_packs/weapons/smart_impact_pistol_ammo
+	name = "TX45 smart autopistol ammo"
+	contains = list(/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol)
+	cost = 5
+
+/datum/supply_packs/weapons/smart_autopistol
+	name = "TX28 smart autopistol"
+	contains = list(/obj/item/weapon/gun/pistol/smart_fastpistol)
+	cost = 175
+
+/datum/supply_packs/weapons/smart_autopistol_ammo
+	name = "TX28 smart autopistol ammo"
+	contains = list(/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol)
+	cost = 5
+
 /datum/supply_packs/weapons/laserweapons
 	name = "Standard laser weapon bundle" // Since we can buy an xray laser rifle but not regular ones?
 	contains = list(/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_carbine, //300x4 = 1200 + backpack and pouch
