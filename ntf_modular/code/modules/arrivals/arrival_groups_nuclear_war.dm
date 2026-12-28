@@ -5,6 +5,7 @@
 	min_players = 3
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	roles = list(/datum/arrival_role/nuclear_war_forecon, /datum/arrival_role/nuclear_war_forecon, /datum/arrival_role/nuclear_war_forecon_engi, /datum/arrival_role/nuclear_war_forecon_smart, /datum/arrival_role/nuclear_war_forecon_med, /datum/arrival_role/nuclear_war_forecon_leader)
+	radio_message = "Forward recon squad is sent down to the AO."
 
 /datum/arrival_group/nuclear_war/civilian
 	name = "Colonist Survivors"
@@ -28,7 +29,7 @@
 	briefing = list("The SOM command has lost contact with your squad and your shuttle controls is hijacked somehow and is forced to land. You are to hold position and fortify your surroundings until extraction or reinforcements arrive.")
 	min_players = 3
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
-	roles = list(/datum/arrival_role/nuclear_war_som, /datum/arrival_role/nuclear_war_som_med, /datum/arrival_role/nuclear_war_som_breacher, /datum/arrival_role/nuclear_war_som_leader)
+	roles = list(/datum/arrival_role/nuclear_war_som, /datum/arrival_role/nuclear_war_som_medic, /datum/arrival_role/nuclear_war_som_breacher, /datum/arrival_role/nuclear_war_som_leader)
 
 /datum/arrival_group/nuclear_war/kn
 	name = "KN Squad"

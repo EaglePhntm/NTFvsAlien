@@ -61,14 +61,14 @@
 	)
 
 /datum/game_mode/infestation/nuclear_war/post_setup()
-	//send survivors
-	var/datum/arrival_group/group = SSarrivals.pick_group(length(SSarrivals.waiting_ghosts()), /datum/arrival_group/nuclear_war)
-	group?.ask_ghosts()
+	var/client_count = length(GLOB.whitelisted_clients)
 	// Initialize xeno unlocking
 	setup_xeno_unlocks()
-	var/client_count = length(GLOB.whitelisted_clients)
 	if(client_count >= NUCLEAR_WAR_MECH_MINIMUM_POP_REQUIRED)
 		evo_requirements[/datum/xeno_caste/queen] -= 1
+		//send survivors
+		var/datum/arrival_group/group = SSarrivals.pick_group(length(SSarrivals.waiting_ghosts()), /datum/arrival_group/nuclear_war)
+		group?.ask_ghosts()
 	if(client_count >= NUCLEAR_WAR_TANK_MINIMUM_POP_REQUIRED)
 		evo_requirements[/datum/xeno_caste/queen] -= 1
 
@@ -96,11 +96,11 @@
 		teles.set_destructible(TRUE)
 
 /datum/game_mode/infestation/nuclear_war/proc/setup_xeno_unlocks()
-	var/drop_time = shutters_drop_time
+	var/drop_time = deploy_time_lock
 	// Unlocks: Tier 1 at start, Tier 2 at 1/3, Tier 3 at 2/3, Tier 4 at drop
-	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 1), deploy_time_lock * 0.33)
-	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 2), deploy_time_lock * 0.66)
-	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 3), deploy_time_lock)
+	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 1), drop_time * 0.33)
+	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 2), drop_time * 0.66)
+	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 3), drop_time)
 
 /datum/game_mode/infestation/nuclear_war/proc/unlock_stage(stage)
 	var/list/unlocks

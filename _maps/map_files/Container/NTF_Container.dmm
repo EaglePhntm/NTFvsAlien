@@ -5249,7 +5249,14 @@
 	dir = 8
 	},
 /obj/structure/table/mainship/nometal,
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/secure_data{
+	dir = 1;
+	pixel_x = 10
+	},
+/obj/machinery/computer/skills{
+	pixel_x = -8;
+	dir = 1
+	},
 /turf/open/floor/mainship/floor,
 /area/mainship/command/cic)
 "eOI" = (
@@ -5611,8 +5618,15 @@
 	},
 /area/mainship/command/cic)
 "fcY" = (
-/obj/machinery/camera/autoname/mainship,
-/turf/open/floor/plating/mainship,
+/obj/machinery/computer/faction_wages{
+	pixel_x = -10;
+	pixel_y = -8
+	},
+/obj/machinery/computer/faction_bank{
+	pixel_x = 10;
+	pixel_y = -8
+	},
+/turf/closed/wall/mainship,
 /area/mainship/command/cic)
 "fdY" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -6126,6 +6140,14 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/hangar)
+"fAx" = (
+/obj/effect/urban/decal/dirt,
+/obj/machinery/computer/mecha{
+	pixel_y = -10;
+	dir = 1
+	},
+/turf/open/floor/plating/mainship,
+/area/mainship/command/cic)
 "fAA" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 4
@@ -8291,7 +8313,22 @@
 	name = "Window Shutters"
 	},
 /obj/structure/table/wood/fancy,
-/obj/machinery/faxmachine/cmp,
+/obj/machinery/computer/liaison_office{
+	pixel_x = -10;
+	pixel_y = -10
+	},
+/obj/machinery/computer/communications/ntc{
+	pixel_x = 10;
+	pixel_y = -10
+	},
+/obj/machinery/computer/faction_wages{
+	pixel_x = -10;
+	pixel_y = 10
+	},
+/obj/machinery/computer/faction_bank{
+	pixel_x = 10;
+	pixel_y = 10
+	},
 /turf/open/floor/carpet{
 	dir = 9;
 	icon_state = "carpetside"
@@ -9022,6 +9059,17 @@
 	pixel_x = -3;
 	pixel_y = 5
 	},
+/obj/item/minimap_tablet{
+	pixel_x = 9;
+	pixel_y = 5
+	},
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
+/obj/item/squad_transfer_tablet{
+	pixel_y = 5;
+	pixel_x = -5
+	},
 /turf/open/floor/mainship/floor,
 /area/mainship/command/cic)
 "iCy" = (
@@ -9225,6 +9273,11 @@
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/hallways/port_hallway)
+"iKo" = (
+/obj/effect/urban/decal/dirt,
+/obj/effect/urban/decal/dirt,
+/turf/open/floor/mainship/mono,
+/area/mainship/command/cic)
 "iKw" = (
 /obj/machinery/light/mainship,
 /turf/open/floor/mainship/red,
@@ -9452,7 +9505,7 @@
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
-/turf/open/floor/plating/mainship,
+/turf/closed/wall/mainship,
 /area/mainship/command/cic)
 "iXz" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -16042,6 +16095,7 @@
 /area/mainship/command/cic)
 "oXA" = (
 /obj/structure/prop/mainship/sensor_computer3/black,
+/obj/machinery/camera/autoname/mainship,
 /turf/open/floor/plating/mainship,
 /area/mainship/command/cic)
 "oXY" = (
@@ -19643,6 +19697,26 @@
 /obj/item/uav_turret/droid,
 /turf/open/floor/mainship,
 /area/mainship/command/airoom)
+"sAj" = (
+/obj/structure/table/mainship,
+/obj/machinery/computer/liaison_office{
+	pixel_x = -10;
+	pixel_y = -10
+	},
+/obj/machinery/computer/communications/ntc{
+	pixel_x = 10;
+	pixel_y = -10
+	},
+/obj/machinery/computer/faction_wages{
+	pixel_x = -10;
+	pixel_y = 10
+	},
+/obj/machinery/computer/faction_bank{
+	pixel_x = 10;
+	pixel_y = 10
+	},
+/turf/open/floor/urban/wood,
+/area/mainship/command/corporateliaison)
 "sAt" = (
 /turf/open/floor/mainship_hull/dir{
 	dir = 9
@@ -20999,6 +21073,9 @@
 	points = 10000;
 	pixel_x = -7
 	},
+/obj/item/supplytablet{
+	pixel_y = 5
+	},
 /turf/open/floor/mainship/floor,
 /area/mainship/command/corporateliaison)
 "tPF" = (
@@ -21540,6 +21617,9 @@
 /obj/structure/transmitter/desk{
 	phone_category = "Command";
 	phone_id = "NT CEO Office"
+	},
+/obj/machinery/faxmachine/cmp{
+	pixel_y = 15
 	},
 /turf/open/floor/carpet{
 	dir = 5;
@@ -24326,6 +24406,9 @@
 /turf/open/floor/prison/kitchen,
 /area/mainship/living/cafeteria)
 "wOY" = (
+/obj/machinery/light{
+	dir = 8
+	},
 /obj/structure/bed/chair/comfy,
 /turf/open/floor/wood,
 /area/sulaco/liaison/quarters{
@@ -27337,7 +27420,7 @@ mWX
 mWX
 mWX
 psU
-psU
+fAx
 iXw
 hjN
 hQG
@@ -27648,7 +27731,7 @@ jQM
 ezP
 oBa
 oBa
-ezP
+iKo
 hjN
 nEk
 oSm
@@ -28652,7 +28735,7 @@ csR
 eNV
 nRA
 csh
-vav
+sAj
 eNV
 bET
 hcG

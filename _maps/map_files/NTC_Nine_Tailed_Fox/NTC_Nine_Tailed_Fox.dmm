@@ -819,6 +819,7 @@
 /obj/machinery/light/blue{
 	dir = 1
 	},
+/obj/structure/reagent_dispensers/beerkeg,
 /turf/open/floor/urban/wood/blackwood,
 /area/mainship/groundhq/ntf/crimsonveil)
 "aKk" = (
@@ -12308,6 +12309,7 @@
 /area/mainship/squads/general)
 "kgT" = (
 /obj/structure/curtain/open/temple,
+/obj/structure/reagent_dispensers/beerkeg,
 /turf/open/floor/mainship_hull,
 /area/mainship/groundhq/ntf/crimsonveil)
 "kgV" = (
@@ -19700,12 +19702,7 @@
 	})
 "qbG" = (
 /obj/machinery/computer/mecha{
-	pixel_y = -10;
-	pixel_x = -10
-	},
-/obj/machinery/computer/funds{
-	pixel_y = -10;
-	pixel_x = 10
+	pixel_y = -10
 	},
 /turf/closed/wall/mainship,
 /area/mainship/command/cic)
@@ -20109,6 +20106,10 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
+"qrJ" = (
+/obj/machinery/atm,
+/turf/closed/wall/mainship,
+/area/mainship/groundhq/ntf/crimsonveil)
 "qrN" = (
 /obj/machinery/power/port_gen/pacman,
 /obj/item/stack/sheet/mineral/phoron{
@@ -35560,7 +35561,7 @@ tQI
 srV
 aya
 mFm
-aya
+cmh
 urx
 kkx
 izo
@@ -35798,7 +35799,7 @@ kyS
 sgM
 aya
 mFm
-cmh
+aya
 urx
 kkx
 izo
@@ -47342,7 +47343,7 @@ hXu
 uQq
 aMa
 rRj
-aMa
+mEI
 tIk
 lpM
 pin
@@ -57588,7 +57589,7 @@ rSp
 rSp
 rSp
 vpC
-vpC
+qrJ
 aUk
 kXK
 lEE

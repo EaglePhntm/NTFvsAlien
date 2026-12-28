@@ -15,7 +15,7 @@
 	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 4, /obj/item/stack/sheet/plasteel/large_stack = 2)
 
 /datum/arrival_role/nuclear_war_forecon_med
-	job = /datum/job/terragov/squad/medic/npc //npc for outfits
+	job = /datum/job/terragov/squad/corpsman/npc //npc for outfits
 	uses_job_spawn = TRUE
 	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 1, /obj/item/stack/sheet/plasteel/large_stack = 1)
 
@@ -72,6 +72,11 @@
 
 /datum/arrival_role/nuclear_war_som_medic
 	job = /datum/job/som/ert/medic
+	uses_job_spawn = TRUE
+	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 1, /obj/item/stack/sheet/plasteel/large_stack = 1)
+
+/datum/arrival_role/nuclear_war_som_leader
+	job = /datum/job/som/ert/leader
 	uses_job_spawn = TRUE
 	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 1, /obj/item/stack/sheet/plasteel/large_stack = 1)
 

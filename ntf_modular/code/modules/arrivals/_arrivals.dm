@@ -56,7 +56,7 @@ SUBSYSTEM_DEF(arrivals)
 			. += ghost
 
 /// A random group that fits this mode and this many ghosts. Null if there's none.
-/datum/controller/subsystem/arrivals/proc/pick_group(ghost_count, /datum/arrival_group/arrival_types = /datum/arrival_group)
+/datum/controller/subsystem/arrivals/proc/pick_group(ghost_count, datum/arrival_group/arrival_types = /datum/arrival_group)
 	var/list/options = list()
 	for(var/group_type in subtypesof(arrival_types))
 		var/datum/arrival_group/group = new group_type
