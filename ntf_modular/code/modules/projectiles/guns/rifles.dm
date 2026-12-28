@@ -1740,7 +1740,7 @@
 
 /obj/item/weapon/gun/rifle/rapid_smartmachinegun
 	name = "\improper FN SG-249 smart machine gun"
-	desc = "The FN SG-249 is an alternative IFF-capable light machine gun. It's known for its ability to lay down rapid suppressive fire to support advancing troops very well. The light variant carries 200 round magazines and fires much faster than its medium counterpart at the expense of stopping power per round, requiring the operator to be mindful of their ammo. Requires special training and it cannot turn off IFF. It uses specialized 5.56 smart ammunition."
+	desc = "The FN SG-249 is an alternative IFF-capable light machine gun. It's known for its ability to lay down rapid suppressive fire to support advancing troops very well. The light variant carries 200 round magazines and fires much faster than its medium counterpart at the expense of stopping power per round, requiring the operator to be mindful of their ammo. Requires special training, cannot support an integrated motion tracker and it cannot turn off IFF. It uses specialized 5.56 smart ammunition."
 	icon_state = "sg249"
 	worn_icon_state = "sg249"
 	icon = 'ntf_modular/icons/obj/items/guns/machineguns64.dmi'
@@ -1792,8 +1792,8 @@
 	placed_overlay_iconstate = "smartgun"
 
 /obj/item/ammo_magazine/rapid_smartmachinegun
-	name = "\improper SG-249 drum magazine"
-	desc = "A wide drum magazine carefully filled to capacity with 10x26mm specialized smart rounds."
+	name = "\improper SG-249 box magazine"
+	desc = "A wide box carefully filled to capacity with 5.56 specialized smart rounds."
 	caliber = CALIBER_556X45
 	icon_state = "sg249"
 	icon = 'ntf_modular/icons/obj/items/ammo/machinegun.dmi'
@@ -1801,7 +1801,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	default_ammo = /datum/ammo/bullet/lightsmartmachinegun
 	max_rounds = 200
-	reload_delay = 1.5 SECONDS
+	reload_delay = 1.75 SECONDS
 
 /datum/ammo/bullet/lightsmartmachinegun
 	name = "light smartmachinegun bullet"
