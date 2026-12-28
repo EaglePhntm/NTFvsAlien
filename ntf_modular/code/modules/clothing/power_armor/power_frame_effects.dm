@@ -99,18 +99,15 @@
 
 // Knockdowns.
 
-/// Notes what hit the wearer this tick, so a knockdown that follows knows where it came from.
-/datum/power_frame/proc/record_hit(atom/source, kind, direction)
+/// Notes what hit the wearer this tick, so a knockdown that follows knows who to blame.
+/datum/power_frame/proc/record_hit(atom/source, kind, strength)
 	// Snapshot the hit, never retain the attacker beyond its lifetime.
-	hit_unstoppable = is_unstoppable_source(source, kind)
+	hit_strength = strength || get_strike_strength(source, kind)
 	hit_ref = source ? ref(source) : null
 	hit_kind = kind
-	if(!direction && source && wearer)
-		direction = get_dir(wearer, source)
-	hit_side = facing_side(direction)
 	hit_time = world.time
 
-/// Front, side or back, for an attack coming from `direction` (from the wearer towards the attacker).
+/// Front, side or back, for something in `direction` from the wearer.
 /datum/power_frame/proc/facing_side(direction)
 	// Someone on the wearer's own tile is right up against them, not in front.
 	if(!direction || !wearer)
@@ -124,45 +121,78 @@
 		return POWER_ARMOR_FROM_BACK
 	return POWER_ARMOR_FROM_SIDE
 
-/// Whether `source` hits too hard for the gyros: a big xeno, or anyone leaping or charging into the wearer.
-/datum/power_frame/proc/is_unstoppable_source(atom/source, kind)
-	if(kind == "projectile" || !isliving(source))
-		return FALSE
+/// How hard `source` tries to knock the wearer over. Xenos below tier two count as small.
+/datum/power_frame/proc/get_strike_strength(atom/source, kind)
+	if(!isliving(source))
+		return POWER_ARMOR_STRIKE_HUMAN
 	var/mob/living/attacker = source
-	if(attacker.throwing)
-		return TRUE
-	if(!isxeno(attacker))
-		return FALSE
-	var/mob/living/carbon/xenomorph/xeno = attacker
-	return xeno.mob_size >= MOB_SIZE_BIG || (xeno.xeno_flags & XENO_LEAPING) || xeno.is_charging >= CHARGE_ON
+	if(attacker.mob_size >= MOB_SIZE_BIG)
+		return POWER_ARMOR_STRIKE_BIG
+	if(isxeno(attacker))
+		var/mob/living/carbon/xenomorph/xeno = attacker
+		return (xeno.tier in list(XENO_TIER_MINION, XENO_TIER_ZERO, XENO_TIER_ONE)) ? POWER_ARMOR_STRIKE_SMALL : POWER_ARMOR_STRIKE_MEDIUM
+	if(kind == "melee" && isvehicle(attacker.loc)) // Rammed or struck by what they're driving.
+		return POWER_ARMOR_STRIKE_BIG
+	return POWER_ARMOR_STRIKE_HUMAN
 
-/datum/power_frame/proc/knockdown_lands(unstoppable, kind, side)
-	if(!gyros_work() || unstoppable)
+/// Whether the gyros keep the wearer up against a strike. It costs power, and until they've recovered nothing else is caught.
+/datum/power_frame/proc/catch_strike(strength, striker)
+	// More of the strike that was just caught.
+	if(striker == caught_striker && world.time <= caught_time + POWER_ARMOR_STRIKE_WINDOW)
 		return TRUE
-	if(kind == "explosion")
-		return prob(blast_knockdown_chance())
-	switch(side)
-		if(POWER_ARMOR_FROM_FRONT)
-			return FALSE
-		if(POWER_ARMOR_FROM_SIDE)
-			return prob(side_knockdown_chance())
-		if(POWER_ARMOR_FROM_BACK)
-			return prob(back_knockdown_chance())
+	if(strength >= POWER_ARMOR_STRIKE_BIG || !gyros_work() || world.time < recover_until)
+		return FALSE
+	var/static/list/power_costs = list(20, 100, 500) // A standard cell holds 10000.
+	var/static/list/recovery_times = list(0.7 SECONDS, 3 SECONDS, 10 SECONDS)
+	var/static/list/shake_pixels = list(1, 2, 4)
+	var/static/list/flavor = list(null, "staggers, but holds!", "nearly topples!") // No text for humans.
+	if(cell.charge < power_costs[strength])
+		to_chat(wearer, span_warning("[suit] doesn't have the charge to keep you upright!"))
+		return FALSE
+	caught_striker = striker
+	caught_time = world.time
+	recover_until = world.time + recovery_times[strength]
+	use_power(power_costs[strength])
+	check_power_state()
+	hud_doll?.refresh(FALSE)
+	wearer.Shake(shake_pixels[strength], shake_pixels[strength], (0.2 + 0.2 * strength) SECONDS)
+	if(flavor[strength])
+		wearer.balloon_alert_to_viewers(flavor[strength])
+	playsound(wearer, 'sound/mecha/hydraulic.ogg', 10 + 10 * strength, TRUE)
+	start_trembling()
 	return TRUE
+
+/// Trembles until the gyros recover, a second at a time so other animations can't cut it short.
+/datum/power_frame/proc/start_trembling()
+	if(!tremble_timer && world.time < recover_until)
+		tremble_timer = addtimer(CALLBACK(src, PROC_REF(tremble)), 1 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
+
+/datum/power_frame/proc/tremble()
+	var/steps = min(10, recover_until - world.time)
+	if(!wearer || steps <= 0)
+		stop_trembling()
+		return
+	// pixel_w, as attacks and Shake() animate pixel_x and pixel_y.
+	var/rest = wearer.pixel_w
+	animate(wearer, pixel_w = rest + 1, time = 1, flags = ANIMATION_PARALLEL)
+	for(var/i in 3 to steps)
+		animate(pixel_w = rest + rand(-1, 1), time = 1)
+	animate(pixel_w = rest, time = 1)
+
+/datum/power_frame/proc/stop_trembling()
+	deltimer(tremble_timer)
+	tremble_timer = null
 
 /// Scale once, before the original status proc applies its own max, set or add semantics.
 /datum/power_frame/proc/status_duration(amount)
-	if(!falling)
-		var/resisted = FALSE
+	// Nothing to catch once they're on the floor.
+	if(!falling && !wearer.lying_angle)
 		var/usr_attacking = ismob(usr) && usr != wearer && get_dist(usr, wearer) <= 8
 		// Someone else's slash this tick doesn't decide whether this attacker knocks the wearer down.
 		if(hit_time == world.time && !(usr_attacking && hit_kind == "melee" && hit_ref != ref(usr)))
-			resisted = !knockdown_lands(hit_unstoppable, hit_kind, hit_side)
-		else if(usr_attacking)
-			resisted = !knockdown_lands(is_unstoppable_source(usr, "melee"), "melee", facing_side(get_dir(wearer, usr)))
-		if(resisted)
-			to_chat(wearer, span_notice("[suit]'s gyros catch you and keep you upright."))
-			playsound(wearer, 'sound/mecha/hydraulic.ogg', 20, TRUE)
+			if(catch_strike(hit_strength, hit_ref || hit_kind))
+				return 0
+		else if(usr_attacking && catch_strike(get_strike_strength(usr, "melee"), ref(usr)))
 			return 0
 	return amount * getup_multiplier()
 
