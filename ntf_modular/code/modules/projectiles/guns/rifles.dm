@@ -1801,7 +1801,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	default_ammo = /datum/ammo/bullet/lightsmartmachinegun
 	max_rounds = 200
-	reload_delay = 1.75 SECONDS
+	reload_delay = 2 SECONDS
 
 /datum/ammo/bullet/lightsmartmachinegun
 	name = "light smartmachinegun bullet"
