@@ -53,8 +53,16 @@
 ///Timer used to track the countdown to hive collapse due to lack of silos or corrupted generators
 	var/siloless_hive_timer
 
+	restricted_castes = list(
+		/datum/xeno_caste/runner, /datum/xeno_caste/sentinel, /datum/xeno_caste/defender,
+		/datum/xeno_caste/hunter, /datum/xeno_caste/warrior, /datum/xeno_caste/spitter, /datum/xeno_caste/bull, /datum/xeno_caste/puppeteer, /datum/xeno_caste/pyrogen, /datum/xeno_caste/wraith,
+		/datum/xeno_caste/gorger, /datum/xeno_caste/widow, /datum/xeno_caste/ravager, /datum/xeno_caste/praetorian, /datum/xeno_caste/boiler, /datum/xeno_caste/defiler, /datum/xeno_caste/crusher, /datum/xeno_caste/shrike, /datum/xeno_caste/behemoth, /datum/xeno_caste/warlock, /datum/xeno_caste/chimera, /datum/xeno_caste/reaper,
+		/datum/xeno_caste/king, /datum/xeno_caste/dragon
+	)
+
 /datum/game_mode/infestation/nuclear_war/post_setup()
-	var/client_count = length(GLOB.whitelisted_clients)
+	// Initialize xeno unlocking
+	setup_xeno_unlocks()
 	if(client_count >= NUCLEAR_WAR_MECH_MINIMUM_POP_REQUIRED)
 		evo_requirements[/datum/xeno_caste/queen] -= 1
 	if(client_count >= NUCLEAR_WAR_TANK_MINIMUM_POP_REQUIRED)
@@ -82,6 +90,32 @@
 	RegisterSignal(SSdcs, COMSIG_GLOB_NUKE_START, PROC_REF(on_nuke_started))
 	for(var/obj/item/teleporter_kit/indestructible/teles in GLOB.indestructible_teleporters)
 		teles.set_destructible(TRUE)
+
+/datum/game_mode/infestation/nuclear_war/proc/setup_xeno_unlocks()
+	var/drop_time = shutters_drop_time
+	// Unlocks: Tier 1 at start, Tier 2 at 1/3, Tier 3 at 2/3, Tier 4 at drop
+	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 1), deploy_time_lock * 0.33)
+	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 2), deploy_time_lock * 0.66)
+	addtimer(CALLBACK(src, PROC_REF(unlock_stage), 3), deploy_time_lock)
+
+/datum/game_mode/infestation/nuclear_war/proc/unlock_stage(stage)
+	var/list/unlocks
+	switch(stage)
+		if(1)
+			unlocks = GLOB.xeno_types_tier_one
+			for(var/mob/living/carbon/xenos in GLOB.xeno_mob_list)
+				xenos.balloon_alert(xenos, "The hive can now support tier 1 castes.")
+		if(2)
+			unlocks = GLOB.xeno_types_tier_two
+			for(var/mob/living/carbon/xenos in GLOB.xeno_mob_list)
+				xenos.balloon_alert(xenos, "The hive can now support tier 2 castes.")
+		if(3)
+			unlocks = GLOB.xeno_types_tier_three + GLOB.xeno_types_tier_four
+			for(var/mob/living/carbon/xenos in GLOB.xeno_mob_list)
+				xenos.balloon_alert(xenos, "The hive can now support all tiers of castes.")
+
+	for(var/caste_type in unlocks)
+		restricted_castes -= caste_type
 
 ///Called by [/datum/hive_status/normal/handle_ruler_timer()] after [NUCLEAR_WAR_HIVEMIND_COLLAPSE] elapses to end the round
 /datum/game_mode/infestation/nuclear_war/orphan_hivemind_collapse()

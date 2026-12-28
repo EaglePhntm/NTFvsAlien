@@ -432,7 +432,7 @@
 	cost = 300
 
 /datum/supply_packs/imports/lbar88export
-	name = "L&S EM-88 Squad Assault Weapon"
+	name = "Leone Arms EM-88 Squad Assault Weapon"
 	contains = list(/obj/item/weapon/gun/rifle/icc_assaultcarbine/exportautorifle)
 	cost = 360
 

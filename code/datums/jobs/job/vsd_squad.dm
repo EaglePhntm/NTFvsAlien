@@ -295,6 +295,10 @@ and at the same time Kurogane is pressured into playing along with SOM by their 
 	"}
 	minimap_icon = "medical"
 
+/datum/job/vsd_squad/medical/ripperdoc/after_spawn(mob/living/carbon/C, mob/M, latejoin = FALSE)
+	. = ..()
+	ADD_TRAIT(C, TRAIT_RESEARCHER, "[type]")
+
 /datum/outfit/job/medical/ripperdoc
 	name = "KN Ripperdoc"
 	jobtype = /datum/job/vsd_squad/medical/ripperdoc

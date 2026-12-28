@@ -3140,7 +3140,7 @@
 
 /obj/item/weapon/gun/rifle/icc_assaultcarbine
 	name = "\improper L-88 assault carbine"
-	desc = "An aged, reliable but outdated bullpup rifle used by ICCAF reserve personnel it is best used in close quarters when you need to quickly clear corners at rapid pace, has an integral foregrip and unmagnified scope to increase accuracy and reduce drag. Chambered in 5.56x45mm NATO."
+	desc = "An aged, reliable but outdated bullpup rifle used by CM reserve personnel it is best used in close quarters when you need to quickly clear corners at rapid pace, has an integral foregrip and unmagnified scope to increase accuracy and reduce drag. Chambered in 5.56x45mm NATO."
 	icon = 'icons/obj/items/guns/rifles64.dmi'
 	icon_state = "l88"
 	worn_icon_state = "l88"
@@ -3211,8 +3211,8 @@
 	starting_attachment_types = list(/obj/item/attachable/gyro, /obj/item/attachable/compensator, /obj/item/attachable/magnetic_harness)
 
 /obj/item/weapon/gun/rifle/icc_assaultcarbine/export
-	name = "\improper L&S EM-88 assault carbine"
-	desc = "An aged, reliable, but outdated bullpup rifle produced by Lancaster & Stark. Usually seen within ICC space due to being surplused long ago, some of these surplus models sometimes find themselves within NTC space via underhanded means. It's best used in close quarters when you need to quickly clear corners at rapid pace, has an integral foregrip and unmagnified scope to increase accuracy and reduce drag. Chambered in 5.56x45mm NATO."
+	name = "\improper Leone Arms EM-88 assault carbine"
+	desc = "An aged, reliable, but outdated bullpup rifle produced by Leone Arms, some of these surplus models sometimes find themselves within mercs via underhanded means. It's best used in close quarters when you need to quickly clear corners at rapid pace, has an integral foregrip and unmagnified scope to increase accuracy and reduce drag. Chambered in 5.56x45mm NATO."
 	icon_state = "l88_export"
 	worn_icon_state = "l88_export"
 	worn_icon_list = list(
@@ -3224,7 +3224,7 @@
 	default_ammo_type = /obj/item/ammo_magazine/rifle/icc_assaultcarbine/export
 
 /obj/item/weapon/gun/rifle/icc_assaultcarbine/exportautorifle
-	name = "\improper L&S EM-88 squad automatic weapon"
+	name = "\improper Leone Arms EM-88 squad automatic weapon"
 	desc = "An aged, reliable, but outdated bullpup autorifle usually seen within ICC space due to being surplused long ago, some of these surplus models sometimes find themselves within NTC space via underhanded means. This variant of the L88 is used best at range when you need to put down sustained fire on target. The LBAR variant also has an integral foregrip, comes with a bipod mounted near the end of the barrel and a top rail for more attachment options. Chambered in 5.56x45mm NATO."
 	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC, GUN_FIREMODE_BURSTFIRE, GUN_FIREMODE_AUTOBURST)
 	actions_types = list(/datum/action/item_action/aim_mode)

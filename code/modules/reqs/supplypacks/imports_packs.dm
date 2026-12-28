@@ -286,7 +286,7 @@ Imports
 	cost = 5
 
 /datum/supply_packs/imports/aug	//Waffle time
-	name = "L&S EM-88 Assault Carbine"
+	name = "Leone Arms EM-88 Assault Carbine"
 	contains = list(/obj/item/weapon/gun/rifle/icc_assaultcarbine/export)
 	cost = 120
 

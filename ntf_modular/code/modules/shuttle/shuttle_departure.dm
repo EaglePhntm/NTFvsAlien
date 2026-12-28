@@ -56,14 +56,6 @@
 	pickable = FALSE
 	departs_after = 5 MINUTES
 
-/datum/map_template/shuttle/minidropship/temporary/carrier
-	suffix = "_big"
-	display_name = "Chartered Carrier"
-
-/datum/map_template/shuttle/minidropship/temporary/hauler
-	suffix = "_factorio"
-	display_name = "Chartered Hauler"
-
 /// Seats for eight, and nothing aboard to fight with.
 /datum/map_template/shuttle/minidropship/temporary/passenger
 	suffix = "_col"

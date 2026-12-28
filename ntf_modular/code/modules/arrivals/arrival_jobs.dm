@@ -23,9 +23,9 @@
 
 	w_uniform = /obj/item/clothing/under/colonist
 	shoes = /obj/item/clothing/shoes/brown
-	wear_suit = FALSE
-	glasses = FALSE
-	belt = FALSE
+	wear_suit = null
+	glasses = null
+	belt = null
 	r_pocket = /obj/item/hud_tablet/pocket_tv
 	l_pocket = /obj/item/flashlight
 
@@ -140,5 +140,6 @@
 
 	belt = /obj/item/storage/belt/marine
 	r_hand = /obj/item/weapon/gun/rifle/mpi_km
-	belt_contents = list(/obj/item/ammo_magazine/rifle/mpi_km = 5)
+	wear_suit = /obj/item/clothing/suit/armor/vest
+	belt_contents = list(/obj/item/ammo_magazine/rifle/mpi_km = 6)
 	r_pocket = /obj/item/storage/pouch/firstaid/basic

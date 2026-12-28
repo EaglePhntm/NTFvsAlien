@@ -203,7 +203,7 @@
 	shoes = /obj/item/clothing/shoes/marine/clf/full
 	back = /obj/item/storage/backpack/satchel/som
 	gloves = /obj/item/clothing/gloves/insulated
-	belt = /obj/item/storage/belt
+	belt = /obj/item/storage/belt/utility/full
 	head = /obj/item/clothing/head/hardhat/white
 	glasses = /obj/item/clothing/glasses/welding
 	r_pocket = /obj/item/storage/pouch/electronics/full
@@ -216,16 +216,6 @@
 		/obj/item/explosive/grenade/chem_grenade/metalfoam = 2,
 		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
 		/obj/item/clothing/tie/armband/engine = 1,
-	)
-
-	belt_contents = list(
-		/obj/item/tool/screwdriver = 1,
-		/obj/item/tool/wrench = 1,
-		/obj/item/tool/wirecutters = 1,
-		/obj/item/tool/crowbar = 1,
-		/obj/item/tool/weldingtool = 1,
-		/obj/item/tool/multitool = 1,
-		/obj/item/stack/cable_coil = 1,
 	)
 
 	l_pocket_contents = list(
