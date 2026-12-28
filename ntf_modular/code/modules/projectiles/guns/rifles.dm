@@ -1751,8 +1751,8 @@
 	caliber = CALIBER_556X45 //codex
 	max_shells = 200 //codex
 	force = 30
-	aim_slowdown = 0.95
-	wield_delay = 2 SECONDS
+	aim_slowdown = 0.8
+	wield_delay = 1.6 SECONDS
 	fire_sound = 'sound/weapons/guns/fire/sg249.ogg'
 	dry_fire_sound = 'sound/weapons/guns/fire/m41a_empty.ogg'
 	unload_sound = 'sound/weapons/guns/interact/T42_unload.ogg'
@@ -1801,7 +1801,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	default_ammo = /datum/ammo/bullet/lightsmartmachinegun
 	max_rounds = 200
-	reload_delay = 1.25 SECONDS
+	reload_delay = 1.5 SECONDS
 
 /datum/ammo/bullet/lightsmartmachinegun
 	name = "light smartmachinegun bullet"
