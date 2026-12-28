@@ -108,18 +108,19 @@
 	name = "high caliber tranq rifle bullet"
 	hud_state = "sniper_heavy"
 	damage = 50
+	sundering = 0 //a dart doesn't crack carapace
 	damage_falloff = 0.1
 	shrapnel_chance = 2
 
 /datum/ammo/bullet/sniper/pfc/nl/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
 	if(iscarbon(target_mob) && !isxeno(target_mob))
 		var/mob/living/carbon/carbon_victim = target_mob
-		carbon_victim.reagents.add_reagent(/datum/reagent/toxin/sleeptoxin, rand(8,10), no_overdose = TRUE)
+		inject_tranquilizer(carbon_victim, proj, 1.8)
 		carbon_victim.adjust_slowdown(0.2,1)
 	else if(isxeno(target_mob))
 		var/mob/living/carbon/xenomorph/xtarg = target_mob
-		xtarg.use_stun_health(proj.damage * (xtarg.xeno_caste.max_health/200))
-		xtarg.adjust_slowdown(0.2,1)
+		if(tranquilize_xeno(xtarg, proj))
+			xtarg.adjust_slowdown(0.2,1)
 
 /datum/ammo/bullet/sniper/pfc/bluescreen
 	name = "high caliber bluescreen rifle bullet"
