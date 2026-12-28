@@ -1,7 +1,7 @@
 /datum/arrival_group/nuclear_war_forecon
 	name = "CC Forecon Squad"
 	description = "A group of forward corpo-council recon specialists sent to scavenge and fortify the area."
-	briefing = list("You are sent down by [SSmapping.configs[SHIP_MAP].name] to assess the situation down in the AO and set up a hold while the shipside prepares to deploy.")
+	briefing = list("You are sent down ahead of time with a faster shuttle to assess the situation down in the AO and set up a hold while the shipside prepares to deploy.")
 	min_players = 3
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	roles = list(/datum/arrival_role/nuclear_war_forecon, /datum/arrival_role/nuclear_war_forecon, /datum/arrival_role/nuclear_war_forecon_engi, /datum/arrival_role/nuclear_war_forecon_smart, /datum/arrival_role/nuclear_war_forecon_med, /datum/arrival_role/nuclear_war_forecon_leader)

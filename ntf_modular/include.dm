@@ -24,7 +24,6 @@
 #include "code\datums\fire_support\fire_support.dm"
 #include "code\datums\fresh_start_map_vote.dm"
 #include "code\datums\gamemodes\_game_mode.dm"
-#include "code\datums\gamemodes\nuclear_war.dm"
 #include "ntf_modular\code\modules\arrivals\arrival_groups_nuclear_war.dm"
 #include "code\datums\gamemodes\extendedmini.dm"
 #include "code\datums\gamemodes\extendedplus.dm"
