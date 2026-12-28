@@ -127,6 +127,8 @@ GLOBAL_LIST_INIT(all_xeno_types, list(
 	/mob/living/carbon/xenomorph/crusher/primordial,
 	/mob/living/carbon/xenomorph/widow,
 	/mob/living/carbon/xenomorph/widow/primordial,
+	/mob/living/carbon/xenomorph/widow/web_weaver,
+	/mob/living/carbon/xenomorph/widow/web_weaver/primordial,
 	/mob/living/carbon/xenomorph/shrike,
 	/mob/living/carbon/xenomorph/shrike/primordial,
 	/mob/living/carbon/xenomorph/warlock,

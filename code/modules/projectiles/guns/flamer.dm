@@ -187,6 +187,8 @@
 		turf_to_check = path_to_target[iteration - 1]
 	if(LinkBlocked(turf_to_check, path_to_target[iteration], PASS_AIR|PASS_XENO)) //checks if it's actually possible to get to the next tile in the line
 		return
+	if(iteration > 1 && turf_to_check.has_fire_web())
+		return
 	if(turf_to_check.density)
 		if(!(turf_to_check.allow_pass_flags & PASS_FIRE))
 			return
@@ -212,6 +214,8 @@
 	var/list/turf/turfs_by_iteration = list()
 	for(var/turf/turf AS in turfs_to_ignite)
 		if(get_dist(turf, flame_source) == iteration)
+			if(fire_web_between(flame_source, turf))
+				continue
 			//Checks if turf is resin wall
 			if(turf.density)
 				if(!(turf.allow_pass_flags & PASS_FIRE))

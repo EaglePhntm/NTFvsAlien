@@ -141,7 +141,7 @@
 	layer = ABOVE_WEEDS_LAYER
 	hit_sound = SFX_ALIEN_RESIN_MOVE
 	///slows things by this much on cross
-	var/slow_amt = 8
+	var/slow_amt = 3
 	/// Does this refund build points when destoryed?
 	var/refundable = TRUE
 
@@ -153,6 +153,34 @@
 		COMSIG_ATOM_ENTERED = PROC_REF(on_loc_entered)
 	)
 	AddElement(/datum/element/connect_loc, connections)
+
+/obj/alien/resin/sticky/on_loc_entered(datum/source, atom/movable/crosser)
+	if(!can_affect(crosser))
+		return
+	if(isvehicle(crosser))
+		var/obj/vehicle/vehicle = crosser
+		COOLDOWN_INCREMENT(vehicle, cooldown_vehicle_move, get_slowdown(crosser))
+		return
+	var/mob/living/victim = crosser
+	if(!victim.lying_angle)
+		victim.next_move_slowdown += get_slowdown(crosser)
+
+/// How much this slows `crosser` on each step onto it
+/obj/alien/resin/sticky/proc/get_slowdown(atom/movable/crosser)
+	return slow_amt
+
+/// Whether this does anything to `crosser`: not to its own hive, and not to things passing above it
+/obj/alien/resin/sticky/proc/can_affect(atom/movable/crosser)
+	if(issamexenohive(crosser) || crosser.throwing || crosser.buckled)
+		return FALSE
+	if(crosser.pass_flags & PASS_LOW_STRUCTURE)
+		return FALSE
+	if(HAS_TRAIT(crosser, TRAIT_TANK_DESANT) || CHECK_MULTIPLE_BITFIELDS(crosser.allow_pass_flags, HOVERING))
+		return FALSE
+	if(!isliving(crosser))
+		return isvehicle(crosser)
+	var/mob/living/victim = crosser
+	return victim.stat != DEAD && !(victim.status_flags & (INCORPOREAL|GODMODE))
 
 /obj/alien/resin/sticky/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
 	if(xeno_attacker.status_flags & INCORPOREAL)

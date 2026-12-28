@@ -224,6 +224,14 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		/turf/closed/wall/resin/regenerating/special/fireproof = 180,
 		/turf/closed/wall/resin/regenerating/special/hardy = 250,
 		/obj/alien/resin/sticky = 25,
+		/obj/alien/resin/sticky/web = 20,
+		/obj/alien/resin/sticky/web/healing = 75,
+		/obj/alien/resin/sticky/web/armored = 120,
+		/obj/alien/resin/sticky/web/thorny = 60,
+		/obj/alien/resin/sticky/web/thorny/poison = 70,
+		/obj/alien/resin/sticky/web/thorny/sleepy = 80,
+		/obj/alien/resin/sticky/web/thorny/emp = 90,
+		/obj/alien/resin/sticky/web/sticky = 60,
 		/obj/structure/mineral_door/resin = 50,
 		/obj/structure/mineral_door/resin/thick = 50,
 		/obj/structure/bed/nest = 50,
@@ -319,7 +327,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(!xeno_owner) //only on removal
 		return
 	var/atom/A = xeno_owner.selected_resin
-	var/image/selected_image = GLOB.resin_images_list[GLOB.xeno_resin_keys[A]]
+	var/image/selected_image = get_resin_images()[GLOB.xeno_resin_keys[A]]
 	if(selected_image)
 		action_icon_state = selected_image.icon_state
 		action_icon = selected_image.icon
@@ -339,10 +347,15 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(xeno_owner.selected_ability != src)
 		return ..()
 	. = ..()
-	var/resin_choice = show_radial_menu(owner, owner, GLOB.resin_images_list, radius = 35)
+	var/list/resin_images = get_resin_images()
+	var/resin_choice = show_radial_menu(owner, owner, resin_images, radius = 35)
 	if(!resin_choice)
 		return
-	set_resin_type(buildable_structures[GLOB.resin_images_list.Find(resin_choice)])
+	set_resin_type(buildable_structures[resin_images.Find(resin_choice)])
+
+/// The pictures in the build menu, in the order of buildable_structures
+/datum/action/ability/activable/xeno/secrete_resin/proc/get_resin_images()
+	return GLOB.resin_images_list
 
 /datum/action/ability/activable/xeno/secrete_resin/alternate_action_activate()
 	//Right click on secrete resin button cycles through to the next construction type (old method of changing structures).

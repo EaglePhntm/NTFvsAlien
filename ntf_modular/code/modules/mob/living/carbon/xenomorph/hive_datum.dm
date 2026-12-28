@@ -142,7 +142,7 @@
 
 /mob/living/carbon/xenomorph/finish_evolve(new_mob_type)
 	. = ..()
-	faction = get_hive().faction
+	faction = get_hive()?.faction || faction // The old body is usually gone by now, hive and all.
 
 /mob/living/carbon/xenomorph/New()
 	. = ..()

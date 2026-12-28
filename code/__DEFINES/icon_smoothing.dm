@@ -151,3 +151,4 @@
 #define SMOOTH_GROUP_GRASS_DECAL S_OBJ(72) //grass decal
 
 #define SMOOTH_GROUP_HOLOGRAM S_OBJ(73) //build holograms
+#define SMOOTH_GROUP_XENO_WEBS S_OBJ(74) //resin webs
