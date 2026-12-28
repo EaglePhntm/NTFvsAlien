@@ -357,7 +357,7 @@
 	name = "smart pistol bullet"
 	hud_state = "pistol_ap"
 	damage = 30
-	penetration = 5
+	penetration = 2.5
 	shrapnel_chance = 10
 	sundering = 2.5
 
