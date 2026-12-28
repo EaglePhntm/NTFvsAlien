@@ -1,4 +1,4 @@
-/datum/arrival_group/nuclear_war_forecon
+/datum/arrival_group/nuclear_war/forecon
 	name = "CC Forecon Squad"
 	description = "A group of forward corpo-council recon specialists sent to scavenge and fortify the area."
 	briefing = list("You are sent down ahead of time with a faster shuttle to assess the situation down in the AO and set up a hold while the shipside prepares to deploy.")
@@ -6,7 +6,7 @@
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	roles = list(/datum/arrival_role/nuclear_war_forecon, /datum/arrival_role/nuclear_war_forecon, /datum/arrival_role/nuclear_war_forecon_engi, /datum/arrival_role/nuclear_war_forecon_smart, /datum/arrival_role/nuclear_war_forecon_med, /datum/arrival_role/nuclear_war_forecon_leader)
 
-/datum/arrival_group/nuclear_war_civilian
+/datum/arrival_group/nuclear_war/civilian
 	name = "Colonist Survivors"
 	description = "A group of civilian survivors."
 	briefing = list("You've survived the initial onslaught but the shuttle you found is not working correctly, it is forced to land... But you see a magnificent ship approaching in the sky, that must be the rescue... Survive at all costs.")
@@ -14,7 +14,7 @@
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	roles = list(/datum/arrival_role/nuclear_war_civilian, /datum/arrival_role/nuclear_war_civilian, /datum/arrival_role/nuclear_war_civilian, /datum/arrival_role/nuclear_war_civilian_tech, /datum/arrival_role/nuclear_war_civilian_doc)
 
-/datum/arrival_group/nuclear_war_clf
+/datum/arrival_group/nuclear_war/clf
 	name = "CLF Cell Survivors"
 	description = "A group of CLF cell members."
 	briefing = list("You've almost escaped the colony after losing it to the hive but the shuttle you found is failing somehow and is forced to land...")
@@ -22,7 +22,7 @@
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	roles = list(/datum/arrival_role/nuclear_war_clf, /datum/arrival_role/nuclear_war_clf, /datum/arrival_role/nuclear_war_clf, /datum/arrival_role/nuclear_war_clf_tech, /datum/arrival_role/nuclear_war_clf_leader, /datum/arrival_role/nuclear_war_clf_med)
 
-/datum/arrival_group/nuclear_war_som
+/datum/arrival_group/nuclear_war/som
 	name = "SOM Squad"
 	description = "A squad of SOM survivors."
 	briefing = list("The SOM command has lost contact with your squad and your shuttle controls is hijacked somehow and is forced to land. You are to hold position and fortify your surroundings until extraction or reinforcements arrive.")
@@ -30,7 +30,7 @@
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	roles = list(/datum/arrival_role/nuclear_war_som, /datum/arrival_role/nuclear_war_som_med, /datum/arrival_role/nuclear_war_som_breacher, /datum/arrival_role/nuclear_war_som_leader)
 
-/datum/arrival_group/nuclear_war_kn
+/datum/arrival_group/nuclear_war/kn
 	name = "KN Squad"
 	description = "A squad of KN (VSD) survivors."
 	briefing = list("Kurogane Neuro-Kinetics assets are currently in jeopardy, your shuttle is forced down by an unknown force. Protect the liaison at all costs, You are needed to construct defensive works to maintain the area until distress is responded.")
@@ -38,7 +38,7 @@
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	roles = list(/datum/arrival_role/nuclear_war_kn, /datum/arrival_role/nuclear_war_kn_liaison, /datum/arrival_role/nuclear_war_kn_jug, /datum/arrival_role/nuclear_war_kn_medic, /datum/arrival_role/nuclear_war_kn_engi, /datum/arrival_role/nuclear_war_kn_leader)
 
-/datum/arrival_group/nuclear_war_cmb
+/datum/arrival_group/nuclear_war/cmb
 	name = "CMB Survivors"
 	description = "A group of riot-armored CMB survivors."
 	briefing = list("Your escape shuttle is mysteriously turning back... Survive. The colony is infested, your job is to build a perimeter and hold it until cavalry arrives.")

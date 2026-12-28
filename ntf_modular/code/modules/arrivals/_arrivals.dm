@@ -56,9 +56,9 @@ SUBSYSTEM_DEF(arrivals)
 			. += ghost
 
 /// A random group that fits this mode and this many ghosts. Null if there's none.
-/datum/controller/subsystem/arrivals/proc/pick_group(ghost_count)
+/datum/controller/subsystem/arrivals/proc/pick_group(ghost_count, /datum/arrival_group/arrival_types = /datum/arrival_group)
 	var/list/options = list()
-	for(var/group_type in subtypesof(/datum/arrival_group))
+	for(var/group_type in subtypesof(arrival_types))
 		var/datum/arrival_group/group = new group_type
 		if(group.name && group.weight && group.can_arrive(ghost_count))
 			options[group] = group.weight
@@ -109,7 +109,7 @@ SUBSYSTEM_DEF(arrivals)
 	for(var/mob/dead/observer/ghost AS in SSarrivals.waiting_ghosts())
 		to_chat(ghost, assemble_alert(
 			title = "New arrivals: [name]",
-			message = "[description]<br><br>You keep your current body and can go back to it. <a href='byond://?src=[REF(src)];join=1'>Join</a>, or use Ghost > Join Arrivals, within [DisplayTimeText(VOLUNTEER_TIME)].",
+			message = "[description]<br><br>You keep your current body and can go back to it if it exists. <a href='byond://?src=[REF(src)];join=1'>Join</a>, or use Ghost > Join Arrivals, within [DisplayTimeText(VOLUNTEER_TIME)].",
 			color_override = "blue"
 		))
 		SEND_SOUND(ghost, sound('sound/effects/alert.ogg', volume = 40))

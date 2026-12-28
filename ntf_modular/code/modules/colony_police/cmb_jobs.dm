@@ -221,6 +221,21 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 		<b>Duty</b>: Patrol the colony, keep the peace, and arrest anyone on the wanted list.
 	"}
 
+/datum/job/icc/security/paramedic
+	title = CMB_DEPUTY
+	paygrade = "CMBD"
+	comm_title = "CMBD"
+	total_positions = 4
+	outfit = /datum/outfit/job/icc_security/deputy
+	html_description = {"
+		<b>Difficulty</b>: Medium<br /><br />
+		<b>You answer to the</b> CMB Marshal<br /><br />
+		<b>Unlock Requirement</b>: Starting Role<br /><br />
+		<b>Gamemode Availability</b>: Secret of Life<br /><br /><br />
+		<b>Duty</b>: Patrol the colony, keep the peace, and arrest anyone on the wanted list.
+	"}
+
+
 /datum/job/icc/security/marshal/New()
 	. = ..()
 	GLOB.paygrade_overrides["CMBM"] = list("MRSHL", "Marshal")

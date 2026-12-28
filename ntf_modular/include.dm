@@ -24,7 +24,6 @@
 #include "code\datums\fire_support\fire_support.dm"
 #include "code\datums\fresh_start_map_vote.dm"
 #include "code\datums\gamemodes\_game_mode.dm"
-#include "ntf_modular\code\modules\arrivals\arrival_groups_nuclear_war.dm"
 #include "code\datums\gamemodes\extendedmini.dm"
 #include "code\datums\gamemodes\extendedplus.dm"
 #include "code\datums\gamemodes\extendedsurv.dm"
@@ -567,4 +566,5 @@
 #include "modules\underwear\underwear\shirts.dm"
 #include "modules\underwear\underwear\socks.dm"
 #include "modules\underwear\underwear\underwear.dm"
+#include "code\modules\arrivals\arrival_groups_nuclear_war.dm"
 #include "zz_nsfw_bridge.dm"

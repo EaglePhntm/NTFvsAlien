@@ -61,6 +61,9 @@
 	)
 
 /datum/game_mode/infestation/nuclear_war/post_setup()
+	//send survivors
+	var/datum/arrival_group/group = SSarrivals.pick_group(length(SSarrivals.waiting_ghosts()), /datum/arrival_group/nuclear_war)
+	group?.ask_ghosts()
 	// Initialize xeno unlocking
 	setup_xeno_unlocks()
 	var/client_count = length(GLOB.whitelisted_clients)
