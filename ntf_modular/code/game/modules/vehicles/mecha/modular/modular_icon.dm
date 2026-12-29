@@ -390,7 +390,7 @@ GLOBAL_LIST_EMPTY(modular_mech_cut_cache)
 	var/has_mask = body.pilot_masked_by_body || body.roof_hatch || body.has_pilot_mask(mask_state)
 	var/seat = 0
 	for(var/mob/living/pilot as anything in occupants)
-		if(!ishuman(pilot))
+		if(!can_pilot(pilot))
 			continue
 		seat++
 		if(seat > length(body.pilot_positions))
@@ -489,7 +489,7 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 	var/list/cached = LAZYACCESS(flat_pilot_cache, pilot_ref)
 	if(cached && cached[1] == look.appearance && cached[2] == seat && cached[3] == mask_state && cached[4] == body.type)
 		return cached[5]
-	var/list/frames = modular_mech_flatten(pilot)
+	var/list/frames = isxeno(pilot) ? modular_mech_flatten_xeno(pilot, !!mask_state) : modular_mech_flatten(pilot)
 	var/icon/result = new
 	for(var/facing in GLOB.cardinals)
 		var/icon/flat = frames[facing]

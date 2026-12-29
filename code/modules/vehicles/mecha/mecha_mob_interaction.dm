@@ -1,5 +1,9 @@
+/// Whether this kind of mob can climb in and pilot
+/obj/vehicle/sealed/mecha/proc/can_pilot(mob/pilot)
+	return ishuman(pilot) // no silicons or drones in mechas.
+
 /obj/vehicle/sealed/mecha/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
-	if(!ishuman(entering_mob)) // no silicons or drones in mechas.
+	if(!can_pilot(entering_mob))
 		return
 	log_message("[entering_mob] tried to move into [src].", LOG_MECHA)
 	if(dna_lock)
@@ -67,7 +71,7 @@
 /obj/vehicle/sealed/mecha/mob_exit(mob/M, silent, forced)
 	var/atom/movable/mob_container
 	var/turf/newloc = get_turf(src)
-	if(ishuman(M))
+	if(can_pilot(M))
 		mob_container = M
 	else
 		return ..()
@@ -93,7 +97,7 @@
 	for(var/cat in ammo_huds)
 		if(istype(equip_by_category[cat], /obj/item/mecha_parts/mecha_equipment/weapon/ballistic))
 			var/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/gun = equip_by_category[cat]
-			M.hud_used.add_ammo_hud(gun, gun.hud_icons, gun.projectiles)
+			M.hud_used?.add_ammo_hud(gun, gun.hud_icons, gun.projectiles)
 	//tgmc addition end
 
 /obj/vehicle/sealed/mecha/proc/play_death_note(sound)

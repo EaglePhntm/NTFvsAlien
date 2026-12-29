@@ -104,6 +104,7 @@
 #include "code\game\modules\vehicles\mecha\modular\equipment\jetpack.dm"
 #include "code\game\modules\vehicles\mecha\modular\equipment\plasma_gun.dm"
 #include "code\game\modules\vehicles\mecha\modular\equipment\shovel.dm"
+#include "code\game\modules\vehicles\mecha\modular\modular_xeno_pilots.dm"
 #include "code\game\modules\vehicles\mecha\modular\tests\_test_defines.dm"
 #include "code\game\modules\vehicles\mecha\modular\tests\modular_mech_playthrough.dm"
 #include "code\game\modules\vehicles\mecha\modular\tests\modular_mechs.dm"
