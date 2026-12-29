@@ -1,0 +1,130 @@
+#if defined(UNIT_TESTS)
+/datum/unit_test/admin_windows
+#ifdef ADMIN_WINDOWS_TEST_FOCUS
+	focus = TRUE
+#endif
+
+/datum/unit_test/admin_windows/Run()
+	for(var/window_type in list(/datum/admin_window/player/panel, /datum/admin_window/player_overview, /datum/admin_window/player/logs, /datum/admin_window/body_history, /datum/admin_window/combat_overview))
+		var/datum/admin_window/window = allocate(window_type)
+		var/history = (window_type in list(/datum/admin_window/player/logs, /datum/admin_window/body_history, /datum/admin_window/combat_overview))
+		TEST_ASSERT(!window.has_window_rights(NONE), "[window_type] accepted a player")
+		TEST_ASSERT(!window.has_window_rights(R_MENTOR|R_LOG), "[window_type] did not require admin")
+		TEST_ASSERT(window.has_window_rights(R_ADMIN) == !history, "[window_type] log permission mismatch (expected history=[history], got requires_logs=[window.requires_logs], allowed=[window.has_window_rights(R_ADMIN)])")
+		TEST_ASSERT(window.has_window_rights(R_ADMIN|R_LOG), "[window_type] rejected an admin with logs")
+		TEST_ASSERT_EQUAL(window.ui_status(null), UI_CLOSE, "No viewer must close [window_type]")
+		TEST_ASSERT(isnull(window.ui_data(null)), "[window_type] returned data without a viewer")
+		if(window_type == /datum/admin_window/player/panel || window_type == /datum/admin_window/combat_overview)
+			TEST_ASSERT(isnull(window.ui_static_data(null)), "[window_type] returned static data without a viewer")
+
+	TEST_ASSERT(!ticket_access_allowed(TICKET_ADMIN, R_MENTOR, "ticket"), "Mentor could read an admin ticket")
+	TEST_ASSERT(!ticket_access_allowed(TICKET_ADMIN, R_MENTOR, "reply"), "Mentor could reply to an admin ticket")
+	TEST_ASSERT(!ticket_access_allowed(TICKET_MENTOR, NONE, "ticket"), "Player could manage a mentor ticket")
+	TEST_ASSERT(!ticket_access_allowed(TICKET_MENTOR, R_MENTOR, "reject"), "Mentor could reject a ticket")
+	TEST_ASSERT(ticket_access_allowed(TICKET_MENTOR, R_MENTOR, "tier"), "Mentor could not escalate a ticket")
+	TEST_ASSERT(ticket_access_allowed(TICKET_ADMIN, R_ADMINTICKET, "reply"), "Ticket admin could not reply")
+	TEST_ASSERT(!ticket_access_allowed(null, R_ADMINTICKET, "ticket"), "Unknown tier allowed")
+
+	TEST_ASSERT(ticket_access_allowed(TICKET_MENTOR, R_MENTOR), "Mentor could not view a mentor ticket")
+	TEST_ASSERT(!ticket_access_allowed(TICKET_MENTOR, R_MENTOR, "unknown"), "Unknown mentor action accepted")
+	TEST_ASSERT(!ticket_access_allowed(TICKET_ADMIN, R_ADMINTICKET, "unknown"), "Unknown admin action accepted")
+	TEST_ASSERT(ticket_access_allowed(TICKET_MENTOR, R_ADMINTICKET, "reject"), "Ticket admin could not reject a mentor ticket")
+	TEST_ASSERT(!ticket_access_allowed(TICKET_MENTOR, R_MENTOR, "icissue"), "Mentor could mark an IC issue")
+	var/player_page = player_ticket_html(AHELP_ACTIVE, world.time, null, list("Help requested", "admin_token=test", "_src_=holder", "_src_=vars"))
+	TEST_ASSERT(findtext(player_page, "Help requested") && findtext(player_page, "byond://?player_ticket_panel=1"), "Missing ticket message or Refresh link")
+	TEST_ASSERT(!findtext(player_page, "admin_token=") && !findtext(player_page, "_src_="), "Staff link in player ticket")
+
+	TEST_ASSERT_EQUAL(href_for_log("ordinary click", list()), "ordinary click", "Ordinary click was lost")
+	TEST_ASSERT_EQUAL(href_for_log("private click", list("admin_token" = "sample")), "(admin link withheld)", "Session data in click log")
+	TEST_ASSERT_EQUAL(href_for_log("private click", list("_src_" = "vars")), "(admin link withheld)", "Variable viewer parameters in click log")
+	TEST_ASSERT_EQUAL(href_for_log("admin_token=sample"), "(admin link withheld)", "Session data in player logs")
+
+	var/list/pending = list()
+	var/sample_url = "https://media.example.org/sample"
+	var/request_id = store_sound_request(pending, sample_url, "Sample credit")
+	TEST_ASSERT(!take_sound_request(list(), request_id), "Request crossed sessions")
+	TEST_ASSERT(!take_sound_request(pending, 1), "Numeric index selected a request")
+	var/list/request = take_sound_request(pending, request_id)
+	TEST_ASSERT(request && request["url"] == sample_url && request["credit"] == "Sample credit", "Stored request was not preserved")
+	TEST_ASSERT(!take_sound_request(pending, request_id), "Request used twice")
+	request_id = store_sound_request(pending, sample_url, "Sample credit")
+	pending[request_id]["expires"] = world.time
+	TEST_ASSERT(!take_sound_request(pending, request_id) && !length(pending), "Expired request was retained")
+
+	var/picture = "https://images.example.org/profile.png?width=100&height=120"
+	var/picture_html = profile_picture_html(html_encode(picture))
+	TEST_ASSERT(findtext(picture_html, "src=\"[html_encode(picture)]\""), "Profile URL was not quoted or preserved")
+	TEST_ASSERT(!profile_picture_html("https://images.example.org/photo one.png"), "Unescaped whitespace accepted")
+	TEST_ASSERT(!profile_picture_html("file:///portrait.png"), "Local profile path accepted")
+	TEST_ASSERT(!profile_picture_html(null), "Empty profile returned an image")
+
+	var/datum/player_details/details = allocate(/datum/player_details)
+	details.ckey = "paneltest"
+	details.ip = "192.0.2.1"
+	details.cid = "1234"
+	var/list/row = details.overview_row(FALSE)
+	TEST_ASSERT(!row["ip"] && !row["cid"], "Overview included restricted identifiers")
+	row = details.overview_row(TRUE)
+	TEST_ASSERT(row["ip"] == details.ip && row["cid"] == details.cid, "Missing authorized identifiers")
+
+	TEST_ASSERT(is_panel_transformation("human"), "Missing human transformation")
+	TEST_ASSERT(!is_panel_transformation(1) && !is_panel_transformation("unknown"), "Invalid transformation accepted")
+	TEST_ASSERT(INDIVIDUAL_SHOW_ALL_LOG & LOG_PRAYER, "Missing prayers in speech logs")
+
+	TEST_ASSERT(INDIVIDUAL_SHOW_ALL_LOG & LOG_SURRENDER, "Missing surrenders in player logs")
+	TEST_ASSERT(INDIVIDUAL_SHOW_ALL_LOG & LOG_TRANSPORT, "Missing transport in player logs")
+	var/datum/emote/living/carbon/human/surrender/surrender = /datum/emote/living/carbon/human/surrender
+	TEST_ASSERT_EQUAL(initial(surrender.individual_log_type), LOG_SURRENDER, "Missing human surrender")
+	var/datum/emote/living/carbon/xenomorph/xurrender/xurrender = /datum/emote/living/carbon/xenomorph/xurrender
+	TEST_ASSERT_EQUAL(initial(xurrender.individual_log_type), LOG_SURRENDER, "Missing xeno surrender")
+
+	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/second = allocate(/mob/living/carbon/human)
+	var/datum/admin_window/player/panel/panel = allocate(/datum/admin_window/player/panel)
+	panel.target = WEAKREF(first)
+	TEST_ASSERT(panel_target_id(first) != panel_target_id(second), "Different mobs share a panel target")
+	TEST_ASSERT_EQUAL(panel.get_target(), first, "Wrong body selected")
+	var/datum/body_record/record = first.get_body_record()
+	record.player_joined(first, details)
+	TEST_ASSERT_EQUAL(record.current_ckey, details.ckey, "Missing body occupant")
+	record.player_left(first)
+	TEST_ASSERT(isnull(record.current_ckey), "Old occupant still shown")
+	SSround_history.record_attack(second, first, "punched")
+	TEST_ASSERT(length(record.attackers), "Attack missing from body history")
+	var/datum/fight/fight = SSround_history.find_fight(get_turf(first))
+	TEST_ASSERT(fight && fight.attacks, "Attack missing from combat overview")
+	TEST_ASSERT(length(fight.details()["lines"]), "No combat details")
+	var/list/sample = SSround_history.attack_samples[length(SSround_history.attack_samples)]
+	TEST_ASSERT(sample[1] == fight.id && sample[2] == first.x && sample[3] == first.y, "Attack sample did not use the target tile")
+	var/datum/admin_window/combat_overview/overview = allocate(/datum/admin_window/combat_overview)
+	overview.players_only = FALSE
+	TEST_ASSERT(!length(overview.combat_data()["samples"]), "Sent heat data for circle markers")
+	overview.show_heat = TRUE
+	overview.selected_id = fight.id
+	TEST_ASSERT(length(overview.combat_data()["samples"]), "Missing heat data for selected fight")
+	var/turf/other_tile = locate(first.x + (first.x > 5 ? -4 : 4), first.y, first.z)
+	fight.stretch_to(other_tile)
+	var/list/jump = fight.summary_place()
+	TEST_ASSERT(jump["x"] == first.x && jump["y"] == first.y && jump["z"] == first.z, "Fight jump moved to an unoccupied midpoint")
+	var/sample_count = length(SSround_history.attack_samples)
+	SSround_history.record_attack(second, first, "revived")
+	TEST_ASSERT_EQUAL(length(SSround_history.attack_samples), sample_count, "Medical interaction counted as conflict")
+	var/datum/fighter/participant = fight.get_fighter(first)
+	participant.ckey = "paneltest"
+	TEST_ASSERT(fight.involves_player("paneltest") && !fight.involves_player("panel") && !fight.involves_player(null), "Player fight filter must match an exact account")
+	var/datum/status_effect/speech/stutter/derpspeech/speech = second.apply_status_effect(/datum/status_effect/speech/stutter/derpspeech)
+	speech.capitalize_prob = 0
+	speech.message_stutter_prob = 0
+	var/list/words = list(html_encode("help 1 < 2 & 3 > 2"))
+	speech.handle_message(second, words)
+	TEST_ASSERT_EQUAL(words[TREAT_MESSAGE_ARG], html_encode("halp 1 < 2 & 3 > 2"), "Speech lost its encoding")
+
+	// Exercise the same direct living-to-living transfer without a connected player.
+	first.mind_initialize()
+	var/datum/mind/original_mind = first.mind
+	TEST_ASSERT(second.take_over(first, TRUE), "Living recipient could not take over another mob")
+	TEST_ASSERT(!first.mind && second.mind == original_mind && original_mind.current == second, "Mind did not move in one step")
+	qdel(first)
+	TEST_ASSERT(isnull(panel.get_target()), "Deleted target still active")
+	TEST_ASSERT_EQUAL(record.summary()["status"], "Gone", "Deleted body still shown as present")
+#endif

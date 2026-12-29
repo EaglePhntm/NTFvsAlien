@@ -236,8 +236,10 @@ ADMIN_VERB(sound_file, R_SOUND, "Play Imported Sound", "Play a sound imported fr
 GLOBAL_VAR_INIT(web_sound_cooldown, 0)
 
 /proc/web_sound(mob/user, input, credit)
-	if(!check_rights(R_SOUND))
+	var/datum/admins/staff = user?.client?.holder
+	if(user != usr || !staff?.is_active_viewer(user) || !check_rights(R_SOUND))
 		return
+	var/session_token = staff.href_token
 	var/ytdl = CONFIG_GET(string/invoke_youtubedl)
 	if(!ytdl)
 		to_chat(user, span_boldwarning("yt-dlp was not configured, action unavailable"), confidential = TRUE) //Check config.txt for the INVOKE_YOUTUBEDL value
@@ -254,21 +256,21 @@ GLOBAL_VAR_INIT(web_sound_cooldown, 0)
 		var/stderr = output[SHELLEO_STDERR]
 		if(errorlevel)
 			to_chat(user, span_boldwarning("yt-dlp URL retrieval FAILED:"), confidential = TRUE)
-			to_chat(user, span_warning("[stderr]"), confidential = TRUE)
+			to_chat(user, span_warning(html_encode(stderr)), confidential = TRUE)
 			return
 		var/list/data
 		try
 			data = json_decode(stdout)
 		catch(var/exception/e)
 			to_chat(user, span_boldwarning("yt-dlp JSON parsing FAILED:"), confidential = TRUE)
-			to_chat(user, span_warning("[e]: [stdout]"), confidential = TRUE)
+			to_chat(user, span_warning(html_encode("[e]: [stdout]")), confidential = TRUE)
 			return
 		if (data["url"])
 			web_sound_url = data["url"]
 		var/title = "[data["title"]]"
-		var/webpage_url = title
-		if (data["webpage_url"])
-			webpage_url = "<a href=\"[data["webpage_url"]]\">[title]</a>"
+		var/webpage_url = html_encode(title)
+		if(is_web_display_url(data["webpage_url"]))
+			webpage_url = "<a href=\"[html_encode(data["webpage_url"])]\">[html_encode(title)]</a>"
 		music_extra_data["duration"] = DisplayTimeText(data["duration"] * 1 SECONDS)
 		music_extra_data["link"] = data["webpage_url"]
 		music_extra_data["artist"] = data["artist"]
@@ -291,6 +293,10 @@ GLOBAL_VAR_INIT(web_sound_cooldown, 0)
 			if("Cancel", null)
 				return
 		var/anon = tgui_alert(user, "Display who played the song?", "Credit Yourself?", list("Yes", "No", "Cancel"))
+		if(user != usr || !staff?.is_active_viewer(user) || staff.href_token != session_token || !check_rights_for(user.client, R_SOUND))
+			return
+		if(credit && (!check_rights_for(user.client, R_ADMIN) || !allowed_sound_request(input)))
+			return
 		switch(anon)
 			if("Yes")
 				if(res == "Yes")
@@ -303,10 +309,10 @@ GLOBAL_VAR_INIT(web_sound_cooldown, 0)
 			if("Cancel", null)
 				return
 		if(credit)
-			to_chat(world, span_boldannounce(credit), confidential = TRUE)
+			to_chat(world, span_boldannounce(sanitize(copytext_char(credit, 1, MAX_MESSAGE_LEN))), confidential = TRUE)
 		SSblackbox.record_feedback("nested tally", "played_url", 1, list("[user.ckey]", "[input]"))
 		log_admin("[key_name(user)] played web sound: [input]")
-		message_admins("[key_name(user)] played web sound: [input]")
+		message_admins("[key_name(user)] played web sound: [html_encode(input)]")
 	else
 		//pressed ok with blank
 		log_admin("[key_name(user)] stopped web sounds.")

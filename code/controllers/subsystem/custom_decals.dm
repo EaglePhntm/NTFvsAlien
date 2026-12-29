@@ -79,19 +79,18 @@ SUBSYSTEM_DEF(custom_decals)
 	switch(action)
 		if("toggle_favourite")
 			var/md5 = params["md5"]
-			if(!md5)
+			var/datum/custom_decal/decal = get_decal(md5)
+			if(!decal)
 				return FALSE
 			if(md5 in client_user.prefs.favourite_decals)
 				client_user.prefs.favourite_decals -= md5
-				var/datum/custom_decal/decal = SScustom_decals.get_decal(md5)
-				decal?.favourites--
+				decal.favourites--
 			else
 				if(length(client_user.prefs.favourite_decals) >= MAX_FAVOURITE_DECALS)
 					tgui_alert(client_user, "You can only have [MAX_FAVOURITE_DECALS] favourite decals at a time")
 					return FALSE
 				client_user.prefs.favourite_decals += md5
-				var/datum/custom_decal/decal = SScustom_decals.get_decal(md5)
-				decal?.favourites++
+				decal.favourites++
 			. = TRUE
 			client_user.prefs.save_preferences()
 			save_decals()
@@ -103,18 +102,17 @@ SUBSYSTEM_DEF(custom_decals)
 			var/reason = params["reason"]
 			if(!md5 || !reason)
 				return FALSE
-			SScustom_decals.delete_decal(md5, client_user, reason)
-			. = TRUE
+			return delete_decal(md5, client_user, reason)
 		if("rename_decal")
 			var/md5 = params["md5"]
 			if(!md5)
 				return
 			var/name = params["new_name"]
-			if(!name)
+			if(!istext(name) || !length(name) || length_char(name) > 200)
 				return FALSE
 			var/filter_result = is_ic_filtered(name)
 			if(filter_result)
-				to_chat(usr, span_warning("That name contained a word prohibited in IC chat! Consider reviewing the server rules.\n<span replaceRegex='show_filtered_ic_chat'>\"[name]\"</span>"))
+				to_chat(usr, span_warning("That name contained a word prohibited in IC chat! Consider reviewing the server rules.\n<span replaceRegex='show_filtered_ic_chat'>\"[html_encode(name)]\"</span>"))
 				SSblackbox.record_feedback(FEEDBACK_TALLY, "ic_blocked_words", 1, lowertext(config.ic_filter_regex.match))
 				REPORT_CHAT_FILTER_TO_USER(usr, filter_result)
 				log_filter("Decal naming", name, filter_result)
@@ -166,23 +164,32 @@ SUBSYSTEM_DEF(custom_decals)
 
 ///Admin command to delete a decal. permanently deletes it and removes it from visuals
 /datum/controller/subsystem/custom_decals/proc/delete_decal(md5_deleting, client/creator, reason)
-	if(!check_other_rights(creator, R_ADMIN, TRUE))
-		message_admins("[key_name_admin(creator)] attempted to delete decal [md5_deleting] without admin rights")
-		return
-	deleted_decal_md5s += md5_deleting
-	decals -= get_decal(md5_deleting)
-	fdel(file("data/custom_decals/decal_[md5_deleting].png"))
+	if(!check_rights_for(creator, R_ADMIN))
+		message_admins("[key_name_admin(creator)] attempted to delete a decal without admin rights.")
+		return FALSE
+	var/datum/custom_decal/decal = get_decal(md5_deleting)
+	if(!decal || !istext(reason) || !length(reason))
+		return FALSE
+	var/static/regex/decal_id = regex(@"^[0-9a-f]{32}$", "i")
+	if(length(decal.md5) != 32 || !decal_id.Find(decal.md5))
+		return FALSE
+	deleted_decal_md5s += decal.md5
+	decals -= decal
+	fdel(file("data/custom_decals/decal_[decal.md5].png"))
 	save_decals()
-	var/msg = "Decal [md5_deleting] deleted by [key_name_admin(creator)] for reason: [reason]"
+	var/msg = "Decal [decal.md5] deleted by [key_name_admin(creator)] for reason: [sanitize(copytext_char(reason, 1, MAX_MESSAGE_LEN))]"
 	log_admin(msg)
 	message_admins(msg)
 	update_static_data_for_all_viewers()
+	return TRUE
 
 /**
  * Returns the decal associated with the md5 key provided.
  * set ensure_loaded to TRUE if you are using it within the game world to force the icon to be loaded
  */
 /datum/controller/subsystem/custom_decals/proc/get_decal(md5)
+	if(!istext(md5) || !length(md5))
+		return
 	for(var/datum/custom_decal/decal AS in decals)
 		if(decal.md5 == md5)
 			return decal
@@ -193,17 +200,17 @@ SUBSYSTEM_DEF(custom_decals)
  */
 /datum/controller/subsystem/custom_decals/proc/rename_decal(md5, client/editor, new_name)
 	var/datum/custom_decal/decal = SScustom_decals.get_decal(md5)
-	if(!decal)
+	if(!decal || !editor || !istext(new_name) || !length(new_name) || length_char(new_name) > 200)
 		return
 	if(!check_other_rights(editor, R_ADMIN, FALSE) && decal.creator_ckey != editor.ckey)
 		return
-	var/old_name = decal.name
+	var/old_name = html_encode(decal.name)
 	decal.name = new_name
-	var/msg = "[key_name_admin(editor)] has renamed decal [md5] from [old_name] to [decal.name]"
+	var/msg = "[key_name_admin(editor)] has renamed decal [md5] from [old_name] to [html_encode(decal.name)]"
 	message_admins(msg)
 	log_game(msg)
 	update_static_data_for_all_viewers()
-	to_chat(editor, span_info("Successfully renamed [old_name] to [decal.name]"))
+	to_chat(editor, span_info("Successfully renamed [old_name] to [html_encode(decal.name)]"))
 
 ///Radial to poll a mob for their favourite decals. returns the user selected decal datum. has a max range
 /datum/controller/subsystem/custom_decals/proc/radial_poll_user_fav_decals(mob/user, atom/anchor)

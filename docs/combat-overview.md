@@ -1,0 +1,93 @@
+# Combat Overview
+
+Open **Combat Overview** from the admin menu to find fighting in the last five minutes. Orange circles show fight IDs at the latest recorded target. Larger circles mean more attacks and a skull counts deaths. **Auto** follows the busiest level and lists fights on all levels. Choose a map by name above the image to stay on that level, even when its count is zero.
+
+![Orange fight circles and named level buttons](combat-overview/Circles.png)
+
+Choose **Heat** for the busiest target tiles. Check the age of the last activity before jumping. A quieter location may have more recent fighting.
+
+![The revised overview with three ranked locations and their jump buttons](combat-overview/Heatmap.png)
+
+In this example, **56 attempts** were logged within six tiles of **Central NT Compound (125, 129, 2)**. Fight #10 had **98 attempts** in total and also appears in Central Caves. The map helps distinguish where the fight moved from where it is concentrated now.
+
+## Investigating a report
+
+1. Leave **Auto** on to follow the busiest mapped level. The list covers all matching levels. Click a named level to leave fight detail and limit the map and list to that level. In Fights mode Auto compares totals for matching encounters. In Heat mode it uses retained attempts in the current interval when available.
+2. Hover over the heatmap to inspect the nearest recorded target tile, its coordinates and the count on that tile. The white dot under a lettered pin marks its exact target tile. Use **Jump here** on the corresponding hotspot to observe there. A fight card's jump goes to its latest recorded target, which may have moved.
+3. Click a hotspot, target tile or fight card to inspect that fight. The map now covers the entire selected fight, including activity outside the overview interval. Click a timestamp under **What happened** to jump to that event. **All fights** restores the filtered overview.
+4. For an earlier incident, click a bar in **Round activity**. The interval stays fixed as new data arrives. The time presets follow the round clock. The chart shows all maps for the selected time range. Each bar includes whole round minutes, so the first bar may start up to 59 seconds before the filter. The fight list and heat overlay apply the actual interval.
+5. Search for an area, character, account, faction or exact ID such as `#10`. Combine **Active**, **Deaths** and **Friendly fire** as needed. Use **Most attacks** for the largest fights or **Recent** for the latest activity. NPC-only fights are hidden by default.
+
+In the example below, two hotspots belong to fight #10. A and B account for 56 and 24 attempts. Another 18 were outside both squares. The area totals group those same 98 attempts by named area instead. The combat recorder classified 18 hits and 80 misses using the attack log. A blast in the timeline supplies context and does not itself establish that anybody was hit.
+
+![Fight detail showing the same encounter in two locations, its events and participants](combat-overview/Fight.png)
+
+Use **Fights** from the expanded player row or the player's logs to open a separate window for that account. The server matches the participant's exact ckey. This view starts with the whole round and includes other participants' actions in those fights. The main overview keeps its selection and filters.
+
+## Player logs
+
+**Source** selects the account across bodies or one body across occupants. **Show** and **One type** change the same filter. Select a category even when its count is zero and press **Refresh** to check for new entries. Counts refer to the source before text search. The newest 400 matching entries are displayed.
+
+- **Everything** includes all 23 individual log flags, including game, transport and staff activity. Only events sent to the individual logger can appear. A movement, interaction or automatic emote that was never logged cannot be reconstructed.
+- **Combat & surrenders** includes outgoing combat logs, incoming combat logs, mecha and surrenders. The combat logger can also record nonviolent interactions that the map excludes.
+- **Communication & emotes** includes speech, whispers, speech indicators, prayers, radio, hivemind, deadchat, OOC channels, emotes and surrenders.
+- **Surrenders** isolates intentional human surrender and xeno xurrender emotes. These still go to the global emote log. Saying or typing similar words does not trigger the action filter. Individual entries are stored once.
+
+![Fights shortcut in the player log header](combat-overview/PlayerLogs.png)
+
+![The account view for the sample player, showing three matching fights](combat-overview/ByPlayer.png)
+
+## What changed and why
+
+The previous overview put a single circle at the centre of each fight's bounding box. That point could fall in an empty room when a fight went around a corner. In the original screenshot, several circles overlap and the playable area occupies less than half the map pane's width.
+
+![Earlier overview with overlapping fight markers on Vapor Processing](combat-overview/Before.png)
+
+**Fit action** frames the activity automatically. Drag or zoom to inspect it, or choose **Whole map** to regain your bearings. **Fights** restores the orange circles. Zoom preserves the native minimap pixels. Objects absent from the game minimap will still be absent when magnified. Death-only fights use the recorded death location. The **Blasts** overlay shows heavy explosions on the displayed level during the interval, including ones unrelated to the selected players. Blasts do not add heat.
+
+### Reading the numbers
+
+- The server records the target's tile at the time of each logged attack attempt. Misses and same-side attempts count. The map does not locate the shooter or establish damage or intent. Check hits, misses and the underlying logs before making a moderation decision.
+- Colours show relative density in the current view, with brighter colours indicating more activity. Each ranked location is a recorded target tile. Its count and timestamp cover a 13 by 13 square centred on it, including six tiles in each direction. These squares can cross walls and area boundaries.
+- The list ranks up to three non-overlapping squares. Ties favour more attempts on the centre tile, then more recent activity there. The fight ID opens the most recent fight on that centre tile. Nearby attempts can belong to multiple fights.
+- Filters select fights. The heatmap counts only matching samples in the chosen time period. Fight cards show full totals for encounters that overlap it. **Active** uses the existing 90-second timeout, which can also be extended by a death or explosion. The panel refreshes every ten seconds.
+- The server retains up to 4,096 recent target samples for the round, removing the oldest 256 at a time. A warning appears when the requested history may be incomplete. Up to 500 fight summaries are retained separately. When no matching samples remain, Auto uses summary totals and pins show fight IDs.
+
+## Review and verification
+
+The screenshots use the compiled TGUI with synthetic fights and accounts on game-generated minimaps. They were captured locally in desktop Chrome. The current overview example has six recent fights across two levels, one older fight and two empty levels. The earlier screenshots are historical examples from separate runs. No live player records were used in the screenshots.
+
+- Checked the overview, fight selection, player shortcut view, level switching and empty results visually. The screenshots led to fitting the map to activity, using one radius for both counts and timestamps, and hiding empty hotspot controls.
+- The regular Dream Maker build passed with one existing unused-variable warning. The focused admin window test passed, including checks for moving fights, excluded noncombat interactions and exact player matching. Its isolated build omitted unrelated failing mech and armour tests and a helmet in a temporary map copy that caused startup errors. The original map was unchanged.
+- Seven tests in `tgui/packages/tgui/combat.test.ts` cover tile aggregation, hotspot separation, time boundaries, fixed intervals, chart ranges, level selection and minimap coordinates. The TGUI build and targeted lint passed. The wider TypeScript check reports unrelated missing `dropshippoints` and `dropshiptotal` fields in Cargo's `StaticMenus.tsx`.
+- The overview requires both admin and log permissions. The server checks the active window owner and filters fight details and target samples before sending them. The player shortcut uses the same permissions. Ghost jumps reuse the existing admin jump action.
+
+### Cost of an overview refresh
+
+With one fight and 4,096 retained samples in a local Dream Daemon test, the default view avoided scanning and sending the sample list. Heat mode still loads the matching history so local time and search filters work. Opening one fight in Heat mode limits the samples to that fight. Returning to circles sends an empty array to clear previous coordinates.
+
+| Mode | Mean | Maximum | Dynamic JSON |
+| --- | ---: | ---: | ---: |
+| Fights | 0.102 ms | 0.128 ms | 403 bytes |
+| Heat | 8.641 ms | 8.867 ms | 115,090 bytes |
+
+The test filled the history with repeated attacks at a single target tile and measured combat_data() plus json_encode() using BYOND tick usage. Each mode ran once to warm up and 20 times for measurement, with a tick between calls. This excludes permissions, static minimaps, network latency and drawing. Additional fights, participants and explosion records increase both payloads. The normal refresh interval is ten seconds per open window.
+
+### Earlier load and jump tests, 30 December 2026
+
+![Test Colony with two hotspots, a tile history warning and full fight totals](combat-overview/CombatLoadTest.png)
+
+In each of three Dream Daemon runs, 32 simulated characters generated 136 batches of 32 calls to the combat recorder over 13.6 seconds of game time. The participants shared a faction and generated attacks against targets in two clusters. This exercised recording, grouping and history limits without running projectile physics or connecting 32 players.
+
+| Check | Observed result |
+| --- | --- |
+| Fight totals | 2,176 attempts in each fight, 4,352 in total |
+| Target history | 4,096 retained after trimming the oldest 256. Both hotspots showed 2,048 and the history warning appeared. |
+| Recording cost | The slowest 32-attempt batch in each run took 3.49, 2.78 and 2.42 ms respectively, measured using BYOND tick usage. |
+| Data preparation | In the third run, 20 builds of the dynamic data and JSON averaged 9.79 ms and peaked at 10.44 ms. The test payload was 124,171 bytes without the static minimaps or client-specific fields. |
+
+The test passed the server's sample data and minimaps to the compiled TGUI in Chrome. Clicking the two **Jump here** buttons produced (112, 128, 2) and (141, 129, 2). The test world checked both against the expected tiles, moved an observer with `forceMove` and verified its position after each move. The original body stayed at its starting tile. This used a test bridge between Chrome and BYOND. It did not exercise a logged-in admin's permissions, conversion to a ghost or window restoration.
+
+All three worlds logged eight helmet overlay errors during map initialization before the combat workload. The last run traced three to line 176 and five to line 187 of `code/modules/clothing/head/helmet.dm`. No additional runtime errors appeared during combat recording or the two observer moves.
+
+For a live check, open Combat Overview as a living admin with log access, jump to one hotspot, confirm the panel reopens, then jump to the other as a ghost. Compare both locations with the displayed coordinates. Multiplayer network latency and the cost of several admins refreshing the panel together require a separate connected-client test.

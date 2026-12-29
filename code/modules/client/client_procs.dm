@@ -80,8 +80,8 @@
 	if(href_list["reload_statbrowser"])
 		stat_panel.reinitialize()
 
-	//Logs all hrefs.
-	log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][href]")
+	// Keep the audit entry without copying private link parameters into the log.
+	log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][href_for_log(href, href_list)]")
 
 	//byond bug ID:2256651
 	if (asset_cache_job && (asset_cache_job in completed_asset_jobs))
@@ -207,6 +207,7 @@
 		player_details = new
 		player_details.byond_version = full_version
 		GLOB.player_details[ckey] = player_details
+	player_details.note_connection(src) // NTF ADDITION: the player panel remembers everyone all round
 
 	. = ..()	//calls mob.Login()
 
@@ -409,6 +410,7 @@
 
 /client/Destroy()
 	SEND_SIGNAL(src, COMSIG_CLIENT_DISCONNECTED)
+	player_details?.note_disconnection(src) // NTF ADDITION
 	log_access("Logout: [key_name(src)]. ([length(GLOB.clients) - 1] players left)")
 	if(!(length(GLOB.clients) - 1))
 		log_game_world("Last player just logged out.  Connection issues or just deadpop?")
@@ -420,7 +422,7 @@
 			log_access("Admin logout: [key_name(src)]. ([length(GLOB.admins) - 1] admins left)")
 		else if(check_rights(R_MENTOR, FALSE))
 			message_staff("Mentor logout: [key_name(src)].")
-		holder.owner = null
+		holder.close_admin_session(src)
 		GLOB.admins -= src
 		if (!length(GLOB.admins) && SSticker.IsRoundInProgress()) //Only report this stuff if we are currently playing.
 			var/cheesy_message = pick(

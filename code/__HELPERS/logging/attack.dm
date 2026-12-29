@@ -34,6 +34,7 @@
  * * addition - is any additional text, which will be appended to the rest of the log line
  */
 /proc/log_combat(atom/user, atom/target, what_done, atom/object=null, addition=null)
+	SSround_history?.record_attack(user, target, what_done, object, addition) // NTF ADDITION: the admins' combat overview
 	var/ssource = logdetails(user)
 	var/starget = logdetails(target)
 	var/sobject = ""

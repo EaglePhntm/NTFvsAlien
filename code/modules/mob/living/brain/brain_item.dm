@@ -28,6 +28,7 @@
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.timeofhostdeath = H.timeofdeath
+	brainmob.body_record = H.get_body_record() // NTF ADDITION: still the same person
 	if(H.mind)
 		H.mind.transfer_to(brainmob)
 

@@ -9,8 +9,10 @@
 	var/datum/marked_datum
 	var/marked_file
 
-	/// Code security critcal token used for authorizing href topic calls
+	/// Private links belong to one association between this holder and a client.
 	var/href_token
+	/// Server-side payloads for the PLAY links sent to this session.
+	var/list/sound_requests = list()
 
 	///Reference to filteriffic tgui holder datum
 	var/datum/filter_editor/filteriffic
@@ -46,7 +48,6 @@
 	target = ckey
 	name = "[ckey]'s admin datum ([R])"
 	rank = R
-	href_token = GenerateToken()
 	if(R.rights & R_DEBUG) //grant profile access
 		world.SetConfig("APP/admin", ckey, "role=admin")
 	//only admins with +ADMIN start admined
@@ -61,12 +62,17 @@
 		log_admin("[key_name(usr)] has tried to elevate permissions!")
 		message_admins("[ADMIN_TPMONTY(usr)] has tried to elevate permissions!")
 		return QDEL_HINT_LETMELIVE
+	QDEL_LIST_ASSOC_VAL(admin_windows)
 	return ..()
 
 /datum/admins/can_vv_get(var_name)
-	if(var_name == NAMEOF(src, href_token))
+	if(var_name == NAMEOF(src, href_token) || var_name == NAMEOF(src, sound_requests))
 		return FALSE
 	return ..()
+
+/// Both ends of the association must still agree, including after a prompt or reconnect.
+/datum/admins/proc/is_active_viewer(mob/viewer)
+	return !QDELETED(src) && !deadmined && rank && owner && viewer && owner.mob == viewer && viewer.client == owner && owner.holder == src && owner.ckey == target
 
 /datum/admins/proc/activate()
 	if(IsAdminAdvancedProcCall())
@@ -111,6 +117,9 @@
 		return
 	if(deadmined)
 		activate()
+	if(owner != C || C.holder != src || !href_token)
+		href_token = GenerateToken()
+		sound_requests.Cut()
 	owner = C
 	owner.holder = src
 	owner.add_admin_verbs()
@@ -120,6 +129,17 @@
 	GLOB.admins |= C
 
 
+/datum/admins/proc/close_admin_session(client/leaving)
+	if(!leaving || owner != leaving)
+		return
+	href_token = null
+	sound_requests.Cut()
+	for(var/window_key in admin_windows)
+		SStgui.close_uis(admin_windows[window_key])
+	QDEL_LIST_ASSOC_VAL(admin_windows)
+	admin_windows = list()
+	owner = null
+
 /datum/admins/proc/disassociate()
 	if(IsAdminAdvancedProcCall())
 		log_admin("[key_name(usr)] has tried to elevate permissions!")
@@ -127,9 +147,10 @@
 		return
 	if(owner)
 		GLOB.admins -= owner
+		var/client/leaving = owner
 		owner.remove_admin_verbs()
-		owner.holder = null
-		owner = null
+		close_admin_session(leaving)
+		leaving.holder = null
 
 ADMIN_VERB(deadmin, R_NONE, "DeAdmin", "Shed your admin powers.", ADMIN_CATEGORY_MAIN)
 	user.holder.deactivate()
@@ -194,15 +215,12 @@ ADMIN_VERB(deadmin, R_NONE, "DeAdmin", "Shed your admin powers.", ADMIN_CATEGORY
 /proc/check_other_rights(client/other, rights_required, show_msg = TRUE)
 	if(!other)
 		return FALSE
-	if(rights_required && other.holder?.rank?.rights)
-		if(rights_required & other.holder.rank.rights)
-			return TRUE
-		else if(show_msg)
+	if(other.holder?.owner == other && !other.holder.deadmined && other.holder.rank && check_rights_for(other, rights_required))
+		return TRUE
+	if(show_msg)
+		if(rights_required)
 			to_chat(usr, span_warning("You do not have sufficient rights to do that. You require one of the following flags:[rights2text(rights_required," ")]."))
-	else
-		if(other.holder)
-			return TRUE
-		else if(show_msg)
+		else
 			to_chat(usr, span_warning("You are not a holder."))
 	return FALSE
 
@@ -367,15 +385,11 @@ ADMIN_VERB(deadmin, R_NONE, "DeAdmin", "Shed your admin powers.", ADMIN_CATEGORY
 /datum/admins/vv_edit_var(var_name, var_value)
 	return FALSE
 
-/**
-*Kicks all the clients currently in the lobby. The second parameter (kick_only_afk) determins if an is_afk() check is ran, or if all clients are kicked
-*defaults to kicking everyone (afk + non afk clients in the lobby)
-*returns a list of ckeys of the kicked clients
-*/
+/// Kick eligible lobby clients, respecting admin hierarchy and skipping the caller.
 /proc/kick_clients_in_lobby(message, kick_only_afk = 0)
 	var/list/kicked_client_names = list()
 	for(var/client/C in GLOB.clients)
-		if(isnewplayer(C.mob))
+		if(isnewplayer(C.mob) && C != usr.client && check_if_greater_rights_than(C))
 			if(kick_only_afk && !C.is_afk()) //Ignore clients who are not afk
 				continue
 			if(message)

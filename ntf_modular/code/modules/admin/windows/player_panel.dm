@@ -1,0 +1,282 @@
+/// Everything an admin can do to one player and their mob.
+/datum/admin_window/player/panel
+	interface = "AdminPlayerPanel"
+
+/// Panel button = the admin link that does it. They all act on the panel's mob.
+GLOBAL_LIST_INIT(player_panel_mob_links, list(
+	"heal" = "revive",
+	"sleep" = "sleep",
+	"cryo" = "cryo",
+	"lobby" = "lobby",
+	"gib" = "gib",
+	"thunderdome" = "thunderdome",
+	"jump_as_ghost" = "observejump",
+	"follow" = "observefollow",
+	"jump_to" = "jumpto",
+	"get_mob" = "getmob",
+	"send_mob" = "sendmob",
+	"subtle_message" = "subtlemessage",
+	"cookie" = "spawncookie",
+	"fortune_cookie" = "spawnfortunecookie",
+	"check_contents" = "checkcontents",
+	"offer" = "offer",
+	"give" = "give",
+	"rank_and_equipment" = "rankequip",
+	"edit_appearance" = "editappearance",
+	"randomize_name" = "randomname",
+	"rouny" = "togglerouny",
+))
+
+/// Group name = list(the "transform" admin link's option = what the button says).
+GLOBAL_LIST_INIT(player_panel_transformations, list(
+	"Special" = list("observer" = "Observer", "ai" = "AI", "sectoid" = "Sectoid", "SKELETON" = "Skeleton"),
+	"Humanoid" = list(
+		"human" = "Human", "synthetic" = "Synthetic", "early_synth" = "Early Synthetic", "vatborn" = "Vatborn", "vatgrown" = "Vatgrown",
+		"prototype_supersoldier" = "Prototype Supersoldier", "combat_robot" = "Combat Robot", "monkey" = "Monkey", "moth" = "Moth", "zombie" = "Zombie",
+	),
+	"Xenomorph, tier 0" = list("larva" = "Larva", "facehugger" = "Facehugger", "baneling" = "Baneling"),
+	"Xenomorph, tier 1" = list("runner" = "Runner", "drone" = "Drone", "sentinel" = "Sentinel", "defender" = "Defender"),
+	"Xenomorph, tier 2" = list(
+		"hunter" = "Hunter", "bull" = "Bull", "warrior" = "Warrior", "spitter" = "Spitter", "hivelord" = "Hivelord", "carrier" = "Carrier",
+		"wraith" = "Wraith", "puppeteer" = "Puppeteer", "pyrogen" = "Pyrogen",
+	),
+	"Xenomorph, tier 3" = list(
+		"ravager" = "Ravager", "widow" = "Widow", "praetorian" = "Praetorian", "boiler" = "Boiler", "defiler" = "Defiler", "crusher" = "Crusher",
+		"gorger" = "Gorger", "warlock" = "Warlock", "behemoth" = "Behemoth", "chimera" = "Chimera", "reaper" = "Reaper",
+	),
+	"Xenomorph, tier 4" = list("queen" = "Queen", "shrike" = "Shrike", "hivemind" = "Hivemind", "king" = "King", "dragon" = "Dragon"),
+))
+
+/datum/admin_window/player/panel/ui_static_data(mob/user)
+	if(ui_status(user) != UI_INTERACTIVE)
+		return
+	. = list()
+	.["transformations"] = GLOB.player_panel_transformations
+	var/list/traits = list()
+	for(var/trait in GLOB.admin_mob_traits)
+		var/list/info = GLOB.admin_mob_traits[trait]
+		traits += list(list("id" = trait, "name" = info[1], "about" = info[2]))
+	.["all_traits"] = traits
+	.["mutes"] = list(
+		list("name" = "In character", "flag" = MUTE_IC),
+		list("name" = "OOC", "flag" = MUTE_OOC),
+		list("name" = "LOOC", "flag" = MUTE_LOOC),
+		list("name" = "Prayers", "flag" = MUTE_PRAY),
+		list("name" = "Adminhelp", "flag" = MUTE_ADMINHELP),
+		list("name" = "Music requests", "flag" = MUTE_INTERNET_REQUEST),
+		list("name" = "Deadchat", "flag" = MUTE_DEADCHAT),
+		list("name" = "Text to speech", "flag" = MUTE_TTS),
+	)
+	.["ban_database"] = !!CONFIG_GET(string/centcom_ban_db)
+
+/datum/admin_window/player/panel/ui_data(mob/user)
+	. = ..()
+	if(!.)
+		return
+	var/datum/player_details/details = get_details()
+	var/client/player = ckey && GLOB.directory[ckey]
+	var/mob/body = get_target()
+	// TGUI merges updates. Clear fields that can disappear between two refreshes.
+	.["mob"] = null
+	.["player"] = null
+	.["bodies"] = list()
+	.["moved_to"] = null
+	.["traits"] = list()
+
+	if(details)
+		var/show_identifiers = .["rights"]["ban"]
+		if(player)
+			details.update_account(player) // Some of it is only known a while after they connect.
+		.["player"] = list(
+			"ckey" = ckey,
+			"key" = details.key,
+			"connected" = !!player,
+			"disconnected_ago" = player ? null : seconds_since(details.disconnected_at),
+			"connected_ago" = seconds_since(details.last_connected),
+			"times_connected" = details.times_connected,
+			"idle" = player && player.inactivity > 5 MINUTES ? round(player.inactivity / (1 SECONDS)) : null,
+			"rank" = details.rank,
+			"ip" = show_identifiers ? details.ip : null,
+			"cid" = show_identifiers ? details.cid : null,
+			"byond_version" = details.byond_version,
+			"first_seen" = details.player_join_date,
+			"account_date" = details.account_join_date,
+			"related_cid" = show_identifiers ? details.related_accounts_cid : null,
+			"related_ip" = show_identifiers ? details.related_accounts_ip : null,
+			"names" = details.played_names,
+			"muted" = player?.prefs?.muted,
+			"last_name" = details.last_name,
+			"last_role" = details.last_role,
+			"last_place" = details.last_place,
+		)
+		if(.["rights"]["logs"])
+			var/list/bodies = list()
+			for(var/datum/body_record/record AS in details.bodies)
+				var/mob/other = record.body?.resolve()
+				bodies += list(record.summary() + list("exists" = !!other, "shown" = other && other == body, "playing" = record.current_ckey == ckey))
+			.["bodies"] = bodies
+		// Someone can leave the mob that the panel was opened on.
+		if(player?.mob && player.mob != body)
+			.["moved_to"] = list("name" = player.mob.real_name || player.mob.name, "role" = describe_mob_role(player.mob))
+
+	if(!body)
+		return
+	var/mob/living/living = isliving(body) ? body : null
+	.["mob"] = list(
+		"target_id" = panel_target_id(body),
+		"occupant" = body.client?.key,
+		"name" = body.name,
+		"real_name" = body.real_name,
+		"type" = "[body.type]",
+		"role" = describe_mob_role(body),
+		"faction" = body.faction,
+		"state" = living && overview_state(living),
+		"kind" = overview_kind(body),
+		"living" = !!living,
+		"place" = place_data(body),
+		"asleep" = !!living?.IsAdminSleeping(),
+		"played" = !!body.key,
+		"body_id" = .["rights"]["logs"] ? body.body_record?.id : null,
+	)
+	if(living)
+		.["mob"]["health"] = round(living.health)
+		.["mob"]["max_health"] = living.maxHealth
+		.["mob"]["damage"] = list(
+			"Brute" = round(living.getBruteLoss()),
+			"Burn" = round(living.getFireLoss()),
+			"Toxin" = round(living.getToxLoss()),
+			"Oxygen" = round(living.getOxyLoss()),
+			"Clone" = round(living.getCloneLoss()),
+			"Stamina" = round(living.getStaminaLoss()),
+		)
+	var/list/traits = list()
+	for(var/trait in body._status_traits)
+		var/list/sources = list()
+		for(var/source in body._status_traits[trait])
+			sources += "[source]"
+		traits += list(list("id" = "[trait]", "sources" = sources, "admin_added" = (ADMIN_TRAIT in body._status_traits[trait])))
+	.["traits"] = traits
+
+/// Echoed by the button for stale-click detection. Only the server resolves the target.
+/proc/panel_target_id(mob/body)
+	return "[body.tag]:[body.ckey]"
+
+/datum/admin_window/player/panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	params ||= list()
+	var/client/admin = ui.user.client
+	var/datum/player_details/details = get_details()
+	// Things to do with the player, whether they're connected or not.
+	switch(action)
+		if("kick", "playtime")
+			// Account actions always follow the account, even when inspecting an old body.
+			var/client/connected = ckey && GLOB.directory[ckey]
+			if(connected?.mob && connected.ckey == ckey)
+				run_link(list("[action]" = REF(connected.mob)))
+			return
+		if("ban")
+			if(details && check_rights(R_BAN))
+				run_link(list("newbankey" = details.key, "newbanip" = details.ip, "newbancid" = details.cid))
+			return
+		if("ban_database")
+			if(details)
+				run_link(list("centcomlookup" = ckey))
+			return
+		if("rank")
+			if(details)
+				run_link(list("editrights" = (GLOB.admin_datums[ckey] || GLOB.deadmins[ckey]) ? "rank" : "add", "key" = details.key, "close" = "1"))
+			return
+		if("logs")
+			if(!check_rights(R_LOG))
+				return
+			if(details)
+				var/datum/admin_window/player/logs/window = owner.get_admin_window(/datum/admin_window/player/logs, "player:[ckey]")
+				window.ckey = ckey
+				window.target = target
+				window.by_player = TRUE
+				window.show()
+			else if(target?.resolve())
+				owner.open_mob_window(/datum/admin_window/player/logs, target.resolve())
+			return
+		if("mute")
+			var/client/player = ckey && GLOB.directory[ckey]
+			if(player && check_rights(R_BAN) && (params["everything"] == TRUE || isnum(params["flag"])))
+				// Not through the link: that goes by mob.
+				var/datum/weakref/shown = target
+				admin.mute(player, params["everything"] == TRUE ? MUTE_ALL : params["flag"])
+				target = shown // Muting shows the panel of whatever they're in now.
+			return TRUE
+		if("go_to_player")
+			var/mob/current = details?.get_mob()
+			target = current && WEAKREF(current)
+			return TRUE
+		if("go_to_body")
+			if(!check_rights(R_LOG) || !istext(params["id"]))
+				return
+			for(var/datum/body_record/record AS in details?.bodies)
+				if(record.id == params["id"] && record.body?.resolve())
+					target = record.body
+			return TRUE
+
+	var/link = GLOB.player_panel_mob_links[action]
+	if(!link && !(action in list("view_variables", "transform", "add_trait", "remove_trait", "strip_trait")))
+		return
+	var/mob/body = target?.resolve()
+	if(!body || panel_target_id(body) != params["target_id"])
+		to_chat(admin, span_warning("The target changed. Check the refreshed panel and try again."))
+		return TRUE
+	if(link)
+		run_link(list("[link]" = REF(body)))
+		return
+	switch(action)
+		if("view_variables")
+			view_variables(body)
+		if("transform")
+			if(is_panel_transformation(params["into"]))
+				run_link(list("transform" = params["into"], "mob" = REF(body)))
+		if("add_trait", "remove_trait", "strip_trait")
+			change_trait(admin, body, params["trait"], action)
+			return TRUE
+
+/proc/is_panel_transformation(option)
+	if(!istext(option))
+		return FALSE
+	for(var/group in GLOB.player_panel_transformations)
+		if(GLOB.player_panel_transformations[group][option])
+			return TRUE
+	return FALSE
+
+/// Ordinary removal only undoes an admin grant. Editing other sources requires explicit confirmation.
+/datum/admin_window/player/panel/proc/change_trait(client/admin, mob/body, trait, action)
+	if(!istext(trait) || !check_rights(R_FUN) || ui_status(usr) != UI_INTERACTIVE || admin != owner.owner)
+		return
+	var/adding = action == "add_trait"
+	if(adding)
+		if(!GLOB.admin_mob_traits[trait] || HAS_TRAIT(body, trait))
+			return
+		ADD_TRAIT(body, trait, ADMIN_TRAIT)
+	else if(action == "remove_trait")
+		if(!HAS_TRAIT_FROM(body, trait, ADMIN_TRAIT))
+			return
+		REMOVE_TRAIT(body, trait, ADMIN_TRAIT)
+	else
+		if(action != "strip_trait" || !check_rights(R_VAREDIT) || !HAS_TRAIT(body, trait))
+			return
+		var/old_target = panel_target_id(body)
+		if(tgui_alert(usr, "Remove every source of [trait] from [body]? This can break equipment or character state.", "Remove trait", list("Remove", "Cancel")) != "Remove")
+			return
+		if(QDELETED(body) || target?.resolve() != body || old_target != panel_target_id(body) || usr != admin?.mob || ui_status(usr) != UI_INTERACTIVE)
+			return
+		if(!check_rights(R_FUN) || !check_rights(R_VAREDIT) || !HAS_TRAIT(body, trait))
+			return
+		var/list/sources = body._status_traits[trait].Copy()
+		REMOVE_TRAIT(body, trait, sources)
+	// Some of them change how a mob looks or sees.
+	body.update_sight()
+	if(ishuman(body))
+		body.regenerate_icons()
+	var/change = adding ? "added" : (action == "strip_trait" ? "stripped all sources of" : "removed the admin grant of")
+	log_admin("[key_name(admin)] [change] the trait \"[trait]\" [adding ? "to" : "from"] [key_name(body)].")
+	message_admins("[ADMIN_TPMONTY(admin.mob)] [change] the trait \"[trait]\" [adding ? "to" : "from"] [ADMIN_TPMONTY(body)].")

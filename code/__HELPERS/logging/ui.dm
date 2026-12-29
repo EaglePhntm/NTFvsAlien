@@ -1,3 +1,11 @@
+/// Use the same redaction for parsed admin clicks and links embedded in old log entries.
+/proc/href_for_log(href, list/params)
+	if(params && (params["_src_"] == "holder" || params["_src_"] == "vars" || ("admin_token" in params)))
+		return "(admin link withheld)"
+	if(istext(href) && findtext(href, "admin_token"))
+		return "(admin link withheld)"
+	return href
+
 /proc/log_href(text, list/data)
 	logger.Log(LOG_CATEGORY_HREF, text, data)
 

@@ -1,21 +1,32 @@
 /datum/admins/proc/CheckAdminHref(href, href_list)
+	if(!is_active_viewer(usr) || !islist(href_list) || !href_token)
+		return FALSE
 	var/auth = href_list["admin_token"]
-	. = auth && (auth == href_token || auth == GLOB.href_token)
+	. = istext(auth) && length(auth) && (auth == href_token || auth == GLOB.href_token)
 	if(.)
 		return
 	var/msg = !auth ? "no" : "a bad"
-	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key! [href]")
+	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key!")
 	message_admins("[ADMIN_TPMONTY(usr)] clicked an href with [msg] authorization key.")
 
 
 /datum/admins/can_interact(mob/user)
-	if(user.client != owner || !check_rights(NONE))
+	if(!is_active_viewer(user) || user != usr || !check_rights(NONE))
 		log_admin("[key_name(user)] tried to use the admin panel without authorization.")
 		message_admins("[ADMIN_TPMONTY(user)] tried to use the admin panel without authorization.")
 		return FALSE
 
 	return TRUE
 
+
+/// Confirmation dialogs can outlive both the original occupant and the admin's permissions.
+/datum/admins/proc/panel_target_unchanged(mob/body, expected_id)
+	if(!is_active_viewer(usr) || !check_rights(R_ADMIN))
+		return FALSE
+	if(QDELETED(body) || panel_target_id(body) != expected_id)
+		to_chat(owner, span_warning("The target changed while you were choosing. Action cancelled."))
+		return FALSE
+	return TRUE
 
 /datum/admins/Topic(href, href_list)
 	. = ..()
@@ -28,14 +39,16 @@
 	if(href_list["ahelp"])
 		var/ahelp_ref = href_list["ahelp"]
 		var/datum/admin_help/AH = locate(ahelp_ref)
-		if(!AH)
-			to_chat(usr, span_warning("Ticket [ahelp_ref] has been deleted!"))
+		if(!istype(AH) || QDELETED(AH))
+			to_chat(usr, span_warning("Ticket is no longer available."))
 			return
 
 		AH.Action(href_list["ahelp_action"])
 
 
 	else if(href_list["ahelp_tickets"])
+		if(!check_rights(R_ADMINTICKET|R_MENTOR))
+			return
 		GLOB.ahelp_tickets.BrowseTickets(text2num(href_list["ahelp_tickets"]))
 
 
@@ -78,23 +91,12 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		SSadmin_verbs.dynamic_invoke_verb(usr, /datum/admin_verb/show_player_panel, M)
 
 	else if(href_list["showrelatedacc"])
-		if(!check_rights(R_ADMIN))
+		// Related accounts are now displayed on the TGUI player panel.
+		if(!check_rights(R_ADMIN) || !check_rights(R_BAN))
 			return
 		var/client/C = locate(href_list["client"]) in GLOB.clients
-		var/thing_to_check
-		if(href_list["showrelatedacc"] == "cid")
-			thing_to_check = C.related_accounts_cid
-		else
-			thing_to_check = C.related_accounts_ip
-		thing_to_check = splittext(thing_to_check, ", ")
-
-
-		var/list/dat = list("Related accounts by [uppertext(href_list["showrelatedacc"])]:")
-		dat += thing_to_check
-
-		var/datum/browser/browser = new(usr, "related_[C]", "[C.ckey] Related Accounts", 420, 300)
-		browser.set_content(dat.Join("<br>"))
-		browser.open()
+		if(C)
+			open_player_window(/datum/admin_window/player/panel, C.ckey)
 
 	else if(href_list["centcomlookup"])
 		if(!check_rights(R_ADMIN))
@@ -104,14 +106,16 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			to_chat(usr, span_warning("Centcom Galactic Ban DB is disabled!"))
 			return
 
-		var/ckey = href_list["centcomlookup"]
+		var/ckey = ckey(href_list["centcomlookup"])
+		if(!ckey)
+			return
 
 		// Make the request
 		var/datum/http_request/request = new()
 		request.prepare(RUSTG_HTTP_METHOD_GET, "[CONFIG_GET(string/centcom_ban_db)]/[ckey]", "", "")
 		request.begin_async()
 		UNTIL(request.is_complete() || !usr)
-		if (!usr)
+		if(!is_active_viewer(usr) || !check_rights(R_ADMIN))
 			return
 		var/datum/http_response/response = request.into_response()
 
@@ -152,10 +156,16 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["subtlemessage"])
-		var/mob/M = locate(href_list["subtlemessage"])
+		if(!check_rights(R_FUN|R_MENTOR))
+			return
+		var/mob/M = locate(href_list["subtlemessage"]) in GLOB.mob_list
+		if(!istype(M))
+			return
 		SSadmin_verbs.dynamic_invoke_verb(usr, /datum/admin_verb/subtle_message, M)
 
 	else if(href_list["imginaryfriend"])
+		if(!check_rights(R_FUN|R_MENTOR))
+			return
 		var/mob/M = locate(href_list["imginaryfriend"])
 		create_ifriend(M, TRUE)
 
@@ -163,16 +173,20 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		if(!check_rights(R_ADMIN))
 			return
 		var/mob/M = locate(href_list["individuallog"])
-		show_individual_logging_panel(M, href_list["log_src"], href_list["log_type"])
+		if(istype(M) && check_rights(R_LOG))
+			open_mob_window(/datum/admin_window/player/logs, M) // NTF EDIT: a TGUI window
 
 
 	else if(href_list["observecoordjump"])
+		if(!check_rights(R_ADMIN|R_MENTOR))
+			return
 		var/x = text2num(href_list["X"])
 		var/y = text2num(href_list["Y"])
 		var/z = text2num(href_list["Z"])
 		var/client/C = usr.client
 
-		if(x == 0 && y == 0 && z == 0)
+		var/turf/T = locate(x, y, z)
+		if(!T || isnewplayer(usr))
 			return
 
 		var/message
@@ -181,7 +195,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			message = TRUE
 
 		var/mob/dead/observer/O = C.mob
-		var/turf/T = locate(x, y, z)
+		if(!istype(O))
+			return
 		O.forceMove(T)
 
 		if(message)
@@ -190,6 +205,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["observefollow"])
+		if(!check_rights(R_ADMIN|R_MENTOR))
+			return
 		var/atom/movable/AM = locate(href_list["observefollow"])
 		var/client/C = usr.client
 
@@ -205,6 +222,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			message = TRUE
 
 		var/mob/dead/observer/O = C.mob
+		if(!istype(O))
+			return
 		O.ManualFollow(AM)
 
 		if(message)
@@ -213,10 +232,12 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["observejump"])
+		if(!check_rights(R_ADMIN|R_MENTOR))
+			return
 		var/atom/movable/AM = locate(href_list["observejump"])
 		var/client/C = usr.client
 
-		if(isnewplayer(usr) || isnewplayer(usr))
+		if(isnewplayer(usr) || !ismovable(AM) || isnewplayer(AM) || !get_turf(AM))
 			return
 
 		var/message
@@ -225,6 +246,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			message = TRUE
 
 		var/mob/dead/observer/O = C.mob
+		if(!istype(O))
+			return
 		O.forceMove(get_turf(AM))
 
 		if(message)
@@ -233,6 +256,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["secrets"])
+		if(!check_rights(R_DEBUG))
+			return
 		var/turf/T = get_turf(usr)
 		switch(href_list["secrets"])
 			if("blackout")
@@ -322,12 +347,13 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 		var/mob/M = locate(href_list["kick"])
 		if(ismob(M))
-			if(!check_if_greater_rights_than(M.client))
+			var/client/kick_target = M.client
+			if(!kick_target || !check_if_greater_rights_than(kick_target))
 				return
 			if(alert(usr, "Are you sure you want to kick [key_name(M)]?", "Warning", "Yes", "No") != "Yes")
 				return
-			if(!M?.client)
-				to_chat(usr, span_warning("Error: [M] no longer has a client!"))
+			if(!kick_target || M?.client != kick_target || !is_active_viewer(usr) || !check_rights(R_BAN) || !check_if_greater_rights_than(kick_target))
+				to_chat(usr, span_warning("Kick cancelled. The target or your permissions changed."))
 				return
 			to_chat_immediate(M, span_danger("You have been kicked from the server by [usr.client.holder.fakekey ? "an Administrator" : "[usr.client.key]"]."))
 			qdel(M.client)
@@ -361,7 +387,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["transform"])
-		if(!check_rights(R_ADMIN))
+		if(!check_rights(R_ADMIN) || !is_panel_transformation(href_list["transform"]))
 			return
 
 		var/mob/M = locate(href_list["mob"])
@@ -371,6 +397,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		if(!istype(M))
 			return
 
+		var/original_target = panel_target_id(M)
 		var/delmob
 		switch(alert("Delete old mob?", "Message", "Yes", "No", "Cancel"))
 			if("Cancel")
@@ -385,15 +412,16 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			if("Yes")
 				location = get_turf(oldusr)
 
+		if(!panel_target_unchanged(M, original_target) || C?.mob != oldusr)
+			return
 		var/mob/newmob
-
-		oldusr << browse(null, "window=player_panel_[key_name(M)]")
 
 		switch(href_list["transform"])
 			if("observer")
 				newmob = M.ghostize()
-				if(isobserver(M) && newmob.icon == initial(newmob.icon))
-					newmob.alpha = 255 // If the original mob was a ghost this would incorrectly affect their alpha, resetting it back to 255.
+				if(!newmob)
+					to_chat(C, span_warning("This mob cannot become an observer."))
+					return
 				if(delmob)
 					qdel(M)
 				if(location)
@@ -506,7 +534,10 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		if(!istype(L))
 			return
 
+		var/original_target = panel_target_id(L)
 		if(alert("Are you sure you want to rejuvenate [L]?", "Rejuvenate", "Yes", "No") != "Yes")
+			return
+		if(!panel_target_unchanged(L, original_target))
 			return
 
 		L.revive(TRUE)
@@ -525,7 +556,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			return
 		edit_admin_permissions(1, href_list["editrightstarget"], href_list["editrightsoperation"], href_list["editrightspage"])
 
-	if(href_list["editrightsbrowsermanage"])
+	else if(href_list["editrightsbrowsermanage"])
 		if(!check_rights(R_PERMISSIONS))
 			return
 		if(href_list["editrightschange"])
@@ -640,14 +671,18 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 				D.traitor_panel()
 
 	else if(href_list["reply"])
+		if(!check_rights(R_ADMIN))
+			return
 		var/mob/living/carbon/human/H = locate(href_list["reply"])
 
 		if(!istype(H))
 			return
 
+		var/target_id = panel_target_id(H)
 		var/input = input("Please enter a message to reply to [key_name(H)].", "Outgoing message from [H.faction]", "") as message|null
-		if(!input)
+		if(!input || !panel_target_unchanged(H, target_id))
 			return
+		input = sanitize_multiline(copytext_char(input, 1, MAX_MESSAGE_LEN))
 
 		to_chat(H, span_boldnotice("Please stand by for a message from [H.faction]:<br/>[input]"))
 		var/sound/S = sound('sound/effects/sos-morse-code.ogg', channel = CHANNEL_ADMIN)
@@ -657,7 +692,9 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		message_admins("[ADMIN_TPMONTY(usr)] replied to [ADMIN_TPMONTY(H)]'s' [H.faction] message with: [input]")
 
 
-	if(href_list["deny"])
+	else if(href_list["deny"])
+		if(!check_rights(R_ADMIN))
+			return
 		var/mob/M = locate(href_list["deny"])
 
 		if(!istype(M))
@@ -669,7 +706,9 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		message_admins("[ADMIN_TPMONTY(usr)] has denied a distress beacon, requested by [ADMIN_TPMONTY(M)]")
 
 
-	if(href_list["distress"])
+	else if(href_list["distress"])
+		if(!check_rights(R_FUN))
+			return
 		var/mob/M = locate(href_list["distress"])
 
 		if(!istype(M))
@@ -684,6 +723,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 		var/chosen_call = input(usr, "Select a distress to send", "Emergency Response") as null|anything in valid_calls
 
+		if(!chosen_call || !check_rights(R_FUN) || !SSticker?.mode || SSticker.mode.waiting_for_candidates)
+			return
 		if(chosen_call == "Random")
 			SSticker.mode.activate_distress()
 		else
@@ -701,9 +742,15 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		if(!ismob(M))
 			return
 
+		var/original_target = panel_target_id(M)
 		if(alert("Do you want to send [key_name(M)] to the Thunderdome?", "Confirmation", "Yes", "No") != "Yes")
 			return
+		if(!panel_target_unchanged(M, original_target))
+			return
 
+		if(!length(GLOB.tdome1))
+			to_chat(usr, span_warning("No Thunderdome destination exists on this map."))
+			return
 		if(ishuman(M))
 			var/mob/living/carbon/human/H = M
 			for(var/obj/item/W in H)
@@ -727,7 +774,10 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		if(!istype(L) || isobserver(L))
 			return
 
+		var/original_target = panel_target_id(L)
 		if(alert("Are you sure you want to gib [L]?", "Warning", "Yes", "No") != "Yes")
+			return
+		if(!panel_target_unchanged(L, original_target))
 			return
 
 		log_admin("[key_name(usr)] has gibbed [key_name(L)].")
@@ -742,15 +792,18 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 		var/mob/M = locate(href_list["lobby"])
 
-		if(!M.key)
-			to_chat(usr, span_warning("[M] doesn't seem to have a key."))
+		if(!ismob(M) || !M.client)
+			to_chat(usr, span_warning("That mob no longer has a client."))
 			return
 
+		var/original_target = panel_target_id(M)
 		if(alert("Send [key_name(M)] back to Lobby?", "Send to Lobby", "Yes", "No") != "Yes")
 			return
+		if(!panel_target_unchanged(M, original_target))
+			return
 
-		if(!M.key)
-			to_chat(usr, span_warning("[M] doesn't seem to have a key."))
+		if(!ismob(M) || !M.client)
+			to_chat(usr, span_warning("That mob no longer has a client."))
 			return
 
 		log_admin("[key_name(usr)] has sent [key_name(M)] back to the lobby.")
@@ -764,26 +817,32 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 		var/mob/living/L = locate(href_list["cryo"])
 		if(!istype(L))
-			if(isobserver(L))
-				L.ghostize(FALSE, FALSE, TRUE)
 			return
 
+		var/original_target = panel_target_id(L)
 		if(alert("Cryo [key_name(L)]?", "Cryosleep", "Yes", "No") != "Yes")
+			return
+		if(!panel_target_unchanged(L, original_target))
 			return
 
 		var/client/C = L.client
-		if(C && alert("They have a client attached, are you sure?", "Cryosleep", "Yes", "No") != "Yes")
-			return
-		else
-			L.ghostize(FALSE, FALSE, TRUE)
+		if(C)
+			if(alert("They have a client attached, are you sure?", "Cryosleep", "Yes", "No") != "Yes")
+				return
+			if(!panel_target_unchanged(L, original_target))
+				return
+		L.ghostize(FALSE, FALSE, TRUE)
 
 		var/old_name = L.real_name
 		L.despawn()
 
 		var/lobby
-		if(C?.mob?.mind && alert("Do you also want to send them to the lobby?", "Cryosleep", "Yes", "No") == "Yes")
-			lobby = TRUE
-			C.mob.ghostize(FALSE, FALSE, TRUE)
+		var/mob/remaining = C?.mob
+		if(remaining?.mind && !isnewplayer(remaining))
+			var/remaining_id = panel_target_id(remaining)
+			if(alert("Do you also want to send them to the lobby?", "Cryosleep", "Yes", "No") == "Yes" && C?.mob == remaining && panel_target_unchanged(remaining, remaining_id))
+				lobby = TRUE
+				remaining.ghostize(FALSE, FALSE, TRUE)
 
 		log_admin("[key_name(usr)] has cryo'd [C ? key_name(C) : old_name][lobby ? " sending them to the lobby" : ""].")
 		message_admins("[ADMIN_TPMONTY(usr)] has cryo'd [C ? key_name_admin(C) : old_name] [lobby ? " sending them to the lobby" : ""].")
@@ -825,6 +884,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		if(!istype(M))
 			return
 
+		var/original_target = panel_target_id(M)
 		var/atom/target
 
 		switch(input("Where do you want to send it to?", "Send Mob") as null|anything in list("Area", "Mob", "Key", "Coords"))
@@ -850,6 +910,9 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 				if(isnull(X) || isnull(Y) || isnull(Z) || !M)
 					return
 				target = locate(X, Y, Z)
+
+		if(QDELETED(target) || !panel_target_unchanged(M, original_target))
+			return
 
 		M.forceMove(target)
 
@@ -1087,7 +1150,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		Topic(usr.client.holder, list("admin_token" = RawHrefToken(TRUE), "modemenu" = TRUE))
 
 
-	if(href_list["evac_authority"])
+	else if(href_list["evac_authority"])
 		if(!check_rights(R_ADMIN))
 			return
 
@@ -1266,6 +1329,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["viewruntime"])
+		if(!check_rights(R_DEBUG))
+			return
 		var/datum/error_viewer/error_viewer = locate(href_list["viewruntime"])
 		if(!istype(error_viewer))
 			to_chat(usr, span_warning("That runtime viewer no longer exists."))
@@ -1277,6 +1342,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			error_viewer.show_to(owner, null, href_list["viewruntime_linear"])
 
 	else if(href_list["view_map_issues"])
+		if(!check_rights(R_DEBUG))
+			return
 		show_map_issues(owner, href_list["linear"], href_list["filter"])
 
 
@@ -1462,6 +1529,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["newbankey"])
+		if(!check_rights(R_BAN))
+			return
 		var/player_key = href_list["newbankey"]
 		var/player_ip = href_list["newbanip"]
 		var/player_cid = href_list["newbancid"]
@@ -1469,6 +1538,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["intervaltype"]) //check for ban panel, intervaltype is used as it's the only value which will always be present
+		if(!check_rights(R_BAN))
+			return
 		if(href_list["roleban_delimiter"])
 			usr.client.holder.ban_parse_href(href_list)
 		else
@@ -1476,6 +1547,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["searchunbankey"] || href_list["searchunbanadminkey"] || href_list["searchunbanip"] || href_list["searchunbancid"] || href_list["searchunbanbanid"])
+		if(!check_rights(R_BAN))
+			return
 		var/player_key = href_list["searchunbankey"]
 		var/admin_key = href_list["searchunbanadminkey"]
 		var/player_ip = href_list["searchunbanip"]
@@ -1485,6 +1558,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["unbanpagecount"])
+		if(!check_rights(R_BAN))
+			return
 		var/page = href_list["unbanpagecount"]
 		var/player_key = href_list["unbankey"]
 		var/admin_key = href_list["unbanadminkey"]
@@ -1495,6 +1570,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["editbanid"])
+		if(!check_rights(R_BAN))
+			return
 		var/edit_id = href_list["editbanid"]
 		var/player_key = href_list["editbankey"]
 		var/player_ip = href_list["editbanip"]
@@ -1509,6 +1586,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["unbanid"])
+		if(!check_rights(R_BAN))
+			return
 		var/ban_id = href_list["unbanid"]
 		var/player_key = href_list["unbankey"]
 		var/player_ip = href_list["unbanip"]
@@ -1521,11 +1600,15 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 
 
 	else if(href_list["unbanlog"])
+		if(!check_rights(R_BAN))
+			return
 		var/ban_id = href_list["unbanlog"]
 		usr.client.holder.ban_log(ban_id)
 
 
 	else if(href_list["stickyban"])
+		if(!check_rights(R_BAN))
+			return
 		stickyban(href_list["stickyban"], href_list)
 
 
@@ -1765,7 +1848,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			return
 
 		var/mob/M = locate(href_list["playtime"]) in GLOB.mob_list
-		var/client/C = M.client
+		var/client/C = M?.client
 
 		if(!istype(C))
 			to_chat(usr, span_warning("Target is no longer valid."))
@@ -2149,71 +2232,121 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		log_admin("[key_name(usr)] changed [href_list["xeno"]] of [X] from [previous] to [change].")
 		message_admins("[ADMIN_TPMONTY(usr)] changed [href_list["xeno"]] of [ADMIN_TPMONTY(X)] from [previous] to [change].")
 	else if(href_list["adminapproval"])
-		var/approval_id = href_list["adminapproval"] // Already text at this point
-		if(GLOB.admin_approvals[approval_id] != -1)
-			to_chat(usr, span_warning("That approval has already been answered with '[GLOB.admin_approvals[approval_id]]'"))
+		var/approval_id = href_list["adminapproval"]
+		var/list/pending = GLOB.admin_approvals[approval_id]
+		if(!pending || pending["answer"])
+			to_chat(usr, span_warning("That approval has expired or has already been answered."))
 			return
-		GLOB.admin_approvals[approval_id] = href_list["option"]
-		log_admin("[key_name(usr)] answered '[href_list["option"]]' to the admin approval ([approval_id]).")
-		message_admins("[key_name(usr)] answered '[href_list["option"]]' to the admin approval ([approval_id]).")
+		var/answer = href_list["option"]
+		if(!(owner in pending["voters"]) || !check_rights(pending["rights"]) || !(answer in pending["options"]))
+			return
+		pending["answer"] = answer
+		log_admin("[key_name(usr)] answered '[answer]' to the admin approval ([approval_id]).")
+		message_admins("[key_name(usr)] answered '[html_encode(answer)]' to the admin approval ([approval_id]).")
 
 	else if(href_list["reloadpolls"])
+		if(!check_rights(R_POLLS))
+			return
 		GLOB.polls.Cut()
 		GLOB.poll_options.Cut()
 		load_poll_data()
 		poll_list_panel()
 
 	else if(href_list["newpoll"])
+		if(!check_rights(R_POLLS))
+			return
 		poll_management_panel()
 
 	else if(href_list["editpoll"])
+		if(!check_rights(R_POLLS))
+			return
 		var/datum/poll_question/poll = locate(href_list["editpoll"]) in GLOB.polls
+		if(!istype(poll))
+			return
 		poll_management_panel(poll)
 
 	else if(href_list["deletepoll"])
+		if(!check_rights(R_POLLS))
+			return
 		var/datum/poll_question/poll = locate(href_list["deletepoll"]) in GLOB.polls
+		if(!istype(poll))
+			return
 		poll.delete_poll()
 		poll_list_panel()
 
 	else if(href_list["initializepoll"])
+		if(!check_rights(R_POLLS))
+			return
 		poll_parse_href(href_list)
 
 	else if(href_list["submitpoll"])
+		if(!check_rights(R_POLLS))
+			return
 		var/datum/poll_question/poll = locate(href_list["submitpoll"]) in GLOB.polls
+		if(!istype(poll))
+			return
 		poll_parse_href(href_list, poll)
 
 	else if(href_list["clearpollvotes"])
+		if(!check_rights(R_POLLS))
+			return
 		var/datum/poll_question/poll = locate(href_list["clearpollvotes"]) in GLOB.polls
+		if(!istype(poll))
+			return
 		poll.cleaR_POLLS_votes()
 		poll_management_panel(poll)
 
 	else if(href_list["addpolloption"])
+		if(!check_rights(R_POLLS))
+			return
 		var/datum/poll_question/poll = locate(href_list["addpolloption"]) in GLOB.polls
+		if(!istype(poll))
+			return
 		poll_option_panel(poll)
 
 	else if(href_list["editpolloption"])
+		if(!check_rights(R_POLLS))
+			return
 		var/datum/poll_option/option = locate(href_list["editpolloption"]) in GLOB.poll_options
 		var/datum/poll_question/poll = locate(href_list["parentpoll"]) in GLOB.polls
+		if(!istype(poll) || !istype(option) || !(option in poll.options))
+			return
 		poll_option_panel(poll, option)
 
 	else if(href_list["deletepolloption"])
+		if(!check_rights(R_POLLS))
+			return
 		var/datum/poll_option/option = locate(href_list["deletepolloption"]) in GLOB.poll_options
+		if(!istype(option))
+			return
 		var/datum/poll_question/poll = option.delete_option()
 		poll_management_panel(poll)
 
 	else if(href_list["submitoption"])
+		if(!check_rights(R_POLLS))
+			return
 		var/datum/poll_option/option = locate(href_list["submitoption"]) in GLOB.poll_options
 		var/datum/poll_question/poll = locate(href_list["submitoptionpoll"]) in GLOB.polls
+		if(!istype(poll) || (option && !(option in poll.options)))
+			return
 		poll_option_parse_href(href_list, poll, option)
 
 	else if(href_list["cancelob"])
-		var/timerid_to_cancel = href_list["cancelob"]
+		if(!check_rights(R_ADMIN))
+			return
+		var/obj/structure/orbital_cannon/cannon = locate(href_list["cancelob"])
+		if(!istype(cannon) || !cannon.impact_timerid || "[cannon.impact_timerid]" != href_list["impact"])
+			return
+		var/timerid_to_cancel = cannon.impact_timerid
 		deltimer(timerid_to_cancel)
+		cannon.finish_shot()
 		var/logtext = "[key_name(usr)] has cancelled an OB with the timerid [timerid_to_cancel]"
 		message_admins(logtext)
 		log_admin(logtext)
 
 	else if(href_list["cancelsummon"])
+		if(!check_rights(R_ADMIN))
+			return
 		GLOB.active_summons.Cut()
 		var/logtext = "[key_name(usr)] has cancelled all psychic summons"
 		message_admins(logtext)
@@ -2249,7 +2382,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		return usr.client?.mark_datum(datum_to_mark)
 
 	else if(href_list["kick_all_from_lobby"])
-		if(!check_rights(R_ADMIN))
+		if(!check_rights(R_ADMIN) || !check_rights(R_BAN))
 			return
 		if(!SSticker.IsRoundInProgress())
 			to_chat(usr, "You may only use this when the game is running.", confidential = TRUE)
@@ -2257,6 +2390,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		var/afkonly = text2num(href_list["afkonly"])
 		if(tgui_alert(usr,"Are you sure you want to kick all [afkonly ? "AFK" : ""] clients from the lobby?", "Message", list("Yes", "No")) != "Yes")
 			to_chat(usr, "Kick clients from lobby aborted", confidential = TRUE)
+			return
+		if(!is_active_viewer(usr) || !check_rights(R_ADMIN) || !check_rights(R_BAN) || !SSticker.IsRoundInProgress())
 			return
 		var/list/listkicked = kick_clients_in_lobby(span_danger("You were kicked from the lobby by [usr.client.holder.fakekey ? "an Administrator" : "[usr.client.key]"]."), afkonly)
 
@@ -2267,16 +2402,11 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 		log_admin("[key_name(usr)] has kicked [afkonly ? "all AFK" : "all"] clients from the lobby. [length(listkicked)] clients kicked: [strkicked ? strkicked : "--"]")
 
 	else if(href_list["play_internet"])
-		if(!check_rights(R_SOUND))
+		if(href_list["admin_token"] != href_token || !check_rights(R_ADMIN) || !check_rights(R_SOUND))
 			return
 
-		var/credit = href_list["credit"]
-		var/link_url = href_list["play_internet"]
-		if(!link_url)
+		var/list/request = take_sound_request(sound_requests, href_list["play_internet"])
+		if(!request || !allowed_sound_request(request["url"]))
+			to_chat(usr, span_warning("This music request is unavailable or has expired."))
 			return
-		web_sound(usr, link_url, credit)
-	else if(href_list["playerpanelextended"])
-		if(!check_rights(R_ADMIN))
-			return
-
-		SSadmin_verbs.dynamic_invoke_verb(usr, /datum/admin_verb/player_panel_extended)
+		web_sound(usr, request["url"], request["credit"])

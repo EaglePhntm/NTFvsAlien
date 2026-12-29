@@ -38,7 +38,7 @@
 			colored_message = "(OOC) [colored_message]"
 		if(LOG_ASAY)
 			colored_message = "(ASAY) [colored_message]"
-		if(LOG_EMOTE)
+		if(LOG_EMOTE, LOG_SURRENDER)
 			colored_message = "(EMOTE) [colored_message]"
 
 	var/list/timestamped_message = list("\[[time_stamp(format = "YYYY-MM-DD hh:mm:ss")]\] [logdetails(src)] (Event #[LAZYLEN(logging[smessage_type])])" = colored_message)
