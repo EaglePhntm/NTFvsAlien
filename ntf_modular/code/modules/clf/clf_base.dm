@@ -371,3 +371,10 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 	link_up(way_out)
 
 #undef HIDEOUT_EXIT_RANGE
+
+/// The cell can open every door of its hideout, whoever that kind of door is usually for. Some of them start behind one.
+/obj/machinery/door/airlock/Initialize(mapload)
+	. = ..()
+	if((length(req_access) || length(req_one_access)) && istype(get_area(src), /area/antag_ship/clf_base))
+		req_access = list(ACCESS_CLF)
+		req_one_access = null
