@@ -162,7 +162,11 @@ export const AdminPlayerLogs = () => {
       0,
     );
   const setTypes = (types: number) => act('set_types', { types });
-  const active = [...presets, ...GROUPS].find((g) => g.types === shown_types);
+  const selected = GROUPS.filter((g) => (shown_types & g.types) === g.types);
+  const all = shown_types === EVERYTHING;
+  const active =
+    presets.find((preset) => preset.types === shown_types)?.name ||
+    selected.map((group) => group.name).join(', ');
   const who =
     data.by_player && data.key ? data.key : plain(data.body_name) || 'Nobody';
 
@@ -230,7 +234,7 @@ export const AdminPlayerLogs = () => {
               )}
               <Box mb={1}>
                 <Box inline width="74px" color={MUTED}>
-                  Show
+                  Presets
                 </Box>
                 {presets.map((preset) => (
                   <Button
@@ -247,22 +251,37 @@ export const AdminPlayerLogs = () => {
               </Box>
               <Stack mb={1}>
                 <Stack.Item width="70px" color={MUTED}>
-                  One type
+                  Combine
                 </Stack.Item>
                 <Stack.Item
                   grow
                   basis={0}
                   style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}
                 >
-                  {GROUPS.map((group) => (
-                    <Button
-                      key={group.name}
-                      selected={shown_types === group.types}
-                      onClick={() => setTypes(group.types)}
-                    >
-                      {group.name} ({countOf(group.types)})
-                    </Button>
-                  ))}
+                  {GROUPS.map((group) => {
+                    const checked = !all && selected.includes(group);
+                    return (
+                      <Button
+                        key={group.name}
+                        selected={checked}
+                        icon={checked ? 'check' : 'plus'}
+                        tooltip={
+                          all
+                            ? 'Show just this type, then click others to combine'
+                            : checked
+                              ? selected.length === 1
+                                ? 'Clear the last selection and show everything'
+                                : 'Remove this type'
+                              : 'Add this type'
+                        }
+                        onClick={() =>
+                          act('toggle_types', { types: group.types })
+                        }
+                      >
+                        {group.name} ({countOf(group.types)})
+                      </Button>
+                    );
+                  })}
                 </Stack.Item>
               </Stack>
               <Input
@@ -278,14 +297,14 @@ export const AdminPlayerLogs = () => {
             <Section fill scrollable>
               {data.found > lines.length && (
                 <Box color={MUTED} mb={1}>
-                  Showing the newest {lines.length}. Search or pick one kind to
-                  see older ones.
+                  Showing the newest {lines.length}. Search or narrow the
+                  selection to see older ones.
                 </Box>
               )}
               {!lines.length && (
                 <NoticeBox>
                   {search ? 'No search matches' : 'No recorded entries'} for{' '}
-                  {who} · {active?.name || 'selected types'}.
+                  {who} · {active}.
                 </NoticeBox>
               )}
               {lines.map((line, index) => (

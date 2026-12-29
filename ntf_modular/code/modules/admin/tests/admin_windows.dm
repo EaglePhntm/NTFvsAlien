@@ -78,6 +78,24 @@
 	var/datum/emote/living/carbon/xenomorph/xurrender/xurrender = /datum/emote/living/carbon/xenomorph/xurrender
 	TEST_ASSERT_EQUAL(initial(xurrender.individual_log_type), LOG_SURRENDER, "Missing xeno surrender")
 
+	var/datum/admin_window/player/logs/log_window = allocate(/datum/admin_window/player/logs)
+	var/speech_types = LOG_SAY | LOG_WHISPER | LOG_SPEECH_INDICATORS
+	log_window.toggle_types(LOG_ATTACK)
+	TEST_ASSERT_EQUAL(log_window.shown_types, LOG_ATTACK, "First click should isolate one category")
+	log_window.toggle_types(LOG_VICTIM)
+	log_window.toggle_types(speech_types)
+	log_window.toggle_types(LOG_SURRENDER)
+	TEST_ASSERT_EQUAL(log_window.shown_types, LOG_ATTACK | LOG_VICTIM | speech_types | LOG_SURRENDER, "Rapid category selections lost an earlier choice")
+	log_window.toggle_types(speech_types)
+	log_window.toggle_types(0)
+	log_window.toggle_types("invalid")
+	log_window.toggle_types(1 << 23)
+	TEST_ASSERT_EQUAL(log_window.shown_types, LOG_ATTACK | LOG_VICTIM | LOG_SURRENDER, "Grouped removal or invalid filter changed other categories")
+	log_window.toggle_types(LOG_ATTACK)
+	log_window.toggle_types(LOG_SURRENDER)
+	log_window.toggle_types(LOG_VICTIM)
+	TEST_ASSERT_EQUAL(log_window.shown_types, INDIVIDUAL_SHOW_ALL_LOG, "Clearing the final category should restore all logs")
+
 	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/second = allocate(/mob/living/carbon/human)
 	var/datum/admin_window/player/panel/panel = allocate(/datum/admin_window/player/panel)
@@ -89,6 +107,12 @@
 	TEST_ASSERT_EQUAL(record.current_ckey, details.ckey, "Missing body occupant")
 	record.player_left(first)
 	TEST_ASSERT(isnull(record.current_ckey), "Old occupant still shown")
+	var/datum/player_details/replacement = allocate(/datum/player_details)
+	replacement.ckey = "paneltestsecond"
+	record.player_joined(first, replacement)
+	TEST_ASSERT_EQUAL(record.current_ckey, replacement.ckey, "Replacement occupant missing")
+	TEST_ASSERT(length(record.players) == 2 && (record in details.bodies) && (record in replacement.bodies), "Changing occupants lost body history")
+	record.player_left(first)
 	SSround_history.record_attack(second, first, "punched")
 	TEST_ASSERT(length(record.attackers), "Attack missing from body history")
 	var/datum/fight/fight = SSround_history.find_fight(get_turf(first))
@@ -126,5 +150,6 @@
 	TEST_ASSERT(!first.mind && second.mind == original_mind && original_mind.current == second, "Mind did not move in one step")
 	qdel(first)
 	TEST_ASSERT(isnull(panel.get_target()), "Deleted target still active")
+	TEST_ASSERT(length(record.players) == 2 && (record in details.bodies), "Deleting a body lost its occupants")
 	TEST_ASSERT_EQUAL(record.summary()["status"], "Gone", "Deleted body still shown as present")
 #endif

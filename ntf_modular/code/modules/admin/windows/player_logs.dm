@@ -64,12 +64,26 @@
 /proc/cmp_log_line_dsc(list/a, list/b)
 	return sorttext(copytext(a["entry"], 1, 22), copytext(b["entry"], 1, 22)) || (a["type"] - b["type"]) || (b["index"] - a["index"])
 
+/// Apply each click to the latest server state, even if the previous update is still in flight.
+/datum/admin_window/player/logs/proc/toggle_types(types)
+	if(!isnum(types) || types <= 0 || (types & INDIVIDUAL_SHOW_ALL_LOG) != types)
+		return
+	if(shown_types == INDIVIDUAL_SHOW_ALL_LOG)
+		shown_types = types
+	else
+		shown_types ^= types
+		if(!shown_types)
+			shown_types = INDIVIDUAL_SHOW_ALL_LOG
+
 /datum/admin_window/player/logs/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	if(.)
 		return
 	params ||= list()
 	switch(action)
+		if("toggle_types")
+			toggle_types(params["types"])
+			return TRUE
 		if("set_types")
 			if(isnum(params["types"]))
 				shown_types = params["types"] & INDIVIDUAL_SHOW_ALL_LOG

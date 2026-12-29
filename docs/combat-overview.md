@@ -24,16 +24,30 @@ In the example below, two hotspots belong to fight #10. A and B account for 56 a
 
 Use **Fights** from the expanded player row or the player's logs to open a separate window for that account. The server matches the participant's exact ckey. This view starts with the whole round and includes other participants' actions in those fights. The main overview keeps its selection and filters.
 
+## Finding a player or body
+
+Open **Player Panel** in the admin menu. **Everyone** includes anyone who connected this round. The **Disconnected** filter narrows that list to players who have left. Search by account, character, earlier names, role or area. Expand a row for the last known location and a shortcut to their fights. The player list keeps the entry even after their mob disappears.
+
+![An expanded disconnected player with access to their panel and logs](combat-overview/Players.png)
+
+Open the individual **Player Panel** and select **Bodies** to see the living mobs this account controlled during the round. Choose **Body History** on a row to see all controllers of that body. The history remains available when the body is gone. **Act on this one** requires an existing body and explicitly changes which body the panel targets.
+
+![Two successive occupants and the history of a removed body](combat-overview/History.png)
+
+From the other direction, right-click a mob and choose **Show Body History**, or right-click an object and choose **Whose Body Is This**. A tracked piece links to its body. If there is no record on the object, the window looks for bodies, pieces or deaths within seven tiles. History and log views require log access as well as admin access. These records last for the current round. A body keeps its player list and up to 200 recent events.
+
 ## Player logs
 
-**Source** selects the account across bodies or one body across occupants. **Show** and **One type** change the same filter. Select a category even when its count is zero and press **Refresh** to check for new entries. Counts refer to the source before text search. The newest 400 matching entries are displayed.
+**Source** selects the account across bodies or one body across occupants. Under **Combine**, click a type to show it alone, then click more to include them. For example, select **Attacks**, **Received**, **Speech** and **Surrenders** to read those events together in time order. A check marks each selected type. Click again to remove it. Removing the last selection restores **Everything**.
+
+The **Presets** buttons replace the current selection. You can add or remove types from a combat or communication preset. Even a category with zero entries is selectable. Press **Refresh** to check for new entries. Counts refer to the source before text search. The newest 400 matching entries are displayed.
 
 - **Everything** includes all 23 individual log flags, including game, transport and staff activity. Only events sent to the individual logger can appear. A movement, interaction or automatic emote that was never logged cannot be reconstructed.
 - **Combat & surrenders** includes outgoing combat logs, incoming combat logs, mecha and surrenders. The combat logger can also record nonviolent interactions that the map excludes.
 - **Communication & emotes** includes speech, whispers, speech indicators, prayers, radio, hivemind, deadchat, OOC channels, emotes and surrenders.
 - **Surrenders** isolates intentional human surrender and xeno xurrender emotes. These still go to the global emote log. Saying or typing similar words does not trigger the action filter. Individual entries are stored once.
 
-![Fights shortcut in the player log header](combat-overview/PlayerLogs.png)
+![Four log categories selected together](combat-overview/PlayerLogs.png)
 
 ![The account view for the sample player, showing three matching fights](combat-overview/ByPlayer.png)
 
@@ -55,7 +69,7 @@ The previous overview put a single circle at the centre of each fight's bounding
 
 ## Review and verification
 
-The screenshots use the compiled TGUI with synthetic fights and accounts on game-generated minimaps. They were captured locally in desktop Chrome. The current overview example has six recent fights across two levels, one older fight and two empty levels. The earlier screenshots are historical examples from separate runs. No live player records were used in the screenshots.
+The screenshots show separate examples using the compiled TGUI with synthetic fights and accounts on game-generated minimaps. They were captured locally in desktop Chrome. The current overview example has six recent fights across two levels, one older fight and two empty levels. The earlier screenshots are historical examples from separate runs. No live player records were used in the screenshots.
 
 - Checked the overview, fight selection, player shortcut view, level switching and empty results visually. The screenshots led to fitting the map to activity, using one radius for both counts and timestamps, and hiding empty hotspot controls.
 - The regular Dream Maker build passed with one existing unused-variable warning. The focused admin window test passed, including checks for moving fights, excluded noncombat interactions and exact player matching. Its isolated build omitted unrelated failing mech and armour tests and a helmet in a temporary map copy that caused startup errors. The original map was unchanged.
