@@ -419,12 +419,6 @@
 	name = "Lay Egg (Queen)"
 	desc = "Create an egg that will grow a larval hugger after a short delay. Empty eggs can have huggers inserted into them. Right click to toggle laying alternate latching variant."
 
-/datum/action/ability/xeno_action/lay_egg
-	var/use_advanced_huggers = FALSE
-	var/can_use_adv_huggers = FALSE
-	var/hugger_to_use = /obj/item/clothing/mask/facehugger/latching
-	action_icon = 'ntf_modular/icons/Xeno/construction.dmi'
-
 GLOBAL_LIST_INIT(hugger_to_latching, list(
 		/obj/item/clothing/mask/facehugger/larval = /obj/item/clothing/mask/facehugger/latching,
 		/obj/item/clothing/mask/facehugger/combat/slash = /obj/item/clothing/mask/facehugger/latching/clawer,
