@@ -101,7 +101,7 @@
 	if(!isturf(loc) || anchored)
 		return null
 	var/turf/ahead = get_step(src, fall_dir)
-	if(!ahead || ahead.density)
+	if(!ahead || ahead.density || is_fall_blocked(loc, fall_dir))
 		return null
 	for(var/atom/movable/thing as anything in ahead)
 		// Lands against anything as big as itself, or that can't be broken.
@@ -109,11 +109,22 @@
 			return null
 	return ahead
 
+/// TRUE if something solid on `where` stops the exosuit falling through it `fall_dir`. Things on the edge of
+/// the tile count only if that edge is in the way, and low cover (tables, barricades) is just fallen over.
+/obj/vehicle/sealed/mecha/modular/proc/is_fall_blocked(turf/where, fall_dir)
+	var/edge = where == loc ? fall_dir : REVERSE_DIR(fall_dir)
+	for(var/obj/thing in where)
+		if(thing == src || !thing.density || is_low_cover(thing))
+			continue
+		if((thing.atom_flags & ON_BORDER) ? (thing.dir & edge) : where != loc)
+			return TRUE
+	return FALSE
+
 /// Comes down on `target`, flattening what's there, and ends up on that tile. Water, mines and anything
-/// else there go off as if it had walked in.
+/// else there go off as if it had walked in. Stays where it is if something solid there stands up to it.
 /obj/vehicle/sealed/mecha/modular/proc/crash_onto(turf/target)
 	crush_turf(target)
-	if(QDELETED(src) || target.density)
+	if(QDELETED(src) || target.density || is_fall_blocked(target, get_dir(src, target)))
 		return FALSE
 	forceMove(target)
 	return TRUE
