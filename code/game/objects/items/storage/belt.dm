@@ -573,6 +573,14 @@
 	new /obj/item/ammo_magazine/rifle/som_big(src)
 	new /obj/item/ammo_magazine/rifle/som_big(src)
 
+/obj/item/storage/belt/marine/som/mpi/PopulateContents()
+	new /obj/item/ammo_magazine/rifle/mpi_km(src)
+	new /obj/item/ammo_magazine/rifle/mpi_km(src)
+	new /obj/item/ammo_magazine/rifle/mpi_km(src)
+	new /obj/item/ammo_magazine/rifle/mpi_km(src)
+	new /obj/item/ammo_magazine/rifle/mpi_km(src)
+	new /obj/item/ammo_magazine/rifle/mpi_km(src)
+
 /obj/item/storage/belt/marine/som/mpi_plum/PopulateContents()
 	new /obj/item/ammo_magazine/rifle/mpi_km/plum(src)
 	new /obj/item/ammo_magazine/rifle/mpi_km/plum(src)

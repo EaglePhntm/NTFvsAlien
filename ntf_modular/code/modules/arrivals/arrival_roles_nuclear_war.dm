@@ -38,7 +38,7 @@
 /datum/arrival_role/nuclear_war_civilian_doc
 	job = /datum/job/survivor/doctor
 	uses_job_spawn = FALSE
-	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 1, /obj/item/stack/sheet/plasteel/large_stack = 1, /obj/item/storage/holster/m25/full = 1,)
+	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 1, /obj/item/stack/sheet/plasteel/large_stack = 1, /obj/item/storage/holster/m25/full = 1)
 
 /datum/arrival_role/nuclear_war_clf
 	job = /datum/job/clf/reinforcement
@@ -113,7 +113,12 @@
 /datum/arrival_role/nuclear_war_cmb
 	job = /datum/job/icc/security/deputy
 	uses_job_spawn = TRUE
-	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 1, /obj/item/stack/sheet/plasteel/large_stack = 1)
+	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 1, /obj/item/stack/sheet/plasteel/large_stack = 1, /obj/item/clothing/suit/storage/marine/riot = 1, /obj/item/clothing/head/helmet/marine/riot = 1, /obj/item/storage/holster/m25/full = 1)
+
+/datum/arrival_role/nuclear_war_cmb_paramed
+	job = /datum/job/icc/security/paramedic
+	uses_job_spawn = TRUE
+	extra_items = list(/obj/item/stack/sheet/metal/large_stack = 1, /obj/item/stack/sheet/plasteel/large_stack = 1, /obj/item/storage/holster/m25/full = 1)
 
 /datum/arrival_role/nuclear_war_icc_med
 	job = /datum/job/icc/medic

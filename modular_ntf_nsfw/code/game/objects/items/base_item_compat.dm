@@ -139,3 +139,8 @@
 		/obj/item/explosive/grenade/sticky/pmc,
 	)
 
+/datum/outfit/job/clf/reinforcement/pre_equip(mob/living/carbon/human/H, visualsOnly)
+	. = ..()
+	if(H.gender == FEMALE)
+		w_uniform = /obj/item/clothing/under/lewd/stripper/green
+		wear_suit = /obj/item/clothing/suit/modular/xenonauten/bulletresistant/bikini

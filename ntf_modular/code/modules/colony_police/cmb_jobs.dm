@@ -424,11 +424,10 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 
 	wear_suit = /obj/item/clothing/suit/storage/fr_jacket/lined
 	suit_store = /obj/item/healthanalyzer
-	head = /obj/item/clothing/head/soft/green
+	head = /obj/item/clothing/head/nursehat
 	gloves = /obj/item/clothing/gloves/latex
-	glasses = /obj/item/clothing/glasses/hud/health
+	glasses = /obj/item/clothing/glasses/hud/medglasses
 	belt = /obj/item/storage/belt/lifesaver/full
-	belt_contents = list()
 
 	backpack_contents = list(
 		/obj/item/defibrillator = 1,
@@ -439,7 +438,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	)
 
 /datum/outfit/job/icc_security/prison_guard
-	name = "Prison Guard"
+	name = "CMB Prison Guard"
 	jobtype = /datum/job/icc/security/prison_guard
 
 	w_uniform = /obj/item/clothing/under/rank/warden

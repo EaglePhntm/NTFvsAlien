@@ -6,7 +6,7 @@
 	ears = /obj/item/radio/headset/survivor/clf
 	w_uniform = /obj/item/clothing/under/colonist
 	shoes = /obj/item/clothing/shoes/marine/clf
-	back = /obj/item/storage/backpack/satchel/clf
+	back = /obj/item/storage/backpack/satchel
 	l_pocket = /obj/item/flashlight
 	/// Work clothes to pick from, so a cell doesn't dress alike.
 	var/list/uniforms = list(

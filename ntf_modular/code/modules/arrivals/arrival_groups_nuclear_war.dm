@@ -64,4 +64,4 @@
 	briefing = list("Your escape shuttle is mysteriously turning back... Survive. The colony is infested, your job is to build a perimeter and hold it until cavalry arrives.")
 	min_players = 3
 	shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
-	roles = list(/datum/arrival_role/nuclear_war_cmb, /datum/arrival_role/nuclear_war_cmb, /datum/arrival_role/nuclear_war_cmb_marshal, /datum/arrival_role/nuclear_war_icc_med, /datum/arrival_role/nuclear_war_civilian_tech)
+	roles = list(/datum/arrival_role/nuclear_war_cmb, /datum/arrival_role/nuclear_war_cmb, /datum/arrival_role/nuclear_war_cmb_marshal, /datum/arrival_role/nuclear_war_cmb_paramed, /datum/arrival_role/nuclear_war_civilian_tech)
