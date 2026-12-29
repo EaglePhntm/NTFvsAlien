@@ -1,6 +1,6 @@
 // Modular Purchasable Emergency Response Teams (ERTs)
 // Factions can purchase ERTs using their Command or Security department funds via the Communications Console.
-// If an ERT fails to launch, gets denied, or doesn't receive enough candidates, money is automatically refunded.
+// If an ERT fails to launch, gets denied, or is called off while it waits for ghosts, money is automatically refunded.
 
 /datum/purchasable_ert
 	var/id = ""
@@ -155,7 +155,19 @@
 		"entries" = entries,
 		"commandBalance" = get_account_balance(get_department_fund(faction, COMMAND_DEPARTMENT)),
 		"securityBalance" = get_account_balance(get_department_fund(faction, "Security")),
+		"waiting" = waiting_team_ui_data(faction),
 		"beaconBusy" = !!(SSticker?.mode && (SSticker.mode.waiting_for_candidates || SSticker.mode.on_distress_cooldown)),
+	)
+
+/// The call that's waiting for ghosts, if this faction sent it. Null otherwise.
+/proc/waiting_team_ui_data(faction)
+	var/datum/emergency_call/team = SSticker?.mode?.picked_call
+	if(!team?.party?.waiting || team.calling_faction != faction)
+		return null
+	return list(
+		"name" = team.was_purchased ? team.name : "Distress signal", // Nobody knows who will answer that one.
+		"interested" = length(team.party.interested_ghosts()),
+		"needed" = team.party.needed,
 	)
 
 // ---------------------------------------------------------------------
@@ -233,12 +245,12 @@
 
 	if(!leader)
 		leader = H
-		var/datum/job/J = SSjob.GetJobType(/datum/job/pmc/squad/leader)
+		var/datum/job/J = SSjob.GetJobType(/datum/job/pmc/leader) // Those of the squad come undressed, for the vendors.
 		H.apply_assigned_role_to_spawn(J)
 		to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are the Precision Marksman Team Leader! Designate targets, command overwatch, and eliminate high-value threats.")]</p>")
 		return
 
-	var/datum/job/J = SSjob.GetJobType(/datum/job/pmc/squad/sniper)
+	var/datum/job/J = SSjob.GetJobType(/datum/job/pmc/sniper)
 	H.apply_assigned_role_to_spawn(J)
 	to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are a Precision Sniper! Provide long-range fire support and neutralize key targets from afar.")]</p>")
 

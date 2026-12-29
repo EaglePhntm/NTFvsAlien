@@ -14,12 +14,28 @@
 	/// Items they carry on top of their outfit. Values are how many.
 	var/list/extra_items = list()
 
-/// Makes the body and puts the ghost in it.
-/datum/arrival_role/proc/create_member(mob/dead/observer/ghost, turf/spot, datum/arrival_group/group)
-	var/mob/living/member = new mob_type(spot)
-	if(member.type == /mob/living/carbon/human)
-		var/mob/living/carbon/human/person = member
+/// Makes the body, dressed and equipped, but without a player.
+/datum/arrival_role/proc/create_body(turf/spot, datum/arrival_group/group)
+	var/mob/living/body = new mob_type(spot)
+	if(body.type == /mob/living/carbon/human)
+		var/mob/living/carbon/human/person = body
 		person.randomize_species_and_appearance()
+	dress(body, group)
+	return body
+
+/// Gives them what they come with.
+/datum/arrival_role/proc/dress(mob/living/carbon/human/body, datum/arrival_group/group)
+	if(!job || !istype(body))
+		return
+	body.apply_assigned_role_to_spawn(SSjob.GetJobType(job))
+	if(!uses_job_spawn && SSmapping.configs[GROUND_MAP].environment_traits[MAP_COLD])
+		dress_for_cold(body)
+	for(var/item_type in extra_items)
+		for(var/i in 1 to (extra_items[item_type] || 1))
+			give_item(body, new item_type(get_turf(body)))
+
+/// Puts the ghost in the body.
+/datum/arrival_role/proc/join(mob/dead/observer/ghost, mob/living/member, datum/arrival_group/group)
 	var/left_a_body = leave_body_behind(ghost, member)
 	member.key = ghost.key
 	if(!member.mind) // Logging in makes one, but they may have lost their connection just now.
@@ -28,24 +44,17 @@
 	if(left_a_body)
 		var/datum/action/return_to_first_body/action = new
 		action.give_action(member)
-	return member
 
+/// Everything that needs them to have a player.
 /datum/arrival_role/proc/set_up(mob/living/carbon/human/member, datum/arrival_group/group)
 	if(!job || !istype(member))
 		return
-	var/datum/job/new_job = SSjob.GetJobType(job)
-	member.apply_assigned_role_to_spawn(new_job)
 	if(uses_job_spawn)
-		new_job.after_spawn(member, member)
+		member.job.after_spawn(member, member)
 	else
 		SSminimaps.add_marker(member, MINIMAP_FLAG_SURVIVOR, image('ntf_modular/icons/UI_icons/map_blips_job.dmi', null, "survivor"))
 		var/datum/action/minimap/survivor/map = new
 		map.give_action(member)
-		if(SSmapping.configs[GROUND_MAP].environment_traits[MAP_COLD])
-			dress_for_cold(member)
-	for(var/item_type in extra_items)
-		for(var/i in 1 to (extra_items[item_type] || 1))
-			give_item(member, new item_type(get_turf(member)))
 	get_or_create_account(member)
 	if(in_records)
 		GLOB.datacore.manifest_inject(member)
@@ -71,15 +80,17 @@
 		member.equip_to_slot_or_del(new clothing_type(member), text2num(slot))
 
 /// Tells them who they are and what to do.
-/datum/arrival_role/proc/brief(mob/living/member, datum/arrival_group/group, is_pilot)
+/datum/arrival_role/proc/brief(mob/living/member, datum/arrival_group/group)
 	var/list/lines = list("<b><big>[group.name]</big></b>")
 	if(member.job)
 		lines += "You are <b>[member.real_name]</b>, [member.job.title]."
 	lines += group.briefing + briefing
-	if(is_pilot)
+	if(member == group.pilot)
 		lines += "<b>You're the pilot.</b> Use the navigation computer to look around the colony, and press Land where you want to come down. If you wait too long, the autopilot picks a place."
+	else if(group.pilot in group.members)
+		lines += "You're on a shuttle above the colony. [group.pilot.real_name] is flying it, and decides where to land."
 	else
-		lines += "You're on a shuttle above the colony. [group.members[1].real_name] is flying it, and decides where to land."
+		lines += "You're on a shuttle above the colony. Nobody has taken the pilot's place so far, but any of you can land it from the navigation computer."
 	lines += "The shuttle leaves for good a few minutes after everyone is off, so take everything with you."
 	if(GLOB.ghosts_left_behind[member.ckey])
 		lines += "You can go back to your old body with the button at the top of your screen. If someone revives it, you'll be asked."

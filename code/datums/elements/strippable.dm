@@ -34,6 +34,8 @@
 
 /datum/element/strippable/proc/mouse_drop_onto(datum/source, atom/over, mob/user)
 	SIGNAL_HANDLER
+	if(GLOB.party_bodies[source]) // Waiting for a ghost to play them.
+		return
 
 	if(user == source)
 		return

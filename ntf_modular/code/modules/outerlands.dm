@@ -1,7 +1,8 @@
 /*
  * Outerlands: a map outside the ground map, for modes with MODE_2_OUTERLANDS_TRAVEL.
- * Stay within a few tiles of the ground map's edge and you travel there. To come back, use an outerlands exit and pick an edge.
- * If the mountain pass was made (outerlands_seam.dm), both lead to the pass instead.
+ * There's a way over land if the ground map got a tunnel to the mountain pass (outerlands_seam.dm). Then staying within a few tiles
+ * of the map's edge, or using an outerlands exit, leads to the pass by rope. Or a mapper placed entrances: then the ropes lead to those.
+ * Without either, like on a station, people need a shuttle. Every base has one (shuttle/base_shuttles.dm).
  *
  * For mappers:
  * - /obj/structure/outerlands_exit, in outerlands.dmm, is where people leave from.
@@ -108,12 +109,18 @@ SUBSYSTEM_DEF(outerlands)
 	return ..()
 
 /datum/controller/subsystem/outerlands/fire(resumed)
-	if(!(SSticker.mode.round_type_flags2 & MODE_2_OUTERLANDS_TRAVEL) || !length(GLOB.outerlands_exits))
+	if(!(SSticker.mode.round_type_flags2 & MODE_2_OUTERLANDS_TRAVEL) || !length(GLOB.outerlands_exits) || !has_way_over_land())
 		return
 	if(!edges)
 		find_edges()
 	for(var/mob/living/traveller in GLOB.player_list)
 		check_traveller(traveller)
+
+/// Whether people can get to this map and back without a shuttle.
+/datum/controller/subsystem/outerlands/proc/has_way_over_land()
+	if(isnull(SSouterlands_seam.ready)) // Not built yet.
+		return SSouterlands_seam.building || SSouterlands_seam.laid_out || length(GLOB.ground_arrivals)
+	return SSouterlands_seam.ready || SSouterlands_seam.building || length(GLOB.ground_arrivals)
 
 /// Works out where the ground map ends. Rock and space at the sides don't count.
 /datum/controller/subsystem/outerlands/proc/find_edges()
@@ -350,7 +357,7 @@ SUBSYSTEM_DEF(outerlands)
 
 /obj/structure/outerlands_exit
 	name = "trail marker"
-	desc = "Ropes and a signpost. You can head back towards the colony from here."
+	desc = "Ropes and a signpost, left by whoever came this way first."
 	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
 	icon_state = "trail_marker"
 	anchored = TRUE
@@ -375,6 +382,9 @@ SUBSYSTEM_DEF(outerlands)
 	leave(xeno_attacker)
 
 /obj/structure/outerlands_exit/proc/leave(mob/living/user)
+	if(!SSouterlands.has_way_over_land())
+		to_chat(user, span_warning("The trail ends here. The colony can't be reached on foot, so you need a shuttle."))
+		return
 	if(user.do_actions)
 		return
 	var/list/choices = list("North" = NORTH, "East" = EAST, "South" = SOUTH, "West" = WEST)
@@ -434,3 +444,10 @@ OUTERLANDS_BASE(ntf_lz, 59, 48)
 #undef LANDING_GAP
 #undef LANDING_RANGE
 #undef LANDING_TRIES
+
+/// Both the outerlands and the base on top of it can bring a ladder for the same tile, and only one of them would lead anywhere.
+/obj/structure/ladder/LateInitialize()
+	for(var/obj/structure/ladder/other in loc)
+		if(other != src && other.type == type && type == /obj/structure/ladder)
+			qdel(other)
+	return ..()

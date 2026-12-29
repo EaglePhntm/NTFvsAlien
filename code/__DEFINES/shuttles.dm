@@ -104,6 +104,8 @@
 #define SHUTTLE_CULTTADPOLE "minidropshipclf"
 #define SHUTTLE_SOMTADPOLE "minidropshipsom"
 #define SHUTTLE_CMTADPOLE "minidropshipcolmil"
+#define SHUTTLE_KNTADPOLE "minidropshipkn"
+#define SHUTTLE_CLFTADPOLE "minidropshipcell"
 #define SHUTTLE_TEMPORARY_TADPOLE "minidropshiptemporary"
 #define SHUTTLE_CANTERBURY "tgs_canterbury"
 #define SHUTTLE_CAS "casplane"

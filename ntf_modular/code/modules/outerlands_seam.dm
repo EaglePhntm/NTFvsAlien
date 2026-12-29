@@ -1,7 +1,7 @@
 /*
  * Walk between the ground map and the outerlands without a loading spot, over the mountain pass in outerlands_pass.dm.
  *
- * - The ground map gets one tunnel, three tiles wide, cut through nothing but rock at a random spot of its southern edge. No spot, no pass: that map keeps the ropes.
+ * - The ground map gets one tunnel, three tiles wide, cut through nothing but rock at a random spot of its southern edge. No spot, no pass: people need a shuttle on that map.
  * - The outerlands keep one fixed way in: the road that runs north into the fog at OUTERLANDS_ROAD_X.
  *
  * Past the last tile of each lie copies of what's on the other side of the line. Stepping onto a copy moves you to the tile it was copied from.
@@ -225,11 +225,11 @@ SUBSYSTEM_DEF(outerlands_seam)
 		outer_z = min(outer_z, way.z)
 	for(var/x in road_x - 1 to road_x + 1)
 		if(!walkable(locate(x, world.maxy - 1, outer_z)))
-			log_world("Outerlands seam: the road at [road_x], [world.maxy] is blocked, so every map keeps the ropes.")
+			log_world("Outerlands seam: the road at [road_x], [world.maxy] is blocked, so there's no way over land to any map.")
 			return
 	SSouterlands.find_edges() // Before the tunnel moves them.
 	if(!find_tunnel())
-		log_world("Outerlands seam: no rock to cut a tunnel through, so this map keeps the ropes.")
+		log_world("Outerlands seam: no rock to cut a tunnel through, so this map can only be reached by shuttle.")
 		return
 	outer_row = world.maxy - 1
 	build_pass()
@@ -814,8 +814,12 @@ SUBSYSTEM_DEF(outerlands_seam)
 
 /obj/structure/outerlands_exit/examine(mob/user)
 	. = ..()
-	if(SSouterlands_seam.ready && !length(GLOB.ground_arrivals))
+	if(!SSouterlands.has_way_over_land())
+		. += span_notice("The trail ends here. The colony can only be reached by shuttle.")
+	else if(SSouterlands_seam.ready && !length(GLOB.ground_arrivals))
 		. += span_notice("The ropes lead to the foot of the mountain pass. The colony is on its other side.")
+	else
+		. += span_notice("You can head back towards the colony from here.")
 
 
 /// Nobody by the tunnel is asked about ropes, they're about to walk.

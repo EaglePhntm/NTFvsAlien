@@ -128,7 +128,7 @@ GLOBAL_LIST_INIT(gangs, list(new /datum/gang/red, new /datum/gang/blue))
 	return "[..()]. In the [gang?.name]."
 
 /// Makes somebody a gang member, in the gang that needs one the most unless one is given. Returns the antagonist datum, or null.
-/// With dressed, a person who has nothing on yet gets the gang's outfit to wear instead of a bag with it.
+/// With dressed, they're wearing the gang's outfit already, so they don't get a bag with it.
 /proc/make_gang_member(mob/living/carbon/human/person, datum/gang/gang, dressed = FALSE)
 	if(!ishuman(person) || !person.mind || person.mind.has_antag_datum(/datum/antagonist/colony/gang_member))
 		return null
@@ -136,7 +136,6 @@ GLOBAL_LIST_INIT(gangs, list(new /datum/gang/red, new /datum/gang/blue))
 	membership.gang = gang || get_smallest_gang()
 	membership.dressed = dressed
 	if(dressed)
-		membership.gang.outfit.equip(person)
 		membership.takes_antag_slot = FALSE
 	return person.mind.add_antag_datum(membership)
 

@@ -1,22 +1,20 @@
 /*
- * Arrivals: every so often a small group of new people flies in, played by ghosts. Runs in modes with MODE_2_ARRIVALS.
- * Ghosts pick the roles they want in the Ghost Roles window, and lots are drawn for each (arrival_raffles.dm).
+ * Arrivals: every so often a small group of new people can fly in, played by ghosts. Runs in modes with MODE_2_ARRIVALS.
+ * A group waits in the Ghost Roles window until enough ghosts are interested. Only then are its shuttle and its people made,
+ * and each of them has a raffle. That part is in ghost_raffle/ghost_party.dm.
  * They come on a temporary shuttle and land it wherever they like, as with a Tadpole. It leaves by itself once they're off.
  * Whoever joins keeps their old body, and can go back to it: see left_behind.dm.
  *
  * To add a group, make a subtype of /datum/arrival_group with a name and roles (arrival_groups.dm).
  */
 
-/// When the first group arrives, and how long there is between groups.
+/// When the first group can be picked, and how long there is between groups.
 #define FIRST_ARRIVAL_MIN (20 MINUTES)
 #define FIRST_ARRIVAL_MAX (30 MINUTES)
 #define ARRIVAL_INTERVAL_MIN (20 MINUTES)
 #define ARRIVAL_INTERVAL_MAX (35 MINUTES)
-/// How long to wait after a group that nobody wanted to join.
-#define ARRIVAL_RETRY (5 MINUTES)
-/// How long a group waits for somebody to join, and how long others have to join after that.
-#define FIRST_VOLUNTEER_TIME (3 MINUTES)
-#define VOLUNTEER_TIME (45 SECONDS)
+/// How many groups can wait for ghosts at the same time. No new ones are picked until one of them comes.
+#define MAX_WAITING_GROUPS 3
 /// How long the pilot has to pick a place to land. After that the autopilot does it.
 #define AUTOPILOT_DELAY (8 MINUTES)
 #define AUTOPILOT_RETRY (1 MINUTES)
@@ -25,53 +23,54 @@
 
 SUBSYSTEM_DEF(arrivals)
 	name = "Arrivals"
-	wait = 1 MINUTES
+	wait = 10 SECONDS
 	flags = SS_NO_INIT | SS_BACKGROUND
 	runlevels = RUNLEVEL_GAME
-	/// When the next group may come. It also needs ghosts.
+	/// When the next group is picked.
 	var/next_group = 0
-	/// The group that ghosts can join right now.
-	var/datum/arrival_group/boarding
-	/// The type of every group so far that had members.
+	/// The groups that wait until enough ghosts are interested.
+	var/list/datum/arrival_group/waiting = list()
+	/// The type of every group so far that came.
 	var/list/arrived = list()
 
 /datum/controller/subsystem/arrivals/stat_entry(msg)
-	msg = "Groups:[length(arrived)] Boarding:[boarding ? boarding.name : "none"]"
+	msg = "Groups:[length(arrived)] Waiting:[length(waiting)]"
 	return ..()
 
 /datum/controller/subsystem/arrivals/fire(resumed)
+	for(var/datum/arrival_group/group AS in waiting.Copy())
+		if(!group.can_arrive())
+			group.withdraw()
+	for(var/datum/ghost_party/party AS in GLOB.ghost_raffles.parties.Copy()) // Response teams too.
+		party.check_interest()
 	if(!(SSticker.mode.round_type_flags2 & MODE_2_ARRIVALS))
 		return
 	if(!next_group)
 		next_group = world.time + rand(FIRST_ARRIVAL_MIN, FIRST_ARRIVAL_MAX)
 		return
-	if(world.time < next_group || boarding)
+	if(world.time < next_group || length(waiting) >= MAX_WAITING_GROUPS)
 		return
-	var/datum/arrival_group/group = pick_group(length(waiting_ghosts()))
-	group?.ask_ghosts()
+	var/datum/arrival_group/group = pick_group()
+	if(!group)
+		return
+	next_group = world.time + rand(ARRIVAL_INTERVAL_MIN, ARRIVAL_INTERVAL_MAX)
+	group.ask_ghosts()
 
-/// Ghosts who could join a group.
-/datum/controller/subsystem/arrivals/proc/waiting_ghosts()
-	. = list()
-	for(var/mob/dead/observer/ghost AS in GLOB.observer_list)
-		if(ghost?.client && !isaghost(ghost))
-			. += ghost
-
-/// A random group that fits this mode and this many ghosts. Null if there's none.
-/datum/controller/subsystem/arrivals/proc/pick_group(ghost_count, datum/arrival_group/arrival_types = /datum/arrival_group)
+/// A random group that fits this mode and isn't waiting already. Null if there's none.
+/datum/controller/subsystem/arrivals/proc/pick_group(datum/arrival_group/arrival_types = /datum/arrival_group)
 	var/list/options = list()
 	for(var/group_type in subtypesof(arrival_types))
 		var/datum/arrival_group/group = new group_type
-		if(group.name && group.weight && group.can_arrive(ghost_count))
+		if(group.name && group.weight && group.can_arrive() && !is_waiting(group_type))
 			options[group] = group.weight
 	return length(options) ? pickweight(options) : null
 
-/datum/controller/subsystem/arrivals/proc/group_finished(datum/arrival_group/group, succeeded)
-	if(boarding == group)
-		boarding = null
-	if(succeeded)
-		arrived += group.type
-	next_group = world.time + (succeeded ? rand(ARRIVAL_INTERVAL_MIN, ARRIVAL_INTERVAL_MAX) : ARRIVAL_RETRY)
+/// Whether a group of this type is waiting for ghosts.
+/datum/controller/subsystem/arrivals/proc/is_waiting(group_type)
+	for(var/datum/arrival_group/group AS in waiting)
+		if(group.type == group_type)
+			return TRUE
+	return FALSE
 
 /datum/arrival_group
 	var/name
@@ -83,160 +82,101 @@ SUBSYSTEM_DEF(arrivals)
 	var/weight = 10
 	/// TRUE if it can only come once a round.
 	var/once = FALSE
-	/// It needs at least this many ghosts.
+	/// How many ghosts have to be interested before it comes.
 	var/min_players = 1
 	/// If set, it only comes in modes where this faction plays.
 	var/needed_faction
-	/// Role types, in the order they're filled. The first member is the pilot.
+	/// Role types. The first one is the pilot.
 	var/list/roles = list()
 	var/shuttle_design = /datum/map_template/shuttle/minidropship/temporary/passenger
 	/// Read out on the colony's radio when they're on their way. Leave it empty for people who don't want to be noticed.
 	var/radio_message
-	var/list/mob/dead/observer/volunteers = list()
-	/// When it leaves. 0 until somebody joins.
-	var/leaves_at = 0
+	/// What ghosts see of it. Null once it has landed.
+	var/datum/ghost_party/arrivals/party
+	/// Everybody who was made for it: body -> /datum/arrival_role.
+	var/list/crew = list()
+	/// The bodies that somebody plays.
 	var/list/mob/living/members = list()
+	var/mob/living/pilot
 	var/obj/docking_port/mobile/marine_dropship/minidropship/shuttle
 
-/datum/arrival_group/proc/can_arrive(ghost_count)
-	if(ghost_count < min_players)
-		return FALSE
+/datum/arrival_group/proc/can_arrive()
 	if(needed_faction && !(needed_faction in SSticker.mode.factions))
 		return FALSE
 	return !once || !(type in SSarrivals.arrived)
 
-/// Lets ghosts join. The group leaves a while after the first one does.
+/// Puts the group on the list in the Ghost Roles window. It comes once enough ghosts are interested, however long that takes.
 /datum/arrival_group/proc/ask_ghosts()
-	SSarrivals.boarding = src
-	open_raffles()
-	log_game("Arrivals: ghosts can join \"[name]\".")
-	message_admins("Arrivals: ghosts can now join \"[name]\".")
-	for(var/mob/dead/observer/ghost AS in SSarrivals.waiting_ghosts())
-		to_chat(ghost, assemble_alert(
-			title = "New arrivals: [name]",
-			message = "[description]<br><br>You keep your current body and can go back to it if it exists. <a href='byond://?src=[REF(src)];join=1'>Pick a role</a>, or use the Ghost Roles button. They leave [DisplayTimeText(VOLUNTEER_TIME)] after the first person joins.",
-			color_override = "blue"
-		))
-		SEND_SOUND(ghost, sound('sound/effects/alert.ogg', volume = 40))
-		window_flash(ghost.client)
-	addtimer(CALLBACK(src, PROC_REF(give_up)), FIRST_VOLUNTEER_TIME)
+	SSarrivals.waiting += src
+	party = new(src)
+	log_game("Arrivals: \"[name]\" waits for [min_players] interested ghosts.")
+	message_admins("Arrivals: \"[name]\" waits until [min_players] ghosts are interested.")
+	party.invite()
 
-/datum/arrival_group/proc/start_countdown()
-	if(leaves_at)
-		return
-	leaves_at = world.time + VOLUNTEER_TIME
-	for(var/datum/ghost_raffle/arrival/raffle AS in raffles)
-		raffle.draw_time = leaves_at
-	addtimer(CALLBACK(src, PROC_REF(board)), VOLUNTEER_TIME)
-
-/// Nobody wants to come.
-/datum/arrival_group/proc/give_up()
-	if(leaves_at || SSarrivals.boarding != src)
-		return
-	close_raffles()
-	SSarrivals.group_finished(src, FALSE)
-
-/// Links normally only work on things within reach. The raffles check who may join.
-/datum/arrival_group/can_interact(mob/user)
-	return isobserver(user)
-
-/datum/arrival_group/Topic(href, href_list)
-	. = ..()
-	if(.)
-		return
-	if(href_list["join"])
-		GLOB.ghost_raffles.open(usr)
-
-/// Takes a ghost along in whichever place is left, without a raffle.
-/datum/arrival_group/proc/add_volunteer(mob/dead/observer/ghost)
-	if(SSarrivals.boarding != src)
-		to_chat(ghost, span_warning("This group isn't looking for anyone anymore."))
-		return FALSE
-	if(!can_join(ghost))
-		return FALSE
-	if(ghost in volunteers)
-		to_chat(ghost, span_notice("You've already joined. They leave soon."))
-		return FALSE
-	volunteers += ghost
-	start_countdown()
-	to_chat(ghost, span_boldnotice("You've joined: [name]. If there's room, you'll be aboard their shuttle in a moment."))
-	return TRUE
-
-/// Whether they can still come along. Tells them if not.
-/datum/arrival_group/proc/can_join(mob/dead/observer/ghost)
-	if(QDELETED(ghost) || !istype(ghost) || !ghost.client)
-		return FALSE
-	if(isaghost(ghost))
-		to_chat(ghost, span_warning("You're an admin ghost, so you'd leave your body without a player. Ghost properly first."))
-		return FALSE
-	if(is_banned_from(ghost.ckey, ROLE_ERT))
-		to_chat(ghost, span_warning("You're banned from response teams, which includes these groups."))
-		return FALSE
-	return TRUE
+/// They aren't coming anymore.
+/datum/arrival_group/proc/withdraw()
+	SSarrivals.waiting -= src
+	QDEL_NULL(party)
 
 /mob/dead/observer/verb/join_arrivals()
 	set category = "Ghost"
 	set name = "Join Arrivals"
-	set desc = "Join a group that's about to fly in."
+	set desc = "Show your interest in people who could fly in, or pick one of those who are on their way."
 
-	if(!SSarrivals.boarding)
-		to_chat(src, span_warning("Nobody is about to arrive. You'll get a message when somebody is."))
-		return
 	GLOB.ghost_raffles.open(src)
 
-/// Loads the shuttle and puts everyone who joined on it.
+/// Loads the shuttle and puts everybody on it, without players.
 /datum/arrival_group/proc/board()
-	SSarrivals.boarding = null // No more volunteers.
-	var/list/crew = joinable_volunteers()
-	if(length(crew) < min_players)
-		for(var/mob/dead/observer/ghost AS in crew)
-			to_chat(ghost, span_warning("Too few people joined \"[name]\", so they aren't coming."))
-		close_raffles()
-		SSarrivals.group_finished(src, FALSE)
-		return FALSE
+	SSarrivals.waiting -= src
 	shuttle = SSshuttle.load_template_to_transit(SSmapping.shuttle_templates_by_type[shuttle_design])
-	crew = joinable_volunteers() // Loading takes a moment.
-	if(!shuttle || !length(crew))
-		shuttle?.jumpToNullSpace()
-		close_raffles()
-		SSarrivals.group_finished(src, FALSE)
+	if(!shuttle)
 		return FALSE
+	shuttle.arrivals = src
 	prepare_console()
 	var/list/spots = free_spots()
-	var/list/places = assign_places()
-	close_raffles()
-	crew -= places
-	for(var/i in 1 to length(roles))
-		if(!places[i])
-			continue
-		var/role_type = roles[i]
+	for(var/role_type in roles)
 		var/datum/arrival_role/role = new role_type
-		var/mob/living/member = role.create_member(places[i], pick(spots), src)
-		members += member
-		role.brief(member, src, length(members) == 1)
+		var/mob/living/body = role.create_body(pick(spots), src)
+		crew[body] = role
+		pilot ||= body
+		party.add_body(body, role.get_name(), role.get_text(body, src))
 	after_boarding()
-	for(var/mob/dead/observer/ghost AS in crew)
-		to_chat(ghost, span_warning("There was no room left in \"[name]\". Better luck next time!"))
-	volunteers.Cut()
-	if(radio_message)
-		colony_radio("Colony Traffic Control", radio_message)
-	log_game("Arrivals: \"[name]\" is on its way with [length(members)] aboard.")
-	message_admins("Arrivals: \"[name]\" is on its way with [length(members)] aboard.")
-	addtimer(CALLBACK(src, PROC_REF(land_by_autopilot)), AUTOPILOT_DELAY)
-	SSarrivals.group_finished(src, TRUE)
+	SSarrivals.arrived += type
+	log_game("Arrivals: \"[name]\" is waiting above the colony with [length(crew)] places.")
+	message_admins("Arrivals: \"[name]\" is waiting above the colony with [length(crew)] places.")
 	return TRUE
 
-/// Called once everybody is aboard, before the shuttle leaves.
+/// Called once everybody is made, before anybody plays them.
 /datum/arrival_group/proc/after_boarding()
 	return
 
-/datum/arrival_group/proc/joinable_volunteers()
-	. = list()
-	for(var/mob/dead/observer/ghost AS in volunteers)
-		if(can_join(ghost))
-			. |= ghost
-	for(var/datum/ghost_raffle/arrival/raffle AS in raffles)
-		. |= raffle.get_candidates()
+/// Lets a ghost play one of them. The first one who joins sets them on their way.
+/datum/arrival_group/proc/join(mob/dead/observer/ghost, mob/living/body)
+	var/datum/arrival_role/role = crew[body]
+	members += body
+	log_game("Arrivals: [key_name(ghost)] joined \"[name]\" as [role.get_name()].")
+	role.join(ghost, body, src)
+	role.brief(body, src)
+	if(length(members) > 1)
+		return
+	if(radio_message)
+		colony_radio("Colony Traffic Control", radio_message)
+	addtimer(CALLBACK(src, PROC_REF(land_by_autopilot)), AUTOPILOT_DELAY)
+
+/// The shuttle has landed. Whoever nobody plays by now is gone.
+/datum/arrival_group/proc/landed()
+	if(!party)
+		return
+	for(var/mob/living/body AS in party.bodies.Copy())
+		if(!stays_without_player(body))
+			continue
+		party.remove_body(body)
+		body.offer_mob()
+	party.close()
+
+/// Whether somebody that nobody plays stays after landing, and is offered to ghosts like any other body.
+/datum/arrival_group/proc/stays_without_player(mob/living/body)
+	return FALSE
 
 /// Makes the console think it has just taken off, so the pilot can pick where to land.
 /datum/arrival_group/proc/prepare_console()
@@ -302,17 +242,17 @@ SUBSYSTEM_DEF(arrivals)
 	return null
 
 ADMIN_VERB(send_arrivals, R_FUN, "Send Arrivals", "Lets ghosts join a group of new people who fly in on a shuttle.", ADMIN_CATEGORY_FUN)
-	if(SSarrivals.boarding)
-		to_chat(user, span_warning("\"[SSarrivals.boarding.name]\" is still waiting for ghosts."))
-		return
 	var/list/groups = list()
 	for(var/datum/arrival_group/group AS in subtypesof(/datum/arrival_group))
 		if(initial(group.name))
 			groups[initial(group.name)] = group
 	var/choice = tgui_input_list(user, "Which group?", "Send Arrivals", groups)
-	if(!choice || SSarrivals.boarding)
+	if(!choice)
 		return
 	var/group_type = groups[choice]
+	if(SSarrivals.is_waiting(group_type))
+		to_chat(user, span_warning("\"[choice]\" is already waiting for ghosts."))
+		return
 	var/datum/arrival_group/group = new group_type
 	log_admin("[key_name(user)] sent the arrivals \"[choice]\".")
 	message_admins("[ADMIN_TPMONTY(user.mob)] sent the arrivals \"[choice]\".")
@@ -322,9 +262,7 @@ ADMIN_VERB(send_arrivals, R_FUN, "Send Arrivals", "Lets ghosts join a group of n
 #undef FIRST_ARRIVAL_MAX
 #undef ARRIVAL_INTERVAL_MIN
 #undef ARRIVAL_INTERVAL_MAX
-#undef ARRIVAL_RETRY
-#undef FIRST_VOLUNTEER_TIME
-#undef VOLUNTEER_TIME
+#undef MAX_WAITING_GROUPS
 #undef AUTOPILOT_DELAY
 #undef AUTOPILOT_RETRY
 #undef AUTOPILOT_WARNING
