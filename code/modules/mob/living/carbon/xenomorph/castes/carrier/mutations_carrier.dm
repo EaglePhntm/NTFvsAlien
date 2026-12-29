@@ -151,9 +151,13 @@
 	var/datum/action/ability/xeno_action/spawn_hugger/removed_ability
 
 /datum/mutation_upgrade/veil/oviposition/on_mutation_enabled()
+	ADD_TRAIT(xenomorph_owner, TRAIT_LATCHING_HUGGERS_ONLY, "[type]")
 	var/datum/action/ability/xeno_action/lay_egg/egg_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/lay_egg]
 	if(egg_ability)
 		egg_ability.use_selected_hugger = TRUE
+		egg_ability.can_use_adv_huggers = TRUE
+		egg_ability.action_icon_state = "lay_egg_adv_off"
+		egg_ability.update_button_icon()
 		egg_ability.cooldown_duration -= initial(egg_ability.cooldown_duration) * 0.5
 		egg_ability.ability_cost += initial(egg_ability.ability_cost) * 0.4
 	var/datum/action/ability/xeno_action/spawn_hugger/spawn_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/spawn_hugger]
@@ -165,8 +169,12 @@
 	return ..()
 
 /datum/mutation_upgrade/veil/oviposition/on_mutation_disabled()
+	REMOVE_TRAIT(xenomorph_owner, TRAIT_LATCHING_HUGGERS_ONLY, "[type]")
 	var/datum/action/ability/xeno_action/lay_egg/egg_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/lay_egg]
 	if(egg_ability)
+		egg_ability.can_use_adv_huggers = initial(egg_ability.can_use_adv_huggers)
+		egg_ability.action_icon_state = initial(egg_ability.action_icon_state)
+		egg_ability.update_button_icon()
 		egg_ability.use_selected_hugger = initial(egg_ability.use_selected_hugger)
 		egg_ability.cooldown_duration += initial(egg_ability.cooldown_duration)
 		egg_ability.ability_cost = initial(egg_ability.ability_cost)
