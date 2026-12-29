@@ -28,7 +28,3 @@
 			return true_faction
 	return faction
 
-/// Holds as much as a backpack.
-/obj/item/storage/backpack/satchel/clf
-	desc = "A worn satchel. The lining has been cut out to make room for more."
-	storage_type = /datum/storage/backpack/no_delay

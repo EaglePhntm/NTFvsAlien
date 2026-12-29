@@ -138,8 +138,17 @@
 	name = "CLF Insurgent"
 	jobtype = /datum/job/clf/reinforcement
 
-	belt = /obj/item/storage/belt/marine
+	w_uniform = /obj/item/clothing/under/marine/camo/woodland
+	belt = /obj/item/storage/belt/marine/som/mpi
 	r_hand = /obj/item/weapon/gun/rifle/mpi_km
-	wear_suit = /obj/item/clothing/suit/armor/vest
-	belt_contents = list(/obj/item/ammo_magazine/rifle/mpi_km = 6)
+	head = /obj/item/clothing/head/modular/m10x/stolen/clf
+	mask = /obj/item/clothing/mask/balaclava
+	wear_suit = /obj/item/clothing/suit/modular/xenonauten/bulletresistant/vest
 	r_pocket = /obj/item/storage/pouch/firstaid/basic
+	l_pocket = /obj/item/storage/pouch/survival/full
+
+	backpack_contents = list(
+		/obj/item/clothing/tie/armband/insfor = 1,
+		/obj/item/reagent_containers/food/drinks/cans/waterbottle = 1,
+		/obj/item/storage/box/MRE/som = 1,
+	)

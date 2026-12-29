@@ -99,19 +99,6 @@
 	upgrade = XENO_UPGRADE_PRIMO
 	upgrade_stored = TIER_TWO_THRESHOLD
 
-// ***************************************
-// *********** Evolving into a Reaper
-// ***************************************
-
-/// The Reaper evolves from any tier one xeno, like every other NTF tier two. NTF's tier two list lives in
-/// a file this patch doesn't touch, so the Reaper is added wherever that list is offered.
-/mob/living/carbon/xenomorph/get_evolution_options()
-	. = ..()
-	if(!islist(.) || HAS_TRAIT(src, TRAIT_STRAIN_SWAP))
-		return
-	if(!(GLOB.xeno_types_tier_two[1] in .) || (/datum/xeno_caste/reaper in .))
-		return
-	. = . + /datum/xeno_caste/reaper
 
 /mob/living/carbon/xenomorph/reaper/ai
 

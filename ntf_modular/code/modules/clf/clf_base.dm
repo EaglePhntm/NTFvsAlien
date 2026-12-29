@@ -252,6 +252,7 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 			/obj/item/encryptionkey/clf = 5,
 			/obj/item/clothing/suit/armor/bulletproof = 15,
 			/obj/item/clothing/head/helmet/marine/stolen = 15,
+			/obj/item/clothing/head/modular/m10x/stolen/clf = 15,
 			/obj/item/clothing/suit/modular/xenonauten/ablative/vest = 3,
 			/obj/item/clothing/suit/modular/xenonauten/ablative/bikini = 3,
 			/obj/item/clothing/suit/modular/xenonauten/bulletresistant/vest = 3,
@@ -322,6 +323,7 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 		/obj/item/ammo_magazine/rifle/m16_cmag = 25,
 		/obj/item/ammo_magazine/packet/pnato = 30,
 		/obj/item/ammo_magazine/packet/pwarsaw = 30,
+		/obj/item/clothing/head/modular/m10x/stolen/clf = 30,
 	)
 
 /obj/machinery/vending/black_market/clf_market/is_customer(mob/user)

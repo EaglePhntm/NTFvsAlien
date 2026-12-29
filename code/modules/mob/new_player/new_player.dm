@@ -485,7 +485,8 @@
 				continue
 			if(is_centcom_level(ssd_mob.z) || ssd_mob.afk_status == MOB_RECENTLY_DISCONNECTED)
 				continue
-			if(length(GLOB.ghost_raffles.find_body(ssd_mob)?.entrants)) // Ghosts are already drawing lots for it.
+			var/datum/ghost_raffle/body/rafflebody = GLOB.ghost_raffles.find_body(ssd_mob)
+			if(length(rafflebody?.entrants)) // Ghosts are already drawing lots for it.
 				continue
 			if(ishuman(ssd_mob))
 				if(length(ssd_mob.ckey_history) && !(key in ssd_mob.ckey_history)) //can only take your own human characters' control unless they are empty mobs from the get go.

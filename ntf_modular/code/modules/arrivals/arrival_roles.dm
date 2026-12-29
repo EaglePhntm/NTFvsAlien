@@ -160,9 +160,9 @@
 	/// What they were in for.
 	var/static/list/crimes = list(
 		"Theft" = "Emptied a company store, one pocket at a time.",
-		"Smuggling" = "Caught with a freighter full of untaxed cigarettes.",
+		"Smuggling" = "Caught with a freighter full of untaxed items.",
 		"Assault" = "Broke a foreman's jaw over unpaid wages.",
-		"Fraud" = "Sold the same plot of land to eleven colonists.",
+		"Fraud" = "Sold the same plot of land they didnt own to eleven colonists.",
 		"Hijacking" = "Took a cargo hauler for a joyride and ran out of fuel.",
 		"Arson" = "Burned down a warehouse. Says it was an accident.",
 	)

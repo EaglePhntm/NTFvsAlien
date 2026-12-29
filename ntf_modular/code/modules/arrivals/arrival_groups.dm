@@ -61,11 +61,15 @@
 
 /datum/arrival_group/clf_reinforcements
 	name = "CLF Reinforcements"
-	description = "Colonists with old rifles who come to help the Colonial Liberation Force."
-	briefing = list("The cell here asked for help, and you're it. Find the others and do what the cell leader says.", "You look like any other colonist until you take out your rifle. You have no armor.")
+	description = "Conscripted colonists with classic militia rifles who come to help the Colonial Liberation Force."
+	briefing = list("The cell here asked for help, and you're it. Find the others and do what the cell leader says.")
 	needed_faction = FACTION_CLF
 	min_players = 2
 	roles = list(
+		/datum/arrival_role/clf_reinforcement,
+		/datum/arrival_role/clf_reinforcement,
+		/datum/arrival_role/clf_reinforcement,
+		/datum/arrival_role/clf_reinforcement,
 		/datum/arrival_role/clf_reinforcement,
 		/datum/arrival_role/clf_reinforcement,
 		/datum/arrival_role/clf_reinforcement,
