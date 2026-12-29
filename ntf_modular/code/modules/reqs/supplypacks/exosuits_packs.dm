@@ -170,6 +170,38 @@
 	contains = list(/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark)
 	cost = 45
 
+/datum/supply_packs/modular_exosuit/resin_builder
+	name = "Exosuit Metal Resin Builder"
+	notes = "Sprays quick-setting barricades and walls out of metal and plasteel sheets."
+	contains = list(/obj/item/mecha_parts/mecha_equipment/resin_builder)
+	cost = 35
+
+/datum/supply_packs/modular_exosuit/mech_shovel
+	name = "Exosuit Shovel"
+	notes = "Fills 25 sandbags a scoop, and digs trenches."
+	contains = list(/obj/item/mecha_parts/mecha_equipment/mech_shovel)
+	cost = 10
+
+/datum/supply_packs/modular_exosuit/jetpack
+	name = "Exosuit Jetpack"
+	notes = "Comes fuelled. Running dry in the air wrecks the exosuit."
+	contains = list(/obj/item/mecha_parts/mecha_equipment/mech_jetpack)
+	cost = 60
+
+/datum/supply_packs/modular_exosuit/trolley
+	name = "Cargo Trolley"
+	notes = "Carries one crate or machine behind a tug or an exosuit."
+	contains = list(/obj/vehicle/train/cargo/trolley)
+	cost = 10
+	containertype = null
+
+/datum/supply_packs/modular_exosuit/crate_rack
+	name = "Crate Rack"
+	notes = "Holds four crates. Mind how you roll it."
+	contains = list(/obj/structure/crate_rack)
+	cost = 5
+	containertype = null
+
 /datum/supply_packs/modular_exosuit/spotlight
 	name = "spotlights"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/spotlight)
@@ -203,6 +235,12 @@
 	notes = "Requires: Medical Software"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/mender)
 	cost = 15
+
+/datum/supply_packs/modular_exosuit/combat/plasma_gun
+	name = "Mounted Plasma Gun"
+	notes = "Rapid fire, a blast, or a wind-up shot. Don't hold the last one too long."
+	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_gun)
+	cost = 40
 
 /datum/supply_packs/modular_exosuit/plasma_cutter
 	name = "Mounted Plasma Cutter"

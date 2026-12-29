@@ -12,4 +12,11 @@ eris_equipment.dmi, eris_weapon_overlays.dmi (binoculars included), mech_parts_e
 broken part sprites), mech_parts_held_broken.dmi (made from those broken part sprites)
 Credit: the CEV-Eris contributors.
 
+Drawn for NTF: mech_equipment_extra.dmi and mech_equipment_overlays_extra.dmi (the shovel; its
+mount is from Baystation12's hydraulic clamp and drill), icons/turf/trench.dmi, icons/effects/power_cable.dmi, icons/effects/mech_flight.dmi
+
+From Shiptest (https://github.com/shiptest-ss13/Shiptest), icons/obj/objects.dmi:
+the shelf states of icons/obj/structures/crate_rack.dmi (its torn plating was drawn for NTF)
+Credit: the Shiptest contributors.
+
 Ported to NTF from the Daedalus modular exosuit branch.

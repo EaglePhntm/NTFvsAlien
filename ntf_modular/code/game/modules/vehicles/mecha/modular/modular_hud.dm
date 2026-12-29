@@ -51,6 +51,7 @@
 		/atom/movable/screen/modular_mech/toggle/hardpoint_lock,
 		/atom/movable/screen/modular_mech/toggle/hands,
 		/atom/movable/screen/modular_mech/toggle/sensors,
+		/atom/movable/screen/modular_mech/toggle/power_link,
 		/atom/movable/screen/modular_mech/settings,
 		/atom/movable/screen/modular_mech/eject,
 		/atom/movable/screen/modular_mech/fire,

@@ -12,6 +12,7 @@
  * - Backup battery (if fitted): main cell charge where it takes over.
  * - Guns: full auto (default) or bursts.
  * - Legs (tracks, wheels and quadlegs only): free or locked in place.
+ * - Trailer: hitches on a cargo trolley next to it, or lets go of the one it's pulling.
  * - Rename. Not undone by defaults.
  * - Spotlight: colour (colour picker), hue (turned in steps) and brightness (also sets reach).
  */
@@ -472,10 +473,18 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 			choices["legs: [legs_locked ? "locked" : "free"]"] = "leg_lock"
 		if(locate(/obj/item/mecha_parts/mecha_equipment/backup_battery) in flat_equipment)
 			choices["backup at: [backup_takeover ? "[backup_takeover]%" : "empty"]"] = "backup_takeover"
+		var/obj/vehicle/train/cargo/trolley/trailer = hitched_trailer || get_trailer_in_reach()
+		if(trailer)
+			choices[hitched_trailer ? "unhitch trailer" : "hitch trailer"] = "trailer"
 		var/picked = modular_mech_pick(user, src, choices)
 		if(!picked || !(user in occupants) || user.incapacitated(TRUE))
 			return
 		switch(picked)
+			if("trailer")
+				if(hitched_trailer)
+					unhitch_trailer(user)
+				else if(!QDELETED(trailer))
+					hitch_trailer(trailer, user)
 			if("melee")
 				var/list/modes = MECH_MELEE_MODES
 				melee_arm_mode = modes[(modes.Find(melee_arm_mode) % length(modes)) + 1]
