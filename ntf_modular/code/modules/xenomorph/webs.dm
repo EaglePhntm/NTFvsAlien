@@ -5,6 +5,7 @@
 #define COOLDOWN_WEB_TRIP "web_trip"
 #define COOLDOWN_WEB_DOZE "web_doze"
 #define COOLDOWN_WEB_EMP "web_emp"
+#define COOLDOWN_WEB_EMP_BURN "web_emp_burn"
 /// How long a web leaves a machine or exoskeleton alone after tripping or grabbing it
 #define WEB_MACHINE_COOLDOWN 15 SECONDS
 /// How many resin webs in a row behind a web strengthen it
@@ -55,6 +56,10 @@
 
 /obj/alien/resin/sticky/web/Initialize(mapload, _hivenumber)
 	. = ..()
+	// Xenos already can't build on a tile with resin on it. This stops everything else that could put two webs on one.
+	for(var/obj/alien/resin/sticky/web/other in loc)
+		if(other != src && !QDELETED(other))
+			return INITIALIZE_HINT_QDEL
 	if(is_support())
 		update_supported()
 	else
@@ -477,24 +482,31 @@
 	icon_state = "web_thorny_emp1-0"
 	base_icon_state = "web_thorny_emp"
 	thorn_damage = 5
-	/// How long something is safe from another of these pulses, so a row of webs can't keep it shut down
-	var/emp_cooldown = 10 SECONDS
+	/// How long a robot's body is safe from burning again. Its gear gets no such break.
+	var/robot_burn_cooldown = 10 SECONDS
 
-/obj/alien/resin/sticky/web/thorny/emp/prick(mob/living/victim, zone)
-	pulse(victim, isrobot(victim) ? EMP_WEAK : EMP_LIGHT) // Every robotic limb burns separately, so robots get the weaker one.
-
+/// Pulses each time something passes into it, however soon after the last one, but not while something stays put on it.
 /// Armor that stops the thorns doesn't stop the pulse.
-/obj/alien/resin/sticky/web/thorny/emp/snare_vehicle(obj/vehicle/vehicle)
+/obj/alien/resin/sticky/web/thorny/emp/on_loc_entered(datum/source, atom/movable/crosser)
 	. = ..()
-	if(!QDELETED(vehicle))
-		pulse(vehicle, EMP_LIGHT)
+	if(!QDELETED(crosser) && can_affect(crosser))
+		pulse(crosser)
 
-/obj/alien/resin/sticky/web/thorny/emp/proc/pulse(atom/movable/target, severity)
-	if(TIMER_COOLDOWN_RUNNING(target, COOLDOWN_WEB_EMP))
+/obj/alien/resin/sticky/web/thorny/emp/proc/pulse(atom/movable/target)
+	if(TIMER_COOLDOWN_RUNNING(target, COOLDOWN_WEB_EMP)) // Something large drove into several webs with one step.
 		return
-	TIMER_COOLDOWN_START(target, COOLDOWN_WEB_EMP, emp_cooldown)
+	TIMER_COOLDOWN_START(target, COOLDOWN_WEB_EMP, 1)
 	playsound(src, SFX_SPARKS, 35, TRUE, MEDIUM_SOUND_RANGE)
-	target.emp_act(severity)
+	if(!isrobot(target))
+		target.emp_act(EMP_LIGHT)
+		return
+	// Every robotic limb burns separately, so a few steps in a row would kill a robot outright.
+	if(!TIMER_COOLDOWN_RUNNING(target, COOLDOWN_WEB_EMP_BURN))
+		TIMER_COOLDOWN_START(target, COOLDOWN_WEB_EMP_BURN, robot_burn_cooldown)
+		target.emp_act(EMP_WEAK)
+		return
+	for(var/obj/gear in target.GetAllContents())
+		gear.emp_act(EMP_WEAK)
 
 /// Holds on to whoever walks in, and may drag them back when they try to leave. Hard to burn.
 /// Worst for exoskeletons, whose weight does the rest: they are slowed more, held longer, and may trip.
@@ -584,6 +596,7 @@
 #undef COOLDOWN_WEB_TRIP
 #undef COOLDOWN_WEB_DOZE
 #undef COOLDOWN_WEB_EMP
+#undef COOLDOWN_WEB_EMP_BURN
 #undef WEB_MACHINE_COOLDOWN
 #undef WEB_SUPPORT_REACH
 #undef WEB_SUPPORT_MAX
