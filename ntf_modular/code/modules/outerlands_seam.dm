@@ -275,7 +275,12 @@ SUBSYSTEM_DEF(outerlands_seam)
 		for(var/list/plan AS in usable)
 			if(plan["length"] <= shortest + 5)
 				good += list(plan)
-	var/list/chosen = pick(good)
+	var/list/roomy = list() // Not so close to the side of the map that people see past it.
+	for(var/list/plan AS in good)
+		var/turf/mouth = plan["mouth"]
+		if(mouth.x > SEAM_VIEW_WIDTH && mouth.x <= world.maxx - SEAM_VIEW_WIDTH && bottoms[mouth.x - SEAM_VIEW_WIDTH] && bottoms[mouth.x + SEAM_VIEW_WIDTH])
+			roomy += list(plan)
+	var/list/chosen = pick(length(roomy) ? roomy : good)
 	tunnel_mouth = chosen["mouth"]
 	tunnel_x = tunnel_mouth.x
 	ground_row = chosen["row"]

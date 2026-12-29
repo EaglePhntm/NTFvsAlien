@@ -280,6 +280,7 @@
 #include "code\modules\colony_jobs\mine_jobs.dm"
 #include "code\modules\colony_jobs\mineshaft.dm"
 #include "code\modules\colony_jobs\ore_bags.dm"
+#include "code\modules\colony_jobs\role_texts.dm"
 #include "code\modules\colony_police\cmb_jobs.dm"
 #include "code\modules\colony_police\cmb_radio.dm"
 #include "code\modules\colony_police\evidence_board.dm"
