@@ -31,7 +31,7 @@
 /datum/outfit/job/cult/standard/uzi/update_contents()
 	backpack_contents += list(
 		/obj/item/storage/box/m94 = 1,
-		/obj/item/ammo_magazine/smg/uzi/extended = 8,
+		/obj/item/ammo_magazine/smg/uzi/extended = 6,
 	)
 
 
@@ -164,7 +164,7 @@
 
 /datum/outfit/job/cult/medic/uzi/update_contents()
 	backpack_contents += list(
-		/obj/item/ammo_magazine/smg/uzi/extended = 7,
+		/obj/item/ammo_magazine/smg/uzi/extended = 5,
 	)
 
 
