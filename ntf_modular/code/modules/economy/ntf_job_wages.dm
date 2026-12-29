@@ -36,7 +36,7 @@
 			wage = DEFAULT_WAGE * 0.75
 		else if(findtext(path, "/silicon/synthetic"))
 			wage = 75
-		else if(findtext(path, "/silicon/ai"))
+		else if(findtext(path, "/silicon/ai") || findtext(path, "/clf") || findtext(path, "/prisoner") || findtext(path, "/cult"))
 			wage = 0
 
 		// Department tuning

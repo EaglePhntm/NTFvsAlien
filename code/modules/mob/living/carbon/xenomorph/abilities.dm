@@ -1248,6 +1248,11 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	/// The amount to multiply the created hugger's hand attach time by.
 	var/hand_attach_time_multiplier = 1
 
+	var/use_advanced_huggers = FALSE
+	var/can_use_adv_huggers = FALSE
+	var/hugger_to_use = /obj/item/clothing/mask/facehugger/latching
+	action_icon = 'ntf_modular/icons/Xeno/construction.dmi'
+
 /datum/action/ability/xeno_action/lay_egg/action_activate(mob/living/carbon/xenomorph/user)
 	var/mob/living/carbon/xenomorph/xeno = owner
 	var/turf/current_turf = get_turf(owner)
