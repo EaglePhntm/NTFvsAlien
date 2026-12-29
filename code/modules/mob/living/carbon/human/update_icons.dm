@@ -628,6 +628,8 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 		mask.render_target = "*jaegFACE[REF(src)]"
 		hair_final.overlays += mask
 		hair_final.filters += filter(arglist(alpha_mask_filter(0, 0, null, "*jaegFACE[REF(src)]")))
+	else
+		tuck_hair_under_hat(hair_final)
 
 	overlays_standing[HAIR_LAYER] = hair_final
 	apply_overlay(HAIR_LAYER)

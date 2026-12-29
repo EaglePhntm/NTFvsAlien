@@ -1,5 +1,6 @@
 /*
  * Arrivals: every so often a small group of new people flies in, played by ghosts. Runs in modes with MODE_2_ARRIVALS.
+ * Ghosts pick the roles they want in the Ghost Roles window, and lots are drawn for each (arrival_raffles.dm).
  * They come on a temporary shuttle and land it wherever they like, as with a Tadpole. It leaves by itself once they're off.
  * Whoever joins keeps their old body, and can go back to it: see left_behind.dm.
  *
@@ -13,7 +14,8 @@
 #define ARRIVAL_INTERVAL_MAX (35 MINUTES)
 /// How long to wait after a group that nobody wanted to join.
 #define ARRIVAL_RETRY (5 MINUTES)
-/// How long ghosts have to join.
+/// How long a group waits for somebody to join, and how long others have to join after that.
+#define FIRST_VOLUNTEER_TIME (3 MINUTES)
 #define VOLUNTEER_TIME (45 SECONDS)
 /// How long the pilot has to pick a place to land. After that the autopilot does it.
 #define AUTOPILOT_DELAY (8 MINUTES)
@@ -91,6 +93,8 @@ SUBSYSTEM_DEF(arrivals)
 	/// Read out on the colony's radio when they're on their way. Leave it empty for people who don't want to be noticed.
 	var/radio_message
 	var/list/mob/dead/observer/volunteers = list()
+	/// When it leaves. 0 until somebody joins.
+	var/leaves_at = 0
 	var/list/mob/living/members = list()
 	var/obj/docking_port/mobile/marine_dropship/minidropship/shuttle
 
@@ -101,22 +105,38 @@ SUBSYSTEM_DEF(arrivals)
 		return FALSE
 	return !once || !(type in SSarrivals.arrived)
 
-/// Lets ghosts join for a while, then sends the group off.
+/// Lets ghosts join. The group leaves a while after the first one does.
 /datum/arrival_group/proc/ask_ghosts()
 	SSarrivals.boarding = src
+	open_raffles()
 	log_game("Arrivals: ghosts can join \"[name]\".")
 	message_admins("Arrivals: ghosts can now join \"[name]\".")
 	for(var/mob/dead/observer/ghost AS in SSarrivals.waiting_ghosts())
 		to_chat(ghost, assemble_alert(
 			title = "New arrivals: [name]",
-			message = "[description]<br><br>You keep your current body and can go back to it if it exists. <a href='byond://?src=[REF(src)];join=1'>Join</a>, or use Ghost > Join Arrivals, within [DisplayTimeText(VOLUNTEER_TIME)].",
+			message = "[description]<br><br>You keep your current body and can go back to it if it exists. <a href='byond://?src=[REF(src)];join=1'>Pick a role</a>, or use the Ghost Roles button. They leave [DisplayTimeText(VOLUNTEER_TIME)] after the first person joins.",
 			color_override = "blue"
 		))
 		SEND_SOUND(ghost, sound('sound/effects/alert.ogg', volume = 40))
 		window_flash(ghost.client)
+	addtimer(CALLBACK(src, PROC_REF(give_up)), FIRST_VOLUNTEER_TIME)
+
+/datum/arrival_group/proc/start_countdown()
+	if(leaves_at)
+		return
+	leaves_at = world.time + VOLUNTEER_TIME
+	for(var/datum/ghost_raffle/arrival/raffle AS in raffles)
+		raffle.draw_time = leaves_at
 	addtimer(CALLBACK(src, PROC_REF(board)), VOLUNTEER_TIME)
 
-/// Links normally only work on things within reach. add_volunteer() checks who may join.
+/// Nobody wants to come.
+/datum/arrival_group/proc/give_up()
+	if(leaves_at || SSarrivals.boarding != src)
+		return
+	close_raffles()
+	SSarrivals.group_finished(src, FALSE)
+
+/// Links normally only work on things within reach. The raffles check who may join.
 /datum/arrival_group/can_interact(mob/user)
 	return isobserver(user)
 
@@ -125,8 +145,9 @@ SUBSYSTEM_DEF(arrivals)
 	if(.)
 		return
 	if(href_list["join"])
-		add_volunteer(usr)
+		GLOB.ghost_raffles.open(usr)
 
+/// Takes a ghost along in whichever place is left, without a raffle.
 /datum/arrival_group/proc/add_volunteer(mob/dead/observer/ghost)
 	if(SSarrivals.boarding != src)
 		to_chat(ghost, span_warning("This group isn't looking for anyone anymore."))
@@ -137,6 +158,7 @@ SUBSYSTEM_DEF(arrivals)
 		to_chat(ghost, span_notice("You've already joined. They leave soon."))
 		return FALSE
 	volunteers += ghost
+	start_countdown()
 	to_chat(ghost, span_boldnotice("You've joined: [name]. If there's room, you'll be aboard their shuttle in a moment."))
 	return TRUE
 
@@ -160,7 +182,7 @@ SUBSYSTEM_DEF(arrivals)
 	if(!SSarrivals.boarding)
 		to_chat(src, span_warning("Nobody is about to arrive. You'll get a message when somebody is."))
 		return
-	SSarrivals.boarding.add_volunteer(src)
+	GLOB.ghost_raffles.open(src)
 
 /// Loads the shuttle and puts everyone who joined on it.
 /datum/arrival_group/proc/board()
@@ -169,24 +191,30 @@ SUBSYSTEM_DEF(arrivals)
 	if(length(crew) < min_players)
 		for(var/mob/dead/observer/ghost AS in crew)
 			to_chat(ghost, span_warning("Too few people joined \"[name]\", so they aren't coming."))
+		close_raffles()
 		SSarrivals.group_finished(src, FALSE)
 		return FALSE
 	shuttle = SSshuttle.load_template_to_transit(SSmapping.shuttle_templates_by_type[shuttle_design])
 	crew = joinable_volunteers() // Loading takes a moment.
 	if(!shuttle || !length(crew))
 		shuttle?.jumpToNullSpace()
+		close_raffles()
 		SSarrivals.group_finished(src, FALSE)
 		return FALSE
 	prepare_console()
 	var/list/spots = free_spots()
-	shuffle_inplace(crew)
-	for(var/role_type in roles)
-		if(!length(crew))
-			break
+	var/list/places = assign_places()
+	close_raffles()
+	crew -= places
+	for(var/i in 1 to length(roles))
+		if(!places[i])
+			continue
+		var/role_type = roles[i]
 		var/datum/arrival_role/role = new role_type
-		var/mob/living/member = role.create_member(popleft(crew), pick(spots), src)
+		var/mob/living/member = role.create_member(places[i], pick(spots), src)
 		members += member
 		role.brief(member, src, length(members) == 1)
+	after_boarding()
 	for(var/mob/dead/observer/ghost AS in crew)
 		to_chat(ghost, span_warning("There was no room left in \"[name]\". Better luck next time!"))
 	volunteers.Cut()
@@ -198,11 +226,17 @@ SUBSYSTEM_DEF(arrivals)
 	SSarrivals.group_finished(src, TRUE)
 	return TRUE
 
+/// Called once everybody is aboard, before the shuttle leaves.
+/datum/arrival_group/proc/after_boarding()
+	return
+
 /datum/arrival_group/proc/joinable_volunteers()
 	. = list()
 	for(var/mob/dead/observer/ghost AS in volunteers)
 		if(can_join(ghost))
-			. += ghost
+			. |= ghost
+	for(var/datum/ghost_raffle/arrival/raffle AS in raffles)
+		. |= raffle.get_candidates()
 
 /// Makes the console think it has just taken off, so the pilot can pick where to land.
 /datum/arrival_group/proc/prepare_console()
@@ -289,6 +323,7 @@ ADMIN_VERB(send_arrivals, R_FUN, "Send Arrivals", "Lets ghosts join a group of n
 #undef ARRIVAL_INTERVAL_MIN
 #undef ARRIVAL_INTERVAL_MAX
 #undef ARRIVAL_RETRY
+#undef FIRST_VOLUNTEER_TIME
 #undef VOLUNTEER_TIME
 #undef AUTOPILOT_DELAY
 #undef AUTOPILOT_RETRY

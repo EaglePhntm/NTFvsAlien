@@ -428,6 +428,13 @@
 	return FALSE
 
 GLOBAL_LIST_EMPTY_TYPED(custom_squad_radio_freqs, /datum/squad)
+
+/// Makes a telecomms machine carry a custom squad's channel, if this map has that machine.
+/proc/add_squad_freq(machine_type, freq)
+	var/list/listening = GLOB.telecomms_freq_listening_list[machine_type]
+	if(length(listening))
+		listening[1] += freq
+
 ///initializes a new custom squad. all args mandatory
 /proc/create_squad(squad_name, squad_color, mob/living/carbon/human/creator)
 	var/list/radio_blacklist = list(MODE_KEY_BINARY, MODE_KEY_R_HAND, MODE_KEY_L_HAND, MODE_KEY_INTERCOM, MODE_KEY_DEPARTMENT)
@@ -473,19 +480,13 @@ GLOBAL_LIST_EMPTY_TYPED(custom_squad_radio_freqs, /datum/squad)
 
 	if(new_squad.faction == FACTION_TERRAGOV)
 		new_squad.access = list(ACCESS_MARINE_ALPHA, ACCESS_MARINE_BRAVO, ACCESS_MARINE_CHARLIE, ACCESS_MARINE_DELTA)
-		var/list/terragov_server_freqs = GLOB.telecomms_freq_listening_list[/obj/machinery/telecomms/server/presets/alpha]
-		var/list/terragov_bus_freqs = GLOB.telecomms_freq_listening_list[/obj/machinery/telecomms/bus/preset_three]
-		var/list/terragov_receiver_freqs = GLOB.telecomms_freq_listening_list[/obj/machinery/telecomms/receiver/preset_left]
-		LAZYADDASSOCSIMPLE(terragov_server_freqs, 1, freq)
-		LAZYADDASSOCSIMPLE(terragov_bus_freqs, 1, freq)
-		LAZYADDASSOCSIMPLE(terragov_receiver_freqs, 1, freq)
+		add_squad_freq(/obj/machinery/telecomms/server/presets/alpha, freq)
+		add_squad_freq(/obj/machinery/telecomms/bus/preset_three, freq)
+		add_squad_freq(/obj/machinery/telecomms/receiver/preset_left, freq)
 	else
-		var/list/som_server_freqs = GLOB.telecomms_freq_listening_list[/obj/machinery/telecomms/server/presets/zulu]
-		var/list/som_bus_freqs = GLOB.telecomms_freq_listening_list[/obj/machinery/telecomms/bus/preset_three/som]
-		var/list/som_receiver_freqs = GLOB.telecomms_freq_listening_list[/obj/machinery/telecomms/receiver/preset_left/som]
-		LAZYADDASSOCSIMPLE(som_server_freqs, 1, freq)
-		LAZYADDASSOCSIMPLE(som_bus_freqs, 1, freq)
-		LAZYADDASSOCSIMPLE(som_receiver_freqs, 1, freq)
+		add_squad_freq(/obj/machinery/telecomms/server/presets/zulu, freq)
+		add_squad_freq(/obj/machinery/telecomms/bus/preset_three/som, freq)
+		add_squad_freq(/obj/machinery/telecomms/receiver/preset_left/som, freq)
 	SSjob.active_squads[new_squad.faction] += new_squad
 	SSjob.squads[new_squad.id] = new_squad
 	LAZYSET(SSjob.squads_by_name[new_squad.faction], new_squad.name, new_squad)

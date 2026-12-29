@@ -36,6 +36,8 @@ type Scan = {
   blood: Blood[];
   reagents: Record<string, number>;
   access: string[];
+  serial: string | null;
+  serial_owner: string | null;
 };
 
 type Data = {
@@ -186,6 +188,20 @@ const ScanView = (props: { scan: Scan }) => {
           <Box key={fiber}>{fiber}</Box>
         ))}
       </Findings>
+      {!!scan.serial && (
+        <Findings title="Serial number" icon="barcode" empty="None">
+          {[
+            <Box key="serial">
+              <Box bold>{scan.serial}</Box>
+              <Box color={scan.serial_owner ? 'good' : 'average'}>
+                {scan.serial_owner
+                  ? `Bought by ${scan.serial_owner}`
+                  : 'Not on file'}
+              </Box>
+            </Box>,
+          ]}
+        </Findings>
+      )}
       {Object.keys(scan.reagents).length > 0 && (
         <Findings title="Contents" icon="flask" empty="Nothing">
           {Object.entries(scan.reagents).map(([name, volume]) => (

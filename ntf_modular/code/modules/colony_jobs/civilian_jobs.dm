@@ -137,7 +137,7 @@
 	. = ..()
 	SScolony_jobs.customers += src
 	faction = FACTION_NEUTRAL
-	randomize_appearance()
+	randomize_species_and_appearance()
 	ASYNC
 		after_spawn(other_spot)
 

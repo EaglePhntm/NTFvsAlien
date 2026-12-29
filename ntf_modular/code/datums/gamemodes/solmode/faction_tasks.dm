@@ -84,7 +84,7 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 		return
 	var/text = "<b>What [person.get_true_faction()] wants done here:</b><br>[lines.Join("<br>")]"
 	person.mind.store_memory(text)
-	to_chat(person, "<div class='boxed_message'>[text]<br>[span_notice("You can see how it is going in the Status tab.")]</div>")
+	to_chat(person, "<div class='boxed_message'>[text]<br>[span_notice(isxeno(person) ? "You can see how it is going in the Status tab." : "Your faction's objectives computer shows how it is going.")]</div>")
 
 /datum/faction_task_list/proc/check_people()
 	for(var/datum/faction_task/task AS in tasks)
@@ -103,7 +103,7 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 	var/enemy
 	/// What members are told.
 	var/text
-	/// A few words for the status tab.
+	/// A few words for the objectives computer.
 	var/short_text
 	var/progress = 0
 	var/amount = 1

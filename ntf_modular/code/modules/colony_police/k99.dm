@@ -241,23 +241,17 @@
 /mob/living/simple_animal/k99/proc/can_be_claimed()
 	return !QDELETED(src) && !key && stat != DEAD
 
-/// Ghosts can click one that nobody is playing to take it over.
+/// Ghosts can click one that nobody is playing to enter the raffle for it.
 /mob/living/simple_animal/k99/attack_ghost(mob/dead/observer/user)
 	. = ..()
 	if(. || !can_be_claimed())
 		return
-	if(is_banned_from(user.ckey, CMB_DEPUTY))
-		to_chat(user, span_warning("You are jobbanned from the colony's police."))
-		return TRUE
-	if(tgui_alert(user, "Play as [src], a robot police dog?", "K-99", list("Yes", "No")) != "Yes")
-		return TRUE
-	if(QDELETED(user) || !isobserver(user) || !user.client)
-		return TRUE
-	if(!can_be_claimed())
-		to_chat(user, span_warning("Someone else was quicker."))
-		return TRUE
-	take_over(user)
+	GLOB.offered_mob_list |= src
+	GLOB.ghost_raffles.open(user)
 	return TRUE
+
+/mob/living/simple_animal/k99/get_ban_role()
+	return CMB_DEPUTY
 
 #undef SNIFF_TIME
 #undef K99_WELD_REPAIR

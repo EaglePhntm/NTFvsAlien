@@ -65,7 +65,7 @@
 		mini.give_action(src)
 
 	if(length(GLOB.offered_mob_list))
-		to_chat(src, span_boldnotice("There's mobs available for taking! Ghost > Take Offered Mob"))
+		to_chat(src, span_boldnotice("There are bodies to play as! Use the Ghost Roles button."))
 
 ///Warn the ghost and send them into their body after a few seconds
 /mob/dead/observer/proc/revived_while_away()

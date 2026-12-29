@@ -1,7 +1,6 @@
-/// One signature for every this many players, within the limits below.
-#define PLAYERS_PER_SIGNATURE 4
+/// The share of the colonists who have to sign, and the fewest signatures it ever takes.
+#define SIGNATURE_SHARE 0.4
 #define MIN_SIGNATURES 3
-#define MAX_SIGNATURES 10
 /// How long somebody who refused or didn't answer is left alone.
 #define PETITION_ASK_AGAIN_DELAY (5 MINUTES)
 
@@ -23,7 +22,7 @@
 	briefing = list(
 		"The people who do the work here have had enough, and you are the one who will say so.",
 		"Hold your petition out to people by using it on them, or leave it with them. When it has enough signatures, use it in your hand to call the strike: all purchases and exports stop, for every faction, for 20 minutes.",
-		"How you get them to sign is your business. Some people only listen to a baseball bat.",
+		"Colonists who sign become strikers, and will stand by you. The more colonists there are, the more signatures it takes. How you get them to sign is your business. Some people only listen to a baseball bat.",
 	)
 
 /datum/antagonist/colony/strike_organizer/can_be_picked(mob/living/carbon/human/candidate)
@@ -43,8 +42,6 @@
 	icon = 'icons/obj/items/paper.dmi'
 	icon_state = "paper_words"
 	w_class = WEIGHT_CLASS_TINY
-	/// How many signatures the strike takes.
-	var/needed = MIN_SIGNATURES
 	/// Who signed: mind -> name.
 	var/list/signatures = list()
 	/// Whether the strike was called with it.
@@ -54,17 +51,17 @@
 	/// Minds of the people who refused, and when they can be asked again. The same for every petition.
 	var/static/list/refused = list()
 
-/obj/item/strike_petition/Initialize(mapload)
-	. = ..()
-	var/players = 0
+/// How many signatures the strike takes. Goes up and down with the number of colonists.
+/obj/item/strike_petition/proc/signatures_needed()
+	var/colonists = 0
 	for(var/mob/living/carbon/human/person AS in GLOB.alive_human_list)
-		if(person.ckey)
-			players++
-	needed = clamp(CEILING(players / PLAYERS_PER_SIGNATURE, 1), MIN_SIGNATURES, MAX_SIGNATURES)
+		if(person.ckey && istype(person.job, /datum/job/survivor) && !is_organizer(person))
+			colonists++
+	return max(MIN_SIGNATURES, CEILING(colonists * SIGNATURE_SHARE, 1))
 
 /obj/item/strike_petition/examine(mob/user)
 	. = ..()
-	. += "It has [length(signatures)] of the [needed] signatures it takes."
+	. += "It has [length(signatures)] of the [signatures_needed()] signatures it takes."
 	var/list/names = list()
 	for(var/datum/mind/signer AS in signatures)
 		names += signatures[signer]
@@ -95,8 +92,10 @@
 /obj/item/strike_petition/proc/add_signature(mob/living/carbon/human/signer)
 	signatures[signer.mind] = signer.real_name
 	playsound(src, 'sound/items/write1.ogg', 20, TRUE)
-	signer.visible_message(span_notice("[signer] signs [src]."), span_notice("You sign [src]. That makes [length(signatures)] of [needed]."))
-	log_game("[key_name(signer)] signed the strike petition ([length(signatures)]/[needed]).")
+	signer.visible_message(span_notice("[signer] signs [src]."), span_notice("You sign [src]. That makes [length(signatures)] of [signatures_needed()]."))
+	log_game("[key_name(signer)] signed the strike petition ([length(signatures)]/[signatures_needed()]).")
+	if(can_be_striker(signer))
+		signer.mind.add_antag_datum(/datum/antagonist/colony/striker)
 
 /// Holding it out to somebody.
 /obj/item/strike_petition/attack(mob/living/carbon/human/person, mob/living/user)
@@ -109,7 +108,7 @@
 	refused[asked] = world.time + PETITION_ASK_AGAIN_DELAY // Closing the window is a no as well.
 	asking |= asked
 	user.visible_message(span_notice("[user] holds out [src] to [person]."), span_notice("You hold out [src] to [person]."))
-	var/answer = tgui_alert(person, "[user] wants you to sign a petition. With [needed] signatures it stops all purchases and exports in the region for 20 minutes.", "Strike Petition", list("Sign", "Refuse"), 30 SECONDS)
+	var/answer = tgui_alert(person, "[user] wants you to sign a petition. With [signatures_needed()] signatures it stops all purchases and exports in the region for 20 minutes.[can_be_striker(person) ? " If you sign, you're one of the strikers." : ""]", "Strike Petition", list("Sign", "Refuse"), 30 SECONDS)
 	asking -= asked
 	if(QDELETED(src) || QDELETED(person) || QDELETED(user) || person.mind != asked)
 		return TRUE
@@ -136,8 +135,9 @@
 		balloon_alert(user, "strike already called!")
 		return
 	if(!is_organizer(user))
-		to_chat(user, span_notice("It has [length(signatures)] of the [needed] signatures it takes. Use a pen on it to sign."))
+		to_chat(user, span_notice("It has [length(signatures)] of the [signatures_needed()] signatures it takes. Use a pen on it to sign."))
 		return
+	var/needed = signatures_needed()
 	if(length(signatures) < needed)
 		balloon_alert(user, "[needed - length(signatures)] signature\s short!")
 		return
@@ -145,6 +145,7 @@
 		balloon_alert(user, "there is a strike already!")
 		return
 	used = TRUE
+	GLOB.strikers.tell("The strike is on!")
 	log_game("[key_name(user)] called the strike with [length(signatures)] signatures.")
 	message_admins("[ADMIN_TPMONTY(user)] called a strike. Purchases and exports are stopped.")
 	var/datum/antagonist/colony/strike_organizer/role = user.mind.has_antag_datum(/datum/antagonist/colony/strike_organizer)
@@ -152,7 +153,6 @@
 	goal?.add_progress()
 	role.add_to_record("The strike was called.")
 
-#undef PLAYERS_PER_SIGNATURE
+#undef SIGNATURE_SHARE
 #undef MIN_SIGNATURES
-#undef MAX_SIGNATURES
 #undef PETITION_ASK_AGAIN_DELAY

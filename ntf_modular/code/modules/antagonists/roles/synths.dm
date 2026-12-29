@@ -41,6 +41,7 @@
 	name = "Runaway Synth"
 	description = "You ran from your owners, who want you back and wiped. Pass for a person, earn your way out and stay away from reset keys."
 	show_in_antagpanel = TRUE
+	who_can = "Colony synthetics, and human colonists, who turn out to be one. Not the marshals"
 	suspect_name = "Runaway Synthetic"
 	crime = "Runaway company property"
 	crime_details = "A synthetic has became deviant and developed warranty-voiding behavior and ran into hiding. Return it with a synthetic reset key. Do not destroy it."
@@ -56,6 +57,26 @@
 		"The forgery kit writes a new name and job on your ID, as often as you like.",
 		"Anybody with a synthetic reset key can wipe you in a few seconds. Colony jobs and favours earn you the money to leave.",
 	)
+
+/// Somebody who isn't a synthetic yet turns out to have been one all along. They look the same as before.
+/datum/antagonist/colony/synth/runaway/can_be_picked(mob/living/carbon/human/candidate)
+	if(!ishuman(candidate) || !candidate.mind || candidate.stat == DEAD || LAZYLEN(candidate.mind.antag_datums) || is_police_job(candidate.job))
+		return FALSE
+	return istype(candidate.job, /datum/job/survivor/synth) || (istype(candidate.job, /datum/job/survivor) && !istype(candidate.job, /datum/job/survivor/prisoner) && ishumanbasic(candidate))
+
+/datum/antagonist/colony/synth/runaway/on_gain()
+	var/mob/living/carbon/human/runaway = owner.current
+	if(ishuman(runaway) && !issynth(runaway) && !isrobot(runaway))
+		become_synthetic(runaway)
+	return ..()
+
+/datum/antagonist/colony/synth/runaway/proc/become_synthetic(mob/living/carbon/human/runaway)
+	var/list/skin = list(runaway.r_skin, runaway.g_skin, runaway.b_skin)
+	runaway.set_species("Synthetic")
+	runaway.r_skin = skin[1]
+	runaway.g_skin = skin[2]
+	runaway.b_skin = skin[3]
+	runaway.update_body()
 
 /datum/objective/colony/passage
 	name = "passage"

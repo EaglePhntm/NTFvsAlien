@@ -20,6 +20,9 @@
 	var/list/reagents = list()
 	/// What an ID card opens.
 	var/list/access = list()
+	/// A gun's serial number, and who it's on file for.
+	var/serial
+	var/serial_owner
 
 /datum/forensic_log
 	/// The scanner or computer this belongs to.
@@ -78,6 +81,10 @@
 			var/description = get_access_desc(access)
 			if(description)
 				scan.access |= description
+	if(isgun(target))
+		var/obj/item/weapon/gun/gun = target
+		scan.serial = gun.get_serial() || "Filed off"
+		scan.serial_owner = gun.get_registered_owner()
 	if(scan.is_person) // Their own traces are listed separately. The insides of their gloves can't be seen while they're worn.
 		var/mob/living/carbon/human/person = target
 		scan.prints -= person.get_fingerprint()
@@ -123,6 +130,8 @@
 			"blood" = blood,
 			"reagents" = scan.reagents,
 			"access" = scan.access,
+			"serial" = scan.serial,
+			"serial_owner" = scan.serial_owner,
 		))
 
 /datum/forensic_log/proc/handle_action(action, list/params, mob/user)
@@ -200,6 +209,8 @@
 		for(var/reagent in scan.reagents)
 			text += "<li>[reagent]: [scan.reagents[reagent]] units</li>"
 		text += "</ul>"
+	if(scan.serial)
+		text += "<h3>Serial number</h3>[scan.serial]<br><i>[scan.serial_owner ? "Bought by [scan.serial_owner]." : "Not on file."]</i><br>"
 	if(length(scan.access))
 		text += "<h3>ID access</h3>[english_list(scan.access)]<br>"
 	return text.Join()

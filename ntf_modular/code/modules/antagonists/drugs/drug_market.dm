@@ -1,7 +1,63 @@
 /*
- * Drugs with names people know. Only the names are real: they are cooked from the same made-up plants as the others,
+ * Drugs with names people know. Some start with a plant people know as well. How they are cooked is made up,
  * and what they do is a game effect.
  */
+/datum/reagent/street/hemp
+	name = "Ground Hemp"
+	color = "#5f8a3a"
+	taste_description = "hay"
+
+/datum/reagent/street/coca
+	name = "Coca Mash"
+	color = "#4a7a52"
+	taste_description = "bitter tea"
+
+/datum/reagent/street/poppy
+	name = "Poppy Sap"
+	color = "#c8b48a"
+	taste_description = "bitter milk"
+
+/datum/reagent/street/poppy_tar
+	name = "Poppy Tar"
+	color = "#3a2418"
+	taste_description = "burnt sugar"
+
+/obj/structure/drug_plant/wild_hemp
+	name = "wild hemp"
+	desc = "It got here before the colony did, somehow. You can smell it from here."
+	icon_state = "wild_hemp"
+	harvest = /obj/item/drug_ingredient/wild_hemp
+
+/obj/structure/drug_plant/coca_bush
+	name = "coca bush"
+	desc = "A bush with small oval leaves and red berries. Somebody must have planted it."
+	icon_state = "coca_bush"
+	harvest = /obj/item/drug_ingredient/coca
+
+/obj/structure/drug_plant/poppies
+	name = "poppies"
+	desc = "Bright red flowers on thin stalks."
+	icon_state = "poppies"
+	harvest = /obj/item/drug_ingredient/poppy
+
+/obj/item/drug_ingredient/wild_hemp
+	name = "hemp bud"
+	desc = "A sticky green bud. The smell stays on your fingers."
+	icon_state = "ingredient_wild_hemp"
+	ground_reagent = /datum/reagent/street/hemp
+
+/obj/item/drug_ingredient/coca
+	name = "coca leaves"
+	desc = "A handful of oval leaves."
+	icon_state = "ingredient_coca"
+	ground_reagent = /datum/reagent/street/coca
+
+/obj/item/drug_ingredient/poppy
+	name = "poppy pod"
+	desc = "What's left once the petals fall off."
+	icon_state = "ingredient_poppy"
+	ground_reagent = /datum/reagent/street/poppy
+
 /datum/reagent/street/product/weed
 	name = "Weed"
 	description = "Dried green crumbs, pressed into a pill."
@@ -105,7 +161,7 @@
 
 /datum/drug_recipe/weed
 	tool = DRUG_TOOL_BURNER
-	ingredients = list(/datum/reagent/street/glimmer = 10, /datum/reagent/street/dusk = 5)
+	ingredients = list(/datum/reagent/street/hemp = 10)
 	result = /datum/reagent/street/product/weed
 
 /datum/drug_recipe/ecstasy
@@ -115,7 +171,7 @@
 
 /datum/drug_recipe/cocaine
 	tool = DRUG_TOOL_STILL
-	ingredients = list(/datum/reagent/street/grit = 10, /datum/reagent/street/jelly = 5)
+	ingredients = list(/datum/reagent/street/coca = 10, /datum/reagent/street/grit = 5)
 	result = /datum/reagent/street/product/cocaine
 
 /datum/drug_recipe/lsd
@@ -123,9 +179,14 @@
 	ingredients = list(/datum/reagent/street/lantern_paste = 10, /datum/reagent/street/jelly = 5)
 	result = /datum/reagent/street/product/lsd
 
+/datum/drug_recipe/poppy_tar
+	tool = DRUG_TOOL_BURNER
+	ingredients = list(/datum/reagent/street/poppy = 10)
+	result = /datum/reagent/street/poppy_tar
+
 /datum/drug_recipe/heroin
 	tool = DRUG_TOOL_STILL
-	ingredients = list(/datum/reagent/street/dusk_resin = 10, /datum/reagent/street/jelly = 5)
+	ingredients = list(/datum/reagent/street/poppy_tar = 10, /datum/reagent/street/syrup = 5)
 	result = /datum/reagent/street/product/heroin
 
 /datum/drug_recipe/meth

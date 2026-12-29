@@ -30,7 +30,7 @@
 	make_gang_member(member, group.gang, dressed = TRUE)
 	return ..()
 
-/// The handler's dog comes along even if nobody plays it. Ghosts can take it over by clicking it.
+/// The handler's dog comes along even if nobody plays it. Ghosts can enter a raffle for it then.
 /datum/arrival_group/investigation/board()
 	. = ..()
 	if(!.)
@@ -42,7 +42,8 @@
 		if(istype(member.job, /datum/job/icc/security/k99_handler))
 			handler = member
 	if(handler)
-		new /mob/living/simple_animal/k99(get_turf(handler))
+		var/mob/living/simple_animal/k99/dog = new(get_turf(handler))
+		dog.offer_mob()
 
 /datum/arrival_role/ufc_observer
 	job = /datum/job/ufc_observer

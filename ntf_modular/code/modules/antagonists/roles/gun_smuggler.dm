@@ -25,6 +25,7 @@
 		"You bring guns into the colony. The police have found a few in crime scenes and on terrorists, but don't know who sells them.",
 		"Use your shortwave radio somewhere quiet to call in your gun stash, and again next to the stash to pack it up.",
 		"The stash takes money from your bank account, which is on your ID. Your last deal left you [SMUGGLER_SEED_MONEY]c. What you charge your customers is up to you.",
+		"The serial numbers on your guns are filed off. Guns from requisitions have one, and the marshals hear who buys them, so yours are worth more.",
 	)
 
 /datum/antagonist/colony/gun_smuggler/give_gear()
@@ -271,6 +272,13 @@
 /obj/machinery/vending/black_market/gun_stash/is_customer(mob/user)
 	return !!user.mind?.has_antag_datum(/datum/antagonist/colony/gun_smuggler)
 
+/// Nothing from here can be traced.
+/obj/machinery/vending/black_market/release_item(datum/vending_product/product, mob/user)
+	. = ..()
+	if(isgun(.))
+		var/obj/item/weapon/gun/gun = .
+		gun.serial_filed_off = TRUE
+
 /obj/machinery/vending/black_market/gun_stash/release_item(datum/vending_product/product, mob/user)
 	. = ..()
 	if(isgun(.))
@@ -295,14 +303,9 @@
 
 /datum/component/smuggled_gun/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(on_equipped))
-	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 
 /datum/component/smuggled_gun/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_ITEM_EQUIPPED, COMSIG_ATOM_EXAMINE))
-
-/datum/component/smuggled_gun/proc/on_examine(datum/source, mob/user, list/details)
-	SIGNAL_HANDLER
-	details += span_warning("The serial number has been filed off.")
+	UnregisterSignal(parent, COMSIG_ITEM_EQUIPPED)
 
 /datum/component/smuggled_gun/proc/on_equipped(datum/source, mob/equipper, slot)
 	SIGNAL_HANDLER

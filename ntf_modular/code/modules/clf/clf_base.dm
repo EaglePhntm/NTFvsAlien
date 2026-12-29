@@ -341,3 +341,40 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 	for(var/i in 1 to 4)
 		new /obj/item/reagent_containers/food/drinks/cans/waterbottle(src)
 		new /obj/item/flashlight(src)
+
+/// How far from the hideout's ladder its way out can be.
+#define HIDEOUT_EXIT_RANGE 12
+
+/obj/structure/ladder/id_linked/LateInitialize()
+	if(!id && !up && !down && istype(get_area(src), /area/antag_ship/clf_base))
+		make_way_out()
+	return ..()
+
+/// A hideout whose ladder leads nowhere would trap the whole cell, so this puts the other end on the closest open ground above.
+/obj/structure/ladder/id_linked/proc/make_way_out()
+	var/turf/here = get_turf(src)
+	var/turf/above = GET_TURF_ABOVE(here)
+	if(!above)
+		return
+	var/turf/closest
+	for(var/turf/open/spot in RANGE_TURFS(HIDEOUT_EXIT_RANGE, above))
+		if(!istype(spot.loc, /area/outerlands) || !SSouterlands_seam.walkable(spot) || is_blocked_turf(spot))
+			continue
+		if(!closest || get_dist(spot, above) < get_dist(closest, above))
+			closest = spot
+	if(!closest)
+		return
+	var/obj/structure/ladder/id_linked/way_out = new(closest)
+	id = "clf_hideout"
+	way_out.id = id
+	way_out.height = height + 1
+	link_up(way_out)
+
+#undef HIDEOUT_EXIT_RANGE
+
+/// The cell can open every door of its hideout, whoever that kind of door is usually for. Some of them start behind one.
+/obj/machinery/door/airlock/Initialize(mapload)
+	. = ..()
+	if((length(req_access) || length(req_one_access)) && istype(get_area(src), /area/antag_ship/clf_base))
+		req_access = list(ACCESS_CLF)
+		req_one_access = null

@@ -52,8 +52,7 @@
 
 	var/list/mob/living/free_ssd_mobs = list()
 	var/can_join_as_zombie = SSticker.mode?.can_ghosts_join_as_zombies()
-	var/list/mob/living/mobs_to_check = GLOB.ssd_living_mobs
-	mobs_to_check += GLOB.offered_mob_list
+	var/list/mob/living/mobs_to_check = GLOB.ssd_living_mobs - GLOB.offered_mob_list // Those are in the Ghost Roles window.
 	if(GLOB.ssd_posses_allowed)
 		for(var/mob/living/ssd_mob AS in mobs_to_check)
 			if(is_centcom_level(ssd_mob.z) || ssd_mob.afk_status == MOB_RECENTLY_DISCONNECTED)

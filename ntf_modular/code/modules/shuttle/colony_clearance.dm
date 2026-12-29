@@ -1,5 +1,5 @@
 /*
- * In some game modes the colony is closed at first. Only the militia and the colonists may come in until it opens.
+ * In some game modes the colony is closed at first. Only the militia, the colonists and the CLF, who know their way around, may come in until it opens.
  * Shuttles, drop pods, teleporters, rappels and the ways in from the outerlands ask is_refused_entry() and say why they don't work.
  * Whoever still gets there from a ship or the outerlands some other way is put back.
  */
@@ -16,7 +16,7 @@
 
 /// Whether somebody of this faction may come into the colony right now.
 /proc/is_faction_cleared(faction)
-	return !colony_closed_time_left() || faction == FACTION_ICC || faction == FACTION_NEUTRAL
+	return !colony_closed_time_left() || (faction in list(FACTION_ICC, FACTION_NEUTRAL, FACTION_CLF))
 
 /// Whether this person may not come into the colony yet. Tells whoever is trying, if given.
 /proc/is_refused_entry(mob/living/person, mob/user)

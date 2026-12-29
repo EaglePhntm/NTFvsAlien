@@ -479,6 +479,8 @@
 		return "#FFFFFF"
 	if(species?.name == "Moth" && (!body_color || body_color == "#FFFFFF"))
 		return sanitize_character_recolor(species.flesh_color)
+	if((!body_color || body_color == initial(body_color)) && istype(species, /datum/species/human)) // Nobody picked a skin color, and plain white looks dead.
+		return "#F1D0B5"
 	return sanitize_character_recolor(body_color)
 
 /mob/living/carbon/human/proc/get_render_hair_color()
@@ -730,7 +732,11 @@
 	inactive_hand.attackby(active_hand, src)
 
 /mob/living/carbon/human/proc/npc_characterise()
-	//gives extra stuff to npc appearance, maybe one day updated to randomise race but too much work rn
+	if(ckey || mind?.key) // Somebody's own character that an AI took over.
+		return
 	blood_type = pick(7;"O-", 38;"O+", 6;"A-", 34;"A+", 2;"B-", 9;"B+", 1;"AB-", 3;"AB+")
-	body_color = pick(38;"#F1D0B5",34;"#E6B98F",9;"#C8895A",6;"#A66A43",2;"#7A4A2E",1;"#4A2C1F") //ghetto npc skin randomiser
-	update_icon()
+	if(species.type == /datum/species/human)
+		set_species(pick_random_species())
+	randomize_looks()
+	update_body()
+	update_hair()

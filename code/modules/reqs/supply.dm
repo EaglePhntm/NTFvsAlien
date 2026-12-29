@@ -236,6 +236,8 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 				break
 			new typepath(A)
 
+		register_order_guns(A, SO)
+
 		SSpoints.shoppinglist[faction] -= "[SO.id]"
 		SSpoints.shopping_history += SO
 

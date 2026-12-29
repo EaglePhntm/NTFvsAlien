@@ -148,40 +148,7 @@
 			view_som()
 
 		if("SelectedJob")
-			if(client && CONFIG_GET(flag/usewhitelist) && !check_whitelist(client))
-				WHITELIST_MESSAGE(client)
-				return
-			if(!SSticker)
-				return
-			if(!GLOB.enter_allowed)
-				to_chat(usr, span_warning("Spawning currently disabled."))
-				return
-			var/datum/job/job_datum = locate(href_list["job_selected"])
-			if(!isxenosjob(job_datum))
-				var/flavorlength = length(client.prefs.flavor_text)
-				if((flavorlength < 100) && (client.prefs.profile_pic == ""))
-					to_chat(usr,span_warning("Your flavor text is too short ([flavorlength]/100 characters) AND you don't have an image reference! You need one or the other at the very least."))
-					return
-				if((SSmonitor.gamestate == SHUTTERS_CLOSED || (SSmonitor.gamestate == GROUNDSIDE && SSmonitor.current_state <= XENOS_LOSING)))
-					var/datum/job/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
-					if((xeno_job.total_positions-xeno_job.current_positions) > length(GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL]) * TOO_MUCH_BURROWED_PROPORTION)
-						if(tgui_alert(src, "There is a lack of xeno players on this round, unbalanced rounds are unfun for everyone. Are you sure you want to play as a marine? ", "Warning : the game is unbalanced", list("Yes", "No")) != "Yes")
-							return
-			if(isxenosjob(job_datum))
-				if(XENODEATHTIME_CHECK(usr))
-					if(check_other_rights(usr.client, R_ADMIN, FALSE))
-						if(tgui_alert(usr, "Your xeno respawn timer is not finished, though as an admin you can bypass it. Do you want to continue?", "Join Game", list("Yes", "No")) != "Yes")
-							XENODEATHTIME_MESSAGE(usr)
-							return
-			else
-				if(DEATHTIME_CHECK(usr))
-					if(check_other_rights(usr.client, R_ADMIN, FALSE))
-						if(tgui_alert(usr, "Your respawn timer is not finished, though as an admin you can bypass it. Do you want to continue?", "Join Game", list("Yes", "No")) != "Yes")
-							DEATHTIME_MESSAGE(usr)
-							return
-			if(!SSticker.mode.CanLateSpawn(src, job_datum)) // Try to assigns job to new player
-				return
-			SSticker.mode.LateSpawn(src)
+			try_late_join(locate(href_list["job_selected"]))
 
 		if("continue_join")
 			DIRECT_OUTPUT(usr, browse(null, "window=xenosunbalanced"))
@@ -223,48 +190,7 @@
 	if(client && CONFIG_GET(flag/usewhitelist) && !check_whitelist(client))
 		WHITELIST_MESSAGE(client)
 		return
-	var/list/dat = list("<div class='notice'>Round Duration: [DisplayTimeText(world.time - SSticker.round_start_time)]</div>")
-	if(!GLOB.enter_allowed)
-		dat += "<div class='notice red'>You may no longer join the round.</div><br>"
-	var/forced_faction
-	if(SSticker.mode.round_type_flags & MODE_TWO_HUMAN_FACTIONS)
-		if(faction in SSticker.mode.get_joinable_factions(FALSE))
-			forced_faction = faction
-		else
-			forced_faction = tgui_input_list(src, "What faction do you want to join", "Faction choice", SSticker.mode.get_joinable_factions(TRUE))
-			if(!forced_faction)
-				return
-	dat += "<div class='latejoin-container' style='width: 100%'>"
-	for(var/cat in SSjob.active_joinable_occupations_by_category)
-		var/list/category = SSjob.active_joinable_occupations_by_category[cat]
-		var/datum/job/job_datum = category[1] //use the color of the first job in the category (the department head) as the category color
-		dat += "<fieldset class='latejoin' style='border-color: [job_datum.selection_color]'>"
-		dat += "<legend align='center' style='color: [job_datum.selection_color]'>[job_datum.job_category]</legend>"
-		var/list/dept_dat = list()
-		for(var/job in category)
-			job_datum = job
-			if(!IsJobAvailable(job_datum, TRUE, forced_faction))
-				continue
-			var/command_bold = ""
-			if(job_datum.job_flags & JOB_FLAG_BOLD_NAME_ON_SELECTION)
-				command_bold = " command"
-			var/position_amount
-			if(job_datum.job_flags & JOB_FLAG_HIDE_CURRENT_POSITIONS)
-				position_amount = "?"
-			else if(job_datum.job_flags & JOB_FLAG_SHOW_OPEN_POSITIONS)
-				position_amount = "[job_datum.total_positions - job_datum.current_positions] open positions"
-			else
-				position_amount = job_datum.current_positions
-			dept_dat += "<a class='job[command_bold]' href='byond://?src=[REF(src)];lobby_choice=SelectedJob;job_selected=[REF(job_datum)]'>[job_datum.title] ([position_amount])</a>"
-		if(!length(dept_dat))
-			dept_dat += span_nopositions("No positions open.")
-		dat += jointext(dept_dat, "")
-		dat += "</fieldset><br>"
-	dat += "</div>"
-	var/datum/browser/popup = new(src, "latechoices", "Choose Occupation", 680, 580)
-	popup.add_stylesheet("latechoices", 'html/browser/latechoices.css')
-	popup.set_content(jointext(dat, ""))
-	popup.open(FALSE)
+	ui_interact(src)
 
 
 /mob/new_player/proc/view_manifest()
@@ -326,6 +252,7 @@
 	if(!user)
 		user = src
 	DIRECT_OUTPUT(user, browse(null, "window=latechoices")) //closes late choices window
+	SStgui.close_uis(src)
 	user.stop_sound_channel(CHANNEL_LOBBYMUSIC)
 
 
@@ -551,13 +478,14 @@
 		return
 
 	var/list/mob/living/free_ssd_mobs = list()
-	var/list/mob/living/mobs_to_check = GLOB.ssd_living_mobs
-	mobs_to_check += GLOB.offered_mob_list
+	var/list/mob/living/mobs_to_check = GLOB.ssd_living_mobs | GLOB.offered_mob_list
 	if(GLOB.ssd_posses_allowed)
 		for(var/mob/living/ssd_mob AS in mobs_to_check)
 			if(isnull(ssd_mob) || QDELETED(ssd_mob))
 				continue
 			if(is_centcom_level(ssd_mob.z) || ssd_mob.afk_status == MOB_RECENTLY_DISCONNECTED)
+				continue
+			if(length(GLOB.ghost_raffles.find_body(ssd_mob)?.entrants)) // Ghosts are already drawing lots for it.
 				continue
 			if(ishuman(ssd_mob))
 				if(length(ssd_mob.ckey_history) && !(key in ssd_mob.ckey_history)) //can only take your own human characters' control unless they are empty mobs from the get go.
