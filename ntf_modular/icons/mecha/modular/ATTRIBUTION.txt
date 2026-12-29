@@ -13,7 +13,8 @@ broken part sprites), mech_parts_held_broken.dmi (made from those broken part sp
 Credit: the CEV-Eris contributors.
 
 Drawn for NTF: mech_equipment_extra.dmi and mech_equipment_overlays_extra.dmi (the shovel; its
-mount is from Baystation12's hydraulic clamp and drill), icons/turf/trench.dmi, icons/effects/power_cable.dmi, icons/effects/mech_flight.dmi
+mount is from Baystation12's hydraulic clamp and drill), icons/turf/trench.dmi, icons/effects/power_cable.dmi, icons/effects/mech_flight.dmi,
+icons/effects/mech_crash_shadow.dmi
 
 From Shiptest (https://github.com/shiptest-ss13/Shiptest), icons/obj/objects.dmi:
 the shelf states of icons/obj/structures/crate_rack.dmi (its torn plating was drawn for NTF)

@@ -33,7 +33,7 @@
 #define MECH_FLIGHT_BURN_TIME (2 SECONDS)
 #define MECH_FLIGHT_BURN_HEIGHT 14
 #define MECH_FLIGHT_RISE_TIME (1 SECONDS)
-/// Coming down in one piece, and not. The ground is telegraphed for exactly this long.
+/// Coming down in one piece, and not. The exosuit's shadow warns of it for exactly this long.
 #define MECH_FLIGHT_LANDING_TIME (0.5 SECONDS)
 #define MECH_FLIGHT_FALL_TIME (0.4 SECONDS)
 /// How far up it goes in pixels, which is off the screen.
@@ -336,9 +336,7 @@
 /obj/item/mecha_parts/mecha_equipment/mech_jetpack/proc/plummet(mob/living/slammer)
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	busy = TRUE
-	for(var/turf/open/warned in RANGE_TURFS(1, mech))
-		new /obj/effect/temp_visual/dragon/warning(warned, MECH_FLIGHT_FALL_TIME)
-	mech.drop_into_view(MECH_FLIGHT_FALL_TIME)
+	mech.drop_into_view(MECH_FLIGHT_FALL_TIME, TRUE)
 	addtimer(CALLBACK(mech, TYPE_PROC_REF(/obj/vehicle/sealed/mecha/modular, crash_down), slammer), MECH_FLIGHT_FALL_TIME)
 
 /// The pack has gone, one way or another. Whatever it was holding up comes down.
@@ -368,7 +366,6 @@
 		to_chat(pilot, "[icon2html(src, pilot)][span_warning("There's no room to land here.")]")
 		return FALSE
 	busy = TRUE
-	new /obj/effect/temp_visual/dragon/warning(mech.loc, MECH_FLIGHT_LANDING_TIME)
 	playsound(mech, 'sound/items/jetpack_sound.ogg', 70, TRUE)
 	set_exhaust(MECH_EXHAUST_FULL)
 	mech.drop_into_view(MECH_FLIGHT_LANDING_TIME)
@@ -432,12 +429,13 @@
 	visible_message(span_danger("[src] shoots up into the air!"))
 	log_message("Took off.", LOG_MECHA)
 
-/// Comes back into view on its way down to its tile, getting faster till it hits.
-/obj/vehicle/sealed/mecha/modular/proc/drop_into_view(time)
+/// Comes back into view on its way down to its tile, getting faster till it hits. Its shadow is the warning
+/// to anyone below: it darkens, and spreads over every tile that's about to be hit if it's `crashing`.
+/obj/vehicle/sealed/mecha/modular/proc/drop_into_view(time, crashing = FALSE)
 	animate(src, pixel_z = MECH_FLIGHT_HEIGHT, alpha = 0, time = 0)
 	animate(pixel_z = 0, time = time, easing = QUAD_EASING|EASE_IN)
 	animate(src, alpha = 255, time = time * 0.6, flags = ANIMATION_PARALLEL)
-	flight_shadow?.loom(time)
+	flight_shadow?.loom(time, crashing)
 
 /// Goes to `next` without touching anything there, shadow and all.
 /obj/vehicle/sealed/mecha/modular/proc/move_in_air(turf/next)
@@ -771,9 +769,19 @@
 	. = ..()
 	animate(src, alpha = 160, time = MECH_FLIGHT_RISE_TIME)
 
-/// Darkens as the exosuit comes down.
-/obj/effect/mech_flight_shadow/proc/loom(time)
-	animate(src, alpha = 255, time = time)
+/// Darkens as the exosuit comes down. If it's `crashing`, it also spreads over the tiles around, most of the way
+/// at once so there's time to see it.
+/obj/effect/mech_flight_shadow/proc/loom(time, crashing = FALSE)
+	if(!crashing)
+		animate(src, alpha = 255, time = time)
+		return
+	icon = 'ntf_modular/icons/effects/mech_crash_shadow.dmi'
+	icon_state = "crash"
+	pixel_x = -32
+	pixel_y = -32
+	// About as big as it was, to start with.
+	transform = matrix().Scale(0.55, 0.3)
+	animate(src, alpha = 255, transform = matrix(), time = time * 0.6, easing = CUBIC_EASING|EASE_OUT)
 
 /// Dust, smoke and firelight thrown out along the ground under the thrusters.
 /obj/effect/temp_visual/mech_jet_wash
