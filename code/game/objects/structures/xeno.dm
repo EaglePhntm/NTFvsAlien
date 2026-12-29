@@ -103,6 +103,8 @@
 		return
 	if(CHECK_MULTIPLE_BITFIELDS(crosser.allow_pass_flags, HOVERING))
 		return
+	if(isvehicle(crosser) && issamexenohive(crosser)) // Driven by one of our own
+		return
 	if(issealedvehicle(crosser) || ismecha(crosser) || istype(crosser, /obj/vehicle/unmanned))
 		var/obj/vehicle/vehicle = crosser
 		COOLDOWN_INCREMENT(vehicle, cooldown_vehicle_move, slow_amount)
@@ -304,7 +306,7 @@
 
 /// Toggle(close) the door. Used for the timer's callback.
 /obj/structure/mineral_door/resin/proc/do_close()
-	if(locate(/mob/living) in loc) //there is a mob in the door, abort and reschedule the close
+	if((locate(/mob/living) in loc) || (locate(/obj/vehicle/sealed/mecha) in loc)) //there is a mob or mech in the door, abort and reschedule the close
 		closetimer = addtimer(CALLBACK(src, PROC_REF(do_close)), close_delay, TIMER_UNIQUE | TIMER_OVERRIDE | TIMER_STOPPABLE)
 		return
 	if(!open) //we got closed in the meantime

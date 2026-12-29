@@ -38,7 +38,7 @@
 	changeNext_move(CLICK_CD_RESIST)
 
 	SEND_SIGNAL(src, COMSIG_LIVING_DO_RESIST)
-	if(!isturf(loc))
+	if(mask && !isturf(loc))
 		forceMove(mask.loc)
 		if(mask)
 			mask.reset_attach_status()
