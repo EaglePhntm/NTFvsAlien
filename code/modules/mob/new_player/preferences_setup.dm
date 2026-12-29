@@ -30,7 +30,8 @@
 	randomize_hair_color("grad")
 	randomize_hair_color("facial")
 	randomize_eyes_color()
-	randomize_species_specific()
+	if(!randomize_looks())
+		randomize_species_specific()
 	/*NTF removal
 	underwear = rand(1, length(GLOB.underwear_m))
 	undershirt = rand(1, length(GLOB.undershirt_f))
@@ -111,9 +112,9 @@
 			green = 10
 			blue = 10
 		if("green")
-			red = 200
-			green = 0
-			blue = 0
+			red = 60
+			green = 140
+			blue = 70
 		if("brown")
 			red = 100
 			green = 50

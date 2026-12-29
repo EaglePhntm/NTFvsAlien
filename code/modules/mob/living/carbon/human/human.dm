@@ -1006,9 +1006,9 @@
 			g_eyes = 10
 			b_eyes = 10
 		if("green")
-			r_eyes = 200
-			g_eyes = 0
-			b_eyes = 0
+			r_eyes = 60
+			g_eyes = 140
+			b_eyes = 70
 		if("brown")
 			r_eyes = 100
 			g_eyes = 50
@@ -1027,6 +1027,7 @@
 			b_eyes = 0
 
 	ethnicity = random_ethnicity()
+	randomize_looks()
 
 	age = rand(17, 55)
 

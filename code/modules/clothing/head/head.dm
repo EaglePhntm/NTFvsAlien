@@ -41,6 +41,9 @@
 	if (ismob(loc))
 		var/mob/M = loc
 		M.update_inv_head()
+		if(ishuman(M))
+			var/mob/living/carbon/human/wearer = M
+			wearer.update_hair() // It goes under the hat, which may look different now.
 
 /obj/item/clothing/head/update_greyscale(list/colors, update)
 	. = ..()
@@ -58,7 +61,6 @@
 		slot_r_hand_str = 'icons/mob/inhands/items/items_right.dmi',
 	)
 	icon_state = "beanie_cargo"
-	inv_hide_flags = HIDETOPHAIR
 /obj/item/clothing/head/tgmcberet
 	name = "\improper Dark gray beret"
 	desc = "A hat typically worn by the field-officers of the NTC. Occasionally they find their way down the ranks into the hands of squad-leaders and decorated grunts."
@@ -328,7 +330,7 @@
 	cold_protection_flags = HEAD
 	min_cold_protection_temperature = ICE_PLANET_MIN_COLD_PROTECTION_TEMPERATURE
 	inventory_flags = BLOCKSHARPOBJ
-	inv_hide_flags = HIDEEARS|HIDETOPHAIR
+	inv_hide_flags = HIDEEARS
 	anti_hug = 1
 
 /obj/item/clothing/head/ushanka/attack_self(mob/user as mob)

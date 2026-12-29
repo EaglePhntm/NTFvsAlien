@@ -110,6 +110,8 @@
 		return ground_turf.type
 	if(ground_area.ceiling == CEILING_GLASS && !isclosedturf(ground_turf))
 		return /turf/open/floor/glass/reinforced/upper_level
+	if(isclosedturf(ground_turf) && ground_area.ceiling < CEILING_GLASS) // A wall in the open.
+		return ground_turf.wall_top_type() || /turf/open/floor/roof/upper_level
 	if(isclosedturf(ground_turf) || ground_area.ceiling >= CEILING_GLASS)
 		return /turf/open/floor/roof/upper_level
 	return /turf/open/openspace

@@ -1,26 +1,26 @@
 /*
  * Walk between the ground map and the outerlands without a loading spot, over the mountain pass in outerlands_pass.dm.
  *
- * Where two of these places meet, the last rows of each are swapped, at round start, for copies of what's on the other side of the line.
- * Stepping onto a copy moves you to the tile it was copied from, where everything within view looks the same.
- * People and loose items near the line are shown on the other side too. The map files aren't changed.
+ * - The ground map gets one tunnel, three tiles wide, cut through nothing but rock at a random spot of its southern edge. No spot, no pass: that map keeps the ropes.
+ * - The outerlands keep one fixed way in: the road that runs north into the fog at OUTERLANDS_ROAD_X.
+ *
+ * Past the last tile of each lie copies of what's on the other side of the line. Stepping onto a copy moves you to the tile it was copied from.
+ * Behind the tunnel those reach far enough that both sides look like one place, as nearly every ground map has empty space past its edge.
+ * Where there's no room for that, a single row hides in fog instead. Nothing else on either map is changed.
+ * People and loose items near a line are shown on the other side too. The map files aren't changed.
  */
 
-/// How many rows are copied past the line. Has to cover half the height of the screen.
+/// How many rows are copied past a line without fog. Has to cover half the height of the screen.
 #define SEAM_DEPTH 8
-/// The furthest into the outerlands the line may be put to find a better match.
-#define SEAM_MAX_INSET 17
-/// With fewer open tiles than this along either edge, the maps keep the rope crossing.
-#define SEAM_MIN_OPENINGS 5
+/// How far to either side of the tunnel the ground map is copied, for whoever looks out of it from the pass.
+#define SEAM_VIEW_WIDTH 12
+/// The longest tunnel to cut, and the length from which one looks like a tunnel.
+#define TUNNEL_MAX_LENGTH 45
+#define TUNNEL_GOOD_LENGTH 4
+/// The middle of the road into the fog in outerlands.dmm. It ends at the top of the map.
+#define OUTERLANDS_ROAD_X 175
 /// Every item near the line is checked for a changed look once in this many ticks of the subsystem.
 #define SEAM_ITEM_SLICES 10
-/// Players this many tiles from the line or closer get the distant look.
-#define SEAM_HAZE_RANGE 14
-/// Holds the shape of the distant part of the screen. Never drawn itself.
-#define SEAM_HAZE_MASK_PLANE -44
-#define SEAM_HAZE_MASK_RENDER_TARGET "*SEAM_HAZE_MASK_PLANE"
-/// Has to be between LIT_GAME_RENDER_PLATE and RENDER_PLANE_NON_GAME.
-#define SEAM_HAZE_PLATE 41
 
 /// Copies of the terrain across the line. Nothing stays in here.
 /area/outerlands/seam
@@ -78,44 +78,20 @@
 		return
 	step(original, get_dir(pusher, src))
 
-/// Marks a copied tile as distant, more so further from the line.
-/obj/effect/abstract/seam_haze
-	name = ""
-	icon = 'icons/effects/alphacolors.dmi'
-	icon_state = "" // The solid white tile. Only its alpha counts.
-	plane = SEAM_HAZE_MASK_PLANE
+/// Fog over the way on, where the other side can't be shown.
+/obj/effect/abstract/seam_fog
+	name = "fog"
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "smoke"
+	layer = FLY_LAYER
 	anchored = TRUE
+	opacity = TRUE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	resistance_flags = RESIST_ALL
 
-/atom/movable/screen/plane_master/seam_haze_mask
-	name = "Distant terrain mask"
-	documentation = "Holds the shape of the terrain across a map crossing. Only used to cut out the distant terrain plate, never drawn."
-	plane = SEAM_HAZE_MASK_PLANE
-	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	render_target = SEAM_HAZE_MASK_RENDER_TARGET
-	render_relay_planes = list()
-	critical = PLANE_CRITICAL_DISPLAY // Dropping it would draw the shape on the screen.
-
-/atom/movable/screen/plane_master/seam_haze_mask/Initialize(mapload, datum/hud/hud_owner, datum/plane_master_group/home, offset)
+/obj/effect/abstract/seam_fog/Initialize(mapload)
 	. = ..()
-	add_filter("soft_steps", 1, gauss_blur_filter(6))
-
-/atom/movable/screen/plane_master/rendering_plate/seam_haze
-	name = "Distant terrain plate"
-	documentation = "A blurred, paler copy of the lit game, cut to the terrain across a map crossing and drawn over it. Hidden unless the player is near one."
-	plane = SEAM_HAZE_PLATE
-	render_relay_planes = list(RENDER_PLANE_MASTER)
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	start_hidden = TRUE
-
-/atom/movable/screen/plane_master/rendering_plate/seam_haze/Initialize(mapload, datum/hud/hud_owner, datum/plane_master_group/home, offset)
-	. = ..()
-	add_filter("distance_blur", 1, gauss_blur_filter(1))
-	// Only mixes and scales the colours that are there, so it doesn't glow at night.
-	add_filter("distance_colour", 2, color_matrix_filter(list(0.8,0.1,0.13,0, 0.13,0.84,0.15,0, 0.07,0.07,0.84,0, 0,0,0,1, 0,0,0,0)))
-	add_filter("distance_shape", 3, alpha_mask_filter(render_source = OFFSET_RENDER_TARGET(SEAM_HAZE_MASK_RENDER_TARGET, offset)))
+	setDir(pick(GLOB.cardinals))
 
 /// A line where the south of one level meets the north of another. A tile keeps its x across it.
 /datum/seam_line
@@ -125,23 +101,28 @@
 	var/south_z
 	/// The first real row of the southern level.
 	var/south_row
-	/// By x, TRUE where the line is. Elsewhere both sides are left as they are.
-	var/list/columns
+	/// The middle of the way, and how many tiles to either side of it the line reaches.
+	var/middle
+	var/reach
+	/// How many rows are copied on each side. A single one hides in fog.
+	var/depth
 
-/datum/seam_line/New(north_z, north_row, south_z, south_row, list/columns)
+/datum/seam_line/New(north_z, north_row, south_z, south_row, middle, reach, depth)
 	src.north_z = north_z
 	src.north_row = north_row
 	src.south_z = south_z
 	src.south_row = south_row
-	src.columns = columns
+	src.middle = middle
+	src.reach = reach
+	src.depth = depth
 
 /// The tile across the line that a tile near it is, or shows. Null if it isn't near the line.
 /datum/seam_line/proc/across(turf/spot)
-	if(!columns[spot.x])
+	if(abs(spot.x - middle) > reach)
 		return null
-	if(spot.z == north_z && spot.y <= north_row + SEAM_DEPTH - 1 && spot.y >= north_row - SEAM_DEPTH)
+	if(spot.z == north_z && spot.y <= north_row + depth - 1 && spot.y >= north_row - depth)
 		return locate(spot.x, south_row + spot.y - north_row + 1, south_z)
-	if(spot.z == south_z && spot.y >= south_row - SEAM_DEPTH + 1 && spot.y <= south_row + SEAM_DEPTH)
+	if(spot.z == south_z && spot.y >= south_row - depth + 1 && spot.y <= south_row + depth)
 		return locate(spot.x, north_row + spot.y - south_row - 1, north_z)
 	return null
 
@@ -156,11 +137,17 @@ SUBSYSTEM_DEF(outerlands_seam)
 	var/laid_out
 	/// TRUE while someone or something is being moved across.
 	var/crossing = FALSE
-	/// The last real row of the ground map, and the first of the outerlands.
+	/// The middle of the tunnel on the ground map, its last real row, and where it comes out on open ground.
+	var/tunnel_x
 	var/ground_row
+	var/turf/tunnel_mouth
+	/// How many rows are copied past the tunnel.
+	var/tunnel_depth
+	/// The rock to cut for it, once the round starts in a mode that needs the way.
+	var/list/turf/tunnel_rock
+	/// The middle of the outerlands' road, and its last real row.
+	var/road_x = OUTERLANDS_ROAD_X
 	var/outer_row
-	/// By x, TRUE where a base stands in the way. Those columns are left alone.
-	var/list/base_columns
 	/// TRUE while the pass or the copies are being laid. Nobody can travel until it's done.
 	var/building = FALSE
 	var/ground_z
@@ -171,8 +158,6 @@ SUBSYSTEM_DEF(outerlands_seam)
 	var/list/copies = list()
 	/// Which slice of the items is checked next.
 	var/item_slice = 0
-	/// Players near the line: mob -> the plate that gives them the distant look.
-	var/list/haze_plates = list()
 	/// The levels that have a line on them, once those are in place. playsound() checks this for every sound.
 	var/list/sound_levels
 	var/area/outerlands/seam/light_area
@@ -185,7 +170,6 @@ SUBSYSTEM_DEF(outerlands_seam)
 /datum/controller/subsystem/outerlands_seam/fire(resumed)
 	if(ready)
 		update_copies()
-		update_haze()
 		return
 	if(building || ready == FALSE || !length(GLOB.outerlands_exits))
 		return
@@ -204,13 +188,13 @@ SUBSYSTEM_DEF(outerlands_seam)
 /datum/controller/subsystem/outerlands_seam/proc/walkable(turf/spot)
 	return isopenturf(spot) && !isspaceturf(spot) && !isopenspaceturf(spot) && !istype(spot, /turf/open/liquid)
 
-/// Whether this tile is on a strip that the copies cover, or will once the round has started. Whatever is put there is lost.
+/// Whether this tile is part of one of the ways, or will be once the round has started. Whatever is put there is lost, or blocks it.
 /datum/controller/subsystem/outerlands_seam/proc/is_covered(turf/spot)
 	if(!laid_out && !building)
 		return FALSE
-	if(ground_row && spot.z == ground_z)
-		return spot.y < ground_row
-	return outer_row && spot.z == outer_z && spot.y > outer_row
+	if(tunnel_mouth && spot.z == ground_z)
+		return abs(spot.x - tunnel_x) <= 2 && spot.y <= tunnel_mouth.y + 2
+	return outer_row && spot.z == outer_z && abs(spot.x - road_x) <= 1 && spot.y > outer_row - 3
 
 /datum/controller/subsystem/outerlands_seam/proc/try_build()
 	build()
@@ -223,7 +207,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 			continue
 		var/turf/target = across(spot)
 		if(!target || is_blocked_turf(target))
-			person.forceMove(pass_landing(spot.z == ground_z || (spot.z == SSmapping.pass_z && target?.z == ground_z), spot.x) || target)
+			person.forceMove(pass_landing(spot.z == ground_z || (spot.z == SSmapping.pass_z && target?.z == ground_z)) || target)
 			continue
 		cross(person)
 
@@ -232,98 +216,213 @@ SUBSYSTEM_DEF(outerlands_seam)
 	find_edges_and_fill()
 	building = FALSE
 
-/// Finds the edges to join and fills in the pass between them.
+/// Finds where the ways start and fills in the pass between them.
 /datum/controller/subsystem/outerlands_seam/proc/find_edges_and_fill()
 	var/started = REALTIMEOFDAY
 	ground_z = SSmapping.levels_by_trait(ZTRAIT_GROUND)[1]
 	outer_z = world.maxz
 	for(var/obj/structure/outerlands_exit/way AS in GLOB.outerlands_exits) // Some are on the open level above the ground.
 		outer_z = min(outer_z, way.z)
-	var/bottom = world.maxy
-	for(var/turf/spot AS in Z_TURFS(ground_z)) // Maps smaller than the world are placed in the middle of it.
-		if(walkable(spot))
-			bottom = min(bottom, spot.y)
-	ground_row = bottom + SEAM_DEPTH
-	if(ground_row + SEAM_DEPTH > world.maxy)
-		log_world("Outerlands seam: the ground map is too small.")
+	for(var/x in road_x - 1 to road_x + 1)
+		if(!walkable(locate(x, world.maxy - 1, outer_z)))
+			log_world("Outerlands seam: the road at [road_x], [world.maxy] is blocked, so every map keeps the ropes.")
+			return
+	SSouterlands.find_edges() // Before the tunnel moves them.
+	if(!find_tunnel())
+		log_world("Outerlands seam: no rock to cut a tunnel through, so this map keeps the ropes.")
 		return
-	var/list/ground_open = list()
-	var/ground_openings = open_columns(ground_row, ground_z, ground_open)
-	var/list/outer_open
-	var/outer_openings = 0
-	for(var/inset in SEAM_DEPTH to SEAM_MAX_INSET)
-		var/list/row_open = list()
-		var/openings = open_columns(world.maxy - inset, outer_z, row_open, find_bases(world.maxy - inset))
-		if(openings > outer_openings)
-			outer_openings = openings
-			outer_row = world.maxy - inset
-			outer_open = row_open
-		CHECK_TICK
-	if(min(ground_openings, outer_openings) < SEAM_MIN_OPENINGS)
-		log_world("Outerlands seam: only [ground_openings] and [outer_openings] open tiles along the edges, so this map keeps the ropes.")
-		return
-	base_columns = find_bases(outer_row)
-	build_pass(ground_open, outer_open, ground_row, outer_row)
+	outer_row = world.maxy - 1
+	build_pass()
 	laid_out = TRUE
-	log_world("Outerlands seam: pass filled in after [(REALTIMEOFDAY - started) / 10]s, [ground_openings] tiles open on the ground's row [ground_row] and [outer_openings] on the outerlands' row [outer_row].")
+	log_world("Outerlands seam: pass filled in after [(REALTIMEOFDAY - started) / 10]s. The tunnel is at [tunnel_x], [ground_row] and comes out at [tunnel_mouth.y] in [tunnel_mouth.loc], through [length(tunnel_rock)] tiles of rock[tunnel_depth == 1 ? ", with fog" : ""].")
 
-/// Lays the copies along both lines.
+/// TRUE for rock, ice and thicket that a tunnel may be cut through. Never for anything built.
+/datum/controller/subsystem/outerlands_seam/proc/is_rock(turf/spot)
+	return istype(spot, /turf/closed/mineral) || istype(spot, /turf/closed/gm) || istype(spot, /turf/closed/ice) || istype(spot, /turf/closed/ice_rock) || istype(spot, /turf/closed/perimeter)
+
+/// Settles on a random spot along the southern edge where rock is all that lies between the edge and the open ground of the map.
+/datum/controller/subsystem/outerlands_seam/proc/find_tunnel()
+	var/list/main_ground = find_main_ground()
+	var/list/bottoms = new(world.maxx)
+	for(var/x in 1 to world.maxx) // Maps smaller than the world are placed in the middle of it.
+		for(var/y in 1 to world.maxy)
+			if(!isspaceturf(locate(x, y, ground_z)))
+				bottoms[x] = y
+				break
+	var/list/good = list()
+	var/list/usable = list()
+	for(var/x in 4 to world.maxx - 3)
+		var/bottom = bottoms[x]
+		if(!bottom || bottoms[x - 2] != bottom || bottoms[x - 1] != bottom || bottoms[x + 1] != bottom || bottoms[x + 2] != bottom)
+			continue
+		var/list/plan = plan_tunnel(x, bottom, main_ground)
+		if(!plan)
+			continue
+		var/turf/mouth = plan["mouth"]
+		var/area/mouth_area = mouth.loc
+		usable += list(plan)
+		if(plan["depth"] > 1 && mouth_area.outside && mouth.y - plan["row"] >= TUNNEL_GOOD_LENGTH && mouth.y - plan["row"] <= TUNNEL_MAX_LENGTH / 2)
+			good += list(plan)
+		CHECK_TICK
+	if(!length(usable))
+		return FALSE
+	if(!length(good)) // Then one of the shortest, and rather without fog.
+		var/shortest = INFINITY
+		for(var/list/plan AS in usable)
+			var/turf/mouth = plan["mouth"]
+			plan["length"] = mouth.y - plan["row"] + (plan["depth"] > 1 ? 0 : TUNNEL_MAX_LENGTH)
+			shortest = min(shortest, plan["length"])
+		for(var/list/plan AS in usable)
+			if(plan["length"] <= shortest + 5)
+				good += list(plan)
+	var/list/chosen = pick(good)
+	tunnel_mouth = chosen["mouth"]
+	tunnel_x = tunnel_mouth.x
+	ground_row = chosen["row"]
+	tunnel_depth = chosen["depth"]
+	tunnel_rock = chosen["rock"]
+	return TRUE
+
+/// What a tunnel here would take: its last real row, how many rows of copies fit behind it, the rock in the way and where it comes out. Null if it can't be dug.
+/datum/controller/subsystem/outerlands_seam/proc/plan_tunnel(x, bottom, list/main_ground)
+	// The copies go in the empty space past the edge, or in rock that's thick enough. Failing that there's one row of them, in fog.
+	var/row = max(bottom, SEAM_DEPTH + 1)
+	var/depth = SEAM_DEPTH
+	for(var/turf/spot AS in block(locate(x - 2, bottom, ground_z), locate(x + 2, row, ground_z)))
+		if(row != bottom && !is_bare_rock(spot))
+			row = max(bottom, 2)
+			depth = 1
+			break
+	var/list/rock = list()
+	for(var/y in row to min(row + TUNNEL_MAX_LENGTH, world.maxy))
+		var/open = 0
+		for(var/turf/spot AS in block(locate(x - 1, y, ground_z), locate(x + 1, y, ground_z)))
+			if(is_bare_rock(spot))
+				rock += spot
+				continue
+			if(!walkable(spot) || is_blocked_turf(spot) || istype(spot.loc, /area/shuttle))
+				return null
+			if(main_ground[(spot.y - 1) * world.maxx + spot.x])
+				open++
+		if(open < 3)
+			continue
+		if(!length(rock) || !istype(get_turf(locate(x, y, ground_z)), /turf/open/floor/plating/ground) && !istype(locate(x, y, ground_z), /turf/open/ground))
+			return null // Straight off the edge, or into a building.
+		return list("mouth" = locate(x, y, ground_z), "row" = row, "depth" = depth, "rock" = rock)
+	return null
+
+/// Rock with nothing standing in it.
+/datum/controller/subsystem/outerlands_seam/proc/is_bare_rock(turf/spot)
+	if(!is_rock(spot))
+		return FALSE
+	for(var/obj/thing in spot)
+		if(!istype(thing, /obj/effect))
+			return FALSE
+	return TRUE
+
+/// Which tiles belong to the largest stretch of ground that hangs together, by (y - 1) * maxx + x. A tunnel into a sealed cave would lead nowhere.
+/datum/controller/subsystem/outerlands_seam/proc/find_main_ground()
+	var/list/patch_of = new(world.maxx * world.maxy)
+	var/list/sizes = list()
+	for(var/turf/start AS in Z_TURFS(ground_z))
+		if(patch_of[(start.y - 1) * world.maxx + start.x] || !can_pass_over(start))
+			continue
+		var/patch = length(sizes) + 1
+		var/list/queue = list(start)
+		patch_of[(start.y - 1) * world.maxx + start.x] = patch
+		for(var/index = 1, index <= length(queue), index++)
+			for(var/direction in GLOB.cardinals)
+				var/turf/beside = get_step(queue[index], direction)
+				if(!beside || patch_of[(beside.y - 1) * world.maxx + beside.x] || !can_pass_over(beside))
+					continue
+				patch_of[(beside.y - 1) * world.maxx + beside.x] = patch
+				queue += beside
+			CHECK_TICK
+		sizes += length(queue)
+	var/largest = 1
+	for(var/patch in 1 to length(sizes))
+		if(sizes[patch] > sizes[largest])
+			largest = patch
+	for(var/index in 1 to length(patch_of))
+		patch_of[index] = patch_of[index] == largest
+		CHECK_TICK
+	return patch_of
+
+/// Like walkable(), but rivers count.
+/datum/controller/subsystem/outerlands_seam/proc/can_pass_over(turf/spot)
+	return walkable(spot) || istype(spot, /turf/open/liquid/water)
+
+/// Cuts the tunnel and lays the copies behind it and past the road.
 /datum/controller/subsystem/outerlands_seam/proc/build()
 	var/started = REALTIMEOFDAY
-	keep_ways_clear()
 	light_area = new(null)
 	dark_area = new(null)
-	var/list/ground_columns = new(world.maxx)
-	var/list/outer_columns = new(world.maxx)
-	for(var/x in 1 to world.maxx)
-		ground_columns[x] = !isspaceturf(locate(x, ground_row, ground_z)) && !isspaceturf(locate(x, pass_north_row(), SSmapping.pass_z))
-		outer_columns[x] = !base_columns[x] && !isspaceturf(locate(x, pass_south_row(), SSmapping.pass_z))
-	lines += new /datum/seam_line(ground_z, ground_row, SSmapping.pass_z, pass_north_row(), ground_columns)
-	lines += new /datum/seam_line(SSmapping.pass_z, pass_south_row(), outer_z, outer_row, outer_columns)
+	var/tunnel_floor = commonest_turf(tunnel_mouth, 6, FALSE) || /turf/open/floor/plating/ground/dirt
+	for(var/turf/spot AS in tunnel_rock)
+		if(is_rock(spot)) // Somebody may have dug here already.
+			spot.ChangeTurf(tunnel_floor)
+	grow_fungus()
+	place_signs()
+	var/datum/seam_line/tunnel_line = new(ground_z, ground_row, SSmapping.pass_z, pass_north_row(), tunnel_x, SEAM_VIEW_WIDTH, tunnel_depth)
+	var/datum/seam_line/road_line = new(SSmapping.pass_z, pass_south_row(), outer_z, outer_row, road_x, 1, 1)
+	lines += tunnel_line
+	lines += road_line
 	for(var/datum/seam_line/line AS in lines)
-		for(var/x in 1 to world.maxx)
-			if(!line.columns[x])
-				continue
-			for(var/depth in 1 to SEAM_DEPTH)
-				copy_tile(locate(x, line.south_row - depth + 1, line.south_z), locate(x, line.north_row - depth, line.north_z), depth)
-				copy_tile(locate(x, line.north_row + depth - 1, line.north_z), locate(x, line.south_row + depth, line.south_z), depth)
+		for(var/x in max(1, line.middle - line.reach) to min(world.maxx, line.middle + line.reach))
+			for(var/depth in 1 to line.depth)
+				var/turf/beyond = locate(x, line.north_row - depth, line.north_z)
+				if(abs(x - line.middle) <= 2 || isspaceturf(beyond)) // Only the way itself may replace what a map has there.
+					copy_tile(locate(x, line.south_row - depth + 1, line.south_z), beyond, line)
+				var/turf/seen = locate(x, line.north_row + depth - 1, line.north_z)
+				if(!isspaceturf(seen))
+					copy_tile(seen, locate(x, line.south_row + depth, line.south_z), line)
 				CHECK_TICK
 	ready = TRUE
 	sound_levels = list(ground_z, SSmapping.pass_z, outer_z)
 	log_world("Outerlands seam: ready in [(REALTIMEOFDAY - started) / 10]s, levels [ground_z], [SSmapping.pass_z] and [outer_z].")
 
-/// Fills a list with which columns of a row can be walked on, by x, and returns how many.
-/datum/controller/subsystem/outerlands_seam/proc/open_columns(row, z, list/open, list/taken)
-	. = 0
-	open.len = world.maxx
-	for(var/x in 1 to world.maxx)
-		if(taken?[x] || !walkable(locate(x, row, z)))
-			continue
-		open[x] = TRUE
-		.++
+/// Glowing patches along the walls of the tunnel, so people see where it goes.
+/datum/controller/subsystem/outerlands_seam/proc/grow_fungus()
+	var/side = pick(-1, 1)
+	for(var/y in ground_row + 1 to tunnel_mouth.y - 1 step 4)
+		new /obj/structure/flora/drought/shroom/glow/trail(locate(tunnel_x + side, y, ground_z))
+		side = -side
 
-/// Which columns have part of a base where the copies would go, if the line was at this row.
-/datum/controller/subsystem/outerlands_seam/proc/find_bases(row)
-	var/list/taken = new(world.maxx)
-	for(var/turf/spot AS in block(locate(1, row, outer_z), locate(world.maxx, row + SEAM_DEPTH, outer_z)))
-		if(!istype(spot.loc, /area/outerlands))
-			taken[spot.x] = TRUE
-	return taken
+/// A sign by each way, which also marks it on the map.
+/datum/controller/subsystem/outerlands_seam/proc/place_signs()
+	place_sign(tunnel_mouth, NORTH, "a tunnel south to the mountain pass")
+	place_sign(locate(road_x, outer_row - 3, outer_z), SOUTH, "the road north to the mountain pass, and to the colony behind it")
 
-/// Moves the exits and arrival points that are where the copies go to the nearest clear tile south of the line.
-/datum/controller/subsystem/outerlands_seam/proc/keep_ways_clear()
-	for(var/atom/movable/way AS in GLOB.outerlands_exits + GLOB.outerlands_arrivals)
-		if(way.z != outer_z || way.y <= outer_row || base_columns[way.x])
-			continue
-		var/turf/nearest
-		for(var/turf/spot AS in block(locate(1, outer_row - SEAM_DEPTH, outer_z), locate(world.maxx, outer_row - 1, outer_z)))
-			if(istype(spot.loc, /area/outerlands) && walkable(spot) && !is_blocked_turf(spot) && (!nearest || get_dist(spot, way) < get_dist(nearest, way)))
-				nearest = spot
-		if(nearest)
-			way.forceMove(nearest)
+/datum/controller/subsystem/outerlands_seam/proc/place_sign(turf/beside, away, leads_to)
+	for(var/distance in 0 to 3)
+		for(var/side in list(-2, 2, -3, 3))
+			var/turf/spot = locate(beside.x + side, beside.y + (away == NORTH ? distance : -distance), beside.z)
+			if(!walkable(spot) || is_blocked_turf(spot))
+				continue
+			var/obj/structure/pass_sign/sign = new(spot)
+			sign.desc = "It points to [leads_to]."
+			return
+
+/obj/structure/pass_sign
+	name = "trail sign"
+	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon_state = "trail_marker"
+	anchored = TRUE
+	density = FALSE
+	resistance_flags = RESIST_ALL
+
+/obj/structure/pass_sign/Initialize(mapload)
+	. = ..()
+	SSminimaps.add_marker(src, MINIMAP_FLAG_ALL, image('icons/UI_icons/map_blips.dmi', null, "rappel", MINIMAP_BLIPS_LAYER))
+
+/obj/structure/flora/drought/shroom/glow/trail
+	light_range = 2.5
+	light_power = 0.6
+	light_color = "#7be8c8"
+	light_on = TRUE
 
 /// Makes a tile look like, and block like, the one it leads to.
-/datum/controller/subsystem/outerlands_seam/proc/copy_tile(turf/original, turf/spot, depth)
+/datum/controller/subsystem/outerlands_seam/proc/copy_tile(turf/original, turf/spot, datum/seam_line/line)
 	for(var/obj/thing in spot)
 		if(!istype(thing, /obj/effect/landmark) && !istype(thing, /obj/docking_port) && !istype(thing, /obj/effect/abstract))
 			qdel(thing)
@@ -343,8 +442,8 @@ SUBSYSTEM_DEF(outerlands_seam)
 			continue
 		var/obj/effect/abstract/seam_copy/prop = new(spot)
 		prop.look_like(thing)
-	var/obj/effect/abstract/seam_haze/haze = new(spot)
-	haze.alpha = min(100 + depth * 40, 255)
+	if(line.depth == 1)
+		new /obj/effect/abstract/seam_fog(spot)
 	RegisterSignals(original, list(COMSIG_ATOM_ENTERED, COMSIG_ATOM_INITIALIZED_ON), PROC_REF(on_arrival))
 	RegisterSignal(original, COMSIG_TURF_CHANGE, PROC_REF(on_turf_change))
 
@@ -459,7 +558,9 @@ SUBSYSTEM_DEF(outerlands_seam)
 		puller.start_pulling(pulled)
 	if(towed && !QDELETED(towed) && towed.z == arrived.z)
 		winch.hook(towed)
-	for(var/mob/viewer AS in haze_plates)
+	for(var/mob/viewer AS in GLOB.player_list)
+		if(!(viewer.z in sound_levels))
+			continue
 		for(var/speaker in viewer.client?.seen_messages)
 			for(var/datum/chatmessage/chat AS in viewer.client.seen_messages[speaker])
 				place_message(chat)
@@ -541,55 +642,6 @@ SUBSYSTEM_DEF(outerlands_seam)
 		if(index <= length(copies))
 			update_copy(copies[index])
 
-/// Gives everyone near the line the distant look. It clears as they walk up to it, so nothing changes at the step across.
-/datum/controller/subsystem/outerlands_seam/proc/update_haze()
-	var/list/still_near = list()
-	for(var/mob/viewer AS in GLOB.player_list)
-		var/turf/spot = get_turf(viewer.client?.eye)
-		if(!spot || !viewer.hud_used)
-			continue
-		var/distance
-		for(var/datum/seam_line/line AS in lines)
-			var/from_line
-			if(spot.z == line.north_z)
-				from_line = spot.y - line.north_row
-			else if(spot.z == line.south_z)
-				from_line = line.south_row - spot.y
-			else
-				continue
-			distance = isnull(distance) ? from_line : min(distance, from_line)
-		if(isnull(distance) || distance > SEAM_HAZE_RANGE)
-			continue
-		var/atom/movable/screen/plane_master/plate = viewer.hud_used.get_plane_master(GET_NEW_PLANE(SEAM_HAZE_PLATE, GET_TURF_PLANE_OFFSET(spot)))
-		if(!plate)
-			continue
-		still_near[viewer] = plate
-		if(haze_plates[viewer] != plate)
-			clear_haze(viewer)
-			haze_plates[viewer] = plate
-			plate.alpha = 0
-			plate.true_alpha = 0
-			plate.unhide_plane(viewer)
-			var/atom/movable/screen/plane_master/lit_game = viewer.hud_used.get_plane_master(GET_NEW_PLANE(LIT_GAME_RENDER_PLATE, plate.offset))
-			lit_game?.add_relay_to(plate.plane)
-		var/strength = clamp(distance * 100, 0, 255)
-		if(plate.true_alpha == strength)
-			continue
-		plate.true_alpha = strength
-		animate(plate, alpha = strength, time = 0.4 SECONDS)
-	for(var/mob/viewer AS in haze_plates - still_near)
-		clear_haze(viewer)
-
-/datum/controller/subsystem/outerlands_seam/proc/clear_haze(mob/viewer)
-	var/atom/movable/screen/plane_master/plate = haze_plates[viewer]
-	haze_plates -= viewer
-	if(QDELETED(plate))
-		return
-	// Anything still sent to a hidden plate would be drawn over the screen, so that stops first.
-	var/atom/movable/screen/plane_master/lit_game = plate.home?.plane_masters[GET_NEW_PLANE(LIT_GAME_RENDER_PLATE, plate.offset)]
-	lit_game?.remove_relay_from(plate.plane)
-	plate.hide_plane(plate.home?.our_hud?.mymob)
-
 /datum/controller/subsystem/outerlands_seam/proc/stop_copy(atom/movable/thing)
 	SIGNAL_HANDLER
 	var/obj/effect/abstract/seam_copy/copy = copies[thing]
@@ -649,6 +701,8 @@ SUBSYSTEM_DEF(outerlands_seam)
 	if(!(source.z in sound_levels))
 		return
 	for(var/datum/seam_line/line AS in lines)
+		if(abs(source.x - line.middle) > range) // There's a mountain in between.
+			continue
 		var/other_z
 		var/shown_y // Can be past the edge of the map, so this isn't a turf.
 		if(source.z == line.north_z && source.y - line.north_row < range)
@@ -661,7 +715,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 			continue
 		for(var/mob/listener AS in SSmobs.clients_by_zlevel[other_z] | SSmobs.dead_players_by_zlevel[other_z])
 			var/turf/listener_turf = get_turf(listener)
-			if(!listener_turf || listener_turf.z != other_z)
+			if(!listener_turf || listener_turf.z != other_z || abs(listener_turf.x - line.middle) > range)
 				continue
 			var/east = source.x - listener_turf.x
 			var/north = shown_y - listener_turf.y
@@ -718,15 +772,14 @@ SUBSYSTEM_DEF(outerlands_seam)
 
 // ---- Ropes from the other edges and the trail markers lead to the pass, so everyone crosses the mountain ----
 
-/// The clear spot nearest to this x in the foothills of the pass, on the ground map's side or the outerlands' side.
-/datum/controller/subsystem/outerlands_seam/proc/pass_landing(ground_side, near_x = world.maxx / 2)
-	var/datum/seam_line/line = ground_side ? lines[1] : lines[length(lines)]
-	var/row = ground_side ? line.south_row - 5 : line.north_row + 4 // The two rows that join the openings up.
-	var/turf/nearest
-	for(var/turf/spot AS in block(locate(1, row, SSmapping.pass_z), locate(world.maxx, row + 1, SSmapping.pass_z)))
-		if((!nearest || abs(spot.x - near_x) < abs(nearest.x - near_x)) && walkable(spot) && !is_blocked_turf(spot))
-			nearest = spot
-	return nearest
+/// A clear spot by the end of the pass nearest to the ground map, or to the outerlands.
+/datum/controller/subsystem/outerlands_seam/proc/pass_landing(ground_side)
+	var/list/spots = list()
+	var/turf/camp = ground_side ? pass_north_camp() : pass_south_camp()
+	for(var/turf/spot AS in RANGE_TURFS(4, camp))
+		if(walkable(spot) && !is_blocked_turf(spot))
+			spots += spot
+	return length(spots) ? pick(spots) : camp
 
 /datum/controller/subsystem/outerlands/leave_ground(mob/living/traveller, edge)
 	if(!SSouterlands_seam.building)
@@ -738,7 +791,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 /datum/controller/subsystem/outerlands/find_arrival(edge, near_x)
 	if(!SSouterlands_seam.ready || length(GLOB.outerlands_arrivals))
 		return ..()
-	return SSouterlands_seam.pass_landing(TRUE, near_x) || ..()
+	return SSouterlands_seam.pass_landing(TRUE) || ..()
 
 /obj/structure/outerlands_exit/leave(mob/living/user)
 	if(SSouterlands_seam.building)
@@ -748,7 +801,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 		return ..()
 	if(user.do_actions || !do_after(user, 3 SECONDS, NONE, src, BUSY_ICON_GENERIC))
 		return
-	var/turf/landing = SSouterlands_seam.pass_landing(FALSE, user.x)
+	var/turf/landing = SSouterlands_seam.pass_landing(FALSE)
 	if(!landing)
 		return
 	log_game("[key_name(user)] left the outerlands for the mountain pass from [AREACOORD(user)].")
@@ -760,19 +813,18 @@ SUBSYSTEM_DEF(outerlands_seam)
 		. += span_notice("The ropes lead to the foot of the mountain pass. The colony is on its other side.")
 
 
+/// Nobody by the tunnel is asked about ropes, they're about to walk.
 /datum/controller/subsystem/outerlands/edge_near(turf/spot)
 	. = ..()
-	if(. && SSouterlands_seam.ready && SSouterlands_seam.across(spot))
+	if(. && SSouterlands_seam.ready && abs(spot.x - SSouterlands_seam.tunnel_x) <= 4 && spot.y <= SSouterlands_seam.tunnel_mouth.y + 3)
 		return 0
 
 /datum/controller/subsystem/outerlands/can_land_on(turf/open/spot)
 	return istype(spot.loc, /area/outerlands/seam) ? FALSE : ..()
 
 #undef SEAM_DEPTH
-#undef SEAM_MAX_INSET
-#undef SEAM_MIN_OPENINGS
+#undef SEAM_VIEW_WIDTH
+#undef TUNNEL_MAX_LENGTH
+#undef TUNNEL_GOOD_LENGTH
+#undef OUTERLANDS_ROAD_X
 #undef SEAM_ITEM_SLICES
-#undef SEAM_HAZE_RANGE
-#undef SEAM_HAZE_MASK_PLANE
-#undef SEAM_HAZE_MASK_RENDER_TARGET
-#undef SEAM_HAZE_PLATE

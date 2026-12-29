@@ -17,6 +17,9 @@
 /// Makes the body and puts the ghost in it.
 /datum/arrival_role/proc/create_member(mob/dead/observer/ghost, turf/spot, datum/arrival_group/group)
 	var/mob/living/member = new mob_type(spot)
+	if(member.type == /mob/living/carbon/human)
+		var/mob/living/carbon/human/person = member
+		person.randomize_species_and_appearance()
 	var/left_a_body = leave_body_behind(ghost, member)
 	member.key = ghost.key
 	if(!member.mind) // Logging in makes one, but they may have lost their connection just now.

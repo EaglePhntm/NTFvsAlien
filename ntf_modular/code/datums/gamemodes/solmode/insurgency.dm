@@ -3,7 +3,7 @@
 
 /*
  * The colony's government against the Liberation Force, with the other factions and antagonists in between.
- * The colony is closed to outsiders for the first 20 minutes. The CLF wins by driving every faction out, the government by
+ * The colony is closed to outsiders for the first 20 minutes, which the CLF can use to prepare. The CLF wins by driving every faction out, the government by
  * killing or capturing all of the CLF's original members. Every faction also gets tasks of its own (faction_tasks.dm).
  */
 /datum/game_mode/infestation/secret_of_life/insurgency
@@ -113,6 +113,8 @@
 		/datum/job/icc/security/marshal = 1,
 		/datum/job/icc/security/investigator = 2,
 		/datum/job/icc/security/deputy = 6,
+		/datum/job/icc/security/paramedic = 2,
+		/datum/job/icc/security/prison_guard = 3,
 	)
 
 /datum/game_mode/infestation/secret_of_life/insurgency/announce()
@@ -122,11 +124,12 @@
 /datum/game_mode/infestation/secret_of_life/insurgency/post_setup()
 	. = ..()
 	INVOKE_ASYNC(GLOB.faction_tasks, TYPE_PROC_REF(/datum/faction_task_list, assign), human_factions + FACTION_XENO_NORMAL)
+	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(place_objectives_computers), human_factions.Copy())
 	addtimer(CALLBACK(src, PROC_REF(announce_closed)), 10 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(open_colony)), colony_closed_for)
 
 /datum/game_mode/infestation/secret_of_life/insurgency/proc/announce_closed()
-	priority_announce("Insurgents are active in [SSmapping.configs[GROUND_MAP].map_name]. The colony is closed to everybody but its residents and the Colonial Militia for the next [DisplayTimeText(colony_closed_time_left(), 60)].", "Colony Traffic Control", "By order of [get_governing_faction()].")
+	priority_announce("Insurgents are active in [SSmapping.configs[GROUND_MAP].map_name]. The colony is closed to outsiders for the next [DisplayTimeText(colony_closed_time_left(), 60)].", "Colony Traffic Control", "By order of [get_governing_faction()].")
 
 /datum/game_mode/infestation/secret_of_life/insurgency/proc/open_colony()
 	for(var/factionsies in SSticker.mode.human_factions)
@@ -149,6 +152,8 @@
 	. = ..()
 	var/closed = colony_closed_time_left()
 	items += closed ? "Colony opens to outsiders in: [DisplayTimeText(closed, 1)]" : "The colony is open"
+	if(!isxeno(source)) // Everybody else has a computer for it.
+		return
 	for(var/datum/faction_task/task AS in GLOB.faction_tasks.tasks_of(source.get_true_faction()))
 		items += "Task: [task.status_text()]"
 

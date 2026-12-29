@@ -13,9 +13,7 @@ GLOBAL_LIST_EMPTY(spawn_eusmilitia)
 	. = ..()
 
 /mob/living/carbon/human/proc/randomize_species_and_appearance()
-	var/list/playable = get_playable_species()
-	var/random_species = pick(playable)
-	set_species(random_species)
+	set_species(pick_random_species())
 	randomize_appearance()
 
 /obj/effect/landmark/spawn_marker/euseparatists/proc/trigger_now()

@@ -221,7 +221,7 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 		GLOB.offered_mob_list += body
 		RegisterSignal(body, COMSIG_QDELETING, PROC_REF(body_removed))
 	if(length(spawned_mobs))
-		notify_ghosts(span_boldnotice("[name] has [length(spawned_mobs)] open place\s! Use the Ghost > Take Offered Mob verb to claim one before the shuttle lands."), source = spawned_mobs[1], action = NOTIFY_ORBIT, flashwindow = TRUE)
+		notify_ghosts(span_boldnotice("[name] has [length(spawned_mobs)] open place\s! Use the Ghost Roles button to enter the raffle for one before the shuttle lands."), source = spawned_mobs[1], action = NOTIFY_ORBIT, flashwindow = TRUE)
 
 /datum/emergency_call/proc/body_removed(mob/living/body)
 	SIGNAL_HANDLER
@@ -433,7 +433,13 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 	if(!istype(spawn_loc))
 		CRASH("[type] failed to find a proper spawn_loc")
 
-	return spawn_type ? new spawn_type(spawn_loc) : spawn_loc
+	if(!spawn_type)
+		return spawn_loc
+	var/mob/new_member = new spawn_type(spawn_loc)
+	if(new_member.type == /mob/living/carbon/human) // Not a team of one certain species.
+		var/mob/living/carbon/human/person = new_member
+		person.randomize_species_and_appearance()
+	return new_member
 
 
 /datum/emergency_call/proc/spawn_items() //Allows us to spawn various things around the shuttle.

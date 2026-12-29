@@ -184,8 +184,7 @@
 		I.unequipped(src, SLOT_HEAD)
 		if(updatename)
 			name = get_visible_name()
-		if(I.inv_hide_flags & (HIDEALLHAIR|HIDETOPHAIR|HIDELOWHAIR|HIDE_EXCESS_HAIR))
-			update_hair()	//rebuild hair
+		update_hair()	//rebuild hair, which goes under the hat
 		if(I.inv_hide_flags & HIDEEARS)
 			update_inv_ears()
 		if(I.inv_hide_flags & HIDEMASK)
@@ -337,8 +336,7 @@
 			head = item_to_equip
 			if(head.inv_hide_flags & HIDEFACE)
 				name = get_visible_name()
-			if(head.inv_hide_flags & (HIDEALLHAIR|HIDETOPHAIR|HIDELOWHAIR|HIDE_EXCESS_HAIR))
-				update_hair()	//rebuild hair
+			update_hair()	//rebuild hair, which goes under the hat
 			if(head.inv_hide_flags & HIDEEARS)
 				update_inv_ears()
 			if(head.inv_hide_flags & HIDEMASK)

@@ -19,6 +19,12 @@
 	name = "CMB Investigator"
 	medical = SKILL_MEDICAL_PRACTICED
 
+/datum/skills/cmb/paramedic
+	name = "CMB Paramedic"
+	police = SKILL_POLICE_DEFAULT
+	medical = SKILL_MEDICAL_COMPETENT
+	surgery = SKILL_SURGERY_AMATEUR
+
 /datum/skills/cmb/marshal
 	name = "CMB Marshal"
 	leadership = SKILL_LEAD_TRAINED
@@ -222,19 +228,41 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	"}
 
 /datum/job/icc/security/paramedic
-	title = CMB_DEPUTY
-	paygrade = "CMBD"
-	comm_title = "CMBD"
-	total_positions = 4
-	outfit = /datum/outfit/job/icc_security/deputy
+	title = CMB_PARAMEDIC
+	paygrade = "CMBP"
+	comm_title = "CMBP"
+	total_positions = 2
+	skills_type = /datum/skills/cmb/paramedic
+	outfit = /datum/outfit/job/icc_security/paramedic
 	html_description = {"
 		<b>Difficulty</b>: Medium<br /><br />
 		<b>You answer to the</b> CMB Marshal<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
-		<b>Gamemode Availability</b>: Secret of Life<br /><br /><br />
-		<b>Duty</b>: Patrol the colony, keep the peace, and arrest anyone on the wanted list.
+		<b>Gamemode Availability</b>: Secret of Life, Insurgency<br /><br /><br />
+		<b>Duty</b>: Go out with the deputies, patch up whoever gets hurt, and bring the bad cases to a hospital. Prisoners are your patients too.
 	"}
 
+/datum/job/icc/security/paramedic/get_spawn_message_information(mob/M)
+	. = ..()
+	. += "You're the marshals' <b>paramedic</b>. Unfold your <b>roller bed</b> to move people who can't walk, and use your <b>defibrillator</b> on those whose heart has stopped, such as after too long on a taser. You can do simple surgery, but a doctor is better at it."
+
+/datum/job/icc/security/prison_guard
+	title = PRISON_GUARD
+	paygrade = "CMBG"
+	comm_title = "CMBG"
+	total_positions = 3
+	outfit = /datum/outfit/job/icc_security/prison_guard
+	html_description = {"
+		<b>Difficulty</b>: Easy<br /><br />
+		<b>You answer to the</b> CMB Marshal<br /><br />
+		<b>Unlock Requirement</b>: Starting Role<br /><br />
+		<b>Gamemode Availability</b>: Secret of Life, Insurgency<br /><br /><br />
+		<b>Duty</b>: Watch over the colony's prisoners. Search them, feed them, keep them from breaking out, and let them go when their time is up.
+	"}
+
+/datum/job/icc/security/prison_guard/get_spawn_message_information(mob/M)
+	. = ..()
+	. += "You're a <b>prison guard</b>. Stay with the prisoners while the deputies are out. Take what they carry when they come in, set their record to <b>Incarcerated</b>, and to <b>Released</b> when you let them go."
 
 /datum/job/icc/security/marshal/New()
 	. = ..()
@@ -247,6 +275,14 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 /datum/job/icc/security/deputy/New()
 	. = ..()
 	GLOB.paygrade_overrides["CMBD"] = list("DEP", "Deputy")
+
+/datum/job/icc/security/paramedic/New()
+	. = ..()
+	GLOB.paygrade_overrides["CMBP"] = list("MEDIC", "Paramedic")
+
+/datum/job/icc/security/prison_guard/New()
+	. = ..()
+	GLOB.paygrade_overrides["CMBG"] = list("GUARD", "Guard")
 
 // The badges in their own icon file, on top of what the usual job badges draw.
 /mob/living/carbon/human/hud_set_job(faction)
@@ -268,6 +304,14 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	icon_state = "MP"
 	job = /datum/job/icc/security/deputy
 
+/obj/effect/landmark/start/job/cmb_paramedic
+	icon_state = "MP"
+	job = /datum/job/icc/security/paramedic
+
+/obj/effect/landmark/start/job/prison_guard
+	icon_state = "MP"
+	job = /datum/job/icc/security/prison_guard
+
 // What they wear.
 
 /obj/item/clothing/suit/storage/CMB/lined
@@ -281,6 +325,21 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	desc = "A heavy trenchcoat with a warm lining. Someone who wears this means serious business."
 	cold_protection_flags = CHEST|GROIN|ARMS|LEGS
 	min_cold_protection_temperature = ICE_PLANET_MIN_COLD_PROTECTION_TEMPERATURE
+
+/obj/item/clothing/suit/storage/fr_jacket/lined
+	name = "lined first responder jacket"
+	desc = "A high-visibility jacket worn by medical first responders. The lining keeps out the cold."
+	cold_protection_flags = CHEST|GROIN|ARMS|LEGS
+	min_cold_protection_temperature = ICE_PLANET_MIN_COLD_PROTECTION_TEMPERATURE
+
+/obj/item/clothing/suit/armor/vest/security/lined
+	name = "lined guard vest"
+	desc = "An armored vest over a thick lining. Prison yards get cold."
+	cold_protection_flags = CHEST|GROIN|ARMS|LEGS
+	min_cold_protection_temperature = ICE_PLANET_MIN_COLD_PROTECTION_TEMPERATURE
+
+/obj/item/weapon/gun/shotgun/double/marine/beanbag
+	default_ammo_type = /datum/ammo/bullet/shotgun/beanbag
 
 /datum/outfit/job/icc_security
 	name = "CMB Deputy"
@@ -356,6 +415,41 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 
 	suit_contents = list(
 		/obj/item/taperecorder = 1,
+		/obj/item/tool/crowbar = 1,
+	)
+
+/datum/outfit/job/icc_security/paramedic
+	name = "CMB Paramedic"
+	jobtype = /datum/job/icc/security/paramedic
+
+	wear_suit = /obj/item/clothing/suit/storage/fr_jacket/lined
+	suit_store = /obj/item/healthanalyzer
+	head = /obj/item/clothing/head/soft/green
+	gloves = /obj/item/clothing/gloves/latex
+	glasses = /obj/item/clothing/glasses/hud/health
+	belt = /obj/item/storage/belt/lifesaver/full
+	belt_contents = list()
+
+	backpack_contents = list(
+		/obj/item/defibrillator = 1,
+		/obj/item/roller = 1,
+		/obj/item/weapon/gun/energy/taser = 1,
+		/obj/item/restraints/handcuffs = 1,
+		/obj/item/tool/crowbar = 1,
+	)
+
+/datum/outfit/job/icc_security/prison_guard
+	name = "Prison Guard"
+	jobtype = /datum/job/icc/security/prison_guard
+
+	w_uniform = /obj/item/clothing/under/rank/warden
+	wear_suit = /obj/item/clothing/suit/armor/vest/security/lined
+	suit_store = /obj/item/weapon/gun/shotgun/double/marine/beanbag
+	head = /obj/item/clothing/head/soft/sec
+
+	backpack_contents = list(
+		/obj/item/ammo_magazine/handful/beanbag = 4,
+		/obj/item/restraints/handcuffs = 2,
 		/obj/item/tool/crowbar = 1,
 	)
 
