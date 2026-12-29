@@ -1,12 +1,14 @@
 /// How long a victim is safe from being held by another web after one lets go
 #define WEB_HOLD_COOLDOWN 5 SECONDS
 #define COOLDOWN_WEB_HOLD "web_hold"
-#define COOLDOWN_WEB_THORNS "web_thorns"
+#define COOLDOWN_WEB_ALERT "web_alert"
 #define COOLDOWN_WEB_TRIP "web_trip"
 #define COOLDOWN_WEB_DOZE "web_doze"
-#define COOLDOWN_WEB_EMP "web_emp"
 #define COOLDOWN_WEB_EMP_BURN "web_emp_burn"
-/// How long a web leaves a machine or exoskeleton alone after tripping or grabbing it
+/// Strands it takes to stop a machine or exoskeleton, and how many come off with each step on clear ground
+#define WEB_TANGLE_FULL 100
+#define WEB_TANGLE_SHED 25
+/// How long a web leaves a machine or exoskeleton alone after tripping it
 #define WEB_MACHINE_COOLDOWN 15 SECONDS
 /// How many resin webs in a row behind a web strengthen it
 #define WEB_SUPPORT_REACH 2
@@ -22,6 +24,7 @@
  *
  * Plain resin webs strengthen the other kinds: each web counts the resin webs in a straight line from
  * each of its four sides, up to two deep, and gets 10% stronger for each, up to 40%.
+ * Xenos walk faster over their own.
  */
 /obj/alien/resin/sticky/web
 	name = RESIN_WEB
@@ -33,6 +36,7 @@
 	destroy_sound = SFX_ALIEN_RESIN_BREAK
 	ignore_weed_destruction = FALSE
 	slow_amt = 1.5
+	layer = ABOVE_WEEDS_LAYER - 1 // Over the weeds, under weed nodes and everything else xenos build.
 	obj_flags = CAN_BE_HIT|PROJ_IGNORE_DENSITY
 	allow_pass_flags = PASS_PROJECTILE
 	coverage = 5
@@ -51,6 +55,8 @@
 	var/catch_chance = 0
 	/// Bullets that get through keep this much of their speed and damage
 	var/bullet_drag = 1
+	/// How much a step onto a plain resin web quickens its own hive, on top of what the weeds do
+	var/xeno_speed_bonus = 0.4
 	/// How much stronger the resin webs behind it make this web: 1 with none
 	var/support = 1
 
@@ -73,6 +79,24 @@
 /// Plain resin webs lend their strength to the other kinds and get none themselves
 /obj/alien/resin/sticky/web/proc/is_support()
 	return type == /obj/alien/resin/sticky/web
+
+/// Makes `victim` shake. With `text`, also shows it over them: to them alone, or to everyone if it's `loud`.
+/obj/alien/resin/sticky/web/proc/jolt(atom/movable/victim, text, loud = FALSE)
+	victim.do_jitter_animation(loud ? 300 : 100, 1, loud ? 6 : 2)
+	if(!text)
+		return
+	if(loud)
+		victim.balloon_alert_to_viewers(text)
+		return
+	if(TIMER_COOLDOWN_RUNNING(victim, COOLDOWN_WEB_ALERT)) // One at a time, or a row of webs would fill the screen.
+		return
+	TIMER_COOLDOWN_START(victim, COOLDOWN_WEB_ALERT, 1.5 SECONDS)
+	if(!isvehicle(victim))
+		victim.balloon_alert(victim, text)
+		return
+	var/obj/vehicle/vehicle = victim
+	for(var/mob/occupant as anything in vehicle.occupants)
+		vehicle.balloon_alert(occupant, text)
 
 /// Counts the resin webs behind this one
 /obj/alien/resin/sticky/web/proc/update_support()
@@ -147,13 +171,21 @@
 	if(crosser.throwing && isitem(crosser))
 		if(catch_chance && !issamexenohive(crosser) && prob(catch_chance))
 			crosser.set_throwing(FALSE)
+			playsound(src, SFX_ALIEN_RESIN_MOVE, 25, TRUE, MEDIUM_SOUND_RANGE)
+			balloon_alert_to_viewers("caught!")
 			visible_message(span_warning("\The [crosser] gets caught in [src]!"), null, null, 5)
 		return
 	. = ..()
+	if(is_support() && isxeno(crosser) && issamexenohive(crosser) && !crosser.throwing && !crosser.buckled)
+		var/mob/living/carbon/xenomorph/runner = crosser
+		if(!(runner.status_flags & INCORPOREAL) && !CHECK_MULTIPLE_BITFIELDS(runner.allow_pass_flags, HOVERING))
+			runner.next_move_slowdown -= xeno_speed_bonus
 	if(!can_affect(crosser))
 		return
+	playsound(src, SFX_ALIEN_RESIN_MOVE, 10, TRUE, SHORT_SOUND_RANGE)
 	if(isliving(crosser))
-		snare(crosser)
+		if(!crosser.pulledby) // Whoever is holding them keeps them clear of the strands.
+			snare(crosser)
 	else
 		snare_vehicle(crosser)
 
@@ -168,7 +200,8 @@
 	TIMER_COOLDOWN_START(victim, COOLDOWN_WEB_HOLD, hold_time + WEB_HOLD_COOLDOWN)
 	victim.Immobilize(hold_time * support)
 	playsound(src, SFX_ALIEN_RESIN_MOVE, 25, TRUE, MEDIUM_SOUND_RANGE)
-	to_chat(victim, span_danger("[src] grabs hold of you!"))
+	to_chat(victim, span_danger("You get stuck in [src]!"))
+	jolt(victim, "stuck!", TRUE)
 
 /obj/alien/resin/sticky/web/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
 	if(proj.firer && issamexenohive(proj.firer) && src != proj.original_target)
@@ -182,7 +215,118 @@
 	proj.projectile_speed *= bullet_drag
 	proj.damage *= bullet_drag
 
-/// Heals its hive a little while they are on it, even if they were just hurt.
+/// Wraps strands around a machine or exoskeleton that moved onto this web
+/obj/alien/resin/sticky/web/proc/tangle(atom/movable/victim, strands)
+	var/datum/component/web_tangle/net = victim.LoadComponent(/datum/component/web_tangle)
+	net.add_strands(src, strands)
+
+/**
+ * Strands wound around a machine or exoskeleton
+ *
+ * The webs don't grab anything: each step onto one winds more strands around whoever takes it, however
+ * soon after the last, and standing still winds none. With enough of them it's stuck, and has to keep
+ * pulling to tear free, which also gets rid of them all. Steps on clear ground shake them off again.
+ */
+/datum/component/web_tangle
+	/// How many there are. It's stuck at WEB_TANGLE_FULL.
+	var/strands = 0
+	/// The web it's stuck in
+	var/obj/alien/resin/sticky/web/snag
+	/// Chance to tear free with each pull, a second apart. The last pull always works.
+	var/escape_chance = 35
+	var/max_pulls = 4
+	/// Pulls made so far
+	var/pulls = 0
+	COOLDOWN_DECLARE(pull_cooldown)
+
+/datum/component/web_tangle/Initialize()
+	if(!isvehicle(parent) && !isliving(parent))
+		return COMPONENT_INCOMPATIBLE
+
+/datum/component/web_tangle/RegisterWithParent()
+	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
+
+/datum/component/web_tangle/UnregisterFromParent()
+	release()
+	UnregisterSignal(parent, COMSIG_MOVABLE_MOVED)
+
+/datum/component/web_tangle/proc/add_strands(obj/alien/resin/sticky/web/web, amount)
+	if(snag)
+		return
+	strands += amount
+	if(strands >= WEB_TANGLE_FULL)
+		get_stuck(web)
+	else
+		web.jolt(parent, strands >= WEB_TANGLE_FULL * 0.5 ? "tangling up!" : null)
+
+/datum/component/web_tangle/proc/get_stuck(obj/alien/resin/sticky/web/web)
+	snag = web
+	pulls = 0
+	COOLDOWN_START(src, pull_cooldown, 1 SECONDS)
+	RegisterSignal(snag, COMSIG_QDELETING, PROC_REF(release))
+	if(isvehicle(parent))
+		RegisterSignal(parent, COMSIG_VEHICLE_MOVE, PROC_REF(on_pull))
+	else
+		ADD_TRAIT(parent, TRAIT_IMMOBILE, REF(src))
+		RegisterSignal(parent, COMSIG_LIVING_DO_MOVE_RESIST, PROC_REF(on_pull))
+		addtimer(CALLBACK(src, PROC_REF(tear_free)), max_pulls SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE) // People slip out by themselves too.
+	playsound(snag, SFX_ALIEN_RESIN_MOVE, 40, TRUE, MEDIUM_SOUND_RANGE)
+	snag.jolt(parent, "stuck!", TRUE)
+	to_chat(get_people(), span_danger("The strands wound around [isvehicle(parent) ? parent : "your exoskeleton"] pull tight, and you're stuck! Keep moving to tear free."))
+
+/// Whoever should hear about it
+/datum/component/web_tangle/proc/get_people()
+	if(!isvehicle(parent))
+		return parent
+	var/obj/vehicle/vehicle = parent
+	return vehicle.occupants
+
+/// It tries to move: each try, a second apart, may tear it free for the next step
+/datum/component/web_tangle/proc/on_pull(datum/source)
+	SIGNAL_HANDLER
+	if(isvehicle(parent))
+		. = COMPONENT_DRIVER_BLOCK_MOVE
+	if(!COOLDOWN_FINISHED(src, pull_cooldown))
+		return
+	COOLDOWN_START(src, pull_cooldown, 1 SECONDS)
+	pulls++
+	playsound(snag, SFX_ALIEN_RESIN_MOVE, 30, TRUE, MEDIUM_SOUND_RANGE)
+	snag.jolt(parent)
+	if(pulls >= max_pulls || prob(escape_chance / snag.support))
+		tear_free()
+
+/datum/component/web_tangle/proc/tear_free()
+	if(!snag)
+		return
+	var/atom/movable/victim = parent
+	playsound(victim, SFX_ALIEN_RESIN_BREAK, 30, TRUE, MEDIUM_SOUND_RANGE)
+	victim.balloon_alert_to_viewers("tears free!")
+	release()
+
+/// Lets go and drops every strand
+/datum/component/web_tangle/proc/release()
+	SIGNAL_HANDLER
+	if(!snag)
+		return
+	UnregisterSignal(snag, COMSIG_QDELETING)
+	UnregisterSignal(parent, list(COMSIG_VEHICLE_MOVE, COMSIG_LIVING_DO_MOVE_RESIST))
+	REMOVE_TRAIT(parent, TRAIT_IMMOBILE, REF(src))
+	snag = null
+	strands = 0
+
+/// Strands come off on clear ground. Being moved off the web that holds it frees it.
+/datum/component/web_tangle/proc/on_moved(datum/source)
+	SIGNAL_HANDLER
+	var/atom/movable/victim = parent
+	if(snag && victim.loc != snag.loc)
+		release()
+	if(snag || (locate(/obj/alien/resin/sticky/web) in victim.loc))
+		return
+	strands -= WEB_TANGLE_SHED
+	if(strands <= 0)
+		qdel(src)
+
+/// Heals its hive and mends their armor a little while they are on it, even if they were just hurt.
 /obj/alien/resin/sticky/web/healing
 	name = HEALING_WEB
 	desc = "Soft, glistening strands dotted with glowing pods. They stir when you look away."
@@ -194,6 +338,8 @@
 	light_color = "#59c18c"
 	/// Share of a xeno's maximum health healed each second
 	var/heal_per_second = 0.01
+	/// Sunder mended each second
+	var/sunder_per_second = 0.5
 
 /obj/alien/resin/sticky/web/healing/Initialize(mapload, _hivenumber)
 	. = ..()
@@ -206,8 +352,17 @@
 
 /obj/alien/resin/sticky/web/healing/on_loc_entered(datum/source, atom/movable/crosser)
 	. = ..()
-	if(isxeno(crosser))
-		START_PROCESSING(SSobj, src)
+	if(!isxeno(crosser))
+		return
+	START_PROCESSING(SSobj, src)
+	var/mob/living/carbon/xenomorph/patient = crosser
+	if(!issamexenohive(patient) || patient.stat == DEAD || (patient.health >= patient.maxHealth && !patient.sunder))
+		return
+	if(TIMER_COOLDOWN_RUNNING(patient, COOLDOWN_WEB_ALERT))
+		return
+	TIMER_COOLDOWN_START(patient, COOLDOWN_WEB_ALERT, 5 SECONDS)
+	patient.balloon_alert(patient, "mending...")
+	playsound(src, SFX_ALIEN_DROOL, 15, TRUE, SHORT_SOUND_RANGE)
 
 /obj/alien/resin/sticky/web/healing/process(seconds_per_tick)
 	var/occupied = FALSE
@@ -216,13 +371,17 @@
 		if(patient.stat == DEAD || patient.is_on_fire() || !issamexenohive(patient) || HAS_TRAIT(patient, TRAIT_NOHEALTHREGEN))
 			continue
 		var/amount = patient.maxHealth * heal_per_second * support * seconds_per_tick
+		if(patient.health >= patient.maxHealth && !patient.sunder)
+			continue
 		HEAL_XENO_DAMAGE(patient, amount, TRUE)
 		patient.updatehealth()
+		patient.adjust_sunder(-sunder_per_second * support * seconds_per_tick)
+		new /obj/effect/temp_visual/healing(loc)
 	if(!occupied)
 		return PROCESS_KILL
 
 /// Stops some bullets and slows the rest, smothers fire on it, and doesn't let a flamer's stream past.
-/// Its heavy cords are at their worst for mechs: they slow them, trip them and grab their legs.
+/// Its heavy cords are at their worst for mechs: they slow them, trip them, and wind up around their legs with every step.
 /obj/alien/resin/sticky/web/armored
 	name = ARMORED_WEB
 	desc = "Thick cords plated with bone, the gaps between them filled with overlapping scales."
@@ -239,20 +398,8 @@
 	var/mech_slowdown = 4
 	/// Chance to trip a modular mech on legs, before the mech's own stability
 	var/mech_trip_chance = 12
-	/// Chance to grab a mech
-	var/mech_grab_chance = 15
-	/// Chance for a held mech to tear free with each pull, a second apart. The last pull always works.
-	var/mech_escape_chance = 35
-	var/mech_max_pulls = 4
-	/// The mech it's holding on to
-	var/obj/vehicle/sealed/mecha/held_mech
-	/// Pulls the held mech has made
-	var/pulls = 0
-	COOLDOWN_DECLARE(pull_cooldown)
-
-/obj/alien/resin/sticky/web/armored/Destroy()
-	release_mech()
-	return ..()
+	/// Strands a mech picks up with each step onto it
+	var/mech_tangle = 25
 
 /obj/alien/resin/sticky/web/armored/get_slowdown(atom/movable/crosser)
 	return ismecha(crosser) ? mech_slowdown * support : ..()
@@ -273,58 +420,19 @@
 			break
 		if(walker.flipped)
 			return
-	if(!held_mech && !TIMER_COOLDOWN_RUNNING(vehicle, COOLDOWN_WEB_HOLD) && prob(mech_grab_chance * support))
-		grab_mech(vehicle)
+	tangle(vehicle, mech_tangle * support)
 
 /obj/alien/resin/sticky/web/armored/proc/trip_mech(obj/vehicle/sealed/mecha/modular/walker)
 	if(walker.try_topple(mech_trip_chance * support, "catches its feet in [src]", MECH_FLIP_FRONT))
 		TIMER_COOLDOWN_START(walker, COOLDOWN_WEB_TRIP, WEB_MACHINE_COOLDOWN)
 
-/// Holds a mech in place until it pulls itself free
-/obj/alien/resin/sticky/web/armored/proc/grab_mech(obj/vehicle/sealed/mecha/mech)
-	TIMER_COOLDOWN_START(mech, COOLDOWN_WEB_HOLD, WEB_MACHINE_COOLDOWN)
-	held_mech = mech
-	pulls = 0
-	COOLDOWN_START(src, pull_cooldown, 1 SECONDS)
-	RegisterSignal(mech, COMSIG_VEHICLE_MOVE, PROC_REF(on_mech_pull))
-	RegisterSignal(mech, COMSIG_MOVABLE_MOVED, PROC_REF(on_mech_moved))
-	RegisterSignal(mech, COMSIG_QDELETING, PROC_REF(release_mech))
-	playsound(src, SFX_ALIEN_RESIN_MOVE, 40, TRUE, MEDIUM_SOUND_RANGE)
-	to_chat(mech.occupants, span_danger("[src] wraps around [mech] and holds it! Keep moving to tear free."))
-
-/// The driver tries to move: each try, a second apart, may tear it free for the next step
-/obj/alien/resin/sticky/web/armored/proc/on_mech_pull(datum/source, mob/user, direction)
-	SIGNAL_HANDLER
-	. = COMPONENT_DRIVER_BLOCK_MOVE
-	if(!COOLDOWN_FINISHED(src, pull_cooldown))
-		return
-	COOLDOWN_START(src, pull_cooldown, 1 SECONDS)
-	pulls++
-	playsound(src, SFX_ALIEN_RESIN_MOVE, 30, TRUE, MEDIUM_SOUND_RANGE)
-	if(pulls < mech_max_pulls && !prob(mech_escape_chance / support))
-		return
-	to_chat(held_mech.occupants, span_notice("[held_mech] tears free of [src]."))
-	release_mech()
-
-/// Something else moved it off the web
-/obj/alien/resin/sticky/web/armored/proc/on_mech_moved(datum/source)
-	SIGNAL_HANDLER
-	if(held_mech.loc != loc)
-		release_mech()
-
-/obj/alien/resin/sticky/web/armored/proc/release_mech()
-	SIGNAL_HANDLER
-	if(!held_mech)
-		return
-	UnregisterSignal(held_mech, list(COMSIG_VEHICLE_MOVE, COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
-	held_mech = null
-
 /obj/alien/resin/sticky/web/armored/fire_act(burn_level)
 	. = ..()
 	for(var/obj/fire/flame in loc)
+		playsound(src, 'sound/effects/extinguish.ogg', 15, TRUE, SHORT_SOUND_RANGE)
 		flame.burn_ticks = min(flame.burn_ticks, 1) // It goes out by itself the next time it burns.
 
-/// Tears at anyone who walks in, and snags them for a moment.
+/// Tears at anyone each time they step in, and snags them for a moment now and then.
 /obj/alien/resin/sticky/web/thorny
 	name = THORNY_WEB
 	desc = "Dark strands bristling with hooked barbs. Something's blood is still on them."
@@ -334,18 +442,22 @@
 	slow_amt = 1.5
 	hold_time = 0.6 SECONDS
 	catch_chance = 40
-	/// Damage to whoever walks in
-	var/thorn_damage = 15
+	/// Damage with each step in
+	var/thorn_damage = 9
+	var/thorn_penetration = 15
+	/// What kind of damage, and which armor stops it
+	var/thorn_damage_type = BRUTE
+	var/thorn_armor = MELEE
+	/// What whoever steps in sees over themselves
+	var/thorn_alert = "thorns!"
 
 /obj/alien/resin/sticky/web/thorny/snare(mob/living/victim)
 	. = ..()
-	if(TIMER_COOLDOWN_RUNNING(victim, COOLDOWN_WEB_THORNS))
-		return
-	TIMER_COOLDOWN_START(victim, COOLDOWN_WEB_THORNS, 1 SECONDS)
 	var/zone = pick(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
-	victim.apply_damage(thorn_damage * support, BRUTE, zone, MELEE, TRUE, updating_health = TRUE)
-	prick(victim, zone)
+	victim.apply_damage(thorn_damage * support, thorn_damage_type, zone, thorn_armor, thorn_damage_type == BRUTE, updating_health = TRUE, penetration = thorn_penetration)
 	playsound(src, 'sound/effects/barbed_wire_movement.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
+	prick(victim, zone)
+	jolt(victim, thorn_alert)
 
 /// What's on the thorns, for the kinds that have something
 /obj/alien/resin/sticky/web/thorny/proc/prick(mob/living/victim, zone)
@@ -355,9 +467,6 @@
 /obj/alien/resin/sticky/web/thorny/snare_vehicle(obj/vehicle/vehicle)
 	if(istype(vehicle, /obj/vehicle/sealed/mecha/combat/greyscale) || vehicle.soft_armor.getRating(MELEE) > 50)
 		return
-	if(TIMER_COOLDOWN_RUNNING(vehicle, COOLDOWN_WEB_THORNS))
-		return
-	TIMER_COOLDOWN_START(vehicle, COOLDOWN_WEB_THORNS, 1 SECONDS)
 	if(istype(vehicle, /obj/vehicle/sealed/mecha/modular)) // The thorns are on the ground, so they get the legs.
 		var/obj/vehicle/sealed/mecha/modular/walker = vehicle
 		var/list/legs = walker.get_leg_parts()
@@ -365,74 +474,45 @@
 			return
 		var/obj/item/mech_part/legs/leg = pick(legs)
 		walker.pending_hit_zone = leg == walker.left_leg ? BODY_ZONE_L_LEG : BODY_ZONE_R_LEG
-	vehicle.take_damage(thorn_damage * support, BRUTE, MELEE)
+	vehicle.take_damage(thorn_damage * support, thorn_damage_type, thorn_damage_type == BURN ? ACID : MELEE, armour_penetration = thorn_penetration)
 	playsound(src, 'sound/effects/barbed_wire_movement.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
+	jolt(vehicle, thorn_alert)
 
-/// Small scratches, but the venom keeps working afterwards. Biological protection weakens it, and anti-toxins treat it.
-/obj/alien/resin/sticky/web/thorny/poison
-	name = POISON_WEB
-	desc = "Dark strands bristling with hooked barbs, each with a bead of yellow-green venom at its tip."
-	icon_state = "web_thorny_poison1-0"
-	base_icon_state = "web_thorny_poison"
-	thorn_damage = 5
-	/// Toxin damage the venom does every 2 seconds
-	var/venom_damage = 2.5
+/// Burns with each step in. Biological protection is what stops it.
+/obj/alien/resin/sticky/web/thorny/acid
+	name = ACID_WEB
+	desc = "Dark strands bristling with hooked barbs, each with a bead of yellow-green acid at its tip."
+	icon_state = "web_thorny_acid1-0"
+	base_icon_state = "web_thorny_acid"
+	thorn_damage = 8
+	thorn_penetration = 0
+	thorn_damage_type = BURN
+	thorn_armor = BIO
+	thorn_alert = "acid!"
 
-/obj/alien/resin/sticky/web/thorny/poison/prick(mob/living/victim, zone)
-	if(!ishuman(victim) || isrobot(victim) || issynth(victim))
-		return
-	var/damage = venom_damage * support * (100 - victim.get_soft_armor(BIO, zone)) / 100
-	if(damage > 0)
-		victim.apply_status_effect(/datum/status_effect/web_venom, damage)
-
-/// Toxin damage over time. More pricks make it last longer, not hurt more at once.
-/datum/status_effect/web_venom
-	id = "web_venom"
-	duration = 10 SECONDS
-	tick_interval = 2 SECONDS
-	status_type = STATUS_EFFECT_REFRESH
-	alert_type = null
-	/// Damage each tick
-	var/damage = 0
-	/// The longest that pricks can stretch it to
-	var/max_duration = 30 SECONDS
-
-/datum/status_effect/web_venom/on_creation(mob/living/new_owner, new_damage)
-	damage = new_damage
-	return ..()
-
-/datum/status_effect/web_venom/on_apply()
-	if(owner.stat == DEAD)
-		return FALSE
-	to_chat(owner, span_warning("Your leg burns where the thorns pricked it. They were venomous!"))
-	return TRUE
-
-/datum/status_effect/web_venom/refresh()
-	duration = min(duration + initial(duration), world.time + max_duration)
-
-/datum/status_effect/web_venom/tick(delta_time)
-	if(owner.stat == DEAD)
-		qdel(src)
-		return
-	owner.adjustToxLoss(damage)
+/obj/alien/resin/sticky/web/thorny/acid/prick(mob/living/victim, zone)
+	playsound(src, SFX_ACID_HIT, 20, TRUE, MEDIUM_SOUND_RANGE)
+	new /obj/effect/temp_visual/acid_splatter(loc)
 
 /**
  * Small scratches that make you drowsy: slower, blurry-eyed and short of breath for a few seconds.
  *
- * It wears people down but never wins the fight by itself. Neither the drowsiness nor the stamina loss
- * adds up past a low cap, and only several pricks in a short time make someone doze off, briefly, after
- * which they're safe from that for a good while.
+ * It wears people down with every step but never wins the fight by itself. Neither the drowsiness nor the
+ * stamina loss adds up past a low cap, and only several pricks in a short time make someone doze off,
+ * briefly, after which they're safe from that part for a good while.
  */
 /obj/alien/resin/sticky/web/thorny/sleepy
 	name = SLEEPY_WEB
 	desc = "Dark strands bristling with hooked barbs, tufted with soft white down. It smells sweet, and it gets everywhere."
 	icon_state = "web_thorny_sleepy1-0"
 	base_icon_state = "web_thorny_sleepy"
-	thorn_damage = 5
-	/// How drowsy a prick makes someone. Pricks don't add up. Each point slows them and wears off in 2 seconds.
-	var/drowsiness = 3
+	thorn_damage = 3
+	thorn_alert = "drowsy..."
+	/// How drowsy each prick makes someone, and the most they can bring them to. Each point slows them and wears off in 2 seconds.
+	var/drowsiness = 1
+	var/drowsiness_cap = 3
 	/// Stamina lost with each prick, and the most stamina loss these thorns can bring someone to
-	var/stamina_loss = 15
+	var/stamina_loss = 10
 	var/stamina_loss_cap = 60
 
 /obj/alien/resin/sticky/web/thorny/sleepy/prick(mob/living/victim, zone)
@@ -440,7 +520,7 @@
 		return
 	if(!prob(100 - victim.get_soft_armor(BIO, zone)))
 		return
-	victim.drowzy(drowsiness)
+	victim.drowzy(min(victim.amount_drowziness() + drowsiness, drowsiness_cap))
 	victim.adjustStaminaLoss(clamp(stamina_loss * support, 0, max(stamina_loss_cap - victim.getStaminaLoss(), 0)))
 	if(ishuman(victim) && !TIMER_COOLDOWN_RUNNING(victim, COOLDOWN_WEB_DOZE) && !victim.IsSleeping())
 		victim.apply_status_effect(/datum/status_effect/web_drowse)
@@ -454,7 +534,7 @@
 	/// Pricks so far
 	var/pricks = 1
 	/// Pricks it takes, each within the duration of the one before
-	var/pricks_to_doze = 4
+	var/pricks_to_doze = 6
 	var/doze_time = 2 SECONDS
 	/// How long the owner is safe from dozing off again
 	var/immunity_time = 45 SECONDS
@@ -469,9 +549,11 @@
 	if(pricks < pricks_to_doze)
 		if(pricks == pricks_to_doze - 1)
 			to_chat(owner, span_userdanger("You can barely keep your eyes open! Get away from those thorns!"))
+			owner.balloon_alert(owner, "nodding off!")
 		return
 	TIMER_COOLDOWN_START(owner, COOLDOWN_WEB_DOZE, immunity_time)
 	to_chat(owner, span_userdanger("You doze off for a moment..."))
+	owner.balloon_alert_to_viewers("dozes off!")
 	owner.Sleeping(doze_time)
 	qdel(src)
 
@@ -481,7 +563,8 @@
 	desc = "Dark strands bristling with bright blue barbs. Sparks crawl from tip to tip."
 	icon_state = "web_thorny_emp1-0"
 	base_icon_state = "web_thorny_emp"
-	thorn_damage = 5
+	thorn_damage = 3
+	thorn_alert = "zapped!"
 	/// How long a robot's body is safe from burning again. Its gear gets no such break.
 	var/robot_burn_cooldown = 10 SECONDS
 
@@ -489,14 +572,13 @@
 /// Armor that stops the thorns doesn't stop the pulse.
 /obj/alien/resin/sticky/web/thorny/emp/on_loc_entered(datum/source, atom/movable/crosser)
 	. = ..()
-	if(!QDELETED(crosser) && can_affect(crosser))
-		pulse(crosser)
+	if(QDELETED(crosser) || !can_affect(crosser) || (isliving(crosser) && crosser.pulledby))
+		return
+	pulse(crosser)
 
 /obj/alien/resin/sticky/web/thorny/emp/proc/pulse(atom/movable/target)
-	if(TIMER_COOLDOWN_RUNNING(target, COOLDOWN_WEB_EMP)) // Something large drove into several webs with one step.
-		return
-	TIMER_COOLDOWN_START(target, COOLDOWN_WEB_EMP, 1)
 	playsound(src, SFX_SPARKS, 35, TRUE, MEDIUM_SOUND_RANGE)
+	jolt(target, thorn_alert) // Good armor stops the thorns, and what they'd have shown.
 	if(!isrobot(target))
 		target.emp_act(EMP_LIGHT)
 		return
@@ -509,7 +591,7 @@
 		gear.emp_act(EMP_WEAK)
 
 /// Holds on to whoever walks in, and may drag them back when they try to leave. Hard to burn.
-/// Worst for exoskeletons, whose weight does the rest: they are slowed more, held longer, and may trip.
+/// Worst for exoskeletons, which are slowed more, may trip, and wind its strands up in their joints with every step.
 /obj/alien/resin/sticky/web/sticky
 	name = STICKY_WEB
 	desc = "Glossy strands that twist in on themselves. Glue hangs off them in strings."
@@ -527,8 +609,8 @@
 	var/exoskeleton_slowdown = 7
 	/// How much it slows vehicles: they're too heavy for it to do more
 	var/vehicle_slowdown = 2
-	/// How long it holds someone in an exoskeleton
-	var/exoskeleton_hold_time = 2.5 SECONDS
+	/// Strands an exoskeleton picks up with each step onto it
+	var/exoskeleton_tangle = 35
 	/// Chance to trip someone in an exoskeleton, before its weight
 	var/exoskeleton_trip_chance = 15
 
@@ -559,9 +641,7 @@
 		TIMER_COOLDOWN_START(victim, COOLDOWN_WEB_TRIP, WEB_MACHINE_COOLDOWN)
 		INVOKE_ASYNC(frame, TYPE_PROC_REF(/datum/power_frame, fall_over), "web", src)
 		return
-	hold_time = exoskeleton_hold_time
-	. = ..()
-	hold_time = initial(hold_time)
+	tangle(victim, exoskeleton_tangle * support)
 
 /// Drags back someone leaving. Shares the hold's cooldown, so nobody is stuck for good.
 /obj/alien/resin/sticky/web/sticky/on_try_exit(datum/source, atom/movable/leaving, direction, list/knownblockers)
@@ -574,10 +654,94 @@
 	TIMER_COOLDOWN_START(victim, "[COOLDOWN_WEB_HOLD]_pull", WEB_HOLD_COOLDOWN)
 	if(!prob(pull_chance * support))
 		return
-	victim.balloon_alert(victim, "pulled back!")
+	jolt(victim, "pulled back!", TRUE)
 	playsound(src, SFX_ALIEN_RESIN_MOVE, 25, TRUE, MEDIUM_SOUND_RANGE)
 	knownblockers += src
 	return COMPONENT_ATOM_BLOCK_EXIT
+
+/**
+ * Wrapped in webbing by a Web Spit
+ *
+ * Much slower at first. It wears off bit by bit with every step, and resisting tears off a lot at once.
+ */
+/datum/status_effect/web_coating
+	id = "web_coating"
+	duration = 30 SECONDS
+	status_type = STATUS_EFFECT_REFRESH
+	alert_type = /atom/movable/screen/alert/status_effect/web_coating
+	/// How much is left, out of 100
+	var/coating = 100
+	/// Slowdown when freshly coated, and just before it comes off
+	var/max_slowdown = 3.5
+	var/min_slowdown = 1
+	/// How much each step and each resist takes off
+	var/step_wear = 7
+	var/resist_wear = 30
+	/// The webbing drawn over the owner
+	var/mutable_appearance/wrap
+
+/datum/status_effect/web_coating/on_apply()
+	if(owner.stat == DEAD)
+		return FALSE
+	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(on_step))
+	RegisterSignal(owner, COMSIG_LIVING_DO_RESIST, PROC_REF(on_resist))
+	update_coating()
+	return TRUE
+
+/datum/status_effect/web_coating/on_remove()
+	UnregisterSignal(owner, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_DO_RESIST))
+	owner.remove_movespeed_modifier(id)
+	owner.cut_overlay(wrap)
+	owner.balloon_alert(owner, "webbing's off!")
+	playsound(owner, SFX_ALIEN_RESIN_BREAK, 20, TRUE, MEDIUM_SOUND_RANGE)
+
+/datum/status_effect/web_coating/refresh()
+	. = ..()
+	coating = 100
+	update_coating()
+
+/// Slows and draws the owner by how much is left
+/datum/status_effect/web_coating/proc/update_coating()
+	owner.add_movespeed_modifier(id, TRUE, 0, NONE, TRUE, LERP(min_slowdown, max_slowdown, coating / 100))
+	var/state = coating > 50 ? "web_coat" : "web_coat_light"
+	if(wrap?.icon_state == state)
+		return
+	owner.cut_overlay(wrap)
+	wrap = mutable_appearance('ntf_modular/icons/Xeno/xeno_webs.dmi', state)
+	owner.add_overlay(wrap)
+
+/datum/status_effect/web_coating/proc/wear(amount)
+	coating -= amount
+	if(coating <= 0)
+		qdel(src)
+		return
+	update_coating()
+
+/datum/status_effect/web_coating/proc/on_step(datum/source)
+	SIGNAL_HANDLER
+	owner.do_jitter_animation(150, 1, 2)
+	if(prob(40))
+		playsound(owner, SFX_ALIEN_RESIN_MOVE, 15, TRUE, SHORT_SOUND_RANGE)
+	wear(step_wear)
+
+/datum/status_effect/web_coating/proc/on_resist(datum/source)
+	SIGNAL_HANDLER
+	owner.do_jitter_animation(300, 1, 4)
+	owner.balloon_alert_to_viewers("tears at webbing")
+	playsound(owner, SFX_ALIEN_RESIN_MOVE, 30, TRUE, MEDIUM_SOUND_RANGE)
+	wear(resist_wear)
+
+/atom/movable/screen/alert/status_effect/web_coating
+	name = "Webbed"
+	desc = "You're wrapped in webbing and can barely move. It wears off as you walk. Click here or resist to tear it off faster."
+	icon = 'ntf_modular/icons/Xeno/xeno_webs.dmi'
+	icon_state = "web_coat_alert"
+
+/atom/movable/screen/alert/status_effect/web_coating/Click()
+	. = ..()
+	var/mob/living/webbed = usr
+	if(istype(webbed) && webbed == owner)
+		webbed.resist()
 
 /// Whether a web shields `target` from a wide stream coming from `source`. The web's own tile still burns.
 /proc/fire_web_between(turf/source, turf/target)
@@ -592,11 +756,12 @@
 
 #undef WEB_HOLD_COOLDOWN
 #undef COOLDOWN_WEB_HOLD
-#undef COOLDOWN_WEB_THORNS
+#undef COOLDOWN_WEB_ALERT
 #undef COOLDOWN_WEB_TRIP
 #undef COOLDOWN_WEB_DOZE
-#undef COOLDOWN_WEB_EMP
 #undef COOLDOWN_WEB_EMP_BURN
+#undef WEB_TANGLE_FULL
+#undef WEB_TANGLE_SHED
 #undef WEB_MACHINE_COOLDOWN
 #undef WEB_SUPPORT_REACH
 #undef WEB_SUPPORT_MAX

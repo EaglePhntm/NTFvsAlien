@@ -18,14 +18,6 @@
 	max_range = 15
 	///For how long the victim will be blinded
 	var/hit_eye_blind = 1
-	///How long the victim will be snared for
-	var/hit_immobilize = 5 SECONDS // To give some reason to ensnare over paralyzing
-	///How long the victim will be KO'd
-	var/hit_paralyze = 2 SECONDS
-	///List for bodyparts that upon being hit cause the target to become weakened
-	var/list/paralyze_list = list(BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_PRECISE_L_HAND, BODY_ZONE_PRECISE_R_HAND)
-	///List for bodyparts that upon being hit cause the target to become ensnared
-	var/list/snare_list = list(BODY_ZONE_R_LEG, BODY_ZONE_PRECISE_GROIN, BODY_ZONE_L_LEG, BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_PRECISE_R_FOOT)
 
 /datum/ammo/xeno/web/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
 	. = ..()
@@ -33,15 +25,13 @@
 		return
 	playsound(get_turf(target_mob), sound(get_sfx("snap")), 30, falloff = 5)
 	var/mob/living/carbon/human/human_victim = target_mob
+	human_victim.do_jitter_animation(300, 1, 6)
+	human_victim.apply_status_effect(/datum/status_effect/web_coating)
 	if(proj.def_zone == BODY_ZONE_HEAD)
 		human_victim.blind_eyes(hit_eye_blind)
-		human_victim.balloon_alert(human_victim, "The web blinds you!")
-	else if(proj.def_zone in paralyze_list)
-		human_victim.apply_effect(hit_paralyze, EFFECT_PARALYZE)
-		human_victim.balloon_alert(human_victim, "The web knocks you down!")
-	else if(proj.def_zone in snare_list)
-		human_victim.Immobilize(hit_immobilize, TRUE)
-		human_victim.balloon_alert(human_victim, "The web snares you!")
+		human_victim.balloon_alert_to_viewers("webbed!", "webbed and blinded!")
+		return
+	human_victim.balloon_alert_to_viewers("webbed!")
 
 /datum/ammo/xeno/leash_ball
 	icon_state = "widow_snareball"

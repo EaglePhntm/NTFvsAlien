@@ -36,7 +36,7 @@
 #define HEALING_WEB "healing web"
 #define ARMORED_WEB "armored web"
 #define THORNY_WEB "thorny web"
-#define POISON_WEB "poison thorn web"
+#define ACID_WEB "acid thorn web"
 #define SLEEPY_WEB "sleepy thorn web"
 #define EMP_WEB "EMP thorn web"
 #define STICKY_WEB "sticky web"

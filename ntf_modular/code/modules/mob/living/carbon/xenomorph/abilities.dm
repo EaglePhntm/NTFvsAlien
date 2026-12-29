@@ -1000,7 +1000,7 @@ GLOBAL_LIST_INIT(xeno_resin_keys, list(
 		/obj/alien/resin/sticky/web/healing = HEALING_WEB,
 		/obj/alien/resin/sticky/web/armored = ARMORED_WEB,
 		/obj/alien/resin/sticky/web/thorny = THORNY_WEB,
-		/obj/alien/resin/sticky/web/thorny/poison = POISON_WEB,
+		/obj/alien/resin/sticky/web/thorny/acid = ACID_WEB,
 		/obj/alien/resin/sticky/web/thorny/sleepy = SLEEPY_WEB,
 		/obj/alien/resin/sticky/web/thorny/emp = EMP_WEB,
 		/obj/alien/resin/sticky/web/sticky = STICKY_WEB,

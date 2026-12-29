@@ -228,7 +228,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		/obj/alien/resin/sticky/web/healing = 75,
 		/obj/alien/resin/sticky/web/armored = 120,
 		/obj/alien/resin/sticky/web/thorny = 60,
-		/obj/alien/resin/sticky/web/thorny/poison = 70,
+		/obj/alien/resin/sticky/web/thorny/acid = 70,
 		/obj/alien/resin/sticky/web/thorny/sleepy = 80,
 		/obj/alien/resin/sticky/web/thorny/emp = 90,
 		/obj/alien/resin/sticky/web/sticky = 60,
