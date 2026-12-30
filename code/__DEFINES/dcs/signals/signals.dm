@@ -912,6 +912,8 @@
 	#define COMPONENT_KEEP_THROWING (1<<0)
 #define COMSIG_XENO_PROJECTILE_HIT "xeno_projectile_hit"			///from [/mob/living/carbon/xenomorph/projectile_hit] called when a projectile hits a xeno but before confirmation of a hit (can miss due to inaccuracy/evasion)
 	#define COMPONENT_PROJECTILE_DODGE (1<<0)
+#define COMSIG_XENO_PROJECTILE_IMPACT "xeno_projectile_impact"		///from [/mob/living/carbon/xenomorph/do_projectile_hit] called when a projectile is confirmed to have hit a xeno, before any of its effects: (atom/movable/projectile/proj)
+	#define COMPONENT_PROJECTILE_DEFLECTED (1<<0)
 
 #define COMSIG_XENOMORPH_WRAITH_RECALL "xenomorph_wraith_recall"
 	#define COMPONENT_BANISH_TARGETS_EXIST (1<<0)
