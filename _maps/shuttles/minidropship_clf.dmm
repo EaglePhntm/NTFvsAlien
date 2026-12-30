@@ -22,7 +22,6 @@
 /obj/machinery/holopad,
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
-/obj/item/ammo_magazine/heavy_minigun,
 /obj/docking_port/mobile/marine_dropship/minidropship/clf,
 /turf/open/floor/mainship/mono,
 /area/shuttle/minidropship)
@@ -154,7 +153,6 @@
 /turf/open/floor/mainship/mono,
 /area/shuttle/minidropship)
 "J" = (
-/obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
 /turf/open/floor/plating/plating_catwalk,

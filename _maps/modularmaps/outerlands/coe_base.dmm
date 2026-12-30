@@ -66,12 +66,6 @@
 	dir = 1
 	},
 /area/antag_ship/cult_base/real/dorms)
-"aZ" = (
-/obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass{
-	dir = 2
-	},
-/turf/open/floor/mainship/mono,
-/area/antag_ship/cult_base/facade/parklot)
 "bc" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 1
@@ -395,11 +389,6 @@
 	dir = 1
 	},
 /area/antag_ship/cult_base/real/armory)
-"dQ" = (
-/turf/closed/shuttle/ert/engines/right{
-	dir = 8
-	},
-/area/antag_ship/cult_base/facade/parklot)
 "dR" = (
 /turf/open/floor/redfour{
 	dir = 1
@@ -552,10 +541,6 @@
 	dir = 4
 	},
 /area/antag_ship/cult_base/real/dorms)
-"eH" = (
-/obj/structure/window/framed/mainship/hull,
-/turf/open/floor/mainship/mono,
-/area/antag_ship/cult_base/facade/parklot)
 "eO" = (
 /turf/open/floor/kutjevo/colors/orange/edge{
 	dir = 10
@@ -564,16 +549,6 @@
 "eP" = (
 /obj/docking_port/stationary/marine_dropship/minidropship/cult,
 /turf/open/urban/street/sidewalkfull,
-/area/antag_ship/cult_base/facade/parklot)
-"eQ" = (
-/obj/structure/bed/chair/dropship/pilot{
-	dir = 8;
-	pixel_x = -11
-	},
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/mainship/mono,
 /area/antag_ship/cult_base/facade/parklot)
 "eT" = (
 /obj/machinery/light,
@@ -622,10 +597,6 @@
 	},
 /turf/open/floor/wood,
 /area/antag_ship/cult_base/facade/fakechapel)
-"fG" = (
-/obj/machinery/cic_maptable/cult,
-/turf/open/floor/mainship/mono,
-/area/antag_ship/cult_base/facade/parklot)
 "fQ" = (
 /turf/open/floor/whitecyanfive{
 	dir = 1
@@ -649,14 +620,6 @@
 	},
 /turf/open/floor/kutjevo/colors/red/edge,
 /area/antag_ship/cult_base/real/armory)
-"gi" = (
-/obj/docking_port/stationary/ert/target{
-	id = "coe_ert_landing";
-	name = "CoE ERT LZ";
-	dir = 4
-	},
-/turf/open/floor/plating/mainship,
-/area/antag_ship/cult_base/facade/parklot)
 "gq" = (
 /obj/structure/largecrate/supply/generator,
 /turf/open/floor/kutjevo/colors/orange/edge,
@@ -769,10 +732,7 @@
 /turf/open/floor/spiralplate,
 /area/antag_ship/cult_base/facade/fakechapel)
 "hg" = (
-/obj/item/weapon/gun/sentry/big_sentry/premade/radial{
-	faction = "Cult of Evolution"
-	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/mainship,
 /area/template_noop)
 "hh" = (
 /obj/effect/urban/decal/road/lines4,
@@ -1141,10 +1101,10 @@
 /turf/open/urban/street/asphalt,
 /area/antag_ship/cult_base/facade/parklot)
 "lp" = (
-/turf/closed/shuttle/ert/engines/left{
-	dir = 8
-	},
-/area/antag_ship/cult_base/facade/parklot)
+/obj/effect/urban/decal/road/lines4,
+/obj/effect/urban/decal/road/lines3,
+/turf/closed/mineral/smooth,
+/area/template_noop)
 "lw" = (
 /obj/effect/turf_decal/siding/white,
 /obj/machinery/light,
@@ -1293,9 +1253,6 @@
 	},
 /turf/open/floor/tile/white/hall/full,
 /area/antag_ship/cult_base/facade/kitchen)
-"nh" = (
-/turf/closed/wall/mainship/outer/reinforced,
-/area/antag_ship/cult_base/facade/parklot)
 "nm" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/white{
@@ -1873,11 +1830,6 @@
 /obj/effect/mapping_helpers/airlock/free_access,
 /turf/open/floor/wood,
 /area/antag_ship/cult_base/facade/breakroom)
-"sU" = (
-/obj/effect/urban/decal/road/lines4,
-/obj/effect/urban/decal/road/lines3,
-/turf/open/floor/grass,
-/area/antag_ship/cult_base/facade/parklot)
 "sV" = (
 /obj/effect/map_spawner/standing_pole,
 /turf/open/floor/kutjevo/colors/purple,
@@ -3199,8 +3151,8 @@
 	},
 /area/antag_ship/cult_base/real/requisition)
 "GV" = (
-/obj/machinery/computer,
-/turf/open/floor/mainship/mono,
+/obj/vehicle/sealed/armored/multitile/mrap/logi,
+/turf/open/urban/street/asphalt,
 /area/antag_ship/cult_base/facade/parklot)
 "Hi" = (
 /obj/effect/urban/decal/road/lines1,
@@ -3756,9 +3708,6 @@
 /obj/item/fuel_cell/full,
 /turf/open/floor/kutjevo/colors/yellow,
 /area/antag_ship/cult_base/real/engi)
-"Nq" = (
-/turf/open/floor/plating/mainship,
-/area/antag_ship/cult_base/facade/parklot)
 "Nt" = (
 /obj/structure/cable,
 /turf/open/floor/kutjevo/colors/purple/edge{
@@ -3939,9 +3888,6 @@
 "Pg" = (
 /turf/closed/wall/wood,
 /area/antag_ship/cult_base/facade/parklot)
-"Ph" = (
-/turf/open/floor/plating/ground/drought/cave,
-/area/antag_ship/cult_base/facade/parklot)
 "Pz" = (
 /obj/structure/cable,
 /turf/open/floor/orange_edge{
@@ -4041,9 +3987,9 @@
 /turf/open/floor/wood,
 /area/antag_ship/cult_base/facade/canteen)
 "QU" = (
-/obj/structure/window/framed/mainship/hull,
-/turf/open/floor/grass,
-/area/antag_ship/cult_base/facade/parklot)
+/obj/effect/urban/decal/road/lines4,
+/turf/closed/mineral/smooth,
+/area/template_noop)
 "QW" = (
 /obj/structure/cable,
 /obj/structure/extinguisher_cabinet{
@@ -4423,8 +4369,13 @@
 /turf/open/floor/wood,
 /area/antag_ship/cult_base/facade/canteen)
 "UH" = (
-/turf/open/floor/mainship/mono,
-/area/antag_ship/cult_base/facade/parklot)
+/obj/docking_port/stationary/ert/target{
+	id = "coe_ert_landing";
+	name = "CoE ERT LZ";
+	dir = 4
+	},
+/turf/open/floor/plating/mainship,
+/area/template_noop)
 "UN" = (
 /obj/machinery/exportpad,
 /turf/open/floor/prison/blackfloor,
@@ -4705,33 +4656,6 @@
 	dir = 1
 	},
 /area/antag_ship/cult_base/real/dorms)
-"XI" = (
-/obj/structure/drop_pod_launcher,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/obj/structure/droppod,
-/turf/open/floor/mainship/hexagon,
-/area/antag_ship/cult_base/facade/parklot)
 "XL" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/bed/chair/pew{
@@ -4803,10 +4727,6 @@
 	dir = 4
 	},
 /area/antag_ship/cult_base/real/reedroom)
-"Yx" = (
-/obj/effect/urban/decal/road/lines4,
-/turf/open/floor/grass,
-/area/antag_ship/cult_base/facade/parklot)
 "Yy" = (
 /obj/effect/urban/decal/road/road_edge/four,
 /obj/effect/turf_decal/medical_decals/triage/edge{
@@ -9168,11 +9088,11 @@ GM
 GM
 GM
 Kb
-Kb
-Kb
-Kb
-Kb
-Kb
+QU
+lp
+hg
+UH
+hg
 Kb
 Kb
 lI
@@ -9229,13 +9149,13 @@ oC
 oC
 oC
 ck
-Kb
-Kb
-Kb
-Kb
-Kb
-Kb
-Kb
+hg
+hg
+hg
+hg
+hg
+hg
+hg
 lI
 lI
 pf
@@ -9290,13 +9210,13 @@ BE
 BE
 BE
 TK
-GM
-Kb
-Kb
-Kb
-Kb
-Kb
-Kb
+hg
+hg
+hg
+hg
+hg
+hg
+hg
 lI
 lI
 pf
@@ -9351,13 +9271,13 @@ BE
 BE
 BE
 TK
-GM
-Kb
-Kb
-Kb
-Kb
-Kb
-Kb
+hg
+hg
+hg
+hg
+hg
+hg
+hg
 lI
 lI
 tK
@@ -9412,14 +9332,14 @@ BE
 BE
 BE
 TK
-GM
-GM
-Kb
-Kb
-Kb
-Kb
-Kb
-Ht
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 lI
 tK
 MJ
@@ -9473,14 +9393,14 @@ BE
 BE
 BE
 TK
-GM
-GM
-GM
-Kb
-Kb
-Kb
-Kb
-Ht
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 tK
 tK
 dL
@@ -9496,10 +9416,10 @@ RE
 AV
 NR
 tK
-nh
-eH
-eH
-nh
+tK
+tK
+tK
+tK
 tK
 pS
 pS
@@ -9534,14 +9454,14 @@ BE
 BE
 BE
 TK
-GM
-GM
-GM
-GM
-Kb
-Kb
-Kb
-Ht
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 tK
 tK
 tK
@@ -9557,21 +9477,21 @@ ef
 oR
 eY
 tK
-QU
-GV
-fG
-eH
 tK
 tK
 tK
 tK
-Yx
-sU
-Nq
-gi
-Nq
-UH
-UH
+tK
+tK
+tK
+tK
+lI
+lI
+lI
+lI
+lI
+lI
+lI
 lI
 lI
 lI
@@ -9595,14 +9515,14 @@ Al
 Al
 Al
 gz
-GM
-GM
-GM
-GM
-GM
-Kb
-Kb
-Ht
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 tK
 Pg
 Pg
@@ -9618,21 +9538,21 @@ eY
 Ff
 eY
 tK
-nh
-eQ
-UH
-nh
+tK
+tK
+tK
+tK
 tK
 tK
 tK
 OR
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
+lI
+lI
+lI
+lI
+lI
+lI
+lI
 lI
 lI
 lI
@@ -9655,15 +9575,15 @@ GM
 GM
 GM
 GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-Kb
-Ht
+Bq
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 tK
 Pg
 hO
@@ -9679,23 +9599,23 @@ oC
 ck
 tK
 tK
-QU
-XI
-UH
-eH
+tK
+tK
+tK
+tK
 tK
 tK
 tK
 OR
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
+lI
+lI
+lI
 xC
 xC
+xC
+xC
+xC
+lI
 lI
 lI
 lI
@@ -9716,15 +9636,15 @@ GM
 GM
 GM
 GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-Kb
-tK
+Bq
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 tK
 Pg
 VN
@@ -9740,22 +9660,22 @@ BE
 TK
 tK
 tK
-nh
-UH
-UH
-nh
+tK
+tK
+tK
+tK
 tK
 tK
 tK
 OR
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Ph
+lI
+lI
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 lI
@@ -9777,15 +9697,15 @@ GM
 GM
 GM
 GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-tK
+Bq
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 tK
 Pg
 In
@@ -9801,22 +9721,22 @@ BE
 TK
 tK
 tK
-lp
-UH
-aZ
-dQ
+tK
+tK
+tK
+tK
 tK
 tK
 tK
 OR
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Ph
+lI
+xC
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 lI
@@ -9838,15 +9758,15 @@ GM
 GM
 GM
 GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-tK
+Bq
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 tK
 YO
 Gb
@@ -9870,14 +9790,14 @@ oC
 oC
 oC
 ck
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Ph
+xC
+xC
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -9899,15 +9819,15 @@ gE
 cR
 GM
 GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-tK
+Bq
+hg
+hg
+hg
+hg
+hg
+hg
+hg
+TK
 tK
 Zb
 Al
@@ -9931,14 +9851,14 @@ Al
 Al
 Al
 gz
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Ph
+xC
+xC
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -9960,15 +9880,15 @@ HS
 TO
 GM
 GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-GM
-tK
+Dc
+hG
+hG
+hG
+hG
+hG
+hG
+hG
+gz
 tK
 Ib
 yr
@@ -9992,13 +9912,13 @@ Vb
 Vb
 Vb
 nT
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
+lI
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -10053,15 +9973,15 @@ Yn
 gA
 Yn
 fc
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Ph
-Ph
+lI
+xC
+xC
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -10114,15 +10034,15 @@ sH
 ev
 Vy
 WG
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Ph
-Ph
+lI
+xC
+xC
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -10175,14 +10095,14 @@ DV
 DV
 DV
 iJ
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Ph
+lI
+xC
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -10236,14 +10156,14 @@ zZ
 zZ
 zZ
 iJ
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Ph
+lI
+xC
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -10297,13 +10217,13 @@ zZ
 zZ
 zZ
 iJ
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
-Nq
+lI
+xC
+xC
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -10358,12 +10278,12 @@ zZ
 zZ
 zZ
 iJ
-Ph
-Ph
+lI
 xC
-Ph
-Ph
-Ph
+xC
+xC
+xC
+xC
 xC
 xC
 xC
@@ -10419,7 +10339,7 @@ zZ
 zZ
 zZ
 pp
-Ph
+lI
 xC
 xC
 xC
@@ -10444,7 +10364,7 @@ GM
 GM
 GM
 TV
-GM
+gE
 cR
 GM
 GM
@@ -10475,7 +10395,7 @@ Wz
 tw
 xh
 Wz
-zZ
+GV
 zZ
 zZ
 zZ
@@ -10504,9 +10424,9 @@ GM
 GM
 GM
 GM
-GM
-hg
-GM
+Bq
+HS
+TO
 GM
 GM
 GM
@@ -10566,7 +10486,7 @@ GM
 GM
 GM
 Dc
-GM
+hG
 FR
 GM
 GM

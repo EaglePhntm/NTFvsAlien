@@ -830,7 +830,7 @@
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
 "gs" = (
-/obj/docking_port/stationary/marine_dropship/minidropship/based,
+/obj/docking_port/stationary/marine_dropship/minidropship/clf,
 /turf/open/floor/mainship/mono,
 /area/template_noop)
 "gv" = (

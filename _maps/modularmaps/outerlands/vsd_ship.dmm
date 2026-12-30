@@ -993,10 +993,6 @@
 /obj/effect/turf_decal/syndicateemblem/middle/right,
 /turf/open/floor/prison/redfloor,
 /area/antag_ship/vsd/bridge)
-"Az" = (
-/obj/docking_port/stationary/marine_dropship/minidropship/kn,
-/turf/template_noop,
-/area/template_noop)
 "AC" = (
 /turf/closed/wall/r_wall/prison_unmeltable,
 /area/space)
@@ -1053,6 +1049,10 @@
 	dir = 8
 	},
 /area/antag_ship/vsd/hall)
+"Ca" = (
+/obj/docking_port/stationary/marine_dropship/minidropship/kn,
+/turf/template_noop,
+/area/template_noop)
 "Cf" = (
 /obj/structure/cable,
 /turf/open/floor/iron/dark/smooth_edge{
@@ -2157,7 +2157,7 @@ IB
 IB
 IB
 IB
-IB
+Ca
 IB
 IB
 IB
@@ -2202,7 +2202,7 @@ IB
 IB
 IB
 IB
-Az
+IB
 IB
 IB
 IB
@@ -2261,6 +2261,51 @@ IB
 IB
 IB
 IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+"}
+(6,1,1) = {"
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
 uk
 uk
 uk
@@ -2280,7 +2325,7 @@ IB
 IB
 IB
 "}
-(6,1,1) = {"
+(7,1,1) = {"
 IB
 IB
 IB
@@ -2325,7 +2370,7 @@ IB
 IB
 IB
 "}
-(7,1,1) = {"
+(8,1,1) = {"
 IB
 IB
 IB
@@ -2370,7 +2415,7 @@ AC
 AC
 IB
 "}
-(8,1,1) = {"
+(9,1,1) = {"
 IB
 IB
 IB
@@ -2415,7 +2460,7 @@ YH
 AC
 AC
 "}
-(9,1,1) = {"
+(10,1,1) = {"
 IB
 IB
 IB
@@ -2460,7 +2505,7 @@ Go
 YH
 Wd
 "}
-(10,1,1) = {"
+(11,1,1) = {"
 IB
 IB
 IB
@@ -2505,7 +2550,7 @@ Go
 Go
 Lv
 "}
-(11,1,1) = {"
+(12,1,1) = {"
 IB
 IB
 uk
@@ -2550,7 +2595,7 @@ AC
 AC
 AC
 "}
-(12,1,1) = {"
+(13,1,1) = {"
 IB
 uk
 Bh
@@ -2595,7 +2640,7 @@ IB
 IB
 IB
 "}
-(13,1,1) = {"
+(14,1,1) = {"
 IB
 ec
 iL
@@ -2640,7 +2685,7 @@ AC
 IB
 IB
 "}
-(14,1,1) = {"
+(15,1,1) = {"
 IB
 ec
 kS
@@ -2685,7 +2730,7 @@ YH
 AC
 Wd
 "}
-(15,1,1) = {"
+(16,1,1) = {"
 IB
 ec
 sA
@@ -2730,7 +2775,7 @@ YH
 YH
 Wd
 "}
-(16,1,1) = {"
+(17,1,1) = {"
 IB
 ec
 pv
@@ -2775,7 +2820,7 @@ Go
 AC
 Wd
 "}
-(17,1,1) = {"
+(18,1,1) = {"
 IB
 ec
 km
@@ -2820,7 +2865,7 @@ AC
 IB
 IB
 "}
-(18,1,1) = {"
+(19,1,1) = {"
 IB
 uk
 ND
@@ -2865,7 +2910,7 @@ IB
 IB
 IB
 "}
-(19,1,1) = {"
+(20,1,1) = {"
 IB
 IB
 uk
@@ -2910,7 +2955,7 @@ AC
 AC
 AC
 "}
-(20,1,1) = {"
+(21,1,1) = {"
 IB
 IB
 IB
@@ -2955,7 +3000,7 @@ YH
 YH
 Wd
 "}
-(21,1,1) = {"
+(22,1,1) = {"
 IB
 IB
 IB
@@ -3000,7 +3045,7 @@ YH
 Go
 Wd
 "}
-(22,1,1) = {"
+(23,1,1) = {"
 IB
 IB
 IB
@@ -3045,7 +3090,7 @@ Go
 AC
 AC
 "}
-(23,1,1) = {"
+(24,1,1) = {"
 IB
 IB
 IB
@@ -3090,7 +3135,7 @@ AC
 AC
 IB
 "}
-(24,1,1) = {"
+(25,1,1) = {"
 IB
 IB
 IB
@@ -3135,7 +3180,7 @@ IB
 IB
 IB
 "}
-(25,1,1) = {"
+(26,1,1) = {"
 IB
 IB
 IB

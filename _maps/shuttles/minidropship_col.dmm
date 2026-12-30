@@ -199,6 +199,9 @@
 /area/shuttle/minidropship)
 "Y" = (
 /obj/docking_port/mobile/marine_dropship/minidropship/colmil,
+/obj/effect/attach_point/crew_weapon/minidropship{
+	ship_tag = "minidropshipcolmil"
+	},
 /turf/open/shuttle/dropship/three,
 /area/shuttle/minidropship)
 "Z" = (
