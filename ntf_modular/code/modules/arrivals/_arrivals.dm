@@ -222,9 +222,18 @@ SUBSYSTEM_DEF(arrivals)
 	if(shuttle.mode != SHUTTLE_IDLE || !can_land_charter(shuttle, site) || !land_loaded_shuttle(shuttle, site))
 		addtimer(CALLBACK(src, PROC_REF(land_by_autopilot)), AUTOPILOT_RETRY)
 
-/// Open ground on the colony's level that the shuttle fits on, away from bases and landing zones.
+/// Where the autopilot brings this group down.
 /datum/arrival_group/proc/find_landing_site()
+	return find_open_landing_site(shuttle)
+
+/// Open ground on the colony's level that the shuttle fits on, away from bases and landing zones. Null if there's none.
+/proc/find_open_landing_site(obj/docking_port/mobile/shuttle)
 	var/list/ground = SScolony_jobs.ground_turfs
+	if(!length(ground)) // Only modes with colony jobs have this list.
+		ground = list()
+		for(var/turf/open/spot in Z_TURFS(SSmapping.levels_by_trait(ZTRAIT_GROUND)[1]))
+			ground += spot
+			CHECK_TICK
 	if(!length(ground))
 		return null
 	for(var/i in 1 to 1000)

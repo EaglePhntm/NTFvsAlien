@@ -568,6 +568,7 @@
 #include "code\modules\shuttle\colony_clearance.dm"
 #include "code\modules\shuttle\faction_withdrawal.dm"
 #include "code\modules\shuttle\landing_levels.dm"
+#include "code\modules\shuttle\response_team_shuttles.dm"
 #include "code\modules\shuttle\shuttle_departure.dm"
 #include "code\modules\status_updates\status_updates.dm"
 #include "code\modules\upper_level.dm"

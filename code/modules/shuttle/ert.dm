@@ -42,9 +42,10 @@
 	return docks
 
 /obj/docking_port/mobile/ert/proc/auto_launch()
-	var/obj/docking_port/stationary/S = pick(get_destinations())
-	if(!S)
-		return FALSE
+	var/list/docks = get_destinations()
+	if(!length(docks))
+		return land_in_the_open() // NTF EDIT: Only the ships have landing sites for them.
+	var/obj/docking_port/stationary/S = pick(docks)
 	SSshuttle.moveShuttle(id, S.id, TRUE)
 	return TRUE
 
@@ -62,7 +63,8 @@
 
 /obj/docking_port/mobile/ert/afterShuttleMove()
 	. = ..()
-	if(istype(get_docked(), /obj/docking_port/stationary/ert/target))
+	var/obj/docking_port/stationary/dock = get_docked()
+	if(dock && !istype(dock, /obj/docking_port/stationary/transit)) // NTF EDIT: They can land anywhere now.
 		open_shutters()
 		team?.cleanup_unused_bodies()
 	else
@@ -72,6 +74,9 @@
 	if(team?.shuttle == src)
 		team.shuttle = null
 	team = null
+	var/obj/docking_port/stationary/dock = force ? get_docked() : null
+	if(dock?.type == /obj/docking_port/stationary) // NTF EDIT: Made for this landing. Mapped ones stay.
+		qdel(dock, TRUE)
 	. = ..()
 	if(force)
 		SSshuttle.ert_shuttles -= src
@@ -90,57 +95,7 @@
 				shutters += O
 	close_shutters()
 
-
-/obj/machinery/computer/shuttle/ert
-	interaction_flags = INTERACT_MACHINE_TGUI|INTERACT_MACHINE_NOSILICON //No AIs allowed
-
-/obj/machinery/computer/shuttle/ert/valid_destinations()
-	var/obj/docking_port/mobile/ert/M = SSshuttle.getShuttle(shuttleId)
-	if(!istype(M))
-		CRASH("ert shuttle computer used with non-ert shuttle")
-	var/list/valid_destination_ids = list()
-	for(var/i in M.get_destinations())
-		var/obj/docking_port/stationary/ert/target/target_dock = i
-		valid_destination_ids += target_dock.id
-	return valid_destination_ids
-
-
-/obj/machinery/computer/shuttle/ert/ui_interact(mob/user)
-	. = ..()
-	var/obj/docking_port/mobile/ert/M = SSshuttle.getShuttle(shuttleId)
-	if(!istype(M))
-		CRASH("ert shuttle computer used with non-ert shuttle")
-	var/dat = "Status: [M ? M.getStatusText() : "*Missing*"]<br><br>"
-	if(M?.mode == SHUTTLE_IDLE)
-		if(is_reserved_level(M.z))
-			for(var/obj/docking_port/stationary/S in M.get_destinations())
-				dat += "<A href='byond://?src=[REF(src)];move=[S.id]'>Send to [S.name]</A><br>"
-		else
-			dat += "<A href='byond://?src=[REF(src)];depart=1'>Depart.</A><br>"
-
-	var/datum/browser/popup = new(user, "computer", M ? M.name : "shuttle", 300, 200)
-	popup.set_content("<center>[dat]</center>")
-	popup.open()
-
-/obj/machinery/computer/shuttle/ert/Topic(href, href_list)
-	. = ..()
-	if(.)
-		return
-
-	if(href_list["depart"])
-		var/obj/docking_port/mobile/ert/M = SSshuttle.getShuttle(shuttleId)
-
-		if(M.departing)
-			playsound(loc, 'sound/machines/twobeep.ogg', 25, 1, MEDIUM_SOUND_RANGE)
-			visible_message(span_warning("ERROR: Launch protocols already in process. Please standby."), 3)
-			return
-
-		log_game("[key_name(usr)] has departed an ERT shuttle")
-		M.on_ignition()
-		addtimer(VARSET_CALLBACK(M, departing, TRUE), M.ignitionTime)
-
-	updateUsrDialog()
-
+// NTF EDIT: Their console is in ntf_modular/code/modules/shuttle/response_team_shuttles.dm.
 
 /obj/docking_port/mobile/ert/check()
 	if(departing)

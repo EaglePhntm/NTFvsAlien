@@ -661,6 +661,9 @@
 		for(var/mob/living/L in T.GetAllContents())
 			// Ghostize them and put them in nullspace stasis (for stat & possession checks)
 			L.notransform = TRUE
+			if(send_to_first_body(L)) // NTF EDIT: Response teams go back to the bodies they had.
+				L.moveToNullspace()
+				continue
 			var/mob/dead/observer/O = L.ghostize(FALSE)
 			if(O)
 				GLOB.key_to_time_of_role_death[O.key] = world.time
