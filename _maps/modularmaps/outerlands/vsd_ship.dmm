@@ -330,6 +330,10 @@
 	dir = 4
 	},
 /area/antag_ship/vsd/med)
+"iX" = (
+/obj/vehicle/sealed/mecha/combat/marauder/mauler/loaded,
+/turf/open/floor/mech_bay_recharge_floor,
+/area/antag_ship/vsd/engi)
 "jB" = (
 /obj/machinery/chem_dispenser,
 /obj/item/reagent_containers/glass/beaker/bluespace,
@@ -668,6 +672,7 @@
 /area/antag_ship/vsd/port)
 "qO" = (
 /obj/structure/prop/urban/misc/blood/blood3,
+/obj/structure/bed/roller/hospital_empty/bigrollerempty,
 /turf/open/floor/prison,
 /area/antag_ship/vsd/hall)
 "rO" = (
@@ -1134,7 +1139,7 @@
 "DR" = (
 /obj/machinery/telecomms/server/presets/common/kn,
 /obj/structure/window/reinforced/tinted{
-	dir = 8
+	dir = 4
 	},
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/vsd/hall)
@@ -1350,8 +1355,8 @@
 /turf/open/floor/urban/carpet,
 /area/antag_ship/vsd/hall)
 "Jf" = (
-/obj/structure/mecha_wreckage/mauler,
-/turf/open/floor/plating/platebot,
+/obj/structure/table/black,
+/turf/open/floor/prison/plate,
 /area/antag_ship/vsd/engi)
 "Jr" = (
 /obj/machinery/bodyscanner,
@@ -1456,6 +1461,7 @@
 /area/antag_ship/vsd/port)
 "MN" = (
 /obj/machinery/computer/neural_station_console,
+/obj/structure/table/black,
 /turf/open/floor/prison/darkpurple{
 	dir = 1
 	},
@@ -1714,7 +1720,7 @@
 	pixel_y = 8
 	},
 /obj/structure/window/reinforced/tinted{
-	dir = 8
+	dir = 4
 	},
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/vsd/hall)
@@ -2030,6 +2036,10 @@
 /obj/machinery/power/terminal{
 	dir = 1
 	},
+/obj/item/storage/holster/belt/pistol/g22_tranq,
+/obj/structure/table/black,
+/obj/item/ammo_magazine/packet/p86x70mm/tranq,
+/obj/item/storage/box/crate/loot/moonbeam_pack_spec,
 /turf/open/floor/prison/darkpurple{
 	dir = 4
 	},
@@ -2394,7 +2404,7 @@ YA
 iM
 Gx
 PL
-Jf
+iX
 Jf
 uk
 zN
