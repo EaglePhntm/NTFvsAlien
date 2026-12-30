@@ -1,5 +1,7 @@
 /// How far from a faction's communications console its objectives computer may stand.
 #define OBJECTIVES_COMPUTER_RANGE 6
+/// How long an outsider has to work at a CLF objectives computer to pull its cell's original roster.
+#define CLF_ROSTER_PRINT_TIME (30 SECONDS)
 
 /// Shows a faction's people what they are here to do, how it is going, and what is known about it.
 /obj/machinery/computer/objectives
@@ -10,6 +12,8 @@
 	interaction_flags = INTERACT_MACHINE_TGUI
 	resistance_flags = RESIST_ALL
 	faction = FACTION_TERRAGOV
+	/// Whether an outsider has already pulled the CLF cell's original roster from this computer.
+	var/clf_roster_printed = FALSE
 
 /obj/machinery/computer/objectives/som
 	faction = FACTION_SOM
@@ -49,6 +53,55 @@
 		if(isliving(user))
 			balloon_alert(user, "not one of [GLOB.faction_to_acronym[faction] || faction]!")
 		return FALSE
+
+/obj/machinery/computer/objectives/attack_hand(mob/living/user)
+	. = ..()
+	if(. || faction != FACTION_CLF || clf_roster_printed || can_read(user))
+		return
+	// Somebody who isn't one of them can't read it, but can spend a long while prying its cell roster out, once.
+	if(!ishuman(user) || user.do_actions || !can_pull_roster(user))
+		return TRUE
+	user.visible_message(span_warning("[user] starts digging through [src]'s personnel files!"), span_notice("You start working through [src]'s security for its roster of original cell members. This will take a while."))
+	if(!do_after(user, CLF_ROSTER_PRINT_TIME, NONE, src, BUSY_ICON_HOSTILE) || QDELETED(src) || !is_operational())
+		return TRUE
+	if(clf_roster_printed)
+		balloon_alert(user, "already printed!")
+		return TRUE
+	clf_roster_printed = TRUE
+	print_clf_roster(user)
+	return TRUE
+
+/obj/machinery/computer/objectives/examine(mob/user)
+	. = ..()
+	if(faction == FACTION_CLF && !clf_roster_printed && !can_read(user))
+		. += span_notice("Its roster of original cell members is locked to the CLF. Digging it out without a login takes [CLF_ROSTER_PRINT_TIME / (1 SECONDS)] seconds.")
+
+/// Whether an outsider is close enough and in a fit state to work at the computer.
+/obj/machinery/computer/objectives/proc/can_pull_roster(mob/living/user)
+	if(!is_operational() || !isturf(loc) || !user.can_interact_with(src))
+		return FALSE
+	if(iscarbon(user) && !in_range(src, user))
+		return FALSE
+	if((interaction_flags & INTERACT_REQUIRES_DEXTERITY) && !user.dextrous)
+		return FALSE
+	if((interaction_flags & INTERACT_CHECK_INCAPACITATED) && user.incapacitated())
+		return FALSE
+	return TRUE
+
+/// Prints the original members of the CLF cell onto a sheet at the user's feet.
+/obj/machinery/computer/objectives/proc/print_clf_roster(mob/user)
+	var/list/lines = list("<center><b>Colonial Liberation Force</b></center>", "<center><b>Original Cell Roster</b></center><hr>")
+	for(var/datum/mind/member AS in GLOB.clf_cell.members)
+		lines += "- [member.name]"
+	if(!length(GLOB.clf_cell.members))
+		lines += "No names on record."
+	var/obj/item/paper/printout = new(get_turf(user))
+	printout.name = "CLF cell roster"
+	printout.info = lines.Join("<br>")
+	printout.update_icon()
+	printout.updateinfolinks()
+	playsound(src, 'sound/machines/dotprinter.ogg', 25, FALSE)
+	log_game("[key_name(user)] printed the original CLF cell roster from [src] at [AREACOORD(src)].")
 
 /obj/machinery/computer/objectives/ui_status(mob/user, datum/ui_state/state)
 	return can_read(user) ? ..() : UI_CLOSE
@@ -184,3 +237,4 @@
 	return null
 
 #undef OBJECTIVES_COMPUTER_RANGE
+#undef CLF_ROSTER_PRINT_TIME
