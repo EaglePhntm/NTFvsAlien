@@ -1,0 +1,339 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"b" = (
+/obj/structure/dropship_piece/tadpole/rearleft{
+	dir = 1
+	},
+/turf/template_noop,
+/area/shuttle/minidropship)
+"c" = (
+/obj/structure/dropship_piece/tadpole/tadpole_nose/left{
+	dir = 1;
+	pixel_y = 32
+	},
+/obj/structure/dropship_piece/tadpole/cockpit/left{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"d" = (
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing{
+	dir = 1
+	},
+/obj/structure/barricade/folding,
+/obj/effect/landmark/autowire,
+/obj/machinery/door/poddoor/mainship/open{
+	dir = 2;
+	id = "minidropship_podlock_kn"
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"e" = (
+/obj/machinery/door/poddoor/mainship/open{
+	id = "minidropship_podlock_kn"
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing,
+/obj/structure/barricade/solid/plasteel{
+	dir = 4
+	},
+/obj/effect/landmark/autowire,
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"g" = (
+/obj/machinery/holopad,
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"i" = (
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing,
+/obj/structure/barricade/folding{
+	dir = 8
+	},
+/obj/effect/landmark/autowire,
+/obj/machinery/door/poddoor/mainship/open{
+	id = "minidropship_podlock_kn"
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"j" = (
+/obj/structure/dropship_piece/tadpole/engine{
+	dir = 1;
+	pixel_x = 23;
+	pixel_y = -14
+	},
+/obj/machinery/light,
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing,
+/obj/structure/barricade/solid/plasteel{
+	dir = 4
+	},
+/obj/effect/landmark/autowire,
+/obj/machinery/door/poddoor/mainship/open{
+	id = "minidropship_podlock_kn"
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"l" = (
+/obj/machinery/vending/nanomed/tadpolemed{
+	pixel_x = 5
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"q" = (
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"r" = (
+/obj/structure/dropship_piece/glassone/tadpole{
+	dir = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"t" = (
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing{
+	dir = 1
+	},
+/obj/structure/barricade/folding,
+/obj/effect/landmark/autowire,
+/obj/machinery/door/poddoor/mainship/open{
+	dir = 2;
+	id = "minidropship_podlock_kn"
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"u" = (
+/obj/structure/bed/chair/dropship/pilot{
+	dir = 1
+	},
+/obj/docking_port/mobile/marine_dropship/minidropship/kn,
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"v" = (
+/obj/effect/attach_point/crew_weapon/minidropship,
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"x" = (
+/obj/structure/dropship_piece/tadpole/engine{
+	dir = 1;
+	pixel_x = -23;
+	pixel_y = -14
+	},
+/obj/machinery/light,
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing,
+/obj/structure/barricade/solid/plasteel{
+	dir = 8
+	},
+/obj/effect/landmark/autowire,
+/obj/machinery/door/poddoor/mainship/open{
+	id = "minidropship_podlock_kn"
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"z" = (
+/obj/structure/dropship_piece/two/weapon/leftleft{
+	dir = 1;
+	pixel_y = 32
+	},
+/obj/structure/dropship_piece/tadpole/engine{
+	dir = 1;
+	pixel_x = -23
+	},
+/obj/effect/attach_point/weapon/minidropship{
+	equipment_offset_y = 25
+	},
+/turf/closed/shuttle/dropship2/rearcorner/alt/tadpole{
+	dir = 1
+	},
+/area/shuttle/minidropship)
+"C" = (
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"F" = (
+/obj/machinery/door/poddoor/mainship/open{
+	dir = 2;
+	id = "minidropship_podlock_kn"
+	},
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing{
+	dir = 1
+	},
+/obj/structure/barricade/folding,
+/obj/effect/landmark/autowire,
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"I" = (
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing,
+/obj/structure/barricade/folding{
+	dir = 4
+	},
+/obj/effect/landmark/autowire,
+/obj/machinery/door/poddoor/mainship/open{
+	id = "minidropship_podlock_kn"
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"J" = (
+/obj/machinery/door_control/minidropship{
+	name = "inner door-control";
+	id = "minidropship_podlock_kn"
+	},
+/obj/machinery/camera/autoname/mainship/dropship_two,
+/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/kn,
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"N" = (
+/obj/machinery/vending/nanoammo/directional/south{
+	pixel_x = -5
+	},
+/obj/structure/closet/walllocker/hydrant/extinguisher{
+	pixel_x = -25
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"P" = (
+/obj/structure/dropship_piece/glasstwo/tadpole{
+	dir = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"R" = (
+/turf/template_noop,
+/area/space)
+"S" = (
+/obj/structure/dropship_piece/two/weapon/rightright{
+	dir = 1;
+	pixel_y = 32
+	},
+/obj/effect/attach_point/weapon/minidropship{
+	equipment_offset_y = 25
+	},
+/obj/structure/dropship_piece/tadpole/engine{
+	dir = 1;
+	pixel_x = 23
+	},
+/turf/closed/shuttle/dropship2/rearcorner/tadpole{
+	dir = 1
+	},
+/area/shuttle/minidropship)
+"U" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/door/poddoor/shutters/transit/nonsmoothing,
+/obj/structure/barricade/solid/plasteel{
+	dir = 8
+	},
+/obj/effect/landmark/autowire,
+/obj/machinery/door/poddoor/mainship/open{
+	id = "minidropship_podlock_kn"
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+"V" = (
+/obj/structure/dropship_piece/tadpole/tadpole_nose{
+	dir = 1;
+	pixel_y = 32
+	},
+/obj/structure/dropship_piece/singlewindow/tadpole{
+	dir = 1
+	},
+/turf/open/floor/plating/plating_catwalk,
+/area/shuttle/minidropship)
+"X" = (
+/obj/structure/dropship_piece/tadpole/rearright{
+	dir = 1
+	},
+/obj/item/weapon/gun/sentry/ads_system/premade,
+/turf/template_noop,
+/area/shuttle/minidropship)
+"Z" = (
+/obj/machinery/door_control{
+	dir = 1;
+	id = "minidropship_podlock";
+	name = "outer door-control"
+	},
+/obj/structure/dropship_piece/tadpole/tadpole_nose/right{
+	dir = 1;
+	pixel_y = 32
+	},
+/obj/structure/dropship_piece/tadpole/cockpit/right{
+	dir = 1
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/minidropship)
+
+(1,1,1) = {"
+R
+R
+R
+R
+R
+R
+R
+R
+R
+"}
+(2,1,1) = {"
+R
+R
+R
+z
+U
+i
+x
+b
+R
+"}
+(3,1,1) = {"
+R
+R
+c
+r
+l
+v
+C
+F
+R
+"}
+(4,1,1) = {"
+R
+R
+V
+J
+u
+g
+q
+t
+R
+"}
+(5,1,1) = {"
+R
+R
+Z
+P
+N
+v
+C
+d
+R
+"}
+(6,1,1) = {"
+R
+R
+R
+S
+e
+I
+j
+X
+R
+"}
+(7,1,1) = {"
+R
+R
+R
+R
+R
+R
+R
+R
+R
+"}

@@ -10,6 +10,9 @@
 /turf/open/floor/mainship/plate/outline,
 /area/shuttle/minidropship)
 "c" = (
+/obj/structure/bed/chair/dropship/pilot{
+	dir = 1
+	},
 /turf/open/floor/plating/plating_catwalk,
 /area/shuttle/minidropship)
 "e" = (
@@ -20,7 +23,7 @@
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
-/obj/docking_port/mobile/marine_dropship/minidropship/cult,
+/obj/docking_port/mobile/marine_dropship/minidropship/clf,
 /turf/open/floor/mainship/mono,
 /area/shuttle/minidropship)
 "i" = (
@@ -54,17 +57,13 @@
 /area/shuttle/minidropship)
 "n" = (
 /obj/effect/urban/decal/workers_decal,
+/obj/structure/barricade/sandbags,
 /turf/open/floor/mainship/plate/outline,
 /area/shuttle/minidropship)
 "s" = (
-/obj/structure/bed/chair/dropship/pilot,
-/obj/structure/closet/crate/delta,
-/obj/item/book/manual/engineering_construction,
 /obj/machinery/door_control/minidropship{
 	name = "inner door-control"
 	},
-/obj/item/reagent_containers/hypospray/autoinjector/synaptizine_expired,
-/obj/item/reagent_containers/hypospray/autoinjector/synaptizine_expired,
 /turf/open/floor/plating/plating_catwalk,
 /area/shuttle/minidropship)
 "u" = (
@@ -126,7 +125,7 @@
 /turf/open/floor/mainship/plate,
 /area/shuttle/minidropship)
 "D" = (
-/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/cult,
+/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/clf,
 /turf/open/floor/mainship/plate/outline,
 /area/shuttle/minidropship)
 "E" = (

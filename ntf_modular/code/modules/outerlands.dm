@@ -430,9 +430,9 @@ SUBSYSTEM_DEF(outerlands)
 }
 
 OUTERLANDS_BASE(som_ship, 75, 36)
-OUTERLANDS_BASE(vsd_ship, 22, 43)
+OUTERLANDS_BASE(vsd_ship, 25, 43)
 OUTERLANDS_BASE(icc_base, 57, 51)
-OUTERLANDS_BASE(coe_base, 48, 39)
+OUTERLANDS_BASE(coe_base, 48, 59)
 OUTERLANDS_BASE(clf_cell, 40, 35)
 OUTERLANDS_BASE(ntf_lz, 59, 48)
 

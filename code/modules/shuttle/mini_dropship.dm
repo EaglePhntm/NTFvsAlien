@@ -27,11 +27,38 @@
 	height = 9
 	rechargeTime = 0
 
+/obj/docking_port/stationary/marine_dropship/minidropship/kn
+	name = "KN Minidropship hangar pad"
+	id = SHUTTLE_KNTADPOLE
+	roundstart_template = /datum/map_template/shuttle/minidropship/kn
+
+/obj/docking_port/mobile/marine_dropship/minidropship/kn
+	name = "KN Tadpole"
+	id = SHUTTLE_KNTADPOLE
+	dwidth = 0
+	dheight = 0
+	width = 7
+	height = 9
+	rechargeTime = 0
+
+/obj/docking_port/stationary/marine_dropship/minidropship/clf
+	name = "CLF Technical Vehicle Parking Spot"
+	id = SHUTTLE_CLFTADPOLE
+	roundstart_template = /datum/map_template/shuttle/minidropship/clf
+
+/obj/docking_port/mobile/marine_dropship/minidropship/clf
+	name = "Technical Van"
+	id = SHUTTLE_CLFTADPOLE
+	dwidth = 0
+	dheight = 0
+	width = 6
+	height = 8
+	rechargeTime = 0
+
 /obj/docking_port/stationary/marine_dropship/minidropship/cult
-	name = "Technical Vehicle Parking Spot"
+	name = "Cult Technical Vehicle Parking Spot"
 	id = SHUTTLE_CULTTADPOLE
 	roundstart_template = /datum/map_template/shuttle/minidropship/cult
-
 
 /obj/docking_port/mobile/marine_dropship/minidropship/cult
 	name = "Technical Van"
@@ -104,12 +131,30 @@
 	req_access = list(ACCESS_SOM_TADPOLE)
 	networks = list(SOM_CAMERA_NETWORK)
 
+/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/kn
+	name = "KN Tadpole navigation computer"
+	shuttleId = SHUTTLE_KNTADPOLE
+	origin_port_id = SHUTTLE_KNTADPOLE
+	req_one_access = null
+	faction = FACTION_VSD
+	req_access = list(ACCESS_VSD_TADPOLE)
+	networks = null
+
+/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/clf
+	name = "CLF Van Controls"
+	shuttleId = SHUTTLE_CLFTADPOLE
+	origin_port_id = SHUTTLE_CLFTADPOLE
+	req_access = list(ACCESS_CLF)
+	req_one_access = list(ACCESS_CLF)
+	faction = FACTION_CLF
+	networks = null
+
 /obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/cult
 	name = "Cult Van Controls"
 	shuttleId = SHUTTLE_CULTTADPOLE
 	origin_port_id = SHUTTLE_CULTTADPOLE
-	req_access = null
-	req_one_access = null
+	req_access = list(ACCESS_CULT_TADPOLE)
+	req_one_access = list(ACCESS_CULT_TADPOLE)
 	faction = FACTION_CULT
 	networks = null
 
@@ -117,8 +162,8 @@
 	name = "CM Tadpole navigation computer"
 	shuttleId = SHUTTLE_CMTADPOLE
 	origin_port_id = SHUTTLE_CMTADPOLE
-	req_access = null
-	req_one_access = null
+	req_access = list(ACCESS_ICC_TADPOLE)
+	req_one_access = list(ACCESS_ICC_TADPOLE)
 	faction = FACTION_ICC
 	networks = null
 
