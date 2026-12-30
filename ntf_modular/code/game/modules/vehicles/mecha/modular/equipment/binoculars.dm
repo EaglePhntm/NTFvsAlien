@@ -65,7 +65,8 @@
 	if(mech.zoom_mode)
 		to_chat(user, "[icon2html(mech, user)][span_warning("Your view is already zoomed in.")]")
 		return FALSE
-	mech.get_binoculars_in_use(user)?.stop_zoom()
+	var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars = mech.get_binoculars_in_use(user)
+	binoculars?.stop_zoom()
 	viewer = user
 	RegisterSignal(user, COMSIG_MOB_LOGOUT, PROC_REF(stop_zoom))
 	RegisterSignal(mech, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_chassis_turned))
@@ -110,7 +111,8 @@
 	return null
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
-	get_binoculars_in_use(M)?.stop_zoom()
+	var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars = get_binoculars_in_use(M)
+	binoculars?.stop_zoom()
 	return ..()
 
 /// While binoculars are in use the exosuit only turns on the spot.
@@ -136,5 +138,6 @@
 /datum/action/vehicle/sealed/mecha/mech_zoom/action_activate(trigger_flags)
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
 	if(istype(mech) && owner)
-		mech.get_binoculars_in_use(owner)?.stop_zoom()
+		var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars = mech.get_binoculars_in_use(owner)
+		binoculars?.stop_zoom()
 	return ..()

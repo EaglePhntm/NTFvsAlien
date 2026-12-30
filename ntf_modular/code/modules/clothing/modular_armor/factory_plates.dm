@@ -84,7 +84,7 @@
 		var/is_chest = plate.slot == ATTACHMENT_SLOT_CHESTPLATE
 		plate.factory_kind = factory_kind
 		plate.suit_armor = own_armor
-		plate.soft_armor = is_chest ? own_armor.detachArmor(limb_armor).detachArmor(limb_armor) : limb_armor
+		plate.soft_armor = is_chest ? own_armor.detachArmor(limb_armor) : limb_armor
 		plate.slowdown = is_chest ? own_slowdown - limb_slowdown * 2 : limb_slowdown
 		plate.name = "[name] [plate.name]"
 		SEND_SIGNAL(src, COMSIG_LOADOUT_VENDOR_VENDED_ARMOR_ATTACHMENT, plate)

@@ -367,7 +367,8 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 			return
 		if(!check_rights(R_FUN) || !check_rights(R_VAREDIT) || !HAS_TRAIT(body, trait))
 			return
-		var/list/sources = body._status_traits[trait].Copy()
+		var/list/bodytrait = body._status_traits[trait]
+		var/list/sources = bodytrait.Copy()
 		REMOVE_TRAIT(body, trait, sources)
 	// Some of them change how a mob looks or sees.
 	body.update_sight()

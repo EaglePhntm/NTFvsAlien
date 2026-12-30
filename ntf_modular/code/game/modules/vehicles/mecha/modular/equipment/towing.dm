@@ -359,7 +359,8 @@
 /obj/effect/ebeam/towline/take_damage(damage_amount, damage_type = BRUTE, armor_type = null, effects = TRUE, attack_dir, armour_penetration = 0, mob/living/blame_mob)
 	if(effects)
 		play_attack_sound(damage_amount, damage_type, armor_type)
-	get_winch()?.damage_line(damage_amount, blame_mob)
+	var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch = get_winch()
+	winch?.damage_line(damage_amount, blame_mob)
 	return damage_amount
 
 /obj/effect/ebeam/towline/attackby(obj/item/attacking_item, mob/user, params)

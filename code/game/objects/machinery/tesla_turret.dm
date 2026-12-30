@@ -142,7 +142,8 @@
 
 /// Charge the cable under it can spare right now, in battery units.
 /obj/machinery/deployable/tesla_turret/proc/get_wire_charge()
-	var/datum/powernet/grid = get_wire()?.powernet
+	var/obj/structure/cable/wire = get_wire()
+	var/datum/powernet/grid = wire?.powernet
 	return grid ? max(grid.avail - grid.load - grid.delayedload, 0) * GLOB.CELLRATE : 0
 
 /// Everything it has to run on: the grid, then the battery.
@@ -162,7 +163,8 @@
 /obj/machinery/deployable/tesla_turret/proc/draw_from_wire(amount)
 	. = min(amount, get_wire_charge())
 	if(. > 0)
-		get_wire().add_delayedload(. / GLOB.CELLRATE)
+		var/obj/structure/cable/wire = get_wire()
+		wire.add_delayedload(. / GLOB.CELLRATE)
 
 /obj/machinery/deployable/tesla_turret/examine(mob/user)
 	. = ..()

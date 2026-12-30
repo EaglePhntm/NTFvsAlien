@@ -109,7 +109,8 @@
 		lands_on = get_forward_fall_turf(last_step_dir)
 	momentum = 0
 	set_legs_locked(FALSE)
-	get_binoculars_in_use()?.stop_zoom()
+	var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars = get_binoculars_in_use()
+	binoculars?.stop_zoom()
 	flipped = side
 	flip_dir = mech_flip_side_to_dir(side, dir)
 	facing_before_flip = dir

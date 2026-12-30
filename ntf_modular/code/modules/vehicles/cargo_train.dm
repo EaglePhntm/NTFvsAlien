@@ -454,7 +454,8 @@
 
 /obj/vehicle/train/cargo/trolley/proc/on_hauler_moved(obj/vehicle/sealed/mecha/modular/source, atom/old_loc)
 	SIGNAL_HANDLER
-	source.pull_trailer(old_loc)
+	ASYNC
+		source.pull_trailer(old_loc)
 
 /// Brings the train along after a step.
 /obj/vehicle/sealed/mecha/modular/proc/pull_trailer(atom/old_loc)

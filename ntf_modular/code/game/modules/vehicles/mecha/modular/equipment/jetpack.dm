@@ -189,7 +189,8 @@
 /obj/vehicle/sealed/mecha/modular/attackby(obj/item/W, mob/user, params)
 	if(is_out_of_reach(user))
 		return
-	if(user.a_intent != INTENT_HARM && get_jetpack()?.handle_fuelling(W, user))
+	var/obj/item/mecha_parts/mecha_equipment/mech_jetpack/jetty = get_jetpack()
+	if(user.a_intent != INTENT_HARM && jetty?.handle_fuelling(W, user))
 		return
 	return ..()
 
@@ -361,7 +362,8 @@
 	flight_timer = null
 	busy = FALSE
 	if(is_flying())
-		get_mech().crash_down()
+		var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
+		mech.crash_down()
 	else if(mech_overlay_state == "mech_jet_on")
 		set_lit(FALSE)
 
@@ -422,9 +424,11 @@
 	var/turf/here = loc
 	momentum = 0
 	pulledby?.stop_pulling()
-	get_binoculars_in_use()?.stop_zoom()
+	var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars = get_binoculars_in_use()
+	binoculars?.stop_zoom()
 	// Anything on the end of a line stays behind.
-	get_winch()?.release()
+	var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch = get_winch()
+	winch?.release()
 	power_link?.unplug("The power cable came unplugged.")
 	set_submerge_level(null, here)
 	ADD_TRAIT(src, TRAIT_NOSUBMERGE, MECHA_FLIGHT_TRAIT)
