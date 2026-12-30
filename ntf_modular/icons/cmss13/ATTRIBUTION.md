@@ -13,6 +13,8 @@ Authors: the CM-SS13 development team. Its ATTRIBUTION.txt for icons/mob/xenos a
 | xeno_markers.dmi | icons/mob/hud/xeno_markers.dmi | none |
 | joined_resin, joined_thickresin, joined_membrane, joined_thickmembrane, joined_weedboundresin, joined_thickweedboundresin | icons/mob/xenos/structures.dmi | corner pieces put together into whole tiles |
 | joined_bone_resin | icons/turf/walls/prison/bone_resin.dmi | corner pieces put together into whole tiles |
+| skeletal_door.dmi | icons/mob/xenos/effects.dmi | the "bone resin" door, arranged for our door states |
+| maintenance_tunnels.dmi | icons/obj/structures/ladders.dmi | three of its states |
 | joined_door* | icons/mob/xenos/effects.dmi | arranged for our door states |
 | joined_weedwall, weeds_joined | icons/mob/xenos/weeds.dmi | put together into whole tiles; states sorted under our names |
 | joined_weedwall_sticky, joined_weedwall_resting, and the green and white states in weeds_joined | icons/mob/xenos/weeds.dmi | tinted green or pale, as CM has no sticky or resting weeds |
