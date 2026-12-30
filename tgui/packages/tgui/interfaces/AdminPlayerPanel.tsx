@@ -78,6 +78,8 @@ type Mob = {
 };
 
 type Body = {
+  keys: string[];
+  removed_ago?: number;
   id: string;
   name: string;
   role: string;
@@ -87,6 +89,7 @@ type Body = {
   exists: boolean;
   shown: boolean;
   playing: boolean;
+  latest?: boolean;
 };
 
 type TraitInfo = { id: string; name: string; about: string };
@@ -97,6 +100,7 @@ type Data = AdminWindowData & {
   mob?: Mob;
   moved_to?: { name: string; role: string };
   bodies?: Body[];
+  inspected?: Body;
   traits?: { id: string; sources: string[]; admin_added: boolean }[];
   all_traits: TraitInfo[];
   transformations: Record<string, Record<string, string>>;
@@ -123,7 +127,10 @@ export const AdminPlayerPanel = () => {
   const tab =
     selectedTab === 'Bodies' && !data.rights.logs ? 'Actions' : selectedTab;
   const tabs = TABS.filter(([name]) => name !== 'Bodies' || data.rights.logs);
-  const title = [player?.key, plain(mob?.real_name || player?.last_name)]
+  const title = [
+    player?.key,
+    plain(mob?.real_name || data.inspected?.name || player?.last_name),
+  ]
     .filter(Boolean)
     .join(' as ');
 
@@ -155,8 +162,19 @@ export const AdminPlayerPanel = () => {
             )}
             {!mob && (
               <NoticeBox>
-                This body is gone.{' '}
-                {player && 'You can still review the account for this round.'}
+                {data.inspected ? (
+                  <>
+                    {' '}
+                    {plain(data.inspected.name)} · {data.inspected.status}
+                  </>
+                ) : (
+                  'This body is no longer available.'
+                )}
+                {!!data.bodies?.length && (
+                  <Button ml={1} onClick={() => setTab('Bodies')}>
+                    View bodies
+                  </Button>
+                )}
               </NoticeBox>
             )}
           </Stack.Item>
@@ -170,6 +188,9 @@ export const AdminPlayerPanel = () => {
                   onClick={() => setTab(name)}
                 >
                   {name === 'Traits' ? 'Add/Remove Traits' : name}
+                  {name === 'Bodies' &&
+                    !!data.bodies?.length &&
+                    ' (' + data.bodies.length + ')'}
                 </Tabs.Tab>
               ))}
             </Tabs>
@@ -194,6 +215,11 @@ const Header = () => {
   const { player, mob, rights } = data;
   const ckey = player?.ckey;
   const place = mob ? mob.place : player?.last_place;
+  const bodyId = mob?.body_id || data.inspected?.id;
+  const latest =
+    data.bodies?.find((body) => body.latest) ||
+    data.bodies?.[data.bodies.length - 1];
+  const previous = data.inspected?.keys || [];
   return (
     <Section>
       <Stack>
@@ -208,11 +234,17 @@ const Header = () => {
                   <Connection {...player} />
                 </>
               ) : (
-                <Box color={MUTED}>Nobody ever played this mob</Box>
+                <Box color={MUTED}>
+                  {previous.length
+                    ? 'Previously controlled by ' + previous.join(', ')
+                    : 'No linked account'}
+                </Box>
               )}
             </LabeledList.Item>
             <LabeledList.Item label={mob ? 'Character' : 'Was'}>
-              {plain(mob?.real_name || player?.last_name) || '—'}
+              {plain(
+                mob?.real_name || data.inspected?.name || player?.last_name,
+              ) || '—'}
               {!!mob && plain(mob.name) !== plain(mob.real_name) && (
                 <Box inline ml={1} color={MUTED}>
                   looks like {plain(mob.name)}
@@ -220,13 +252,18 @@ const Header = () => {
               )}
             </LabeledList.Item>
             <LabeledList.Item label="Role">
-              {mob?.role || player?.last_role || '—'}
+              {mob?.role || data.inspected?.role || player?.last_role || '—'}
               {!!mob?.faction && (
                 <Box inline ml={1} color={MUTED}>
                   {plain(mob.faction)}
                 </Box>
               )}
             </LabeledList.Item>
+            {!!latest && (mob?.kind === 'lobby' || mob?.kind === 'ghost') && (
+              <LabeledList.Item label="Last body">
+                {plain(latest.name)} · {latest.status}
+              </LabeledList.Item>
+            )}
             <LabeledList.Item label={mob ? 'Place' : 'Last place'}>
               <PlaceButton place={place} />
             </LabeledList.Item>
@@ -310,9 +347,9 @@ const Header = () => {
         </Button>
         <Button
           icon="skull"
-          disabled={!rights.logs || !mob?.body_id}
+          disabled={!rights.logs || !bodyId}
           tooltip="Who played this body, what hit it, and where it has been"
-          onClick={() => act('open_body', { id: mob?.body_id })}
+          onClick={() => act('open_body', { id: bodyId })}
         >
           Body History
         </Button>
@@ -563,7 +600,13 @@ const Account = () => {
   const [showCid, setShowCid] = useState(false);
   const [showIp, setShowIp] = useState(false);
   if (!player) {
-    return <NoticeBox>Nobody ever played this mob.</NoticeBox>;
+    return (
+      <NoticeBox>
+        {data.inspected?.keys?.length
+          ? 'Select a controller in Body History to review their account.'
+          : 'No account is linked to this body.'}
+      </NoticeBox>
+    );
   }
   const offline = !player.connected && 'Not connected';
   const noBan = !rights.ban && 'You need ban rights for this';
@@ -876,9 +919,11 @@ const Traits = () => {
 
 const Bodies = () => {
   const { act, data } = useBackend<Data>();
-  const { bodies = [], player } = data;
+  const { bodies = [] } = data;
   if (!bodies.length) {
-    return <NoticeBox>No bodies played this round.</NoticeBox>;
+    return (
+      <NoticeBox>No body history recorded for this account yet.</NoticeBox>
+    );
   }
   return (
     <Table>
@@ -895,15 +940,13 @@ const Bodies = () => {
           <Table.Row key={body.id} className="candystripe">
             <Table.Cell p={0.5} bold>
               {plain(body.name)}
-              {!!body.playing && (
-                <Box inline ml={1} color={MUTED}>
-                  {player?.key} is in it now
-                </Box>
-              )}
             </Table.Cell>
             <Table.Cell>{body.role}</Table.Cell>
             <Table.Cell color={stateColor(body.status)}>
-              {body.status}
+              {body.playing && body.status === 'Alive' ? 'Active' : body.status}
+              {typeof body.removed_ago === 'number' && (
+                <Box color={MUTED}>{duration(body.removed_ago)} ago</Box>
+              )}
               {typeof body.died_ago === 'number' &&
                 `, died ${duration(body.died_ago)} ago`}
             </Table.Cell>
@@ -922,13 +965,15 @@ const Bodies = () => {
               >
                 Body History
               </Button>
-              <Button
-                disabled={!body.exists || body.shown}
-                tooltip="Makes this panel's buttons act on that body"
-                onClick={() => act('go_to_body', { id: body.id })}
-              >
-                {body.shown ? 'Shown here' : 'Act on this one'}
-              </Button>
+              {!!body.exists && (
+                <Button
+                  disabled={body.shown}
+                  tooltip="Makes this panel's buttons act on that body"
+                  onClick={() => act('go_to_body', { id: body.id })}
+                >
+                  {body.shown ? 'Shown here' : 'Act on this one'}
+                </Button>
+              )}
             </Table.Cell>
           </Table.Row>
         ))}

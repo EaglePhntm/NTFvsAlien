@@ -114,6 +114,13 @@ GENERAL_PROTECT_DATUM(/datum/controller/subsystem/round_history)
 	var/datum/weakref/body
 	/// Who is in it now.
 	var/current_ckey
+	/// Last known controller, kept separately from the current occupant.
+	var/last_ckey
+	/// Full cryo and other deliberate removals are not deaths.
+	var/removal_reason
+	var/removed_at
+	var/list/removal_place
+	var/hypersleep = FALSE
 	/// ckey = list("key", "first", "last", "disconnected" = TRUE if they left by disconnecting)
 	var/list/players = list()
 	/// What happened to it, oldest first. See add_event().
@@ -145,6 +152,7 @@ GENERAL_PROTECT_DATUM(/datum/body_record)
 	if(length(SSround_history.bodies) > BODIES_MAX)
 		SSround_history.drop_oldest_unplayed_body()
 	RegisterSignal(owner, COMSIG_QDELETING, PROC_REF(on_body_deleted))
+	import_history(owner)
 
 /datum/body_record/proc/update_identity(mob/owner)
 	name = owner.real_name || owner.name
@@ -157,19 +165,59 @@ GENERAL_PROTECT_DATUM(/datum/body_record)
 	if(length(events) > BODY_EVENTS_MAX) // Going in and out of a body over and over
 		events.Cut(1, 2)
 
+/// A mind can move before a client logs in, or while the player is offline.
+/// Record the association without inventing a login time or a live occupant.
+/datum/body_record/proc/remember_key(player_key)
+	var/account = ckey(player_key)
+	if(!account)
+		return
+	var/datum/player_details/details = GLOB.player_details[account]
+	if(!players[account])
+		players[account] = list("key" = details?.key || player_key)
+		SSround_history.bodies |= src
+	if(details)
+		details.bodies |= src
+
+/datum/body_record/proc/import_history(mob/source)
+	for(var/player_key in source.ckey_history)
+		remember_key(player_key)
+	if(source.ckey)
+		remember_key(source.ckey)
+
+/// Prefer the current key. A history list is unique, so its last element is
+/// not necessarily the last player when someone has returned to the same mob.
+/mob/proc/panel_account(include_history)
+	var/account = ckey(src.ckey)
+	if(isliving(src) && (body_record || length(ckey_history) || account))
+		var/datum/body_record/record = get_body_record()
+		record.import_history(src)
+		if(!account && include_history)
+			account = record.current_ckey || record.last_ckey
+			if(!account && length(record.players) == 1)
+				account = record.players[1]
+	return account && GLOB.player_details[account] ? account : null
+
 /datum/body_record/proc/player_joined(mob/new_body, datum/player_details/details)
 	var/ckey = details.ckey
+	if(!ckey)
+		return
+	if(current_ckey && current_ckey != ckey)
+		player_left(new_body)
+	if(hypersleep)
+		end_hypersleep(new_body)
+	last_ckey = ckey
+	details.last_controlled = src
 	if(isbrain(new_body))
 		add_event("move", "[details.key] is now in the severed [istype(new_body.loc, /obj/item/limb/head) ? "head" : "brain"]", new_body)
 	else
 		update_identity(new_body)
 	var/list/player = players[ckey]
-	if(!player)
-		players[ckey] = player = list("key" = details.key, "first" = world.time)
+	if(!player || isnull(player["first"]))
+		players[ckey] = player = list("key" = details.key || ckey, "first" = world.time)
 		add_event("join", "[details.key] took control", new_body)
 	else if(player["disconnected"])
 		add_event("join", "[details.key] reconnected after [DisplayTimeText(world.time - player["last"], 1)]", new_body)
-	else if(!isbrain(new_body))
+	else if(!isbrain(new_body) && current_ckey != ckey)
 		add_event("join", "[details.key] came back", new_body)
 	player["last"] = null
 	player["disconnected"] = FALSE
@@ -180,6 +228,8 @@ GENERAL_PROTECT_DATUM(/datum/body_record)
 	note_place(new_body)
 
 /datum/body_record/proc/player_left(mob/old_body)
+	if(!current_ckey)
+		return
 	var/list/player = players[current_ckey]
 	if(!player)
 		return
@@ -253,11 +303,37 @@ GENERAL_PROTECT_DATUM(/datum/body_record)
 		pieces.Cut(1, 2)
 	pieces += WEAKREF(piece)
 
+/datum/body_record/proc/start_hypersleep(mob/source)
+	if(hypersleep || removal_reason)
+		return
+	update_identity(source)
+	hypersleep = TRUE
+	add_event("sleep", "Entered hypersleep", source)
+
+/datum/body_record/proc/end_hypersleep(mob/source)
+	if(!hypersleep || removal_reason)
+		return
+	hypersleep = FALSE
+	add_event("wake", "Left hypersleep", source)
+
+/datum/body_record/proc/note_removal(mob/source, reason)
+	if(removal_reason)
+		return
+	import_history(source)
+	update_identity(source)
+	hypersleep = FALSE
+	removal_reason = reason
+	removed_at = world.time
+	removal_place = place_data(source)
+	note_place(source)
+	add_event("gone", reason, source)
+
 /datum/body_record/proc/on_body_deleted(mob/source)
 	SIGNAL_HANDLER
+	player_left(source)
 	note_place(source)
-	if(!destroyed_how)
-		add_event("gone", "Body removed (cryo, changed into another mob, or deleted)", source)
+	if(!destroyed_how && !removal_reason)
+		add_event("gone", "Body removed", source)
 
 /// Every way this body can still be found near `center`: the body, its pieces, and where it died.
 /datum/body_record/proc/distance_from(turf/center)
@@ -266,6 +342,8 @@ GENERAL_PROTECT_DATUM(/datum/body_record)
 		var/turf/where = get_turf(thing?.resolve())
 		if(where?.z == center.z)
 			. = min(., max(get_dist(where, center), 0)) // -1 on the same turf
+	if(removal_place && removal_place["z"] == center.z)
+		. = min(., max(abs(removal_place["x"] - center.x), abs(removal_place["y"] - center.y)))
 	if(death_place && death_place["z"] == center.z)
 		. = min(., max(abs(death_place["x"] - center.x), abs(death_place["y"] - center.y)))
 
@@ -378,6 +456,8 @@ GENERAL_PROTECT_DATUM(/datum/player_details)
 	var/last_faction
 	/// Where they were when they disconnected, as place_data() gives it.
 	var/list/last_place
+	/// Re-entering an older body makes it the most recent one without adding another row.
+	var/datum/body_record/last_controlled
 	/// Every /datum/body_record they played this round.
 	var/list/datum/body_record/bodies = list()
 

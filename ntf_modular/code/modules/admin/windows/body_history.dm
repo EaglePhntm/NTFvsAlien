@@ -59,12 +59,15 @@
 	for(var/ckey in players)
 		keys += players[ckey]["key"]
 	var/mob/current = body?.resolve()
+	if(current && !isbrain(current) && !removal_reason && !destroyed_how)
+		update_identity(current)
 	return list(
 		"id" = id,
 		"name" = name,
 		"role" = role,
 		"keys" = keys,
-		"status" = destroyed_how || (!current ? "Gone" : isliving(current) ? overview_state(current) : "Gone"),
+		"removed_ago" = seconds_since(removed_at),
+		"status" = removal_reason || destroyed_how || (current && hypersleep ? "In hypersleep" : null) || (!current ? "Gone" : isliving(current) ? overview_state(current) : "Gone"),
 		// It may have been revived since.
 		"died_ago" = !destroyed_how && isliving(current) && current.stat != DEAD ? null : seconds_since(died_at),
 		"created_ago" = seconds_since(created),
@@ -91,6 +94,7 @@
 	.["trail"] = with_ago(trail)
 	.["attackers"] = with_ago(attackers)
 	.["death_place"] = death_place
+	.["removal_place"] = removal_place
 	var/list/found = list()
 	for(var/datum/weakref/piece_ref AS in pieces + body)
 		var/atom/movable/piece = piece_ref?.resolve()

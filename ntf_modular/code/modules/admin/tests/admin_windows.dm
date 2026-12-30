@@ -24,7 +24,64 @@
 	for(var/slot in 0 to 1)
 		fdel(bans.path(slot))
 
+
+/datum/unit_test/admin_windows/proc/check_cryo_history()
+	var/datum/player_details/account = allocate(/datum/player_details)
+	account.key = "PanelTestCryo"
+	account.ckey = ckey(account.key)
+	TEST_ASSERT(!GLOB.player_details[account.ckey], "Test account already in use")
+	GLOB.player_details[account.ckey] = account
+	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human)
+	first.real_name = "Bob Bobbing"
+	first.ckey_history += account.key
+	var/first_account = first.panel_account(TRUE)
+	var/hidden = first.panel_account(FALSE)
+	var/datum/body_record/old = first.body_record
+	first.logging["[LOG_SAY]"] = list("test" = "First life")
+	first.despawn()
+	var/mob/living/carbon/human/second = allocate(/mob/living/carbon/human)
+	second.real_name = "Bob Bobbing"
+	second.mind_initialize()
+	var/datum/mind/mind = second.mind
+	mind.active = FALSE
+	mind.key = account.key
+	mind.transfer_to(second)
+	var/datum/body_record/middle = second.body_record
+	var/via_transfer = middle && (middle in account.bodies)
+	second.despawn()
+	var/mob/living/carbon/human/third = allocate(/mob/living/carbon/human)
+	third.real_name = "Bob Bobbing"
+	var/datum/body_record/current = third.get_body_record()
+	current.player_joined(third, account)
+	current.player_left(third)
+	current.start_hypersleep(third)
+	var/sleep_state = current.summary()["status"]
+	current.player_joined(third, account)
+	var/last_account = third.panel_account(TRUE)
+	var/list/rows = account.body_rows(third, current)
+	var/mob/dead/observer/ghost = allocate(/mob/dead/observer)
+	account.note_mob(ghost)
+	var/list/ghost_row = account.overview_row(FALSE, TRUE)
+	var/list/limited_row = account.overview_row(FALSE)
+	GLOB.player_details -= account.ckey
+	TEST_ASSERT(ghost_row["kind"] == "ghost" && ghost_row["previous_kind"] == "human" && ghost_row["previous_id"] == current.id, "Roster lost the ghost's human body or changed the current target")
+	TEST_ASSERT(!limited_row["previous_id"], "Roster sent a history link without log permission")
+	TEST_ASSERT(first_account == account.ckey && !hidden, "History fallback missed a keyless body or ignored log rights")
+	TEST_ASSERT(via_transfer, "A clientless mind transfer was lost")
+	TEST_ASSERT(last_account == account.ckey && current.current_ckey == account.ckey, "Returning controller was lost")
+	TEST_ASSERT_EQUAL(sleep_state, "In hypersleep", "Temporary stasis treated as permanent removal")
+	TEST_ASSERT_EQUAL(length(rows), 3, "Lost a life or duplicated the same body on wake")
+	TEST_ASSERT(rows[1]["name"] == "Bob Bobbing" && rows[2]["name"] == "Bob Bobbing (1)" && rows[3]["name"] == "Bob Bobbing (2)", "Wrong same-name body numbering")
+	TEST_ASSERT(rows[1]["status"] == "Cryo'd" && rows[2]["status"] == "Cryo'd" && !rows[1]["exists"] && !rows[2]["playing"], "Cryo was lost on deletion")
+	TEST_ASSERT(rows[3]["playing"] && rows[3]["shown"] && rows[3]["status"] == "Alive" && third.real_name == "Bob Bobbing", "Active body incorrectly displayed or renamed")
+	TEST_ASSERT(old.logs["[LOG_SAY]"]["test"] == "First life" && old.removal_place["z"] && old.players[account.ckey], "Cryo lost logs, coordinates or prior controller")
+	TEST_ASSERT(old.id != middle.id && middle.id != current.id, "Repeated name reused a body ID")
+	third.despawn("Consumed by silo")
+	TEST_ASSERT_EQUAL(current.summary()["status"], "Consumed by silo", "Silo consumption mislabelled as cryo")
+	TEST_ASSERT(!current.current_ckey, "Deleted body still has a controller")
+
 /datum/unit_test/admin_windows/Run()
+	check_cryo_history()
 	check_local_bans()
 	TEST_ASSERT(!(MUTE_XOOC & (MUTE_MOOC|MUTE_OOC)) && !(MUTE_MOOC & MUTE_OOC), "Team mute flags overlap")
 	for(var/window_type in list(/datum/admin_window/player/panel, /datum/admin_window/player_overview, /datum/admin_window/player/logs, /datum/admin_window/body_history, /datum/admin_window/combat_overview))

@@ -34,6 +34,9 @@ type PlayerRow = Place & {
   faction?: string;
   kind: 'human' | 'xeno' | 'ghost' | 'lobby' | 'other' | 'gone';
   state?: string;
+  previous_kind?: 'human' | 'xeno' | 'other';
+  previous_role?: string;
+  previous_id?: string;
   connected: boolean;
   disconnected_ago?: number;
   idle?: number;
@@ -54,8 +57,18 @@ const FILTERS: [string, (player: PlayerRow) => boolean][] = [
   ['Everyone', () => true],
   ['Connected', (player) => player.connected],
   ['Disconnected', (player) => !player.connected],
-  ['Humans', (player) => player.kind === 'human'],
-  ['Xenomorphs', (player) => player.kind === 'xeno'],
+  [
+    'Humans',
+    (player) =>
+      player.kind === 'human' ||
+      (player.kind === 'ghost' && player.previous_kind === 'human'),
+  ],
+  [
+    'Xenomorphs',
+    (player) =>
+      player.kind === 'xeno' ||
+      (player.kind === 'ghost' && player.previous_kind === 'xeno'),
+  ],
   ['Ghosts', (player) => player.kind === 'ghost'],
   ['Lobby', (player) => player.kind === 'lobby'],
 ];
@@ -86,6 +99,8 @@ const searchText = (player: PlayerRow) =>
     player.name,
     player.real_name,
     player.role,
+    player.previous_role,
+    player.previous_kind,
     player.faction,
     player.cid,
     player.ip,
@@ -187,6 +202,11 @@ export const AdminPlayerOverview = () => {
                 {FILTERS.map(([name, test], index) => (
                   <Button
                     key={name}
+                    tooltip={
+                      name === 'Humans' || name === 'Xenomorphs'
+                        ? 'Includes ghosts whose last body was in this group'
+                        : undefined
+                    }
                     selected={filter === index}
                     onClick={() => setFilter(index)}
                   >
@@ -324,7 +344,16 @@ const Row = (props: RowProps) => {
       </Table.Cell>
       <Table.Cell pr={0.5}>{player.kind === 'lobby' ? '—' : name}</Table.Cell>
       <Table.Cell pr={0.5}>
-        {player.role}
+        {player.kind === 'ghost' && player.previous_role ? (
+          <>
+            <Box inline color="#aabfff" bold>
+              Ghost
+            </Box>{' '}
+            · {player.previous_role}
+          </>
+        ) : (
+          player.role
+        )}
         {!compact && player.kind !== 'lobby' && player.state && (
           <Box inline ml={1} color={stateColor(player.state)}>
             {player.state}
@@ -369,7 +398,9 @@ const RowButtons = ({
       </Button>
       <Button
         icon="location-dot"
-        tooltip="Jump as a ghost"
+        tooltip={
+          player.kind === 'ghost' ? 'Jump to the ghost' : 'Jump as a ghost'
+        }
         disabled={away}
         onClick={() => act('jump', { ckey })}
       >
@@ -379,7 +410,9 @@ const RowButtons = ({
         <>
           <Button
             icon="eye"
-            tooltip="Follow as a ghost"
+            tooltip={
+              player.kind === 'ghost' ? 'Follow the ghost' : 'Follow as a ghost'
+            }
             disabled={away}
             onClick={() => act('follow', { ckey })}
           >
@@ -425,6 +458,27 @@ const Details = (props: {
         >
           <Connection {...player} /> · {player.key} · {plain(player.name)}{' '}
           {player.role} {player.state}
+          {player.kind === 'ghost' && player.previous_role && (
+            <Box mt={0.5}>
+              Last body · {player.previous_role}{' '}
+              {!!player.previous_id && (
+                <>
+                  <Button
+                    icon="location-dot"
+                    onClick={() => act('jump_body', { id: player.previous_id })}
+                  >
+                    Jump to body
+                  </Button>
+                  <Button
+                    icon="skull"
+                    onClick={() => act('open_body', { id: player.previous_id })}
+                  >
+                    Body History
+                  </Button>
+                </>
+              )}
+            </Box>
+          )}
           {player.kind !== 'lobby' &&
             !!player.real_name &&
             plain(player.real_name) !== plain(player.name) && (
@@ -444,7 +498,12 @@ const Details = (props: {
         </Box>
         <Stack align="center" wrap>
           <Stack.Item>
-            {player.connected ? 'At' : 'Last at'} <PlaceButton place={player} />
+            {player.kind === 'ghost'
+              ? 'Ghost at'
+              : player.connected
+                ? 'At'
+                : 'Last at'}{' '}
+            <PlaceButton place={player} />
           </Stack.Item>
           {!!player.faction && (
             <Stack.Item color={MUTED}>{plain(player.faction)}</Stack.Item>

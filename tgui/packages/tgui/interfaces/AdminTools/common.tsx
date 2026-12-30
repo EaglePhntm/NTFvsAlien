@@ -62,7 +62,13 @@ export const clockTime = (clock: number, ago: number) => {
 };
 
 export const stateColor = (state?: string | null) =>
-  state === 'Alive' ? GOOD : state === 'Unconscious' ? WARNING : DANGER;
+  state === 'Alive'
+    ? GOOD
+    : state === "Cryo'd" || state === 'In hypersleep'
+      ? '#84caff'
+      : state === 'Unconscious'
+        ? WARNING
+        : DANGER;
 
 type JumpProps = {
   place?: Place | null;

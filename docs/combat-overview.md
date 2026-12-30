@@ -28,15 +28,25 @@ Use **Fights** from the expanded player row or the player's logs to open a separ
 
 Open **Player Panel** in the admin menu. **Everyone** includes anyone who connected this round. The **Disconnected** filter narrows that list to players who have left. Search by account, character, earlier names, role or area. Expand a row for the last known location and a shortcut to their fights. The player list keeps the entry even after their mob disappears.
 
+**Humans** includes ghosted humans. **Xenomorphs** works the same way. These filters use the body the observer can return to, or their last controlled body. **Ghosts** still lists both groups. Each account appears once in **Everyone**, so the tab counts overlap. For a row marked **Ghost · Rifleman**, **Jump** and **Follow** target the observer. Expand the row and choose **Jump to body** to investigate the character instead. The body shortcuts require log access.
+
+![An observer listed under Humans with separate body controls](combat-overview/Ghost.png)
+
 The title bar can minimize a panel to a movable strip, maximize it or restore its previous size and position. At smaller widths the roster keeps the panel and jump shortcuts visible. Expand a row to see the full role, previous names, exact connection status, additional controls and authorized identifiers. In a narrow combat window use **Map** and **Details** to change panes.
 
 ![Roster with compact controls and long roles](combat-overview/Roster.png)
 
 ![Expanded player at 510 by 440 pixels](combat-overview/Compact.png)
 
-Ghosts with admin rights get a **PLAY** shortcut next to the five existing HUD controls. **BODY** and **MAP** require log access. **Jump to** in the Bodies tab and Body History uses the current body, then its death location or last recorded trail point when the body is gone.
+Ghosts with admin rights get a **PLAY** shortcut next to the five existing HUD controls. **BODY** and **MAP** require log access. **Jump to** in the Bodies tab and Body History uses the current body, then the removal tile, death location or last recorded trail point when the body is gone.
 
 Open the individual **Player Panel** and select **Bodies** to see the living mobs this account controlled during the round. Choose **Body History** on a row to see all controllers of that body. The history remains available when the body is gone. **Act on this one** requires an existing body and explicitly changes which body the panel targets.
+
+Full cryo records **Cryo'd**, when it happened and where. Temporary **In hypersleep** ends when the same body wakes up. Respawning with the same name adds a separate entry with a number. The newest entry appears first. Numbers apply only to this account's list, so other players still see the character's original name.
+
+![Two previous cryo entries and the active third body](combat-overview/Cryo.png)
+
+When a mob loses its key, admins with log access can still see recorded controllers. If several accounts used it and the last controller is unknown, use **Body History** to choose one. A historical key alone gives no reliable login time. These records last for the current round and work without SQL.
 
 ![Two successive occupants and the history of a removed body](combat-overview/History.png)
 

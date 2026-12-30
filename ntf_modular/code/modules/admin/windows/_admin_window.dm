@@ -167,7 +167,7 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 				if(current && get_turf(current))
 					run_link(list("observejump" = REF(current)))
 				else
-					var/list/place = record.death_place || (length(record.trail) && record.trail[length(record.trail)])
+					var/list/place = record.removal_place || record.death_place || (length(record.trail) && record.trail[length(record.trail)])
 					if(place)
 						run_link(list("observecoordjump" = "1", "X" = "[place["x"]]", "Y" = "[place["y"]]", "Z" = "[place["z"]]"))
 					else
@@ -206,6 +206,7 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 	var/datum/admin_window/player/window = get_admin_window(window_type, "player:[ckey]")
 	window.ckey = ckey
 	window.target = null
+	window.inspected_body = null
 	if(istype(window, /datum/admin_window/player/logs))
 		var/datum/admin_window/player/logs/log_window = window
 		log_window.by_player = TRUE
@@ -215,12 +216,11 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 /datum/admins/proc/open_mob_window(window_type, mob/body)
 	if(QDELETED(body))
 		return
-	var/ckey = body.ckey && replacetext(body.ckey, "@", "")
-	if(!GLOB.player_details[ckey])
-		ckey = null
+	var/ckey = body.panel_account(check_rights_for(owner, R_LOG))
 	var/datum/admin_window/player/window = get_admin_window(window_type, ckey ? "player:[ckey]" : "mob:[body.tag]")
 	window.ckey = ckey
 	window.target = WEAKREF(body)
+	window.inspected_body = body.body_record
 	window.show()
 
 /**
@@ -257,6 +257,8 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 	var/ckey
 	/// The mob that it acts on. Null to go by whatever the player is in.
 	var/datum/weakref/target
+	/// A weak target goes away during cryo. Keep the history record, never the mob.
+	var/datum/body_record/inspected_body
 
 /datum/admin_window/player/proc/get_details()
 	RETURN_TYPE(/datum/player_details)

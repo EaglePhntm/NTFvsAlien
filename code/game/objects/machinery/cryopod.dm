@@ -349,7 +349,10 @@
 	return ..()
 
 ///Despawn the mob, remove its job and store its item
-/mob/living/proc/despawn()
+/mob/living/proc/despawn(removal_reason = "Cryo'd")
+	// Preserve identity and the exact exit tile before ghostize() clears the key.
+	if(body_record || length(ckey_history) || ckey)
+		get_body_record().note_removal(src, removal_reason)
 	/*This is done when the body is dnrd, so this was doing it twice
 	//Handle job slot/tater cleanup.
 	if(job in SSjob.active_joinable_occupations)
@@ -387,9 +390,9 @@
 
 	qdel(src)
 
-/mob/living/carbon/human/despawn()
+/mob/living/carbon/human/despawn(removal_reason = "Cryo'd")
 	assigned_squad?.remove_from_squad(src)
-	return ..()
+	return ..(removal_reason)
 
 /obj/item/proc/store_in_cryo(to_faction)
 	if(is_type_in_typecache(src, GLOB.do_not_preserve) || HAS_TRAIT(src, TRAIT_NODROP) || (item_flags & (ITEM_ABSTRACT|DELONDROP)))
