@@ -14,13 +14,13 @@
 		if(!SSjob.squads["[lowertext(squad_name)]_squad"])
 			break
 		squad_name = "Forecon [number]"
-	var/datum/squad/squad = create_squad(squad_name, pick(GLOB.custom_squad_colors), members[1])
+	var/datum/squad/squad = create_squad(squad_name, pick(GLOB.custom_squad_colors), crew[1])
 	if(!squad)
 		return
 	squad.desc = "Sent ahead to look at the area and dig in."
 	// Whoever leads it goes in first, so the others' trackers find them.
 	for(var/leaders in list(TRUE, FALSE))
-		for(var/mob/living/carbon/human/member in members)
+		for(var/mob/living/carbon/human/member in crew)
 			if(!!ismarineleaderjob(member.job) != leaders)
 				continue
 			member.assigned_squad?.remove_from_squad(member) // Making the squad put one of them in it already.

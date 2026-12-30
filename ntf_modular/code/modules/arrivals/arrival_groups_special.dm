@@ -24,26 +24,24 @@
 	job = /datum/job/survivor/gangster
 	in_records = FALSE
 
-/datum/arrival_role/gangster/set_up(mob/living/carbon/human/member, datum/arrival_group/gang/group)
+/datum/arrival_role/gangster/dress(mob/living/carbon/human/body, datum/arrival_group/gang/group)
 	if(!group.gang)
 		group.gang = get_smallest_gang()
+	group.gang.outfit.equip(body)
+	return ..()
+
+/datum/arrival_role/gangster/set_up(mob/living/carbon/human/member, datum/arrival_group/gang/group)
 	make_gang_member(member, group.gang, dressed = TRUE)
 	return ..()
 
-/// The handler's dog comes along even if nobody plays it. Ghosts can enter a raffle for it then.
-/datum/arrival_group/investigation/board()
-	. = ..()
-	if(!.)
-		return
-	var/mob/living/handler
+/// The handler's dog stays with them even if nobody plays it yet.
+/datum/arrival_group/investigation/stays_without_player(mob/living/body)
+	if(!istype(body, /mob/living/simple_animal/k99))
+		return FALSE
 	for(var/mob/living/member AS in members)
-		if(istype(member, /mob/living/simple_animal/k99))
-			return
 		if(istype(member.job, /datum/job/icc/security/k99_handler))
-			handler = member
-	if(handler)
-		var/mob/living/simple_animal/k99/dog = new(get_turf(handler))
-		dog.offer_mob()
+			return TRUE
+	return FALSE
 
 /datum/arrival_role/ufc_observer
 	job = /datum/job/ufc_observer
@@ -71,5 +69,5 @@
 	narcotic = TRUE
 
 /// The CLF and the cult aren't let into a closed colony, so they don't set out before it opens.
-/datum/arrival_group/can_arrive(ghost_count)
+/datum/arrival_group/can_arrive()
 	return ..() && (!needed_faction || is_faction_cleared(needed_faction))

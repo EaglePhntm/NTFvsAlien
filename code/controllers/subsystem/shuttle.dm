@@ -393,7 +393,7 @@ SUBSYSTEM_DEF(shuttle)
 
 
 /datum/controller/subsystem/shuttle/proc/load_template_to_transit(datum/map_template/shuttle/template)
-	UNTIL(!loading_shuttle)
+	UNTIL(!loading_shuttle && !GLOB.interior_map_loading) // Two maps loading at once break each other.
 	loading_shuttle = TRUE
 
 	var/obj/docking_port/mobile/shuttle = action_load(template)

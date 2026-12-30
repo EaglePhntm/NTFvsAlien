@@ -25,6 +25,7 @@
 
 
 /datum/outfit/job/cult/standard/uzi
+	back = /obj/item/storage/backpack
 	belt = /obj/item/storage/belt/knifepouch
 	suit_store = /obj/item/weapon/gun/smg/uzi/mag_harness
 
@@ -36,6 +37,7 @@
 
 
 /datum/outfit/job/cult/standard/skorpion
+	back = /obj/item/storage/backpack
 	belt = /obj/item/weapon/gun/shotgun/double/sawn
 	suit_store = /obj/item/weapon/gun/smg/skorpion/mag_harness
 
@@ -78,6 +80,7 @@
 
 
 /datum/outfit/job/cult/standard/fanatic
+	back = /obj/item/storage/backpack
 	head = /obj/item/clothing/head/headband/rambo
 	wear_suit = /obj/item/clothing/suit/storage/marine/boomvest/fast
 	l_hand = /obj/item/clothing/suit/modular/cult/cultist_robe

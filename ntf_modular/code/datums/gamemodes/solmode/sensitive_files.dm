@@ -13,27 +13,33 @@ GLOBAL_LIST_EMPTY_TYPED(sensitive_files, /obj/item/sensitive_file)
 		return length(GLOB.sensitive_files)
 	var/list/used_areas = list()
 	for(var/i in 1 to SENSITIVE_FILE_COUNT)
-		var/turf/spot = find_restricted_turf(used_areas)
+		var/turf/spot = find_restricted_turf(used_areas) || find_restricted_turf(used_areas, any_room = TRUE)
 		if(!spot)
 			break
 		used_areas += spot.loc
 		new /obj/structure/file_safe(spot)
 	if(length(GLOB.sensitive_files) < SENSITIVE_FILE_COUNT)
-		log_mapping("Only [length(GLOB.sensitive_files)] of [SENSITIVE_FILE_COUNT] sensitive files found a restricted area.")
+		log_mapping("Only [length(GLOB.sensitive_files)] of [SENSITIVE_FILE_COUNT] sensitive files found a room.")
 	return length(GLOB.sensitive_files)
 
-/// A free spot against a wall, in an indoor area whose name says that not everybody belongs there.
-/proc/find_restricted_turf(list/used_areas)
+/// A free spot against a wall, in a room of the colony whose name says that not everybody belongs there. With any_room, every room will do.
+/proc/find_restricted_turf(list/used_areas, any_room = FALSE)
 	var/static/regex/restricted = regex(@"security|marshal|police|armou?ry|command|administrat|director|vault|research|laborator|\blabs?\b|archive|operations|server", "i")
 	var/list/areas = list()
 	for(var/area/place AS in GLOB.areas)
-		if(!(place in used_areas) && !place.outside && !istype(place, /area/shuttle) && findtext(place.name, restricted))
+		if((place in used_areas) || istype(place, /area/shuttle))
+			continue
+		if(place.outside && place.ceiling == CEILING_NONE) // Some maps only give their rooms a ceiling, and never say that they're indoors.
+			continue
+		if(istype(place, /area/antag_ship) || istype(place, /area/outerlands)) // The faction bases aren't part of the colony.
+			continue
+		if(any_room || findtext(place.name, restricted))
 			areas += place
 	while(length(areas))
 		var/area/place = pick_n_take(areas)
 		var/list/spots = list()
 		for(var/turf/open/spot in place.get_turfs_from_all_zlevels())
-			if(is_ground_level(spot.z) && is_safe_spot(spot))
+			if(is_ground_level(spot.z) && is_safe_spot(spot) && (!any_room || can_have_indoor_job(spot)))
 				spots += spot
 		if(length(spots))
 			return pick(spots)
@@ -67,6 +73,9 @@ GLOBAL_LIST_EMPTY_TYPED(sensitive_files, /obj/item/sensitive_file)
 
 /obj/structure/file_safe/Initialize(mapload)
 	. = ..()
+	if(istype(get_area(src), /area/antag_ship)) // Furniture in a faction's base. The files are the colony's.
+		icon_state = "safe-open"
+		return
 	file = new(src)
 
 /obj/structure/file_safe/Destroy()

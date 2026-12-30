@@ -10,17 +10,13 @@
 	if(prob(LATE_HIVE_CHANCE))
 		addtimer(CALLBACK(src, PROC_REF(send_late_hive)), LATE_HIVE_TIME)
 
-/// Sends her as soon as there are enough ghosts, unless the hive has found a queen by itself.
+/// Offers her to ghosts, unless the hive has a queen. If it has, this looks again later.
 /datum/game_mode/infestation/secret_of_life/insurgency/proc/send_late_hive()
-	if(round_finished || length(SSarrivals.arrived & list(/datum/arrival_group/late_hive)))
+	if(round_finished || (/datum/arrival_group/late_hive in SSarrivals.arrived))
 		return
 	addtimer(CALLBACK(src, PROC_REF(send_late_hive)), LATE_HIVE_RETRY)
-	if(SSarrivals.boarding)
-		return
-	for(var/mob/living/carbon/xenomorph/queen/queen in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
-		return
 	var/datum/arrival_group/late_hive/group = new
-	if(group.can_arrive(length(SSarrivals.waiting_ghosts())))
+	if(group.can_arrive() && !SSarrivals.is_waiting(group.type))
 		group.ask_ghosts()
 
 /datum/arrival_group/late_hive
@@ -40,6 +36,11 @@
 		/datum/arrival_role/cultist,
 	)
 
+/datum/arrival_group/late_hive/can_arrive()
+	for(var/mob/living/carbon/xenomorph/queen/queen in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
+		return FALSE
+	return ..()
+
 /// The hive has been living aboard for a while.
 /datum/arrival_group/late_hive/prepare_console()
 	. = ..()
@@ -57,9 +58,9 @@
 	in_records = FALSE
 	briefing = list("You're the <b>queen</b>. Your cultists have hands, guns and human faces, so let them do the talking. You carry a facehugger too.")
 
-/datum/arrival_role/late_queen/set_up(mob/living/carbon/xenomorph/queen/member, datum/arrival_group/group)
-	member.generate_name()
-	member.put_in_hands(new /obj/item/clothing/mask/facehugger/stasis(get_turf(member)))
+/datum/arrival_role/late_queen/dress(mob/living/carbon/xenomorph/queen/body, datum/arrival_group/group)
+	body.generate_name()
+	body.put_in_hands(new /obj/item/clothing/mask/facehugger/stasis(get_turf(body)))
 
 #undef LATE_HIVE_TIME
 #undef LATE_HIVE_CHANCE

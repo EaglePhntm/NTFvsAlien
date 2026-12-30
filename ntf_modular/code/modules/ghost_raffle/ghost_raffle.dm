@@ -1,7 +1,7 @@
 /*
  * Ghosts pick the role they want to play, and one of those who did is drawn for it.
  * A raffle waits until somebody enters, then counts down. Ghosts can enter as many as they like, and leave the others when they win one.
- * Bodies on offer get a raffle each. Groups of arrivals have one for every role in them (arrivals/arrival_raffles.dm).
+ * Every body on offer gets a raffle of its own. Arrivals and response teams wait for interested ghosts before their bodies are made: see ghost_party.dm.
  */
 
 /// How long others have to enter after the first ghost did.
@@ -12,6 +12,20 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 /// Every raffle there is, and the window that shows them.
 /datum/ghost_raffle_board
 	var/list/datum/ghost_raffle/raffles = list()
+	/// Groups that ghosts can play, whether they're here yet or not.
+	var/list/datum/ghost_party/parties = list()
+
+/// This player's ghost. Null if they left or aren't one.
+/datum/ghost_raffle_board/proc/find_ghost(player)
+	var/client/player_client = GLOB.directory[player]
+	var/mob/dead/observer/ghost = player_client?.mob
+	return isobserver(ghost) ? ghost : null
+
+/datum/ghost_raffle_board/proc/is_waiting()
+	for(var/datum/ghost_party/party AS in parties)
+		if(party.waiting)
+			return TRUE
+	return FALSE
 
 /// Bodies are offered and taken back in many places, so this looks at what is on offer right now.
 /datum/ghost_raffle_board/proc/update_offers()
@@ -19,7 +33,7 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 		if(!raffle.is_open())
 			qdel(raffle)
 	for(var/mob/living/body in GLOB.offered_mob_list)
-		if(!find_body(body) && !body.client && !QDELETED(body))
+		if(!find_body(body) && !body.client && !QDELETED(body) && !GLOB.party_bodies[body])
 			new /datum/ghost_raffle/body(body)
 
 /datum/ghost_raffle_board/proc/find_body(mob/living/body)
@@ -30,7 +44,7 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 
 /datum/ghost_raffle_board/proc/open(mob/dead/observer/ghost)
 	update_offers()
-	if(!length(raffles))
+	if(!length(raffles) && !is_waiting())
 		to_chat(ghost, span_warning("There's nobody to play as right now. You'll get a message when there is."))
 		return
 	ui_interact(ghost)
@@ -46,14 +60,26 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 
 /datum/ghost_raffle_board/ui_data(mob/user)
 	update_offers()
-	. = list("raffles" = list())
+	. = list("raffles" = list(), "waiting" = list())
+	for(var/datum/ghost_party/party AS in parties)
+		if(!party.waiting)
+			continue
+		.["waiting"] += list(list(
+			"ref" = REF(party),
+			"name" = party.name,
+			"text" = party.text,
+			"roles" = party.roles_text,
+			"needed" = party.needed,
+			"interested" = length(party.interested_ghosts()),
+			"is_interested" = (user.ckey in party.interested),
+		))
 	for(var/datum/ghost_raffle/raffle AS in raffles)
 		.["raffles"] += list(list(
 			"ref" = REF(raffle),
 			"group" = raffle.group_name,
 			"group_text" = raffle.group_text,
 			"name" = raffle.name,
-			"text" = raffle.text,
+			"text" = raffle.get_text(),
 			"slots" = raffle.slots,
 			"entrants" = length(raffle.entrants),
 			"entered" = (user.ckey in raffle.entrants),
@@ -67,6 +93,11 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 		return
 	var/mob/dead/observer/ghost = usr
 	if(!isobserver(ghost))
+		return
+	if(action == "interest")
+		for(var/datum/ghost_party/party AS in parties)
+			if(REF(party) == params["ref"])
+				return party.toggle_interest(ghost)
 		return
 	var/datum/ghost_raffle/raffle
 	for(var/datum/ghost_raffle/option AS in raffles)
@@ -113,6 +144,9 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 		deltimer(draw_timer)
 	return ..()
 
+/datum/ghost_raffle/proc/get_text()
+	return text
+
 /datum/ghost_raffle/proc/is_open()
 	return !QDELETED(src)
 
@@ -151,9 +185,8 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 /datum/ghost_raffle/proc/get_candidates()
 	. = list()
 	for(var/player in shuffle(entrants))
-		var/client/player_client = GLOB.directory[player]
-		var/mob/dead/observer/ghost = player_client?.mob
-		if(isobserver(ghost) && can_enter(ghost)) // Whoever won something else isn't a ghost anymore.
+		var/mob/dead/observer/ghost = GLOB.ghost_raffles.find_ghost(player)
+		if(ghost && can_enter(ghost)) // Whoever won something else isn't a ghost anymore.
 			. += ghost
 
 /datum/ghost_raffle/proc/draw()
@@ -174,13 +207,44 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 		candidates -= ghost
 		places--
 	tell_losers(candidates)
-	if(places < slots || !is_open())
-		qdel(src) // Otherwise it waits for somebody else to enter.
+	after_draw(places < slots)
+
+/// It's over if somebody won. Otherwise it waits for somebody else to enter.
+/datum/ghost_raffle/proc/after_draw(won)
+	if(won || !is_open())
+		qdel(src)
 
 /datum/ghost_raffle/proc/tell_losers(list/losers)
 	for(var/mob/dead/observer/ghost AS in losers)
 		if(!QDELETED(ghost))
 			to_chat(ghost, span_warning("You didn't win the raffle for <b>[name]</b>."))
+
+/// Draws several raffles at once, so nobody wins two. Returns who won what: ckey -> raffle.
+/// The ones that the fewest players want are drawn first. Players on the list "first" win over everybody else who entered.
+/proc/draw_raffles_together(list/raffles, list/players, list/first = list())
+	. = list()
+	var/list/left = list()
+	var/list/others = list()
+	for(var/player in players)
+		if(player in first)
+			left += player
+		else
+			others += player
+	left = shuffle(left) + shuffle(others)
+	var/list/by_demand = list()
+	for(var/datum/ghost_raffle/raffle AS in shuffle(raffles))
+		by_demand[raffle] = length(raffle.entrants) / max(raffle.slots, 1)
+	sortTim(by_demand, GLOBAL_PROC_REF(cmp_numeric_asc), associative = TRUE)
+	for(var/datum/ghost_raffle/raffle AS in by_demand)
+		var/places = raffle.slots
+		for(var/player in left.Copy())
+			if(!places)
+				break
+			if(!(player in raffle.entrants))
+				continue
+			.[player] = raffle
+			left -= player
+			places--
 
 /// Lets them play it. Returns TRUE if that worked.
 /datum/ghost_raffle/proc/award(mob/dead/observer/ghost)
@@ -190,6 +254,8 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 
 /datum/ghost_raffle/body
 	var/mob/living/body
+	/// Whether the ghost's mind goes along to the body, so they have to have one.
+	var/needs_mind = TRUE
 
 /datum/ghost_raffle/body/New(mob/living/new_body)
 	body = new_body
@@ -219,7 +285,7 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 	. = ..()
 	if(!.)
 		return
-	if(!ghost.mind)
+	if(needs_mind && !ghost.mind)
 		to_chat(ghost, span_warning("You don't have a mind."))
 		return FALSE
 	var/role = body.job?.title || body.get_ban_role()
@@ -259,9 +325,12 @@ GLOBAL_DATUM_INIT(ghost_raffles, /datum/ghost_raffle_board, new)
 
 /// Links in chat to a body on offer.
 /mob/dead/observer/Topic(href, list/href_list)
-	if(!href_list["claim"])
+	if(!href_list["claim"] && !href_list["ghost_roles"])
 		return ..()
 	if(usr != src)
+		return
+	if(href_list["ghost_roles"])
+		GLOB.ghost_raffles.open(src)
 		return
 	GLOB.ghost_raffles.update_offers()
 	var/datum/ghost_raffle/raffle
