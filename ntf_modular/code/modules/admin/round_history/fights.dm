@@ -157,6 +157,9 @@ GENERAL_PROTECT_DATUM(/datum/explosion_record)
 		if(fight.last_time + FIGHT_TIMEOUT < world.time)
 			continue
 		var/distance = fight.distance_to(where)
+		// The first exact match wins ties. A closer fight cannot exist.
+		if(!distance)
+			return fight
 		if(distance < best_distance)
 			best_distance = distance
 			. = fight

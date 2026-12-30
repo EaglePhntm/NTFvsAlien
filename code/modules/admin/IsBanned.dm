@@ -30,6 +30,12 @@
 
 	if(GLOB.admin_datums[ckey] || GLOB.deadmins[ckey])
 		admin = TRUE
+	else
+		var/list/local_ban = GLOB.local_admin_bans.active(ckey)
+		if(local_ban)
+			var/expiry = local_ban["until"] ? time2text(local_ban["until"], "YYYY-MM-DD hh:mm") : "Permanent"
+			log_access("Failed Login: [ckey] - local server ban")
+			return list("reason" = "Local ban", "desc" = "You are banned from this server. Expiry: [expiry]. Reason: [html_encode(local_ban["reason"])]")
 
 
 	/*

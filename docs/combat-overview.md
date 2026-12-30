@@ -1,6 +1,6 @@
 # Combat Overview
 
-Open **Combat Overview** from the admin menu to find fighting in the last five minutes. Orange circles show fight IDs at the latest recorded target. Larger circles mean more attacks and a skull counts deaths. **Auto** follows the busiest level and lists fights on all levels. Choose a map by name above the image to stay on that level, even when its count is zero.
+Open **Combat Overview** from the admin menu to find fighting in the last five minutes. Orange circles show attack counts at the latest recorded target. A dagger marks a death without recorded attacks. Hover for the fight ID. Larger circles mean more attacks and a skull counts deaths. **Auto** follows the busiest level and lists fights on all levels. Choose a map by name above the image to stay on that level, even when its count is zero.
 
 ![Orange fight circles and named level buttons](combat-overview/Circles.png)
 
@@ -15,7 +15,7 @@ In this example, **56 attempts** were logged within six tiles of **Central NT Co
 1. Leave **Auto** on to follow the busiest mapped level. The list covers all matching levels. Click a named level to leave fight detail and limit the map and list to that level. In Fights mode Auto compares totals for matching encounters. In Heat mode it uses retained attempts in the current interval when available.
 2. Hover over the heatmap to inspect the nearest recorded target tile, its coordinates and the count on that tile. The white dot under a lettered pin marks its exact target tile. Use **Jump here** on the corresponding hotspot to observe there. A fight card's jump goes to its latest recorded target, which may have moved.
 3. Click a hotspot, target tile or fight card to inspect that fight. The map now covers the entire selected fight, including activity outside the overview interval. Click a timestamp under **What happened** to jump to that event. **All fights** restores the filtered overview.
-4. For an earlier incident, click a bar in **Round activity**. The interval stays fixed as new data arrives. The time presets follow the round clock. The chart shows all maps for the selected time range. Each bar includes whole round minutes, so the first bar may start up to 59 seconds before the filter. The fight list and heat overlay apply the actual interval.
+4. For an earlier incident, click a bar in **Activity**. The interval stays fixed as new data arrives. The time presets follow the round clock. The chart shows all maps for the selected time range. Each bar includes whole round minutes, so the first bar may start up to 59 seconds before the filter. The fight list and heat overlay apply the actual interval.
 5. Search for an area, character, account, faction or exact ID such as `#10`. Combine **Active**, **Deaths** and **Friendly fire** as needed. Use **Most attacks** for the largest fights or **Recent** for the latest activity. NPC-only fights are hidden by default.
 
 In the example below, two hotspots belong to fight #10. A and B account for 56 and 24 attempts. Another 18 were outside both squares. The area totals group those same 98 attempts by named area instead. The combat recorder classified 18 hits and 80 misses using the attack log. A blast in the timeline supplies context and does not itself establish that anybody was hit.
@@ -28,7 +28,13 @@ Use **Fights** from the expanded player row or the player's logs to open a separ
 
 Open **Player Panel** in the admin menu. **Everyone** includes anyone who connected this round. The **Disconnected** filter narrows that list to players who have left. Search by account, character, earlier names, role or area. Expand a row for the last known location and a shortcut to their fights. The player list keeps the entry even after their mob disappears.
 
-![An expanded disconnected player with access to their panel and logs](combat-overview/Players.png)
+The title bar can minimize a panel to a movable strip, maximize it or restore its previous size and position. At smaller widths the roster keeps the panel and jump shortcuts visible. Expand a row to see the full role, previous names, exact connection status, additional controls and authorized identifiers. In a narrow combat window use **Map** and **Details** to change panes.
+
+![Roster with compact controls and long roles](combat-overview/Roster.png)
+
+![Expanded player at 510 by 440 pixels](combat-overview/Compact.png)
+
+Ghosts with admin rights get a **PLAY** shortcut next to the five existing HUD controls. **BODY** and **MAP** require log access. **Jump to** in the Bodies tab and Body History uses the current body, then its death location or last recorded trail point when the body is gone.
 
 Open the individual **Player Panel** and select **Bodies** to see the living mobs this account controlled during the round. Choose **Body History** on a row to see all controllers of that body. The history remains available when the body is gone. **Act on this one** requires an existing body and explicitly changes which body the panel targets.
 
@@ -42,11 +48,24 @@ The player list, body history, logs and combat map use the current round's in-me
 
 **Connected this round** adds up sessions, including time in the lobby and as a ghost. It excludes time disconnected. If a historical IP or computer ID lookup never returned a result, admins with ban rights can compare the latest identifiers of accounts seen this round. Those buttons say **this round**. Shared identifiers alone do not establish who controlled an account.
 
-When SQL is disabled or disconnected, the panel explains why saved notes, local bans and historical playtime are unavailable. Refreshing the panel does not initiate a database connection. Kicking and muting still require a connected target and the usual rights. The other-server ban lookup has its own configuration.
+When SQL is disabled or disconnected, **Local ban** is available. Saved notes and historical playtime still require SQL. Refreshing the panel does not initiate a database connection. Kicking and muting still require a connected target and the usual rights. The other-server ban lookup has its own configuration.
 
 ![Account tab with SQL disabled, showing a shared IP for two fictional accounts this round](combat-overview/AccountOffline.png)
 
+### Local bans and confirmations
+
+With ban rights, open **Account → Local ban**, choose a duration or permanent, and give a reason. **Ban Panel** also accepts a typed account when SQL is offline. The server checks access again and verifies the file before disconnecting anyone. Use **Review local bans** or **Local Bans** to inspect or revoke one, including after SQL returns.
+
+These bans apply to a single account on this host. They survive round changes and restarts when the server retains its data directory. They do not propagate to other hosts or become SQL records. Existing database bans, IP bans, computer ID bans and job bans are not mirrored. Local bans cannot target admins. Keep both files matching `data/admin_bans_*.json` private and back them up together. The server reads the newest valid snapshot. If both are unreadable, local enforcement is unavailable and the server logs the failure. Restore a known good pair before restarting.
+
+Kicks and new bans normally require a final Yes or No. **Ban mode** asks once before skipping that step for five minutes for the current admin, including bulk lobby kicks. Click again to switch it off. Losing the session clears it. Target, rights, reason and duration checks still apply. Unbans keep their separate prompt.
+
+OOC, XOOC, MOOC and LOOC have separate mute controls. A mute on either team channel also blocks the combined XMOOC route.
+
 ## Player logs
+
+Search defaults to message text. **Include details** also searches the entry header, including names, locations and internal type paths. Matching headers are displayed so a result can be explained.
+
 
 **Source** selects the account across bodies or one body across occupants. Under **Combine**, click a type to show it alone, then click more to include them. For example, select **Attacks**, **Received**, **Speech** and **Surrenders** to read those events together in time order. A check marks each selected type. Click again to remove it. Removing the last selection restores **Everything**.
 
@@ -78,6 +97,35 @@ The previous overview put a single circle at the centre of each fight's bounding
 - The server retains up to 4,096 recent target samples for the round, removing the oldest 256 at a time. A warning appears when the requested history may be incomplete. Up to 500 fight summaries are retained separately. When no matching samples remain, Auto uses summary totals and pins show fight IDs.
 
 ## Review and verification
+
+### Legacy panel audit
+
+Compared the original regular, extended and single-player panels at `13deaf3d329` against the server links, verb dispatcher and TGUI controls. The two old roster views share one searchable roster. Expand a row instead of hovering for details. Controls still depend on rights, the body type and whether a client is connected.
+
+| Area | Controls checked in source |
+| --- | --- |
+| Roster | Search, refresh by timer, sort, expand, panel, PM, subtle message, VV, jump, follow, logs, notes, kick all or idle lobby players |
+| Account | Rank, IP and computer ID matches, dates, other-server ban lookup, playtime, kick, ban, notes and all eight original mutes plus mute all |
+| Care and movement | Heal, sleep or wake, both cookies, ghost jump, follow, jump to, get, send, thunderdome, cryo and send to lobby |
+| Body changes | All 45 transformation keys matched the server switch. Also checked gib, contents, offer, give, rank and equipment, appearance, random name and Rouny sprites |
+| Additional actions | Freeze or unfreeze, objectives, fingerprints, mark, direct narration, smite, equipment and the xeno panel where applicable |
+
+![Individual actions, including Freeze and Send to Lobby](combat-overview/Actions.png)
+
+This was a source comparison plus focused tests. Live multi-client checks are still needed for prompts, HUD placement, window geometry, actual chat routing, lobby transfers and destructive actions.
+
+### Server checks with BYOND 516.1687
+
+An isolated server saved a synthetic account ban with SQL off. After restarting, the login check rejected that account and the test removed the ban. A third process confirmed the revocation persisted. Separate tests checked expiration, unrelated accounts, freezing without removing other immobilization, and message versus metadata searches.
+
+The timing harness compared the prior and revised attack recorders in one test world. It called each 4,096 times in 64 batches of 64 and measured tick usage. In the stress case, 500 overlapping active fights all contained the same target. The first exact match wins ties so the revised lookup can stop there. This is a best case for the optimization. Non-overlapping fights may still require a full scan.
+
+| Synthetic workload | Prior total | Revised total | Prior slowest batch | Revised slowest batch |
+| --- | ---: | ---: | ---: | ---: |
+| One fight | 233 ms | 274 ms | 7.9 ms | 8.8 ms |
+| 500 overlapping fights | 4,754 ms | 286 ms | 127.7 ms | 10.4 ms |
+
+The first hit took 0.27 ms with SQL off and 0.13 ms with a refused database connection. In the second run the overlapping case took 8,205 ms before and 318 ms after, and the single fight took 247 ms before and 242 ms after. For 500 fights, 12 refreshes averaged 10.2 ms to prepare and encode circles and 23.0 ms with heat enabled. These measurements exclude projectile simulation, networking, rendering and live server load. They cannot identify the cause of a reported one-second stall.
 
 ### Database outage checks
 

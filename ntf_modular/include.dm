@@ -192,6 +192,7 @@
 #include "code\modules\admin\windows\player_logs.dm"
 #include "code\modules\admin\windows\player_overview.dm"
 #include "code\modules\admin\windows\player_panel.dm"
+#include "code\modules\admin\windows\local_bans.dm"
 #include "code\modules\admin\tests\admin_windows.dm"
 #include "code\modules\admin\admin_verbs.dm"
 #include "code\modules\admin\whitelist.dm"

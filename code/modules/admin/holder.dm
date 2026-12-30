@@ -119,6 +119,7 @@
 		activate()
 	if(owner != C || C.holder != src || !href_token)
 		href_token = GenerateToken()
+		ban_mode_until = 0
 		sound_requests.Cut()
 	owner = C
 	owner.holder = src
@@ -133,6 +134,7 @@
 	if(!leaving || owner != leaving)
 		return
 	href_token = null
+	ban_mode_until = 0
 	sound_requests.Cut()
 	for(var/window_key in admin_windows)
 		SStgui.close_uis(admin_windows[window_key])

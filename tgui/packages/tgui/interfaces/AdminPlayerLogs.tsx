@@ -11,12 +11,14 @@ import {
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
+  AdminWindowControls,
   AdminWindowData,
   Connection,
   DANGER,
   MUTED,
   PlaceButton,
   plain,
+  useAdminSize,
   WARNING,
 } from './AdminTools/common';
 
@@ -28,6 +30,7 @@ type Data = AdminWindowData & {
   counts: Record<string, number>;
   shown_types: number;
   search: string;
+  search_metadata: boolean;
   by_player: boolean;
   can_switch: boolean;
   key?: string;
@@ -154,6 +157,7 @@ const highlight = (text: string, search: string): ReactNode => {
 };
 
 export const AdminPlayerLogs = () => {
+  const { width } = useAdminSize();
   const { act, data } = useBackend<Data>();
   const { lines = [], counts = {}, shown_types, search, ckey } = data;
   const countOf = (types: number) =>
@@ -171,7 +175,12 @@ export const AdminPlayerLogs = () => {
     data.by_player && data.key ? data.key : plain(data.body_name) || 'Nobody';
 
   return (
-    <Window title={`Logs: ${who}`} width={900} height={720}>
+    <Window
+      buttons={<AdminWindowControls />}
+      title={`Logs: ${who}`}
+      width={820}
+      height={600}
+    >
       <Window.Content className="AdminWindow">
         <Stack vertical fill>
           <Stack.Item>
@@ -284,13 +293,30 @@ export const AdminPlayerLogs = () => {
                   })}
                 </Stack.Item>
               </Stack>
-              <Input
-                fluid
-                expensive
-                value={search}
-                placeholder="Search these logs: a name, a weapon, a word, a place"
-                onChange={(value) => act('search', { search: value })}
-              />
+              <Stack align="center">
+                <Stack.Item grow>
+                  <Input
+                    fluid
+                    expensive
+                    value={search}
+                    placeholder={
+                      data.search_metadata
+                        ? 'Search messages and entry details'
+                        : 'Search message text'
+                    }
+                    onChange={(value) => act('search', { search: value })}
+                  />
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    selected={!!data.search_metadata}
+                    tooltip="Also search names, places and internal log details"
+                    onClick={() => act('search_metadata')}
+                  >
+                    Include details
+                  </Button>
+                </Stack.Item>
+              </Stack>
             </Section>
           </Stack.Item>
           <Stack.Item grow>
@@ -311,6 +337,8 @@ export const AdminPlayerLogs = () => {
                 <Line
                   key={`${line.entry}${line.type}${index}`}
                   line={line}
+                  compact={width < 660}
+                  metadata={!!data.search_metadata}
                   search={search}
                 />
               ))}
@@ -322,7 +350,12 @@ export const AdminPlayerLogs = () => {
   );
 };
 
-const Line = (props: { line: LogLine; search: string }) => {
+const Line = (props: {
+  line: LogLine;
+  search: string;
+  compact: boolean;
+  metadata: boolean;
+}) => {
   const { line, search } = props;
   const { time, name, health, place } = parseEntry(line.entry);
   const group = GROUPS.find((each) => each.types & line.type);
@@ -339,13 +372,21 @@ const Line = (props: { line: LogLine; search: string }) => {
           {highlight(name, search)}
         </Box>
         {highlight(tidyMessage(line.message), search)}
+        {props.metadata &&
+          !!search &&
+          line.entry.toLowerCase().includes(search.toLowerCase()) && (
+            <Box color={MUTED}>{highlight(stripTags(line.entry), search)}</Box>
+          )}
+        {props.compact && !!place && <PlaceButton place={place} />}
         {line.type & COMBAT && health ? (
           <Box inline ml={1} color={MUTED}>
             (own health {health})
           </Box>
         ) : null}
       </Stack.Item>
-      <Stack.Item>{!!place && <PlaceButton place={place} />}</Stack.Item>
+      {!props.compact && (
+        <Stack.Item>{!!place && <PlaceButton place={place} />}</Stack.Item>
+      )}
     </Stack>
   );
 };

@@ -350,7 +350,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			var/client/kick_target = M.client
 			if(!kick_target || !check_if_greater_rights_than(kick_target))
 				return
-			if(alert(usr, "Are you sure you want to kick [key_name(M)]?", "Warning", "Yes", "No") != "Yes")
+			if(!confirm_discipline("Are you sure you want to kick [key_name(M)]?"))
 				return
 			if(!kick_target || M?.client != kick_target || !is_active_viewer(usr) || !check_rights(R_BAN) || !check_if_greater_rights_than(kick_target))
 				to_chat(usr, span_warning("Kick cancelled. The target or your permissions changed."))
@@ -2388,7 +2388,7 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 			to_chat(usr, "You may only use this when the game is running.", confidential = TRUE)
 			return
 		var/afkonly = text2num(href_list["afkonly"])
-		if(tgui_alert(usr,"Are you sure you want to kick all [afkonly ? "AFK" : ""] clients from the lobby?", "Message", list("Yes", "No")) != "Yes")
+		if(!confirm_discipline("Are you sure you want to kick all [afkonly ? "AFK" : ""] clients from the lobby?"))
 			to_chat(usr, "Kick clients from lobby aborted", confidential = TRUE)
 			return
 		if(!is_active_viewer(usr) || !check_rights(R_ADMIN) || !check_rights(R_BAN) || !SSticker.IsRoundInProgress())

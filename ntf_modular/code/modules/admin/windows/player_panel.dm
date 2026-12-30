@@ -27,6 +27,27 @@ GLOBAL_LIST_INIT(player_panel_mob_links, list(
 	"rouny" = "togglerouny",
 ))
 
+/// Server allowlist. The existing admin verb dispatcher also checks the caller's rights.
+GLOBAL_LIST_INIT(player_panel_verbs, list(
+	"objectives" = /datum/admin_verb/show_traitor_panel,
+	"smite" = /datum/admin_verb/admin_smite,
+	"narrate" = /datum/admin_verb/narrate_direct,
+	"xeno_panel" = /datum/admin_verb/xeno_panel,
+	"equipment" = /datum/admin_verb/cmd_select_equipment,
+	"mark" = /datum/admin_verb/mark_datum,
+	"fingerprints" = /datum/admin_verb/check_fingerprints,
+))
+
+/// Leave other sources of immobility and incapacitation intact when releasing a body.
+/mob/living/proc/toggle_admin_freeze()
+	if(HAS_TRAIT_FROM(src, TRAIT_IMMOBILE, "admin_freeze"))
+		REMOVE_TRAIT(src, TRAIT_IMMOBILE, "admin_freeze")
+		REMOVE_TRAIT(src, TRAIT_INCAPACITATED, "admin_freeze")
+		return FALSE
+	ADD_TRAIT(src, TRAIT_IMMOBILE, "admin_freeze")
+	ADD_TRAIT(src, TRAIT_INCAPACITATED, "admin_freeze")
+	return TRUE
+
 /// Group name = list(the "transform" admin link's option = what the button says).
 GLOBAL_LIST_INIT(player_panel_transformations, list(
 	"Special" = list("observer" = "Observer", "ai" = "AI", "sectoid" = "Sectoid", "SKELETON" = "Skeleton"),
@@ -60,6 +81,8 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 	.["mutes"] = list(
 		list("name" = "In character", "flag" = MUTE_IC),
 		list("name" = "OOC", "flag" = MUTE_OOC),
+		list("name" = "XOOC", "flag" = MUTE_XOOC),
+		list("name" = "MOOC", "flag" = MUTE_MOOC),
 		list("name" = "LOOC", "flag" = MUTE_LOOC),
 		list("name" = "Prayers", "flag" = MUTE_PRAY),
 		list("name" = "Adminhelp", "flag" = MUTE_ADMINHELP),
@@ -160,6 +183,7 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 		"living" = !!living,
 		"place" = place_data(body),
 		"asleep" = !!living?.IsAdminSleeping(),
+		"frozen" = living && HAS_TRAIT_FROM(living, TRAIT_IMMOBILE, "admin_freeze"),
 		"played" = !!body.key,
 		"body_id" = .["rights"]["logs"] ? body.body_record?.id : null,
 	)
@@ -204,7 +228,10 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 				run_link(list("[action]" = REF(connected.mob)))
 			return
 		if("ban")
-			if(details && check_rights(R_BAN) && database_ready())
+			if(details && check_rights(R_BAN))
+				if(database_issue())
+					owner.local_ban(ckey)
+					return TRUE
 				run_link(list("newbankey" = details.key, "newbanip" = details.ip, "newbancid" = details.cid))
 			return
 		if("ban_database")
@@ -248,16 +275,36 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 			return TRUE
 
 	var/link = GLOB.player_panel_mob_links[action]
-	if(!link && !(action in list("view_variables", "transform", "add_trait", "remove_trait", "strip_trait")))
+	var/verb_type = GLOB.player_panel_verbs[action]
+	if(!link && !verb_type && !(action in list("freeze", "view_variables", "transform", "add_trait", "remove_trait", "strip_trait")))
 		return
 	var/mob/body = target?.resolve()
 	if(!body || panel_target_id(body) != params["target_id"])
 		to_chat(admin, span_warning("The target changed. Check the refreshed panel and try again."))
 		return TRUE
+	if(verb_type)
+		if(action == "xeno_panel" && !isxeno(body))
+			return
+		if(action == "smite" && !isliving(body))
+			return
+		if(action == "equipment" && !ishuman(body) && !isobserver(body))
+			return
+		SSadmin_verbs.dynamic_invoke_verb(admin, verb_type, body)
+		return TRUE
 	if(link)
 		run_link(list("[link]" = REF(body)))
 		return
 	switch(action)
+		if("freeze")
+			if(!isliving(body) || IsAdminAdvancedProcCall() || (body.client && body.client != admin && !check_if_greater_rights_than(body.client)))
+				return
+			var/mob/living/subject = body
+			var/frozen = subject.toggle_admin_freeze()
+			var/change = frozen ? "froze" : "unfroze"
+			log_admin("[key_name(admin)] [change] [key_name(subject)].")
+			message_admins("[ADMIN_TPMONTY(admin.mob)] [change] [ADMIN_TPMONTY(subject)].")
+			to_chat(subject, span_warning("An administrator [change] you."))
+			return TRUE
 		if("view_variables")
 			view_variables(body)
 		if("transform")

@@ -86,6 +86,7 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 	return list(
 		// Seconds since midnight, by the same clock as people's logs. Everything else is sent as seconds ago.
 		"clock" = text2num(time_stamp("hh")) * 3600 + text2num(time_stamp("mm")) * 60 + text2num(time_stamp("ss")),
+		"ban_mode" = owner.ban_mode_until > world.time && check_rights_for(admin, R_BAN),
 		"rights" = list(
 			"ban" = check_rights_for(admin, R_BAN),
 			"fun" = check_rights_for(admin, R_FUN),
@@ -139,6 +140,39 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 			combat.player_filter = player_key
 			combat.selected_id = null
 			combat.show()
+			return TRUE
+		if("ban_mode")
+			if(!check_rights(R_BAN) || IsAdminAdvancedProcCall())
+				return TRUE
+			var/client/admin = usr.client
+			if(owner.ban_mode_until > world.time)
+				owner.ban_mode_until = 0
+			else if(tgui_alert(usr, "Skip final Yes/No prompts for kicks, lobby kicks and bans for five minutes?", "Ban mode", list("Enable", "Cancel")) == "Enable")
+				if(!admin || usr?.client != admin || ui_status(usr) != UI_INTERACTIVE || !check_rights(R_BAN))
+					return TRUE
+				owner.ban_mode_until = world.time + 5 MINUTES
+				log_admin_private("[admin.ckey] enabled ban mode for five minutes.")
+			return TRUE
+		if("local_bans")
+			if(check_rights(R_BAN))
+				owner.manage_local_bans()
+			return TRUE
+		if("jump_body")
+			if(!check_rights(R_LOG) || !istext(params["id"]))
+				return TRUE
+			for(var/datum/body_record/record AS in SSround_history.bodies)
+				if(record.id != params["id"])
+					continue
+				var/mob/current = record.body?.resolve()
+				if(current && get_turf(current))
+					run_link(list("observejump" = REF(current)))
+				else
+					var/list/place = record.death_place || (length(record.trail) && record.trail[length(record.trail)])
+					if(place)
+						run_link(list("observecoordjump" = "1", "X" = "[place["x"]]", "Y" = "[place["y"]]", "Z" = "[place["z"]]"))
+					else
+						to_chat(usr, span_warning("This body has no recorded location."))
+				return TRUE
 			return TRUE
 		if("open_body")
 			if(!check_rights(R_LOG) || !istext(params["id"]))

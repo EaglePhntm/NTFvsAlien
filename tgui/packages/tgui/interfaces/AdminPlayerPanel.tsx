@@ -15,7 +15,9 @@ import {
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
 import {
+  AdminWindowControls,
   AdminWindowData,
+  BanMode,
   Connection,
   DANGER,
   duration,
@@ -67,6 +69,7 @@ type Mob = {
   living: boolean;
   place: Place;
   asleep: boolean;
+  frozen: boolean;
   played: boolean;
   body_id?: string;
   health?: number;
@@ -125,7 +128,12 @@ export const AdminPlayerPanel = () => {
     .join(' as ');
 
   return (
-    <Window title={`Player Panel: ${title}`} width={760} height={720}>
+    <Window
+      buttons={<AdminWindowControls />}
+      title={`Player Panel: ${title}`}
+      width={685}
+      height={610}
+    >
       <Window.Content className="AdminWindow">
         <Stack vertical fill>
           <Stack.Item>
@@ -224,7 +232,7 @@ const Header = () => {
             </LabeledList.Item>
           </LabeledList>
         </Stack.Item>
-        <Stack.Item width="270px">
+        <Stack.Item width="37%">
           {!!mob?.living && (
             <>
               <Box mb={0.5}>
@@ -232,6 +240,7 @@ const Header = () => {
                   {mob.state}
                 </Box>
                 {!!mob.asleep && ', kept asleep by an admin'}
+                {!!mob.frozen && ', frozen by an admin'}
               </Box>
               <ProgressBar
                 value={(mob.health || 0) / (mob.max_health || 100)}
@@ -327,8 +336,8 @@ const ActionButton = (props: ActionProps) => {
   const { action, icon, children, color, tooltip, blocked } = props;
   return (
     <Button
-      m={0.3}
-      minWidth="150px"
+      m={0.2}
+      minWidth="124px"
       icon={icon}
       color={color}
       disabled={!!blocked}
@@ -361,6 +370,15 @@ const Actions = () => {
           blocked={notLiving}
         >
           Heal
+        </ActionButton>
+        <ActionButton
+          action="freeze"
+          icon="snowflake"
+          color={mob.frozen ? 'average' : undefined}
+          blocked={notLiving}
+          tooltip="Stop movement and actions without putting this body to sleep"
+        >
+          {mob.frozen ? 'Unfreeze' : 'Freeze'}
         </ActionButton>
         <ActionButton
           action="sleep"
@@ -429,6 +447,52 @@ const Actions = () => {
         <ActionButton action="cryo" icon="snowflake" blocked={notLiving}>
           Cryo
         </ActionButton>
+      </Section>
+      <Section title="Administration">
+        <Box mb={0.5} color={MUTED} style={{ overflowWrap: 'anywhere' }}>
+          Mob type: {mob.type}
+        </Box>
+        <ActionButton action="objectives" icon="list-check">
+          Objectives
+        </ActionButton>
+        <ActionButton action="fingerprints" icon="fingerprint">
+          Fingerprints
+        </ActionButton>
+        <ActionButton
+          action="mark"
+          icon="bookmark"
+          blocked={!rights.debug && 'Requires debug rights'}
+        >
+          Mark object
+        </ActionButton>
+        <ActionButton
+          action="narrate"
+          icon="comment"
+          blocked={!rights.fun && 'Requires fun rights'}
+        >
+          Direct narrate
+        </ActionButton>
+        <ActionButton action="smite" icon="bolt" blocked={notLiving}>
+          Smite
+        </ActionButton>
+        {(mob.kind === 'human' || mob.kind === 'ghost') && (
+          <ActionButton
+            action="equipment"
+            icon="shirt"
+            blocked={!rights.fun && 'Requires fun rights'}
+          >
+            Equipment
+          </ActionButton>
+        )}
+        {mob.kind === 'xeno' && (
+          <ActionButton
+            action="xeno_panel"
+            icon="spider"
+            blocked={!rights.fun && 'Requires fun rights'}
+          >
+            Xeno panel
+          </ActionButton>
+        )}
       </Section>
       <Section title="Change">
         <ActionButton
@@ -505,11 +569,11 @@ const Account = () => {
   const noBan = !rights.ban && 'You need ban rights for this';
   return (
     <>
-      <Section title="Discipline">
+      <Section title="Discipline" buttons={<BanMode />}>
         {data.database_issue && (
           <Box mb={1} color="average">
-            {data.database_issue} Saved notes, local bans and historical
-            playtime are unavailable.
+            {data.database_issue} Bans are saved on this server by account.
+            Saved notes and historical playtime are unavailable.
           </Box>
         )}
         <ActionButton
@@ -524,10 +588,22 @@ const Account = () => {
           action="ban"
           icon="gavel"
           color="bad"
-          blocked={noBan || data.database_issue || false}
-          tooltip="Works after they disconnect too"
+          blocked={noBan}
+          tooltip={
+            data.database_issue
+              ? 'Ban this account on this server, including after a restart'
+              : 'Ban this player, even after a disconnect'
+          }
         >
-          Ban
+          {data.database_issue ? 'Local ban' : 'Ban'}
+        </ActionButton>
+        <ActionButton
+          action="local_bans"
+          icon="list"
+          blocked={noBan}
+          tooltip="Review and remove local server bans"
+        >
+          Review local bans
         </ActionButton>
         <ActionButton
           action="playtime"
@@ -563,7 +639,7 @@ const Account = () => {
           return (
             <Button
               key={mute.name}
-              m={0.3}
+              m={0.2}
               icon={muted ? 'volume-xmark' : 'volume-high'}
               color={muted ? 'bad' : undefined}
               disabled={!!(offline || noBan)}
@@ -575,7 +651,7 @@ const Account = () => {
           );
         })}
         <Button
-          m={0.3}
+          m={0.2}
           disabled={!!(offline || noBan)}
           onClick={() => act('mute', { everything: true })}
         >
@@ -677,7 +753,7 @@ const Transform = () => {
           {Object.entries(options).map(([into, name]) => (
             <Button
               key={into}
-              m={0.3}
+              m={0.2}
               minWidth="110px"
               onClick={() =>
                 act('transform', { into, target_id: mob.target_id })
@@ -831,7 +907,14 @@ const Bodies = () => {
               {typeof body.died_ago === 'number' &&
                 `, died ${duration(body.died_ago)} ago`}
             </Table.Cell>
-            <Table.Cell collapsing>
+            <Table.Cell>
+              <Button
+                icon="location-dot"
+                tooltip="Jump to this body or its last recorded location"
+                onClick={() => act('jump_body', { id: body.id })}
+              >
+                Jump to
+              </Button>
               <Button
                 icon="skull"
                 disabled={!data.rights.logs}

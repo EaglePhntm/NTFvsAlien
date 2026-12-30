@@ -8,19 +8,21 @@ import {
   Section,
   Stack,
   Table,
-  Tabs,
 } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
+  AdminWindowControls,
   AdminWindowData,
+  BanMode,
   Connection,
   MUTED,
   Place,
   PlaceButton,
   plain,
   stateColor,
+  useAdminSize,
 } from './AdminTools/common';
 
 type PlayerRow = Place & {
@@ -97,6 +99,10 @@ const searchText = (player: PlayerRow) =>
 export const AdminPlayerOverview = () => {
   const { act, data } = useBackend<Data>();
   const { players = [], selected, rights } = data;
+  const { width } = useAdminSize();
+  const identifiers = !!rights.ban && width >= 1140;
+  const compact = width < 990;
+  const narrow = width < 680;
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState(0);
   const [sort, setSort] = useState<SortKey>('key');
@@ -116,13 +122,18 @@ export const AdminPlayerOverview = () => {
     );
 
   return (
-    <Window title="Player Panel" width={1180} height={680}>
+    <Window
+      buttons={<AdminWindowControls />}
+      title="Player Panel"
+      width={880}
+      height={560}
+    >
       <Window.Content className="AdminWindow">
         <Stack vertical fill>
           <Stack.Item>
             <Section fitted p={1}>
-              <Stack align="center">
-                <Stack.Item grow>
+              <Stack align="center" wrap>
+                <Stack.Item grow style={{ minWidth: '165px' }}>
                   <Input
                     fluid
                     autoFocus
@@ -135,20 +146,20 @@ export const AdminPlayerOverview = () => {
                     }
                   />
                 </Stack.Item>
-                <Stack.Item>
+                <Stack.Item style={{ whiteSpace: 'normal' }}>
                   <Button
                     disabled={!rights.logs}
                     icon="skull"
                     onClick={() => act('body_history')}
                   >
-                    Body History
+                    {compact ? 'Bodies' : 'Body History'}
                   </Button>
                   <Button
                     disabled={!rights.logs}
                     icon="crosshairs"
                     onClick={() => act('combat')}
                   >
-                    Combat Overview
+                    {compact ? 'Combat' : 'Combat Overview'}
                   </Button>
                   <Button
                     icon="door-open"
@@ -164,31 +175,50 @@ export const AdminPlayerOverview = () => {
                     tooltip="Kick only the idle ones"
                     onClick={() => act('kick_lobby', { afk_only: true })}
                   >
-                    Kick idle in lobby
+                    {compact ? 'Kick idle' : 'Kick idle in lobby'}
                   </Button>
+                  <BanMode />
                 </Stack.Item>
               </Stack>
-              <Tabs mt={1} mb={0}>
+              <Box
+                mt={0.5}
+                style={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}
+              >
                 {FILTERS.map(([name, test], index) => (
-                  <Tabs.Tab
+                  <Button
                     key={name}
                     selected={filter === index}
                     onClick={() => setFilter(index)}
                   >
                     {name} ({players.filter(test).length})
-                  </Tabs.Tab>
+                  </Button>
                 ))}
-              </Tabs>
+              </Box>
             </Section>
           </Stack.Item>
           <Stack.Item grow>
             <Section fill scrollable>
-              <Table>
+              <Table className="AdminRoster">
                 <Table.Row header>
                   {COLUMNS.filter(
-                    ([id]) => rights.ban || (id !== 'ip' && id !== 'cid'),
+                    ([id]) => identifiers || (id !== 'ip' && id !== 'cid'),
                   ).map(([id, name]) => (
-                    <Table.Cell key={id} header pb={1}>
+                    <Table.Cell
+                      key={id}
+                      header
+                      pb={0.5}
+                      width={
+                        id === 'status'
+                          ? narrow
+                            ? '58px'
+                            : '96px'
+                          : id === 'ip'
+                            ? '119px'
+                            : id === 'cid'
+                              ? '94px'
+                              : undefined
+                      }
+                    >
                       <Box
                         inline
                         style={{ cursor: 'pointer' }}
@@ -204,16 +234,27 @@ export const AdminPlayerOverview = () => {
                       </Box>
                     </Table.Cell>
                   ))}
-                  <Table.Cell header collapsing />
+                  <Table.Cell
+                    header
+                    width={narrow ? '64px' : compact ? '153px' : '321px'}
+                  />
                 </Table.Row>
                 {shown.map((player) => (
                   <Fragment key={player.ckey}>
                     <Row
                       player={player}
-                      rights={rights}
+                      identifiers={identifiers}
+                      compact={compact}
+                      narrow={narrow}
                       open={player.ckey === selected}
                     />
-                    {player.ckey === selected && <Details player={player} />}
+                    {player.ckey === selected && (
+                      <Details
+                        player={player}
+                        identifiers={identifiers}
+                        narrow={narrow}
+                      />
+                    )}
                   </Fragment>
                 ))}
               </Table>
@@ -234,17 +275,18 @@ export const AdminPlayerOverview = () => {
 
 type RowProps = {
   player: PlayerRow;
-  rights: Data['rights'];
   open?: boolean;
+  compact: boolean;
+  narrow: boolean;
+  identifiers: boolean;
 };
 
 const Row = (props: RowProps) => {
-  const { act, data } = useBackend<Data>();
-  const { player, rights, open } = props;
+  const { act } = useBackend<Data>();
+  const { player, open, compact, narrow, identifiers } = props;
   const { ckey } = player;
-  const gone = player.kind === 'gone';
   const name = plain(player.name);
-  const realName = plain(player.real_name);
+
   return (
     <Table.Row
       className="candystripe"
@@ -253,11 +295,26 @@ const Row = (props: RowProps) => {
       backgroundColor={open ? 'rgba(255, 255, 255, 0.12)' : undefined}
       onClick={() => act('select', { ckey })}
     >
-      <Table.Cell collapsing py={0.5} pr={2}>
+      <Table.Cell py={0.25}>
         <Icon name={open ? 'chevron-down' : 'chevron-right'} mr={1} />
-        <Connection {...player} />
+        <Box
+          inline
+          color={
+            !player.connected ? '#ff807a' : player.idle ? '#ffbf5b' : '#66cf79'
+          }
+        >
+          {!player.connected
+            ? narrow
+              ? 'Off'
+              : 'Offline'
+            : player.idle
+              ? 'Idle'
+              : narrow
+                ? 'On'
+                : 'Online'}
+        </Box>
       </Table.Cell>
-      <Table.Cell pr={2} bold>
+      <Table.Cell pr={0.5} bold>
         {player.key}
         {player.rank && (
           <Box inline ml={1} color="#7fb2ff">
@@ -265,82 +322,126 @@ const Row = (props: RowProps) => {
           </Box>
         )}
       </Table.Cell>
-      <Table.Cell pr={2}>
-        {name}
-        {realName !== name && (
-          <Box inline ml={1} color={MUTED}>
-            really {realName}
-          </Box>
-        )}
-      </Table.Cell>
-      <Table.Cell pr={2}>
+      <Table.Cell pr={0.5}>{player.kind === 'lobby' ? '—' : name}</Table.Cell>
+      <Table.Cell pr={0.5}>
         {player.role}
-        {player.state && (
+        {!compact && player.kind !== 'lobby' && player.state && (
           <Box inline ml={1} color={stateColor(player.state)}>
             {player.state}
           </Box>
         )}
       </Table.Cell>
-      {!!rights.ban && (
+      {identifiers && (
         <>
-          <Table.Cell collapsing pr={2}>
-            {player.cid || '—'}
-          </Table.Cell>
-          <Table.Cell collapsing pr={2}>
-            {player.ip || '—'}
-          </Table.Cell>
+          <Table.Cell pr={0.5}>{player.cid || '—'}</Table.Cell>
+          <Table.Cell pr={0.5}>{player.ip || '—'}</Table.Cell>
         </>
       )}
-      <Table.Cell collapsing textAlign="right">
+      <Table.Cell textAlign="right">
         <Box onClick={(event) => event.stopPropagation()}>
-          <Button icon="user" onClick={() => act('open_player', { ckey })}>
-            Player Panel
-          </Button>
-          <Button
-            icon="location-dot"
-            disabled={gone || player.kind === 'lobby'}
-            tooltip="Go there as a ghost"
-            onClick={() => act('jump', { ckey })}
-          >
-            Jump
-          </Button>
-          <Button
-            icon="eye"
-            disabled={gone || player.kind === 'lobby'}
-            tooltip="Follow them as a ghost"
-            onClick={() => act('follow', { ckey })}
-          >
-            Follow
-          </Button>
-          <Button
-            icon="scroll"
-            disabled={!rights.logs}
-            onClick={() => act('open_player_logs', { ckey })}
-          >
-            Logs
-          </Button>
-          <Button
-            icon="note-sticky"
-            disabled={!rights.ban || !!data.database_issue}
-            tooltip={data.database_issue || undefined}
-            onClick={() => act('notes', { ckey })}
-          >
-            Notes
-          </Button>
+          <RowButtons player={player} compact={compact} narrow={narrow} />
         </Box>
       </Table.Cell>
     </Table.Row>
   );
 };
 
-const Details = (props: { player: PlayerRow }) => {
+const RowButtons = ({
+  player,
+  compact,
+  narrow,
+}: {
+  player: PlayerRow;
+  compact?: boolean;
+  narrow?: boolean;
+}) => {
+  const { act, data } = useBackend<Data>();
+  const { ckey } = player;
+  const away = player.kind === 'gone' || player.kind === 'lobby';
+  return (
+    <>
+      <Button
+        icon="user"
+        tooltip="Player Panel"
+        onClick={() => act('open_player', { ckey })}
+      >
+        {!compact && 'Panel'}
+      </Button>
+      <Button
+        icon="location-dot"
+        tooltip="Jump as a ghost"
+        disabled={away}
+        onClick={() => act('jump', { ckey })}
+      >
+        {!compact && 'Jump'}
+      </Button>
+      {!narrow && (
+        <>
+          <Button
+            icon="eye"
+            tooltip="Follow as a ghost"
+            disabled={away}
+            onClick={() => act('follow', { ckey })}
+          >
+            {!compact && 'Follow'}
+          </Button>
+          <Button
+            icon="scroll"
+            tooltip="Logs"
+            disabled={!data.rights.logs}
+            onClick={() => act('open_player_logs', { ckey })}
+          >
+            {!compact && 'Logs'}
+          </Button>
+          <Button
+            icon="note-sticky"
+            tooltip={data.database_issue || 'Notes'}
+            disabled={!data.rights.ban || !!data.database_issue}
+            onClick={() => act('notes', { ckey })}
+          >
+            {!compact && 'Notes'}
+          </Button>
+        </>
+      )}
+    </>
+  );
+};
+
+const Details = (props: {
+  player: PlayerRow;
+  identifiers: boolean;
+  narrow: boolean;
+}) => {
   const { act, data } = useBackend<Data>();
   const { player } = props;
   const { ckey } = player;
   const gone = player.kind === 'gone';
   return (
     <Table.Row backgroundColor="rgba(255, 255, 255, 0.06)">
-      <Table.Cell colSpan={data.rights.ban ? 7 : 5} p={1}>
+      <Table.Cell colSpan={props.identifiers ? 7 : 5} p={1}>
+        <Box
+          mb={0.5}
+          style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}
+        >
+          <Connection {...player} /> · {player.key} · {plain(player.name)}{' '}
+          {player.role} {player.state}
+          {player.kind !== 'lobby' &&
+            !!player.real_name &&
+            plain(player.real_name) !== plain(player.name) && (
+              <> · Real name: {plain(player.real_name)}</>
+            )}
+          {!!data.rights.ban && !props.identifiers && (
+            <>
+              {' '}
+              · CID {player.cid || '—'} · IP {player.ip || '—'}
+            </>
+          )}
+          {props.narrow && (
+            <Box mt={0.5}>
+              <RowButtons player={player} />
+            </Box>
+          )}
+        </Box>
         <Stack align="center" wrap>
           <Stack.Item>
             {player.connected ? 'At' : 'Last at'} <PlaceButton place={player} />

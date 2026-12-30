@@ -9,6 +9,8 @@
 #define MUTE_LOOC (1<<5)
 #define MUTE_TTS (1<<6)
 #define MUTE_INTERNET_REQUEST (1<<7)
+#define MUTE_XOOC (1<<8)
+#define MUTE_MOOC (1<<9)
 #define MUTE_ALL (~0)
 
 //Some constants for DB_Ban

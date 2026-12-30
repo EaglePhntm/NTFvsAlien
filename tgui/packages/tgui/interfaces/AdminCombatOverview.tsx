@@ -25,6 +25,7 @@ import {
   pixel,
 } from './AdminTools/combat';
 import {
+  AdminWindowControls,
   AdminWindowData,
   clockTime,
   DANGER,
@@ -33,6 +34,7 @@ import {
   Place,
   PlaceButton,
   plain,
+  useAdminSize,
   WARNING,
 } from './AdminTools/common';
 
@@ -96,7 +98,6 @@ type Data = AdminWindowData & {
   explosions: (Place & { ago: number; text: string })[];
 };
 
-const MAP_SIZE = 500;
 /** One hue for how much fighting there was. */
 const FIGHT_COLOR = '#ff9d2e';
 
@@ -119,6 +120,18 @@ const describeSides = (sides: Record<string, number>) =>
     .join(' vs ');
 
 export const AdminCombatOverview = () => {
+  const { width, height } = useAdminSize();
+  const small = width < 780;
+  const [showMap, setShowMap] = useState(true);
+  const mapSize = Math.max(
+    240,
+    Math.min(
+      500,
+      height - 305,
+      small ? width - 58 : Math.floor(width * 0.46) - 32,
+    ),
+  );
+
   const { act, data } = useBackend<Data>();
   const {
     fights = [],
@@ -217,17 +230,37 @@ export const AdminCombatOverview = () => {
 
   return (
     <Window
+      buttons={
+        <>
+          {small && (
+            <Button
+              icon={showMap ? 'list' : 'map'}
+              onClick={() => setShowMap(!showMap)}
+            >
+              {showMap ? 'Details' : 'Map'}
+            </Button>
+          )}
+          <AdminWindowControls />
+        </>
+      }
       title={
         data.player_filter
           ? 'Combat Overview · ' + data.player_filter
           : 'Combat Overview'
       }
-      width={1220}
-      height={780}
+      width={1050}
+      height={700}
     >
       <Window.Content className="AdminWindow">
         <Stack fill>
-          <Stack.Item width={`${MAP_SIZE + 24}px`}>
+          <Stack.Item
+            style={{
+              display: small && !showMap ? 'none' : undefined,
+              overflowY: 'auto',
+              overflowX: 'hidden',
+            }}
+            width={`${small ? width - 20 : mapSize + 28}px`}
+          >
             <Stack vertical fill>
               <Stack.Item>
                 <Section
@@ -288,8 +321,31 @@ export const AdminCombatOverview = () => {
                       </Button>
                     ))}
                   </Box>
+                  {map && (
+                    <Box mb={0.5} color="#ccd4dd">
+                      {heat && frame.total ? (
+                        <>
+                          Low{' '}
+                          <Box
+                            inline
+                            mx={0.4}
+                            style={{
+                              height: 9,
+                              width: 80,
+                              background:
+                                'linear-gradient(90deg,#762c38,#ff5338,#ffac16,#ffffac)',
+                            }}
+                          />{' '}
+                          High
+                        </>
+                      ) : (
+                        'Orange circles count attacks · † death only'
+                      )}
+                    </Box>
+                  )}
                   {map ? (
                     <FightMap
+                      size={mapSize}
                       key={map.z}
                       map={map}
                       fights={local}
@@ -297,7 +353,10 @@ export const AdminCombatOverview = () => {
                       heat={heat}
                       selected={selected}
                       hover={hover}
-                      onSelect={select}
+                      onSelect={(id) => {
+                        select(id);
+                        if (small) setShowMap(false);
+                      }}
                       explosions={
                         showBlasts
                           ? explosions.filter(
@@ -320,7 +379,7 @@ export const AdminCombatOverview = () => {
                   )}
                 </Section>
               </Stack.Item>
-              <Stack.Item grow>
+              <Stack.Item grow style={{ minHeight: 125 }}>
                 <Timeline
                   period={period}
                   setPeriod={(next) => {
@@ -331,7 +390,11 @@ export const AdminCombatOverview = () => {
               </Stack.Item>
             </Stack>
           </Stack.Item>
-          <Stack.Item grow basis={0}>
+          <Stack.Item
+            grow
+            basis={0}
+            style={{ display: small && showMap ? 'none' : undefined }}
+          >
             <Stack vertical fill>
               {map && heat && local.length > 0 && (
                 <Stack.Item>
@@ -608,6 +671,7 @@ const FightCard = (props: CardProps) => {
 };
 
 type MapProps = {
+  size: number;
   map: MapPicture;
   fights: Fight[];
   selected?: Fight;
@@ -619,6 +683,7 @@ type MapProps = {
 };
 
 const FightMap = (props: MapProps) => {
+  const mapSize = props.size;
   const { map, fights, frame, heat, hover, selected, explosions, onSelect } =
     props;
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -627,7 +692,7 @@ const FightMap = (props: MapProps) => {
   }, [map, frame.points, heat]);
   const spot = (p: Place) => pixel(map, p.x!, p.y!);
   const whole = { x: map.width / 2, y: map.height / 2, zoom: 1 };
-  const base = MAP_SIZE / Math.max(map.width, map.height);
+  const base = mapSize / Math.max(map.width, map.height);
   const fit = useMemo(() => {
     const coords = [
       ...(heat ? frame.points : []),
@@ -643,16 +708,16 @@ const FightMap = (props: MapProps) => {
       y1 = Math.max(...ys);
     const zoom = Math.min(
       5,
-      (MAP_SIZE - 88) / Math.max(1, (x1 - x0) * base, (y1 - y0) * base),
+      (mapSize - 88) / Math.max(1, (x1 - x0) * base, (y1 - y0) * base),
     );
     return zoom <= 1 ? whole : { x: (x0 + x1) / 2, y: (y0 + y1) / 2, zoom };
-  }, [frame, fights, explosions, heat, map]);
+  }, [frame, fights, explosions, heat, map, mapSize]);
   const [manual, setManual] = useState<typeof whole | null>(null);
   useEffect(() => setManual(null), [selected?.id]);
   const view = manual || fit;
   const scale = base * view.zoom;
-  const left = (x: number) => MAP_SIZE / 2 + (x - view.x) * scale;
-  const top = (y: number) => MAP_SIZE / 2 + (y - view.y) * scale;
+  const left = (x: number) => mapSize / 2 + (x - view.x) * scale;
+  const top = (y: number) => mapSize / 2 + (y - view.y) * scale;
   const zoomBy = (factor: number, dx = 0, dy = 0) => {
     const zoom = Math.min(10, Math.max(1, view.zoom * factor));
     const drift = (1 - view.zoom / zoom) / scale;
@@ -669,8 +734,8 @@ const FightMap = (props: MapProps) => {
   const click = useRef<{ x: number; y: number } | null>(null);
   const nearest = (e: MouseEvent) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = view.x + (e.clientX - rect.left - MAP_SIZE / 2) / scale;
-    const y = view.y + (e.clientY - rect.top - MAP_SIZE / 2) / scale;
+    const x = view.x + (e.clientX - rect.left - mapSize / 2) / scale;
+    const y = view.y + (e.clientY - rect.top - mapSize / 2) / scale;
     let best = Math.max(2, 10 / scale) ** 2;
     let pick: (typeof frame.points)[number] | null = null;
     for (const point of frame.points) {
@@ -721,7 +786,7 @@ const FightMap = (props: MapProps) => {
           .sort((a, b) => b.attacks - a.attacks)
           .map((f) => ({
             ...f,
-            label: String(f.id),
+            label: f.attacks ? String(f.attacks) : '†',
             color: f.ongoing ? '#ffae40' : '#e89346',
             info: `${count(f.attacks, 'attack')} · ${count(f.deaths, 'death')} · ${whenText(f)}`,
           }));
@@ -729,8 +794,9 @@ const FightMap = (props: MapProps) => {
   return (
     <Box
       position="relative"
-      width={`${MAP_SIZE}px`}
-      height={`${MAP_SIZE}px`}
+      mx="auto"
+      width={`${mapSize}px`}
+      height={`${mapSize}px`}
       backgroundColor="#10151a"
       overflow="hidden"
       style={{ userSelect: 'none', cursor: pointed ? 'crosshair' : 'grab' }}
@@ -764,8 +830,8 @@ const FightMap = (props: MapProps) => {
         const rect = e.currentTarget.getBoundingClientRect();
         zoomBy(
           e.deltaY < 0 ? 1.4 : 1 / 1.4,
-          e.clientX - rect.left - MAP_SIZE / 2,
-          e.clientY - rect.top - MAP_SIZE / 2,
+          e.clientX - rect.left - mapSize / 2,
+          e.clientY - rect.top - mapSize / 2,
         );
       }}
     >
@@ -967,35 +1033,6 @@ const FightMap = (props: MapProps) => {
         </Button>
         <Button onClick={() => setManual(whole)}>Whole map</Button>
       </Box>
-      {markers.length > 0 && (
-        <Box
-          position="absolute"
-          right="6px"
-          bottom="6px"
-          px={0.6}
-          py={0.3}
-          backgroundColor="rgba(8,12,18,.9)"
-        >
-          {heat && !!frame.total ? (
-            <>
-              Low{' '}
-              <Box
-                inline
-                mx={0.4}
-                style={{
-                  height: 9,
-                  width: 80,
-                  background:
-                    'linear-gradient(90deg,#762c38,#ff5338,#ffac16,#ffffac)',
-                }}
-              />{' '}
-              High
-            </>
-          ) : (
-            'Fight ID · size = attacks'
-          )}
-        </Box>
-      )}
     </Box>
   );
 };
@@ -1015,14 +1052,15 @@ const Timeline = (props: TimelineProps) => {
   return (
     <Section
       fill
-      title="Round activity"
+      title="Activity"
       buttons={PERIODS.map(([name, seconds]) => (
         <Button
           key={name}
+          tooltip={name}
           selected={period.to === 0 && period.from === seconds}
           onClick={() => setPeriod({ from: seconds, to: 0 })}
         >
-          {name}
+          {Number.isFinite(seconds) ? seconds / 60 + 'm' : 'Round'}
         </Button>
       ))}
     >

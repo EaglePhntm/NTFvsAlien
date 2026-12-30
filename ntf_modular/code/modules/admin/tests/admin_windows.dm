@@ -4,7 +4,29 @@
 	focus = TRUE
 #endif
 
+
+/datum/local_admin_bans/unit_test/path(slot)
+	return "data/unit_test_local_bans_[slot].json"
+
+/datum/unit_test/admin_windows/proc/check_local_bans()
+	var/datum/local_admin_bans/unit_test/bans = allocate(/datum/local_admin_bans/unit_test)
+	for(var/slot in 0 to 1)
+		fdel(bans.path(slot))
+	var/list/item = list("by" = "testadmin", "reason" = "test reason", "until" = 0)
+	TEST_ASSERT(bans.store("bantest", item), "Could not write local ban")
+	var/datum/local_admin_bans/unit_test/reloaded = allocate(/datum/local_admin_bans/unit_test)
+	TEST_ASSERT(reloaded.active("bantest") && !reloaded.active("other"), "Reload lost ban or blocked a different account")
+	TEST_ASSERT(reloaded.store("bantest", null), "Local unban failed")
+	var/datum/local_admin_bans/unit_test/after = allocate(/datum/local_admin_bans/unit_test)
+	TEST_ASSERT(!after.active("bantest"), "Unban did not survive reload")
+	item["until"] = world.realtime - 1 HOURS
+	TEST_ASSERT(after.store("expired", item) && !after.active("expired"), "Expired ban is active")
+	for(var/slot in 0 to 1)
+		fdel(bans.path(slot))
+
 /datum/unit_test/admin_windows/Run()
+	check_local_bans()
+	TEST_ASSERT(!(MUTE_XOOC & (MUTE_MOOC|MUTE_OOC)) && !(MUTE_MOOC & MUTE_OOC), "Team mute flags overlap")
 	for(var/window_type in list(/datum/admin_window/player/panel, /datum/admin_window/player_overview, /datum/admin_window/player/logs, /datum/admin_window/body_history, /datum/admin_window/combat_overview))
 		var/datum/admin_window/window = allocate(window_type)
 		var/history = (window_type in list(/datum/admin_window/player/logs, /datum/admin_window/body_history, /datum/admin_window/combat_overview))
@@ -101,6 +123,16 @@
 	TEST_ASSERT_EQUAL(initial(xurrender.individual_log_type), LOG_SURRENDER, "Missing xeno surrender")
 
 	var/datum/admin_window/player/logs/log_window = allocate(/datum/admin_window/player/logs)
+	details.logging["[LOG_SAY]"] = list("test (/mob/living/carbon/xenomorph)" = "No thermal vision", "other" = "Xeno here")
+	log_window.search = "xeno"
+	var/list/search_results = log_window.log_data(details, null)
+	TEST_ASSERT_EQUAL(search_results["found"], 1, "Search matched hidden mob metadata")
+	TEST_ASSERT(!log_window.log_message_matches("Hello (/mob/living/carbon/xenomorph)", "xeno"), "Search matched hidden type path")
+	log_window.search_metadata = TRUE
+	search_results = log_window.log_data(details, null)
+	TEST_ASSERT_EQUAL(search_results["found"], 2, "Metadata search omitted a matching row")
+	log_window.search = ""
+	details.logging.Cut()
 	var/speech_types = LOG_SAY | LOG_WHISPER | LOG_SPEECH_INDICATORS
 	log_window.toggle_types(LOG_ATTACK)
 	TEST_ASSERT_EQUAL(log_window.shown_types, LOG_ATTACK, "First click should isolate one category")
@@ -121,6 +153,10 @@
 	var/mob/living/carbon/human/first = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/second = allocate(/mob/living/carbon/human)
 	var/datum/admin_window/player/panel/panel = allocate(/datum/admin_window/player/panel)
+	ADD_TRAIT(first, TRAIT_IMMOBILE, "test_freeze")
+	TEST_ASSERT(first.toggle_admin_freeze() && HAS_TRAIT(first, TRAIT_INCAPACITATED), "Freeze did not incapacitate")
+	TEST_ASSERT(!first.toggle_admin_freeze() && HAS_TRAIT_FROM(first, TRAIT_IMMOBILE, "test_freeze"), "Unfreeze removed other immobility")
+	REMOVE_TRAIT(first, TRAIT_IMMOBILE, "test_freeze")
 	panel.target = WEAKREF(first)
 	TEST_ASSERT(panel_target_id(first) != panel_target_id(second), "Different mobs share a panel target")
 	TEST_ASSERT_EQUAL(panel.get_target(), first, "Wrong body selected")

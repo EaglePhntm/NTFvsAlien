@@ -1,7 +1,13 @@
+import { useEffect, useState } from 'react';
 import { Box, Button } from 'tgui-core/components';
 import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../../backend';
+import {
+  getWindowPosition,
+  getWindowSize,
+  setWindowPosition,
+} from '../../drag';
 
 export type Place = {
   area?: string;
@@ -12,6 +18,7 @@ export type Place = {
 
 export type AdminWindowData = {
   clock: number;
+  ban_mode: boolean;
   rights: {
     ban: boolean;
     fun: boolean;
@@ -115,5 +122,88 @@ export const Connection = (props: ConnectionProps) => {
     <Box inline color={GOOD}>
       ● Connected
     </Box>
+  );
+};
+
+export const useAdminSize = () => {
+  const [size, setSize] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
+  useEffect(() => {
+    const resize = () =>
+      setSize({ width: window.innerWidth, height: window.innerHeight });
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
+  return size;
+};
+
+type Geometry = { size: [number, number]; pos: [number, number] };
+
+export const AdminWindowControls = () => {
+  const [previous, setPrevious] = useState<Geometry>();
+  const [rolled, setRolled] = useState(false);
+  const resize = (width: number, height: number) =>
+    Byond.winset(Byond.windowId, {
+      size: Math.round(width) + 'x' + Math.round(height),
+    });
+  const restore = () => {
+    if (!previous) return;
+    resize(...previous.size);
+    setWindowPosition(previous.pos);
+    setPrevious(undefined);
+    setRolled(false);
+  };
+  const changeSize = (small: boolean) => {
+    if ((small && rolled) || (!small && previous)) {
+      restore();
+      return;
+    }
+    if (!previous) {
+      setPrevious({ size: getWindowSize(), pos: getWindowPosition() });
+    }
+    const scale = window.devicePixelRatio || 1;
+    if (small) {
+      resize(285 * scale, 34 * scale);
+      setRolled(true);
+    } else {
+      setWindowPosition([0, 0]);
+      resize(
+        window.screen.availWidth * scale,
+        window.screen.availHeight * scale,
+      );
+    }
+  };
+  return (
+    <>
+      {!rolled && (
+        <Button
+          icon="window-minimize"
+          tooltip="Minimize to title bar"
+          onClick={() => changeSize(true)}
+        />
+      )}
+      <Button
+        icon={previous ? 'window-restore' : 'window-maximize'}
+        tooltip={previous ? 'Restore size and position' : 'Maximize'}
+        onClick={() => changeSize(false)}
+      />
+    </>
+  );
+};
+
+export const BanMode = () => {
+  const { act, data } = useBackend<AdminWindowData>();
+  if (!data.rights.ban) return null;
+  return (
+    <Button
+      icon="gavel"
+      color={data.ban_mode ? 'bad' : undefined}
+      tooltip="Skip final kick and ban confirmations for five minutes, including lobby kicks"
+      onClick={() => act('ban_mode')}
+    >
+      {data.ban_mode ? 'Ban mode ON' : 'Ban mode'}
+    </Button>
   );
 };

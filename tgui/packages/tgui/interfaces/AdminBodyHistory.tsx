@@ -14,6 +14,7 @@ import {
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
+  AdminWindowControls,
   AdminWindowData,
   clockTime,
   DANGER,
@@ -24,6 +25,7 @@ import {
   PlaceButton,
   plain,
   stateColor,
+  useAdminSize,
   WARNING,
 } from './AdminTools/common';
 
@@ -83,6 +85,7 @@ const EVENT_LOOKS: Record<string, [string, string]> = {
 };
 
 export const AdminBodyHistory = () => {
+  const { width } = useAdminSize();
   const { act, data } = useBackend<Data>();
   const { bodies = [], selected, center, range, players_only } = data;
   const [search, setSearch] = useState('');
@@ -104,10 +107,15 @@ export const AdminBodyHistory = () => {
     .slice(0, 300);
 
   return (
-    <Window title="Body History" width={1000} height={700}>
+    <Window
+      buttons={<AdminWindowControls />}
+      title="Body History"
+      width={900}
+      height={610}
+    >
       <Window.Content className="AdminWindow">
         <Stack fill>
-          <Stack.Item width="330px">
+          <Stack.Item width={Math.min(330, Math.floor(width * 0.34)) + 'px'}>
             <Section
               fill
               scrollable
@@ -216,14 +224,23 @@ const Details = (props: { body: BodyDetails }) => {
       scrollable
       title={plain(body.name)}
       buttons={
-        <Button
-          icon="scroll"
-          disabled={!data.rights.logs}
-          tooltip="Works after the body is gone too"
-          onClick={() => act('body_logs', { id: body.id })}
-        >
-          This body&apos;s Logs
-        </Button>
+        <>
+          <Button
+            icon="location-dot"
+            tooltip="Jump to this body or its last recorded location"
+            onClick={() => act('jump_body', { id: body.id })}
+          >
+            Jump to
+          </Button>
+          <Button
+            icon="scroll"
+            disabled={!data.rights.logs}
+            tooltip="Works after the body is gone too"
+            onClick={() => act('body_logs', { id: body.id })}
+          >
+            Logs
+          </Button>
+        </>
       }
     >
       <LabeledList>

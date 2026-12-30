@@ -9,6 +9,7 @@
 	/// The LOG_* flags to show.
 	var/shown_types = INDIVIDUAL_SHOW_ALL_LOG
 	var/search = ""
+	var/search_metadata = FALSE
 	/// Everything of this player, whichever mob they were in, or everything of one body, whoever was in it.
 	var/by_player = TRUE
 	/// A /datum/body_record whose logs to show, which works after the mob is gone.
@@ -41,7 +42,7 @@
 			var/entry = entries[i]
 			var/display_entry = href_for_log(entry)
 			var/message = href_for_log(entries[entry])
-			if(needle && !findtext(display_entry, needle) && !findtext(message, needle))
+			if(needle && !(search_metadata && findtext(display_entry, needle)) && !log_message_matches(message, needle))
 				continue
 			lines += list(list("type" = type_flag, "entry" = display_entry, "message" = message, "index" = i))
 			if(++kept > LOG_LINES_SHOWN)
@@ -54,6 +55,7 @@
 	.["counts"] = counts
 	.["shown_types"] = shown_types
 	.["search"] = search
+	.["search_metadata"] = search_metadata
 	.["by_player"] = !!from_player
 	.["can_switch"] = !!details && !!(body_record || body)
 	.["key"] = details?.key
@@ -61,6 +63,15 @@
 	.["connected"] = ckey && !!GLOB.directory[ckey]
 	.["disconnected_ago"] = .["connected"] ? null : seconds_since(details?.disconnected_at)
 	.["body_name"] = body_record?.name || body?.real_name || body?.name || details?.last_name
+
+/// Match the text shown by tidyMessage, excluding links and internal DM type paths.
+/datum/admin_window/player/logs/proc/log_message_matches(message, needle)
+	if(!istext(message))
+		return FALSE
+	if(!findtext(message, "<") && !findtext(message, "(/") && !findtext(message, "&"))
+		return findtext(message, needle)
+	var/static/regex/hidden = regex(@"<[^>]*>|\((/[a-z_]+)+\)|\([^()]+ \(\d+, \d+, \d+\)\)", "gi")
+	return findtext(html_decode(hidden.Replace(message, "")), needle)
 
 /// Newest first. Entries start with "\[YYYY-MM-DD hh:mm:ss]", and only those of one type know their order within a second.
 /proc/cmp_log_line_dsc(list/a, list/b)
@@ -89,6 +100,9 @@
 		if("set_types")
 			if(isnum(params["types"]))
 				shown_types = params["types"] & INDIVIDUAL_SHOW_ALL_LOG
+			return TRUE
+		if("search_metadata")
+			search_metadata = !search_metadata
 			return TRUE
 		if("search")
 			if(istext(params["search"]))

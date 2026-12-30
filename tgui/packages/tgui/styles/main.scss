@@ -55,3 +55,37 @@
 :root {
   --scaling-amount: 1;
 }
+
+.AdminWindow {
+  font-size: 0.94rem;
+
+  .AdminRoster {
+    table-layout: fixed;
+    width: 100%;
+
+    td:not([colspan]), th {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      padding: 0.22rem 0.35rem;
+    }
+  }
+
+  .Section__title {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 1020px) {
+    .Section__title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .Section__buttons {
+      position: static;
+      white-space: normal;
+    }
+  }
+}
