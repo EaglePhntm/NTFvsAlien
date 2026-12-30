@@ -172,7 +172,7 @@
 
 /datum/supply_packs/modular_exosuit/resin_builder
 	name = "Exosuit Metal Resin Builder"
-	notes = "Sprays quick-setting barricades and walls out of metal and plasteel sheets."
+	notes = "Sprays quick-setting barricades and walls out of metal and plasteel sheets, and upgrades barricades from a distance."
 	contains = list(/obj/item/mecha_parts/mecha_equipment/resin_builder)
 	cost = 35
 
