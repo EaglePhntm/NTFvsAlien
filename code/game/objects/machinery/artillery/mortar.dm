@@ -407,10 +407,12 @@
 		amount_to_fire = length(chamber_items)
 	//Probably easier to declare and update a counter than it is to keep accessing a client and datum multiple times
 	var/shells_fired = 0
+	var/list/payloads = list()
 	var/war_crimes_counter = 0
 	for(var/i = 1 to amount_to_fire)
 		var/turf/impact_turf = pick(turf_list)
 		in_chamber = chamber_items[next_chamber_position]
+		payloads[in_chamber.name]++
 		addtimer(CALLBACK(src, PROC_REF(begin_fire), impact_turf, in_chamber), fire_delay * i)
 		next_chamber_position--
 		chamber_items -= in_chamber
@@ -418,6 +420,12 @@
 			war_crimes_counter++
 		shells_fired++
 		QDEL_NULL(in_chamber)
+	if(shells_fired)
+		var/list/rounds = list()
+		for(var/payload in payloads)
+			rounds += "[payloads[payload]]x [payload]"
+		var/category = tally_type == TALLY_MORTAR ? PLAYER_ACTION_MORTAR : PLAYER_ACTION_ARTILLERY
+		user.log_player_action(category, "Fired [name] ([jointext(rounds, ", ")])", target)
 	if(user.client)
 		var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[user.ckey]
 		personal_statistics.artillery_fired += shells_fired

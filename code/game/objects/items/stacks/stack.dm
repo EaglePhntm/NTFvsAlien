@@ -233,7 +233,8 @@
 	else if(ispath(recipe.result_type, /turf))
 		if(!isturf(build_loc))
 			return
-		build_loc.PlaceOnTop(recipe.result_type)
+		var/turf/built = build_loc.PlaceOnTop(recipe.result_type)
+		user.log_construction(built)
 	else
 		new_obj = new recipe.result_type(build_loc, user)
 	if(new_obj)
@@ -257,6 +258,8 @@
 			qdel(item)
 	//BubbleWrap END
 
+	if(istype(new_obj, /obj/structure) || ismachinery(new_obj))
+		user.log_construction(new_obj)
 	if(istype(new_obj, /obj/structure))
 		user.record_structures_built()
 

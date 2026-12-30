@@ -189,7 +189,7 @@ GLOBAL_DATUM(rail_gun, /obj/structure/ship_rail_gun)
 			continue
 		current_mob.playsound_local(target, ob_sound, falloff = 2)
 
-/obj/structure/orbital_cannon/proc/fire_ob_cannon(turf/T, mob/user)
+/obj/structure/orbital_cannon/proc/fire_ob_cannon(turf/T, mob/user, turf/binocular_target)
 	set waitfor = FALSE
 
 	if(ob_cannon_busy)
@@ -199,6 +199,9 @@ GLOBAL_DATUM(rail_gun, /obj/structure/ship_rail_gun)
 		return
 
 	ob_cannon_busy = TRUE
+	// Overwatch has already logged its order before the calibration delay.
+	if(binocular_target)
+		user?.log_player_action(PLAYER_ACTION_OB, "Fired orbital bombardment via binoculars ([tray.warhead.name])", binocular_target)
 
 	var/inaccurate_fuel = 0
 	inaccurate_fuel = abs(WARHEAD_FUEL_REQUIREMENT - tray.fuel_amt)
@@ -573,6 +576,7 @@ GLOBAL_DATUM(rail_gun, /obj/structure/ship_rail_gun)
 	var/turf/target = locate(T.x + rand(-4, 4), T.y + rand(-4, 4), T.z)
 	for(var/mob/living/silicon/ai/AI AS in GLOB.ai_list)
 		to_chat(AI, span_notice("NOTICE - \The [src] has fired."))
+	user?.log_player_action(PLAYER_ACTION_ARTILLERY, "Fired [name] ([rail_gun_ammo.name])", T)
 	rail_gun_ammo.ammo_count = max(0, rail_gun_ammo.ammo_count - rail_gun_ammo.ammo_used_per_firing)
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/obj/structure/ship_rail_gun, impact_rail_gun), target, user), 1 SECONDS + (RG_FLY_TIME * (GLOB.current_orbit/3)))
 

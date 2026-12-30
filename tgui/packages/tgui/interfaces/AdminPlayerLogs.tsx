@@ -16,19 +16,29 @@ import {
   Connection,
   DANGER,
   MUTED,
+  Place,
   PlaceButton,
   plain,
   useAdminSize,
   WARNING,
 } from './AdminTools/common';
 
-type LogLine = { type: number; entry: string; message: string };
+type LogLine = {
+  type: number;
+  entry: string;
+  message: string;
+  action?: number;
+  actor?: string;
+  origin?: Place;
+  target?: Place;
+};
 
 type Data = AdminWindowData & {
   lines: LogLine[];
   found: number;
   counts: Record<string, number>;
   shown_types: number;
+  shown_actions: number;
   search: string;
   search_metadata: boolean;
   by_player: boolean;
@@ -40,10 +50,24 @@ type Data = AdminWindowData & {
   body_name?: string;
 };
 
-/** The LOG_* flags of code/__DEFINES/logging.dm, grouped. */
+// Keep the two small DM masks separate on the wire. Only JavaScript combines
+// them into a single selection for counts, presets and highlighting.
+const ACTION_SHIFT = 23;
+const MESSAGE_MASK = (1 << ACTION_SHIFT) - 1;
+const masks = (selection: number) => ({
+  types: selection & MESSAGE_MASK,
+  actions: selection >>> ACTION_SHIFT,
+});
+
+/** LOG_* and PLAYER_ACTION_* from code/__DEFINES/logging.dm. */
 const GROUPS: { name: string; types: number; color: string }[] = [
   { name: 'Attacks', types: 1 << 0, color: DANGER },
   { name: 'Received', types: 1 << 20, color: WARNING },
+  { name: 'Artillery', types: 1 << ACTION_SHIFT, color: '#ffb36b' },
+  { name: 'OB', types: 2 << ACTION_SHIFT, color: '#ff8787' },
+  { name: 'CAS', types: 4 << ACTION_SHIFT, color: '#84caff' },
+  { name: 'Mortars', types: 8 << ACTION_SHIFT, color: '#ffcb79' },
+  { name: 'Construction', types: 16 << ACTION_SHIFT, color: '#9cdb96' },
   {
     name: 'Speech',
     types: (1 << 1) | (1 << 2) | (1 << 19),
@@ -76,7 +100,8 @@ const named = (...names: string[]) =>
     (all, group) => all | group.types,
     0,
   );
-const COMBAT = named('Attacks', 'Received', 'Surrenders', 'Mecha');
+const SUPPORT = named('Artillery', 'OB', 'CAS', 'Mortars');
+const COMBAT = SUPPORT | named('Attacks', 'Received', 'Surrenders', 'Mecha');
 const ROLEPLAY = named(
   'Surrenders',
   'Prayers',
@@ -91,6 +116,7 @@ const ROLEPLAY = named(
 const presets = [
   { name: 'Everything', types: EVERYTHING },
   { name: 'Combat & surrenders', types: COMBAT },
+  { name: 'Fire support', types: SUPPORT },
   { name: 'Communication & emotes', types: ROLEPLAY },
 ];
 
@@ -159,13 +185,20 @@ const highlight = (text: string, search: string): ReactNode => {
 export const AdminPlayerLogs = () => {
   const { width } = useAdminSize();
   const { act, data } = useBackend<Data>();
-  const { lines = [], counts = {}, shown_types, search, ckey } = data;
+  const { lines = [], counts = {}, search, ckey } = data;
+  const shown_types = data.shown_types | (data.shown_actions << ACTION_SHIFT);
+  const buckets = Object.entries(counts).map(([key, count]) => ({
+    type: key.startsWith('action_')
+      ? Number(key.slice(7)) << ACTION_SHIFT
+      : Number(key),
+    count,
+  }));
   const countOf = (types: number) =>
-    Object.keys(counts).reduce(
-      (sum, type) => sum + (Number(type) & types ? counts[type] : 0),
+    buckets.reduce(
+      (sum, bucket) => sum + (bucket.type & types ? bucket.count : 0),
       0,
     );
-  const setTypes = (types: number) => act('set_types', { types });
+  const setTypes = (types: number) => act('set_types', masks(types));
   const selected = GROUPS.filter((g) => (shown_types & g.types) === g.types);
   const all = shown_types === EVERYTHING;
   const active =
@@ -283,9 +316,7 @@ export const AdminPlayerLogs = () => {
                                 : 'Remove this type'
                               : 'Add this type'
                         }
-                        onClick={() =>
-                          act('toggle_types', { types: group.types })
-                        }
+                        onClick={() => act('toggle_types', masks(group.types))}
                       >
                         {group.name} ({countOf(group.types)})
                       </Button>
@@ -358,7 +389,18 @@ const Line = (props: {
 }) => {
   const { line, search } = props;
   const { time, name, health, place } = parseEntry(line.entry);
-  const group = GROUPS.find((each) => each.types & line.type);
+  const category = line.action ? line.action << ACTION_SHIFT : line.type;
+  const group = GROUPS.find((each) => each.types & category);
+  const actor =
+    line.actor && line.actor !== name
+      ? [line.actor, name].filter(Boolean).join(' / ')
+      : name;
+  const destination = line.target?.z ? line.target : place;
+  const sameTile =
+    line.origin?.x === destination?.x &&
+    line.origin?.y === destination?.y &&
+    line.origin?.z === destination?.z;
+  const jump = destination && <PlaceButton place={destination} />;
   return (
     <Stack className="candystripe" px={0.5} py={0.3} align="baseline">
       <Stack.Item width="62px" color={MUTED}>
@@ -369,7 +411,7 @@ const Line = (props: {
       </Stack.Item>
       <Stack.Item grow basis={0} style={{ wordBreak: 'break-word' }}>
         <Box inline color={MUTED} mr={1}>
-          {highlight(name, search)}
+          {highlight(actor, search)}
         </Box>
         {highlight(tidyMessage(line.message), search)}
         {props.metadata &&
@@ -377,16 +419,19 @@ const Line = (props: {
           line.entry.toLowerCase().includes(search.toLowerCase()) && (
             <Box color={MUTED}>{highlight(stripTags(line.entry), search)}</Box>
           )}
-        {props.compact && !!place && <PlaceButton place={place} />}
+        {!!line.origin?.z && !sameTile && (
+          <Box inline ml={1}>
+            <PlaceButton place={line.origin} label="Operator" />
+          </Box>
+        )}
+        {props.compact && jump}
         {line.type & COMBAT && health ? (
           <Box inline ml={1} color={MUTED}>
             (own health {health})
           </Box>
         ) : null}
       </Stack.Item>
-      {!props.compact && (
-        <Stack.Item>{!!place && <PlaceButton place={place} />}</Stack.Item>
-      )}
+      {!props.compact && <Stack.Item>{jump}</Stack.Item>}
     </Stack>
   );
 };

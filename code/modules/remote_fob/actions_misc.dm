@@ -71,6 +71,7 @@
 		return
 	console.metal_remaining -= 4
 	cade = new /obj/structure/barricade/solid(buildplace, owner)
+	owner.log_construction(cade, "Built via FOB drone")
 	cade.setDir(fobdrone.dir)
 	if(console.do_wiring)
 		if(!console.metal_remaining)
@@ -122,6 +123,7 @@
 		return
 	console.plasteel_remaining -= 5
 	cade = new /obj/structure/barricade/folding(buildplace, owner)
+	owner.log_construction(cade, "Built via FOB drone")
 	cade.setDir(fobdrone.dir)
 	cade.update_icon()
 	if(console.do_wiring)

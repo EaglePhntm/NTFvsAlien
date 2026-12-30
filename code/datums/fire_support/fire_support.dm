@@ -61,6 +61,12 @@
 		return
 	cooldown_timer = addtimer(VARSET_CALLBACK(src, cooldown_timer, null), cooldown_duration, TIMER_STOPPABLE)
 	uses --
+	// These binoculars call a mission directly. Ordinary laser designations
+	// for a separate pilot or gunner never reach this path.
+	if(istype(src, /datum/fire_support/mortar))
+		user?.log_player_action(PLAYER_ACTION_MORTAR, "Called in [name]", target_turf)
+	else if(!istype(src, /datum/fire_support/droppod) && !istype(src, /datum/fire_support/tele_cope))
+		user?.log_player_action(PLAYER_ACTION_CAS, "Called in [name]", target_turf)
 	addtimer(CALLBACK(src, PROC_REF(start_fire_support), target_turf), delay_to_impact)
 
 	if(initiate_sound)

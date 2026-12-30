@@ -33,7 +33,8 @@
 	if(!use(1))
 		return
 	playsound(T, 'sound/weapons/genhit.ogg', 25, 1, MEDIUM_SOUND_RANGE)
-	T.PlaceOnTop(turf_type)
+	var/turf/built = T.PlaceOnTop(turf_type)
+	user.log_construction(built, "Laid")
 
 /obj/item/stack/tile/plasteel
 	force = 6

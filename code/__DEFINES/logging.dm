@@ -30,6 +30,15 @@
 #define LOG_TRANSPORT (1 << 21)
 #define LOG_SURRENDER (1 << 22)
 
+// Independent selection mask for structured player actions. DM bitwise operations
+// are limited to 24 bits, and individual message flags already occupy 23.
+#define PLAYER_ACTION_ARTILLERY (1 << 0)
+#define PLAYER_ACTION_OB (1 << 1)
+#define PLAYER_ACTION_CAS (1 << 2)
+#define PLAYER_ACTION_MORTAR (1 << 3)
+#define PLAYER_ACTION_BUILD (1 << 4)
+#define PLAYER_ACTION_ALL (PLAYER_ACTION_ARTILLERY | PLAYER_ACTION_OB | PLAYER_ACTION_CAS | PLAYER_ACTION_MORTAR | PLAYER_ACTION_BUILD)
+
 //Individual logging panel pages
 #define INDIVIDUAL_SHOW_ALL_LOG (LOG_ATTACK | LOG_SAY | LOG_WHISPER | LOG_PRAYER | LOG_EMOTE | LOG_HIVEMIND | LOG_DSAY | LOG_TELECOMMS | LOG_OOC | LOG_LOOC | LOG_XOOC | LOG_MOOC | LOG_XMOOC | LOG_ADMIN | LOG_GAME | LOG_ADMIN_PRIVATE | LOG_ASAY | LOG_MSAY | LOG_MECHA | LOG_SPEECH_INDICATORS | LOG_VICTIM | LOG_TRANSPORT | LOG_SURRENDER)
 

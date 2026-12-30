@@ -440,6 +440,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(sound)
 		playsound(get_turf(owner), sound, 25, FALSE, MEDIUM_SOUND_RANGE)
 	if(new_resin)
+		owner.log_construction(new_resin, "Shaped")
 		if(CHECK_BITFIELD(weed_flags, WEED_USES_PLASMA))
 			add_cooldown(SSmonitor.gamestate == SHUTTERS_CLOSED ? get_cooldown()/2 : get_cooldown())
 			succeed_activate(SSmonitor.gamestate == SHUTTERS_CLOSED ? ability_cost/2 : ability_cost)

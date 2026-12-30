@@ -181,6 +181,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 
 	var/hivenumber = buyer.get_xeno_hivenumber()
 	var/atom/built = new building_type(get_turf(buyer), hivenumber)
+	buyer.log_construction(built)
 	to_chat(buyer, span_notice("We build [built] for [psypoint_cost] psy points."))
 	log_game("[buyer] has built \a [built] in [AREACOORD(built)], spending [psypoint_cost] psy points in the process")
 	xeno_message("[buyer] has built \a [built] at [get_area(built)]!", "xenoannounce", 3, hivenumber)
@@ -468,7 +469,8 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 
 	to_chat(buyer, span_xenowarning("We build a new acid turret, spending [psypoint_cost] psychic points in the process"))
 	var/hivenumber = buyer.get_xeno_hivenumber()
-	new turret_type(get_turf(buyer), hivenumber)
+	var/atom/built = new turret_type(get_turf(buyer), hivenumber)
+	buyer.log_construction(built)
 
 	log_game("[buyer] built a turret in [AREACOORD(buyer)], spending [psypoint_cost] psy points in the process")
 	xeno_message("[buyer] has built a new turret at [get_area(buyer)]!", "xenoannounce", 3, hivenumber)
@@ -527,6 +529,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 
 	var/hivenumber = buyer.get_xeno_hivenumber()
 	var/atom/built = new /obj/structure/xeno/resin_gargoyle(buildloc, hivenumber, buyer)
+	buyer.log_construction(built)
 	to_chat(buyer, span_notice("We build [built] for [psypoint_cost] psy points."))
 	log_game("[buyer] has built \a [built] in [AREACOORD(buildloc)], spending [psypoint_cost] psy points in the process")
 	xeno_message("[buyer] has built \a [built] at [get_area(buildloc)]!", "xenoannounce", 3, hivenumber)

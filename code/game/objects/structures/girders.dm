@@ -43,7 +43,7 @@
 				modify_max_integrity((reinforcement == GIRDER_REINF_PLASTEEL) ? 600 : 300)
 		if(GIRDER_WALL_BUILT)
 			user.record_structures_built()
-			return build_wall()
+			return build_wall(user)
 	girder_state = new_state
 	density = (girder_state >= GIRDER_NORMAL)
 	update_icon()
@@ -273,11 +273,12 @@
 	return FALSE
 
 
-/obj/structure/girder/proc/build_wall()
+/obj/structure/girder/proc/build_wall(mob/builder)
 	if(!reinforcement)
 		reinforcement = GIRDER_REINF_METAL
 	var/turf/source_turf = get_turf(src)
-	source_turf.PlaceOnTop(reinforcement_to_wall(reinforcement))
+	var/turf/wall = source_turf.PlaceOnTop(reinforcement_to_wall(reinforcement))
+	builder?.log_construction(wall)
 	qdel(src)
 
 

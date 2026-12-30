@@ -80,7 +80,67 @@
 	TEST_ASSERT_EQUAL(current.summary()["status"], "Consumed by silo", "Silo consumption mislabelled as cryo")
 	TEST_ASSERT(!current.current_ckey, "Deleted body still has a controller")
 
+/datum/unit_test/admin_windows/proc/check_support_logs()
+	var/mob/living/carbon/human/gunner = allocate(/mob/living/carbon/human)
+	var/turf/target = get_step(gunner, EAST)
+	var/datum/body_record/history = gunner.get_body_record()
+	var/datum/admin_window/player/logs/window = allocate(/datum/admin_window/player/logs)
+	window.record = history
+	window.by_player = FALSE
+	var/datum/fire_support/mortar/barrage = allocate(/datum/fire_support/mortar)
+	barrage.disable()
+	barrage.initiate_fire_support(target, gunner)
+	var/list/result = window.log_data(null, gunner)
+	TEST_ASSERT_EQUAL(result["found"], 0, "Unavailable mortar mission logged as a shot")
+	barrage.enable_firesupport(1)
+	barrage.initiate_sound = null
+	barrage.portrait_type = null
+	barrage.delay_to_impact = 1 HOURS
+	barrage.initiate_fire_support(target, gunner)
+	qdel(barrage)
+	var/obj/item/stack/sandbags/bags = allocate(/obj/item/stack/sandbags/large_stack)
+	var/datum/stack_recipe/recipe = new("sandbag barricade", /obj/structure/barricade/sandbags, 5)
+	bags.do_create_object(gunner, recipe, 1, target, EAST)
+	var/obj/structure/barricade/sandbags/built = locate() in target
+	TEST_ASSERT(built, "Missing test barricade")
+	qdel(built)
+	gunner.log_player_action(PLAYER_ACTION_CAS, "Fired rockets", target)
+	gunner.log_player_action(PLAYER_ACTION_CAS, "Fired rockets", target)
+	gunner.log_player_action(PLAYER_ACTION_OB, "Ordered orbital bombardment", target)
+	gunner.log_player_action(PLAYER_ACTION_ARTILLERY, "Fired howitzer", target)
+	gunner.log_message("Ordinary attack", LOG_ATTACK, log_globally = FALSE)
+	qdel(gunner)
+	window.toggle_types(0, PLAYER_ACTION_MORTAR)
+	result = window.log_data(null, null)
+	TEST_ASSERT_EQUAL(result["found"], 1, "Mortar mission missing or duplicated")
+	var/list/line = result["lines"][1]
+	TEST_ASSERT(line["target"]["x"] == target.x && line["origin"]["x"] != target.x && line["actor"], "Lost target, operator or origin after deletion")
+	window.toggle_types(0, PLAYER_ACTION_CAS)
+	window.toggle_types(LOG_ATTACK)
+	result = window.log_data(null, null)
+	TEST_ASSERT_EQUAL(result["found"], 4, "Combined combat and support filters lost same-second events")
+	window.toggle_types(0, PLAYER_ACTION_BUILD, TRUE)
+	window.search = "sandbag"
+	result = window.log_data(null, null)
+	TEST_ASSERT_EQUAL(result["found"], 1, "Completed barricade missing after removal")
+	window.search = ""
+	window.toggle_types(0, PLAYER_ACTION_BUILD)
+	result = window.log_data(null, null)
+	TEST_ASSERT_EQUAL(result["found"], 7, "Clearing final action selection lost entries")
+	window.toggle_types(0, PLAYER_ACTION_ALL + 1)
+	TEST_ASSERT_EQUAL(window.shown_actions, PLAYER_ACTION_ALL, "Accepted invalid action mask")
+	var/datum/player_details/account = allocate(/datum/player_details)
+	account.logging = history.logs
+	window.by_player = TRUE
+	window.toggle_types(0, PLAYER_ACTION_OB | PLAYER_ACTION_ARTILLERY, TRUE)
+	result = window.log_data(account, null)
+	TEST_ASSERT_EQUAL(result["found"], 2, "Account log could not isolate OB and artillery")
+	window.search = "howitzer"
+	result = window.log_data(account, null)
+	TEST_ASSERT_EQUAL(result["found"], 1, "Weapon search did not match the firing action")
+
 /datum/unit_test/admin_windows/Run()
+	check_support_logs()
 	check_cryo_history()
 	check_local_bans()
 	TEST_ASSERT(!(MUTE_XOOC & (MUTE_MOOC|MUTE_OOC)) && !(MUTE_MOOC & MUTE_OOC), "Team mute flags overlap")

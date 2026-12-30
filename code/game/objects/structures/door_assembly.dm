@@ -316,6 +316,7 @@
 			A.name = "[istext(glass) ? "[glass] airlock" : base_name]"
 
 		electronics.forceMove(A)
+		user.log_construction(A)
 		qdel(src)
 
 	update_state()
