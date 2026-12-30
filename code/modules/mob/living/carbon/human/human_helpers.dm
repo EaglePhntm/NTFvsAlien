@@ -737,6 +737,7 @@
 	blood_type = pick(7;"O-", 38;"O+", 6;"A-", 34;"A+", 2;"B-", 9;"B+", 1;"AB-", 3;"AB+")
 	if(species.type == /datum/species/human)
 		set_species(pick_random_species())
+		updatehealth() // Some species have more of it.
 	randomize_looks()
 	update_body()
 	update_hair()

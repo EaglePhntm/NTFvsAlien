@@ -162,6 +162,8 @@
 	. = ..()
 	if(z == SScolony_jobs.mine_z)
 		SScolony_jobs.mine_faults += src
+	else if(is_mainship_level(z))
+		SScolony_jobs.ship_work += src
 	else
 		SScolony_jobs.faults += src
 	mark_colony_job(src, "engi")
@@ -172,6 +174,7 @@
 /obj/structure/maintenance_fault/Destroy()
 	SScolony_jobs.faults -= src
 	SScolony_jobs.mine_faults -= src
+	SScolony_jobs.ship_work -= src
 	return ..()
 
 /obj/structure/maintenance_fault/attackby(obj/item/I, mob/living/user, params)

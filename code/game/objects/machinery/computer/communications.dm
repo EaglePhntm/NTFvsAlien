@@ -367,7 +367,8 @@
 				return TRUE
 			if(SSticker.mode.on_distress_cooldown || SSticker.mode.waiting_for_candidates)
 				return TRUE
-			SSticker.mode.activate_distress(E)
+			if(SSticker.mode.activate_distress(E))
+				SSticker.mode.picked_call.calling_faction = faction
 			E.base_probability = 0
 			state = STATE_DEFAULT
 			return TRUE
@@ -409,6 +410,7 @@
 
 			var/datum/emergency_call/E = new ert.call_type()
 			E.was_purchased = TRUE
+			E.calling_faction = faction
 			E.purchasing_faction = faction
 			E.purchase_cost = ert.cost
 			E.purchase_fund_department = fund_department
@@ -440,6 +442,17 @@
 			message_admins("[ADMIN_TPMONTY(user)] purchased [ert.name] for [faction] using [fund_department] funds ([ert.cost]c).")
 			log_game("[key_name(user)] purchased [ert.name] for [faction] using [fund_department] funds ([ert.cost]c).")
 			state = STATE_DEFAULT
+			return TRUE
+
+		if("calloffteam")
+			if(authenticated != 2)
+				return TRUE
+			var/datum/emergency_call/team = SSticker?.mode?.picked_call
+			if(!team || team.calling_faction != faction || !team.call_off())
+				to_chat(user, span_warning("There's no call of yours to take back anymore."))
+				return TRUE
+			log_game("[key_name(user)] called off the response team [team.name].")
+			priority_announce("[faction] has taken back its distress call.", "Distress Beacon")
 			return TRUE
 
 		if("messagelist")

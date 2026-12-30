@@ -2,12 +2,6 @@
 //There's also an admin commmand which lets you set one to your liking.
 
 
-/// How often a waiting shuttle checks that there's still someone on board.
-#define ERT_TIMEOUT (5 MINUTES)
-
-/// Bodies on response team shuttles that ghosts can claim: body -> its emergency call.
-GLOBAL_LIST_EMPTY(open_ert_bodies)
-
 //The distress call parent.
 /datum/emergency_call
 	var/name = ""
@@ -16,9 +10,6 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 	var/dispatch_message = "An encrypted signal has been received from a nearby vessel. Stand by." //Message displayed to marines once the signal is finalized.
 	var/objectives = "" //Objectives to display to the members.
 	var/list/datum/mind/members = list() //Currently-joined members.
-	var/list/datum/mind/candidates = list() //Potential candidates for enlisting.
-	/// Bodies for the places nobody signed up for. Ghosts can claim one until the shuttle lands.
-	var/list/mob/living/carbon/human/spawned_mobs = list()
 	var/mob/living/carbon/leader = null
 	var/shuttle_id = SHUTTLE_DISTRESS
 	var/obj/docking_port/mobile/ert/shuttle
@@ -87,21 +78,12 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 	return base_probability / (1-probability_direction)
 
 
-/datum/emergency_call/proc/show_join_message()
-	if(!mob_max || !SSticker?.mode) //Not a joinable distress call.
-		return
-
-	for(var/i in GLOB.observer_list)
-		var/mob/dead/observer/M = i
-		to_chat(M, "<br><font size='3'>[span_attack("An emergency beacon has been activated. Use the <B>Ghost > <a href='byond://?src=[REF(M)];join_ert=1'>Join Response Team</a></b> verb to join!")]</font><br>")
-		to_chat(M, "[span_attack("You cannot join if you have Ghosted before this message.")]<br>")
-
-
 /datum/game_mode/proc/activate_distress(datum/emergency_call/chosen_call)
-	picked_call = chosen_call || get_random_call()
-
 	if(SSticker?.mode?.waiting_for_candidates) //It's already been activated
 		return FALSE
+
+	picked_call = chosen_call || get_random_call()
+	picked_call = picked_call.get_unused()
 
 	// Purchased ERTs keep their configured crew sizes instead of being randomized.
 	if(!picked_call.was_purchased)
@@ -113,32 +95,9 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 /mob/dead/observer/verb/JoinResponseTeam()
 	set name = "Join Response Team"
 	set category = "Ghost"
-	set desc = "Join an ongoing distress call response. You must be ghosted to do this."
+	set desc = "Show your interest in a response team, or pick somebody in one that's on its way."
 
-	var/datum/emergency_call/distress = SSticker?.mode?.picked_call //Just to simplify things a bit
-
-	if(is_banned_from(usr.ckey, ROLE_ERT))
-		to_chat(usr, span_danger("You are jobbanned from the emergency reponse team!"))
-		return
-
-	if(!istype(distress) || !SSticker.mode.waiting_for_candidates || distress.mob_max < 1)
-		to_chat(usr, span_warning("No distress beacons that need candidates are active. You will be notified if that changes."))
-		return
-
-	var/deathtime = world.time - GLOB.key_to_time_of_role_death[key]
-
-	if(deathtime < 600 && !check_other_rights(usr.client, R_ADMIN, FALSE)) //They have ghosted after the announcement.
-		to_chat(usr, span_warning("You ghosted too recently. Try again later."))
-		return
-
-	if(usr.mind in distress.candidates)
-		to_chat(usr, span_warning("You are already a candidate for this emergency response team."))
-		return
-
-	if(distress.add_candidate(usr))
-		to_chat(usr, span_boldnotice("You are now a candidate in the emergency response team! If there are enough candidates, you may be picked to be part of the team."))
-	else
-		to_chat(usr, span_warning("Something went wrong while adding you into the candidate list!"))
+	GLOB.ghost_raffles.open(src)
 
 /datum/emergency_call/proc/reset()
 	if(was_purchased && !purchase_refunded && !purchase_completed)
@@ -150,8 +109,9 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 		deltimer(cooldown_timer)
 		cooldown_timer = null
 	members.Cut()
-	candidates.Cut()
-	SSticker.mode.waiting_for_candidates = FALSE
+	if(party?.waiting)
+		QDEL_NULL(party)
+		SSticker.mode.waiting_for_candidates = FALSE
 	SSticker.mode.on_distress_cooldown = FALSE
 	message_admins("Distress beacon: [name] has been reset.")
 
@@ -196,76 +156,7 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 	if(was_purchased && !purchase_refunded)
 		purchase_completed = TRUE
 
-/// Gives someone a body in the team, with a role picked by the team's own create_member().
-/datum/emergency_call/proc/enlist(datum/mind/recruit)
-	members += recruit
-	create_member(recruit)
-	apply_purchase_faction(recruit.current)
-	if(was_purchased && dispatch_message && recruit.current)
-		to_chat(recruit.current, span_notice("Dispatch order: [dispatch_message]"))
-
-/// Puts empty bodies on the shuttle for the places that are left, and lets ghosts claim them.
-/datum/emergency_call/proc/offer_open_places(amount)
-	if(!ispath(spawn_type, /mob/living/carbon/human)) // Xenomorph teams make their own bodies.
-		return
-	for(var/i in 1 to amount)
-		var/turf/spot = get_spawn_point()
-		if(!istype(spot))
-			break
-		var/mob/living/carbon/human/body = new spawn_type(spot)
-		body.real_name = "[name] - open place [i]"
-		body.name = body.real_name
-		apply_purchase_faction(body)
-		spawned_mobs += body
-		GLOB.open_ert_bodies[body] = src
-		GLOB.offered_mob_list += body
-		RegisterSignal(body, COMSIG_QDELETING, PROC_REF(body_removed))
-	if(length(spawned_mobs))
-		notify_ghosts(span_boldnotice("[name] has [length(spawned_mobs)] open place\s! Use the Ghost Roles button to enter the raffle for one before the shuttle lands."), source = spawned_mobs[1], action = NOTIFY_ORBIT, flashwindow = TRUE)
-
-/datum/emergency_call/proc/body_removed(mob/living/body)
-	SIGNAL_HANDLER
-	spawned_mobs -= body
-	GLOB.open_ert_bodies -= body
-
-/// Swaps an empty body for a proper member of the team, played by whoever claimed it.
-/datum/emergency_call/proc/claim_ert_mob(mob/claimant, mob/living/carbon/human/target)
-	if(!(target in spawned_mobs))
-		return FALSE
-	if(is_banned_from(claimant.ckey, ROLE_ERT))
-		to_chat(claimant, span_danger("You are jobbanned from the emergency reponse team!"))
-		return FALSE
-	if(isliving(claimant.mind.current) && claimant.mind.current.stat != DEAD) // Joining a team deletes your last body.
-		to_chat(claimant, span_warning("You can't join a response team while your body is still alive."))
-		return FALSE
-	var/turf/spot = get_turf(target)
-	var/datum/mind/recruit = claimant.mind
-	log_game("[key_name(claimant)] has claimed an open place in [name].")
-	message_admins("[key_name_admin(claimant)] has claimed an open place in [name].")
-	qdel(target)
-	enlist(recruit)
-	recruit.current.forceMove(spot)
-	return TRUE
-
-/// Removes the bodies nobody claimed.
-/datum/emergency_call/proc/cleanup_unused_bodies()
-	for(var/mob/living/body AS in spawned_mobs.Copy())
-		qdel(body)
-
-/// Sends the shuttle away and refunds the team if there's nobody on board to fly it.
-/datum/emergency_call/proc/check_ert_timeout(obj/docking_port/mobile/ert/waiting_shuttle)
-	if(QDELETED(waiting_shuttle) || !is_reserved_level(waiting_shuttle.z))
-		return
-	for(var/turf/spot AS in waiting_shuttle.return_turfs())
-		for(var/mob/living/passenger in spot.GetAllContents())
-			if(passenger.client)
-				addtimer(CALLBACK(src, PROC_REF(check_ert_timeout), waiting_shuttle), ERT_TIMEOUT)
-				return
-	message_admins("Distress beacon: [name] has nobody on board, so its shuttle is leaving.")
-	cleanup_unused_bodies()
-	waiting_shuttle.intoTheSunset()
-	purchase_completed = FALSE
-	refund_purchase()
+// How ghosts join is in ntf_modular/code/modules/ghost_raffle/response_teams.dm.
 
 /datum/emergency_call/proc/activate(announce = TRUE)
 	if(!SSticker?.mode) //Something horribly wrong with the gamemode SSticker
@@ -278,74 +169,25 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 		refund_purchase()
 		return FALSE
 
-	if(mob_max > 0)
-		SSticker.mode.waiting_for_candidates = TRUE
-
-	show_join_message() //Show our potential candidates the message to let them join.
-	message_admins("Distress beacon: '[name]' activated. Looking for candidates.")
+	message_admins("Distress beacon: '[name]' activated.[mob_max > 0 ? " It waits until [get_needed_players()] ghosts are interested." : ""]")
 
 	if(announce)
 		priority_announce("A distress beacon has been launched from the [SSmapping.configs[SHIP_MAP].map_name].", title = "Distress Beacon", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/distressbeacon.ogg', color_override = "orange")
 
 	SSticker.mode.on_distress_cooldown = TRUE
 
-	candidate_timer = addtimer(CALLBACK(src, PROC_REF(do_activate), announce), 1 MINUTES, TIMER_STOPPABLE)
+	if(mob_max > 0)
+		SSticker.mode.waiting_for_candidates = TRUE
+		party = new(src, announce)
+		party.invite()
+	else // Only sends supplies.
+		candidate_timer = addtimer(CALLBACK(src, PROC_REF(do_activate), announce), 1 MINUTES, TIMER_STOPPABLE)
 	return TRUE
 
+/// Sends the shuttle, with the team on it. Returns FALSE if that failed.
 /datum/emergency_call/proc/do_activate(announce = TRUE)
 	candidate_timer = null
 	SSticker.mode.waiting_for_candidates = FALSE
-
-	var/list/valid_candidates = list()
-
-	for(var/i in candidates)
-		var/datum/mind/M = i
-		if(!istype(M)) // invalid
-			continue
-		if(M.current) //If they still have a body
-			if(!isaghost(M.current) && M.current.stat != DEAD) // and not dead or admin ghosting,
-				to_chat(M.current, span_warning("You didn't get selected to join the distress team because you aren't dead."))
-				continue
-		if(name == "Xenomorphs" && is_banned_from(ckey(M.key), ROLE_XENOMORPH))
-			if(M.current)
-				to_chat(M, span_warning("You didn't get selected to join the distress team because you are jobbanned from Xenomorph."))
-			continue
-		valid_candidates += M
-
-	message_admins("Distress beacon: [name] got [length(candidates)] candidates, [length(valid_candidates)] of them were valid.")
-
-	if(mob_min && length(valid_candidates) < mob_min)
-		message_admins("Aborting distress beacon [name], not enough candidates. Found: [length(valid_candidates)]. Minimum required: [mob_min].")
-		SSticker.mode.waiting_for_candidates = FALSE
-		members.Cut() //Empty the members list.
-		candidates.Cut()
-
-		if(announce)
-			priority_announce("The distress signal has not received a response, the launch tubes are now recalibrating.", "Distress Beacon")
-
-		if(was_purchased)
-			refund_purchase()
-
-		SSticker.mode.picked_call = null
-		SSticker.mode.on_distress_cooldown = TRUE
-
-		cooldown_timer = addtimer(CALLBACK(src, PROC_REF(reset)), COOLDOWN_COMM_REQUEST, TIMER_STOPPABLE)
-		return
-
-	var/list/datum/mind/picked_candidates = list()
-	if(length(valid_candidates) > mob_max)
-		for(var/i in 1 to mob_max)
-			if(!length(valid_candidates)) //We ran out of candidates.
-				break
-			picked_candidates += pick_n_take(valid_candidates) //Get a random candidate, then remove it from the candidates list.
-
-		for(var/datum/mind/M in valid_candidates)
-			if(M.current)
-				to_chat(M.current, span_warning("You didn't get selected to join the distress team. Better luck next time!"))
-		message_admins("Distress beacon: [length(valid_candidates)] valid candidates were not selected.")
-	else
-		picked_candidates = valid_candidates // save some time
-		message_admins("Distress beacon: All valid candidates were selected.")
 
 	if(announce)
 		priority_announce(dispatch_message, "Distress Beacon", sound = 'sound/AI/distressreceived.ogg')
@@ -366,56 +208,22 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 		if(was_purchased)
 			refund_purchase()
 		reset()
-		return
+		return FALSE
 	shuttle.team = src
 
 	spawn_items()
 
-	if(mob_min > 0)
-		if(length(picked_candidates))
-			max_medics = max(round(length(picked_candidates) * 0.25), 1)
-			for(var/datum/mind/recruit AS in picked_candidates)
-				enlist(recruit)
-			offer_open_places(mob_max - length(picked_candidates))
-			addtimer(CALLBACK(src, PROC_REF(check_ert_timeout), shuttle), ERT_TIMEOUT)
-		else
-			message_admins("ERROR: No picked candidates, aborting.")
-			if(was_purchased)
-				refund_purchase()
-			shuttle.intoTheSunset() // delete
-			return
-
-	if(auto_shuttle_launch)
-		if(!shuttle.auto_launch())
-			shuttle.intoTheSunset()
-			message_admins("Distress beacon: [name] couldn't find a valid target to autolaunch")
-			if(was_purchased)
-				refund_purchase()
-			CRASH("can't find a valid place to autolaunch ert shuttle towards")
+	if(party)
+		make_places()
+	else
+		launch_shuttle()
 
 	message_admins("Distress beacon: [name] finished spawning.")
 
 	complete_purchase()
-	candidates.Cut() //Blank out the candidates list for next time.
 
 	cooldown_timer = addtimer(CALLBACK(src, PROC_REF(reset)), COOLDOWN_COMM_REQUEST, TIMER_STOPPABLE)
-
-/datum/emergency_call/proc/add_candidate(mob/M)
-	if(!M.client)
-		return FALSE  //Not connected
-
-	if(M.mind && (M.mind in candidates))
-		return FALSE  //Already there.
-
-	if(M.stat != DEAD)
-		return FALSE  //Alive, could have been drafted into xenos or something else.
-
-	if(!M.mind) //They don't have a mind
-		return FALSE
-
-	candidates += M.mind
 	return TRUE
-
 
 /datum/emergency_call/proc/get_spawn_point(is_for_items)
 	var/obj/effect/landmark/L
@@ -448,5 +256,3 @@ GLOBAL_LIST_EMPTY(open_ert_bodies)
 
 /datum/emergency_call/proc/print_backstory(mob/living/carbon/human/M)
 	return
-
-#undef ERT_TIMEOUT

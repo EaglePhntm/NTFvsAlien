@@ -90,10 +90,10 @@
 
 	current = new_character								//associate ourself with our new body
 	new_character.mind = src							//and associate our new body with ourself
-	if(!(key in new_character.ckey_history)) //dont have duplicates
+	if(key && !(key in new_character.ckey_history)) //dont have duplicates
 		new_character.ckey_history += key		//record this ckey as having controlled this mob, ntf addition.
 
-	if(active || force_key_move)
+	if(key && (active || force_key_move))
 		new_character.key = key		//now transfer the key to link the client to our new body
 		GLOB.mobs_by_ckey_list[ckey(key)] = new_character
 

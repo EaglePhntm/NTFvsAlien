@@ -391,8 +391,11 @@ ADMIN_VERB(force_distress, R_FUN, "Distress Beacon", "Call a distress beacon man
 		to_chat(user, span_warning("Please wait for the round to begin first."))
 
 	if(SSticker.mode.waiting_for_candidates)
-		to_chat(user, span_warning("Please wait for the current beacon to be finalized."))
-		return
+		var/datum/emergency_call/waiting = SSticker.mode.picked_call
+		if(tgui_alert(user, "[waiting?.name] is still waiting for interested ghosts. Call it off?", "Distress Beacon", list("Call it off", "Keep it")) != "Call it off")
+			return
+		log_admin("[key_name(user)] called off the distress beacon [waiting?.name].")
+		message_admins("[ADMIN_TPMONTY(user.mob)] called off the distress beacon [waiting?.name].")
 
 	if(SSticker.mode.picked_call)
 		SSticker.mode.picked_call.reset()
@@ -419,6 +422,7 @@ ADMIN_VERB(force_distress, R_FUN, "Distress Beacon", "Call a distress beacon man
 
 	if(!istype(SSticker.mode.picked_call))
 		return
+	SSticker.mode.picked_call = SSticker.mode.picked_call.get_unused()
 
 	var/max = tgui_input_number(user, "What should the maximum amount of mobs be?", "Max mobs", SSticker.mode.picked_call.mob_max)
 	if(!max || max < 1)
@@ -426,11 +430,12 @@ ADMIN_VERB(force_distress, R_FUN, "Distress Beacon", "Call a distress beacon man
 
 	SSticker.mode.picked_call.mob_max = max
 
-	var/min = tgui_input_number(user, "What should the minimum amount of mobs be?", "Min Mobs", SSticker.mode.picked_call.mob_min)
+	var/min = tgui_input_number(user, "How many ghosts have to be interested before they come?", "Interested Ghosts", SSticker.mode.picked_call.mob_min)
 	if(!min || min < 1)
 		min = 0
 
 	SSticker.mode.picked_call.mob_min = min
+	SSticker.mode.picked_call.needed_players = clamp(min, 1, max)
 
 	var/is_announcing = TRUE
 	if(tgui_alert(user, "Would you like to announce the distress beacon to the server population? This will reveal the distress beacon to all players.", "Announce distress beacon?", list("Yes", "No")) != "Yes")

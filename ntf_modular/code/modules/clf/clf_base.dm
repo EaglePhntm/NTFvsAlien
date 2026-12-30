@@ -350,7 +350,20 @@ GLOBAL_DATUM_INIT(clf_cell, /datum/clf_cell, new)
 /obj/structure/ladder/id_linked/LateInitialize()
 	if(!id && !up && !down && istype(get_area(src), /area/antag_ship/clf_base))
 		make_way_out()
+	else if(id && !up && !down)
+		sort_by_level()
 	return ..()
+
+/// Two ladders with the same id whose map doesn't say which one is higher would never connect. The one on the upper level is.
+/obj/structure/ladder/id_linked/proc/sort_by_level()
+	for(var/obj/structure/ladder/id_linked/other in GLOB.ladder_list)
+		if(other == src || other.id != id || other.height != height || other.z == z)
+			continue
+		if(other.z > z)
+			other.height++
+		else
+			height++
+		return
 
 /// A hideout whose ladder leads nowhere would trap the whole cell, so this puts the other end on the closest open ground above.
 /obj/structure/ladder/id_linked/proc/make_way_out()

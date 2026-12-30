@@ -80,6 +80,7 @@ type ErtData = {
   commandBalance: number;
   securityBalance: number;
   beaconBusy: boolean;
+  waiting: { name: string; interested: number; needed: number } | null;
 };
 
 type CommData = {
@@ -759,7 +760,8 @@ const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
         <Box mb={1} italic>
           Contract a response team using your Command or Security department
           fund. Teams are equipped for their role and IFF-affiliated with{' '}
-          {data.factionName}. If the beacon fails, the full cost is refunded.
+          {data.factionName}. The team comes as soon as enough people answer.
+          Until then you can call it off for a full refund.
         </Box>
         <LabeledList>
           <LabeledList.Item label="Command fund">
@@ -769,7 +771,28 @@ const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
             ${erts?.securityBalance ?? 0}
           </LabeledList.Item>
         </LabeledList>
-        {!!erts?.beaconBusy && (
+        {!!erts?.waiting && (
+          <Box mt={1}>
+            <NoticeBox info>
+              <Stack align="center">
+                <Stack.Item grow>
+                  {erts.waiting.name}: waiting for an answer (
+                  {erts.waiting.interested} of {erts.waiting.needed}).
+                </Stack.Item>
+                <Stack.Item>
+                  <Button.Confirm
+                    color="bad"
+                    disabled={!data.fullyAuthenticated}
+                    onClick={() => act('calloffteam')}
+                  >
+                    Call off
+                  </Button.Confirm>
+                </Stack.Item>
+              </Stack>
+            </NoticeBox>
+          </Box>
+        )}
+        {!!erts?.beaconBusy && !erts.waiting && (
           <Box mt={1}>
             <NoticeBox>
               The distress beacon is currently active or recalibrating.

@@ -4,7 +4,9 @@
  * - Maintenance (maintenance.dm): potholes, broken lights, tripped APCs, leaks and frayed wiring that pay whoever fixes them.
  * - Mining (mineshaft.dm): a mine under the ground map, reached by digging down with a pickaxe.
  * - Mine work (mine_jobs.dm): sewer repairs, ceilings that need propping up, and lost cargo to haul out.
- * - Civilian work (civilian_jobs.dm): people who want a meal, a drink, produce, medicine, a parcel or a talk, and chores.
+ * - Civilian work (civilian_jobs.dm): chores for maids, scientists, roboticists, guards, archaeologists and chaplains.
+ * - Orders (courier_drones.dm): drones that want a meal, a drink, produce, medicine, a parcel, music or a survey.
+ * - Ship work (ship_jobs.dm): some of the same chores, faults and orders, aboard the ship.
  * - Rescue (crash_patient.dm): injured people crash-land and pay to be treated, or can be captured and sold.
  */
 
@@ -72,6 +74,7 @@ SUBSYSTEM_DEF(colony_jobs)
 	make_maintenance_work()
 	make_mine_work()
 	make_civilian_work()
+	make_ship_work()
 	report_new_work()
 	if(world.time >= next_patient && !length(crash_landings))
 		next_patient = world.time + rand(PATIENT_INTERVAL_MIN, PATIENT_INTERVAL_MAX)
@@ -101,6 +104,7 @@ SUBSYSTEM_DEF(colony_jobs)
 			if(spot_area.outside && spot_area.ceiling == CEILING_NONE && !istype(spot, /turf/open/liquid))
 				road_turfs += spot
 			CHECK_TICK
+	find_ship_turfs()
 	next_patient = world.time + FIRST_PATIENT_TIME
 	grow_trees(INITIAL_TREES)
 	if(mine_z)
@@ -154,18 +158,27 @@ SUBSYSTEM_DEF(colony_jobs)
 
 /// Reads out the work that turned up since the last report, all in one message.
 /datum/controller/subsystem/colony_jobs/proc/report_new_work()
-	if(!length(new_work))
-		return
-	var/list/told = new_work.Copy(1, min(length(new_work), 6) + 1) // A longer message would be cut off.
-	if(length(new_work) > length(told))
-		told += "[length(new_work) - length(told)] more"
-	colony_radio("Colony Works Dispatch", "New jobs: [english_list(told)]. They're marked on your map.")
-	new_work.Cut()
+	if(length(new_work))
+		colony_radio("Colony Works Dispatch", new_work_message(new_work))
+		new_work.Cut()
+	if(length(new_ship_work))
+		colony_disaster_radio(list(FACTION_TERRAGOV), "Ship Services", new_work_message(new_ship_work), pick(ship_turfs))
+		new_ship_work.Cut()
+
+/proc/new_work_message(list/work)
+	var/list/told = work.Copy(1, min(length(work), 6) + 1) // A longer message would be cut off.
+	if(length(work) > length(told))
+		told += "[length(work) - length(told)] more"
+	return "New jobs: [english_list(told)]. They're marked on your map."
 
 /// Puts a new job in the next radio report.
 /proc/report_colony_job(atom/job, description)
 	var/turf/where = get_turf(job)
-	SScolony_jobs.new_work += "[description] at [get_area_name(where)] ([where.x], [where.y])"
+	var/text = "[description] at [get_area_name(where)] ([where.x], [where.y])"
+	if(is_mainship_level(where.z))
+		SScolony_jobs.new_ship_work += text
+	else
+		SScolony_jobs.new_work += text
 
 /// Shows a job on everyone's map.
 /proc/mark_colony_job(atom/job, icon_state)

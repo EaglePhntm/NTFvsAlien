@@ -69,9 +69,13 @@
 	/// If set, it leaves for good after being landed this long without flying.
 	var/departs_after = 0
 	var/departure_timer
+	/// The people it brings, until it lands.
+	var/datum/arrival_group/arrivals
 
 /obj/docking_port/mobile/marine_dropship/minidropship/Destroy(force)
 	deltimer(departure_timer)
+	arrivals?.landed()
+	arrivals = null
 	return ..()
 
 /obj/docking_port/mobile/marine_dropship/minidropship/initiate_docking(obj/docking_port/stationary/new_dock, movement_direction, force = FALSE)
@@ -81,6 +85,8 @@
 	deltimer(departure_timer)
 	departure_timer = null
 	if(!istype(new_dock, /obj/docking_port/stationary/transit))
+		arrivals?.landed()
+		arrivals = null
 		departure_timer = addtimer(CALLBACK(src, PROC_REF(depart_for_good)), departs_after, TIMER_STOPPABLE)
 
 /obj/docking_port/mobile/marine_dropship/minidropship/proc/depart_for_good()

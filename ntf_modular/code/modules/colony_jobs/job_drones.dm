@@ -1,6 +1,7 @@
 /*
  * Small unmanned ground vehicles that Colony Works sends to its bigger repair jobs. One waits next to the job, lights it up and says what it needs.
  * It has no tools of its own, so the repair, and the pay, are left to whoever turns up.
+ * The ones that collect things are in courier_drones.dm.
  * Under the open sky they come down in a pod. Anywhere else they teleport in. They leave the same way.
  */
 
@@ -61,10 +62,11 @@
 	name = "[initial(name)] [rand(100, 999)]"
 	icon_state = pick("light_uv", "medium_uv") // On wheels or on tracks.
 	update_appearance(UPDATE_OVERLAYS)
-	if(!new_job || !spot)
-		return INITIALIZE_HINT_QDEL
 	job = new_job
-	RegisterSignal(job, COMSIG_QDELETING, PROC_REF(job_done))
+	if(!spot || !is_needed())
+		return INITIALIZE_HINT_QDEL
+	if(job)
+		RegisterSignal(job, COMSIG_QDELETING, PROC_REF(job_done))
 	var/area/spot_area = spot.loc
 	uses_pod = spot_area.outside && spot_area.ceiling == CEILING_NONE
 	if(uses_pod)
@@ -96,12 +98,16 @@
 		say(job_line())
 	return TRUE
 
+/// FALSE once there's nothing to wait for.
+/obj/structure/job_drone/proc/is_needed()
+	return !QDELETED(job)
+
 /obj/structure/job_drone/proc/arrive(turf/spot)
-	if(QDELETED(job))
+	if(!is_needed())
 		qdel(src)
 		return
 	forceMove(spot)
-	setDir(get_cardinal_dir(src, job))
+	setDir(job ? get_cardinal_dir(src, job) : SOUTH)
 	set_light(3, 1, LIGHT_COLOR_YELLOW)
 	if(!uses_pod)
 		do_sparks(3, TRUE, src)
@@ -126,8 +132,8 @@
 		return
 	addtimer(CALLBACK(src, PROC_REF(leave)), 3 SECONDS)
 
-/obj/structure/job_drone/proc/leave()
-	say("Job closed. Unit departing.")
+/obj/structure/job_drone/proc/leave(line = "Job closed. Unit departing.")
+	say(line)
 	if(uses_pod)
 		new /obj/effect/temp_visual/drone_pod/leaving(loc)
 	else

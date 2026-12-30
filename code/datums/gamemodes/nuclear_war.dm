@@ -67,7 +67,7 @@
 	if(client_count >= NUCLEAR_WAR_MECH_MINIMUM_POP_REQUIRED)
 		evo_requirements[/datum/xeno_caste/queen] -= 1
 		//send survivors
-		var/datum/arrival_group/group = SSarrivals.pick_group(length(SSarrivals.waiting_ghosts()), /datum/arrival_group/nuclear_war)
+		var/datum/arrival_group/group = SSarrivals.pick_group(/datum/arrival_group/nuclear_war)
 		group?.ask_ghosts()
 	if(client_count >= NUCLEAR_WAR_TANK_MINIMUM_POP_REQUIRED)
 		evo_requirements[/datum/xeno_caste/queen] -= 1
