@@ -428,6 +428,7 @@ Talk to the other marshals with <b>[RADIO_TOKEN_CMB]</b> on your headset."}
 	gloves = /obj/item/clothing/gloves/latex
 	glasses = /obj/item/clothing/glasses/hud/medglasses
 	belt = /obj/item/storage/belt/lifesaver/full
+	belt_contents = null // The deputy's police gear doesn't fit in a medical belt.
 
 	backpack_contents = list(
 		/obj/item/defibrillator = 1,

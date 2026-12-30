@@ -41,6 +41,7 @@
 	id.update_label()
 
 /datum/outfit/job/clf/fighter/sawn_off
+	back = /obj/item/storage/backpack
 	belt = /obj/item/weapon/gun/shotgun/double/sawn
 
 /datum/outfit/job/clf/fighter/sawn_off/New()
@@ -55,11 +56,15 @@
 	backpack_contents[/obj/item/ammo_magazine/rifle/boltclip] = 4
 
 /datum/outfit/job/clf/fighter/revolver
+	back = /obj/item/storage/backpack
 	belt = /obj/item/weapon/gun/revolver/small
 
 /datum/outfit/job/clf/fighter/revolver/New()
 	. = ..()
 	backpack_contents[/obj/item/ammo_magazine/revolver/small] = 3
+
+/datum/outfit/job/clf/fighter/holdout
+	back = /obj/item/storage/backpack
 
 /datum/outfit/job/clf/fighter/holdout/New()
 	. = ..()
@@ -91,6 +96,7 @@
 	name = "CLF Technician"
 	jobtype = /datum/job/clf/tech
 	belt = /obj/item/storage/belt/utility/full
+	back = /obj/item/storage/backpack
 	wear_suit = /obj/item/clothing/suit/storage/hazardvest
 	uniforms = list(/obj/item/clothing/under/rank/engineer, /obj/item/clothing/under/rank/atmospheric_technician, /obj/item/clothing/under/rank/miner)
 
@@ -105,6 +111,7 @@
 	name = "CLF Cell Leader"
 	jobtype = /datum/job/clf/leader
 	belt = /obj/item/weapon/gun/smg/icc_pdw
+	back = /obj/item/storage/backpack
 	wear_suit = /obj/item/clothing/suit/storage/bomber
 
 /datum/outfit/job/clf/leader/New()
