@@ -57,7 +57,7 @@
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"You are with the Colonial Liberation Force, a cell of insurgent forces who want every corporation, aliens, government and militia off their home in this planet.
-You have a editable colony ID and look like anybody else. Keep it that way until it is time to strike: you have old guns, little ammunition and no armor. You and your brothers and sisters should source some gear first.
+You have a editable colony ID and look like anybody else. Keep it that way until it is time to strike: you have stolen guns, little ammunition and armor. You and your brothers and sisters should source some gear and recruits first.
 Your headset has a private channel, <b>[RADIO_TOKEN_CLF]</b>. You recognise other members when you look at them. A crate of weapons is hidden outside, and your scrap of map leads to it.
 <b>What the cell wants done:</b> [GLOB.clf_cell.goals_text()]
 Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolution, the xenomorphs or the militia.<br><br>
