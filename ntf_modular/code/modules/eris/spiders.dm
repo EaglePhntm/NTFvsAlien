@@ -420,7 +420,7 @@ GLOBAL_LIST_INIT(spider_breeds, list(
 
 /mob/living/simple_animal/hostile/eris/spiderling/Life(seconds_per_tick, times_fired)
 	. = ..()
-	if(stat == DEAD || amount_grown < 0 || !isturf(loc))
+	if(stat == DEAD || client || amount_grown < 0 || !isturf(loc))
 		return
 	amount_grown += rand(0, 2)
 	if(amount_grown < 100)

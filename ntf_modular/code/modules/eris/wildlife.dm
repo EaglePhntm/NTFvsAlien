@@ -4,8 +4,7 @@
  * Stats, names, descriptions, sprites and sounds are theirs. The brain is our own hostile simple animal AI.
  */
 
-/// Breeding stops while this many of these creatures are alive: 60 more than the round started with
-
+/// Every one of these creatures that is alive
 GLOBAL_LIST_EMPTY(eris_wildlife)
 
 /mob/living/simple_animal/hostile/eris
@@ -28,6 +27,8 @@ GLOBAL_LIST_EMPTY(eris_wildlife)
 	var/meat_amount = 0
 	/// Times it laid eggs are paid for with these
 	var/fed = 0
+	/// Runs while it trusts another's word on where its target is
+	COOLDOWN_DECLARE(told_of_target)
 
 /mob/living/simple_animal/hostile/eris/Initialize(mapload)
 	. = ..()
@@ -73,6 +74,38 @@ GLOBAL_LIST_EMPTY(eris_wildlife)
 		return TRUE
 	return ..()
 
+/// Takes a target from another of its kind. Told where to go, it keeps going for a while without seeing them itself.
+/mob/living/simple_animal/hostile/eris/proc/receive_target(atom/enemy)
+	if(target || stat == DEAD || client || AIStatus == AI_OFF || !isturf(loc) || !CanAttack(enemy))
+		return FALSE
+	COOLDOWN_START(src, told_of_target, 5 SECONDS)
+	toggle_ai(AI_ON)
+	GiveTarget(enemy)
+	return TRUE
+
+/mob/living/simple_animal/hostile/eris/MoveToTarget(list/possible_targets)
+	if(target && !COOLDOWN_FINISHED(src, told_of_target))
+		possible_targets = possible_targets | target // A list of our own, the one we got is still in use
+	if(!ranged || can_shoot_down(target))
+		return ..(possible_targets)
+	// No use keeping away and spitting at something it does nothing to
+	var/old_minimum = minimum_distance
+	var/old_retreat = retreat_distance
+	ranged = FALSE
+	minimum_distance = 1
+	retreat_distance = null
+	. = ..(possible_targets)
+	ranged = TRUE
+	minimum_distance = old_minimum
+	retreat_distance = old_retreat
+
+/// Whether what we shoot hurts this one. Toxins don't do a thing to xenos.
+/mob/living/simple_animal/hostile/eris/proc/can_shoot_down(atom/enemy)
+	if(!ammotype || !isxeno(enemy))
+		return TRUE
+	var/datum/ammo/shot_type = ammotype
+	return !(shot_type::damage_type in list(TOX, CLONE, OXY))
+
 /mob/living/simple_animal/hostile/eris/CanSmashTurfs(turf/T)
 	return breaks_walls && ..()
 
@@ -85,7 +118,7 @@ GLOBAL_LIST_EMPTY(eris_wildlife)
 
 /// Called after we bit someone
 /mob/living/simple_animal/hostile/eris/proc/on_bite(mob/living/victim)
-	if(poison_type && poison_per_bite && victim.reagents?.get_reagent_amount(poison_type) < 20)
+	if(poison_type && poison_per_bite && !isxeno(victim) && victim.reagents?.get_reagent_amount(poison_type) < 20)
 		victim.reagents?.add_reagent(poison_type, poison_per_bite)
 
 /mob/living/simple_animal/hostile/eris/Shoot(atom/targeted_atom)

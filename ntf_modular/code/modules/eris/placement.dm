@@ -15,6 +15,18 @@ GLOBAL_LIST_INIT(wildlife_groups, list(
 	"spiders" = 4,
 	"golems" = 3,
 	"termites" = 3,
+	"golem burrow" = 2,
+	"ameridian golems" = 2,
+	"vox tribe" = 3,
+	"wurms" = 2,
+	"greyson robots" = 3,
+	"forgotten robots" = 1,
+	"psi monsters" = 1,
+	"daskvey followers" = 1,
+	"church golems" = 1,
+	"carp" = 1,
+	"beasts" = 5,
+	"herd" = 3,
 ))
 
 /**
@@ -88,6 +100,42 @@ SUBSYSTEM_DEF(scavenging)
 		if("termites")
 			breeds = GLOB.termite_breeds
 			amount = rand(2, 4)
+		if("golem burrow")
+			new /obj/structure/golem_burrow/heart(centre)
+			return
+		if("ameridian golems")
+			breeds = GLOB.ameridian_breeds
+			amount = rand(1, 3)
+		if("vox tribe")
+			breeds = GLOB.vox_breeds
+			amount = rand(3, 5)
+		if("wurms")
+			breeds = GLOB.wurm_breeds
+			amount = rand(1, 3)
+		if("greyson robots")
+			breeds = GLOB.greyson_breeds
+			amount = rand(2, 4)
+		if("forgotten robots")
+			breeds = GLOB.forgotten_breeds
+			amount = rand(1, 3)
+		if("psi monsters")
+			breeds = GLOB.psi_breeds
+			amount = rand(1, 3)
+		if("daskvey followers")
+			breeds = GLOB.daskvey_breeds
+			amount = rand(2, 3)
+		if("church golems")
+			breeds = GLOB.church_golem_breeds
+			amount = rand(1, 2)
+		if("carp")
+			breeds = GLOB.carp_breeds
+			amount = rand(2, 4)
+		if("beasts") // Of one kind, or they'd be at each other's throats
+			breeds = list(pickweight(GLOB.beast_breeds) = 1)
+			amount = rand(1, 2)
+		if("herd")
+			breeds = list(pickweight(GLOB.herd_breeds) = 1)
+			amount = rand(2, 4)
 	var/list/spots = list()
 	for(var/turf/spot AS in RANGE_TURFS(2, centre))
 		if(is_clear_turf(spot))
@@ -97,16 +145,17 @@ SUBSYSTEM_DEF(scavenging)
 		new breed(pick_n_take(spots))
 		creatures_placed++
 
+/// Whether the level of wildlife still allows for more
+/datum/controller/subsystem/scavenging/proc/has_room_for_more()
+	return length(GLOB.eris_wildlife) < WILDLIFE_BREEDING_LIMIT
+
 /// Now and then something big lives out there
 /datum/controller/subsystem/scavenging/proc/place_boss(z_level)
 	for(var/i in 1 to PLACEMENT_ATTEMPTS)
 		var/turf/spot = find_clear_turf(z_level)
 		if(!spot || !has_room(spot) || !is_far_from_people(spot))
 			continue
-		var/boss_type = pick(
-			/mob/living/simple_animal/hostile/eris/roach/kaiser,
-			/mob/living/simple_animal/hostile/eris/spider/nurse/queen,
-			/mob/living/simple_animal/hostile/eris/spider/fortress/emperor)
+		var/boss_type = pickweight(GLOB.wildlife_bosses)
 		new boss_type(spot)
 		creatures_placed++
 		return
@@ -154,12 +203,9 @@ SUBSYSTEM_DEF(scavenging)
 
 /// Whether this level is the outerlands
 /datum/controller/subsystem/scavenging/proc/is_outerlands_level(z_level)
-	var/static/list/levels
-	if(!levels)
-		levels = list()
-		for(var/obj/structure/outerlands_exit/way_out AS in GLOB.outerlands_exits)
-			levels |= way_out.z
-	return z_level in levels
+	// Not by its road exits. A map without them would get nothing, and lockers ask before those are ready.
+	var/datum/map_config/antag_map = SSmapping.configs?[ANTAG_MAP]
+	return antag_map?.map_file == "outerlands.dmm" && SSmapping.level_trait(z_level, ZTRAIT_ANTAG_MAIN_SHIP)
 
 /// Whether creatures can be put here without greeting people at their own door
 /datum/controller/subsystem/scavenging/proc/is_far_from_people(turf/candidate)

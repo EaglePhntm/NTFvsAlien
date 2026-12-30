@@ -153,6 +153,42 @@
 		return
 	return ..()
 
+/// Whether we're strong enough to stop an orbital strike
+/obj/structure/xeno/cm/proc/shelters_from_orbit()
+	return FALSE
+
+/// Returns a hive structure that keeps orbital strikes off this turf
+/proc/get_orbital_shelter(turf/target)
+	for(var/hivenumber in GLOB.xeno_structures_by_hive)
+		for(var/obj/structure/xeno/cm/shelter in GLOB.xeno_structures_by_hive[hivenumber])
+			if(shelter.z == target.z && get_dist(shelter, target) <= shelter.shelter_range() && shelter.shelters_from_orbit())
+				return shelter
+
+// The warhead stays in the cannon, there's nothing to gain from sending it
+/obj/structure/orbital_cannon/fire_ob_cannon(turf/T, mob/user)
+	if(!ob_cannon_busy && istype(T) && get_orbital_shelter(T))
+		if(user)
+			to_chat(user, span_warning("The target zone has strong biological protection. The orbital strike cannot reach here."))
+		return
+	return ..()
+
+// Aimed next to a core, the bomblets still can't get through to what it covers
+/obj/structure/ob_ammo/warhead/cluster/warhead_impact(turf/target, inaccuracy_amt = 0, mob/firer)
+	set waitfor = FALSE
+	var/list/covered = list()
+	for(var/turf/spot AS in RANGE_TURFS(9, target))
+		if(get_orbital_shelter(spot))
+			covered[spot] = TRUE
+	if(!length(covered))
+		return ..()
+	var/list/turf_list = RANGE_TURFS(max(9 - inaccuracy_amt, 6), target)
+	for(var/i in 1 to max(25 - inaccuracy_amt, 20))
+		var/turf/spot = pick_n_take(turf_list)
+		if(!spot || covered[spot])
+			continue
+		explosion(spot, 2, 4, 6, 0, 6, throw_range = 0, explosion_cause = src, blame_mob = firer)
+		sleep(0.1 SECONDS)
+
 // ***************************************
 // *********** Hive pylon
 // ***************************************
@@ -237,6 +273,14 @@
 
 /obj/structure/xeno/cm/pylon/core/shelter_range()
 	return 7
+
+/obj/structure/xeno/cm/pylon/core/shelters_from_orbit()
+	return TRUE
+
+/obj/structure/xeno/cm/pylon/core/examine(mob/user)
+	. = ..()
+	if(isxeno(user) || isobserver(user))
+		. += span_notice("Not even an orbital strike gets through to the hive around it.")
 
 /obj/structure/xeno/cm/pylon/core/process(seconds_per_tick)
 	. = ..()
