@@ -27,7 +27,7 @@
 	return TRUE
 
 /proc/tell_not_cleared(mob/user)
-	to_chat(user, span_warning("Colony traffic control: you are not cleared to enter the colony. It opens to outsiders in [DisplayTimeText(colony_closed_time_left(), 1)]."))
+	to_chat(user, span_warning("You can not the colony yet. It becomes possible in [DisplayTimeText(colony_closed_time_left(), 1)]."))
 
 /// The first of these things, or of what is inside them, that may not come in.
 /proc/find_refused(list/things)
@@ -103,7 +103,7 @@
 		if(shuttle)
 			for(var/mob/living/person AS in GLOB.mob_living_list)
 				if((get_area(person) in shuttle.shuttle_areas) && is_refused_entry(person))
-					to_chat(owner, span_warning("Colony traffic control: not everybody aboard is cleared to enter the colony. It opens to outsiders in [DisplayTimeText(colony_closed_time_left(), 1)]."))
+					to_chat(owner, span_warning("Acid storms nearby prevents entry into the colony, please wait until it clears in [DisplayTimeText(colony_closed_time_left(), 1)]."))
 					return
 	return ..()
 

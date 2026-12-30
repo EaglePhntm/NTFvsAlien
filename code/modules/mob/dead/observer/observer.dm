@@ -259,11 +259,11 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 		return FALSE
 	SEND_SIGNAL(SSdcs, COMSIG_MOB_GHOSTIZE, src, can_reenter_corpse)
 	var/turf/new_turf = get_turf(src)
-	if(!new_turf)
-		new_turf = SAFEPICK(GLOB.latejoin)
 	var/mob/dead/observer/ghost = new()
 	if(new_turf)
 		ghost.abstract_move(new_turf)
+	if(!new_turf)
+		new_turf = SAFEPICK(GLOB.latejoin)
 
 	if(force_lobby || ((!SSticker.mode || CHECK_BITFIELD(SSticker.mode.round_type_flags2, MODE_2_NO_GHOSTS_STRICT)) && !(client && check_rights_for(client, R_ADMIN))))
 		if(client)
@@ -273,6 +273,8 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 		new_player.name = "[key](In Lobby)"
 		if(isobserver(src))
 			qdel(src)
+		if(ghost)
+			qdel(ghost) //clean up ghost
 		if(new_player.client)
 			new_player.client?.init_verbs()
 

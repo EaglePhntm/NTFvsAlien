@@ -10,6 +10,8 @@
 	name = "Insurgency"
 	config_tag = "Insurgency"
 	colony_closed_for = 20 MINUTES
+	round_type_flags = MODE_INFESTATION|MODE_PSY_POINTS|MODE_PSY_POINTS_ADVANCED|MODE_HIJACK_POSSIBLE|MODE_SILO_RESPAWN|MODE_ALLOW_XENO_QUICKBUILD|MODE_MUTATIONS_OBTAINABLE|MODE_XENO_GRAB_DEAD_ALLOWED|MODE_ALLOW_MARINE_QUICKBUILD|MODE_SILOS_SPAWN_MINIONS
+	round_type_flags2 = MODE_2_CAMPAIGN_LITE_SUPPORT|MODE_2_NO_ABDUCT|MODE_2_SINGLE_USE_NUKE_DISK_GENERATOR|MODE_2_CHILL_RULES|MODE_2_ANTAGS|MODE_2_OUTERLANDS_TRAVEL|MODE_2_ARRIVALS|MODE_2_DISALLOW_RECLONE
 	/// The side that is winning right now, and since when.
 	var/leading_side
 	var/leading_since = 0
@@ -83,9 +85,9 @@
 		/datum/job/som/squad/engineer = 2,
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 2,
-		/datum/job/clf/standard = 4,
-		/datum/job/clf/medic = 1,
-		/datum/job/clf/tech = 1,
+		/datum/job/clf/standard = 5,
+		/datum/job/clf/medic = 2,
+		/datum/job/clf/tech = 2,
 		/datum/job/clf/leader = 1,
 		/datum/job/vsd_squad/standard = 2,
 		/datum/job/vsd_squad/medic = 1,
@@ -125,11 +127,7 @@
 	. = ..()
 	INVOKE_ASYNC(GLOB.faction_tasks, TYPE_PROC_REF(/datum/faction_task_list, assign), human_factions + FACTION_XENO_NORMAL)
 	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(place_objectives_computers), human_factions.Copy())
-	addtimer(CALLBACK(src, PROC_REF(announce_closed)), 10 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(open_colony)), colony_closed_for)
-
-/datum/game_mode/infestation/secret_of_life/insurgency/proc/announce_closed()
-	priority_announce("Insurgents are active in [SSmapping.configs[GROUND_MAP].map_name]. The colony is closed to outsiders for the next [DisplayTimeText(colony_closed_time_left(), 60)].", "Colony Traffic Control", "By order of [get_governing_faction()].")
 
 /datum/game_mode/infestation/secret_of_life/insurgency/proc/open_colony()
 	for(var/factionsies in SSticker.mode.human_factions)

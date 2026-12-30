@@ -274,7 +274,7 @@ GLOBAL_DATUM(classified_case, /obj/structure/classified_case)
 	SSminimaps.add_marker(src, MINIMAP_FLAG_ALL, image('ntf_modular/icons/UI_icons/map_blips.dmi', null, "intel_off", MINIMAP_BLIPS_LAYER))
 	addtimer(CALLBACK(src, PROC_REF(wipe)), FILES_STAY)
 	var/place = "the outerlands ([x], [y])"
-	minor_announce("A courier has lost a case of classified [owner] files in [place]. Its lock wipes it in [DisplayTimeText(FILES_STAY)]. The files will sell on any export pad, and [owner] will be fined if anyone else sells them.", title = "Intel Division")
+	minor_announce("An Auxiliary IO has lost a case of classified [owner] files in [place]. Its lock wipes it in [DisplayTimeText(FILES_STAY)]. The files will sell on any export pad, and [owner] will be fined if anyone else sells them.", title = "Intel Division")
 	xeno_message("The talls have lost something precious in [place]. We could take it from them.", size = 3)
 
 /obj/structure/classified_case/Destroy()
