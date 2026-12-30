@@ -173,10 +173,14 @@
 	if(current_holder)
 		if(overlay_lighting_flags & LIGHTING_ON)
 			remove_dynamic_lumi(current_holder)
+		if(current_holder != parent)
+			UnregisterSignal(current_holder, COMSIG_QDELETING)
 	current_holder = new_holder
 	if(new_holder == null)
 		clean_old_turfs()
 		return
+	if(new_holder != parent)
+		RegisterSignal(new_holder, COMSIG_QDELETING, PROC_REF(on_holder_qdel)) //or we'd keep it from being garbage collected
 	if(overlay_lighting_flags & LIGHTING_ON)
 		add_dynamic_lumi(new_holder)
 
@@ -203,7 +207,7 @@
 
 ///Called when the current_holder is qdeleted, to remove the light effect.
 /datum/component/overlay_lighting/proc/on_holder_qdel(atom/movable/source, force)
-	UnregisterSignal(current_holder, list(COMSIG_QDELETING, COMSIG_MOVABLE_MOVED))
+	SIGNAL_HANDLER
 	set_holder(null)
 
 

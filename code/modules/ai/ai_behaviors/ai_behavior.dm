@@ -229,17 +229,18 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 
 ///Finds the closest node to an atom
 /datum/ai_behavior/proc/find_closest_node(atom/target, avoid_node)
-	var/closest_distance = MAX_NODE_RANGE //squared because we are using the cheap get dist
-	var/current_closest
-	for(var/obj/effect/ai_node/ai_node AS in GLOB.all_nodes)
-		if(!ai_node)
-			continue
+	var/closest_distance = MAX_NODE_RANGE
+	var/obj/effect/ai_node/current_closest
+	for(var/obj/effect/ai_node/ai_node AS in get_ai_nodes_near(target))
 		if(ai_node == avoid_node)
 			continue
-		if(ai_node.z != target.z || get_dist(ai_node, target) >= closest_distance)
+		var/distance = get_dist(ai_node, target)
+		if(distance > closest_distance)
+			continue
+		if(distance == closest_distance && (!current_closest || ai_node.unique_id > current_closest.unique_id)) //on a tie the oldest node wins
 			continue
 		current_closest = ai_node
-		closest_distance = get_dist(ai_node, target)
+		closest_distance = distance
 	return current_closest
 
 ///Set the current node to next_node

@@ -148,13 +148,14 @@
 	var/list/nearby_xeno_list
 	if(target_flags & TARGET_HUMAN)
 		for(var/mob/living/nearby_human AS in cheap_get_humans_near(source, distance))
+			var/human_distance = get_dist(source, nearby_human)
+			if(human_distance >= shorter_distance) //cheapest check first, the line of sight one is the most expensive
+				continue
 			if(nearby_human.stat == DEAD || factions_are_allied(attacker_faction, nearby_human.faction) || nearby_human.alpha <= SCOUT_CLOAK_RUN_ALPHA)
 				continue
 			if(source.issamexenohive(nearby_human))
 				continue
 			if(isnestedhost(nearby_human))
-				continue
-			if(need_los && !line_of_sight(source, nearby_human))
 				continue
 			//ntf addition for ai bs
 			if(ismonkey(nearby_human))
@@ -171,20 +172,21 @@
 				if(nearby_human.pulledby && source.issamexenohive(nearby_human.pulledby))
 					continue
 			//ntf addition end
-			if(get_dist(source, nearby_human) < shorter_distance)
-				nearest_target = nearby_human
-				shorter_distance = get_dist(source, nearby_human) //better to recalculate than to save the var
+			if(need_los && !line_of_sight(source, nearby_human))
+				continue
+			nearest_target = nearby_human
+			shorter_distance = human_distance
 	if(target_flags & TARGET_XENO)
 		for(var/obj/item/clothing/mask/facehugger/hugger AS in GLOB.alive_hugger_list)
 			if(hugger.z != source.z)
 				continue
 			if(!isturf(hugger.loc))
 				continue
+			if(get_dist(source, hugger) >= shorter_distance)
+				continue
 			if(attacker_hive == hugger.get_xeno_hivenumber())
 				continue
 			if(factions_are_allied(hugger.get_xeno_hivenumber(), attacker_faction))
-				continue
-			if(get_dist(source, hugger) >= shorter_distance)
 				continue
 			if(need_los && !line_of_sight(source, hugger))
 				continue
@@ -193,6 +195,8 @@
 
 		nearby_xeno_list = cheap_get_xenos_near(source, shorter_distance - 1)
 		for(var/mob/living/carbon/xenomorph/nearby_xeno AS in nearby_xeno_list)
+			if(get_dist(source, nearby_xeno) >= shorter_distance)
+				continue
 			if(attacker_hive == nearby_xeno.get_xeno_hivenumber())
 				continue
 			if(factions_are_allied(attacker_faction, nearby_xeno.faction))
@@ -200,8 +204,6 @@
 			if(nearby_xeno.stat == DEAD || nearby_xeno.alpha <= HUNTER_STEALTH_RUN_ALPHA)
 				continue
 			if((nearby_xeno.status_flags & GODMODE) || (nearby_xeno.status_flags & INCORPOREAL)) //No attacking invulnerable/ai's eye!
-				continue
-			if(get_dist(source, nearby_xeno) >= shorter_distance)
 				continue
 			if(need_los && !line_of_sight(source, nearby_xeno))
 				continue
@@ -225,13 +227,13 @@
 
 	if(target_flags & TARGET_HUMAN_TURRETS)
 		for(var/obj/machinery/deployable/mounted/sentry/nearby_turret AS in GLOB.marine_turrets)
-			if(source.issamexenohive(nearby_turret))
-				continue
 			if(source.z != nearby_turret.z)
 				continue
-			if(factions_are_allied(attacker_faction, nearby_turret.faction))
-				continue
 			if(get_dist(source, nearby_turret) >= shorter_distance)
+				continue
+			if(source.issamexenohive(nearby_turret))
+				continue
+			if(factions_are_allied(attacker_faction, nearby_turret.faction))
 				continue
 			if(need_los && !line_of_sight(source, nearby_turret))
 				continue
@@ -278,12 +280,14 @@
 			nearest_target = nearby_xeno
 			shorter_distance = get_dist(source, nearby_xeno)
 	if(target_flags & TARGET_FRIENDLY_MOB)
-		for(var/mob/living/nearby_mob AS in cheap_get_living_near(source, distance))
+		for(var/mob/living/nearby_mob AS in GLOB.mob_living_list)
+			if(!nearby_mob.client) //todo: this might not actually be desirable. Useful for escort atm, but bad for npc on npc teamwork/healing etc
+				continue
+			if(source.z != nearby_mob.z)
+				continue
 			if(nearby_mob.stat == DEAD)
 				continue
 			if(nearby_mob.faction != attacker_faction)
-				continue
-			if(!nearby_mob.client) //todo: this might not actually be desirable. Useful for escort atm, but bad for npc on npc teamwork/healing etc
 				continue
 			if(nearby_mob.alpha <= SCOUT_CLOAK_RUN_ALPHA)
 				continue

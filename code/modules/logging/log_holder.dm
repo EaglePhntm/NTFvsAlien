@@ -242,7 +242,7 @@ ADMIN_VERB(log_viewer_new, R_LOG, "View Round Logs", "View this rounds logs in t
 		rustg_file_write("\[[human_readable_timestamp()]\] Starting up round ID [round_id].\n - -------------------------\n", category_instance.get_output_file(null, "log"))
 
 /datum/log_holder/proc/human_readable_timestamp(precision = 3)
-	var/start = time2text(world.timeofday, "YYYY-MM-DD hh:mm:ss")
+	var/start = time_stamp("YYYY-MM-DD hh:mm:ss")
 	// now we grab the millis from the rustg timestamp
 	var/rustg_stamp = rustg_unix_timestamp()
 	var/list/timestamp = splittext(rustg_stamp, ".")

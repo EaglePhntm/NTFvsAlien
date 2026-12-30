@@ -25,6 +25,8 @@
 	var/burn_level = 20
 	/// How many burn ticks we lose per process
 	var/burn_decay = 1
+	/// The get_fire_size() we were last drawn with
+	var/drawn_size
 
 /obj/fire/Initialize(mapload, new_burn_ticks = burn_ticks, new_burn_level = burn_level, f_color, fire_stacks = 0, fire_damage = 0)
 	. = ..()
@@ -44,8 +46,20 @@
 	STOP_PROCESSING(SSobj, src)
 	return ..()
 
+/// Which of the three sizes of flame we are drawn as, 0 if burn_ticks is between two of them
+/obj/fire/proc/get_fire_size()
+	switch(burn_ticks)
+		if(1 to 9)
+			return 1
+		if(10 to 25)
+			return 2
+		if(25 to INFINITY)
+			return 3
+	return 0
+
 /obj/fire/update_icon()
 	. = ..()
+	drawn_size = get_fire_size()
 	var/light_intensity = 3
 	switch(burn_ticks)
 		if(1 to 9)
@@ -99,7 +113,8 @@
 	for(var/thing in loc)
 		affect_atom(thing)
 
-	update_appearance(UPDATE_ICON)
+	if(get_fire_size() != drawn_size) //we look the same, and give the same light, until we shrink to the next size
+		update_appearance(UPDATE_ICON)
 
 /obj/fire/effect_smoke(obj/effect/particle_effect/smoke/affecting_smoke)
 	if(!CHECK_BITFIELD(affecting_smoke.smoke_traits, SMOKE_EXTINGUISH))

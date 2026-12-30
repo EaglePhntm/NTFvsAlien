@@ -65,7 +65,8 @@ GLOBAL_ALIST_INIT(huds, alist(
 	SIGNAL_HANDLER
 	if(!A)
 		return FALSE
-	UnregisterSignal(A, COMSIG_QDELETING)
+	if(!ismob(A)) //for mobs this signal is clean_mob_refs(), which has to stay for as long as they can see the hud
+		UnregisterSignal(A, COMSIG_QDELETING)
 	for(var/u in hudusers)
 		var/mob/M = u
 		remove_from_single_hud(M, A)

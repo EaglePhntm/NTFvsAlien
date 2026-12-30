@@ -1072,6 +1072,7 @@ ColorTone(rgb, tone)
 	//check if the given object is associated with a dmi file in the icons folder. if it is then we dont need to do a lot of work
 	//for asset generation to get around byond limitations
 	var/icon_path = get_icon_dmi_path(thing)
+	var/was_human = FALSE
 
 	if (!isicon(icon2collapse))
 		if (isfile(thing)) //special snowflake
@@ -1103,22 +1104,31 @@ ColorTone(rgb, tone)
 			icon2collapse = icon()
 			icon2collapse.Insert(temp, dir = SOUTH)
 			dir = SOUTH
+			was_human = TRUE
 	else
 		if(isnull(dir))
 			dir = SOUTH
 		if(isnull(icon_state))
 			icon_state = ""
 
-	icon2collapse = icon(icon2collapse, icon_state, dir, frame, moving)
+	/// Pictures cut out of a dmi file never change, so we remember which asset each one ended up as. Making it again for every chat message is slow.
+	var/static/list/known_pictures = list()
+	var/picture = (icon_path && !was_human) ? "[icon_path]|[icon_state]|[dir]|[frame]|[moving]" : null
+	key = picture && known_pictures[picture]
 
-	var/list/name_and_ref = generate_and_hash_rsc_file(icon2collapse, icon_path)//pretend that tuples exist
+	if(!key || !SSassets.cache[key])
+		icon2collapse = icon(icon2collapse, icon_state, dir, frame, moving)
 
-	var/rsc_ref = name_and_ref[1] //weird object thats not even readable to the debugger, represents a reference to the icons rsc entry
-	var/file_hash = name_and_ref[2]
-	key = "[name_and_ref[3]].png"
+		var/list/name_and_ref = generate_and_hash_rsc_file(icon2collapse, icon_path)//pretend that tuples exist
 
-	if(!SSassets.cache[key])
-		SSassets.transport.register_asset(key, rsc_ref, file_hash, icon_path)
+		var/rsc_ref = name_and_ref[1] //weird object thats not even readable to the debugger, represents a reference to the icons rsc entry
+		var/file_hash = name_and_ref[2]
+		key = "[name_and_ref[3]].png"
+
+		if(!SSassets.cache[key])
+			SSassets.transport.register_asset(key, rsc_ref, file_hash, icon_path)
+		if(picture)
+			known_pictures[picture] = key
 	for (var/client_target in targets)
 		SSassets.transport.send_assets(client_target, key)
 	if(sourceonly)

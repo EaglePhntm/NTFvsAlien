@@ -433,7 +433,7 @@
 	active_attachable = null
 	gunattachment = null
 	QDEL_NULL(muzzle_flash)
-	QDEL_NULL(chamber_items)
+	chamber_items = null
 	QDEL_NULL(in_chamber)
 	GLOB.nightfall_toggleable_lights -= src
 	set_gun_user(null)

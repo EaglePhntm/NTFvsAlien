@@ -18,6 +18,8 @@
 	var/unique_id
 	///Assoc list of adjacent landmark nodes by dir
 	var/list/adjacent_nodes = list()
+	///Which cell of GLOB.ai_nodes_by_cell we are listed in
+	var/cell_key
 
 	///List of weights for scoring stuff happening here; ultilizes "identifiers" to differentiate different kinds of AI types looking at the same node.
 	var/list/weights = list(
@@ -30,10 +32,44 @@
 	..()
 	GLOB.all_nodes += src
 	unique_id = id_counter++
+	update_cell()
 	return INITIALIZE_HINT_LATELOAD
 
 /obj/effect/ai_node/LateInitialize()
 	make_adjacents()
+
+/obj/effect/ai_node/Moved(atom/old_loc, movement_dir, forced = FALSE, list/old_locs)
+	. = ..()
+	if(cell_key)
+		update_cell()
+
+///Lists us in the cell we are standing in, so nearby nodes can be found without looking through all of them
+/obj/effect/ai_node/proc/update_cell()
+	leave_cell()
+	cell_key = AI_NODE_CELL_KEY(AI_NODE_CELL(x), AI_NODE_CELL(y), z)
+	LAZYADD(GLOB.ai_nodes_by_cell[cell_key], src)
+
+///Takes us off the list of the cell we were in
+/obj/effect/ai_node/proc/leave_cell()
+	if(!cell_key)
+		return
+	GLOB.ai_nodes_by_cell[cell_key] -= src
+	cell_key = null
+
+///Returns every ai node on center's level that is within MAX_NODE_RANGE of it, and some that are a bit further. Unordered.
+/proc/get_ai_nodes_near(atom/center)
+	. = list()
+	var/cell_x = AI_NODE_CELL(center.x)
+	var/cell_y = AI_NODE_CELL(center.y)
+	var/center_z = center.z
+	for(var/checked_x in cell_x - 1 to cell_x + 1)
+		for(var/checked_y in cell_y - 1 to cell_y + 1)
+			var/list/nodes = GLOB.ai_nodes_by_cell[AI_NODE_CELL_KEY(checked_x, checked_y, center_z)]
+			if(length(nodes))
+				. += nodes
+
+/proc/cmp_ai_node_id(obj/effect/ai_node/a, obj/effect/ai_node/b)
+	return a.unique_id - b.unique_id
 
 /// Serialize nodes information
 /obj/effect/ai_node/proc/serialize()
@@ -57,6 +93,7 @@
 
 /obj/effect/ai_node/Destroy()
 	GLOB.all_nodes[unique_id + 1] = null
+	leave_cell()
 	//Remove our reference to self from nearby adjacent node's adjacent nodes
 	for(var/obj/effect/ai_node/node AS in GLOB.all_nodes)
 		if(!node || node.z != z)
@@ -107,8 +144,9 @@
 ///Clears the adjacencies of src and repopulates it, it will consider nodes "adjacent" to src should it be less 15 turfs away
 /obj/effect/ai_node/proc/make_adjacents(bypass_diagonal_check = FALSE)
 	adjacent_nodes = list()
-	for(var/obj/effect/ai_node/node AS in GLOB.all_nodes)
-		if(!node || node == src || node.z != z || get_dist(src, node) > MAX_NODE_RANGE || (!bypass_diagonal_check && !Adjacent(node) && ISDIAGONALDIR(get_dir(src, node))))
+	//Oldest node first: when two nodes are as good as each other, the newer one is kept
+	for(var/obj/effect/ai_node/node AS in sortTim(get_ai_nodes_near(src), GLOBAL_PROC_REF(cmp_ai_node_id)))
+		if(node == src || get_dist(src, node) > MAX_NODE_RANGE || (!bypass_diagonal_check && !Adjacent(node) && ISDIAGONALDIR(get_dir(src, node))))
 			continue
 		if(get_dist(src, adjacent_nodes["[get_dir(src, node)]"]) < get_dist(src, node))
 			continue

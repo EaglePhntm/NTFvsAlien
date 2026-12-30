@@ -54,28 +54,28 @@
 
 ///clears or resets the inventory lists
 /datum/managed_inventory/proc/clear_lists(null_lists = FALSE)
-	if(null_lists)
-		QDEL_NULL(equipped_list)
-		QDEL_NULL(gun_list)
-		QDEL_NULL(melee_list)
-		QDEL_NULL(ammo_list)
-		QDEL_NULL(medical_list)
-		QDEL_NULL(grenade_list)
-		QDEL_NULL(engineering_list)
-		QDEL_NULL(food_list)
+	if(null_lists) //Never qdel() a list: that searches the whole world for references to it, which freezes the server for about 30 ms each time
+		equipped_list = null
+		gun_list = null
+		melee_list = null
+		ammo_list = null
+		medical_list = null
+		grenade_list = null
+		engineering_list = null
+		food_list = null
 
-		QDEL_NULL(brute_list)
-		QDEL_NULL(burn_list)
-		QDEL_NULL(tox_list)
-		QDEL_NULL(oxy_list)
-		QDEL_NULL(clone_list)
-		QDEL_NULL(pain_list)
+		brute_list = null
+		burn_list = null
+		tox_list = null
+		oxy_list = null
+		clone_list = null
+		pain_list = null
 
-		QDEL_NULL(eye_list)
-		QDEL_NULL(brain_list)
-		QDEL_NULL(ib_list)
-		QDEL_NULL(organ_list)
-		QDEL_NULL(infection_list)
+		eye_list = null
+		brain_list = null
+		ib_list = null
+		organ_list = null
+		infection_list = null
 		return
 	equipped_list = list()
 	gun_list = list()
@@ -108,6 +108,7 @@
 		return
 	equipped_list += equipped_item
 	RegisterSignal(equipped_item, COMSIG_ITEM_REMOVED_INVENTORY, PROC_REF(item_unequipped))
+	RegisterSignal(equipped_item, COMSIG_ITEM_DROPPED, PROC_REF(item_dropped))
 	RegisterSignal(equipped_item, COMSIG_ITEM_STORED, PROC_REF(on_storage_insert))
 
 	var/list/sort_list = list(equipped_item)
@@ -128,7 +129,7 @@
 ///Handles the removal of an item
 /datum/managed_inventory/proc/item_unequipped(obj/item/unequipped_item, mob/user)
 	SIGNAL_HANDLER
-	UnregisterSignal(unequipped_item, list(COMSIG_ITEM_REMOVED_INVENTORY, COMSIG_ITEM_STORED))
+	UnregisterSignal(unequipped_item, list(COMSIG_ITEM_REMOVED_INVENTORY, COMSIG_ITEM_DROPPED, COMSIG_ITEM_STORED))
 	equipped_list -= unequipped_item
 	if(owner in get_nested_locs(unequipped_item))
 		return //still equipped
@@ -139,6 +140,12 @@
 
 	for(var/obj/item/thing AS in sort_list)
 		SEND_SIGNAL(thing, COMSIG_INVENTORY_STORED_REMOVAL)
+
+///Forgets an item that is deleted while it's equipped, as COMSIG_ITEM_REMOVED_INVENTORY isn't sent for those. If we held on to it, it could never be garbage collected.
+/datum/managed_inventory/proc/item_dropped(obj/item/dropped_item, mob/user)
+	SIGNAL_HANDLER
+	if(QDELING(dropped_item))
+		item_unequipped(dropped_item, user)
 
 ///Handles items being directly added to storage
 /datum/managed_inventory/proc/on_storage_insert(obj/source, obj/item/stored)
