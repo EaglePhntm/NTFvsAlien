@@ -6,6 +6,11 @@
 /obj/effect/landmark/start/job/clf_cell,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"ai" = (
+/obj/item/ammo_casing/shell,
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "ak" = (
 /obj/machinery/recharge_station,
 /turf/open/floor/urban_plating,
@@ -39,31 +44,112 @@
 	},
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"av" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
 "ax" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/lounge)
+"az" = (
+/obj/effect/urban/decal/gold/line2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "aH" = (
 /obj/item/trash/cigbutt,
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"aI" = (
+/obj/structure/prop/mainship/brokengen,
+/turf/open/floor/tile/damaged/panel,
+/area/antag_ship/clf_base/techroom)
+"aJ" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/liquidfood,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"aO" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/obj/effect/decal/cleanable/dirt/grime3,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"aP" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"aR" = (
+/obj/effect/urban/decal/bloodtrail,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "aV" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /turf/open/floor/carpet/red,
 /area/antag_ship/clf_base/sleeproom)
+"aY" = (
+/obj/structure/prop/urban/misc/graffiti/graffiti4,
+/obj/alien/weeds/resting,
+/obj/alien/egg/gas,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"bb" = (
+/obj/effect/urban/decal/trash/two,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "be" = (
 /obj/item/trash/pillpacket,
 /turf/open/floor/whitecyantwo,
 /area/antag_ship/clf_base/medbay)
+"bf" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"bi" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/trash/fourteen,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "bj" = (
 /obj/structure/drop_pod_launcher,
 /obj/structure/drop_pod_launcher,
 /obj/structure/droppod/respawning,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"bk" = (
+/obj/structure/bed/chair/office/light/east,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
+"bl" = (
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"bm" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/cable,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
 "bn" = (
 /obj/machinery/door/airlock/colony/medical{
 	dir = 1
@@ -74,10 +160,25 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/medbay)
+"bo" = (
+/obj/item/ammo_casing/bullet,
+/obj/item/trash/nt_chips,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "bt" = (
 /obj/machinery/vending/engivend,
 /turf/open/floor/urban/misc,
 /area/antag_ship/clf_base/techroom)
+"bu" = (
+/obj/effect/urban/decal/trash/seven,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"bv" = (
+/obj/effect/urban/decal/gold/line3,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "bw" = (
 /obj/machinery/chem_dispenser{
 	req_one_access = list(5,13,41,255)
@@ -86,6 +187,11 @@
 	dir = 4
 	},
 /area/antag_ship/clf_base/medbay)
+"bx" = (
+/obj/structure/flora/ausbushes/leafybush,
+/obj/machinery/streetlight/street,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "bz" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -110,6 +216,37 @@
 	},
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"bH" = (
+/obj/effect/urban/decal/gold,
+/obj/structure/barricade/sandbags{
+	dir = 8
+	},
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"bJ" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/nt_chips,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"bK" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/cable,
+/obj/structure/cable,
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"bO" = (
+/obj/structure/prop/urban/misc/floorprops/grate2,
+/turf/open/floor/tile/damaged/panel,
+/area/antag_ship/clf_base/techroom)
+"bP" = (
+/obj/structure/prop/trashpile,
+/obj/structure/prop/trashpile,
+/obj/structure/prop/trashpile,
+/obj/structure/prop/urban/misc/graffiti/graffiti4,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "bR" = (
 /obj/structure/prop/urban/misc/firebarreloff,
 /obj/structure/prop/urban/misc/fire/firebarrel,
@@ -120,6 +257,21 @@
 /obj/item/trash/champagne_cork,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/lounge)
+"bW" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/cigbutt,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"ca" = (
+/obj/structure/prop/vehicle/apc/dualcannonzero{
+	dir = 8;
+	pixel_x = -62
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "cb" = (
 /obj/structure/closet/secure_closet/medical_doctor{
 	req_access = list(255)
@@ -144,6 +296,17 @@
 /obj/structure/largecrate/supply/supplies/sandbags,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/requisition)
+"ci" = (
+/obj/effect/urban/decal/road/lines2,
+/obj/item/trash/berrybar,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"cr" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/shell,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "cv" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -163,6 +326,15 @@
 /obj/item/ammo_magazine/rifle/garand,
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"cA" = (
+/obj/structure/barricade/wooden,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "cC" = (
 /turf/open/floor/kutjevo/tan/grey_inner_edge{
 	dir = 1
@@ -172,6 +344,13 @@
 /obj/machinery/vending/sovietsoda,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/sleeproom)
+"cF" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/remains/human,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "cH" = (
 /obj/structure/cable,
 /turf/open/floor/iron/kitchen,
@@ -186,6 +365,25 @@
 /obj/structure/barricade/guardrail,
 /turf/open/liquid/water/river/autosmooth/deep,
 /area/antag_ship/clf_base)
+"cU" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/guns/merc,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"cW" = (
+/obj/structure/prop/urban/signs/weymartsign,
+/obj/machinery/streetlight/street,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"cY" = (
+/obj/structure/prop/urban/misc/trash/blue,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"cZ" = (
+/obj/effect/urban/decal/trash/ten,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "da" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder,
@@ -200,6 +398,13 @@
 /obj/item/trash/syndi_cakes,
 /turf/open/floor/plate,
 /area/antag_ship/clf_base/lounge)
+"dm" = (
+/obj/machinery/door/airlock/urban/generic{
+	dir = 2
+	},
+/obj/effect/decal/cleanable/dirt/grime3,
+/turf/open/floor,
+/area/antag_ship/clf_base)
 "do" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/machinery/door_control/unmeltable{
@@ -208,6 +413,11 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/armory)
+"dp" = (
+/obj/structure/bed/bedroll,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "dr" = (
 /obj/structure/table/urban/shiny_brown,
 /obj/item/mortal_shell/he,
@@ -228,6 +438,13 @@
 /obj/item/bodybag/tarp,
 /turf/open/floor/prison/bright_clean,
 /area/antag_ship/clf_base/armory)
+"dt" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/obj/structure/transmitter/clf_net/desk{
+	phone_id = "Suspicous Telephone"
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "dy" = (
 /obj/structure/sink/kitchen{
 	dir = 8;
@@ -236,6 +453,20 @@
 	},
 /turf/open/floor/iron/kitchen,
 /area/antag_ship/clf_base/kitchen)
+"dC" = (
+/obj/effect/decal/remains/xeno,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"dD" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"dE" = (
+/turf/closed/wall,
+/area/antag_ship/clf_base/hallways/inside)
 "dG" = (
 /obj/machinery/power/terminal{
 	dir = 1
@@ -281,12 +512,24 @@
 /obj/item/flashlight/combat,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base)
+"dM" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "dN" = (
 /obj/machinery/light/red{
 	dir = 8
 	},
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/sleeproom)
+"dQ" = (
+/obj/structure/barricade/wooden{
+	dir = 1
+	},
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "dR" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
@@ -295,12 +538,36 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base)
+"dS" = (
+/obj/machinery/light/bluegreen{
+	dir = 4
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"dT" = (
+/obj/item/ammo_casing/shell,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"dW" = (
+/obj/effect/map_spawner/human_fluid_alt,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "dY" = (
 /obj/structure/largecrate/guns/merc{
 	pixel_y = -1
 	},
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"ec" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/landmark/corpsespawner/colonist,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "ed" = (
 /obj/structure/cable,
 /obj/structure/prop/urban/misc/floorprops/grate2,
@@ -329,15 +596,38 @@
 	},
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"ev" = (
+/obj/structure/prop/urban/vehicles/large/mega_hauler_truck/donk,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"eA" = (
+/obj/effect/urban/decal/trash/seven,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"eC" = (
+/obj/structure/flora/tree/jungle,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "eD" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
 	dir = 4
 	},
 /obj/structure/cable,
-/obj/structure/ladder/id_linked,
+/obj/structure/ladder/id_linked{
+	id = "clfbase"
+	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base)
+"eG" = (
+/obj/structure/prop/urban/misc/floorprops/grate2,
+/obj/structure/cable,
+/obj/structure/table/wood/rustic,
+/turf/open/floor/tile/damaged/panel,
+/area/antag_ship/clf_base/techroom)
 "eH" = (
 /obj/structure/table/wood/fancy,
 /obj/structure/cable,
@@ -345,11 +635,25 @@
 /obj/item/camera_film,
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"eJ" = (
+/obj/machinery/streetlight/street,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"eK" = (
+/obj/effect/urban/decal/gold/line4,
+/obj/structure/prop/urban/misc/firehydrant,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "eM" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/item/trash/cheesie,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"eN" = (
+/obj/alien/weeds/resting,
+/obj/effect/map_spawner/xeno_fluid,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "eT" = (
 /obj/structure/prop/urban/misc/graffiti/graffiti1,
 /obj/structure/prop/urban/misc/trash/blue,
@@ -367,6 +671,11 @@
 /obj/structure/cable,
 /turf/open/liquid/water/river/autosmooth/deep,
 /area/antag_ship/clf_base)
+"eV" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "eZ" = (
 /obj/structure/table/wood/gambling/urban/black,
 /obj/machinery/coffeemaker/impressa{
@@ -392,6 +701,21 @@
 /obj/machinery/door/airlock/urban/generic_solid,
 /turf/open/floor/carpet/red,
 /area/antag_ship/clf_base/sleeproom)
+"fs" = (
+/obj/structure/window/framed/colony,
+/turf/open/floor,
+/area/antag_ship/clf_base)
+"fv" = (
+/obj/structure/prop/urban/misc/buildinggreebliessmall2,
+/turf/closed/wall,
+/area/antag_ship/clf_base/sleeproom)
+"fy" = (
+/obj/structure/barricade/sandbags{
+	dir = 8
+	},
+/obj/item/trash/candy,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "fz" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -407,6 +731,21 @@
 /obj/structure/table/black,
 /turf/open/floor/kutjevo/grey,
 /area/antag_ship/clf_base/lounge)
+"fI" = (
+/obj/machinery/door/poddoor/shutters/urban/shutters{
+	dir = 1;
+	id = "clfdepot";
+	id_tag = "clfdepot"
+	},
+/obj/machinery/door_control{
+	dir = 1;
+	req_access = list(255);
+	id_tag = "clfdepot";
+	id = "clfdepot"
+	},
+/obj/effect/urban/decal/warning/redandwhite_S,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/sleeproom)
 "fK" = (
 /obj/item/trash/cigbutt,
 /turf/open/floor/urban_plating,
@@ -418,9 +757,23 @@
 	},
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/techroom)
+"fO" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/decal/remains/xeno,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"fP" = (
+/obj/machinery/streetlight/street,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "fR" = (
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/medbay)
+"fS" = (
+/turf/closed/wall,
+/area/antag_ship/clf_base/techroom)
 "fY" = (
 /obj/structure/prop/urban/misc/graffiti/graffiti5{
 	pixel_y = 7;
@@ -445,9 +798,25 @@
 /obj/effect/turf_decal/caution,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"gb" = (
+/obj/structure/flora/ausbushes/palebush,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"ge" = (
+/obj/structure/prop/urban/misc/trash/blue,
+/obj/structure/prop/urban/misc/buildinggreebliessmall3{
+	pixel_x = -1;
+	pixel_y = 23
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "gh" = (
 /obj/structure/classified_case,
 /turf/open/floor/carpet/royalblack,
+/area/antag_ship/clf_base)
+"gl" = (
+/obj/structure/prop/urban/signs/opensign,
+/turf/closed/wall,
 /area/antag_ship/clf_base)
 "gp" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
@@ -461,16 +830,30 @@
 /obj/structure/closet/secure_closet/personal/cabinet,
 /turf/open/floor/carpet/black,
 /area/antag_ship/clf_base/sleeproom)
+"gx" = (
+/obj/machinery/light/bluegreen{
+	dir = 8
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "gB" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"gC" = (
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "gH" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/effect/landmark/start/job/clf_cell,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/sleeproom)
+"gK" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "gP" = (
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
 	dir = 4
@@ -509,6 +892,10 @@
 /obj/structure/bed/stool,
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
+"hd" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "hl" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -522,12 +909,44 @@
 /obj/structure/sign/poster,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/medbay)
+"hs" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/machinery/streetlight/street,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"hu" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/random/barrel/blue,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"hA" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/prop/urban/misc/trash/green,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"hH" = (
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "hK" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe4,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"hL" = (
+/obj/structure/prop/trashpile,
+/obj/structure/prop/urban/misc/graffiti/graffiti7,
+/obj/effect/urban/decal/gold/line3,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"hQ" = (
+/obj/item/ammo_casing/shell,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "hR" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/box/crate/loot,
@@ -545,6 +964,29 @@
 /obj/item/trash/candy,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"hY" = (
+/obj/structure/file_safe,
+/obj/effect/decal/cleanable/cobweb,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
+"ic" = (
+/obj/effect/turf_decal/tape/damaged,
+/turf/closed/wall,
+/area/antag_ship/clf_base)
+"ig" = (
+/obj/effect/decal/remains/xeno,
+/obj/effect/decal/cleanable/blood/xeno,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"il" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/map_spawner/human_fluid_alt,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "im" = (
 /obj/effect/turf_decal/box,
 /obj/structure/largecrate/random,
@@ -560,6 +1002,12 @@
 "iw" = (
 /turf/open/floor/marked,
 /area/antag_ship/clf_base/lounge)
+"ix" = (
+/obj/item/weapon/gun/pistol/vp70,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "iB" = (
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
@@ -577,6 +1025,54 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"iG" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"iJ" = (
+/obj/effect/urban/decal/road/lines3,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"iK" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/prop/vehicle/apc/com{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"iQ" = (
+/obj/effect/decal/cleanable/dirt/grime3,
+/obj/effect/decal/remains/human,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/map_spawner/xeno_fluid,
+/obj/item/trash/cigbutt,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"iR" = (
+/obj/structure/prop/urban/misc/firebarreloff,
+/obj/effect/urban/decal/gold/line3,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"iS" = (
+/obj/structure/prop/urban/vehicles/meridian/blue/damagefive{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "iV" = (
 /obj/item/trash/cigbutt,
 /turf/open/floor/urban_plating,
@@ -588,6 +1084,13 @@
 	},
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
+"jb" = (
+/obj/structure/prop/vehicle/land_rover/machinegun{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "jc" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -597,15 +1100,42 @@
 /obj/structure/window/framed/prison/cell,
 /turf/open/urban/street/underground_unweedable,
 /area/antag_ship/clf_base/prison)
+"je" = (
+/mob/living/simple_animal/mouse/gray,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "jf" = (
 /obj/structure/catwalk,
 /obj/item/trash/used_stasis_bag,
 /turf/open/liquid/water/river/autosmooth/deep,
 /area/antag_ship/clf_base/hallways/inside)
+"jg" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"jh" = (
+/obj/structure/rack/wood,
+/obj/item/storage/toolbox/syndicate,
+/obj/machinery/light/red{
+	dir = 1
+	},
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
+"jj" = (
+/obj/effect/map_spawner/human_fluid_alt,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "jl" = (
 /obj/structure/sign/poster,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/techroom)
+"jn" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/barricade/sandbags{
+	dir = 8
+	},
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "jo" = (
 /obj/structure/lattice,
 /turf/open/floor/prison,
@@ -614,6 +1144,16 @@
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/plate,
 /area/antag_ship/clf_base/lounge)
+"js" = (
+/obj/machinery/door/airlock/urban/generic{
+	dir = 2
+	},
+/turf/open/floor,
+/area/antag_ship/clf_base)
+"jt" = (
+/obj/item/trash/barcaridine,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "ju" = (
 /obj/structure/cable,
 /turf/open/floor/industrial,
@@ -625,6 +1165,26 @@
 	},
 /turf/open/liquid/water/river/autosmooth/deep,
 /area/antag_ship/clf_base/hallways/inside)
+"jz" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"jH" = (
+/obj/structure/prop/urban/vehicles/large/armored_trucks/heavy_loader/white_teal{
+	dir = 1
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"jI" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/effect/decal/remains/xeno,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "jK" = (
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
@@ -634,12 +1194,26 @@
 /obj/machinery/light/bluegreen,
 /turf/open/floor/carpet/edge2,
 /area/antag_ship/clf_base/sleeproom)
+"jO" = (
+/obj/item/ammo_casing/shell,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"jQ" = (
+/obj/machinery/vending/tool/nopower,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
 "jR" = (
 /turf/open/floor/carpet/edge2,
 /area/antag_ship/clf_base/sleeproom)
 "jT" = (
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/techroom)
+"jU" = (
+/obj/machinery/streetlight/street,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "jV" = (
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
@@ -647,10 +1221,27 @@
 /obj/structure/table/black,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"kc" = (
+/obj/machinery/power/smes,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
+"ke" = (
+/obj/effect/urban/decal/trash/eleven,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"kg" = (
+/obj/effect/urban/decal/gold,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "kh" = (
 /obj/item/instrument/jukebox,
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"kj" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/blood/oil/streak,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
 "kk" = (
 /obj/machinery/vending/security{
 	faction = "Colonial Liberation Front";
@@ -658,6 +1249,33 @@
 	},
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"kp" = (
+/obj/structure/prop/urban/supermart/freezer/supermartfreezer5,
+/obj/structure/prop/urban/supermart/freezer/supermartfreezer4{
+	pixel_y = 32
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"kr" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/landmark/corpsespawner/icc,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"kv" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/cartridge,
+/obj/item/ammo_casing/shell,
+/obj/item/ammo_casing/bullet,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"kC" = (
+/obj/structure/table/urban/shiny_black,
+/obj/structure/transmitter/clf_net/desk{
+	phone_id = "Suspicous Telephone";
+	phone_category = "Colonial Liberation Front"
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "kE" = (
 /obj/item/trash/cigbutt,
 /obj/effect/turf_decal/caution/stand_clear/white{
@@ -691,6 +1309,23 @@
 /obj/item/storage/box/visual,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"kI" = (
+/obj/structure/bed/nest/tentacle_nest,
+/obj/alien/weeds/node/resting,
+/obj/effect/map_spawner/xeno_fluid,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"kL" = (
+/obj/effect/urban/decal/trash/sixteen,
+/obj/effect/landmark/corpsespawner/colonist,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"kS" = (
+/obj/machinery/vending/assist/nopower,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
 "kW" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /turf/open/floor/carpet/edge2,
@@ -712,6 +1347,19 @@
 /obj/machinery/reagentgrinder,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"lb" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/prop/trashpile,
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"li" = (
+/obj/structure/prop/urban/supermart/freezer/supermartfreezer2,
+/obj/structure/prop/urban/supermart/freezer/supermartfreezer1{
+	pixel_y = 32
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "lj" = (
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/iron/grimy,
@@ -755,6 +1403,19 @@
 	dir = 4
 	},
 /area/antag_ship/clf_base/lounge)
+"lq" = (
+/obj/structure/prop/trashpile,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"lr" = (
+/obj/effect/urban/decal/workers_decal,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "lu" = (
 /obj/structure/curtain/black,
 /turf/open/floor/whitecyanthree{
@@ -766,19 +1427,28 @@
 /obj/effect/landmark/start/job/clf_cell,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"lw" = (
+/obj/structure/inflatable/door,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "lx" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1,
 /obj/item/trash/cigbutt,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"lE" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/shell,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "lM" = (
 /obj/structure/cable,
 /obj/structure/prop/urban/misc/fake/heavydutywire/heavy4{
 	dir = 1
 	},
+/obj/machinery/power/geothermal/reinforced,
 /obj/structure/cable,
-/obj/machinery/power/fusion_engine,
 /turf/open/floor/rustyplating,
 /area/antag_ship/clf_base/techroom)
 "lS" = (
@@ -812,6 +1482,14 @@
 /obj/effect/map_spawner/hypersleep/indust,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/sleeproom)
+"mh" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/paper{
+	name = "Note left by the manager";
+	info = "Here, final note. I don't know what the hell is going on, the radios are down and my cell won't pick up the next town over. It's rough out here and it seems people are fleeing from something. I already told my staff to get the hell out of doge. I will be locking up the store for the future at least untill what ever is going on blows over. Thank god my staff helped themselves to the supplies.. rather them then the looters."
+	},
+/turf/closed/wall,
+/area/antag_ship/clf_base/hallways/inside)
 "mj" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
@@ -843,6 +1521,16 @@
 /obj/effect/landmark/start/job/clf_cell,
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"mq" = (
+/obj/structure/barricade/wooden,
+/obj/effect/map_spawner/human_fluid,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "mt" = (
 /obj/structure/closet/secure_closet/guncabinet{
 	faction = "Colonial Liberation Front";
@@ -869,6 +1557,17 @@
 "mB" = (
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"mE" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/guns/russian,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"mF" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/ausbushes/sunnybush,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "mG" = (
 /obj/machinery/robotic_cradle,
 /obj/machinery/light/bluegreen{
@@ -876,10 +1575,20 @@
 	},
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"mH" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/item/flashlight,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "mJ" = (
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"mM" = (
+/obj/structure/prop/urban/vehicles/large/truck/mining,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "mP" = (
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
 	dir = 4
@@ -911,6 +1620,10 @@
 /obj/machinery/cloning/vats/apc,
 /turf/open/floor/whitecyantwo,
 /area/antag_ship/clf_base/medbay)
+"nf" = (
+/obj/structure/window/framed/colony,
+/turf/open/space/basic,
+/area/antag_ship/clf_base)
 "nh" = (
 /obj/structure/bed/chair/sofa{
 	dir = 1
@@ -921,11 +1634,28 @@
 /obj/structure/closet/firecloset,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/sleeproom)
+"nw" = (
+/obj/effect/urban/decal/road/lines2,
+/obj/item/trash/barcaridine,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "nA" = (
 /obj/structure/prop/urban/misc/fire/firebarrel,
 /obj/structure/prop/urban/misc/firebarreloff,
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
+"nB" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"nC" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/machinery/light/bluegreen,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "nD" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1,
@@ -935,6 +1665,10 @@
 /obj/item/trash/cheesie,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"nH" = (
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "nI" = (
 /obj/structure/table/wood/fancy,
 /turf/open/floor/whitecyanfour{
@@ -962,6 +1696,19 @@
 "nX" = (
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/armory)
+"nZ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/item/tool/extinguisher,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"oa" = (
+/obj/effect/urban/decal/trash/thirteen,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/bullet,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "oc" = (
 /obj/structure/largecrate/guns/merc{
 	pixel_y = -1
@@ -975,15 +1722,50 @@
 /obj/machinery/deepfryer,
 /turf/open/floor/iron/kitchen,
 /area/antag_ship/clf_base/kitchen)
+"oh" = (
+/obj/effect/decal/remains/human,
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"om" = (
+/obj/structure/cable,
+/obj/structure/table/wood/rustic,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
 "on" = (
 /obj/machinery/light/red,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"oo" = (
+/obj/structure/ladder/id_linked{
+	id = "clfbase"
+	},
+/turf/open/floor/tile/damaged/panel,
+/area/antag_ship/clf_base/techroom)
+"oq" = (
+/obj/structure/razorwire,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "ot" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/sleeproom)
+"ou" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/effect/decal/remains/xeno,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"ov" = (
+/obj/machinery/vending/engivend/nopower,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
 "ow" = (
 /obj/structure/table/wood/rustic,
 /obj/item/drug_tool/cooker/burner,
@@ -998,11 +1780,28 @@
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"oz" = (
+/obj/structure/prop/urban/vehicles/large/truck/truck1{
+	dir = 8
+	},
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"oA" = (
+/obj/structure/bed/bedroll,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/map_spawner/human_fluid,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "oD" = (
 /obj/structure/prop/filtration_exit{
 	pixel_y = -61
 	},
 /turf/open/liquid/water/river/autosmooth/deep,
+/area/antag_ship/clf_base)
+"oG" = (
+/obj/machinery/vending/boozeomat/nopower,
+/turf/open/floor/urban/tile/supermartfloor1,
 /area/antag_ship/clf_base)
 "oK" = (
 /obj/machinery/light{
@@ -1037,6 +1836,19 @@
 	dir = 8
 	},
 /area/antag_ship/clf_base/medbay)
+"oX" = (
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"oZ" = (
+/obj/effect/urban/decal/trash/fourteen,
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"pc" = (
+/obj/structure/prop/urban/misc/graffiti/graffiti3,
+/obj/structure/prop/urban/misc/graffiti/graffiti6,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "pe" = (
 /obj/structure/lattice,
 /obj/structure/prop/urban/misc/buildinggreeblies/greeble11,
@@ -1046,24 +1858,102 @@
 /obj/structure/closet/secure_closet/freezer/meat,
 /turf/open/floor/iron/freezer,
 /area/antag_ship/clf_base/kitchen)
+"pk" = (
+/obj/structure/prop/urban/misc/graffiti/graffiti1,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/obj/machinery/light/bluegreen{
+	dir = 1
+	},
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "pl" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/iron/kitchen,
 /area/antag_ship/clf_base/kitchen)
+"po" = (
+/obj/item/weapon/gun/smg/m25,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"ps" = (
+/obj/effect/urban/decal/trash/fourteen,
+/obj/item/trash/crushed_cup,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "pu" = (
 /obj/machinery/power/smes,
 /obj/machinery/power/smes,
 /turf/open/floor/rustyplating,
 /area/antag_ship/clf_base/techroom)
+"pw" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"pz" = (
+/obj/vehicle/ridden/motorbike,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
 "pC" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/item/trash/nt_chips,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base)
+"pE" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "pH" = (
 /obj/structure/table/wood/fancy,
 /turf/open/floor/carpet/black,
 /area/antag_ship/clf_base/sleeproom)
+"pJ" = (
+/obj/structure/prop/urban/vehicles/meridian/cop/damagefive{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"pK" = (
+/obj/structure/prop/urban/vehicles/meridian/chassis{
+	dir = 8
+	},
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"pU" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"pW" = (
+/obj/effect/urban/decal/gold/line4,
+/obj/effect/urban/decal/gold/line3,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"pX" = (
+/obj/structure/prop/urban/signs/weymartsign,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"qa" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "qb" = (
 /obj/machinery/chem_master{
 	req_one_access = list(5,13,41,255);
@@ -1081,6 +1971,16 @@
 /obj/effect/spawner/random/weaponry/gun/rifles,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"ql" = (
+/obj/structure/barricade/concrete,
+/obj/effect/map_spawner/panties,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"qn" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/liquidfood,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "qo" = (
 /obj/item/stack/conveyor/thirty,
 /obj/item/stack/cable_coil/twentyfive,
@@ -1088,6 +1988,15 @@
 /obj/machinery/conveyor_switch,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"qp" = (
+/obj/effect/urban/decal/trash/thirteen,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"qs" = (
+/obj/effect/decal/cleanable/dirt/grime3,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "qt" = (
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/urban_plating,
@@ -1100,10 +2009,16 @@
 	},
 /turf/open/floor/carpet/green,
 /area/antag_ship/clf_base/sleeproom)
-"qx" = (
-/obj/structure/catwalk,
+"qD" = (
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
+"qM" = (
+/obj/structure/bed/chair/west,
+/obj/effect/decal/cleanable/dirt/grime3,
+/obj/effect/urban/decal/dirt_2,
 /obj/structure/cable,
-/turf/open/liquid/water/river/autosmooth/deep,
+/mob/living/simple_animal/mouse/white,
+/turf/open/floor/carpet/black,
 /area/antag_ship/clf_base/hallways/inside)
 "qW" = (
 /obj/structure/closet/secure_closet/guncabinet{
@@ -1131,6 +2046,11 @@
 /obj/structure/device/piano/full,
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"rd" = (
+/obj/structure/inflatable/wall,
+/obj/effect/urban/decal/gold/line3,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "rh" = (
 /obj/structure/table/wood/fancy,
 /obj/machinery/chem_dispenser/beer{
@@ -1138,11 +2058,50 @@
 	},
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"rj" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"rk" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/cigbutt,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"rr" = (
+/obj/machinery/door_control{
+	dir = 1;
+	req_access = list(255);
+	id_tag = "clfdepot";
+	id = "clfdepot"
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "rt" = (
 /obj/effect/turf_decal/box,
 /obj/structure/largecrate/random,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"rv" = (
+/obj/structure/sink/bathroom,
+/obj/structure/mirror,
+/obj/alien/weeds/resting,
+/obj/item/pda/red,
+/obj/item/weapon/gun/pistol/g22,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"rw" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
 "ry" = (
 /obj/structure/largecrate/guns/merc{
 	pixel_x = 4;
@@ -1164,12 +2123,44 @@
 	phone_category = "Colonial Liberation Front";
 	pixel_y = 15
 	},
+/obj/machinery/computer/objectives/clf{
+	pixel_x = -10;
+	pixel_y = 10
+	},
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base)
+"rB" = (
+/obj/item/ammo_casing/shell,
+/obj/item/trash/sosjerky,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"rC" = (
+/obj/item/weapon/gun/rifle/icc_battlecarbine/standard,
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "rE" = (
 /obj/machinery/processor,
 /turf/open/floor/iron/freezer,
 /area/antag_ship/clf_base/kitchen)
+"rG" = (
+/obj/effect/urban/decal/trash/fourteen,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"rH" = (
+/obj/effect/decal/cleanable/dirt/grime3,
+/obj/effect/map_spawner/human_fluid,
+/obj/structure/cable,
+/obj/effect/urban/decal/bloodtrail,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"rK" = (
+/obj/alien/weeds/resting,
+/obj/alien/weeds/resting,
+/obj/alien/egg/gas,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "rQ" = (
 /obj/structure/table/wood/gambling/urban/black,
 /obj/item/instrument/guitar,
@@ -1178,6 +2169,13 @@
 "rU" = (
 /turf/open/floor/mainship/stripesquare,
 /area/antag_ship/clf_base/requisition)
+"rV" = (
+/obj/effect/decal/remains/xeno,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "rW" = (
 /obj/machinery/power/terminal{
 	dir = 1
@@ -1204,6 +2202,15 @@
 	dir = 4
 	},
 /area/antag_ship/clf_base/medbay)
+"se" = (
+/obj/structure/prop/urban/vehicles/large/ambulance{
+	dir = 8;
+	pixel_x = -1;
+	pixel_y = 8
+	},
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "sf" = (
 /obj/machinery/light{
 	dir = 4
@@ -1216,19 +2223,57 @@
 /obj/item/roller,
 /turf/open/floor/whitecyanthree,
 /area/antag_ship/clf_base/medbay)
+"sh" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/supply/supplies/water,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "sj" = (
 /obj/structure/prop/trashpile,
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
+"sm" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/barricade/sandbags{
+	dir = 8
+	},
+/obj/item/ammo_magazine/rifle/icc_confrontationrifle,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "sp" = (
 /obj/structure/table/wood/fancy,
 /obj/item/flashlight/lamp,
 /turf/open/floor/carpet/edge2,
 /area/antag_ship/clf_base/sleeproom)
+"st" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "sA" = (
 /obj/structure/largecrate/guns/merc,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"sD" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/shell,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"sF" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/guns/merc,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"sH" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/supply/supplies/water,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "sK" = (
 /obj/machinery/vending/reqtorio_supply{
 	faction = "Colonial Liberation Front";
@@ -1244,6 +2289,19 @@
 /obj/machinery/power/apc/hyper,
 /turf/open/floor/iron/freezer,
 /area/antag_ship/clf_base/kitchen)
+"sP" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/supply,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"sQ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "sR" = (
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base)
@@ -1262,12 +2320,20 @@
 /obj/structure/bed/bedroll,
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
+"tb" = (
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "tc" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/prison)
+"td" = (
+/obj/machinery/vending/cola/nopower,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "ti" = (
 /obj/structure/curtain/black,
 /obj/machinery/light/blue{
@@ -1293,6 +2359,28 @@
 /obj/item/tool/surgery/suture,
 /turf/open/floor/whitecyanthree,
 /area/antag_ship/clf_base/medbay)
+"tl" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/candy,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"tq" = (
+/obj/item/trash/c_tube,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"tw" = (
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"tx" = (
+/obj/effect/urban/decal/gold,
+/obj/item/trash/barcaridine,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "ty" = (
 /obj/machinery/vending/uniform_supply,
 /turf/open/floor/urban_plating,
@@ -1332,6 +2420,21 @@
 /obj/item/ransom_radio,
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base)
+"tQ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
+"tR" = (
+/obj/item/ammo_casing/shell,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"tU" = (
+/obj/structure/pothole,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "tV" = (
 /obj/item/clothing/suit/storage/marine/usl_squadul5urban,
 /obj/structure/table/reinforced,
@@ -1364,10 +2467,42 @@
 /obj/item/weapon/twohanded/sledgehammer,
 /turf/open/floor/urban/misc,
 /area/antag_ship/clf_base/techroom)
+"uc" = (
+/obj/structure/prop/urban/misc/trash/blue,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "ue" = (
 /obj/machinery/optable,
 /turf/open/floor/whitecyanfour,
 /area/antag_ship/clf_base/medbay)
+"uf" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/flora/pottedplant/eleven,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
+"uo" = (
+/obj/effect/urban/decal/trash/four,
+/obj/item/ammo_casing/shell,
+/obj/item/ammo_magazine/rifle/icc_confrontationrifle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"up" = (
+/obj/structure/flora/ausbushes/pointybush,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"uq" = (
+/obj/structure/table/urban/shiny_brown,
+/obj/item/phone,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/paper{
+	name = "Note left by the manager";
+	info = "Here, final note. I don't know what the hell is going on, the radios are down and my cell won't pick up the next town over. It's rough out here and it seems people are fleeing from something. I already told my staff to get the hell out of doge. I will be locking up the store for the future at least untill what ever is going on blows over. Thank god my staff helped themselves to the supplies.. rather them then the looters."
+	},
+/obj/item/moneybag,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
 "uB" = (
 /obj/structure/largecrate/guns/russian,
 /turf/open/floor/rustyplating,
@@ -1386,6 +2521,13 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base)
+"uG" = (
+/obj/structure/bed/bedroll,
+/obj/structure/prop/urban/misc/floorprops/grate2,
+/obj/structure/cable,
+/obj/machinery/light/red,
+/turf/open/floor/tile/damaged/panel,
+/area/antag_ship/clf_base/techroom)
 "uI" = (
 /obj/structure/closet/crate/radiation,
 /turf/open/floor/prison/plate,
@@ -1396,6 +2538,21 @@
 /obj/item/trash/mre/som,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/lounge)
+"uL" = (
+/obj/effect/urban/decal/trash/fifteen,
+/obj/effect/urban/decal/gold,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"uM" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"uO" = (
+/obj/item/ammo_casing/bullet,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "uR" = (
 /obj/machinery/power/terminal{
 	dir = 1
@@ -1407,6 +2564,22 @@
 	},
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"uS" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/bloodtrail,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"uT" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/item/weapon/gun/rifle/icc_confrontationrifle,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"uU" = (
+/obj/effect/urban/decal/trash/seven,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "uW" = (
 /obj/machinery/prop/autolathe,
 /turf/open/floor/prison,
@@ -1427,6 +2600,14 @@
 /obj/item/ammo_magazine/icc_hmg,
 /turf/open/floor/prison/bright_clean,
 /area/antag_ship/clf_base/armory)
+"vl" = (
+/obj/effect/urban/decal/gold/line3,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"vn" = (
+/obj/effect/landmark/corpsespawner/icc,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "vo" = (
 /obj/structure/largecrate/guns/merc{
 	pixel_y = -1
@@ -1438,6 +2619,16 @@
 /obj/machinery/vending/cigarette,
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"vz" = (
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"vB" = (
+/obj/structure/pothole,
+/obj/structure/prop/urban/vehicles/large/armored_trucks/nt_security/truck_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "vE" = (
 /obj/machinery/door/airlock/mainship/security{
 	dir = 2;
@@ -1445,12 +2636,36 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/prison)
+"vG" = (
+/obj/machinery/power/apc/hyper,
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "vH" = (
 /obj/structure/bed/urban/prisonbed,
 /obj/effect/map_spawner/human_fluid,
 /turf/open/space/basic,
 /turf/open/urban/street/underground_unweedable,
 /area/antag_ship/clf_base/prison)
+"vI" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"vM" = (
+/obj/effect/urban/decal/trash/four,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"vQ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/trash/sixteen,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "vT" = (
 /obj/item/trash/mre/som,
 /turf/open/floor/urban_plating,
@@ -1467,10 +2682,21 @@
 /obj/structure/sign/poster,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/hallways/inside)
+"wn" = (
+/obj/structure/flora/ausbushes/pointybush,
+/obj/item/ammo_casing/shell,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "wr" = (
 /obj/machinery/light/bluegreen,
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"wt" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/random/barrel/yellow,
+/obj/machinery/light/bluegreen,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "wu" = (
 /obj/structure/curtain/black,
 /obj/machinery/optable,
@@ -1478,6 +2704,88 @@
 	dir = 4
 	},
 /area/antag_ship/clf_base/medbay)
+"wv" = (
+/obj/machinery/door/airlock/urban/generic_solid{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
+"ww" = (
+/obj/structure/cable,
+/obj/structure/cable,
+/obj/effect/urban/decal/bloodtrail,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"wC" = (
+/obj/structure/prop/urban/vehicles/meridian/brown/damagefive{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"wE" = (
+/obj/structure/prop/urban/vehicles/meridian/orange{
+	dir = 8
+	},
+/obj/effect/urban/decal/road/lines3,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"wG" = (
+/obj/structure/prop/urban/misc/buildinggreeblies/dense,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"wH" = (
+/obj/effect/urban/decal/trash/thirteen,
+/obj/structure/barricade/wooden,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"wJ" = (
+/obj/structure/razorwire,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"wK" = (
+/obj/effect/decal/cleanable/dirt/grime1,
+/obj/item/trash/crushed_cup,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"wL" = (
+/obj/structure/prop/trashpile,
+/obj/effect/urban/decal/trash/sixteen,
+/obj/effect/urban/decal/trash/three,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"wO" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"wR" = (
+/obj/structure/largecrate/random/case/double,
+/obj/machinery/light/bluegreen{
+	dir = 8
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"wT" = (
+/obj/structure/table/urban/shiny_black,
+/obj/machinery/coffeemaker/impressa,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "wW" = (
 /obj/item/encryptionkey/clf,
 /obj/item/encryptionkey/clf,
@@ -1503,6 +2811,64 @@
 /obj/item/flashlight/lamp,
 /turf/open/floor/carpet/red,
 /area/antag_ship/clf_base/sleeproom)
+"xf" = (
+/obj/structure/prop/urban/vehicles/large/armored_trucks/heavy_loader/blue_white{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"xh" = (
+/obj/item/trash/cigbutt,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"xl" = (
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
+"xo" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"xq" = (
+/obj/structure/prop/urban/vehicles/meridian/marshalls{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"xr" = (
+/obj/effect/urban/decal/trash/two,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"xt" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"xu" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/remains/human,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"xw" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "xy" = (
 /obj/machinery/flasher_button{
 	id_tag = "trueclfbrig"
@@ -1514,10 +2880,55 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base)
+"xC" = (
+/obj/item/ammo_casing/shell,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "xD" = (
 /obj/structure/curtain/black,
 /turf/open/floor/whitecyan,
 /area/antag_ship/clf_base/medbay)
+"xH" = (
+/obj/machinery/door/airlock/urban/personal_solid_white{
+	dir = 2
+	},
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"xJ" = (
+/obj/effect/urban/decal/gold/line3,
+/obj/item/ammo_casing/bullet,
+/obj/effect/turf_decal/plaque,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"xK" = (
+/obj/item/trash/burger,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"xO" = (
+/obj/effect/urban/decal/gold/line2,
+/obj/item/ammo_casing/shell,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"xP" = (
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"xR" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/paper/crumpled/bloody,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
+"xT" = (
+/obj/effect/landmark/corpsespawner/colonist,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"xU" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/remains/human,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "yc" = (
 /obj/machinery/door/airlock/colony/medical{
 	dir = 1;
@@ -1525,6 +2936,10 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/medbay)
+"ye" = (
+/obj/structure/prop/trashpile,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "yf" = (
 /obj/machinery/light/bluegreen{
 	dir = 1
@@ -1532,14 +2947,59 @@
 /obj/structure/largecrate/guns/merc,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"ym" = (
+/obj/structure/prop/urban/vehicles/large/truck/truck5{
+	dir = 4
+	},
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"yn" = (
+/obj/effect/decal/cleanable/dirt/grime3,
+/obj/structure/largecrate/supply/supplies/water,
+/obj/item/trash/cigbutt,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"yo" = (
+/obj/item/trash/raisins,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"yv" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
 "yy" = (
 /obj/structure/cable,
 /turf/open/floor/prison/plate,
 /area/antag_ship/clf_base/techroom)
+"yz" = (
+/obj/item/ammo_casing/shell,
+/obj/effect/urban/decal/bloodtrail,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"yB" = (
+/obj/structure/toilet,
+/obj/structure/maintenance_fault/chore/mess,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"yC" = (
+/obj/effect/urban/decal/trash/eleven,
+/obj/item/ammo_casing/bullet,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "yL" = (
 /obj/structure/barricade/concrete,
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
+"yM" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/trash/seven,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "yO" = (
 /obj/structure/table/wood/rustic,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
@@ -1550,10 +3010,42 @@
 /obj/structure/benchpress,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"yU" = (
+/obj/effect/urban/decal/trash/fifteen,
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"yX" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/landmark/corpsespawner/icc,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "zb" = (
 /obj/structure/prop/urban/signs/high_voltage/small,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/techroom)
+"ze" = (
+/obj/structure/prop/urban/misc/floorprops/grate2,
+/obj/structure/cable,
+/turf/open/floor/tile/damaged/panel,
+/area/antag_ship/clf_base/techroom)
+"zi" = (
+/obj/effect/decal/remains/xeno,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"zk" = (
+/obj/structure/hedge,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"zo" = (
+/obj/effect/urban/decal/road/lines2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"zs" = (
+/obj/effect/map_spawner/human_fluid,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "zw" = (
 /obj/structure/bed/roller/hospital_empty{
 	dir = 1
@@ -1569,11 +3061,25 @@
 /obj/structure/bed/stool,
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base)
+"zA" = (
+/obj/item/paper{
+	name = "Note left by the manager";
+	info = "Here, final note. I don't know what the hell is going on, the radios are down and my cell won't pick up the next town over. It's rough out here and it seems people are fleeing from something. I already told my staff to get the hell out of doge. I will be locking up the store for the future at least untill what ever is going on blows over. Thank god my staff helped themselves to the supplies.. rather them then the looters."
+	},
+/turf/closed/wall,
+/area/antag_ship/clf_base/hallways/inside)
 "zB" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/item/trash/cigbutt,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"zD" = (
+/obj/structure/prop/urban/vehicles/large/mega_hauler_truck/donk{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "zE" = (
 /obj/effect/spawner/random/decal/blood,
 /turf/open/floor/prison/cellstripe{
@@ -1586,12 +3092,30 @@
 	},
 /turf/open/floor/prison/plate,
 /area/antag_ship/clf_base/techroom)
+"zH" = (
+/obj/effect/decal/cleanable/cobweb2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/paper{
+	name = "Note left by the manager";
+	info = "Here, final note. I don't know what the hell is going on, the radios are down and my cell won't pick up the next town over. It's rough out here and it seems people are fleeing from something. I already told my staff to get the hell out of doge. I will be locking up the store for the future at least untill what ever is going on blows over. Thank god my staff helped themselves to the supplies.. rather them then the looters."
+	},
+/obj/item/paper/crumpled/bloody,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
 "zJ" = (
 /obj/item/trash/cigbutt,
 /obj/item/trash/crushed_cup,
 /obj/item/trash/buritto,
 /obj/effect/spawner/random/decal/blood,
 /turf/open/floor/urban_plating,
+/area/antag_ship/clf_base/hallways/inside)
+"zM" = (
+/obj/structure/prop/urban/misc/fire/firebarrel,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
+"zQ" = (
+/obj/effect/urban/decal/dirt_2,
+/turf/closed/wall,
 /area/antag_ship/clf_base/hallways/inside)
 "zS" = (
 /turf/open/floor/urban_plating,
@@ -1600,6 +3124,12 @@
 /obj/structure/bed/stool,
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"zX" = (
+/obj/structure/table/urban/shiny_brown,
+/obj/effect/urban/decal/dirt_2,
+/obj/machinery/prop/computer/PC,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
 "Ad" = (
 /obj/structure/closet/secure_closet/engineering_welding{
 	req_one_access = null;
@@ -1624,6 +3154,14 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/prison)
+"Ao" = (
+/obj/item/trash/liquidfood,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Ap" = (
+/obj/effect/urban/decal/road/road_stop/three,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "As" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/transmitter/clf_net{
@@ -1633,6 +3171,10 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/lounge)
+"Av" = (
+/obj/structure/prop/urban/vehicles/large/truck/truck6,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Ay" = (
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/prison)
@@ -1643,6 +3185,24 @@
 	},
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"AA" = (
+/obj/effect/urban/decal/tiretrack,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"AB" = (
+/obj/structure/table/urban/shiny_black,
+/obj/machinery/prop/computer/PC,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"AD" = (
+/obj/item/trash/cigbutt,
+/obj/structure/bed/medevac_stretcher,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"AG" = (
+/obj/structure/cable,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
 "AH" = (
 /obj/structure/table/urban/shiny_brown,
 /obj/item/mortal_shell/incendiary,
@@ -1692,8 +3252,8 @@
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
 "AV" = (
+/obj/machinery/power/geothermal/reinforced,
 /obj/structure/cable,
-/obj/machinery/power/fusion_engine,
 /turf/open/floor/rustyplating,
 /area/antag_ship/clf_base/techroom)
 "AW" = (
@@ -1701,10 +3261,20 @@
 /obj/effect/turf_decal/box,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"AX" = (
+/obj/effect/map_spawner/human_fluid,
+/obj/alien/weeds/resting,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "Ba" = (
 /obj/machinery/power/apc/hyper,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base)
+"Bd" = (
+/obj/item/ammo_casing/bullet,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Bf" = (
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
 	dir = 4
@@ -1730,6 +3300,11 @@
 /obj/machinery/vending/tool,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"Bt" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/item/ammo_casing/shell,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Bu" = (
 /obj/item/trash/crushed_cup,
 /turf/open/urban/street,
@@ -1743,6 +3318,27 @@
 /obj/structure/cable,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"BU" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"BX" = (
+/obj/structure/prop/urban/misc/trash/blue,
+/obj/alien/weeds/resting,
+/obj/effect/landmark/corpsespawner/security/burst,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"BY" = (
+/obj/effect/decal/cleanable/blood/xeno,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"BZ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/trash/ten,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "Ce" = (
 /obj/effect/landmark/start/job/clf_cell/tech,
 /turf/open/floor/prison,
@@ -1774,18 +3370,38 @@
 /obj/effect/map_spawner/human_fluid,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"Cj" = (
+/obj/structure/prop/urban/misc/phonebox/broken,
+/obj/effect/urban/decal/trash/sixteen,
+/obj/effect/urban/decal/gold/line3,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"Cp" = (
+/obj/machinery/vending/snack/nopower,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Cq" = (
 /obj/machinery/flasher{
 	id_tag = "trueclfbrig"
 	},
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/prison)
+"Ct" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Cx" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 8
 	},
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"Cy" = (
+/obj/effect/urban/decal/trash/thirteen,
+/obj/item/trash/cigbutt,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "Cz" = (
 /obj/structure/curtain/black,
 /turf/open/floor/whitecyanthree{
@@ -1796,6 +3412,11 @@
 /obj/structure/cable,
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base)
+"CM" = (
+/obj/vehicle/ridden/atv,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
 "CS" = (
 /obj/machinery/oven/range,
 /obj/machinery/light/bluegreen{
@@ -1803,11 +3424,30 @@
 	},
 /turf/open/floor/iron/kitchen,
 /area/antag_ship/clf_base/kitchen)
+"CT" = (
+/obj/effect/urban/decal/trash/fifteen,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "CU" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/effect/landmark/start/job/clf_cell,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"CX" = (
+/obj/structure/prop/urban/vehicles/meridian/black/damagetwo{
+	dir = 8
+	},
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "CY" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/item/trash/candy,
@@ -1823,6 +3463,15 @@
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/lounge)
+"Dl" = (
+/obj/item/ammo_casing/bullet,
+/obj/item/ammo_magazine/smg/m25/ap,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Dp" = (
+/obj/structure/flora/ausbushes/sunnybush,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "Ds" = (
 /obj/machinery/power/port_gen/pacman/super,
 /turf/open/floor/prison,
@@ -1835,10 +3484,55 @@
 	},
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"Du" = (
+/obj/effect/decal/cleanable/dirt/grime4,
+/obj/effect/decal/cleanable/dirt/grime3,
+/obj/effect/decal/cleanable/dirt/grime2,
+/obj/effect/decal/cleanable/dirt/grime1,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Dy" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/bloodtrail,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"DA" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "DC" = (
 /obj/machinery/power/port_gen/pacman/super,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"DD" = (
+/obj/item/ammo_casing/shell,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"DK" = (
+/obj/item/trash/cigbutt,
+/obj/item/trash/used_stasis_bag,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"DO" = (
+/obj/item/trash/cheesie,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"DR" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/landmark/corpsespawner/icc,
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"DU" = (
+/obj/structure/prop/urban/misc/graffiti,
+/obj/effect/urban/decal/trash/eight,
+/obj/machinery/light_construct{
+	dir = 1
+	},
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "DV" = (
 /obj/item/trash/candle,
 /turf/open/floor/urban_plating,
@@ -1847,6 +3541,12 @@
 /obj/structure/largecrate/packed,
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
+"DX" = (
+/obj/structure/prop/urban/misc/buildinggreeblies/greeble1,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "DY" = (
 /obj/structure/window/reinforced/tinted{
 	dir = 8
@@ -1856,6 +3556,24 @@
 /obj/machinery/light/red,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"DZ" = (
+/obj/structure/largecrate/guns/merc,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"Ec" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/weapon/gun/pistol/m1911,
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Ef" = (
+/obj/structure/flora/ausbushes/brflowers,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"Eg" = (
+/obj/machinery/light/bluegreen,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Eh" = (
 /obj/structure/table/wood/rustic,
 /obj/item/drug_tool/cooker/still,
@@ -1874,6 +3592,14 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/techroom)
+"En" = (
+/obj/structure/table/urban/shiny_black,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Er" = (
+/obj/structure/flora/ausbushes/leafybush,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "Et" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
@@ -1903,20 +3629,44 @@
 /obj/structure/prop/urban/misc/fake/heavydutywire/heavy4{
 	dir = 1
 	},
+/obj/machinery/power/geothermal/reinforced,
 /obj/structure/cable,
-/obj/machinery/power/fusion_engine,
 /turf/open/floor/rustyplating,
 /area/antag_ship/clf_base/techroom)
+"EC" = (
+/obj/structure/prop/urban/vehicles/meridian/brown,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "EK" = (
 /obj/structure/table/wood/rustic,
 /obj/item/stack/sheet/metal/large_stack,
 /obj/item/stack/sheet/metal/large_stack,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"EL" = (
+/obj/effect/urban/decal/trash/fifteen,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"EN" = (
+/obj/structure/largecrate/supply/supplies/flares,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"EO" = (
+/obj/effect/decal/cleanable/dirt/grime3,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/landmark/corpsespawner/colonist,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "ES" = (
 /obj/machinery/robotic_cradle,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"EW" = (
+/obj/effect/urban/decal/road/lines2,
+/obj/item/trash/chunk,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "EY" = (
 /obj/machinery/door/airlock/mainship/security{
 	req_access = list(255)
@@ -1939,6 +3689,10 @@
 "Fc" = (
 /turf/open/floor/iron/freezer,
 /area/antag_ship/clf_base/kitchen)
+"Fg" = (
+/obj/item/trash/trashbag,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "Fh" = (
 /obj/structure/closet/secure_closet/brig{
 	req_access = list();
@@ -1946,6 +3700,17 @@
 	},
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"Fj" = (
+/obj/effect/decal/cleanable/dirt/grime1,
+/obj/structure/inflatable/door,
+/obj/effect/urban/decal/bloodtrail,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"Fk" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "Fo" = (
 /obj/structure/closet/secure_closet/security{
 	faction = "Colonial Liberation Front";
@@ -1956,12 +3721,42 @@
 	},
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"Fp" = (
+/obj/structure/pothole,
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Fr" = (
+/obj/machinery/vending/cigarette/nopower,
+/obj/machinery/light/bluegreen{
+	dir = 8
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Ft" = (
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base)
+"Fw" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/largecrate/random/barrel/white,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "Fy" = (
 /turf/open/floor/prison/plate,
 /area/antag_ship/clf_base/techroom)
+"FA" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/shell,
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"FC" = (
+/obj/item/ammo_casing/shell,
+/obj/item/trash/trashbag,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "FE" = (
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
@@ -1972,6 +3767,18 @@
 	},
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"FG" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/trash/four,
+/obj/machinery/light/bluegreen,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
+"FJ" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "FK" = (
 /obj/effect/map_spawner/hypersleep/indust,
 /turf/open/floor/urban_plating,
@@ -1984,6 +3791,14 @@
 /obj/machinery/vending/engivend,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"FS" = (
+/obj/structure/flora/pottedplant,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"FU" = (
+/obj/effect/urban/decal/trash/fourteen,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "FV" = (
 /obj/machinery/door/airlock/urban/generic_solid,
 /turf/open/floor/carpet/green,
@@ -1997,10 +3812,22 @@
 /obj/machinery/computer/arcade,
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"Gj" = (
+/obj/structure/pothole_rubble,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Gm" = (
 /obj/structure/sign/electricshock,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/techroom)
+"Gn" = (
+/obj/structure/bed/bedroll,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/map_spawner/human_fluid,
+/obj/effect/map_spawner/human_fluid_alt,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "Go" = (
 /obj/structure/table/reinforced/prison,
 /turf/open/floor/prison,
@@ -2026,6 +3853,12 @@
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"GD" = (
+/obj/effect/urban/decal/trash/seven,
+/obj/effect/urban/decal/road/lines3,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "GF" = (
 /obj/machinery/power/monitor,
 /obj/structure/cable,
@@ -2034,6 +3867,25 @@
 	},
 /turf/open/floor/prison/plate,
 /area/antag_ship/clf_base/techroom)
+"GH" = (
+/obj/structure/closet/crate/weapon,
+/obj/effect/decal/cleanable/dirt,
+/obj/item/weapon/gun/smg/mp7,
+/obj/item/weapon/gun/smg/mp7,
+/obj/item/weapon/gun/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/item/ammo_magazine/smg/mp7,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "GL" = (
 /obj/structure/bed,
 /obj/item/bedsheet/blue,
@@ -2059,32 +3911,91 @@
 /obj/machinery/vending/marineFood/som,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"Hb" = (
+/obj/effect/urban/decal/road/lines2,
+/mob/living/simple_animal/mouse,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Hc" = (
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/sleeproom)
+"He" = (
+/obj/item/ammo_casing/shell,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"Hf" = (
+/turf/closed/wall,
+/area/antag_ship/clf_base/hallways/outside)
 "Hh" = (
 /obj/structure/sign/poster,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/lounge)
+"Hn" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/trash/sixteen,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "Hr" = (
 /obj/structure/table/wood/fancy,
 /obj/item/flashlight/lamp,
 /turf/open/floor/carpet/green,
 /area/antag_ship/clf_base/sleeproom)
+"Hv" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/prop/vehicle/apc/wheelsone{
+	dir = 8;
+	pixel_x = -32
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Hw" = (
 /obj/item/trash/candy,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"Hy" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/landmark/corpsespawner/colonist,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "HD" = (
 /obj/structure/largecrate/guns/merc{
 	pixel_y = -1
 	},
 /turf/open/floor/rustyplating,
 /area/antag_ship/clf_base/hallways/inside)
+"HE" = (
+/obj/structure/toilet,
+/obj/alien/weeds/resting,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"HF" = (
+/obj/structure/prop/urban/vehicles/large/suv/suv_7{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"HJ" = (
+/obj/effect/decal/remains/xeno,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "HK" = (
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"HO" = (
+/obj/structure/prop/urban/vehicles/meridian/blue/damagefour{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "HQ" = (
 /obj/structure/largecrate/random/case/small{
 	pixel_x = -1;
@@ -2092,12 +4003,42 @@
 	},
 /turf/open/floor/marked,
 /area/antag_ship/clf_base/lounge)
+"HR" = (
+/obj/structure/prop/urban/misc/road/wood,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"HS" = (
+/obj/effect/decal/cleanable/blood/xeno,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"HX" = (
+/obj/effect/urban/decal/trash/seven,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"HY" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/cartridge,
+/obj/item/trash/c_tube,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Ia" = (
 /obj/item/trash/mre,
 /turf/open/floor/whitecyanthree{
 	dir = 1
 	},
 /area/antag_ship/clf_base/medbay)
+"Ic" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Ie" = (
+/obj/structure/prop/urban/misc/atm,
+/obj/effect/urban/decal/gold/line3,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "Ig" = (
 /obj/machinery/power/terminal{
 	dir = 1
@@ -2147,6 +4088,21 @@
 /obj/effect/turf_decal/bot_red,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/requisition)
+"IH" = (
+/obj/item/ammo_casing/shell,
+/obj/item/trash/used_stasis_bag,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"II" = (
+/obj/structure/prop/urban/vehicles/meridian/black/damagefour{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "IJ" = (
 /obj/structure/cryopods,
 /turf/open/floor/urban_plating,
@@ -2167,10 +4123,30 @@
 /obj/item/restraints/handcuffs/zip,
 /turf/open/urban/street/underground_unweedable,
 /area/antag_ship/clf_base/prison)
+"IM" = (
+/obj/effect/urban/decal/gold/line4,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"IP" = (
+/obj/structure/table/urban/shiny_black,
+/obj/item/phone,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"IX" = (
+/obj/item/trash/crushed_cup,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Jc" = (
 /obj/structure/largecrate/random/case/double,
 /turf/open/floor/plate,
 /area/antag_ship/clf_base/lounge)
+"Je" = (
+/obj/structure/table/urban/shiny_black,
+/obj/machinery/chem_dispenser/soda{
+	dir = 8
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Jk" = (
 /obj/machinery/autodoc{
 	dir = 8
@@ -2189,6 +4165,19 @@
 	},
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base)
+"Jp" = (
+/obj/structure/prop/urban/vehicles/large/mega_hauler_truck/brown{
+	dir = 8
+	},
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Jx" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/supply/supplies/mre,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "JD" = (
 /obj/machinery/light/bluegreen{
 	dir = 1
@@ -2197,9 +4186,21 @@
 	dir = 1
 	},
 /area/antag_ship/clf_base/medbay)
+"JF" = (
+/obj/alien/weeds/resting,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "JH" = (
 /turf/open/floor/prison/bright_clean,
 /area/antag_ship/clf_base/armory)
+"JN" = (
+/obj/effect/decal/cleanable/cobweb2,
+/obj/item/ammo_magazine/handful/flechette,
+/obj/machinery/light/bluegreen{
+	dir = 4
+	},
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "JP" = (
 /obj/structure/table/wood/rustic,
 /obj/item/drug_tool/grinder,
@@ -2209,10 +4210,26 @@
 /obj/structure/sign/safety/medical,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/medbay)
+"JU" = (
+/obj/item/flashlight,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "JW" = (
 /obj/machinery/chem_master/condimaster,
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"JX" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
+"JY" = (
+/obj/structure/filingcabinet/filingcabinet,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
 "JZ" = (
 /obj/structure/catwalk,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1,
@@ -2225,6 +4242,11 @@
 /obj/structure/sign/poster,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base)
+"Kc" = (
+/obj/structure/prop/urban/misc/trash/blue,
+/obj/effect/urban/decal/gold/line3,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "Kd" = (
 /obj/structure/cable,
 /turf/open/floor/iron/freezer,
@@ -2243,6 +4265,10 @@
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base)
+"Km" = (
+/obj/effect/urban/decal/trash/seven,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Kn" = (
 /obj/machinery/light/red{
 	dir = 8
@@ -2251,16 +4277,67 @@
 	dir = 8
 	},
 /area/antag_ship/clf_base/lounge)
+"Ko" = (
+/obj/structure/flora/pottedplant/seventeen,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Kp" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/obj/effect/urban/decal/dirt_2,
+/mob/living/simple_animal/mouse,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Kr" = (
+/obj/structure/flora/ausbushes/pointybush,
+/obj/machinery/streetlight/street,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "Ks" = (
 /obj/item/trash/berrybar,
 /turf/open/floor/marked,
 /area/antag_ship/clf_base/lounge)
+"Kt" = (
+/obj/item/ammo_casing/shell,
+/obj/effect/landmark/corpsespawner/security,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Ku" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 4
 	},
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"Kw" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Kx" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/trash/fourteen,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"KA" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/barcaridine,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"KG" = (
+/obj/structure/pothole,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/crushed_cup,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"KJ" = (
+/obj/effect/urban/decal/trash/thirteen,
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "KM" = (
 /obj/effect/spawner/random/decal/blood,
 /obj/structure/largecrate/guns/merc{
@@ -2281,6 +4358,15 @@
 /obj/item/storage/box/lights/mixed,
 /turf/open/floor/prison/plate,
 /area/antag_ship/clf_base/techroom)
+"KS" = (
+/obj/machinery/door/poddoor/shutters/urban/shutters{
+	dir = 1;
+	id = "clfdepot";
+	id_tag = "clfdepot"
+	},
+/obj/effect/urban/decal/warning/redandwhite_S,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/sleeproom)
 "KT" = (
 /obj/structure/table/black,
 /obj/item/storage/box/zipcuffs,
@@ -2291,6 +4377,11 @@
 /obj/machinery/vending/sovietsoda,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"KY" = (
+/obj/effect/urban/decal/trash/eight,
+/obj/effect/map_spawner/xeno_fluid,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "KZ" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
@@ -2298,6 +4389,13 @@
 	},
 /turf/open/floor/iron/kitchen,
 /area/antag_ship/clf_base/kitchen)
+"La" = (
+/obj/machinery/door/airlock/maintenance_hatch{
+	req_access = list(255)
+	},
+/obj/structure/cable,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
 "Lb" = (
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
 	dir = 4
@@ -2307,6 +4405,9 @@
 	},
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"Lc" = (
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Le" = (
 /obj/machinery/vending/coffee{
 	pixel_y = 13;
@@ -2315,6 +4416,13 @@
 /obj/effect/spawner/random/decal/blood,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"Lg" = (
+/obj/effect/urban/decal/trash/sixteen,
+/obj/structure/prop/vehicle/big_truck/enclosed{
+	dir = 8
+	},
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Ll" = (
 /obj/structure/bed/chair/office/dark/east,
 /obj/effect/landmark/start/job/clf_cell/leader,
@@ -2327,6 +4435,18 @@
 	},
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"Lo" = (
+/obj/effect/decal/remains/xeno,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"Lp" = (
+/obj/effect/map_spawner/human_fluid,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"Ls" = (
+/obj/structure/prop/urban/misc/concretestatue,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "Lv" = (
 /obj/machinery/gibber,
 /turf/open/floor/iron/freezer,
@@ -2362,6 +4482,11 @@
 	},
 /turf/open/floor/whitecyanthree,
 /area/antag_ship/clf_base/medbay)
+"LH" = (
+/obj/item/ammo_magazine/rifle/icc_battlecarbine,
+/obj/item/trash/cigbutt,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "LI" = (
 /obj/machinery/iv_drip,
 /obj/machinery/light/blue{
@@ -2371,12 +4496,30 @@
 	dir = 8
 	},
 /area/antag_ship/clf_base/medbay)
+"LK" = (
+/turf/open/urban/street/roadlines4,
+/area/antag_ship/clf_base/hallways/outside)
+"LL" = (
+/obj/effect/map_spawner/drip_human_fluid,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "LM" = (
 /obj/machinery/vending/MarineMed,
 /turf/open/floor/whitecyanthree{
 	dir = 4
 	},
 /area/antag_ship/clf_base/medbay)
+"LN" = (
+/obj/effect/urban/decal/workers_decal,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"LP" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/trash/five,
+/obj/machinery/photocopier,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
 "LT" = (
 /obj/structure/curtain/black,
 /obj/structure/curtain/black,
@@ -2385,6 +4528,22 @@
 	},
 /turf/open/floor/whitecyantwo,
 /area/antag_ship/clf_base/medbay)
+"LW" = (
+/obj/effect/map_spawner/human_fluid,
+/obj/alien/weeds/resting,
+/obj/item/ammo_magazine/handful/flechette,
+/obj/effect/map_spawner/xeno_fluid,
+/obj/machinery/light_construct{
+	dir = 8
+	},
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"LX" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "LZ" = (
 /obj/structure/closet/secure_closet/freezer/meat,
 /obj/machinery/light/bluegreen,
@@ -2402,8 +4561,22 @@
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"Md" = (
+/obj/effect/urban/decal/trash/seven,
+/obj/structure/cable,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "Mg" = (
 /turf/open/liquid/water/river/autosmooth/deep,
+/area/antag_ship/clf_base)
+"Mj" = (
+/obj/structure/closet/crate/trashcart,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
+"Mm" = (
+/obj/effect/decal/cleanable/blood/xeno,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/supermartfloor1,
 /area/antag_ship/clf_base)
 "Mp" = (
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
@@ -2422,11 +4595,23 @@
 /obj/item/trash/barcaridine,
 /turf/open/floor/prison/plate,
 /area/antag_ship/clf_base/techroom)
+"Ms" = (
+/obj/machinery/vending/engineering/nopower,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
 "Mt" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/item/trash/buritto,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/sleeproom)
+"My" = (
+/obj/structure/prop/urban/misc/road/roadbarrierbluelong{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Mz" = (
 /obj/structure/closet/secure_closet/security{
 	faction = "Colonial Liberation Front";
@@ -2463,6 +4648,10 @@
 /obj/machinery/vending/lasgun,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"MF" = (
+/obj/item/trash/barcaridine,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "MG" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -2472,6 +4661,14 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/requisition)
+"MQ" = (
+/obj/effect/urban/decal/trash/eight,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "MV" = (
 /obj/structure/table/reinforced,
 /obj/item/tool/kitchen/knife,
@@ -2506,6 +4703,17 @@
 /obj/effect/landmark/start/job/clf_cell/tech,
 /turf/open/floor/urban/misc,
 /area/antag_ship/clf_base/techroom)
+"Ng" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/prop/vehicle/tank/east/decoration,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Nj" = (
+/obj/machinery/door/airlock/urban/generic,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "Nk" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -2537,6 +4745,19 @@
 	dir = 4
 	},
 /area/antag_ship/clf_base/lounge)
+"Nv" = (
+/obj/structure/prop/urban/misc/trashbagfullprop,
+/obj/structure/prop/urban/misc/graffiti/graffiti1,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"NB" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "NE" = (
 /obj/machinery/light/bluegreen,
 /turf/open/floor/carpet/royalblack,
@@ -2590,11 +4811,31 @@
 /obj/machinery/light/bluegreen,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"Oe" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Of" = (
 /obj/structure/cable,
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/requisition)
+"Ok" = (
+/obj/structure/prop/urban/vehicles/large/mega_hauler_truck/kelland{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Ol" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/item/ammo_magazine/rifle/icc_battlecarbine,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Om" = (
 /obj/structure/table/wood/rustic,
 /turf/open/urban/street,
@@ -2620,6 +4861,10 @@
 	},
 /turf/open/floor/mainship/empty,
 /area/antag_ship/clf_base/requisition)
+"Ow" = (
+/obj/effect/urban/decal/trash,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Oy" = (
 /obj/structure/closet/crate/trashcart,
 /turf/open/floor/urban_plating,
@@ -2642,6 +4887,25 @@
 /obj/machinery/computer/supplycomp/clf,
 /turf/open/floor/mainship/stripesquare,
 /area/antag_ship/clf_base/requisition)
+"OF" = (
+/obj/structure/prop/urban/vehicles/large/suv/suv_1{
+	dir = 8
+	},
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"OH" = (
+/obj/effect/urban/decal/tiretrack,
+/turf/open/urban/street/roadlines4,
+/area/antag_ship/clf_base/hallways/outside)
+"OM" = (
+/obj/effect/urban/decal/gold,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"ON" = (
+/obj/structure/prop/urban/vehicles/large/armored_trucks/heavy_loader/blue_white,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "OR" = (
 /obj/structure/bed/chair/sofa{
 	dir = 8
@@ -2671,6 +4935,15 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"Pb" = (
+/obj/effect/landmark/corpsespawner/doctor,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
+"Pc" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/obj/effect/decal/cleanable/cobweb,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Ph" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/machinery/light/red{
@@ -2678,6 +4951,13 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/armory)
+"Pj" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "Pl" = (
 /obj/machinery/door/airlock/urban/generic_solid,
 /turf/open/floor/urban_plating,
@@ -2686,6 +4966,22 @@
 /obj/machinery/light,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/techroom)
+"Pr" = (
+/obj/vehicle/ridden/motorbike,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
+"Ps" = (
+/obj/structure/prop/urban/misc/graffiti/graffiti2,
+/obj/machinery/power/apc/drained,
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Pt" = (
 /obj/effect/spawner/random/decal/blood,
 /turf/open/urban/street,
@@ -2696,6 +4992,13 @@
 /obj/item/ammo_magazine/icc_hmg,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/techroom)
+"Pw" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Px" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/machinery/power/terminal{
@@ -2706,10 +5009,28 @@
 /obj/structure/prop/urban/misc/fake/heavydutywire/heavy2,
 /turf/open/floor/urban/metal/grated,
 /area/antag_ship/clf_base/techroom)
+"Pz" = (
+/obj/structure/prop/urban/misc/graffiti/graffiti7,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "PE" = (
 /obj/item/ammo_casing/bullet,
 /turf/open/floor/prison/bright_clean,
 /area/antag_ship/clf_base/armory)
+"PL" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/prop/urban/vehicles/meridian/green/damagefive{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"PO" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/obj/item/trash/trashbag,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "PQ" = (
 /obj/structure/prop/urban/misc/blood/blood3{
 	pixel_y = -27;
@@ -2722,6 +5043,13 @@
 /obj/machinery/vending/armor_supply/civilian,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"PS" = (
+/obj/effect/urban/decal/trash/eleven,
+/obj/effect/urban/decal/trash/four,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "PV" = (
 /obj/machinery/drying_rack,
 /turf/open/floor/iron/grimy,
@@ -2730,6 +5058,11 @@
 /obj/machinery/griddle,
 /turf/open/floor/iron/kitchen,
 /area/antag_ship/clf_base/kitchen)
+"PX" = (
+/obj/effect/urban/decal/gold,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "PY" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/floorprops/grate2,
@@ -2753,11 +5086,39 @@
 	dir = 1
 	},
 /area/antag_ship/clf_base/medbay)
+"Ql" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"Qm" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
+"Qs" = (
+/obj/item/pda/blue,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Qv" = (
+/obj/item/trash/cigbutt,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "QA" = (
 /obj/structure/cable,
 /mob/dead/observer,
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base)
+"QE" = (
+/obj/effect/urban/decal/trash/twelve,
+/obj/effect/landmark/corpsespawner/security,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"QF" = (
+/obj/effect/urban/decal/dirt_2,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "QJ" = (
 /obj/structure/table/black,
 /obj/item/storage/box/m94,
@@ -2770,6 +5131,12 @@
 /obj/item/storage/box/MRE/som,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"QL" = (
+/obj/structure/bed/bedroll,
+/obj/structure/prop/urban/misc/floorprops/grate2,
+/obj/structure/cable,
+/turf/open/floor/tile/damaged/panel,
+/area/antag_ship/clf_base/techroom)
 "QM" = (
 /obj/machinery/vending/tool,
 /turf/open/floor/urban/misc,
@@ -2777,6 +5144,21 @@
 "QS" = (
 /turf/open/floor/rustyplating,
 /area/antag_ship/clf_base/requisition)
+"QV" = (
+/obj/item/ammo_casing/shell,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"QW" = (
+/obj/structure/prop/urban/misc/fire/firebarrel,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"QZ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Rg" = (
 /obj/machinery/power/terminal{
 	dir = 1
@@ -2785,12 +5167,31 @@
 /obj/machinery/power/apc/hyper,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"Rm" = (
+/obj/structure/prop/urban/vehicles/large/armored_trucks/heavy_loader/white_teal{
+	dir = 8
+	},
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Rn" = (
 /obj/structure/largecrate/guns/merc{
 	pixel_y = -1
 	},
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base)
+"Rq" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/spawner/random/decal/blood,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"Rr" = (
+/obj/structure/barricade/wooden,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "Rv" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -2804,6 +5205,15 @@
 /obj/structure/cable,
 /obj/structure/cable,
 /turf/open/floor/plating,
+/area/antag_ship/clf_base)
+"RA" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"RB" = (
+/obj/item/ammo_casing/cartridge,
+/turf/open/floor/urban/tile/supermartfloor1,
 /area/antag_ship/clf_base)
 "RD" = (
 /obj/item/weapon/gun/rifle/icc_sharpshooter/standard,
@@ -2828,10 +5238,87 @@
 /obj/structure/sign/poster,
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/kitchen)
+"RF" = (
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"RG" = (
+/obj/machinery/power/apc/lowcharge,
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/urban,
+/area/antag_ship/clf_base/techroom)
+"RH" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/remains/human,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "RJ" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/item/trash/mre/som,
 /turf/open/floor/plating,
+/area/antag_ship/clf_base)
+"RK" = (
+/obj/structure/pothole_rubble,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"RN" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"RO" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/guns/merc,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"RS" = (
+/obj/structure/inflatable/wall,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"RT" = (
+/obj/item/ammo_casing/shell,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/landmark/corpsespawner/icc_officer,
+/obj/item/ammo_casing/bullet,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"RV" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/largecrate/random/barrel/green,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"RX" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/remains/xeno,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"RY" = (
+/obj/effect/urban/decal/trash/four,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Sc" = (
+/obj/effect/decal/cleanable/dirt/grime2,
+/obj/effect/turf_decal/tracks/claw2/bloody,
+/obj/effect/turf_decal/tracks/human1/bloody,
+/obj/effect/urban/decal/bloodtrail,
+/obj/item/weapon/gun/shotgun/pump/cmb,
+/obj/effect/map_spawner/xeno_fluid,
+/turf/open/floor/urban/tile/supermartfloor1,
 /area/antag_ship/clf_base)
 "Sd" = (
 /obj/structure/table/black,
@@ -2839,6 +5326,24 @@
 	dir = 4
 	},
 /turf/open/floor/carpet/royalblack,
+/area/antag_ship/clf_base)
+"Sj" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/structure/coatrack,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
+"Sk" = (
+/turf/closed/wall,
+/area/antag_ship/clf_base)
+"Sn" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/burger,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Sp" = (
+/obj/structure/table/urban/shiny_black,
+/obj/machinery/microwave,
+/turf/open/floor/urban/tile/supermartfloor1,
 /area/antag_ship/clf_base)
 "Sv" = (
 /obj/structure/window/reinforced/tinted{
@@ -2884,6 +5389,11 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/techroom)
+"SO" = (
+/obj/effect/urban/decal/trash/two,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "SP" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
@@ -2892,11 +5402,31 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"SQ" = (
+/obj/effect/decal/cleanable/dirt/grime4,
+/obj/effect/decal/cleanable/dirt/grime4,
+/obj/effect/urban/decal/trash/twelve,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"SR" = (
+/obj/item/trash/boonie,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "SV" = (
 /obj/structure/curtain/black,
 /obj/effect/landmark/start/job/clf_cell/medic,
 /turf/open/floor/whitecyantwo,
 /area/antag_ship/clf_base/medbay)
+"Th" = (
+/obj/effect/urban/decal/trash/ten,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Tm" = (
+/obj/structure/prop/vehicle/big_truck/enclosed_wrecked{
+	dir = 8
+	},
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Tr" = (
 /obj/structure/table/black,
 /obj/structure/transmitter/clf_net{
@@ -2908,12 +5438,18 @@
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
 "Tt" = (
-/obj/structure/catwalk,
-/obj/structure/barricade/guardrail{
-	dir = 1
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Tu" = (
+/obj/structure/prop/urban/vehicles/meridian/black/damagethree{
+	dir = 8
 	},
-/turf/open/liquid/water/river/autosmooth/deep,
-/area/antag_ship/clf_base)
+/obj/item/ammo_casing/bullet,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Ty" = (
 /obj/structure/table/wood/fancy,
 /turf/open/floor/industrial,
@@ -2933,6 +5469,22 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/lounge)
+"TO" = (
+/obj/structure/sink/bathroom,
+/obj/structure/mirror/broken,
+/obj/structure/prop/urban/misc/graffiti/graffiti6,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"TQ" = (
+/obj/item/trash/pistachios,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"TT" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "TU" = (
 /obj/structure/catwalk,
 /obj/structure/barricade/guardrail{
@@ -2941,12 +5493,28 @@
 /obj/structure/cable,
 /turf/open/liquid/water/river/autosmooth/deep,
 /area/antag_ship/clf_base/hallways/inside)
+"TW" = (
+/obj/item/ammo_casing/bullet,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/liquidfood,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"TX" = (
+/obj/effect/urban/decal/road/lines2,
+/obj/item/trash/burger,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "TY" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
 /obj/item/trash/buritto,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"Ua" = (
+/obj/machinery/power/geothermal/reinforced,
+/turf/open/floor/tile/damaged/panel,
+/area/antag_ship/clf_base/techroom)
 "Ub" = (
 /turf/open/urban/street,
 /area/antag_ship/clf_base/lounge)
@@ -2959,6 +5527,11 @@
 /obj/effect/landmark/start/job/clf_cell/medic,
 /turf/open/floor/whitecyan,
 /area/antag_ship/clf_base/medbay)
+"Um" = (
+/obj/structure/cable,
+/obj/effect/urban/decal/bloodtrail,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Uo" = (
 /obj/structure/catwalk,
 /obj/structure/barricade/guardrail{
@@ -2966,10 +5539,56 @@
 	},
 /turf/open/liquid/water/river/autosmooth/deep,
 /area/antag_ship/clf_base/hallways/inside)
+"Up" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Us" = (
+/obj/structure/prop/urban/misc/fire/firebarrel,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Uv" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Uw" = (
 /obj/machinery/vending/MarineMed,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/armory)
+"UA" = (
+/obj/effect/decal/cleanable/dirt/grime1,
+/obj/structure/inflatable/door,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"UB" = (
+/obj/structure/prop/urban/misc/firebarreloff,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"UD" = (
+/obj/effect/map_spawner/panties,
+/obj/structure/cable,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"UE" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"UH" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
 "UJ" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
@@ -2991,6 +5610,10 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base)
+"UQ" = (
+/obj/effect/urban/decal/trash/fifteen,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "UR" = (
 /obj/structure/table/urban/shiny_brown,
 /obj/item/mortar_kit,
@@ -2998,6 +5621,16 @@
 /obj/item/clf_map,
 /turf/open/floor/prison/bright_clean,
 /area/antag_ship/clf_base/armory)
+"US" = (
+/obj/structure/prop/urban/vehicles/meridian/black/damagefour,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"UT" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/mob/living/simple_animal/mouse/brown,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "UU" = (
 /obj/structure/powerloader_wreckage,
 /turf/open/floor/urban_plating,
@@ -3010,15 +5643,31 @@
 /obj/structure/largecrate/guns/merc,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"Vb" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/crushed_cup,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"Vd" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/metal/grated,
+/area/antag_ship/clf_base/sleeproom)
+"Vg" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/obj/item/ammo_casing/shell,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Vh" = (
 /obj/structure/prop/urban/misc/graffiti/graffiti4,
 /obj/structure/punching_bag,
 /turf/open/floor/plate,
 /area/antag_ship/clf_base/lounge)
 "Vi" = (
-/obj/structure/closet/crate/freezer/rations,
-/turf/open/floor/iron/freezer,
-/area/antag_ship/clf_base/kitchen)
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Vj" = (
 /obj/structure/closet/firecloset,
 /obj/machinery/light/red{
@@ -3030,10 +5679,17 @@
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base)
+"Vn" = (
+/obj/effect/decal/remains/xeno,
+/turf/open/urban/street/roadlines4,
+/area/antag_ship/clf_base/hallways/outside)
 "Vq" = (
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"Vt" = (
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "Vu" = (
 /obj/structure/cable,
 /obj/structure/transmitter/clf_net{
@@ -3052,6 +5708,42 @@
 /obj/item/shard,
 /turf/open/floor/prison,
 /area/antag_ship/clf_base/prison)
+"VC" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/obj/effect/urban/decal/trash/fifteen,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"VF" = (
+/obj/structure/prop/urban/vehicles/large/suv{
+	dir = 8
+	},
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines3,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"VG" = (
+/obj/effect/decal/remains/human,
+/obj/alien/weeds/resting,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
+"VI" = (
+/obj/structure/table/urban/shiny_black,
+/obj/item/newspaper,
+/obj/item/newspaper,
+/obj/item/newspaper,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"VK" = (
+/obj/effect/urban/decal/trash/twelve,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/ammo_magazine/rifle/icc_confrontationrifle,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"VL" = (
+/turf/closed/wall,
+/area/antag_ship/clf_base/sleeproom)
 "VN" = (
 /obj/structure/closet/secure_closet/engineering_electrical{
 	req_one_access = null;
@@ -3063,6 +5755,16 @@
 /obj/structure/prop/trashpile,
 /turf/open/floor/urban_plating,
 /area/antag_ship/clf_base/hallways/inside)
+"VQ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"VT" = (
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
 "VV" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
 /obj/machinery/light/bluegreen{
@@ -3070,6 +5772,17 @@
 	},
 /turf/open/floor/iron/freezer,
 /area/antag_ship/clf_base/kitchen)
+"VY" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/item/trash/crushed_cup,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"VZ" = (
+/obj/structure/flora/ausbushes/brflowers,
+/obj/item/ammo_casing/bullet,
+/obj/item/trash/cigbutt,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "Wa" = (
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/industrial,
@@ -3078,10 +5791,34 @@
 /obj/structure/bookcase,
 /turf/open/floor/carpet/royalblack,
 /area/antag_ship/clf_base)
+"Wf" = (
+/obj/structure/bed/bedroll,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/map_spawner/human_fluid,
+/obj/effect/map_spawner/human_fluid_alt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
+"Wh" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Wi" = (
+/obj/effect/decal/cleanable/dirt/grime1,
+/obj/structure/cable,
+/obj/effect/urban/decal/bloodtrail,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Wl" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"Ws" = (
+/obj/effect/urban/decal/trash/fourteen,
+/obj/item/trash/crushed_cup,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "Wt" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
@@ -3097,6 +5834,12 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/armory)
+"Wx" = (
+/obj/item/ammo_casing/shell,
+/obj/item/trash/cigbutt,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Wy" = (
 /obj/structure/prop/urban/misc/graffiti/graffiti3,
 /obj/item/trash/buritto,
@@ -3106,6 +5849,10 @@
 "WB" = (
 /turf/closed/wall/r_wall/urban,
 /area/antag_ship/clf_base/techroom)
+"WC" = (
+/obj/effect/urban/decal/trash/four,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "WE" = (
 /obj/effect/landmark/start/job/clf_cell/tech,
 /obj/structure/cable,
@@ -3122,12 +5869,28 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"WH" = (
+/obj/structure/prop/urban/misc/buildinggreebliessmall3,
+/turf/closed/wall,
+/area/antag_ship/clf_base)
+"WJ" = (
+/obj/machinery/vending/coffee/nopower,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"WO" = (
+/obj/structure/prop/urban/vehicles/meridian/cop/damagefive,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "WP" = (
 /obj/structure/bed/stool,
 /obj/effect/landmark/start/job/clf_cell,
 /obj/structure/cable,
 /turf/open/floor/industrial,
 /area/antag_ship/clf_base/lounge)
+"WU" = (
+/obj/effect/decal/cleanable/dirt/grime4,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "WV" = (
 /obj/machinery/vending/engineering,
 /turf/open/floor/prison,
@@ -3137,17 +5900,51 @@
 /obj/item/trash/barcaridine,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/sleeproom)
+"Xa" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Xh" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "Xn" = (
 /obj/machinery/vending/MarineMed/Blood,
 /turf/open/floor/whitecyanfour{
 	dir = 4
 	},
 /area/antag_ship/clf_base/medbay)
+"Xo" = (
+/obj/structure/prop/urban/vehicles/meridian/cop/damagefour{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Xr" = (
 /obj/machinery/door/airlock/urban/personal_solid_white,
 /obj/structure/cable,
 /turf/open/floor/iron/kitchen,
 /area/antag_ship/clf_base/lounge)
+"Xs" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Xw" = (
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Xx" = (
+/obj/structure/prop/urban/vehicles/meridian/cop,
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "XA" = (
 /obj/structure/lattice,
 /obj/structure/prop/urban/misc/buildinggreeblies/greeble10,
@@ -3160,6 +5957,11 @@
 	},
 /turf/open/floor/iron/grimy,
 /area/antag_ship/clf_base/lounge)
+"XC" = (
+/obj/effect/urban/decal/trash/thirteen,
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "XF" = (
 /turf/open/floor/whitecyanthree,
 /area/antag_ship/clf_base/medbay)
@@ -3169,6 +5971,20 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"XI" = (
+/obj/structure/prop/urban/supermart/rack/longrackempty,
+/obj/structure/prop/urban/misc/graffiti/graffiti6,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"XM" = (
+/obj/effect/urban/decal/gold,
+/obj/item/ammo_casing/bullet,
+/turf/open/urban/street/sidewalkfull,
+/area/antag_ship/clf_base/hallways/outside)
+"XO" = (
+/obj/structure/prop/urban/misc/road/roadbarrierbluelong,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "XV" = (
 /obj/item/trash/burger,
 /turf/open/urban/street,
@@ -3182,6 +5998,10 @@
 /obj/machinery/power/apc/hyper,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/armory)
+"Yb" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "Yc" = (
 /obj/machinery/door/poddoor/shutters/urban/shutters{
 	dir = 2;
@@ -3189,6 +6009,11 @@
 	},
 /turf/open/floor/prison/cellstripe,
 /area/antag_ship/clf_base/armory)
+"Yd" = (
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/road/lines2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Yk" = (
 /obj/structure/sign/poster,
 /turf/closed/wall/r_wall/urban,
@@ -3209,6 +6034,19 @@
 /obj/machinery/door/airlock/urban/generic_solid,
 /turf/open/floor/carpet/black,
 /area/antag_ship/clf_base/sleeproom)
+"Yz" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"YA" = (
+/obj/structure/cable,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
+"YI" = (
+/obj/item/trash/pistachios,
+/turf/open/floor/urban/tile/supermartfloor1,
+/area/antag_ship/clf_base)
 "YK" = (
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/prison/plate,
@@ -3226,6 +6064,14 @@
 	},
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/hallways/inside)
+"YP" = (
+/obj/machinery/door/airlock/urban/generic_solid{
+	dir = 2;
+	req_access = list(255)
+	},
+/obj/structure/cable,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "YS" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/urban_plating,
@@ -3234,6 +6080,14 @@
 /obj/structure/kitchenspike,
 /turf/open/floor/iron/freezer,
 /area/antag_ship/clf_base/kitchen)
+"Za" = (
+/obj/effect/urban/decal/dirt_2,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Zc" = (
+/obj/effect/landmark/corpsespawner/colonist,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Ze" = (
 /obj/structure/prop/urban/misc/fake/pipes/pipe1{
 	dir = 4
@@ -3248,17 +6102,52 @@
 /obj/effect/landmark/start/latejoinclfcell,
 /turf/open/floor/prison/plate,
 /area/antag_ship/clf_base/techroom)
+"Zp" = (
+/obj/structure/pothole,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/urban/decal/road/roadmiddle,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
+"Zx" = (
+/obj/item/trash/cigbutt,
+/obj/item/trash/cigbutt,
+/turf/open/urban/street/asphalt,
+/area/antag_ship/clf_base/hallways/outside)
 "Zz" = (
 /obj/structure/prop/urban/misc/floorprops/grate2,
 /obj/structure/cable,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/antag_ship/clf_base/prison)
+"ZN" = (
+/obj/item/weapon/combat_knife/pmc,
+/turf/open/ground/grass,
+/area/antag_ship/clf_base/hallways/outside)
 "ZU" = (
 /turf/open/floor/kutjevo/tan/grey_edge{
 	dir = 8
 	},
 /area/antag_ship/clf_base/lounge)
+"ZV" = (
+/obj/machinery/power/apc,
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/effect/urban/decal/dirt_2,
+/obj/effect/urban/decal/dirt_2,
+/obj/item/paper{
+	name = "Note left by the manager";
+	info = "Here, final note. I don't know what the hell is going on, the radios are down and my cell won't pick up the next town over. It's rough out here and it seems people are fleeing from something. I already told my staff to get the hell out of doge. I will be locking up the store for the future at least untill what ever is going on blows over. Thank god my staff helped themselves to the supplies.. rather them then the looters."
+	},
+/obj/structure/cable,
+/turf/open/floor/carpet/black,
+/area/antag_ship/clf_base/hallways/inside)
+"ZW" = (
+/obj/effect/decal/remains/xeno,
+/obj/alien/weeds/resting,
+/obj/alien/egg/gas,
+/turf/open/floor/urban/tile/tilewhite,
+/area/antag_ship/clf_base)
 "ZX" = (
 /obj/machinery/vending/dinnerware,
 /turf/open/floor/iron/kitchen,
@@ -3288,7 +6177,7 @@ nc
 nc
 Mg
 Mg
-Tt
+Mg
 Ft
 Ft
 Ft
@@ -3325,7 +6214,7 @@ bR
 nc
 Mg
 Mg
-Tt
+Mg
 Ft
 wW
 tO
@@ -3333,8 +6222,8 @@ Rn
 qW
 Ft
 YL
-Vi
-Vi
+Fc
+Fc
 ph
 Yl
 "}
@@ -3362,7 +6251,7 @@ lv
 nc
 Mg
 Mg
-Tt
+Mg
 Ft
 Cf
 Ll
@@ -3399,7 +6288,7 @@ vo
 nc
 Mg
 Mg
-Tt
+Mg
 Ft
 OS
 rz
@@ -3436,7 +6325,7 @@ Uh
 nc
 Mg
 Mg
-Tt
+Mg
 Kb
 sR
 zx
@@ -3473,7 +6362,7 @@ tN
 nc
 Mg
 Mg
-Tt
+Mg
 Ft
 Ig
 QA
@@ -3510,7 +6399,7 @@ VO
 nc
 Mg
 Mg
-Tt
+Mg
 Ft
 Wb
 CF
@@ -3547,7 +6436,7 @@ nW
 nc
 Mg
 Mg
-Tt
+Mg
 Ft
 Ft
 MW
@@ -3584,7 +6473,7 @@ EK
 nc
 Mg
 Mg
-Tt
+Mg
 Kk
 Gh
 Wt
@@ -3621,7 +6510,7 @@ yO
 nc
 Mg
 Mg
-Tt
+Mg
 Kk
 Gh
 hl
@@ -3658,7 +6547,7 @@ Dt
 nc
 Mg
 Mg
-Tt
+Mg
 Kk
 uR
 Wt
@@ -3695,7 +6584,7 @@ zJ
 nc
 Mg
 Mg
-Tt
+Mg
 Kk
 Vq
 Wt
@@ -3732,7 +6621,7 @@ UU
 nc
 Mg
 Mg
-Tt
+Mg
 Hh
 XB
 Wt
@@ -3769,7 +6658,7 @@ Oy
 nc
 Mg
 Mg
-Tt
+Mg
 Kk
 eZ
 Wt
@@ -3806,7 +6695,7 @@ HD
 wi
 Mg
 Mg
-Tt
+Mg
 Kk
 vr
 Wt
@@ -3843,7 +6732,7 @@ Rv
 Rv
 Uo
 TU
-qx
+TU
 Wt
 Wt
 uJ
@@ -4264,7 +7153,7 @@ Ub
 Hh
 "}
 (28,1,1) = {"
-Mg
+Ft
 Mg
 Mg
 Mg
@@ -4743,4 +7632,1485 @@ Is
 Is
 Is
 Is
+"}
+
+(1,1,2) = {"
+fS
+fS
+fS
+fS
+fS
+fS
+fS
+fS
+UB
+Lp
+RF
+RF
+RF
+RF
+RF
+eJ
+RF
+RF
+RF
+RF
+VT
+RF
+RF
+DA
+RF
+RF
+jU
+eC
+bl
+Za
+Vi
+xU
+sQ
+Xo
+Oe
+"}
+(2,1,2) = {"
+fS
+ov
+qD
+kc
+kc
+zM
+jQ
+fS
+bP
+RF
+RF
+RF
+RF
+RF
+EL
+RF
+uU
+RF
+RF
+DA
+RF
+RF
+VT
+RF
+RF
+RF
+gb
+oX
+yU
+Za
+FU
+VQ
+ec
+Pw
+Oe
+"}
+(3,1,2) = {"
+fS
+Ms
+qD
+xl
+xl
+AG
+om
+fS
+lq
+bl
+UQ
+bl
+Vi
+bl
+Za
+TX
+Vi
+bl
+Vi
+bl
+Vi
+bl
+ev
+nH
+RF
+RF
+up
+Er
+bl
+jb
+Vi
+Yz
+II
+QZ
+PL
+"}
+(4,1,2) = {"
+fS
+kS
+qD
+AG
+bO
+bO
+eG
+fS
+uc
+bl
+WO
+bl
+mM
+ci
+Av
+EW
+US
+bl
+EC
+bl
+ON
+bl
+Vi
+nH
+RF
+RF
+oX
+oX
+bl
+Za
+Vi
+Zp
+LX
+LX
+xo
+"}
+(5,1,2) = {"
+fS
+jh
+qD
+AG
+bO
+oo
+uG
+fS
+ql
+bl
+Vi
+bl
+Vi
+nw
+xK
+TX
+Vi
+bl
+Vi
+bl
+Vi
+bl
+Vi
+nH
+DA
+VT
+Dp
+oX
+oZ
+Za
+ke
+Yz
+RX
+st
+rV
+"}
+(6,1,2) = {"
+fS
+RG
+AG
+AG
+bO
+ze
+QL
+fS
+Pz
+bl
+Km
+Hb
+Za
+bl
+Vi
+bl
+Za
+bl
+Vi
+bl
+Vi
+bl
+Vi
+nH
+VT
+VT
+oX
+oX
+bl
+Vi
+vn
+jI
+pE
+LX
+xo
+"}
+(7,1,2) = {"
+fS
+AG
+qD
+Mj
+aI
+Ua
+aI
+fS
+jt
+zo
+Za
+zo
+KG
+zo
+Za
+bl
+Vi
+bl
+Vi
+bl
+tU
+bl
+Vi
+nH
+DA
+VT
+Er
+Yb
+bl
+Vi
+Vi
+Up
+iG
+HO
+Tt
+"}
+(8,1,2) = {"
+fS
+La
+fS
+fS
+fS
+fS
+fS
+fS
+dW
+Za
+Za
+Za
+Za
+Vi
+Vi
+Vi
+Vi
+Za
+Za
+Za
+Za
+bl
+Vi
+nH
+bu
+DA
+oX
+Ef
+bl
+Vi
+Ng
+iS
+Hy
+wO
+nH
+"}
+(9,1,2) = {"
+dQ
+Md
+RF
+uU
+VT
+Rr
+oq
+cA
+lr
+Za
+Za
+XC
+Za
+Vi
+Xs
+Za
+Vi
+Za
+Za
+HJ
+Za
+Vi
+Vi
+Vi
+VT
+VT
+eC
+Lo
+bl
+Vi
+wO
+cF
+QZ
+Vi
+nH
+"}
+(10,1,2) = {"
+dQ
+UD
+RF
+RF
+dC
+wH
+wJ
+mq
+tl
+Za
+Za
+Za
+Za
+Vi
+CT
+fO
+Ao
+Za
+Za
+Za
+Za
+Vi
+zi
+Vi
+RF
+RF
+Kr
+oX
+bl
+Vi
+Vi
+jz
+wC
+Vi
+ym
+"}
+(11,1,2) = {"
+VL
+Nj
+VL
+VL
+VL
+VL
+VL
+VL
+VL
+hs
+Za
+Za
+qa
+Vi
+MQ
+Xs
+Vi
+Xs
+Xs
+Za
+Za
+Vi
+Vi
+Vi
+LK
+LK
+XO
+Vi
+Vi
+Vi
+LX
+UE
+xt
+Vi
+Tt
+"}
+(12,1,2) = {"
+VL
+rj
+jg
+jg
+CM
+Qm
+Qm
+JX
+KS
+XC
+Za
+Za
+Za
+Vi
+Vi
+Za
+Vi
+Xs
+Xs
+Za
+Za
+Vi
+AA
+AA
+OH
+OH
+AA
+Vi
+Vi
+Vi
+BU
+NB
+QZ
+Vi
+Tt
+"}
+(13,1,2) = {"
+VL
+rj
+jg
+jg
+CM
+kj
+Qm
+Qm
+KS
+LN
+Vi
+Vi
+Vi
+Vi
+Zc
+qa
+Vi
+Za
+Za
+qa
+Za
+Vi
+Vi
+Ap
+LK
+LK
+HR
+Vi
+vn
+UQ
+wO
+RH
+Xa
+ps
+nH
+"}
+(14,1,2) = {"
+VL
+pk
+Fw
+Fk
+CM
+Qm
+Qm
+Qm
+KS
+zi
+Vi
+Vi
+Vi
+Vi
+Vi
+Za
+Vi
+Vi
+Vi
+Vi
+Vi
+Gj
+AA
+AA
+OH
+OH
+AA
+AA
+Vi
+Vi
+wO
+jz
+wO
+zi
+nH
+"}
+(15,1,2) = {"
+VL
+sP
+Fk
+yM
+jg
+jg
+jg
+wt
+VL
+Nv
+Vi
+Vi
+Km
+Vi
+Vi
+Vi
+Vi
+Vi
+Vi
+Vi
+Vi
+Vi
+Vi
+Vi
+LK
+LK
+Vi
+Za
+Za
+Za
+Kw
+pJ
+xu
+HF
+nH
+"}
+(16,1,2) = {"
+VL
+mE
+Jx
+Fk
+bf
+jg
+vQ
+rr
+VL
+pc
+Vi
+zi
+Vi
+Za
+Za
+Za
+HX
+Za
+Za
+Za
+Vi
+Vi
+Vi
+Vi
+LK
+LK
+HR
+Za
+Za
+Za
+iK
+aP
+xw
+Za
+nH
+"}
+(17,1,2) = {"
+VL
+sF
+sH
+dD
+eV
+dM
+sh
+RV
+VL
+Vi
+tb
+qp
+IX
+Za
+Za
+Za
+Za
+Za
+Za
+Za
+Vi
+Vi
+Vi
+Vi
+LK
+Vn
+Vi
+Za
+Za
+Za
+Hv
+VQ
+Wh
+Za
+Rm
+"}
+(18,1,2) = {"
+VL
+nZ
+Fk
+dD
+Pr
+Vd
+Vd
+tQ
+fI
+Vi
+Vi
+Vi
+Vi
+Za
+Za
+Za
+Za
+Za
+qn
+Za
+Vi
+Vi
+DO
+Vi
+LK
+LK
+XO
+Za
+RK
+Za
+ca
+Xw
+oz
+Vi
+nH
+"}
+(19,1,2) = {"
+VL
+vG
+RN
+Pj
+pz
+rw
+av
+Vd
+KS
+LN
+Vi
+Vi
+Vi
+zo
+vB
+zo
+xq
+zo
+wE
+pW
+eK
+IM
+IM
+IM
+RF
+kg
+cW
+QF
+Yd
+Za
+Za
+ou
+Za
+cZ
+Tt
+"}
+(20,1,2) = {"
+VL
+hA
+Fk
+dD
+pz
+UH
+UH
+tQ
+KS
+Vi
+Vi
+Vi
+xK
+zo
+Za
+zo
+Za
+zo
+iJ
+bv
+He
+VT
+VT
+VT
+VT
+kg
+Ef
+QF
+Yd
+vM
+Za
+Xw
+Za
+jH
+kL
+"}
+(21,1,2) = {"
+VL
+il
+TT
+Fk
+dD
+Fk
+Fk
+jg
+VL
+fP
+Vi
+Vi
+Vi
+zo
+Za
+zo
+Za
+zo
+GD
+iR
+VT
+VT
+EL
+VT
+VT
+kg
+oX
+wn
+ai
+tR
+vn
+Xw
+Za
+Za
+Tt
+"}
+(22,1,2) = {"
+VL
+oA
+Fk
+Fk
+RO
+zQ
+zQ
+dE
+dE
+dE
+Hf
+Hf
+Hf
+Hf
+Hf
+Hf
+Hf
+Hf
+Hf
+hL
+fy
+jn
+sm
+VT
+lb
+bH
+Yb
+DD
+ai
+tR
+Lg
+Xw
+OF
+Gj
+nH
+"}
+(23,1,2) = {"
+VL
+QW
+UT
+Fk
+Fk
+zQ
+hY
+LP
+uf
+dE
+Pc
+oh
+oG
+Fr
+IP
+kC
+En
+RS
+nf
+Cj
+Fg
+oa
+VT
+vI
+DR
+XM
+oX
+Cy
+bl
+Vi
+Vi
+Xw
+Za
+Za
+Tt
+"}
+(24,1,2) = {"
+VL
+Gn
+Fk
+Fk
+Wf
+zQ
+JY
+bk
+yv
+dE
+XI
+Lc
+Lc
+Lc
+Lc
+Lc
+ye
+RS
+fs
+rd
+KA
+Ql
+wL
+DA
+VT
+PX
+Dp
+Er
+bl
+Vi
+tb
+RA
+Xs
+Xs
+nB
+"}
+(25,1,2) = {"
+fv
+GH
+Fk
+Fk
+nC
+zQ
+uq
+zX
+FG
+dE
+hd
+Lc
+hH
+VI
+AB
+En
+En
+RS
+fs
+rd
+tw
+kr
+SO
+VT
+gC
+kg
+oX
+oX
+bl
+Vi
+Vi
+RA
+xf
+Xs
+VF
+"}
+(26,1,2) = {"
+VL
+hu
+Hn
+Fk
+Fk
+mh
+ZV
+qM
+xR
+dE
+hd
+Lc
+RB
+uM
+uM
+Lc
+zs
+RS
+fs
+rd
+RF
+VT
+RT
+eA
+dT
+kg
+up
+Yb
+bl
+Vi
+Tm
+RA
+Xs
+PS
+nB
+"}
+(27,1,2) = {"
+VL
+mH
+BZ
+bf
+jg
+zA
+zH
+bm
+Sj
+dE
+Ps
+LL
+WU
+QE
+vz
+HS
+yX
+RS
+fs
+rd
+RF
+vI
+VT
+VT
+He
+OM
+oX
+eC
+bl
+Vi
+Th
+RA
+Xs
+Xs
+nB
+"}
+(28,1,2) = {"
+VL
+rj
+Rq
+jg
+jg
+dE
+dE
+wv
+dE
+dE
+Ko
+yo
+hd
+po
+Uv
+HY
+vz
+RS
+fs
+rd
+hQ
+RF
+zk
+RF
+VT
+tx
+jU
+Er
+bl
+Gj
+RY
+VC
+jO
+jO
+nB
+"}
+(29,1,2) = {"
+VL
+DX
+jg
+jg
+jg
+VL
+wR
+Mm
+gx
+Us
+YA
+QV
+hd
+Dl
+Uv
+vz
+Ec
+Lc
+ic
+Ie
+RF
+RF
+zk
+VT
+VT
+TQ
+IM
+IM
+Za
+Za
+Za
+RA
+xC
+xC
+Jp
+"}
+(30,1,2) = {"
+VL
+wG
+rj
+rj
+rj
+YP
+Wi
+ww
+rH
+Um
+bK
+Vb
+Kp
+MF
+Uv
+FA
+bi
+lw
+dm
+UA
+RF
+tq
+Ls
+VT
+pU
+RF
+RF
+RF
+Za
+Xs
+Xs
+RA
+zD
+Za
+nH
+"}
+(31,1,2) = {"
+VL
+jg
+cU
+dp
+Kx
+VL
+kp
+WC
+YI
+xT
+Ic
+vz
+Uv
+zs
+dt
+Lc
+RB
+Eg
+gl
+xJ
+RF
+RF
+RF
+VT
+VY
+He
+xO
+az
+Za
+Xs
+TW
+Fp
+Za
+Za
+nH
+"}
+(32,1,2) = {"
+VL
+VL
+VL
+VL
+VL
+VL
+li
+Lc
+hd
+hd
+Uv
+vz
+Uv
+ig
+hd
+BY
+uM
+lw
+js
+Fj
+yz
+RF
+zk
+VT
+vI
+kg
+bx
+mF
+Yd
+pw
+jO
+RA
+Za
+Za
+nH
+"}
+(33,1,2) = {"
+WH
+yB
+Vt
+xP
+DZ
+Sk
+WJ
+Lc
+gK
+Lc
+vz
+HS
+cr
+Ic
+Uv
+Lc
+LL
+uM
+Sk
+Kc
+RF
+RF
+zk
+VT
+VT
+PX
+LH
+Ef
+My
+Xs
+Xs
+RA
+Za
+Ok
+nH
+"}
+(34,1,2) = {"
+Sk
+DU
+jj
+Vt
+Vt
+xH
+wK
+SQ
+Qs
+yn
+zs
+rB
+Vg
+qs
+aO
+KJ
+gK
+RS
+fs
+rd
+RF
+RF
+RF
+VT
+VT
+uL
+Dp
+oX
+Xx
+Kt
+bW
+Ol
+Za
+rk
+nH
+"}
+(35,1,2) = {"
+Sk
+TO
+Vt
+Ws
+cY
+Sk
+td
+LL
+hd
+hd
+hd
+Lc
+hd
+EO
+aO
+Sn
+JU
+RS
+fs
+rd
+VK
+VT
+Dy
+uS
+aR
+PX
+pX
+DK
+Yd
+qa
+xC
+uT
+Za
+Za
+xr
+"}
+(36,1,2) = {"
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+ge
+Ow
+QV
+Lc
+lE
+vz
+hd
+qs
+aO
+kv
+bJ
+RS
+fs
+rd
+aJ
+VT
+sD
+pU
+RF
+OM
+VZ
+IH
+ix
+yC
+Bd
+FJ
+rG
+Za
+Qv
+"}
+(37,1,2) = {"
+WH
+HE
+LW
+VG
+rK
+Sk
+Cp
+Xh
+bo
+Du
+vz
+vz
+ye
+iQ
+qs
+vz
+vz
+RS
+fs
+rd
+VT
+vI
+VT
+bb
+SR
+kg
+ZN
+Pb
+rC
+uo
+vn
+Bt
+uO
+Vi
+nH
+"}
+(38,1,2) = {"
+Sk
+aY
+kI
+eN
+JF
+xH
+Sc
+je
+hd
+hd
+hd
+xh
+Lc
+Lc
+Lc
+Xh
+Lc
+RS
+fs
+rd
+VT
+KA
+VT
+pU
+RF
+kg
+Yb
+oX
+se
+AD
+Zx
+Xw
+Tu
+UQ
+CX
+"}
+(39,1,2) = {"
+Sk
+rv
+ZW
+AX
+BX
+Sk
+JN
+FC
+KY
+Lc
+Lc
+EN
+dS
+Sp
+Je
+wT
+FS
+RS
+fs
+rd
+VT
+VT
+VT
+VT
+RF
+kg
+Dp
+oX
+bl
+tb
+Wx
+Ct
+ke
+pK
+nH
+"}
+(40,1,2) = {"
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+Sk
+vl
+RF
+RF
+RF
+RF
+RF
+kg
+eC
+PO
+bl
+UQ
+Vi
+Ct
+Vi
+Vi
+nH
 "}
