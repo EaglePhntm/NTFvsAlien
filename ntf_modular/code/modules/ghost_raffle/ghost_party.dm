@@ -166,7 +166,8 @@ GLOBAL_LIST_EMPTY(party_bodies)
 	choice_timer = null
 	choosing = FALSE
 	var/list/raffles = list()
-	var/list/players = list() // ckey -> ghost
+	 // ckey -> ghost
+	var/list/players = list()
 	for(var/mob/living/body AS in bodies)
 		var/datum/ghost_raffle/body/member/raffle = bodies[body]
 		raffles += raffle
@@ -178,7 +179,7 @@ GLOBAL_LIST_EMPTY(party_bodies)
 		raffle.entrants.Cut()
 	for(var/player in winners)
 		var/datum/ghost_raffle/body/member/raffle = winners[player]
-		if(!QDELETED(players[player]) && raffle.is_open()) // Somebody may have left while the others were joining.
+		if(players[player] && raffle.is_open()) // Somebody may have left while the others were joining.
 			give_body(players[player], raffle.body)
 	for(var/player in players - winners)
 		to_chat(players[player], span_warning("You didn't win any raffle of [name].[length(bodies) ? " Some places are still open." : ""]"))
