@@ -219,14 +219,14 @@ SUBSYSTEM_DEF(arrivals)
 	if(!is_flying())
 		return
 	// The site may have been built on. Trying to land there anyway would delete the shuttle and everyone in it.
-	if(shuttle.mode != SHUTTLE_IDLE || !can_land_charter(shuttle, site) || !land_loaded_shuttle(shuttle, site))
+	if(shuttle.mode != SHUTTLE_IDLE || !can_land_charter(shuttle, site, TRUE) || !land_loaded_shuttle(shuttle, site))
 		addtimer(CALLBACK(src, PROC_REF(land_by_autopilot)), AUTOPILOT_RETRY)
 
 /// Where the autopilot brings this group down.
 /datum/arrival_group/proc/find_landing_site()
 	return find_open_landing_site(shuttle)
 
-/// Open ground on the colony's level that the shuttle fits on, away from bases and landing zones. Null if there's none.
+/// Open ground on the colony's level that the shuttle fits on, away from bases and landing zones. If there's none, it can be in the water. Null if there's no room at all.
 /proc/find_open_landing_site(obj/docking_port/mobile/shuttle)
 	var/list/ground = SScolony_jobs.ground_turfs
 	if(!length(ground)) // Only modes with colony jobs have this list.
@@ -242,12 +242,13 @@ SUBSYSTEM_DEF(arrivals)
 			return site
 		CHECK_TICK
 	// Few maps have much room for a shuttle, so go through all of it.
-	var/start = rand(1, length(ground))
-	for(var/i in 1 to length(ground))
-		var/turf/site = ground[(start + i) % length(ground) + 1]
-		if(can_land_charter(shuttle, site))
-			return site
-		CHECK_TICK
+	for(var/allow_water in list(FALSE, TRUE))
+		var/start = rand(1, length(ground))
+		for(var/i in 1 to length(ground))
+			var/turf/site = ground[(start + i) % length(ground) + 1]
+			if(can_land_charter(shuttle, site, allow_water))
+				return site
+			CHECK_TICK
 	return null
 
 ADMIN_VERB(send_arrivals, R_FUN, "Send Arrivals", "Lets ghosts join a group of new people who fly in on a shuttle.", ADMIN_CATEGORY_FUN)

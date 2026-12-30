@@ -19,7 +19,7 @@
 	dock.height = height
 	dock.dwidth = dwidth
 	dock.dheight = dheight
-	if(SSshuttle.moveShuttleToDock(id, dock, TRUE))
+	if(SSshuttle.moveShuttleToDock(id, dock, TRUE) || destination != dock) // It doesn't say so if the shuttle can't go there.
 		qdel(dock, TRUE)
 		return FALSE
 	return TRUE

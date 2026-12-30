@@ -1,6 +1,6 @@
 /*
  * Every faction with a base in the outerlands has a small shuttle like the Tadpole, so nobody depends on a way over land.
- * The NTC ship and the SOM base have theirs on the map. For the other bases a pad is found when the round starts, and nothing on the map has to make room for it:
+ * Bases that have a pad on the map use that. For the ones without, a pad is found when the round starts, and nothing on the map has to make room for it:
  * in the base's own yard or hangar if it has one, or else on the clear ground that takes the fewest steps to reach from inside.
  * A base in the sky gets a landing deck by one of its airlocks, and one that's sealed in rock gets a bay dug into the rock by its yard.
  * To give another base one, make a subtype of /datum/base_shuttle.
@@ -27,6 +27,8 @@ GLOBAL_LIST_EMPTY(outerlands_bases)
 	/// How many levels the base has. The marker is on the lowest.
 	var/levels = 1
 	var/datum/map_template/shuttle/minidropship/design
+	/// The id that shuttles of this design have.
+	var/shuttle_id
 	/// The area of the base where shuttles belong, if it has one.
 	var/yard
 	/// The kind of floor in the yard that suits it best.
@@ -48,6 +50,7 @@ GLOBAL_LIST_EMPTY(outerlands_bases)
 	base = /obj/effect/spawner/modularmap/outerlands/coe_base
 	levels = 2
 	design = /datum/map_template/shuttle/minidropship/cult
+	shuttle_id = SHUTTLE_CULTTADPOLE
 	yard = /area/antag_ship/cult_base/facade/parklot
 	yard_floor = /turf/open/urban/street/asphalt
 	needs_bay = TRUE
@@ -57,6 +60,7 @@ GLOBAL_LIST_EMPTY(outerlands_bases)
 	owner_name = "the Colonial Militia"
 	base = /obj/effect/spawner/modularmap/outerlands/icc_base
 	design = /datum/map_template/shuttle/minidropship/colmil
+	shuttle_id = SHUTTLE_CMTADPOLE
 	yard = /area/antag_ship/icc/hangar/west
 	flies_early = TRUE
 
@@ -64,7 +68,8 @@ GLOBAL_LIST_EMPTY(outerlands_bases)
 	faction = FACTION_VSD
 	owner_name = "Kurogane Neuro-Kinetics"
 	base = /obj/effect/spawner/modularmap/outerlands/vsd_ship
-	design = /datum/map_template/shuttle/minidropship/based/kurogane
+	design = /datum/map_template/shuttle/minidropship/kn
+	shuttle_id = SHUTTLE_KNTADPOLE
 	needs_deck = TRUE
 
 /datum/base_shuttle/clf
@@ -72,44 +77,11 @@ GLOBAL_LIST_EMPTY(outerlands_bases)
 	owner_name = "nobody in particular"
 	base = /obj/effect/spawner/modularmap/outerlands/clf_cell
 	levels = 2
-	design = /datum/map_template/shuttle/minidropship/based/clf
+	design = /datum/map_template/shuttle/minidropship/clf
+	shuttle_id = SHUTTLE_CLFTADPOLE
 	yard = /area/antag_ship/clf_base/hallways/outside
 	yard_floor = /turf/open/urban/street/asphalt
 	flies_early = TRUE
-
-// ---- Designs for factions without one of their own ----
-
-/datum/map_template/shuttle/minidropship/based
-	pickable = FALSE
-	/// Its own id, and the faction its computer belongs to.
-	var/own_id
-	var/own_faction
-
-/datum/map_template/shuttle/minidropship/based/kurogane
-	suffix = "_standard"
-	display_name = "KN Tadpole"
-	own_id = SHUTTLE_KNTADPOLE
-	own_faction = FACTION_VSD
-
-/datum/map_template/shuttle/minidropship/based/clf
-	suffix = "_clf"
-	display_name = "Unmarked hover-van"
-	own_id = SHUTTLE_CLFTADPOLE
-	own_faction = FACTION_CLF
-
-/datum/map_template/shuttle/minidropship/based/post_load(obj/docking_port/mobile/marine_dropship/minidropship/shuttle)
-	. = ..()
-	shuttle.name = display_name
-	shuttle.id = own_id
-	for(var/turf/spot AS in shuttle.return_turfs())
-		for(var/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/console in spot)
-			console.name = "[display_name] navigation computer"
-			console.shuttleId = own_id
-			console.origin_port_id = own_id
-			console.req_access = null
-			console.req_one_access = null
-			console.networks = null
-			console.faction = own_faction
 
 // ---- Parking them ----
 
@@ -121,8 +93,20 @@ GLOBAL_LIST_EMPTY(outerlands_bases)
 /proc/place_base_shuttles()
 	for(var/shuttle_type in subtypesof(/datum/base_shuttle))
 		var/datum/base_shuttle/shuttle = new shuttle_type
+		if(shuttle.is_on_map())
+			continue
 		if((shuttle.faction in SSticker.mode.factions) && GLOB.outerlands_bases[shuttle.base])
 			shuttle.place()
+
+/// Whether the map gave the base its shuttle already. A second one would get mixed up with it.
+/datum/base_shuttle/proc/is_on_map()
+	for(var/obj/docking_port/mobile/shuttle AS in SSshuttle.mobile)
+		if(shuttle.id != shuttle_id)
+			continue
+		if(flies_early)
+			shuttle.shuttle_flags |= GAMEMODE_IMMUNE
+		return TRUE
+	return FALSE
 
 /// Loads the shuttle and parks it. Returns its dock, or null if there's no room for one.
 /datum/base_shuttle/proc/place()
