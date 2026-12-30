@@ -1,5 +1,7 @@
 /obj/effect/temp_visual/behemoth
+
 	name = "Behemoth"
+	icon = 'ntf_modular/icons/effects/effects.dmi'
 	duration = 10 SECONDS
 
 /obj/effect/temp_visual/behemoth/stomp
@@ -1183,7 +1185,7 @@
 
 /obj/structure/xeno/earth_pillar
 	name = "earth pillar"
-	icon = 'icons/effects/effects.dmi'
+	icon = 'ntf_modular/icons/effects/effects.dmi'
 	icon_state = "earth_pillar_0"
 	base_icon_state = "earth_pillar_0"
 	layer = MOB_BELOW_PIGGYBACK_LAYER
@@ -1340,6 +1342,7 @@
 // See the Earth Riser ability for specifics.
 /datum/ammo/xeno/earth_pillar
 	name = "earth pillar"
+	icon = 'ntf_modular/icons/obj/items/projectiles.dmi'
 	icon_state = "earth_pillar"
 	ping = null
 	damage = 40
