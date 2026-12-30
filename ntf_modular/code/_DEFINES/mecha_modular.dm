@@ -424,7 +424,9 @@
 #define MECH_RESIN_MAX_METAL 200
 #define MECH_RESIN_MAX_PLASTEEL 100
 #define MECH_RESIN_RANGE 7
-#define MECH_RESIN_PLATING_METAL 4
+#define MECH_RESIN_PLATING_METAL 2
+/// Time for an upgrade sprayed onto a standing barricade to set.
+#define MECH_RESIN_UPGRADE_TIME (1.5 SECONDS)
 /// Plasma gun modes.
 #define MECH_PLASMA_RAPID "rapid"
 #define MECH_PLASMA_BLAST "blast"

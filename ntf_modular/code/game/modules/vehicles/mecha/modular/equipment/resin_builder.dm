@@ -6,9 +6,10 @@
  * fed in by hand: click the exosuit with them. Quick, but everything it makes costs more sheets than
  * building it by hand, and armour plating more still.
  *
- * Click its hardpoint button to pick what to build, the plating, or to empty the tank. A wall comes
- * in two coats: the first sets into a girder, the second plates it. Shooting an existing girder
- * plates that. A glob that's shot before it has set is lost, and so is its metal.
+ * Click its hardpoint button to pick what to build, the upgrade, or to empty the tank. With an upgrade
+ * picked, solid barricades are built with it, and shooting a standing one fits it. A wall comes in two
+ * coats: the first sets into a girder, the second plates it. Shooting an existing girder
+ * plates that. Any hit on a glob before it has set breaks it up into the sheets it was made of.
  */
 
 /// A thing the projector can make.
@@ -26,20 +27,53 @@
 	var/recharge = 2 SECONDS
 	/// TRUE for walls, which come in two coats and fill the tile.
 	var/is_wall = FALSE
+	/// Its picture in the menu: the thing itself if null. Drawn at three quarters size, and moved up
+	/// menu_y pixels to sit in the middle of its button.
+	var/menu_icon
+	var/menu_icon_state
+	var/menu_y = 0
+
+/datum/mech_resin_design/proc/get_menu_image()
+	var/obj/thing = build_type
+	var/image/picture = image(menu_icon || initial(thing.icon), icon_state = menu_icon_state || initial(thing.icon_state), dir = SOUTH)
+	picture.transform = matrix() * 0.75
+	picture.pixel_y = menu_y
+	return picture
+
+/// The menu picture for a CADE_TYPE_* upgrade, or for having none.
+/proc/get_resin_upgrade_image(plating)
+	var/image/picture
+	switch(plating)
+		if(CADE_TYPE_BOMB)
+			picture = image('icons/obj/structures/barricades/upgrades.dmi', icon_state = "explosive_obj")
+			picture.pixel_x = -1
+			picture.pixel_y = 4
+		if(CADE_TYPE_MELEE)
+			picture = image('icons/obj/structures/barricades/upgrades.dmi', icon_state = "brute_obj")
+			picture.pixel_y = 3
+		if(CADE_TYPE_ACID)
+			picture = image('icons/obj/structures/barricades/upgrades.dmi', icon_state = "burn_obj")
+			picture.pixel_y = 2
+		else
+			picture = image('icons/obj/structures/barricades/misc.dmi', icon_state = "plus")
+	return picture
 
 /datum/mech_resin_design/metal_barricade
 	name = "metal barricade"
+	menu_y = 4
 	metal = 6
 
 /datum/mech_resin_design/folding_barricade
 	name = "folding barricade"
+	menu_y = 5
 	hud_name = "FOLD"
 	build_type = /obj/structure/barricade/folding/metal
-	metal = 9
-	set_time = 2 SECONDS
+	metal = 8
+	set_time = 4 SECONDS
 
 /datum/mech_resin_design/plasteel_barricade
 	name = "plasteel barricade"
+	menu_y = 3
 	hud_name = "P-CADE"
 	build_type = /obj/structure/barricade/solid/plasteel
 	plasteel = 5
@@ -48,14 +82,17 @@
 
 /datum/mech_resin_design/plasteel_folding_barricade
 	name = "folding plasteel barricade"
+	menu_y = 1
 	hud_name = "P-FOLD"
 	build_type = /obj/structure/barricade/folding
-	plasteel = 8
-	set_time = 2.5 SECONDS
+	plasteel = 7
+	set_time = 5 SECONDS
 	recharge = 3 SECONDS
 
 /datum/mech_resin_design/wall
 	name = "wall"
+	menu_icon = 'icons/turf/walls/regular_wall.dmi'
+	menu_icon_state = "metal-0"
 	hud_name = "WALL"
 	build_type = GIRDER_REINF_METAL
 	metal = 8
@@ -63,17 +100,7 @@
 	recharge = 6 SECONDS
 	is_wall = TRUE
 
-/datum/mech_resin_design/reinforced_wall
-	name = "reinforced wall"
-	hud_name = "R-WALL"
-	build_type = GIRDER_REINF_PLASTEEL
-	metal = 4
-	plasteel = 24
-	set_time = 8 SECONDS
-	recharge = 12 SECONDS
-	is_wall = TRUE
-
-/// "6 metal", "4 metal, 24 plasteel".
+/// "6 metal", "4 metal and 5 plasteel".
 /proc/get_resin_cost_text(metal, plasteel)
 	var/list/costs = list()
 	if(metal)
@@ -127,6 +154,8 @@
 	. = ..()
 	. += span_notice("The tank holds [metal] of [MECH_RESIN_MAX_METAL] metal and [plasteel] of [MECH_RESIN_MAX_PLASTEEL] plasteel sheets. Use sheets on it to melt them down.")
 	. += span_notice("It's set to build a [design.name] ([get_resin_cost_text(get_metal_cost(), design.plasteel)])[get_plating() ? " with [plating]" : ""].")
+	if(plating)
+		. += span_notice("Fired at a standing barricade, it fits [plating] for [MECH_RESIN_PLATING_METAL] metal.")
 
 /// The plating this design gets, or null if it can't be plated.
 /obj/item/mecha_parts/mecha_equipment/resin_builder/proc/get_plating()
@@ -169,14 +198,15 @@
 /obj/item/mecha_parts/mecha_equipment/resin_builder/proc/empty_tank(turf/where)
 	if(!where || (!metal && !plasteel))
 		return FALSE
-	drop_sheets(/obj/item/stack/sheet/metal, metal, where)
-	drop_sheets(/obj/item/stack/sheet/plasteel, plasteel, where)
+	drop_resin_sheets(/obj/item/stack/sheet/metal, metal, where)
+	drop_resin_sheets(/obj/item/stack/sheet/plasteel, plasteel, where)
 	metal = 0
 	plasteel = 0
 	update_mech_hud()
 	return TRUE
 
-/obj/item/mecha_parts/mecha_equipment/resin_builder/proc/drop_sheets(sheet_type, amount, turf/where)
+/// Puts `amount` sheets down at `where`, in as many stacks as it takes.
+/proc/drop_resin_sheets(sheet_type, amount, turf/where)
 	while(amount > 0)
 		var/obj/item/stack/sheet/sheets = new sheet_type(where)
 		sheets.amount = min(amount, sheets.max_amount)
@@ -217,6 +247,16 @@
 		return "There's something along that side already."
 	return null
 
+/// Why it can't fit its plating to `barricade`, or null if it can. Same rules as doing it by hand.
+/obj/item/mecha_parts/mecha_equipment/resin_builder/proc/get_upgrade_problem(obj/structure/barricade/solid/barricade)
+	if(barricade.barricade_upgrade_type)
+		return "[barricade] is already upgraded with [barricade.barricade_upgrade_type]."
+	if(barricade.obj_integrity < barricade.max_integrity)
+		return "[barricade] has to be repaired before it can be upgraded."
+	if(locate(/obj/structure/resin_glob) in barricade.loc)
+		return "There's a glob setting there already."
+	return null
+
 /// TRUE if a glob can fly from the exosuit to `target`.
 /obj/item/mecha_parts/mecha_equipment/resin_builder/proc/has_clear_shot(turf/target)
 	var/turf/here = get_turf(chassis)
@@ -237,6 +277,11 @@
 	if(!target_turf || get_dist(chassis, target_turf) > MECH_RESIN_RANGE)
 		to_chat(source, "[icon2html(src, source)][span_warning("Too far: the resin reaches [MECH_RESIN_RANGE] tiles.")]")
 		return FALSE
+	// With an upgrade picked, shooting a barricade upgrades it, whatever it's set to build.
+	if(plating && istype(target, /obj/structure/barricade/solid))
+		if(!fire_upgrade(source, target))
+			return FALSE
+		return ..()
 	// Faces away from the exosuit.
 	var/build_dir = get_cardinal_dir(chassis, target_turf) || chassis.dir
 	var/problem = get_build_problem(target_turf, build_dir)
@@ -259,10 +304,31 @@
 	playsound(chassis, 'sound/effects/spray3.ogg', 60, TRUE)
 	chassis.visible_message(span_notice("[chassis] spits a glob of liquid metal."))
 	var/obj/effect/resin_shot/shot = new(get_turf(chassis))
-	shot.fly_to(target_turf, new /obj/structure/resin_glob(null, design, get_plating(), build_dir, coats, source))
+	shot.fly_to(target_turf, new /obj/structure/resin_glob(null, design, get_plating(), build_dir, coats, source, null, metal_cost, design.plasteel))
 	log_message("Fired a [design.name] at [AREACOORD(target_turf)].", LOG_MECHA)
 	update_mech_hud()
 	return ..()
+
+/// Spits plating at a standing barricade. Returns TRUE if it did.
+/obj/item/mecha_parts/mecha_equipment/resin_builder/proc/fire_upgrade(mob/source, obj/structure/barricade/solid/barricade)
+	var/turf/target_turf = get_turf(barricade)
+	var/problem = get_upgrade_problem(barricade)
+	if(!problem && !has_clear_shot(target_turf))
+		problem = "There's no clear shot at that."
+	if(!problem && metal < MECH_RESIN_PLATING_METAL)
+		problem = "Not enough in the tank: an upgrade takes [MECH_RESIN_PLATING_METAL] metal."
+	if(problem)
+		to_chat(source, "[icon2html(src, source)][span_warning("[problem]")]")
+		return FALSE
+	metal -= MECH_RESIN_PLATING_METAL
+	equip_cooldown = initial(equip_cooldown)
+	playsound(chassis, 'sound/effects/spray3.ogg', 60, TRUE)
+	chassis.visible_message(span_notice("[chassis] spits a glob of liquid metal at [barricade]."))
+	var/obj/effect/resin_shot/shot = new(get_turf(chassis))
+	shot.fly_to(target_turf, new /obj/structure/resin_glob(null, design, plating, barricade.dir, 1, source, barricade, MECH_RESIN_PLATING_METAL))
+	log_message("Fired [plating] at [barricade] at [AREACOORD(target_turf)].", LOG_MECHA)
+	update_mech_hud()
+	return TRUE
 
 /// A glob in the air. Purely for show: whether it can get there is checked before it's fired.
 /obj/effect/resin_shot
@@ -306,7 +372,7 @@
 	density = FALSE
 	anchored = TRUE
 	layer = ABOVE_OBJ_LAYER
-	max_integrity = 60
+	max_integrity = 1
 	resistance_flags = XENO_DAMAGEABLE
 	var/datum/mech_resin_design/design
 	var/plating
@@ -315,8 +381,14 @@
 	var/coats = 1
 	/// Who built it, for their round statistics.
 	var/mob/living/builder
+	/// Weakref to the standing barricade it's plating, if it isn't building something new.
+	var/datum/weakref/upgrading
+	var/set_time
+	/// Sheets in it, dropped if it doesn't get to set.
+	var/metal = 0
+	var/plasteel = 0
 
-/obj/structure/resin_glob/Initialize(mapload, datum/mech_resin_design/new_design, new_plating, new_dir, new_coats, mob/living/new_builder)
+/obj/structure/resin_glob/Initialize(mapload, datum/mech_resin_design/new_design, new_plating, new_dir, new_coats, mob/living/new_builder, obj/structure/barricade/solid/to_upgrade, new_metal = 0, new_plasteel = 0)
 	. = ..()
 	if(!new_design)
 		return INITIALIZE_HINT_QDEL
@@ -324,6 +396,12 @@
 	plating = new_plating
 	build_dir = new_dir
 	coats = new_coats
+	set_time = design.set_time
+	metal = new_metal
+	plasteel = new_plasteel
+	if(to_upgrade)
+		upgrading = WEAKREF(to_upgrade)
+		set_time = MECH_RESIN_UPGRADE_TIME
 	if(new_builder)
 		builder = new_builder
 		RegisterSignal(builder, COMSIG_QDELETING, PROC_REF(forget_builder))
@@ -333,27 +411,71 @@
 	builder = null
 	return ..()
 
+// It doesn't block the way, but shots still hit it, and anything that does breaks it up.
+/obj/structure/resin_glob/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
+	return proj.shot_from != src
+
+/obj/structure/resin_glob/bullet_act(atom/movable/projectile/proj)
+	. = ..()
+	if(!QDELETED(src))
+		take_damage(max_integrity, BRUTE)
+
+// Most structures shrug off fire and weaker blasts. This doesn't.
+/obj/structure/resin_glob/fire_act(burn_level)
+	if(burn_level && !QDELETED(src))
+		deconstruct(FALSE)
+
+/obj/structure/resin_glob/ex_act(severity)
+	if(!QDELETED(src))
+		deconstruct(FALSE)
+
+/obj/structure/resin_glob/deconstruct(disassembled = TRUE, mob/living/blame_mob)
+	drop_contents()
+	return ..()
+
+/obj/structure/resin_glob/proc/drop_contents()
+	if(!isturf(loc))
+		return
+	drop_resin_sheets(/obj/item/stack/sheet/metal, metal, loc)
+	drop_resin_sheets(/obj/item/stack/sheet/plasteel, plasteel, loc)
+	metal = 0
+	plasteel = 0
+
+/// Falls apart by itself, with nowhere to set.
+/obj/structure/resin_glob/proc/crumble()
+	drop_contents()
+	qdel(src)
+
 /obj/structure/resin_glob/proc/forget_builder()
 	SIGNAL_HANDLER
 	builder = null
 
 /obj/structure/resin_glob/examine(mob/user)
 	. = ..()
-	. += span_notice("It's taking the shape of a [design.name]. Break it up before it sets to stop it.")
+	. += span_notice("It's [upgrading ? "plating a barricade with [plating]" : "taking the shape of a [design.name]"]. Any hit will break it up before it sets.")
 
 /// Foams up from a splat, for as long as the coat takes to set.
 /obj/structure/resin_glob/proc/start_setting()
 	playsound(src, 'sound/effects/bubbles2.ogg', 40, TRUE)
 	transform = matrix() * 0.5
 	alpha = 160
-	animate(src, transform = matrix() * 1.1, alpha = 255, time = design.set_time * 0.6, easing = SINE_EASING|EASE_OUT)
-	animate(transform = matrix(), color = "#8f979e", time = design.set_time * 0.4)
-	addtimer(CALLBACK(src, PROC_REF(set_solid)), design.set_time)
+	animate(src, transform = matrix() * 1.1, alpha = 255, time = set_time * 0.6, easing = SINE_EASING|EASE_OUT)
+	animate(transform = matrix(), color = "#8f979e", time = set_time * 0.4)
+	addtimer(CALLBACK(src, PROC_REF(set_solid)), set_time)
 
 /obj/structure/resin_glob/proc/set_solid()
 	var/turf/open/here = loc
 	if(!istype(here))
-		qdel(src)
+		crumble()
+		return
+	if(upgrading)
+		var/obj/structure/barricade/solid/plated = upgrading.resolve()
+		if(plated?.loc == here && plated.apply_plating(plating))
+			glow(plated)
+			qdel(src)
+			return
+		visible_message(span_warning("[src] has nothing to stick to, and crumbles away."))
+		crumble()
 		return
 	if(design.is_wall)
 		set_wall_coat(here)
@@ -361,7 +483,7 @@
 	// Something was put there while it was setting.
 	if(!valid_build_direction(here, build_dir, is_fulltile = FALSE))
 		visible_message(span_warning("[src] has nowhere to set, and crumbles away."))
-		qdel(src)
+		crumble()
 		return
 	var/obj/structure/barricade/barricade = new design.build_type(here, builder)
 	barricade.setDir(build_dir)
@@ -377,12 +499,13 @@
 	for(var/atom/movable/thing in here)
 		if(thing.density && thing != girder)
 			visible_message(span_warning("[src] can't close around [thing], and crumbles away."))
-			qdel(src)
+			crumble()
 			return
 	if(!girder)
 		girder = new(here)
 		harden(girder)
 		coats--
+		metal -= round(metal / 2)
 		if(coats > 0)
 			start_setting()
 			return
@@ -395,12 +518,15 @@
 		qdel(src)
 		girder.build_wall()
 		return
-	qdel(src)
+	crumble()
 
 /// A fresh casting: bright and hot, cooling to its own colour.
 /obj/structure/resin_glob/proc/harden(obj/structure/made)
-	playsound(made, 'sound/items/welder.ogg', 30, TRUE)
 	builder?.record_structures_built()
+	glow(made)
+
+/obj/structure/resin_glob/proc/glow(obj/structure/made)
+	playsound(made, 'sound/items/welder.ogg', 30, TRUE)
 	var/own_colour = made.color
 	made.color = "#ffd9a8"
 	animate(made, color = own_colour || "#ffffff", time = 1 SECONDS, flags = ANIMATION_PARALLEL)
@@ -441,20 +567,34 @@
 
 /obj/item/mecha_parts/mecha_equipment/resin_builder/hud_toggle(mob/user)
 	var/list/choices = list()
+	var/list/icons = list()
 	for(var/design_name in designs)
+		var/datum/mech_resin_design/option = designs[design_name]
 		choices[design_name] = design_name
-	choices["plating: [plating || "none"]"] = "plating"
+		icons[design_name] = option.get_menu_image()
+	var/upgrade_label = "upgrade: [plating || "none"]"
+	choices[upgrade_label] = "plating"
+	icons[upgrade_label] = get_resin_upgrade_image(plating)
 	if(metal || plasteel)
 		choices["empty tank"] = "empty"
-	var/picked = modular_mech_pick(user, chassis, choices)
+		icons["empty tank"] = image('icons/mob/radial.dmi', icon_state = "radial_eject")
+	var/picked = modular_mech_pick(user, chassis, choices, icons, 42)
 	if(!picked || !chassis || !(user in chassis.occupants))
 		return
 	switch(picked)
 		if("plating")
-			picked = modular_mech_pick(user, chassis, list("none" = "none", "blast" = CADE_TYPE_BOMB, "bullet" = CADE_TYPE_MELEE, "acid" = CADE_TYPE_ACID))
+			choices = list("no upgrade" = "none", "blast ([CADE_TYPE_BOMB])" = CADE_TYPE_BOMB, "bullets and claws ([CADE_TYPE_MELEE])" = CADE_TYPE_MELEE, "acid ([CADE_TYPE_ACID])" = CADE_TYPE_ACID)
+			icons = list()
+			for(var/label in choices)
+				icons[label] = get_resin_upgrade_image(choices[label])
+			icons["no upgrade"] = image('icons/mob/radial.dmi', icon_state = "cable_invalid")
+			picked = modular_mech_pick(user, chassis, choices, icons)
 			if(!picked || !chassis || !(user in chassis.occupants))
 				return
 			plating = picked == "none" ? null : picked
+			update_mech_hud()
+			to_chat(user, "[icon2html(src, user)][span_notice(plating ? "Upgrade set to [plating]. Solid barricades are built with it, and firing at a standing one fits it for [MECH_RESIN_PLATING_METAL] metal." : "Upgrades off.")]")
+			return
 		if("empty")
 			if(empty_tank(get_turf(chassis)))
 				chassis.visible_message(span_notice("[chassis]'s [name] casts its tank back into sheets."))
