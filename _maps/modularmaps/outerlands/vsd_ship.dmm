@@ -301,7 +301,13 @@
 /obj/structure/table/black,
 /obj/structure/transmitter/kz_net/desk{
 	phone_category = "Combat Information Center";
-	phone_id = "KN CIC"
+	phone_id = "KN CIC";
+	pixel_x = -8
+	},
+/obj/structure/transmitter/colony_net/desk{
+	phone_category = "Diplomacy";
+	phone_id = "KN";
+	pixel_x = 8
 	},
 /turf/open/floor/prison/redfloor,
 /area/antag_ship/vsd/bridge)
@@ -398,9 +404,11 @@
 /area/antag_ship/vsd/bridge)
 "kS" = (
 /obj/structure/table/black,
-/obj/structure/transmitter/colony_net/desk{
-	phone_category = "Diplomacy";
-	phone_id = "KN"
+/obj/machinery/computer/faction_bank{
+	pixel_x = -10
+	},
+/obj/machinery/computer/faction_wages{
+	pixel_x = 10
 	},
 /turf/open/floor/prison/redfloor,
 /area/antag_ship/vsd/bridge)
@@ -854,6 +862,7 @@
 /area/antag_ship/vsd/hall)
 "xs" = (
 /obj/structure/table/black,
+/obj/machinery/computer/objectives/kn,
 /turf/open/floor/prison/redfloor,
 /area/antag_ship/vsd/bridge)
 "xI" = (

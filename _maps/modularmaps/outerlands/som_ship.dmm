@@ -2963,10 +2963,7 @@
 /area/antag_ship/som/hangar)
 "wR" = (
 /obj/structure/table/reinforced,
-/obj/machinery/computer/communications/som{
-	dir = 8
-	},
-/turf/open/floor/mainship/blue/full,
+/turf/open/floor/mainship/floor,
 /area/antag_ship/som/bridge)
 "wS" = (
 /obj/machinery/light{
@@ -5343,6 +5340,11 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/upperladders)
+"PS" = (
+/obj/machinery/computer/objectives/som,
+/obj/structure/table/reinforced,
+/turf/open/floor/mainship/floor,
+/area/antag_ship/som/bridge)
 "PT" = (
 /obj/structure/bed/chair/comfy{
 	dir = 1
@@ -6403,6 +6405,11 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
+"Zl" = (
+/obj/structure/table/reinforced,
+/obj/machinery/computer/communications/som,
+/turf/open/floor/mainship/floor,
+/area/antag_ship/som/bridge)
 "Zo" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -9414,7 +9421,7 @@ qW
 oH
 aG
 lD
-wR
+PM
 ov
 Qb
 hX
@@ -9526,12 +9533,12 @@ rb
 PT
 un
 tR
-aa
+PS
 ei
 WY
 tE
 ei
-aa
+wR
 tR
 un
 xa
@@ -9564,12 +9571,12 @@ dF
 aa
 aa
 gq
-aa
+Zl
 ei
 Wq
 aO
 ei
-aa
+wR
 gq
 aa
 aa

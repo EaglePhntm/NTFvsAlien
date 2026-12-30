@@ -434,7 +434,6 @@ OUTERLANDS_BASE(vsd_ship, 22, 43)
 OUTERLANDS_BASE(icc_base, 57, 51)
 OUTERLANDS_BASE(coe_base, 48, 39)
 OUTERLANDS_BASE(clf_cell, 40, 35)
-OUTERLANDS_BASE(usl_ship, 9, 29) //unused, not even usl, mothrellian faction that dont exist anymore.
 OUTERLANDS_BASE(ntf_lz, 59, 48)
 
 #undef OUTERLANDS_BASE

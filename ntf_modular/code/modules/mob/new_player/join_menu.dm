@@ -2,15 +2,14 @@
 
 /// What new players should know about a side before they pick it.
 GLOBAL_LIST_INIT(join_menu_faction_texts, list(
-	FACTION_TERRAGOV = "A private military corporation with its own warship. The biggest force around, with squads, vehicles and a full crew.",
-	FACTION_SOM = "The Sons of Mars, an armed movement with experimental weapons and a grudge against the corporation.",
-	FACTION_ICC = "The militia that holds the colony, along with its marshals. They keep the peace and defend the people who live there.",
-	FACTION_CLF = "A small cell of armed colonists who want everyone else gone. Poorly equipped, hard to spot.",
-	FACTION_CULT = "Humans who worship the hive and would do anything for it.",
-	FACTION_VSD = "Kurogane Neuro-Kinetics, a security contractor with its own agenda.",
-	FACTION_NANOTRASEN = "ArcherCorp's asset protection team. Few in number, well paid and well armed.",
-	FACTION_NEUTRAL = "The people who live here. Work, trade, build, and try to stay out of everybody's way.",
-	FACTION_XENO_NORMAL = "The hive. Spread weeds, take hosts, and serve your queen.",
+	FACTION_TERRAGOV = "Actually a collection of several Corporate-Council megacorporations spearheaded by Ninetails, with their own small fleet. The biggest force around, with squads, vehicles and a full crew. Alleged hope for humanity's progression and survival.",
+	FACTION_SOM = "The Sons of Mars, the military detachment of the New Mars Union, with weaponised mining weapons and martian old world tech.",
+	FACTION_ICC = "The colonists and the militia that holds the local colony, along with its marshals. They keep the peace and defend the people who live there. Always aligned to who the colony population is with.",
+	FACTION_CLF = "A scattered cell of armed ter-freedom fighters who want everyone else off this world. Equipped with whatever they can get their hands on, many in numbers. Spreads like cancer.",
+	FACTION_CULT = "Humans who believe or are brainwashed to believe the evolutionary superiority of the hive and would do anything to eartn the right to ascend to it.",
+	FACTION_VSD = "Kurogane Neuro-Kinetics, a megacorporation within Corporate-Council dabbling in railgun and neuralware technology, here to benefit from the chaos and play to their investors' agenda while maintaining their position.",
+	FACTION_NANOTRASEN = "ArcherCorp's asset protection team. Few in number, well paid and well armed with old world knowledge and tech. They are generally isolationist unless their investments are at risk.",
+	FACTION_XENO_NORMAL = "The local xenomorph hive. Grow, expand hive, take hosts, and serve your queen and queen mother before all.",
 ))
 
 /// Role descriptions as plain text, by job type.

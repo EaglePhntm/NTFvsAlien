@@ -17320,7 +17320,12 @@
 	dir = 4
 	},
 /obj/structure/table/mainship,
-/obj/machinery/computer/communications,
+/obj/machinery/computer/communications{
+	pixel_x = -10
+	},
+/obj/machinery/computer/objectives{
+	pixel_x = 6
+	},
 /turf/open/floor/plating/mainship,
 /area/mainship/command/cic)
 "nZu" = (
