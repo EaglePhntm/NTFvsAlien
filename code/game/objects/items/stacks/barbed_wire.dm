@@ -109,4 +109,5 @@
 		playsound(src, 'sound/effects/barbed_wire_movement.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 		M.update_icon()
 		use(1)
+		user.log_construction(M)
 		user.record_structures_built()

@@ -393,12 +393,13 @@
 		builder?.record_structures_built()
 		playsound(here, 'sound/items/welder.ogg', 40, TRUE)
 		qdel(src)
-		girder.build_wall()
+		girder.build_wall(builder)
 		return
 	qdel(src)
 
 /// A fresh casting: bright and hot, cooling to its own colour.
 /obj/structure/resin_glob/proc/harden(obj/structure/made)
+	builder?.log_construction(made)
 	playsound(made, 'sound/items/welder.ogg', 30, TRUE)
 	builder?.record_structures_built()
 	var/own_colour = made.color

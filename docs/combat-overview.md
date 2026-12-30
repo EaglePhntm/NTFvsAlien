@@ -74,7 +74,27 @@ OOC, XOOC, MOOC and LOOC have separate mute controls. A mute on either team chan
 
 ## Player logs
 
-Search defaults to message text. **Include details** also searches the entry header, including names, locations and internal type paths. Matching headers are displayed so a result can be explained.
+### Who fired or built it?
+
+Select **Fire support** for all four firing categories, or combine individual filters with chat, attacks and **Construction**. **Combat & surrenders** also includes fire support. Each action shows the account and character at the time. The area button jumps to the ordered target or build site. **Operator** jumps to where the player was standing when the action was recorded. It only appears if the two tiles differ.
+
+| Filter | What gets recorded |
+| --- | --- |
+| Artillery | Howitzer and multiple rocket launcher orders, plus ship railgun shots |
+| OB | An accepted overwatch bombardment order or a direct binocular launch |
+| CAS | A dropship or gunship weapon firing, or a direct air support call such as a gun run |
+| Mortars | A crewed mortar firing or a direct mortar barrage call |
+| Construction | Completed stack-built structures, machinery, barricades, razor wire, walls, tiles, airlocks, deployments, remote FOB and mech builds, resin and hive structures |
+
+Loading a shell, selecting a weapon or marking a target for somebody else does not count as firing. A crewed salvo records the payload counts in one row. Targets show the order before scatter. An OB can still be cancelled after acceptance. Use **Received** and **Attacks** to check for recorded damage separately. Construction records remain after removal. They cover the listed build paths and exclude ordinary inventory crafting.
+
+![Fire support combined with construction, using sample records](combat-overview/Support.png)
+
+![Mixed filters at 540 pixels wide](combat-overview/Combined.png)
+
+### Searching and combining filters
+
+Search defaults to message text. For firing and construction actions it also matches the recorded account and destination area. **Include details** also searches the entry header, including names, locations and internal type paths. Matching headers are displayed so a result can be explained.
 
 
 **Source** selects the account across bodies or one body across occupants. Under **Combine**, click a type to show it alone, then click more to include them. For example, select **Attacks**, **Received**, **Speech** and **Surrenders** to read those events together in time order. A check marks each selected type. Click again to remove it. Removing the last selection restores **Everything**.

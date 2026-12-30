@@ -834,7 +834,7 @@
 		ammo_equipped.ammo_count = max(ammo_equipped.ammo_count-ammo_equipped.ammo_used_per_firing, 0)
 	update_icon()
 
-/obj/structure/dropship_equipment/cas/weapon/proc/open_fire(obj/selected_target, attackdir, mob/firer, faction)
+/obj/structure/dropship_equipment/cas/weapon/proc/open_fire(atom/selected_target, attackdir, mob/firer, faction)
 	var/turf/target_turf = get_turf(selected_target)
 	if(firing_sound)
 		playsound(loc, firing_sound, 70, TRUE)
@@ -859,16 +859,16 @@
 
 	//Marine-only visuals
 	var/predicted_dangerous_turfs = SA.get_turfs_to_impact(target_turf, attackdir)
-	if(firer.faction == FACTION_TERRAGOV)
+	if(firer?.faction == FACTION_TERRAGOV)
 		for(var/turf/impact in predicted_dangerous_turfs)
 			effects_to_delete += new /obj/effect/overlay/blinking_laser/marine/lines(impact)
 	else
 		for(var/turf/impact in predicted_dangerous_turfs)
 			effects_to_delete += new /obj/effect/overlay/blinking_laser/som/lines(impact)
 
-	var/mob/user = usr
-	if(istype(usr))
-		log_combat(user, selected_target, "shot (CAS)", SA, "(Will land in [ammo_travelling_time/(1 SECONDS)] seconds) (fired from [logdetails(src)], linked console is [logdetails(linked_console)])")
+	if(firer)
+		firer.log_player_action(PLAYER_ACTION_CAS, "Fired [name] ([SA.name])", target_turf)
+		log_combat(firer, selected_target, "shot (CAS)", SA, "(Will land in [ammo_travelling_time/(1 SECONDS)] seconds) (fired from [logdetails(src)], linked console is [logdetails(linked_console)])", log_attacker = FALSE)
 	else
 		log_attack("???UNKNOWN??? shot (CAS) [logdetails(selected_target)] with [logdetails(SA)] (Will land in [ammo_travelling_time/(1 SECONDS)] seconds) (fired from [logdetails(src)], linked console is [logdetails(linked_console)])")
 	addtimer(CALLBACK(SA, TYPE_PROC_REF(/obj/structure/ship_ammo, detonate_on), target_turf, attackdir, firer), ammo_travelling_time)

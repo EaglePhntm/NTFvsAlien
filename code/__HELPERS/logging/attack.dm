@@ -32,8 +32,9 @@
  * * what_done - is a verb describing the action (e.g. punched, throwed, kicked, etc.)
  * * atom/object - is a tool with which the action was made (usually an item)
  * * addition - is any additional text, which will be appended to the rest of the log line
+ * * log_attacker - set to FALSE when the firing action already has its own player log entry
  */
-/proc/log_combat(atom/user, atom/target, what_done, atom/object=null, addition=null)
+/proc/log_combat(atom/user, atom/target, what_done, atom/object=null, addition=null, log_attacker = TRUE)
 	SSround_history?.record_attack(user, target, what_done, object, addition) // NTF ADDITION: the admins' combat overview
 	var/ssource = logdetails(user)
 	var/starget = logdetails(target)
@@ -47,7 +48,7 @@
 	var/postfix = "[sobject][saddition]"
 
 	var/message = "[what_done] [starget][postfix]"
-	if(isatom(user))
+	if(log_attacker && isatom(user))
 		user.log_message(message, LOG_ATTACK, color="red")
 	else
 		log_attack("[logdetails(user)] [message]")

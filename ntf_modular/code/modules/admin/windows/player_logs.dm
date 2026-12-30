@@ -1,6 +1,28 @@
 /// How many lines are shown at once.
 #define LOG_LINES_SHOWN 400
 
+/// Capture the controller and destination at the time of the action. Delayed
+/// impacts must not look up a different occupant or retain the target atom.
+/mob/proc/log_player_action(action, message, atom/destination)
+	var/datum/player_details/details = client?.player_details
+	var/list/event = list(
+		"entry" = "\[[time_stamp(format = "YYYY-MM-DD hh:mm:ss")]\] [href_for_log(logdetails(src))]",
+		"actor" = href_for_log(details?.key || key || real_name || name),
+		"origin" = place_data(src),
+		"message" = href_for_log(message),
+		"target" = place_data(destination),
+	)
+	// The same immutable snapshot appears in both histories. Numeric message
+	// buckets remain timestamp-keyed. Action buckets are ordered lists.
+	var/bucket = "action_[action]"
+	LAZYADD(logging[bucket], list(event))
+	if(details)
+		LAZYADD(details.logging[bucket], list(event))
+
+/mob/proc/log_construction(atom/built, verb_text = "Built")
+	if(!QDELETED(built))
+		log_player_action(PLAYER_ACTION_BUILD, "[verb_text] [built.name]", built)
+
 /// One player's or one body's logs of this round.
 /datum/admin_window/player/logs
 	requires_logs = TRUE
@@ -8,6 +30,7 @@
 	refresh_time = 0
 	/// The LOG_* flags to show.
 	var/shown_types = INDIVIDUAL_SHOW_ALL_LOG
+	var/shown_actions = PLAYER_ACTION_ALL
 	var/search = ""
 	var/search_metadata = FALSE
 	/// Everything of this player, whichever mob they were in, or everything of one body, whoever was in it.
@@ -31,14 +54,24 @@
 	var/list/counts = list()
 	var/needle = LOWER_TEXT(search)
 	for(var/log_type in logs)
-		var/type_flag = text2num(log_type)
 		var/list/entries = logs[log_type]
 		counts[log_type] = length(entries)
-		if(!(type_flag & shown_types))
+		var/action_flag = findtextEx(log_type, "action_") == 1 ? text2num(copytext(log_type, 8)) : 0
+		var/type_flag = action_flag ? 0 : text2num(log_type)
+		if(!(action_flag & shown_actions) && !(type_flag & shown_types))
 			continue
 		// The newest of each kind are enough, unless something is searched for.
 		var/kept = 0
 		for(var/i in length(entries) to 1 step -1)
+			if(action_flag)
+				var/list/event = entries[i]
+				var/list/place = event["target"]
+				if(needle && !log_message_matches(event["message"], needle) && !findtext(event["actor"], needle) && !findtext(place["area"], needle) && !(search_metadata && findtext(event["entry"], needle)))
+					continue
+				lines += list(event + list("type" = 0, "action" = action_flag, "index" = i))
+				if(++kept > LOG_LINES_SHOWN)
+					break
+				continue
 			var/entry = entries[i]
 			var/display_entry = href_for_log(entry)
 			var/message = href_for_log(entries[entry])
@@ -54,6 +87,7 @@
 	.["lines"] = lines
 	.["counts"] = counts
 	.["shown_types"] = shown_types
+	.["shown_actions"] = shown_actions
 	.["search"] = search
 	.["search_metadata"] = search_metadata
 	.["by_player"] = !!from_player
@@ -77,16 +111,19 @@
 /proc/cmp_log_line_dsc(list/a, list/b)
 	return sorttext(copytext(a["entry"], 1, 22), copytext(b["entry"], 1, 22)) || (a["type"] - b["type"]) || (b["index"] - a["index"])
 
-/// Apply each click to the latest server state, even if the previous update is still in flight.
-/datum/admin_window/player/logs/proc/toggle_types(types)
-	if(!isnum(types) || types <= 0 || (types & INDIVIDUAL_SHOW_ALL_LOG) != types)
+/// Apply each click to current server state so rapid changes cannot overwrite one another.
+/datum/admin_window/player/logs/proc/toggle_types(types, actions = 0, preset = FALSE)
+	if(!isnum(types) || !isnum(actions) || (types & INDIVIDUAL_SHOW_ALL_LOG) != types || (actions & PLAYER_ACTION_ALL) != actions || (!types && !actions))
 		return
-	if(shown_types == INDIVIDUAL_SHOW_ALL_LOG)
+	if(preset || (shown_types == INDIVIDUAL_SHOW_ALL_LOG && shown_actions == PLAYER_ACTION_ALL))
 		shown_types = types
+		shown_actions = actions
 	else
 		shown_types ^= types
-		if(!shown_types)
+		shown_actions ^= actions
+		if(!shown_types && !shown_actions)
 			shown_types = INDIVIDUAL_SHOW_ALL_LOG
+			shown_actions = PLAYER_ACTION_ALL
 
 /datum/admin_window/player/logs/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
@@ -94,12 +131,8 @@
 		return
 	params ||= list()
 	switch(action)
-		if("toggle_types")
-			toggle_types(params["types"])
-			return TRUE
-		if("set_types")
-			if(isnum(params["types"]))
-				shown_types = params["types"] & INDIVIDUAL_SHOW_ALL_LOG
+		if("toggle_types", "set_types")
+			toggle_types(params["types"], isnull(params["actions"]) ? 0 : params["actions"], action == "set_types")
 			return TRUE
 		if("search_metadata")
 			search_metadata = !search_metadata

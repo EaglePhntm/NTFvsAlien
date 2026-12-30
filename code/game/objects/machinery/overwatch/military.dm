@@ -238,8 +238,11 @@
 
 			transfer_squad(operator, transfer_marine, new_squad)
 		if("dropbomb")
-			handle_bombard()
+			if(usr == operator)
+				handle_bombard()
 		if("shootrailgun")
+			if(!operator || usr != operator)
+				return
 			if(operator.interactee != src)
 				to_chat(operator, "[icon2html(src, operator)] [span_warning("You're busy doing something else, and press the wrong button!")]")
 				return
@@ -354,6 +357,8 @@
 			SSminimaps.add_marker(laser_target, MINIMAP_FLAG_ALL, image('icons/UI_icons/map_blips.dmi', null, "ob_warning", MINIMAP_LOCATOR_LAYER))
 			addtimer(CALLBACK(src, PROC_REF(remove_mark_from_lase)), 30 SECONDS)
 		if(FIRE_LASE)
+			if(!operator || source != operator)
+				return
 			set_selected_target(laser_target)
 			handle_bombard()
 		if(ORBITAL_SPOTLIGHT)
@@ -472,6 +477,8 @@
 	if(selected_target)
 		playsound(selected_target.loc,'sound/effects/alert.ogg', 50, 1, LOUD_SOUND_RANGE)  //mostly used to warn xenos as the new ob sounds have a quiet beginning
 
+	// Record the accepted order now, before the operator can change or disconnect.
+	operator.log_player_action(PLAYER_ACTION_OB, "Ordered orbital bombardment via overwatch ([warhead_type])", T)
 	addtimer(CALLBACK(src, PROC_REF(do_fire_bombard), T, operator), 3.1 SECONDS)
 
 ///Lets anyone using an overwatch console know that an OB has just been lased
