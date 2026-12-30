@@ -14,7 +14,7 @@ GLOBAL_LIST_INIT(gangs, list(new /datum/gang/red, new /datum/gang/blue))
 	outfit = new outfit
 
 /datum/gang/red
-	name = "Costa Family"
+	name = "New Syndicate"
 	outfit = /datum/outfit/gang_member/red
 
 /datum/gang/blue
