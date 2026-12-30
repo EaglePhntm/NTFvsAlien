@@ -5,7 +5,8 @@
  * flight. It climbs right out of sight, like the Savannah-Ivanov, leaving only its shadow on the ground. Up there
  * it moves fast, over anything but walls, and nothing on the ground can touch it, but it can't use its weapons
  * either. It stays up for as long as there's fuel; the heavier the exosuit, the faster that
- * goes. The jetpack's button puts it down on the tile it's over; right-clicking it drops it there at full tilt.
+ * goes. Nobody can tell quite when it'll run out, and nothing warns of it. The jetpack's button puts it down on
+ * the tile it's over; right-clicking it drops it there at full tilt.
  *
  * Takeoff comes in two stages: ignition, then a full burn that heaves it off its feet before it shoots up.
  *
@@ -27,6 +28,9 @@
 #define MECH_FLIGHT_BURN 9
 #define MECH_FLIGHT_TAKEOFF_FUEL 40
 #define MECH_FLIGHT_MASS 4000
+/// How much sooner than its fuel should last the jetpack sputters out. Different every flight.
+#define MECH_FLIGHT_DREGS_MIN (0.5 SECONDS)
+#define MECH_FLIGHT_DREGS_MAX (1 SECONDS)
 #define MECH_FLIGHT_STEP_DELAY (0.25 SECONDS)
 /// The two stages of a takeoff, and how far off its feet the second lifts it, in pixels.
 #define MECH_FLIGHT_IGNITION_TIME (2.5 SECONDS)
@@ -72,6 +76,8 @@
 	/// Going up, coming down or diving: no other orders until it's done.
 	var/busy = FALSE
 	var/flight_timer
+	/// How much flying time's worth of fuel it won't get out of the tank this flight.
+	var/dregs = 0
 	/// Fire and smoke coming out of the thrusters.
 	var/list/obj/effect/abstract/particle_holder/exhaust
 
@@ -236,6 +242,7 @@
 		return FALSE
 	burn(MECH_FLIGHT_TAKEOFF_FUEL * get_weight_factor())
 	busy = TRUE
+	dregs = rand(MECH_FLIGHT_DREGS_MIN, MECH_FLIGHT_DREGS_MAX)
 	mech.leave_the_ground(src)
 	addtimer(CALLBACK(src, PROC_REF(reach_altitude)), MECH_FLIGHT_RISE_TIME)
 	flight_timer = addtimer(CALLBACK(src, PROC_REF(fly_on)), MECH_FLIGHT_TICK, TIMER_STOPPABLE|TIMER_LOOP)
@@ -315,9 +322,11 @@
 		return
 	if(busy) // Already on its way down.
 		return
-	if(!burn(MECH_FLIGHT_BURN * get_weight_factor() * MECH_FLIGHT_TICK / (1 SECONDS)))
-		to_chat(mech.occupants, "[icon2html(src, mech.occupants)][span_userdanger("The jetpack sputters out!")]")
-		plummet()
+	var/burn_rate = MECH_FLIGHT_BURN * get_weight_factor() / (1 SECONDS)
+	var/ran_dry = !burn(burn_rate * MECH_FLIGHT_TICK)
+	var/time_left = get_fuel() / burn_rate - dregs
+	if(ran_dry || time_left <= 0)
+		sputter_out()
 		return
 	var/mob/living/pilot = length(mech.return_drivers()) ? mech.return_drivers()[1] : null
 	if(!pilot || pilot.stat != CONSCIOUS || mech.power != MECH_POWER_ON)
@@ -325,11 +334,18 @@
 		return
 	if(prob(40))
 		playsound(mech, 'sound/items/jetpack_sound.ogg', 40, TRUE)
-	var/seconds_left = get_fuel() / (MECH_FLIGHT_BURN * get_weight_factor())
-	if(seconds_left < 5 && !TIMER_COOLDOWN_RUNNING(mech, COOLDOWN_MECHA_MESSAGE))
-		TIMER_COOLDOWN_START(mech, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
-		to_chat(mech.occupants, "[icon2html(src, mech.occupants)][span_userdanger("FUEL CRITICAL: [CEILING(seconds_left, 1)] second\s left. Land now!")]")
-		playsound(mech, 'sound/machines/warning-buzzer.ogg', 40)
+	if(time_left < MECH_FLIGHT_TICK) // Before the next look at it.
+		addtimer(CALLBACK(src, PROC_REF(sputter_out)), time_left)
+	update_mech_hud()
+
+/// Out of fuel, bar the dregs.
+/obj/item/mecha_parts/mecha_equipment/mech_jetpack/proc/sputter_out()
+	if(busy || !is_flying())
+		return
+	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
+	burn(get_fuel())
+	to_chat(mech.occupants, "[icon2html(src, mech.occupants)][span_userdanger("The jetpack sputters out!")]")
+	plummet()
 	update_mech_hud()
 
 /// Nothing's holding it up any more, or `slammer` has cut the thrusters on purpose: it drops out of the sky.
@@ -944,7 +960,7 @@
 	if(is_flying())
 		land(user)
 	else if(take_off(user))
-		to_chat(user, "[icon2html(src, user)][span_notice("Click the jetpack to land on the tile you're over, or right-click it to crash down on it. The exosuit won't come out of a crash in one piece.")]")
+		to_chat(user, "[icon2html(src, user)][span_notice("Click the jetpack to land on the tile you're over, or right-click it to crash down on it.")]")
 
 // Right-click, in the air: crash down.
 /obj/item/mecha_parts/mecha_equipment/mech_jetpack/has_hud_alt_control()
@@ -957,6 +973,8 @@
 #undef MECH_FLIGHT_BURN
 #undef MECH_FLIGHT_TAKEOFF_FUEL
 #undef MECH_FLIGHT_MASS
+#undef MECH_FLIGHT_DREGS_MIN
+#undef MECH_FLIGHT_DREGS_MAX
 #undef MECH_FLIGHT_STEP_DELAY
 #undef MECH_FLIGHT_IGNITION_TIME
 #undef MECH_FLIGHT_BURN_TIME

@@ -184,7 +184,7 @@
 
 /datum/supply_packs/modular_exosuit/jetpack
 	name = "Exosuit Jetpack"
-	notes = "Comes fuelled. Running dry in the air wrecks the exosuit."
+	notes = "DANGER! Comes fuelled. Running dry in the air wrecks the exosuit."
 	contains = list(/obj/item/mecha_parts/mecha_equipment/mech_jetpack)
 	cost = 60
 
