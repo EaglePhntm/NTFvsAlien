@@ -353,6 +353,8 @@ GLOBAL_LIST_INIT(strain_list, init_glob_strain_list())
 	var/upgrade = XENO_UPGRADE_INVALID
 	///sunder affects armour values and does a % removal before dmg is applied. 50 sunder == 50% effective armour values
 	var/sunder = 0
+	/// How much less soft armor there is against attacks that come from the sides or back.
+	var/flank_armor_penalty = 0
 	///The ammo datum for our spit projectiles. We're born with this, it changes sometimes.
 	var/datum/ammo/xeno/ammo = null
 	///The aura we're currently emitted. Destroyed whenever we change or stop pheromones.

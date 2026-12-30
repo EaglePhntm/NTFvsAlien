@@ -49,24 +49,31 @@
 
 /datum/mutation_upgrade/shell/heavy_crest
 	name = "Heavy Crest"
-	desc = "Bullets that hit you from the front have a 50% chance to be deflected, dealing no damage and usually flying back in the shooter's general direction. Charging into living beings deals 20% more damage. You move slightly slower."
+	desc = "Bullets that hit you from the front have a 50% chance to be deflected, dealing no damage and usually flying back in the shooter's general direction. Bullets with over 50 damage or 18 armor penetration are too powerful to deflect. Charging into living beings deals 20% more damage. You move slightly slower, and have 10 less soft armor against attacks from the sides and back."
 	/// The chance (in percent) to deflect a bullet that hits the front.
 	var/deflect_chance = 50
+	/// Bullets fired with more damage than this can't be deflected. Damage lost over distance doesn't count.
+	var/max_damage = 50
+	/// Bullets with more armor penetration than this can't be deflected.
+	var/max_penetration = 18
 	/// How many degrees to either side of where the owner is facing count as the front.
 	var/front_arc = 45
-	/// The chance (in percent) for a deflected bullet to fly back in the shooter's general direction, rather than glancing off to the side.
-	var/return_chance = 80
+	/// The chance (in percent) for a deflected bullet to fly back in the shooter's general direction, rather than in a random one.
+	var/return_chance = 75
 	/// The most degrees that a bullet flying back can be off by.
 	var/return_scatter = 20
-	/// The most degrees that a bullet glancing off to the side can be off by.
-	var/glance_scatter = 60
+	/// How many degrees to either side of where the owner is facing a bullet can randomly go. Over 90 would send it through the owner.
+	var/random_scatter = 90
 	/// The multiplier of Charge's initial damage against living beings to add to it.
 	var/charge_damage_multiplier = 0.2
 	/// The amount of slowdown to give.
 	var/movement_speed_modifier = 0.1 // Negative = faster. Positive = slower.
+	/// The amount of soft armor to lose against attacks from the sides and back.
+	var/flank_armor_loss = 10
 
 /datum/mutation_upgrade/shell/heavy_crest/on_mutation_enabled()
 	RegisterSignal(xenomorph_owner, COMSIG_XENO_PROJECTILE_IMPACT, PROC_REF(on_projectile_impact))
+	xenomorph_owner.flank_armor_penalty += flank_armor_loss
 	xenomorph_owner.add_movespeed_modifier(MOVESPEED_ID_CRUSHER_HEAVY_CREST, TRUE, 0, NONE, TRUE, movement_speed_modifier)
 	var/datum/action/ability/xeno_action/ready_charge/charge_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/ready_charge]
 	if(!charge_ability)
@@ -75,6 +82,7 @@
 
 /datum/mutation_upgrade/shell/heavy_crest/on_mutation_disabled()
 	UnregisterSignal(xenomorph_owner, COMSIG_XENO_PROJECTILE_IMPACT)
+	xenomorph_owner.flank_armor_penalty -= flank_armor_loss
 	xenomorph_owner.remove_movespeed_modifier(MOVESPEED_ID_CRUSHER_HEAVY_CREST)
 	var/datum/action/ability/xeno_action/ready_charge/charge_ability = xenomorph_owner.actions_by_path[/datum/action/ability/xeno_action/ready_charge]
 	if(!charge_ability)
@@ -85,6 +93,8 @@
 /datum/mutation_upgrade/shell/heavy_crest/proc/on_projectile_impact(datum/source, atom/movable/projectile/proj)
 	SIGNAL_HANDLER
 	if(!istype(proj.ammo, /datum/ammo/bullet))
+		return
+	if(proj.damage > max_damage || proj.penetration > max_penetration)
 		return
 	if(xenomorph_owner.stat != CONSCIOUS || xenomorph_owner.lying_angle)
 		return
@@ -103,7 +113,7 @@
 	if(prob(return_chance))
 		deflect_angle += rand(-return_scatter, return_scatter)
 	else
-		deflect_angle += rand(return_scatter, glance_scatter) * pick(-1, 1)
+		deflect_angle = dir2angle(xenomorph_owner.dir) + rand(-random_scatter, random_scatter)
 
 	if(proj.ammo.sound_bounce)
 		playsound(xenomorph_owner, proj.ammo.sound_bounce, 50, TRUE, 7, 5)

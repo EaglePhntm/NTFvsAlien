@@ -999,7 +999,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 
 	var/feedback_flags = NONE
 	var/original_damage = damage
-	damage = modify_by_armor(damage, proj.armor_type, proj.penetration, proj.def_zone)
+	damage = modify_by_armor(damage, proj.armor_type, proj.penetration, proj.def_zone, angle2dir(proj.dir_angle + 180))
 	if(damage == original_damage)
 		feedback_flags |= BULLET_FEEDBACK_PEN
 	else if(!damage)
