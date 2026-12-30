@@ -120,6 +120,48 @@
 	stamina_regen_mod = - 0.2
 	greyscale_config = /datum/greyscale_config/vsd_hardsuit
 	starting_attachments = list(/obj/item/armor_module/armor/secondary_color/chest/visor_color)
+	/// Tyr armor reinforcements clash with the super-heavy chestplate.
+	var/list/incompatible_modules = list(
+		/obj/item/armor_module/module/tyr_extra_armor,
+		/obj/item/armor_module/module/tyr_extra_armor/mark1,
+	)
+
+/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/on_attach(obj/item/attaching_to, mob/user)
+	. = ..()
+	var/datum/component/attachment_handler/handler = attaching_to.GetComponent(/datum/component/attachment_handler)
+	if(!handler)
+		return
+	RegisterSignal(attaching_to, COMSIG_ATTACHMENT_ATTACHED_TO_ITEM, PROC_REF(check_incompatible_attachment))
+	remove_incompatible_module(attaching_to, user, handler)
+
+/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/on_detach(obj/item/detaching_from, mob/user)
+	UnregisterSignal(detaching_from, COMSIG_ATTACHMENT_ATTACHED_TO_ITEM)
+	return ..()
+
+/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/proc/is_incompatible(obj/item/attachment)
+	if(!attachment)
+		return FALSE
+	return attachment.type in incompatible_modules
+
+/// Blocks incompatible modules from being mounted while this chestplate is installed.
+/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/proc/check_incompatible_attachment(datum/source, obj/item/attachment, mob/attacker)
+	SIGNAL_HANDLER
+	if(is_incompatible(attachment))
+		remove_incompatible_module(source, attacker)
+
+/// Removes an incompatible module that is already installed on the exoskeleton.
+/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/proc/remove_incompatible_module(obj/item/attaching_to, mob/user, datum/component/attachment_handler/handler)
+	if(!handler)
+		handler = attaching_to.GetComponent(/datum/component/attachment_handler)
+	var/obj/item/attachment = handler?.slots?[ATTACHMENT_SLOT_MODULE]
+	if(!is_incompatible(attachment))
+		return
+	var/list/attachment_data = handler.attachment_data_by_slot[ATTACHMENT_SLOT_MODULE]
+	if(!attachment_data)
+		return
+	if(user)
+		to_chat(user, span_warning("[attachment] is incompatible with [src] and has been removed from [attaching_to]."))
+	handler.finish_detach(attachment, attachment_data, isliving(user) ? user : null)
 
 /obj/item/armor_module/armor/chest/marine/vsd_hardsuit/clementia
 	name = "\improper Kurogane Super-Heavy MT/41 'Clementia' chestplate"

@@ -155,6 +155,17 @@
 	detaching_from.remove_component(/datum/component/stun_mitigation)
 	return ..()
 
+/obj/item/armor_module/module/tyr_extra_armor/can_attach(obj/item/attaching_to, mob/user)
+	. = ..()
+	if(!.)
+		return FALSE
+	var/datum/component/attachment_handler/handler = attaching_to.GetComponent(/datum/component/attachment_handler)
+	var/obj/item/armor_module/armor/chest/marine/vsd_hardsuit/chestplate = handler?.slots?[ATTACHMENT_SLOT_CHESTPLATE]
+	if(chestplate?.is_incompatible(src))
+		to_chat(user, span_warning("[src] cannot be mounted on [attaching_to] with [chestplate] installed!"))
+		return FALSE
+	return TRUE
+
 /obj/item/armor_module/module/tyr_extra_armor/mark1
 	name = "\improper Mark 1 Tyr Armor Reinforcement"
 	desc = "Designed for mounting on modular armor. A substantial amount of additional armor plating designed to grant the user extra protection against all forms of damage. Will definitely impact mobility. Made by ArcherCorp."
