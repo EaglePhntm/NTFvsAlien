@@ -49,6 +49,7 @@
 	backpack_contents[/obj/item/ammo_magazine/handful/buckshot] = 3
 
 /datum/outfit/job/clf/fighter/hunting_rifle
+	back = /obj/item/storage/backpack
 	r_hand = /obj/item/weapon/gun/shotgun/pump/bolt
 
 /datum/outfit/job/clf/fighter/hunting_rifle/New()

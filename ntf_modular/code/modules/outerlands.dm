@@ -12,7 +12,7 @@
  *   Placed entrances always win, even over the mountain pass. Without them, the game settles on a clear spot away from bases.
  * - /obj/effect/spawner/modularmap/outerlands/... places one of the bases, with its bottom left corner on the marker.
  *   The bases are in _maps/modularmaps/outerlands. The SOM ship, the cult's church (clf_base) and the CLF base (clf_cell) have two levels, and use the marker's level and the one above.
- *   The upper level of the CLF base is only the ladders out of it, so what is there has to be open ground.
+ *   The CLF's hideout is the lower level. The upper one is the street above it, where their van is parked.
  */
 
 /area/outerlands

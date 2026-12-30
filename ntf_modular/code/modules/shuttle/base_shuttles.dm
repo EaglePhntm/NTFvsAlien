@@ -71,7 +71,10 @@ GLOBAL_LIST_EMPTY(outerlands_bases)
 	faction = FACTION_CLF
 	owner_name = "nobody in particular"
 	base = /obj/effect/spawner/modularmap/outerlands/clf_cell
+	levels = 2
 	design = /datum/map_template/shuttle/minidropship/based/clf
+	yard = /area/antag_ship/clf_base/hallways/outside
+	yard_floor = /turf/open/urban/street/asphalt
 	flies_early = TRUE
 
 // ---- Designs for factions without one of their own ----
