@@ -831,6 +831,8 @@ Status: [status ? status : "Unknown"] | Damage: [health ? health : "None"]
 				return
 			if(!panel_target_unchanged(L, original_target))
 				return
+		// Admin cryo moves the key before despawn. Capture the controller now.
+		L.get_body_record().import_history(L)
 		L.ghostize(FALSE, FALSE, TRUE)
 
 		var/old_name = L.real_name

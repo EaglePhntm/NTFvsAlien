@@ -36,6 +36,7 @@ type Body = {
   keys: string[];
   status: string;
   died_ago?: number;
+  removed_ago?: number;
   created_ago: number;
   distance?: number;
 };
@@ -46,7 +47,7 @@ type BodyDetails = Body & {
   players: {
     ckey: string;
     key: string;
-    first_ago: number;
+    first_ago?: number;
     last_ago?: number;
     here: boolean;
     disconnected: boolean;
@@ -65,6 +66,7 @@ type BodyDetails = Body & {
   }[];
   pieces: (Place & { name: string; inside?: string })[];
   death_place?: Place;
+  removal_place?: Place;
 };
 
 type Data = AdminWindowData & {
@@ -81,6 +83,8 @@ const EVENT_LOOKS: Record<string, [string, string]> = {
   move: ['brain', '#c9a6ff'],
   death: ['skull', DANGER],
   destroyed: ['bomb', DANGER],
+  sleep: ['moon', WARNING],
+  wake: ['sun', GOOD],
   gone: ['circle-xmark', MUTED],
 };
 
@@ -253,6 +257,13 @@ const Details = (props: { body: BodyDetails }) => {
           {body.role}
           {!!body.faction && `, ${plain(body.faction)}`}
         </LabeledList.Item>
+        {!!body.removal_place?.z && (
+          <LabeledList.Item label="Removed at">
+            <PlaceButton place={body.removal_place} />{' '}
+            {typeof body.removed_ago === 'number' &&
+              duration(body.removed_ago) + ' ago'}
+          </LabeledList.Item>
+        )}
         {!!body.death_place && (
           <LabeledList.Item label="Died at">
             <PlaceButton place={body.death_place} />
@@ -262,7 +273,7 @@ const Details = (props: { body: BodyDetails }) => {
 
       <Section title="Who played it" mt={1}>
         {!body.players.length && (
-          <Box color={MUTED}>Nobody. This was never a player.</Box>
+          <Box color={MUTED}>No controllers recorded.</Box>
         )}
         <Table>
           {body.players.map((player) => (
@@ -271,17 +282,27 @@ const Details = (props: { body: BodyDetails }) => {
                 {player.key}
               </Table.Cell>
               <Table.Cell>
-                from {clockTime(data.clock, player.first_ago)}{' '}
-                {typeof player.last_ago === 'number'
-                  ? `to ${clockTime(data.clock, player.last_ago)}`
-                  : 'until now'}
+                {typeof player.first_ago === 'number' ? (
+                  <>
+                    from {clockTime(data.clock, player.first_ago)}{' '}
+                    {typeof player.last_ago === 'number'
+                      ? `to ${clockTime(data.clock, player.last_ago)}`
+                      : player.here
+                        ? 'until now'
+                        : ''}
+                  </>
+                ) : (
+                  'Time unknown'
+                )}
               </Table.Cell>
               <Table.Cell color={MUTED}>
                 {player.here
                   ? 'In it now'
                   : player.disconnected
                     ? 'Disconnected from it'
-                    : 'Left it'}
+                    : typeof player.first_ago === 'number'
+                      ? 'Left it'
+                      : 'Past controller'}
                 {!player.connected && ', not connected now'}
               </Table.Cell>
               <Table.Cell collapsing>

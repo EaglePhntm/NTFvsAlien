@@ -115,6 +115,25 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 		"round_cid" = round_cid,
 	)
 
+/// Oldest first. The suffix is per account and character name. Never rename the actual mob.
+/datum/player_details/proc/body_rows(mob/shown, datum/body_record/inspected)
+	var/list/counts = list()
+	. = list()
+	for(var/datum/body_record/record AS in bodies)
+		var/list/row = record.summary()
+		var/label = row["name"] || "Unknown body"
+		var/name_key = LOWER_TEXT(label)
+		var/previous = counts[name_key] || 0
+		counts[name_key] = previous + 1
+		if(previous)
+			row["name"] = "[label] ([previous])"
+		var/mob/other = record.body?.resolve()
+		row["exists"] = !!other
+		row["shown"] = shown ? other == shown : record == inspected
+		row["latest"] = record == last_controlled
+		row["playing"] = !!other && record.current_ckey == ckey
+		. += list(row)
+
 /datum/admin_window/player/panel/ui_data(mob/user)
 	. = ..()
 	if(!.)
@@ -122,12 +141,19 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 	var/datum/player_details/details = get_details()
 	var/client/player = ckey && GLOB.directory[ckey]
 	var/mob/body = get_target()
+	if(body)
+		inspected_body = body.body_record
+	.["inspected"] = null
+	if(.["rights"]["logs"] && inspected_body)
+		.["inspected"] = inspected_body.summary()
 	// TGUI merges updates. Clear fields that can disappear between two refreshes.
 	.["database_issue"] = database_issue()
 	.["exp_tracking"] = !!CONFIG_GET(flag/use_exp_tracking)
 	.["mob"] = null
 	.["player"] = null
 	.["bodies"] = list()
+	if(!details && .["inspected"])
+		.["bodies"] = list(.["inspected"])
 	.["moved_to"] = null
 	.["traits"] = list()
 
@@ -158,11 +184,7 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 			"last_place" = details.last_place,
 		)
 		if(.["rights"]["logs"])
-			var/list/bodies = list()
-			for(var/datum/body_record/record AS in details.bodies)
-				var/mob/other = record.body?.resolve()
-				bodies += list(record.summary() + list("exists" = !!other, "shown" = other && other == body, "playing" = record.current_ckey == ckey))
-			.["bodies"] = bodies
+			.["bodies"] = details.body_rows(body, inspected_body)
 		// Someone can leave the mob that the panel was opened on.
 		if(player?.mob && player.mob != body)
 			.["moved_to"] = list("name" = player.mob.real_name || player.mob.name, "role" = describe_mob_role(player.mob))

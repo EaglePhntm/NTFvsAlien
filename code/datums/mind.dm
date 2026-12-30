@@ -93,6 +93,10 @@
 	if(!(key in new_character.ckey_history)) //dont have duplicates
 		new_character.ckey_history += key		//record this ckey as having controlled this mob, ntf addition.
 
+	// A keyless body still belongs in its former players' round histories.
+	if(isliving(new_character) && key)
+		new_character.get_body_record().remember_key(key)
+
 	if(active || force_key_move)
 		new_character.key = key		//now transfer the key to link the client to our new body
 		GLOB.mobs_by_ckey_list[ckey(key)] = new_character

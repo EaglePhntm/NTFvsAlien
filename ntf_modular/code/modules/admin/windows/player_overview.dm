@@ -9,18 +9,18 @@
 	if(!.)
 		return
 	.["database_issue"] = database_issue()
-	.["players"] = round_players(.["rights"]["ban"])
+	.["players"] = round_players(.["rights"]["ban"], show_history = .["rights"]["logs"])
 	.["selected"] = selected_ckey
 	.["round_started"] = SSticker.HasRoundStarted()
 
-/datum/admin_window/player_overview/proc/round_players(show_identifiers, list/players = GLOB.player_details)
+/datum/admin_window/player_overview/proc/round_players(show_identifiers, list/players = GLOB.player_details, show_history = FALSE)
 	. = list()
 	for(var/ckey in players)
 		var/datum/player_details/details = players[ckey]
 		if(!isnull(details.first_connected))
-			. += list(details.overview_row(show_identifiers))
+			. += list(details.overview_row(show_identifiers, show_history))
 
-/datum/player_details/proc/overview_row(show_identifiers)
+/datum/player_details/proc/overview_row(show_identifiers, show_history = FALSE)
 	var/client/player = GLOB.directory[ckey]
 	var/mob/body = get_mob()
 	if(player)
@@ -43,6 +43,19 @@
 		"names" = played_names,
 	)
 	. += body ? place_data(body) : last_place
+	if(isobserver(body))
+		var/mob/dead/observer/ghost = body
+		var/mob/corpse = ghost.can_reenter_corpse?.resolve()
+		var/datum/body_record/previous = corpse?.body_record
+		if(!previous || !previous.players[ckey])
+			previous = last_controlled
+		if(previous)
+			// Keep the row and its ordinary jump tied to the observer.
+			.["previous_kind"] = ispath(previous.mob_type, /mob/living/carbon/human) ? "human" : ispath(previous.mob_type, /mob/living/carbon/xenomorph) ? "xeno" : "other"
+			.["previous_role"] = previous.role
+			.["name"] = previous.name || .["name"]
+			if(show_history)
+				.["previous_id"] = previous.id
 
 /proc/overview_kind(mob/who)
 	if(isnewplayer(who))
