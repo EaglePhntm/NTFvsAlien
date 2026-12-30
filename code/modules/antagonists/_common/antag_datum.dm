@@ -9,6 +9,8 @@ GLOBAL_LIST_EMPTY(antagonists)
 	var/silent = FALSE							//Silent will prevent the gain/lose texts to show
 	var/can_coexist_with_others = TRUE			//Whether or not the person will be able to have more than one datum
 	var/list/typecache_datum_blacklist = list()	//List of datums this type can't coexist with
+	/// The most owned datums of this exact type that can exist at once in a round. 0 means no limit. Subtypes have their own limits.
+	var/max_count = 0
 	var/job_rank
 	var/replace_banned = TRUE //Should replace jobbanned player with ghosts if granted.
 	var/list/objectives = list()
@@ -45,6 +47,17 @@ GLOBAL_LIST_EMPTY(antagonists)
 		var/datum/antagonist/A = i
 		if(is_type_in_typecache(src, A.typecache_datum_blacklist))
 			return FALSE
+
+/// How many owned datums of this exact type exist right now.
+/datum/antagonist/proc/current_count()
+	. = 0
+	for(var/datum/antagonist/other in GLOB.antagonists)
+		if(other.type == type && other.owner)
+			.++
+
+/// Whether max_count has been reached for this exact type.
+/datum/antagonist/proc/at_capacity()
+	return max_count > 0 && current_count() >= max_count
 
 //This will be called in add_antag_datum before owner assignment.
 //Should return antag datum without owner.
@@ -138,9 +151,13 @@ GLOBAL_LIST_EMPTY(antagonists)
 
 //Called when using admin tools to give antag status
 /datum/antagonist/proc/admin_add(datum/mind/new_owner,mob/admin)
+	if(at_capacity())
+		to_chat(admin, span_warning("There are already [max_count] [name]\s this round."))
+		return
+	if(!new_owner.add_antag_datum(src))
+		return
 	message_admins("[key_name_admin(admin)] made [key_name_admin(new_owner)] into [name].")
 	log_admin("[key_name(admin)] made [key_name(new_owner)] into [name].")
-	new_owner.add_antag_datum(src)
 
 //Called when removing antagonist using admin tools
 /datum/antagonist/proc/admin_remove(mob/user)

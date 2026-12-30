@@ -14,7 +14,7 @@
 	if(S && S != A)
 		qdel(A)
 		A = S
-	if(!A.can_be_owned(src))
+	if(!A.can_be_owned(src) || A.at_capacity())
 		qdel(A)
 		return
 	A.owner = src

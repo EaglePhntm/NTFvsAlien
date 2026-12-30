@@ -107,10 +107,11 @@ GLOBAL_VAR(antag_prototypes)
 				else
 					continue //Let's skip subtypes of what we already shown.
 			else if(prototype.show_in_antagpanel)
-				if(prototype.can_be_owned(src))
-					possible_admin_antags += "<a href='byond://?src=[REF(src)];add_antag=[prototype.type]' title='[prototype.type]'>[prototype.name]</a>"
+				var/cap_note = prototype.max_count ? " ([prototype.current_count()]/[prototype.max_count])" : ""
+				if(prototype.can_be_owned(src) && !prototype.at_capacity())
+					possible_admin_antags += "<a href='byond://?src=[REF(src)];add_antag=[prototype.type]' title='[prototype.type]'>[prototype.name][cap_note]</a>"
 				else
-					possible_admin_antags += "<a class='linkOff'>[prototype.name]</a>"
+					possible_admin_antags += "<a class='linkOff' title='[prototype.at_capacity() ? "Limit reached" : "Cannot be owned"]'>[prototype.name][cap_note]</a>"
 			else
 				//We don't have it and it shouldn't be shown as an option to be added.
 				continue

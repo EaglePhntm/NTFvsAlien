@@ -323,13 +323,13 @@ GLOBAL_LIST_INIT(sabotage_targets, typecacheof(list(
 
 /datum/antagonist/colony/clf/veteran
 	name = "CLF Veteran"
-	description = "You fought for the Liberation Force, and the police know your name. You still have your gun, and a way to reach the cell. You have no way back to a normal life, no choice but to keep running or fighting."
+	description = "You fought for the Liberation Force, You still have your gun, and a way to reach the cell. You have no way back to a normal life, no choice but to keep hiding or fighting."
 	who_can = "Colonists only, except marshals"
 	show_in_antagpanel = TRUE
 	weight = 8
-	wanted = ANTAG_WANTED_NAMED
+	max_count = 2
 	crime = "Terrorism"
-	crime_details = "Known member of the Colonial Liberation Force. Armed. Do not approach alone."
+	crime_details = "suspected member of the Colonial Liberation Force. Likely armed."
 	gear = list(
 		/obj/item/weapon/gun/smg/uzi = 1,
 		/obj/item/ammo_magazine/smg/uzi = 4,

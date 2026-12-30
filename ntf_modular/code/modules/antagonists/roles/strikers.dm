@@ -18,6 +18,7 @@ GLOBAL_DATUM_INIT(strikers, /datum/striker_team, new)
 /datum/antagonist/colony/striker
 	name = "Striker"
 	show_in_antagpanel = TRUE
+	max_count = 0 // Any number of colonists can sign the petition.
 	weight = 0
 	wanted = ANTAG_NOT_WANTED
 	takes_antag_slot = FALSE

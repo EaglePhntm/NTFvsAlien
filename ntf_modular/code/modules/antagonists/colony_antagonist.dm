@@ -14,8 +14,8 @@
 	var/who_can = "Any colony or NTC, SOM, KN job, except the marshals"
 	/// How likely the roll picks it over the others. 0 keeps it out of the roll.
 	var/weight = 10
-	/// The most there can be at once.
-	var/max_count = 1
+	/// The most there can be at once. Subtypes inherit this unless they set their own max_count.
+	max_count = 1
 	/// Whether they use up one of the places the roll has. Recruits and people who arrive during the round don't.
 	var/takes_antag_slot = TRUE
 	/// Whether the authorities are looking for them, and how much they know.

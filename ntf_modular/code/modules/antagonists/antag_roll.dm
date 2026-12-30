@@ -80,7 +80,7 @@ GLOBAL_DATUM_INIT(antag_roller, /datum/antag_roller, new)
 	var/list/roles = get_colony_roles()
 	for(var/role_name in roles)
 		var/datum/antagonist/colony/role = roles[role_name]
-		if(role.weight <= 0 || length(get_antag_minds(role.type, TRUE)) >= role.max_count)
+		if(role.weight <= 0 || role.at_capacity())
 			continue
 		var/list/willing = list()
 		for(var/mob/living/carbon/human/candidate AS in candidates)

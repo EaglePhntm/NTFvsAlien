@@ -9,6 +9,7 @@
 /datum/antagonist/colony/clf/recruit
 	name = "CLF Recruit"
 	show_in_antagpanel = TRUE
+	max_count = 0 // The cell can recruit as many colonists as it likes.
 	weight = 0
 	wanted = ANTAG_NOT_WANTED
 	can_recruit = FALSE
