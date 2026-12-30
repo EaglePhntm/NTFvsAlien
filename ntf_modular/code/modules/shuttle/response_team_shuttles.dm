@@ -1,5 +1,5 @@
 /*
- * Response teams can bring their shuttle down on any open ground, like a Tadpole, or use one of the landing sites on the ships.
+ * Response teams can bring their shuttle down on any open ground, like a Tadpole, or use one of the landing sites on the ships and bases.
  * They land once. When they leave again, everybody aboard who still has a body of their own goes back to it.
  */
 
@@ -84,7 +84,7 @@
 		else
 			lines += "<a href='byond://?src=[REF(src)];depart=1'>Leave for good</a><br>"
 			lines += "It takes everybody aboard. Those who still have a body of their own go back to it."
-	var/datum/browser/popup = new(user, "computer", shuttle.name, 320, 260)
+	var/datum/browser/popup = new(user, "computer", "Response shuttle", 320, 340)
 	popup.set_content("<center>[lines.Join("<br>")]</center>")
 	popup.open()
 

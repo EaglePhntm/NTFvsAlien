@@ -44,7 +44,7 @@
 /obj/docking_port/mobile/ert/proc/auto_launch()
 	var/list/docks = get_destinations()
 	if(!length(docks))
-		return land_in_the_open() // NTF EDIT: Only the ships have landing sites for them.
+		return land_in_the_open() // NTF EDIT: Not every map has landing sites for them.
 	var/obj/docking_port/stationary/S = pick(docks)
 	SSshuttle.moveShuttle(id, S.id, TRUE)
 	return TRUE
