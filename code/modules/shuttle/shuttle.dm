@@ -427,8 +427,11 @@
 /obj/docking_port/mobile/Initialize(mapload)
 	. = ..()
 
+	// NTF EDIT START: This was the number of shuttles, so after one left, a new one could get the id of another and be sent off in its place.
+	var/static/unnamed_shuttles = 0
 	if(!id)
-		id = "[length(SSshuttle.mobile)]"
+		id = "[++unnamed_shuttles]"
+	// NTF EDIT END
 	if(name == "shuttle")
 		name = "shuttle[length(SSshuttle.mobile)]"
 
