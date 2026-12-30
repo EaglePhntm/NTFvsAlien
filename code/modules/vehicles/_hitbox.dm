@@ -129,6 +129,8 @@
 		return
 	if(HAS_TRAIT(arrived, TRAIT_IS_JUMPING))
 		return
+	if(istype(loc_entered, /turf/open/floor/plating/ground/trench) && istype(old_loc, /turf/open/floor/plating/ground/trench)) // Walking along a trench under us.
+		return
 	add_desant(arrived)
 
 ///signal handler when we leave a turf under the hitbox

@@ -15,6 +15,9 @@
  * trench and brings back the ground that was there.
  */
 
+/// What trenches with something built over them were like, by "x,y,z", so they come back the same.
+GLOBAL_LIST_EMPTY(covered_trenches)
+
 /turf/open/floor/plating/ground/trench
 	name = "trench"
 	desc = "A deep, narrow cut in the ground, shored up with planks."
@@ -33,6 +36,10 @@
 	var/old_icon_state
 	var/old_dir
 	var/old_baseturfs
+	/// How churned up the grass was: its wear, stage and sprite variant.
+	var/list/old_mud
+	/// Being filled in for good.
+	var/closing = FALSE
 
 /turf/open/floor/plating/ground/trench/ramp
 	name = "trench ramp"
@@ -46,10 +53,50 @@
 	RegisterSignals(src, list(COMSIG_TURF_JUMP_ENDED_HERE, COMSIG_TURF_THROW_ENDED_HERE), PROC_REF(on_landed))
 	update_appearance(UPDATE_OVERLAYS)
 
-// Added after the change, or it would take the place of other things' signals on this turf.
 /turf/open/floor/plating/ground/trench/AfterChange(flags, oldType)
 	. = ..()
+	var/where = "[x],[y],[z]"
+	var/list/kept = GLOB.covered_trenches[where]
+	if(kept)
+		GLOB.covered_trenches -= where
+		for(var/detail in kept)
+			vars[detail] = kept[detail]
+	// Added after the change, or it would take the place of other things' signals on this turf.
 	AddElement(/datum/element/submerge)
+	// Whatever was here already is down in it now.
+	for(var/atom/movable/thing as anything in src)
+		if(!HAS_TRAIT(thing, TRAIT_NOSUBMERGE))
+			thing.set_submerge_level(src, null, duration = 0.5 SECONDS)
+	update_trenches_around(src)
+
+// However it goes, the trenches next to it close their sides, and it's remembered in case it's only covered.
+/turf/open/floor/plating/ground/trench/ChangeTurf(path, list/new_baseturfs, flags)
+	var/list/kept
+	if(!closing)
+		kept = list()
+		for(var/detail in list("name", "color", "dirt_type", "is_ramp", "fill", "old_type", "old_icon_state", "old_dir", "old_baseturfs", "old_mud"))
+			kept[detail] = vars[detail]
+	var/where = "[x],[y],[z]"
+	. = ..()
+	var/turf/changed = .
+	if(!istype(changed))
+		return
+	if(!istype(changed, /turf/open/floor/plating/ground/trench))
+		if(kept)
+			GLOB.covered_trenches[where] = kept
+		// Tall grass and the like still hides what's in it.
+		if(changed.get_submerge_height())
+			changed.AddElement(/datum/element/submerge)
+			for(var/atom/movable/thing as anything in changed)
+				if(!HAS_TRAIT(thing, TRAIT_NOSUBMERGE))
+					thing.set_submerge_level(changed, null, duration = 0.1)
+	update_trenches_around(changed)
+
+/// Destroyed, it caves in, back to the ground it was dug in.
+/turf/open/floor/plating/ground/trench/ScrapeAway(amount = 1, flags)
+	if(!amount)
+		return
+	return fill_completely()
 
 /turf/open/floor/plating/ground/trench/Destroy(force)
 	UnregisterSignal(src, list(COMSIG_TURF_JUMP_ENDED_HERE, COMSIG_TURF_THROW_ENDED_HERE))
@@ -75,7 +122,7 @@
 /turf/open/floor/plating/ground/trench/get_submerge_height(turf_only = FALSE)
 	. = ..()
 	if(!turf_only)
-		. += is_ramp ? 4 : 9
+		. += is_ramp ? 4 : 11
 
 /turf/open/floor/plating/ground/trench/get_submerge_depth()
 	return is_ramp ? -3 : -7
@@ -137,17 +184,22 @@
 	var/ground_state = initial(icon_state) == icon_state ? null : icon_state
 	var/ground_dir = dir
 	var/list/ground_baseturfs = islist(baseturfs) ? baseturfs.Copy() : baseturfs
+	var/turf/open/ground/grass/grass = src
+	var/list/ground_mud
+	if(istype(grass) && grass.moist)
+		ground_mud = list(grass.mud_wear, grass.mud_stage, grass.mud_variant)
+		if(grass.icon != initial(grass.icon))
+			ground_state = null // The mud's, not the grass's.
+	GLOB.covered_trenches -= "[x],[y],[z]"
 	var/turf/open/floor/plating/ground/trench/trench = PlaceOnTop(/turf/open/floor/plating/ground/trench)
 	trench.old_type = ground_type
 	trench.old_icon_state = ground_state
 	trench.old_dir = ground_dir
 	trench.old_baseturfs = ground_baseturfs
+	trench.old_mud = ground_mud
 	trench.dirt_type = dug_type
 	trench.color = GLOB.dirt_colours["[dug_type]"]
 	drop_dirt(spoil || trench, TRENCH_DIRT, dug_type)
-	// Whoever was standing here is standing in it now.
-	for(var/mob/living/digger in trench)
-		digger.set_submerge_level(trench, null, duration = 0.5 SECONDS)
 	update_trenches_around(trench)
 	return trench
 
@@ -158,18 +210,17 @@
 /turf/open/floor/plating/ground/trench/proc/make_ramp()
 	if(is_ramp)
 		return FALSE
-	var/old_height = get_submerge_height()
 	is_ramp = TRUE
 	name = "trench ramp"
 	playsound(src, 'sound/effects/thud.ogg', 40, TRUE, 6)
-	if(old_height)
-		// Lifts anyone standing on it to the new level.
-		for(var/mob/living/stander in src)
-			if(HAS_TRAIT(stander, TRAIT_SUBMERGED))
-				is_ramp = FALSE
-				stander.set_submerge_level(null, src, duration = 0)
-				is_ramp = TRUE
-				stander.set_submerge_level(src, null, duration = 0.2 SECONDS)
+	// Lifts everyone and everything standing on it to the new level.
+	for(var/atom/movable/stander as anything in src)
+		if(HAS_TRAIT(stander, TRAIT_NOSUBMERGE) || !HAS_TRAIT(stander, TRAIT_SUBMERGED))
+			continue
+		is_ramp = FALSE
+		stander.set_submerge_level(null, src, duration = 0.1)
+		is_ramp = TRUE
+		stander.set_submerge_level(src, null, duration = 0.2 SECONDS)
 	update_appearance(UPDATE_OVERLAYS)
 	return TRUE
 
@@ -203,13 +254,24 @@
 	shovel.update_appearance(UPDATE_ICON)
 	update_appearance(UPDATE_OVERLAYS)
 
-/// Puts the old ground back.
+/// Puts the old ground back, and returns it.
 /turf/open/floor/plating/ground/trench/proc/fill_completely()
 	var/ground_state = old_icon_state
 	var/ground_dir = old_dir
-	var/turf/open/ground = ChangeTurf(old_type, old_baseturfs)
+	var/ground_baseturfs = old_baseturfs
+	var/list/ground_mud = old_mud
+	closing = TRUE
+	var/turf/open/ground = ChangeTurf(old_type, ground_baseturfs)
+	if(ground_baseturfs)
+		ground.baseturfs = ground_baseturfs
 	if(ground_dir)
 		ground.setDir(ground_dir)
+	var/turf/open/ground/grass/grass = ground
+	if(istype(grass) && ground_mud)
+		grass.mud_wear = ground_mud[1]
+		grass.mud_variant = ground_mud[3]
+		if(grass.mud_stage != ground_mud[2])
+			grass.set_mud_stage(ground_mud[2])
 	if(istype(ground, /turf/open/floor/plating/ground/snow))
 		// The snow that was on it is in a pile somewhere.
 		var/turf/open/floor/plating/ground/snow/cleared = ground
@@ -218,7 +280,7 @@
 		cleared.update_sides()
 	else if(ground_state)
 		ground.icon_state = ground_state
-	update_trenches_around(ground)
+	return ground
 
 /// Where dirt dug out of `target` by `digger` goes: beside the trench, on the digger's side if there's room.
 /proc/get_spoil_turf(turf/target, atom/digger)
@@ -237,7 +299,7 @@
 
 /turf/open/floor/plating/ground/trench/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	var/obj/vehicle/vehicle = arrived
-	var/bridging = istype(vehicle) && !is_ramp && vehicle.spans_trench(src, get_dir(old_loc, src) || vehicle.dir)
+	var/bridging = istype(vehicle) && (vehicle.hovers_over_trenches() || (!is_ramp && vehicle.spans_trench(src, get_dir(old_loc, src) || vehicle.dir)))
 	if(bridging)
 		ADD_TRAIT(vehicle, TRAIT_NOSUBMERGE, TRENCH_TRAIT)
 	. = ..()
@@ -273,7 +335,8 @@
 	return ..()
 
 /// TRUE if `leaving` can't just walk out towards `direction`. Starts it climbing if it can climb.
-/turf/open/floor/plating/ground/trench/proc/holds(atom/movable/leaving, direction)
+/// `steering` is what its driver is pressing, if that isn't the way it's going.
+/turf/open/floor/plating/ground/trench/proc/holds(atom/movable/leaving, direction, steering = direction)
 	if(is_ramp || leaving.throwing || HAS_TRAIT(leaving, TRAIT_LEAVING_TRENCH) || HAS_TRAIT(leaving, TRAIT_NOSUBMERGE) || (leaving.status_flags & INCORPOREAL))
 		return FALSE
 	var/turf/beyond = get_step(src, direction)
@@ -298,7 +361,7 @@
 		if(!vehicle.gets_stuck_in_trench())
 			return FALSE
 		if(!beyond.density && !HAS_TRAIT(vehicle, TRAIT_CLIMBING_TRENCH))
-			INVOKE_ASYNC(vehicle, TYPE_PROC_REF(/obj/vehicle, climb_out_of_trench), src, direction)
+			INVOKE_ASYNC(vehicle, TYPE_PROC_REF(/obj/vehicle, climb_out_of_trench), src, steering)
 		return TRUE
 	return FALSE
 
@@ -333,6 +396,8 @@
 
 /// TRUE if it's long enough to pass over `trench` going `direction` instead of dropping in.
 /obj/vehicle/proc/spans_trench(turf/trench, direction)
+	if(hovers_over_trenches())
+		return TRUE
 	var/span = get_trench_span()
 	if(!span)
 		return FALSE
@@ -341,6 +406,27 @@
 	if(span > 1)
 		across = min(across, get_trench_width(trench, turn(direction, 90), span + 1))
 	return across <= span
+
+/// TRUE for hover tanks, hover bikes and flying drones, which float over any trench as they do over barricades.
+/obj/vehicle/proc/hovers_over_trenches()
+	return !!(initial(pass_flags) & PASS_DEFENSIVE_STRUCTURE)
+
+// A vehicle long enough to cross a trench goes over the heads of anyone down in it.
+/mob/living/CanAllowThrough(atom/movable/mover, turf/target)
+	. = ..()
+	var/turf/open/floor/plating/ground/trench/trench = loc
+	if(. || !istype(trench) || trench.is_ramp)
+		return
+	var/obj/vehicle/vehicle = mover
+	if(isliving(mover)) // Whoever's riding it goes over with it.
+		var/mob/living/rider = mover
+		vehicle = rider.buckled
+	if(!istype(vehicle))
+		return
+	var/heading = get_dir(vehicle, src)
+	if(!heading || ISDIAGONALDIR(heading)) // Off to one side of something wide.
+		heading = vehicle.dir
+	return vehicle.spans_trench(trench, heading)
 
 /// How many tiles of trench run through `trench` along `direction`, counting no further than `limit`.
 /proc/get_trench_width(turf/trench, direction, limit = 6)
@@ -417,9 +503,27 @@
 // Armoured vehicles don't use Move(), so the edge of a trench has to be asked first.
 /obj/vehicle/sealed/armored/vehicle_move(mob/living/user, direction)
 	var/turf/open/floor/plating/ground/trench/trench = loc
-	if(istype(trench) && (direction == dir || direction == REVERSE_DIR(dir)) && trench.holds(src, direction))
-		return FALSE
+	if(istype(trench))
+		var/heading = get_heading(direction)
+		if(heading && trench.holds(src, heading, direction))
+			return FALSE
 	return ..()
+
+/// Which way its middle would go if its driver pressed `direction`, or null if it would only turn.
+/obj/vehicle/sealed/armored/proc/get_heading(direction)
+	// Trucks go forwards, go backwards and turn, whichever way they face.
+	if(istype(hitbox, /obj/hitbox/two_three))
+		switch(direction)
+			if(NORTH)
+				return dir
+			if(SOUTH)
+				return REVERSE_DIR(dir)
+			if(NORTHEAST)
+				return turn(dir, -45)
+			if(SOUTHEAST)
+				return turn(dir, -135)
+		return null
+	return (direction == dir || direction == REVERSE_DIR(dir)) ? direction : null
 
 /obj/vehicle/sealed/armored/step_out_of_trench(mob/living/driver, direction)
 	vehicle_move(driver, direction)
