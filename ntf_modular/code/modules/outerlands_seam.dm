@@ -171,7 +171,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 	if(ready)
 		update_copies()
 		return
-	if(building || ready == FALSE || !length(GLOB.outerlands_exits))
+	if(building || ready == FALSE || !length(SSouterlands.ways_out()))
 		return
 	if(isnull(laid_out))
 		building = TRUE
@@ -221,7 +221,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 	var/started = REALTIMEOFDAY
 	ground_z = SSmapping.levels_by_trait(ZTRAIT_GROUND)[1]
 	outer_z = world.maxz
-	for(var/obj/structure/outerlands_exit/way AS in GLOB.outerlands_exits) // Some are on the open level above the ground.
+	for(var/turf/way AS in SSouterlands.ways_out()) // Some are on the open level above the ground.
 		outer_z = min(outer_z, way.z)
 	for(var/x in road_x - 1 to road_x + 1)
 		if(!walkable(locate(x, world.maxy - 1, outer_z)))

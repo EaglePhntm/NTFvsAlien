@@ -4817,7 +4817,7 @@
 	pixel_y = 5;
 	pixel_x = -10
 	},
-/obj/machinery/computer/objectives{
+/obj/machinery/computer/objectives/coe{
 	pixel_y = 5;
 	pixel_x = 8
 	},

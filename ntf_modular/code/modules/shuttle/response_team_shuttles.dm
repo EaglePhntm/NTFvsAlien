@@ -136,3 +136,13 @@
 	var/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/response_team/console = istype(eye) ? eye.origin : null
 	if(istype(console) && console.shuttle_port.mode == SHUTTLE_CALL)
 		console.release_pilot()
+
+// ---- For every shuttle that can pick where it lands ----
+
+/// The green of these tiles is so dark that it looks like a shadow on the ground.
+/obj/machinery/computer/camera_advanced/shuttle_docker/checkLandingSpot()
+	. = ..()
+	var/static/list/bright_green = list(1,0,0, 0,3.5,0, 0,0,1)
+	var/mob/camera/aiEye/remote/shuttle_docker/the_eye = eyeobj
+	for(var/image/tile AS in the_eye?.placement_images)
+		tile.color = tile.icon_state == "green" ? bright_green : null

@@ -5,7 +5,9 @@
  * Without either, like on a station, people need a shuttle. Every base has one (shuttle/base_shuttles.dm).
  *
  * For mappers:
- * - /obj/structure/outerlands_exit, in outerlands.dmm, is where people leave from.
+ * - The road at the northern edge of outerlands.dmm is the way out. People walk from it into the mountain pass.
+ * - /obj/structure/outerlands_exit, in outerlands.dmm, is a trail marker with ropes that lead to the pass. It's optional,
+ *   but ground maps with placed entrances need one, or nobody can get back to them.
  * - /obj/effect/landmark/outerlands_arrival, in outerlands.dmm, is an entrance to the outerlands.
  * - /obj/effect/landmark/ground_arrival, on a ground map, is an entrance back into it. People can only pick sides that have one.
  *   For both, dir is the side of the ground map it's for. A side without any in the outerlands uses all of them.
@@ -103,18 +105,36 @@ SUBSYSTEM_DEF(outerlands)
 	var/list/travellers = list()
 	/// The entrance that was settled on for each side without a placed one: "ground" or "outer" and the dir -> turf.
 	var/list/entrances = list()
+	/// The end of the outerlands' road.
+	var/turf/road_end
 
 /datum/controller/subsystem/outerlands/stat_entry(msg)
 	msg = "Travellers:[length(travellers)]"
 	return ..()
 
 /datum/controller/subsystem/outerlands/fire(resumed)
-	if(!(SSticker.mode.round_type_flags2 & MODE_2_OUTERLANDS_TRAVEL) || !length(GLOB.outerlands_exits) || !has_way_over_land())
+	if(!(SSticker.mode.round_type_flags2 & MODE_2_OUTERLANDS_TRAVEL) || !length(ways_out()) || !has_way_over_land())
 		return
 	if(!edges)
 		find_edges()
 	for(var/mob/living/traveller in GLOB.player_list)
 		check_traveller(traveller)
+
+/// Where people leave the outerlands from: the trail markers, or the end of the road if there aren't any. Empty without an outerlands map.
+/datum/controller/subsystem/outerlands/proc/ways_out()
+	. = list()
+	for(var/obj/structure/outerlands_exit/way AS in GLOB.outerlands_exits)
+		. += get_turf(way)
+	if(length(.))
+		return
+	var/area/outerlands/land = GLOB.areas_by_type[/area/outerlands]
+	if(!road_end && land)
+		for(var/z in SSmapping.levels_by_trait(ZTRAIT_ANTAG_MAIN_SHIP)) // The lowest one is the ground. The caves below it are an area of their own.
+			if(length(land.get_turfs_by_zlevel(z)))
+				road_end = locate(SSouterlands_seam.road_x, world.maxy - 1, z)
+				break
+	if(road_end)
+		. += road_end
 
 /// Whether people can get to this map and back without a shuttle.
 /datum/controller/subsystem/outerlands/proc/has_way_over_land()
@@ -186,14 +206,15 @@ SUBSYSTEM_DEF(outerlands)
 	var/turf/placed = placed_entrance(GLOB.outerlands_arrivals, edge) || placed_entrance(GLOB.outerlands_arrivals)
 	if(placed)
 		return placed
-	if(!length(GLOB.outerlands_exits))
+	var/list/ways = ways_out()
+	if(!length(ways))
 		return null
 	var/list/spots = list()
-	for(var/obj/structure/outerlands_exit/way AS in GLOB.outerlands_exits)
+	for(var/turf/way AS in ways)
 		for(var/turf/open/spot in RANGE_TURFS(LANDING_RANGE, way))
 			if(istype(spot.loc, /area/outerlands))
 				spots += spot
-	return settle_entrance("outer[edge]", spots) || find_landing_near(get_turf(pick(GLOB.outerlands_exits)))
+	return settle_entrance("outer[edge]", spots) || find_landing_near(pick(ways))
 
 /// A clear spot at a placed entrance, for one side or for any. Null if there isn't one.
 /datum/controller/subsystem/outerlands/proc/placed_entrance(list/placed, edge)
