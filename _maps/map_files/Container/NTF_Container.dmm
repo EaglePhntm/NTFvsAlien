@@ -18088,9 +18088,14 @@
 /obj/structure/window/reinforced/toughened{
 	dir = 1
 	},
-/obj/machinery/computer/security/marinemainship_network,
+/obj/machinery/computer/security/marinemainship_network{
+	pixel_x = -6
+	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
 /obj/structure/table/black,
+/obj/machinery/computer/objectives{
+	pixel_x = 10
+	},
 /turf/open/floor/mainship/floor,
 /area/mainship/command/cic)
 "rcK" = (

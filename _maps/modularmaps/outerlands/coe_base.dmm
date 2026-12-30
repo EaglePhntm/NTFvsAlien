@@ -2185,6 +2185,7 @@
 	pixel_x = -4;
 	pixel_y = 15
 	},
+/obj/effect/map_spawner/bica,
 /turf/open/floor/purpthree,
 /area/antag_ship/cult_base/real/reedroom)
 "wI" = (
@@ -2946,6 +2947,10 @@
 	info = "On behalf of the Hivelord blessed with visions of peace and a mind rife with particularities, we hope you enjoy your stay within the church she had a major hand in renovating."
 	},
 /obj/structure/table/urban/shiny_black,
+/obj/item/flashlight/lamp/green{
+	pixel_x = 6;
+	pixel_y = 17
+	},
 /turf/open/floor/wood/fancy,
 /area/antag_ship/cult_base/real/reedroom)
 "Eo" = (
@@ -3791,6 +3796,7 @@
 "Oj" = (
 /obj/structure/table/urban/shiny_brown,
 /obj/structure/table/urban/shiny_brown,
+/obj/effect/map_spawner/gas_grenade_box,
 /turf/open/floor/purpthree{
 	dir = 10
 	},
@@ -4808,11 +4814,12 @@
 	},
 /obj/structure/table/urban/shiny_black,
 /obj/machinery/computer/communications/coe{
-	pixel_y = 5
+	pixel_y = 5;
+	pixel_x = -10
 	},
-/obj/item/flashlight/lamp/green{
-	pixel_x = -16;
-	pixel_y = 17
+/obj/machinery/computer/objectives{
+	pixel_y = 5;
+	pixel_x = 8
 	},
 /turf/open/floor/wood/fancy,
 /area/antag_ship/cult_base/real/reedroom)

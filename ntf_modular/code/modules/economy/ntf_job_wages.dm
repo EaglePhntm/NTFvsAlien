@@ -17,28 +17,6 @@
 		var/wage = DEFAULT_WAGE
 		var/path = "[J.type]"
 
-		// Baseline by role family
-		if(findtext(path, "/captain") || findtext(path, "/commander") || findtext(path, "/admiral") || findtext(path, "/liaison"))
-			wage = 250
-		else if(findtext(path, "/fieldcommander"))
-			wage = 200
-		else if(findtext(path, "/staffofficer") || findtext(path, "/chief") || findtext(path, "/professor"))
-			wage = 150
-		else if(findtext(path, "/pilot") || findtext(path, "/officer") || findtext(path, "/leader"))
-			wage = 100
-		else if(findtext(path, "/medic") || findtext(path, "/corpsman") || findtext(path, "/engineer") || findtext(path, "/researcher"))
-			wage = 75
-		else if(findtext(path, "/specialist") || findtext(path, "/veteran") || findtext(path, "/smartgunner"))
-			wage = 75
-		else if(findtext(path, "/squad/standard") || findtext(path, "/standard"))
-			wage = DEFAULT_WAGE
-		else if(findtext(path, "/survivor") || findtext(path, "/civilian") || findtext(path, "/colonist") || findtext(path, "/chef") )
-			wage = DEFAULT_WAGE * 0.75
-		else if(findtext(path, "/silicon/synthetic"))
-			wage = 75
-		else if(findtext(path, "/silicon/ai") || findtext(path, "/clf") || findtext(path, "/prisoner") || findtext(path, "/cult"))
-			wage = 0
-
 		// Department tuning
 		switch(department_for_job(J))
 			if(COMMAND_DEPARTMENT)
@@ -56,14 +34,36 @@
 			if("Service")
 				wage = max(wage, DEFAULT_WAGE * 0.5)
 
+		// Baseline by role family
+		if(findtext(path, "/captain") || findtext(path, "/commander") || findtext(path, "/admiral") || findtext(path, "/liaison"))
+			wage = 200
+		else if(findtext(path, "/fieldcommander"))
+			wage = 150
+		else if(findtext(path, "/staffofficer") || findtext(path, "/chief") || findtext(path, "/professor"))
+			wage = 125
+		else if(findtext(path, "/pilot") || findtext(path, "/officer") || findtext(path, "/leader"))
+			wage = 100
+		else if(findtext(path, "/medic") || findtext(path, "/corpsman") || findtext(path, "/engineer") || findtext(path, "/researcher"))
+			wage = 75
+		else if(findtext(path, "/specialist") || findtext(path, "/veteran") || findtext(path, "/smartgunner"))
+			wage = 75
+		else if(findtext(path, "/squad/standard") || findtext(path, "/standard") || findtext(path, "/chef"))
+			wage = DEFAULT_WAGE
+		else if(findtext(path, "/survivor") || findtext(path, "/civilian") || findtext(path, "/colonist") || findtext(path, "/cult"))
+			wage = DEFAULT_WAGE * 0.75
+		else if(findtext(path, "/silicon/synthetic"))
+			wage = 75
+		else if(findtext(path, "/silicon/ai") || findtext(path, "/clf") || findtext(path, "/prisoner"))
+			wage = 0
+
 		GLOB.job_wages[J.type] = round(wage, 1)
 
-	set_job_wage_if_exists(/datum/job/icc/security/marshal, 150, faction, jobs)
-	set_job_wage_if_exists(/datum/job/icc/security/investigator, 100, faction, jobs)
-	set_job_wage_if_exists(/datum/job/icc/security/deputy, 90, faction, jobs)
-	set_job_wage_if_exists(/datum/job/icc/security/paramedic, 100, faction, jobs)
-	set_job_wage_if_exists(/datum/job/icc/security/prison_guard, 80, faction, jobs)
-	set_job_wage_if_exists(/datum/job/icc/security/k99_handler, 90, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/marshal, DEFAULT_WAGE * 1.5, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/investigator, DEFAULT_WAGE * 1.2, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/deputy, DEFAULT_WAGE * 1.1, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/paramedic, DEFAULT_WAGE * 1.2, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/prison_guard, DEFAULT_WAGE * 1.1, faction, jobs)
+	set_job_wage_if_exists(/datum/job/icc/security/k99_handler, DEFAULT_WAGE * 1.2, faction, jobs)
 
 /proc/set_job_wage_if_exists(job_type, amount, faction = null, list/jobs = null)
 	if(!ispath(job_type, /datum/job))

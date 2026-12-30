@@ -2342,7 +2342,12 @@
 /area/template_noop)
 "LU" = (
 /obj/structure/table/reinforced/prison,
-/obj/machinery/computer/communications/cm,
+/obj/machinery/computer/communications/cm{
+	pixel_x = -10
+	},
+/obj/machinery/computer/objectives/cm{
+	pixel_x = 10
+	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/commcenter)
 "Mi" = (

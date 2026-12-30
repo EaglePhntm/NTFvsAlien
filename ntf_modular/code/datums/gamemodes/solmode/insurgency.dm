@@ -108,7 +108,6 @@
 		/datum/job/terragov/civilian/liaison_novamed = 1,
 		/datum/job/terragov/civilian/liaison_transco = 1,
 		/datum/job/icc/liaison_cm = 1,
-		/datum/job/cult/liaison_cult = 1,
 		/datum/job/som/civilian/liaison_som = 1,
 		/datum/job/vsd_squad/liaison_kurogane = 1,
 		/datum/job/icc/department_head = 4,
