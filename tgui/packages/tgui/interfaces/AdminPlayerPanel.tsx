@@ -33,6 +33,7 @@ type Player = {
   disconnected_ago?: number;
   connected_ago?: number;
   times_connected: number;
+  round_seconds: number;
   idle?: number;
   rank?: string;
   ip?: string;
@@ -40,8 +41,12 @@ type Player = {
   byond_version?: string;
   first_seen?: string;
   account_date?: string;
-  related_cid?: string;
-  related_ip?: string;
+  matches?: {
+    cid: string;
+    ip: string;
+    round_cid: boolean;
+    round_ip: boolean;
+  };
   names: string[];
   muted?: number;
   last_name?: string;
@@ -84,6 +89,7 @@ type Body = {
 type TraitInfo = { id: string; name: string; about: string };
 
 type Data = AdminWindowData & {
+  database_issue?: string | null;
   player?: Player;
   mob?: Mob;
   moved_to?: { name: string; role: string };
@@ -93,6 +99,7 @@ type Data = AdminWindowData & {
   transformations: Record<string, Record<string, string>>;
   mutes: { name: string; flag: number }[];
   ban_database: boolean;
+  exp_tracking: boolean;
 };
 
 const TABS: [string, string][] = [
@@ -106,7 +113,10 @@ const TABS: [string, string][] = [
 export const AdminPlayerPanel = () => {
   const { act, data } = useBackend<Data>();
   const { player, mob, moved_to } = data;
-  const [selectedTab, setTab] = useSharedState('tab', 'Actions');
+  const [selectedTab, setTab] = useSharedState(
+    'tab',
+    !mob && player ? 'Account' : 'Actions',
+  );
   const tab =
     selectedTab === 'Bodies' && !data.rights.logs ? 'Actions' : selectedTab;
   const tabs = TABS.filter(([name]) => name !== 'Bodies' || data.rights.logs);
@@ -137,7 +147,8 @@ export const AdminPlayerPanel = () => {
             )}
             {!mob && (
               <NoticeBox>
-                The mob is gone. Everything about the player still works.
+                This body is gone.{' '}
+                {player && 'You can still review the account for this round.'}
               </NoticeBox>
             )}
           </Stack.Item>
@@ -267,7 +278,8 @@ const Header = () => {
         </Button>
         <Button
           icon="note-sticky"
-          disabled={!rights.ban || !player}
+          disabled={!rights.ban || !player || !!data.database_issue}
+          tooltip={data.database_issue || undefined}
           onClick={() => act('notes', { ckey })}
         >
           Notes
@@ -494,6 +506,12 @@ const Account = () => {
   return (
     <>
       <Section title="Discipline">
+        {data.database_issue && (
+          <Box mb={1} color="average">
+            {data.database_issue} Saved notes, local bans and historical
+            playtime are unavailable.
+          </Box>
+        )}
         <ActionButton
           action="kick"
           icon="ban"
@@ -506,12 +524,20 @@ const Account = () => {
           action="ban"
           icon="gavel"
           color="bad"
-          blocked={noBan}
+          blocked={noBan || data.database_issue || false}
           tooltip="Works after they disconnect too"
         >
           Ban
         </ActionButton>
-        <ActionButton action="playtime" icon="clock" blocked={offline}>
+        <ActionButton
+          action="playtime"
+          icon="clock"
+          blocked={
+            offline ||
+            data.database_issue ||
+            (!data.exp_tracking && 'Playtime tracking is disabled')
+          }
+        >
           Playtime
         </ActionButton>
         <ActionButton
@@ -574,36 +600,53 @@ const Account = () => {
             {player.times_connected > 1 &&
               `, ${player.times_connected} times this round`}
           </LabeledList.Item>
+          <LabeledList.Item label="Connected this round">
+            {duration(player.round_seconds)}
+          </LabeledList.Item>
           {!!rights.ban && (
             <>
               <LabeledList.Item label="Computer ID">
                 {player.cid || '-'}{' '}
-                <Button selected={showCid} onClick={() => setShowCid(!showCid)}>
-                  Accounts with this ID
-                </Button>
-                {showCid && <Box>{player.related_cid || 'None'}</Box>}
+                {!!player.cid && player.matches && (
+                  <>
+                    <Button
+                      selected={showCid}
+                      onClick={() => setShowCid(!showCid)}
+                    >
+                      Accounts with this ID
+                      {player.matches.round_cid ? ' this round' : ''}
+                    </Button>
+                    {showCid && <Box>{player.matches.cid || 'None'}</Box>}
+                  </>
+                )}
               </LabeledList.Item>
               <LabeledList.Item label="IP address">
                 {player.ip || '-'}{' '}
-                <Button selected={showIp} onClick={() => setShowIp(!showIp)}>
-                  Accounts with this IP
-                </Button>
-                {showIp && <Box>{player.related_ip || 'None'}</Box>}
+                {!!player.ip && player.matches && (
+                  <>
+                    <Button
+                      selected={showIp}
+                      onClick={() => setShowIp(!showIp)}
+                    >
+                      Accounts with this IP
+                      {player.matches.round_ip ? ' this round' : ''}
+                    </Button>
+                    {showIp && <Box>{player.matches.ip || 'None'}</Box>}
+                  </>
+                )}
               </LabeledList.Item>
-              {[player.related_ip, player.related_cid].some(
-                (value) => value && value !== 'Requires database',
-              ) && (
-                <LabeledList.Item label="Warning" color={DANGER}>
-                  This player has related accounts
+              {!!(player.matches?.ip || player.matches?.cid) && (
+                <LabeledList.Item label="Shared identifiers" color={DANGER}>
+                  Another account used the same IP or computer ID.
                 </LabeledList.Item>
               )}
             </>
           )}
           <LabeledList.Item label="First seen here">
-            {player.first_seen || '—'}
+            {player.first_seen || 'Unknown'}
           </LabeledList.Item>
           <LabeledList.Item label="BYOND account made">
-            {player.account_date || '—'}
+            {player.account_date || 'Unknown'}
           </LabeledList.Item>
           <LabeledList.Item label="BYOND version">
             {player.byond_version || '—'}

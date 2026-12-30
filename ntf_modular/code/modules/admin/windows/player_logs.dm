@@ -18,8 +18,10 @@
 	. = ..()
 	if(!.)
 		return
-	var/datum/player_details/details = get_details()
-	var/mob/body = get_target()
+	. += log_data(get_details(), get_target())
+
+/datum/admin_window/player/logs/proc/log_data(datum/player_details/details, mob/body)
+	. = list()
 	var/datum/body_record/body_record = record || body?.body_record
 	var/from_player = by_player && details
 	var/list/logs = from_player ? details.logging : (body_record?.logs || body?.logging)

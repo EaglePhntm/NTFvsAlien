@@ -361,6 +361,8 @@ GENERAL_PROTECT_DATUM(/datum/player_details)
 	/// When they first connected this round.
 	var/first_connected
 	var/last_connected
+	/// Deciseconds connected before the latest session, excluding gaps between sessions.
+	var/previous_connection_time = 0
 	/// When they disconnected, or null while they're connected.
 	var/disconnected_at
 	var/times_connected = 0
@@ -382,11 +384,22 @@ GENERAL_PROTECT_DATUM(/datum/player_details)
 /datum/player_details/proc/note_connection(client/player)
 	ckey = player.ckey
 	key = player.key
-	first_connected ||= world.time
+	start_session()
+	update_account(player)
+
+/datum/player_details/proc/start_session()
+	previous_connection_time = round_connection_time()
+	if(isnull(first_connected))
+		first_connected = world.time
 	last_connected = world.time
 	disconnected_at = null
 	times_connected++
-	update_account(player)
+
+/datum/player_details/proc/round_connection_time()
+	if(isnull(last_connected))
+		return 0
+	var/session_end = isnull(disconnected_at) ? world.time : disconnected_at
+	return previous_connection_time + max(0, session_end - last_connected)
 
 /datum/player_details/proc/update_account(client/player)
 	ip = player.address

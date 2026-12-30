@@ -36,6 +36,16 @@ Open the individual **Player Panel** and select **Bodies** to see the living mob
 
 From the other direction, right-click a mob and choose **Show Body History**, or right-click an object and choose **Whose Body Is This**. A tracked piece links to its body. If there is no record on the object, the window looks for bodies, pieces or deaths within seven tiles. History and log views require log access as well as admin access. These records last for the current round. A body keeps its player list and up to 200 recent events.
 
+## Running without a database
+
+The player list, body history, logs and combat map use the current round's in-memory records. They remain available after a disconnect. A restart clears those records. If the body is gone, a newly opened player panel starts on **Account**.
+
+**Connected this round** adds up sessions, including time in the lobby and as a ghost. It excludes time disconnected. If a historical IP or computer ID lookup never returned a result, admins with ban rights can compare the latest identifiers of accounts seen this round. Those buttons say **this round**. Shared identifiers alone do not establish who controlled an account.
+
+When SQL is disabled or disconnected, the panel explains why saved notes, local bans and historical playtime are unavailable. Refreshing the panel does not initiate a database connection. Kicking and muting still require a connected target and the usual rights. The other-server ban lookup has its own configuration.
+
+![Account tab with SQL disabled, showing a shared IP for two fictional accounts this round](combat-overview/AccountOffline.png)
+
 ## Player logs
 
 **Source** selects the account across bodies or one body across occupants. Under **Combine**, click a type to show it alone, then click more to include them. For example, select **Attacks**, **Received**, **Speech** and **Surrenders** to read those events together in time order. A check marks each selected type. Click again to remove it. Removing the last selection restores **Everything**.
@@ -68,6 +78,12 @@ The previous overview put a single circle at the centre of each fight's bounding
 - The server retains up to 4,096 recent target samples for the round, removing the oldest 256 at a time. A warning appears when the requested history may be incomplete. Up to 500 fight summaries are retained separately. When no matching samples remain, Auto uses summary totals and pins show fight IDs.
 
 ## Review and verification
+
+### Database outage checks
+
+The focused admin window test passed in two isolated BYOND 516.1669 worlds. One had SQL disabled. The other enabled SQL and used a closed loopback port, with the connection failure confirmed in the server log. The tests exercise the roster, reconnect timing, restricted identifiers, account matching, account and deleted-body logs, body occupants, and combat tracking. Both worlds used synthetic player records and a test map. The focused build excluded unrelated failing mech and armour tests and a problematic map item. These runs did not connect live players or write to a database.
+
+The screenshot uses the compiled TGUI with synthetic data. For a live check, connect two players with SQL disabled, change bodies, disconnect one player and inspect their **Logs** and **Bodies**. Reconnect and verify that time away was excluded. Repeat with an unreachable database and check that the account panel reports the outage.
 
 The screenshots show separate examples using the compiled TGUI with synthetic fights and accounts on game-generated minimaps. They were captured locally in desktop Chrome. The current overview example has six recent fights across two levels, one older fight and two empty levels. The earlier screenshots are historical examples from separate runs. No live player records were used in the screenshots.
 

@@ -69,6 +69,29 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 	)
 	.["ban_database"] = !!CONFIG_GET(string/centcom_ban_db)
 
+/// Historical matches come from the login lookup. If it never ran, compare only
+/// the latest identifiers held for each account this round. Never infer ownership.
+/datum/player_details/proc/account_matches(list/players = GLOB.player_details)
+	var/round_ip = isnull(related_accounts_ip) || related_accounts_ip == "Requires database"
+	var/round_cid = isnull(related_accounts_cid) || related_accounts_cid == "Requires database"
+	var/list/ip_matches = list()
+	var/list/cid_matches = list()
+	if(round_ip || round_cid)
+		for(var/player_key in players)
+			var/datum/player_details/other = players[player_key]
+			if(player_key == ckey || isnull(other.first_connected))
+				continue
+			if(round_ip && ip && other.ip == ip)
+				ip_matches += player_key
+			if(round_cid && cid && other.cid == cid)
+				cid_matches += player_key
+	return list(
+		"ip" = round_ip ? jointext(ip_matches, ", ") : related_accounts_ip,
+		"cid" = round_cid ? jointext(cid_matches, ", ") : related_accounts_cid,
+		"round_ip" = round_ip,
+		"round_cid" = round_cid,
+	)
+
 /datum/admin_window/player/panel/ui_data(mob/user)
 	. = ..()
 	if(!.)
@@ -77,6 +100,8 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 	var/client/player = ckey && GLOB.directory[ckey]
 	var/mob/body = get_target()
 	// TGUI merges updates. Clear fields that can disappear between two refreshes.
+	.["database_issue"] = database_issue()
+	.["exp_tracking"] = !!CONFIG_GET(flag/use_exp_tracking)
 	.["mob"] = null
 	.["player"] = null
 	.["bodies"] = list()
@@ -94,6 +119,7 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 			"disconnected_ago" = player ? null : seconds_since(details.disconnected_at),
 			"connected_ago" = seconds_since(details.last_connected),
 			"times_connected" = details.times_connected,
+			"round_seconds" = round(details.round_connection_time() / (1 SECONDS)),
 			"idle" = player && player.inactivity > 5 MINUTES ? round(player.inactivity / (1 SECONDS)) : null,
 			"rank" = details.rank,
 			"ip" = show_identifiers ? details.ip : null,
@@ -101,8 +127,7 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 			"byond_version" = details.byond_version,
 			"first_seen" = details.player_join_date,
 			"account_date" = details.account_join_date,
-			"related_cid" = show_identifiers ? details.related_accounts_cid : null,
-			"related_ip" = show_identifiers ? details.related_accounts_ip : null,
+			"matches" = show_identifiers ? details.account_matches() : null,
 			"names" = details.played_names,
 			"muted" = player?.prefs?.muted,
 			"last_name" = details.last_name,
@@ -171,13 +196,15 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 	// Things to do with the player, whether they're connected or not.
 	switch(action)
 		if("kick", "playtime")
+			if(action == "playtime" && (!CONFIG_GET(flag/use_exp_tracking) || !database_ready()))
+				return TRUE
 			// Account actions always follow the account, even when inspecting an old body.
 			var/client/connected = ckey && GLOB.directory[ckey]
 			if(connected?.mob && connected.ckey == ckey)
 				run_link(list("[action]" = REF(connected.mob)))
 			return
 		if("ban")
-			if(details && check_rights(R_BAN))
+			if(details && check_rights(R_BAN) && database_ready())
 				run_link(list("newbankey" = details.key, "newbanip" = details.ip, "newbancid" = details.cid))
 			return
 		if("ban_database")

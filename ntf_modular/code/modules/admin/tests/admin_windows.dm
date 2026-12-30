@@ -62,6 +62,28 @@
 	details.ckey = "paneltest"
 	details.ip = "192.0.2.1"
 	details.cid = "1234"
+	var/datum/admin_window/player_overview/roster = allocate(/datum/admin_window/player_overview)
+	if(!CONFIG_GET(flag/sql_enabled))
+		TEST_ASSERT_EQUAL(roster.database_issue(), "SQL is disabled on this server.", "Disabled SQL presented as usable")
+	else if(!SSdbcore.IsConnected())
+		TEST_ASSERT_EQUAL(roster.database_issue(), "The database is offline.", "Database outage presented as usable")
+	else
+		TEST_ASSERT(isnull(roster.database_issue()), "Online database presented as unavailable")
+	var/list/accounts = list()
+	accounts[details.ckey] = details
+	TEST_ASSERT(!length(roster.round_players(FALSE, accounts)), "Listed an account that never connected")
+	details.first_connected = 0
+	details.last_connected = 0
+	details.disconnected_at = 10 SECONDS
+	TEST_ASSERT_EQUAL(details.round_connection_time(), 10 SECONDS, "Disconnect time was counted as play")
+	var/list/left = roster.round_players(FALSE, accounts)
+	TEST_ASSERT(length(left) == 1 && !left[1]["connected"] && left[1]["ckey"] == details.ckey, "Disconnect removed a player without account metadata")
+	details.start_session()
+	TEST_ASSERT_EQUAL(details.first_connected, 0, "Reconnect replaced a time-zero first connection")
+	TEST_ASSERT_EQUAL(details.round_connection_time(), 10 SECONDS, "Reconnect lost the previous session or counted the gap")
+	details.last_connected = world.time - 5 SECONDS
+	details.disconnected_at = world.time
+	TEST_ASSERT_EQUAL(details.round_connection_time(), 15 SECONDS, "Reconnect double-counted time")
 	var/list/row = details.overview_row(FALSE)
 	TEST_ASSERT(!row["ip"] && !row["cid"], "Overview included restricted identifiers")
 	row = details.overview_row(TRUE)
@@ -104,11 +126,23 @@
 	TEST_ASSERT_EQUAL(panel.get_target(), first, "Wrong body selected")
 	var/datum/body_record/record = first.get_body_record()
 	record.player_joined(first, details)
+	first.logging["[LOG_SAY]"] = list("test speech" = "Body log")
 	TEST_ASSERT_EQUAL(record.current_ckey, details.ckey, "Missing body occupant")
 	record.player_left(first)
 	TEST_ASSERT(isnull(record.current_ckey), "Old occupant still shown")
 	var/datum/player_details/replacement = allocate(/datum/player_details)
 	replacement.ckey = "paneltestsecond"
+	replacement.ip = details.ip
+	replacement.cid = "9999"
+	replacement.first_connected = world.time
+	accounts[replacement.ckey] = replacement
+	details.related_accounts_ip = "Requires database"
+	var/list/matches = details.account_matches(accounts)
+	TEST_ASSERT(matches["round_ip"] && matches["ip"] == replacement.ckey && !matches["cid"], "Round lookup included self or missed another account")
+	details.related_accounts_ip = ""
+	replacement.cid = details.cid
+	matches = details.account_matches(accounts)
+	TEST_ASSERT(!matches["round_ip"] && !matches["ip"] && matches["round_cid"] && matches["cid"] == replacement.ckey, "Mixed historical and round lookups")
 	record.player_joined(first, replacement)
 	TEST_ASSERT_EQUAL(record.current_ckey, replacement.ckey, "Replacement occupant missing")
 	TEST_ASSERT(length(record.players) == 2 && (record in details.bodies) && (record in replacement.bodies), "Changing occupants lost body history")
@@ -152,4 +186,13 @@
 	TEST_ASSERT(isnull(panel.get_target()), "Deleted target still active")
 	TEST_ASSERT(length(record.players) == 2 && (record in details.bodies), "Deleting a body lost its occupants")
 	TEST_ASSERT_EQUAL(record.summary()["status"], "Gone", "Deleted body still shown as present")
+	details.logging["[LOG_SURRENDER]"] = list("test surrender" = "Account log")
+	log_window.ckey = details.ckey
+	log_window.record = record
+	var/list/log_data = log_window.log_data(details, null)
+	TEST_ASSERT(!log_data["connected"] && log_data["lines"][1]["message"] == "Account log", "Disconnected account logs were lost")
+	log_window.by_player = FALSE
+	log_window.shown_types = LOG_SAY
+	log_data = log_window.log_data(details, null)
+	TEST_ASSERT(log_data["lines"][1]["message"] == "Body log", "Deleted body lost its own logs")
 #endif

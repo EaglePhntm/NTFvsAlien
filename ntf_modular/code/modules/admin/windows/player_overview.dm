@@ -8,14 +8,17 @@
 	. = ..()
 	if(!.)
 		return
-	var/list/players = list()
-	for(var/ckey in GLOB.player_details)
-		var/datum/player_details/details = GLOB.player_details[ckey]
-		if(details.first_connected != null)
-			players += list(details.overview_row(.["rights"]["ban"]))
-	.["players"] = players
+	.["database_issue"] = database_issue()
+	.["players"] = round_players(.["rights"]["ban"])
 	.["selected"] = selected_ckey
 	.["round_started"] = SSticker.HasRoundStarted()
+
+/datum/admin_window/player_overview/proc/round_players(show_identifiers, list/players = GLOB.player_details)
+	. = list()
+	for(var/ckey in players)
+		var/datum/player_details/details = players[ckey]
+		if(!isnull(details.first_connected))
+			. += list(details.overview_row(show_identifiers))
 
 /datum/player_details/proc/overview_row(show_identifiers)
 	var/client/player = GLOB.directory[ckey]

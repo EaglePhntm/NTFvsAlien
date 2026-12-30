@@ -97,6 +97,22 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 		),
 	)
 
+/// Refreshing a window must never open a connection or run a query.
+/datum/admin_window/proc/database_issue()
+	if(!CONFIG_GET(flag/sql_enabled))
+		return "SQL is disabled on this server."
+	if(!SSdbcore?.IsConnected())
+		return "The database is offline."
+	return null
+
+/// Recheck on click in case the connection changed after the last refresh.
+/datum/admin_window/proc/database_ready()
+	var/issue = database_issue()
+	if(issue)
+		to_chat(usr, span_warning(issue))
+		return FALSE
+	return TRUE
+
 /// Buttons that every window has.
 /datum/admin_window/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
@@ -140,7 +156,8 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 			if(!istext(recipient) || !GLOB.player_details[recipient])
 				return TRUE
 			if(action == "notes")
-				run_link(list("showmessageckey" = recipient))
+				if(check_rights(R_BAN) && database_ready())
+					run_link(list("showmessageckey" = recipient))
 			else if(GLOB.directory[recipient])
 				INVOKE_ASYNC(ui.user.client, TYPE_PROC_REF(/client, private_message), recipient, null)
 

@@ -42,6 +42,7 @@ type PlayerRow = Place & {
 };
 
 type Data = AdminWindowData & {
+  database_issue?: string | null;
   players: PlayerRow[];
   selected?: string;
   round_started: boolean;
@@ -238,7 +239,7 @@ type RowProps = {
 };
 
 const Row = (props: RowProps) => {
-  const { act } = useBackend<Data>();
+  const { act, data } = useBackend<Data>();
   const { player, rights, open } = props;
   const { ckey } = player;
   const gone = player.kind === 'gone';
@@ -320,7 +321,8 @@ const Row = (props: RowProps) => {
           </Button>
           <Button
             icon="note-sticky"
-            disabled={!rights.ban}
+            disabled={!rights.ban || !!data.database_issue}
+            tooltip={data.database_issue || undefined}
             onClick={() => act('notes', { ckey })}
           >
             Notes
