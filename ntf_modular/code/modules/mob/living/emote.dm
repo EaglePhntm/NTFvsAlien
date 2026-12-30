@@ -79,6 +79,7 @@
 	emote_type = EMOTE_TYPE_AUDIBLE
 
 /datum/emote/living/carbon/xenomorph/xurrender
+    individual_log_type = LOG_SURRENDER
     key = "xurrender"
     key_third_person = "xurrenders"
     message = "puts their hands on their head and falls to the ground, they xurrender!"
@@ -118,6 +119,7 @@
 
 // Forced submission emote.
 /datum/emote/living/carbon/human/surrender
+    individual_log_type = LOG_SURRENDER
     key = "surrender"
     key_third_person = "surrenders"
     message = "puts their hands on their head and falls to the ground, they surrender!"

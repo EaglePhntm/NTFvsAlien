@@ -97,6 +97,10 @@ export const touchRecents = (
 
 // Store window geometry in local storage
 const storeWindowGeometry = async () => {
+  // Dragging a rolled-up admin title bar must not become the next opening size.
+  if (window.innerHeight < 60 && document.querySelector('.AdminWindow')) {
+    return;
+  }
   logger.log('storing geometry');
   const geometry = {
     pos: getWindowPosition(),

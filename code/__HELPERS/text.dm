@@ -21,6 +21,22 @@
 	var/static/regex/regex = regex(@"[\n\t]", "g")
 	return html_encode(regex.Replace(text, "#"))
 
+/// Require an HTTP(S) URL with a hostname and no credentials, whitespace or HTML delimiters.
+/proc/is_web_display_url(value)
+	if(!istext(value) || !length(value) || length(value) > MAX_MESSAGE_LEN)
+		return FALSE
+	var/static/regex/web_url = regex(@"^https?://[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*(?::[0-9]{1,5})?(?:[/?#][^\s\x00-\x1f\x7f\x22'<>\\]*)?$", "i")
+	return web_url.Find(value) && web_url.match == value
+
+/// Profile preferences are stored HTML-encoded. Validate older saves at display time too.
+/proc/profile_picture_html(saved_url)
+	if(!istext(saved_url) || !length(saved_url))
+		return ""
+	var/url = html_decode(saved_url)
+	if(!is_web_display_url(url))
+		return ""
+	return "<span class='info'><img src=\"[html_encode(url)]\" width=300 height=350 /></span>"
+
 /// Same as the above but does not replace new-lines, only tabs.
 /proc/sanitize_multiline(text)
 	var/static/regex/regex = regex(@"[\t]", "g")

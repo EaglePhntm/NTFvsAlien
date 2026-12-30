@@ -1,4 +1,6 @@
 /datum/emote
+	/// Separate intentional actions in player history while retaining global emote logging.
+	var/individual_log_type = LOG_EMOTE
 	var/key = "" //What calls the emote
 	var/key_third_person = "" //This will also call the emote
 	var/message = "" //Message displayed when emote is used
@@ -58,7 +60,7 @@
 		msg += "."
 
 	if(intentional)
-		user.log_message(msg, LOG_EMOTE)
+		user.log_message(msg, individual_log_type)
 	var/dchatmsg = "[prefix]<b>[user]</b> [msg]"
 
 	var/tmp_sound = get_sound(user)
