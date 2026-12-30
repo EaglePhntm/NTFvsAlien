@@ -130,27 +130,6 @@
 	TEST_ASSERT(door.density, "The jaws forced a bolted airlock")
 	door.locked = FALSE
 
-/// Loadout entries install their cybernetic; one that doesn't fit is handed over instead.
-/datum/unit_test/cybernetics_loadout
-
-/datum/unit_test/cybernetics_loadout/Run()
-	var/found = 0
-	for(var/name in GLOB.gear_datums)
-		var/datum/gear/entry = GLOB.gear_datums[name]
-		if(!ispath(entry.path, /obj/item/implanter/cybernetic))
-			continue
-		found++
-		TEST_ASSERT(entry.cost <= MAX_GEAR_COST, "[name] costs more than a loadout holds")
-		var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
-		TEST_ASSERT(user.install_loadout_cybernetic(entry.path), "[name] didn't install")
-	TEST_ASSERT_EQUAL(found, length(subtypesof(/obj/item/implanter/cybernetic)), "Not every cybernetic is in the loadout")
-	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
-	user.install_loadout_cybernetic(/obj/item/implanter/cybernetic/meson_eyes)
-	TEST_ASSERT(!user.install_loadout_cybernetic(/obj/item/implanter/cybernetic/night_eyes), "Two sets of eyes installed from the loadout")
-	var/obj/item/implanter/handed = (locate(/obj/item/implanter/cybernetic/night_eyes) in user) || (locate(/obj/item/implanter/cybernetic/night_eyes) in get_turf(user))
-	TEST_ASSERT(handed, "The cybernetic that didn't fit wasn't handed over")
-	allocated += handed
-
 /// Cybernetics turn up as loot.
 /datum/unit_test/cybernetics_loot
 

@@ -108,6 +108,7 @@
 			else
 				for(var/obj/structure/bed/nest/preexisting_nest in get_turf(doppleganger))
 					preexisting_nest.buckle_mob(doppleganger, TRUE, FALSE)
+			hmob.leave_cybernetics_in(doppleganger)
 			var/turf/thespot = pick(GLOB.latejoinsurvivor) //gl
 			switch(hmob.get_true_faction())
 				if(FACTION_CULT)
