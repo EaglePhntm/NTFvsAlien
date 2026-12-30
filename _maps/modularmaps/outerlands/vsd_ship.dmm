@@ -330,6 +330,10 @@
 	dir = 4
 	},
 /area/antag_ship/vsd/med)
+"iX" = (
+/obj/vehicle/sealed/mecha/combat/marauder/mauler/loaded,
+/turf/open/floor/mech_bay_recharge_floor,
+/area/antag_ship/vsd/engi)
 "jB" = (
 /obj/machinery/chem_dispenser,
 /obj/item/reagent_containers/glass/beaker/bluespace,
@@ -375,6 +379,11 @@
 /obj/structure/prop/mainship/gelida/powercconnectorthreeside{
 	dir = 4
 	},
+/obj/machinery/fuelcell_recycler,
+/obj/item/fuel_cell/full,
+/obj/item/fuel_cell/full,
+/obj/item/fuel_cell/full,
+/obj/item/fuel_cell/full,
 /turf/open/floor/plating/heatinggrate,
 /area/antag_ship/vsd/engi)
 "kI" = (
@@ -564,9 +573,9 @@
 	},
 /area/antag_ship/vsd/engi)
 "oE" = (
-/obj/machinery/power/geothermal/reinforced,
 /obj/structure/prop/mainship/gelida/powerconnector,
 /obj/structure/cable,
+/obj/machinery/power/fusion_engine/preset,
 /turf/open/floor/plating/heatinggrate,
 /area/antag_ship/vsd/engi)
 "oN" = (
@@ -663,6 +672,7 @@
 /area/antag_ship/vsd/port)
 "qO" = (
 /obj/structure/prop/urban/misc/blood/blood3,
+/obj/structure/bed/roller/hospital_empty/bigrollerempty,
 /turf/open/floor/prison,
 /area/antag_ship/vsd/hall)
 "rO" = (
@@ -1044,6 +1054,10 @@
 	dir = 8
 	},
 /area/antag_ship/vsd/hall)
+"Ca" = (
+/obj/docking_port/stationary/marine_dropship/minidropship/kn,
+/turf/template_noop,
+/area/template_noop)
 "Cf" = (
 /obj/structure/cable,
 /turf/open/floor/iron/dark/smooth_edge{
@@ -1125,7 +1139,7 @@
 "DR" = (
 /obj/machinery/telecomms/server/presets/common/kn,
 /obj/structure/window/reinforced/tinted{
-	dir = 8
+	dir = 4
 	},
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/vsd/hall)
@@ -1341,8 +1355,8 @@
 /turf/open/floor/urban/carpet,
 /area/antag_ship/vsd/hall)
 "Jf" = (
-/obj/structure/mecha_wreckage/mauler,
-/turf/open/floor/plating/platebot,
+/obj/structure/table/black,
+/turf/open/floor/prison/plate,
 /area/antag_ship/vsd/engi)
 "Jr" = (
 /obj/machinery/bodyscanner,
@@ -1447,6 +1461,7 @@
 /area/antag_ship/vsd/port)
 "MN" = (
 /obj/machinery/computer/neural_station_console,
+/obj/structure/table/black,
 /turf/open/floor/prison/darkpurple{
 	dir = 1
 	},
@@ -1705,7 +1720,7 @@
 	pixel_y = 8
 	},
 /obj/structure/window/reinforced/tinted{
-	dir = 8
+	dir = 4
 	},
 /turf/open/floor/bcircuit/anim,
 /area/antag_ship/vsd/hall)
@@ -1986,11 +2001,11 @@
 /turf/open/floor/iron/dark,
 /area/antag_ship/vsd/hall)
 "YA" = (
-/obj/machinery/power/geothermal/reinforced,
 /obj/structure/prop/mainship/gelida/powerconnector{
 	dir = 1
 	},
 /obj/structure/cable,
+/obj/machinery/power/fusion_engine/preset,
 /turf/open/floor/plating/heatinggrate,
 /area/antag_ship/vsd/engi)
 "YH" = (
@@ -2021,6 +2036,10 @@
 /obj/machinery/power/terminal{
 	dir = 1
 	},
+/obj/item/storage/holster/belt/pistol/g22_tranq,
+/obj/structure/table/black,
+/obj/item/ammo_magazine/packet/p86x70mm/tranq,
+/obj/item/storage/box/crate/loot/moonbeam_pack_spec,
 /turf/open/floor/prison/darkpurple{
 	dir = 4
 	},
@@ -2117,6 +2136,186 @@ IB
 IB
 IB
 IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+"}
+(3,1,1) = {"
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+Ca
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+"}
+(4,1,1) = {"
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+"}
+(5,1,1) = {"
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+"}
+(6,1,1) = {"
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
+IB
 uk
 uk
 uk
@@ -2136,7 +2335,7 @@ IB
 IB
 IB
 "}
-(3,1,1) = {"
+(7,1,1) = {"
 IB
 IB
 IB
@@ -2181,7 +2380,7 @@ IB
 IB
 IB
 "}
-(4,1,1) = {"
+(8,1,1) = {"
 IB
 IB
 IB
@@ -2205,7 +2404,7 @@ YA
 iM
 Gx
 PL
-Jf
+iX
 Jf
 uk
 zN
@@ -2226,7 +2425,7 @@ AC
 AC
 IB
 "}
-(5,1,1) = {"
+(9,1,1) = {"
 IB
 IB
 IB
@@ -2271,7 +2470,7 @@ YH
 AC
 AC
 "}
-(6,1,1) = {"
+(10,1,1) = {"
 IB
 IB
 IB
@@ -2316,7 +2515,7 @@ Go
 YH
 Wd
 "}
-(7,1,1) = {"
+(11,1,1) = {"
 IB
 IB
 IB
@@ -2361,7 +2560,7 @@ Go
 Go
 Lv
 "}
-(8,1,1) = {"
+(12,1,1) = {"
 IB
 IB
 uk
@@ -2406,7 +2605,7 @@ AC
 AC
 AC
 "}
-(9,1,1) = {"
+(13,1,1) = {"
 IB
 uk
 Bh
@@ -2451,7 +2650,7 @@ IB
 IB
 IB
 "}
-(10,1,1) = {"
+(14,1,1) = {"
 IB
 ec
 iL
@@ -2496,7 +2695,7 @@ AC
 IB
 IB
 "}
-(11,1,1) = {"
+(15,1,1) = {"
 IB
 ec
 kS
@@ -2541,7 +2740,7 @@ YH
 AC
 Wd
 "}
-(12,1,1) = {"
+(16,1,1) = {"
 IB
 ec
 sA
@@ -2586,7 +2785,7 @@ YH
 YH
 Wd
 "}
-(13,1,1) = {"
+(17,1,1) = {"
 IB
 ec
 pv
@@ -2631,7 +2830,7 @@ Go
 AC
 Wd
 "}
-(14,1,1) = {"
+(18,1,1) = {"
 IB
 ec
 km
@@ -2676,7 +2875,7 @@ AC
 IB
 IB
 "}
-(15,1,1) = {"
+(19,1,1) = {"
 IB
 uk
 ND
@@ -2721,7 +2920,7 @@ IB
 IB
 IB
 "}
-(16,1,1) = {"
+(20,1,1) = {"
 IB
 IB
 uk
@@ -2766,7 +2965,7 @@ AC
 AC
 AC
 "}
-(17,1,1) = {"
+(21,1,1) = {"
 IB
 IB
 IB
@@ -2811,7 +3010,7 @@ YH
 YH
 Wd
 "}
-(18,1,1) = {"
+(22,1,1) = {"
 IB
 IB
 IB
@@ -2856,7 +3055,7 @@ YH
 Go
 Wd
 "}
-(19,1,1) = {"
+(23,1,1) = {"
 IB
 IB
 IB
@@ -2901,7 +3100,7 @@ Go
 AC
 AC
 "}
-(20,1,1) = {"
+(24,1,1) = {"
 IB
 IB
 IB
@@ -2946,7 +3145,7 @@ AC
 AC
 IB
 "}
-(21,1,1) = {"
+(25,1,1) = {"
 IB
 IB
 IB
@@ -2991,7 +3190,7 @@ IB
 IB
 IB
 "}
-(22,1,1) = {"
+(26,1,1) = {"
 IB
 IB
 IB

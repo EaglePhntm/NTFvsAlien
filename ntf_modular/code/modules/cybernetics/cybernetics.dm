@@ -19,6 +19,8 @@
 	var/emp_downtime = 45 SECONDS
 	/// Whether its effect is applied.
 	var/online = FALSE
+	/// Permanent maximum-humanity cost while installed. The more it does, the more it takes.
+	var/humanity_cost = 0
 
 /obj/item/implant/cybernetic/get_data()
 	return "<b>[name]</b><br>[desc]"
@@ -47,12 +49,16 @@
 		return
 	RegisterSignal(target, COMSIG_ATOM_EMP_ACT, PROC_REF(on_owner_emp))
 	set_online(TRUE)
+	target.humanity?.recalculate_maximum()
 
 /obj/item/implant/cybernetic/unimplant()
+	var/mob/living/carbon/human/old_owner = implant_owner
 	if(implant_owner)
 		UnregisterSignal(implant_owner, COMSIG_ATOM_EMP_ACT)
 		set_online(FALSE)
-	return ..()
+	. = ..()
+	if(ishuman(old_owner))
+		old_owner.humanity?.recalculate_maximum()
 
 /obj/item/implant/cybernetic/proc/set_online(new_online)
 	if(online == new_online || (new_online && !implant_owner))
@@ -127,6 +133,7 @@
 	return
 
 /obj/item/implant/cybernetic/eyes/vision/meson
+	humanity_cost = 4
 	name = "meson optics"
 	desc = "Replacement eyes with a built-in meson scanner."
 
@@ -134,6 +141,7 @@
 	source.set_sight(source.sight | SEE_TURFS)
 
 /obj/item/implant/cybernetic/eyes/vision/night
+	humanity_cost = 4
 	name = "low-light optics"
 	desc = "Replacement eyes that amplify faint light."
 
@@ -143,6 +151,7 @@
 
 /// The eye organ counts as robotic: full protection from welding and flashes, but EMPs damage it.
 /obj/item/implant/cybernetic/eyes/welding
+	humanity_cost = 3
 	name = "flash-hardened optics"
 	desc = "Replacement eyes with polarising lenses that shut out welding arcs and flashes. EMPs damage them."
 	emp_downtime = 0
@@ -164,6 +173,7 @@
 // --- Limbs ---
 
 /obj/item/implant/cybernetic/legs
+	humanity_cost = 7
 	name = "leg actuators"
 	desc = "Advanced electric actuators, supplemanted with synthetic muscles, implanted directly into the bone, designed to enhance the user's fitness level when attached to both legs."
 	allowed_limbs = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
@@ -179,6 +189,7 @@
 	implant_owner.remove_movespeed_modifier(type)
 
 /obj/item/implant/cybernetic/knuckles
+	humanity_cost = 9
 	name = "reinforced knuckle plating"
 	desc = "A subdermal composite frame, attached to the user's knuckles and wrist, increasing punch damage."
 	allowed_limbs = list(BODY_ZONE_PRECISE_L_HAND, BODY_ZONE_PRECISE_R_HAND)
@@ -195,6 +206,7 @@
 
 /// Deploys pry jaws into the arm's hand, which force airlocks open.
 /obj/item/implant/cybernetic/pry_arm
+	humanity_cost = 6
 	name = "hydraulic pry arm"
 	desc = "A bulky electro-hydraulic circuit, somehow fitting over the user's arms as a brace."
 	implant_flags = BENEFICIAL_IMPLANT|GRANT_ACTIVATION_ACTION
@@ -273,6 +285,7 @@
  * their pain gets bad enough to slow them down, then takes a while to refill.
  */
 /obj/item/implant/cybernetic/heart
+	humanity_cost = 12
 	name = "trauma response pump"
 	desc = "An auxiliary heart pump with a drug reservoir. It doses its owner in crit or severe pain, then refills."
 	allowed_limbs = list(BODY_ZONE_CHEST)

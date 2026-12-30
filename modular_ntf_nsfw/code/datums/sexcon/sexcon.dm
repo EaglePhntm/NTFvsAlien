@@ -656,6 +656,8 @@
 
 /datum/sex_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
+	if(HAS_TRAIT(user, TRAIT_SEXCON_EXEMPT) || HAS_TRAIT(src, TRAIT_SEXCON_EXEMPT))
+		return FALSE
 	if(!ui)
 		ui = new(user, src, "MobInteraction")
 		ui.open()
@@ -714,7 +716,6 @@
 		return
 	if(!user || usr != user)
 		return
-
 	switch(action)
 		if("action")
 			var/action_path = text2path(params["action_type"])

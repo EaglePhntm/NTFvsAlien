@@ -184,8 +184,18 @@
 	display_name = "Tadpole Carrier Model"
 	pickable = FALSE
 
-/datum/map_template/shuttle/minidropship/cult
+/datum/map_template/shuttle/minidropship/kn
+	suffix = "_kn"
+	display_name = "Tadpole Umbilical Model"
+	pickable = FALSE
+
+/datum/map_template/shuttle/minidropship/clf
 	suffix = "_clf"
+	display_name = "Clf Technical"
+	pickable = FALSE
+
+/datum/map_template/shuttle/minidropship/cult
+	suffix = "_cult"
 	display_name = "Cult Technical"
 	pickable = FALSE
 

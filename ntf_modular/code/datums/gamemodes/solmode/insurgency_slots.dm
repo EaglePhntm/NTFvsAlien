@@ -59,6 +59,13 @@
 			/datum/job/icc_squad/leader = 4,
 			/datum/job/icc_squad/standard = 15,
 		),
+		FACTION_CULT = list(
+			/datum/job/cult/medic = 8,
+			/datum/job/cult/tech = 8,
+			/datum/job/cult/specialist = 4,
+			/datum/job/cult/leader = 4,
+			/datum/job/cult/standard = 15,
+		),
 	)
 	/// The slots of a faction that doesn't. Jobs that are 0 here are closed to it.
 	var/static/list/outsider_slots = list(

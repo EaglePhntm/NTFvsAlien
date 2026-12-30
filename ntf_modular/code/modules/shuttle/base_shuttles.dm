@@ -93,7 +93,7 @@ GLOBAL_LIST_EMPTY(outerlands_bases)
 
 /datum/map_template/shuttle/minidropship/based/clf
 	suffix = "_clf"
-	display_name = "Unmarked Van"
+	display_name = "Unmarked hover-van"
 	own_id = SHUTTLE_CLFTADPOLE
 	own_faction = FACTION_CLF
 

@@ -59,3 +59,5 @@ GLOBAL_VAR_INIT(max_larva_count_per_mob, MAX_LARVA_PREGNANCIES_DEFAULT)
 #define JOB_DISPLAY_ORDER_SQUAD_SLUT 28
 #define SQUAD_SLUT "Squad Slut"
 #define SOM_SQUAD_SLUT "SOM Squad Slut"
+
+#define TRAIT_SEXCON_EXEMPT "trait_sexcon_exempt"
