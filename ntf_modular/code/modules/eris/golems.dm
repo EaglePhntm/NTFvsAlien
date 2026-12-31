@@ -295,7 +295,7 @@ GLOBAL_LIST_INIT(golem_breeds, list(
 		return
 	detonating = TRUE
 	toggle_ai(AI_OFF)
-	walk(src, 0)
+	stop_walking()
 	anchored = TRUE
 	icon_state = "golem_plasma_explosion"
 	visible_message(span_danger("[src] starts glowing!"))
@@ -326,6 +326,7 @@ GLOBAL_LIST_INIT(golem_breeds, list(
 	if(stat == DEAD || !target || !isturf(loc) || !COOLDOWN_FINISHED(src, charge_cooldown) || get_dist(src, target) > 5 || Adjacent(target))
 		return
 	COOLDOWN_START(src, charge_cooldown, 30 SECONDS)
+	COOLDOWN_START(src, standing_still, 1.5 SECONDS)
 	visible_message(span_danger("<b>[src]</b> stops and prepares to charge at [target]!"))
 	addtimer(CALLBACK(src, PROC_REF(charge), get_turf(target)), 1.5 SECONDS)
 
@@ -333,7 +334,7 @@ GLOBAL_LIST_INIT(golem_breeds, list(
 /mob/living/simple_animal/hostile/eris/golem/platinum/proc/charge(turf/goal)
 	if(stat == DEAD || !isturf(loc) || !goal)
 		return
-	walk(src, 0)
+	stop_walking()
 	visible_message(span_danger("[src] [pick("launches itself", "charges", "rams")] forward!"))
 	playsound(src, 'sound/effects/meteorimpact.ogg', 40, TRUE)
 	for(var/turf/next AS in get_traversal_line(src, goal) - loc)

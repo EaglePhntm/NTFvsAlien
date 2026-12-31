@@ -11,8 +11,11 @@
 	damage_falloff = 0
 	max_range = 8
 	accuracy = 10
+	/// Made by creatures that have no sound of their own for it
+	var/shot_sound
 
 /datum/ammo/sojourn/goo
+	shot_sound = 'sound/voice/alien/spitacid.ogg'
 	name = "electrolyzed goo"
 	icon = 'ntf_modular/icons/eris/effects.dmi'
 	icon_state = "goo_proj"
@@ -23,6 +26,7 @@
 	bullet_color = COLOR_LIME
 
 /datum/ammo/sojourn/rock
+	shot_sound = 'sound/weapons/thudswoosh.ogg'
 	name = "sharp stone"
 	icon_state = "bullet"
 	damage = 16
@@ -30,6 +34,7 @@
 	shell_speed = 1
 
 /datum/ammo/sojourn/spear
+	shot_sound = 'sound/weapons/thudswoosh.ogg'
 	name = "rock fragments"
 	icon_state = "bullet_large"
 	damage = 24
@@ -45,6 +50,7 @@
 	to_chat(target_mob, span_warning("The tip of the spear was coated in something!"))
 
 /datum/ammo/sojourn/beam
+	shot_sound = 'sound/weapons/guns/fire/laser.ogg'
 	name = "laser beam"
 	icon_state = "laser"
 	damage = 30
@@ -60,12 +66,14 @@
 	damage = 25
 
 /datum/ammo/sojourn/beam/sniper
+	shot_sound = 'sound/weapons/guns/fire/Laser Sniper Standard.ogg'
 	icon_state = "overchargedlaser"
 	damage = 50
 	penetration = 30
 	max_range = 15
 
 /datum/ammo/sojourn/plasma
+	shot_sound = 'sound/weapons/guns/fire/plasma_fire_med.ogg'
 	name = "plasma bolt"
 	icon_state = "plasma"
 	damage = 25
@@ -75,10 +83,12 @@
 	bullet_color = COLOR_DISABLER_BLUE
 
 /datum/ammo/sojourn/plasma/heavy
+	shot_sound = 'sound/weapons/guns/fire/plasma_fire_heavy.ogg'
 	icon_state = "plasma_big"
 	damage = 45
 
 /datum/ammo/sojourn/fire
+	shot_sound = 'sound/weapons/guns/fire/flamethrower1.ogg'
 	name = "burning oil"
 	icon_state = "pulse0"
 	damage = 5
@@ -100,6 +110,7 @@
 		target_turf.ignite(5, 10)
 
 /datum/ammo/sojourn/shard
+	shot_sound = 'sound/weapons/pierce.ogg'
 	name = "ameridian shard"
 	icon_state = "bullet_green"
 	damage = 12
@@ -108,6 +119,7 @@
 	bullet_color = COLOR_LIME
 
 /datum/ammo/sojourn/spine
+	shot_sound = 'sound/weapons/pierce.ogg'
 	name = "render spine"
 	icon_state = "bullet_large"
 	damage = 25
@@ -115,6 +127,7 @@
 	armor_type = BULLET
 
 /datum/ammo/sojourn/bullet
+	shot_sound = 'sound/weapons/guns/fire/gunshot.ogg'
 	name = "bullet"
 	icon_state = "bullet"
 	damage = 14
@@ -128,6 +141,7 @@
 	penetration = 0
 
 /datum/ammo/sojourn/shell
+	shot_sound = 'sound/weapons/guns/fire/grenadelauncher.ogg'
 	name = "frag shell"
 	icon_state = "grenade"
 	damage = 10
@@ -151,6 +165,7 @@
 	explosion(epicenter, 0, 0, 2, 2, adminlog = FALSE)
 
 /datum/ammo/sojourn/kinetic
+	shot_sound = 'sound/weapons/guns/fire/pulseenergy.ogg'
 	name = "kinetic blast"
 	icon_state = "pulse1"
 	damage = 20

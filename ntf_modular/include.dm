@@ -466,6 +466,7 @@
 #include "code\modules\eris\swarm.dm"
 #include "code\modules\eris\termites.dm"
 #include "code\modules\eris\wildlife.dm"
+#include "code\modules\eris\wildlife_ai.dm"
 #include "code\modules\events\colony_disasters\_colony_disaster.dm"
 #include "code\modules\events\colony_disasters\artillery_barrage.dm"
 #include "code\modules\events\colony_disasters\drone_swarm.dm"

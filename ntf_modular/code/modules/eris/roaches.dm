@@ -47,6 +47,8 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 	var/eating_time = 15 SECONDS
 	/// The body it's on its way to
 	var/datum/weakref/eat_target
+	/// Runs until it gives up on getting there
+	COOLDOWN_DECLARE(meal_patience)
 	var/eating = FALSE
 	/// Blattedin ready to be let out as a cloud, how much it gains every tick and how far it spreads
 	var/gas_sac = 0
@@ -138,13 +140,14 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 	if(target || !isturf(loc))
 		return ..()
 	var/mob/living/body = eat_target?.resolve()
-	if(eat_target && (!body || get_dist(src, body) > 8))
+	if(eat_target && (!body || get_dist(src, body) > 8 || (COOLDOWN_FINISHED(src, meal_patience) && !Adjacent(body))))
 		eat_target = null
 		stop_automated_movement = FALSE
 	if(!eat_target)
 		if(prob(20))
 			body = find_carrion(5)
 			eat_target = body && WEAKREF(body)
+			COOLDOWN_START(src, meal_patience, 10 SECONDS)
 		return ..()
 	if(!Adjacent(body))
 		stop_automated_movement = TRUE
@@ -154,7 +157,7 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 
 /mob/living/simple_animal/hostile/eris/roach/proc/eat_body(mob/living/body)
 	eating = TRUE
-	walk(src, 0)
+	stop_walking()
 	visible_message(span_notice("[src] starts to eat [body]."))
 	sleep(eating_time)
 	eating = FALSE

@@ -19,7 +19,7 @@
 /// All sleepers, awaken
 /datum/overmind/proc/awaken()
 	for(var/mob/living/simple_animal/hostile/eris/member AS in members)
-		if(member.stat != DEAD && member.AIStatus == AI_IDLE)
+		if(member.stat != DEAD && member.AIStatus != AI_OFF)
 			member.toggle_ai(AI_ON)
 
 /datum/overmind/roachmind

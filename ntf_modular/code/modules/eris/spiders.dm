@@ -52,6 +52,7 @@ GLOBAL_LIST_INIT(spider_breeds, list(
 	desc = "Furry and black, it makes you shudder to look at it. This one has sparkling purple eyes."
 	icon_state = "hunter"
 	icon_dead = "hunter_dead"
+	move_to_delay = 3 // Eris's, Sojourn's hunters are too slow to hunt
 	maxHealth = 35
 	health = 35
 	melee_damage_lower = 10
@@ -216,7 +217,7 @@ GLOBAL_LIST_INIT(spider_breeds, list(
 	var/turf/start = loc
 	spinning = TRUE
 	stop_automated_movement = TRUE
-	walk(src, 0)
+	stop_walking()
 	visible_message(span_notice("[src] [message]"))
 	sleep(duration)
 	spinning = FALSE
