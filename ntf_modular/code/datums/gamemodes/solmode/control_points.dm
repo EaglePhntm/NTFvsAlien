@@ -385,7 +385,7 @@ SUBSYSTEM_DEF(control_points)
 		if(FACTION_SOM)
 			return COLOR_ORANGE
 		if(FACTION_CLF)
-			return COLOR_LIME
+			return COLOR_RED
 		if(FACTION_CULT)
 			return COLOR_PINK
 	return COLOR_CYAN
