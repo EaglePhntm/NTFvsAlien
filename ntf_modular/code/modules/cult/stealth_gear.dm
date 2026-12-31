@@ -54,11 +54,10 @@
 
 /obj/item/storage/box/crate/cult_kit/shade
 	name = "shade's kit"
-	desc = "\"Walk as the hunter walks. Let them feel you before they see you.\" Holds a silenced submachinegun, goggles for the dark, and smoke to leave in."
+	desc = "\"Walk as the hunter walks. Let them feel you before they see you.\" Holds a silenced submachinegun, and smoke to leave in."
 	kit_contents = list(
 		/obj/item/weapon/gun/smg/skorpion/silenced = 1,
 		/obj/item/ammo_magazine/smg/skorpion = 6,
-		/obj/item/clothing/glasses/night_vision = 1,
 		/obj/item/explosive/grenade/smokebomb/cloak = 2,
 	)
 

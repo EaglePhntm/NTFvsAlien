@@ -2585,7 +2585,6 @@
 		"Stealth" = list(
 			/obj/item/storage/backpack/marine/satchel/scout_cloak/cult = 1,
 			/obj/item/attachable/suppressor = -1,
-			/obj/item/clothing/glasses/night_vision = 4,
 			/obj/item/armor_module/module/mirage = 3,
 			/obj/item/explosive/grenade/smokebomb/cloak = 20,
 			/obj/item/explosive/grenade/sticky/cloaker = 15,

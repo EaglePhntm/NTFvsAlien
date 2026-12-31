@@ -139,7 +139,6 @@
 	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	gloves = /obj/item/clothing/gloves/black
 	head = /obj/item/clothing/head/helmet/marine
-	glasses = /obj/item/clothing/glasses/night_vision
 	r_pocket = /obj/item/storage/pouch/pistol
 	l_pocket = /obj/item/storage/pouch/medical_injectors/firstaid
 	back = /obj/item/storage/backpack/cultpack
