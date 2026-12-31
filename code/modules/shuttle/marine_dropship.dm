@@ -664,6 +664,8 @@
 	for(var/i in SSmapping.levels_by_trait(ZTRAIT_GROUND))
 		for(var/m in GLOB.humans_by_zlevel["[i]"])
 			var/mob/living/carbon/human/H = m
+			if(istype(H, /mob/living/carbon/human/rescue_survivor)) // NTF EDIT - stranded colonists don't count
+				continue
 			if(isnestedhost(H))
 				continue
 			if(H.faction == FACTION_XENO_NORMAL)
@@ -921,14 +923,14 @@
 			if(infestation_mode.round_type_flags2 & MODE_2_NO_ABDUCT)
 				to_chat(usr, span_xenowarning("No! We need to finish the fight!"))
 				return
-			var/groundside_humans = length(GLOB.humans_by_zlevel["[z]"])
+			var/groundside_humans = length(GLOB.humans_by_zlevel["[z]"]) - count_rescue_survivors(z) // NTF EDIT - stranded colonists don't count
 			if(groundside_humans > 5)
 				to_chat(usr, span_xenowarning("There is still prey left to hunt!"))
 				return
 			var/confirm = tgui_alert(usr, "Would you like to capture the metal bird?\n THIS WILL END THE ROUND", "Capture the ship?", list( "Yes", "No"))
 			if(confirm != "Yes")
 				return
-			groundside_humans = length(GLOB.humans_by_zlevel["[z]"])
+			groundside_humans = length(GLOB.humans_by_zlevel["[z]"]) - count_rescue_survivors(z) // NTF EDIT - stranded colonists don't count
 			if(groundside_humans > 5)
 				to_chat(usr, span_xenowarning("There is still prey left to hunt!"))
 				return
