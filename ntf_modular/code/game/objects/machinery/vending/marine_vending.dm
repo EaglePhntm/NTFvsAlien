@@ -2608,7 +2608,7 @@
 			/obj/item/ammo_magazine/pistol/standard_pocketpistol = -1,
 			/obj/item/weapon/gun/revolver/upp = 8,
 			/obj/item/ammo_magazine/revolver/upp = -1,
-			/obj/item/weapon/gun/revolver/judge = 2,
+			/obj/item/weapon/gun/revolver/judge = 1,
 			/obj/item/ammo_magazine/revolver/judge = -1,
 			/obj/item/ammo_magazine/revolver/judge/buckshot = -1,
 			/obj/item/weapon/gun/pistol/c99/tranq = 2,
