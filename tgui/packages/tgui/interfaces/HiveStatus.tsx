@@ -291,7 +291,7 @@ const FactionRelations = (_props: any) => {
           <Flex key={entry.faction} align="center" mb={1}>
             <Flex.Item grow>{entry.name}</Flex.Item>
             <Flex.Item mr={1}>
-              {relationButton(entry, 'hostile', 'Hostile', 'bad')}
+              {relationButton(entry, 'hostile', 'Hostile', 'average')}
             </Flex.Item>
             <Flex.Item mr={1}>
               {relationButton(entry, 'neutral', 'Neutral', 'average')}

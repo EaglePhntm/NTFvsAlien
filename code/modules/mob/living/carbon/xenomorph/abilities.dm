@@ -1250,7 +1250,6 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 
 	var/use_advanced_huggers = FALSE
 	var/can_use_adv_huggers = FALSE
-	var/hugger_to_use = /obj/item/clothing/mask/facehugger/latching
 	action_icon = 'ntf_modular/icons/Xeno/construction.dmi'
 
 /datum/action/ability/xeno_action/lay_egg/action_activate(mob/living/carbon/xenomorph/user)

@@ -88,8 +88,11 @@
 		GLOB.hugger_to_latching[/obj/item/clothing/mask/facehugger] = /obj/item/clothing/mask/facehugger/latching
 	if(GLOB.hugger_type_list && !(/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin in GLOB.hugger_type_list))
 		GLOB.hugger_type_list += /obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin
+	if(GLOB.hugger_type_list && !(/obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine in GLOB.hugger_type_list))
+		GLOB.hugger_type_list += /obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine
 	if(GLOB.hugger_to_ammo)
 		GLOB.hugger_to_ammo[/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin] = /datum/ammo/xeno/hugger/aphrotoxin
+		GLOB.hugger_to_ammo[/obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine] = /datum/ammo/xeno/hugger/tricordrazine
 	if(GLOB.hugger_images_list)
 		GLOB.hugger_images_list[APHROTOXIN_HUGGER] = image('ntf_modular/icons/Xeno/actions.dmi', icon_state = APHROTOXIN_HUGGER)
 	if(GLOB.ai_hugger_selection)
