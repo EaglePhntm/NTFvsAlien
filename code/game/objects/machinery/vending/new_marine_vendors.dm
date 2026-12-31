@@ -1262,6 +1262,104 @@
 		/obj/item/clothing/gloves/healthanalyzer
 	)
 
+/obj/effect/vendor_bundle/vanguard/sp28
+	gear_to_spawn = list(
+		/obj/item/tweezers,
+		/obj/item/storage/holster/belt/pistol/smart_pistol,
+		/obj/item/weapon/gun/pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_fastpistol,
+		/obj/item/reagent_containers/hypospray/advanced/oxycodone,
+		/obj/item/storage/box/MRE,
+		/obj/item/reagent_containers/hypospray/advanced/big/combatmix,
+		/obj/item/storage/firstaid/adv,
+		/obj/item/defibrillator,
+		/obj/item/armor_module/module/valkyrie_autodoc,
+		/obj/item/clothing/head/modular/m10x/leader,
+		/obj/item/storage/pouch/medkit/medic,
+		/obj/item/storage/backpack/lightpack,
+		/obj/item/clothing/gloves/healthanalyzer
+	)
+
+/obj/effect/vendor_bundle/vanguard/sp45
+	gear_to_spawn = list(
+		/obj/item/tweezers,
+		/obj/item/storage/holster/belt/pistol/smart_pistol,
+		/obj/item/weapon/gun/pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_impact_pistol,
+		/obj/item/reagent_containers/hypospray/advanced/oxycodone,
+		/obj/item/storage/box/MRE,
+		/obj/item/reagent_containers/hypospray/advanced/big/combatmix,
+		/obj/item/storage/firstaid/adv,
+		/obj/item/defibrillator,
+		/obj/item/armor_module/module/valkyrie_autodoc,
+		/obj/item/clothing/head/modular/m10x/leader,
+		/obj/item/storage/pouch/medkit/medic,
+		/obj/item/storage/backpack/lightpack,
+		/obj/item/clothing/gloves/healthanalyzer
+	)
+
+/obj/effect/vendor_bundle/vanguard/sp57
+	gear_to_spawn = list(
+		/obj/item/tweezers,
+		/obj/item/storage/holster/belt/pistol/smart_pistol,
+		/obj/item/weapon/gun/pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/ammo_magazine/pistol/standard_pistol/smart_ap_pistol,
+		/obj/item/reagent_containers/hypospray/advanced/oxycodone,
+		/obj/item/storage/box/MRE,
+		/obj/item/reagent_containers/hypospray/advanced/big/combatmix,
+		/obj/item/storage/firstaid/adv,
+		/obj/item/defibrillator,
+		/obj/item/armor_module/module/valkyrie_autodoc,
+		/obj/item/clothing/head/modular/m10x/leader,
+		/obj/item/storage/pouch/medkit/medic,
+		/obj/item/storage/backpack/lightpack,
+		/obj/item/clothing/gloves/healthanalyzer
+	)
 /obj/effect/vendor_bundle/stretcher
 	desc = "A standard-issue Nine-Tailed Fox corpsman medivac stretcher. Comes with an extra beacon, but multiple beds can be linked to one beacon."
 	gear_to_spawn = list(
