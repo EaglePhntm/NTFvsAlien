@@ -11,3 +11,4 @@
 #define PANTHER_OZELOMELYN "Ozelomelyn"
 #define PANTHER_SANGUINAL "Sanguinal"
 #define STAMINA_LOSS_LIMIT_MULTIPLIER 2
+#define WILDLIFE_BREEDING_LIMIT (SSscavenging.creatures_placed + 60)

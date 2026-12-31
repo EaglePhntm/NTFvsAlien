@@ -5,7 +5,6 @@
  */
 
 /// Breeding stops while this many of these creatures are alive: 60 more than the round started with
-#define WILDLIFE_BREEDING_LIMIT (SSscavenging.creatures_placed + 60)
 
 GLOBAL_LIST_EMPTY(eris_wildlife)
 
