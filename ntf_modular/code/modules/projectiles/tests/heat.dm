@@ -38,11 +38,13 @@
 	check_human_blast()
 	check_frames()
 	check_mechs()
+	check_cover()
 	check_overpenetration()
 
-/// Fire from one tile away. Force accuracy, but still use the real flight, hit and blast paths.
-/datum/unit_test/heat_warheads/proc/fire_at_target(atom/target, ammo_type = /datum/ammo/rocket/recoilless/heat)
-	var/turf/start = get_step(target, WEST)
+/// Force accuracy but still use the real flight, hit and blast paths.
+/datum/unit_test/heat_warheads/proc/fire_at_target(atom/target, ammo_type = /datum/ammo/rocket/recoilless/heat, turf/start)
+	if(!start)
+		start = get_step(target, WEST)
 	var/atom/movable/projectile/rocket = new(start)
 	rocket.generate_bullet(ammo_type)
 	rocket.accuracy = 400
@@ -193,6 +195,87 @@
 		qdel(pilot)
 	qdel(mech)
 	qdel(behind)
+
+/// Check before the queued blast so splash cannot masquerade as penetration.
+/datum/unit_test/heat_warheads/proc/check_cover()
+	for(var/ammo_type in list(/datum/ammo/rocket/recoilless/heat/exosuit, /datum/ammo/rocket/recoilless/heat))
+		for(var/cover_type in list(/obj/structure/window, /obj/structure/window/full, /obj/machinery/door/airlock, /obj/machinery/door/poddoor/shutters, /obj/machinery/door/poddoor/shutters/transit))
+			check_object(ammo_type, cover_type)
+		check_wall(ammo_type)
+		check_layers(ammo_type)
+		check_range(ammo_type)
+
+/datum/unit_test/heat_warheads/proc/check_object(ammo_type, cover_type)
+	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/obj/cover = allocate(cover_type, center)
+	cover.setDir(WEST)
+	var/mob/living/carbon/human/behind = human_at(get_step(center, EAST))
+	var/before = cover.obj_integrity
+	var/indestructible = cover.resistance_flags & INDESTRUCTIBLE
+	// Aim past the obstacle to exercise flight instead of the adjacent-target shortcut.
+	fire_at_target(behind, ammo_type, get_step(center, WEST))
+	var/injury = delivered[behind]
+	var/damaged = QDELETED(cover) || cover.obj_integrity < before
+	finish_blast(center)
+	qdel(behind)
+	if(!QDELETED(cover))
+		qdel(cover)
+	log_test("[ammo_type] through [cover_type]: [injury] jet injury")
+	TEST_ASSERT_EQUAL(injury, indestructible ? 0 : 30, "Wrong penetration through [cover_type] with [ammo_type]")
+	TEST_ASSERT(indestructible || damaged, "Jet skipped [cover_type] without hitting it")
+
+/datum/unit_test/heat_warheads/proc/check_wall(ammo_type)
+	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/floor_type = center.type
+	var/turf/closed/wall/wall = center.ChangeTurf(/turf/closed/wall)
+	var/mob/living/carbon/human/behind = human_at(get_step(wall, EAST))
+	fire_at_target(wall, ammo_type)
+	var/injury = delivered[behind]
+	var/holes = wall.current_bulletholes
+	finish_blast(wall)
+	wall.ChangeTurf(floor_type)
+	qdel(behind)
+	log_test("[ammo_type] through wall: [injury] jet injury, [holes] bullet holes")
+	TEST_ASSERT_EQUAL(holes, 1, "Expected one ballistic hit on the wall")
+	TEST_ASSERT_EQUAL(injury, 30, "[ammo_type] stopped at a basic wall")
+
+/// The second obstacle is on the far edge of its tile, resolved on exit.
+/datum/unit_test/heat_warheads/proc/check_layers(ammo_type)
+	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/obj/machinery/door/poddoor/shutters/shutter = allocate(/obj/machinery/door/poddoor/shutters, center)
+	var/obj/structure/window/pane = allocate(/obj/structure/window, get_step(center, EAST))
+	pane.setDir(EAST)
+	var/mob/living/carbon/human/behind = human_at(get_step(pane, EAST))
+	// At the far edge the jet is entering tile two. Against 130 total armor, 40mm has 100 left and a rocket has 150.
+	pane.soft_armor = getArmor(bullet = 15)
+	pane.hard_armor = getArmor(bullet = 15)
+	fire_at_target(shutter, ammo_type)
+	var/injury = delivered[behind]
+	var/shattered = QDELETED(pane)
+	finish_blast(center)
+	qdel(behind)
+	if(!QDELETED(shutter))
+		qdel(shutter)
+	if(!QDELETED(pane))
+		qdel(pane)
+	log_test("[ammo_type] through layered cover: [injury] jet injury")
+	TEST_ASSERT(shattered, "Jet skipped the far edge of the window")
+	TEST_ASSERT_EQUAL(injury, ammo_type == /datum/ammo/rocket/recoilless/heat/exosuit ? 0 : 30, "Distance or accumulated bullet armor ignored")
+
+/datum/unit_test/heat_warheads/proc/check_range(ammo_type)
+	var/turf/origin = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/third = human_at(get_ranged_target_turf(origin, NORTH, 3))
+	var/mob/living/carbon/human/fourth = human_at(get_step(third, NORTH))
+	var/atom/movable/projectile/rocket = new(origin)
+	rocket.generate_bullet(ammo_type)
+	rocket.dir_angle = 0
+	rocket.ammo.do_at_max_range(origin, rocket)
+	qdel(rocket)
+	TEST_ASSERT_EQUAL(delivered[third], 30, "Jet stopped short of tile three")
+	TEST_ASSERT_EQUAL(delivered[fourth], ammo_type == /datum/ammo/rocket/recoilless/heat/exosuit ? 0 : 30, "Wrong jet range for [ammo_type]")
+	finish_blast(origin)
+	qdel(third)
+	qdel(fourth)
 
 /datum/unit_test/heat_warheads/proc/check_overpenetration()
 	var/turf/start = run_loc_floor_bottom_left

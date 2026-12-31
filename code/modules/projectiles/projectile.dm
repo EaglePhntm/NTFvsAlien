@@ -674,25 +674,31 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	return FALSE //No hits ...yet!
 
 /atom/movable/projectile/proc/scan_a_turf(turf/turf_to_scan, cardinal_move)
-	if(turf_to_scan.density) //Handle wall hit.
-		if(ammo.on_hit_turf(turf_to_scan, src) != AMMO_HIT_HANDLED)
-			turf_to_scan.bullet_act(src)
-		return !(ammo.ammo_behavior_flags & AMMO_PASS_THROUGH_TURF)
+	if(turf_to_scan.density)
+		return impact_stops_projectile(turf_to_scan)
 
 	for(var/atom/movable/thing_to_hit in turf_to_scan)
-
-		if(!PROJECTILE_HIT_CHECK(thing_to_hit, src, cardinal_move, FALSE, hit_atoms))
-			continue
-
-		thing_to_hit.do_projectile_hit(src)
-
-		if((ismob(thing_to_hit) && CHECK_BITFIELD(ammo.ammo_behavior_flags, AMMO_PASS_THROUGH_MOB)) || CHECK_BITFIELD(ammo.ammo_behavior_flags, AMMO_PASS_THROUGH_MOVABLE))
-			hit_atoms += thing_to_hit
-			return FALSE
-
-		return TRUE
+		if(PROJECTILE_HIT_CHECK(thing_to_hit, src, cardinal_move, FALSE, hit_atoms))
+			return impact_stops_projectile(thing_to_hit)
 
 	return FALSE
+
+/// Resolve penetration before the hit can destroy the cover or replace its turf.
+/atom/movable/projectile/proc/impact_stops_projectile(atom/target)
+	var/pierces = pierces_target(target)
+	if(isturf(target))
+		if(ammo.on_hit_turf(target, src) != AMMO_HIT_HANDLED)
+			target.bullet_act(src)
+	else
+		target.do_projectile_hit(src)
+		if(pierces)
+			hit_atoms += target
+	return !pierces
+
+/atom/movable/projectile/proc/pierces_target(atom/target)
+	if(isturf(target))
+		return ammo.ammo_behavior_flags & AMMO_PASS_THROUGH_TURF
+	return (ammo.ammo_behavior_flags & AMMO_PASS_THROUGH_MOVABLE) || (ismob(target) && (ammo.ammo_behavior_flags & AMMO_PASS_THROUGH_MOB))
 
 ///Tells the projectile to move again
 /atom/movable/projectile/proc/resume_move(datum/source)
@@ -1219,12 +1225,9 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 					continue
 				if(!PROJECTILE_HIT_CHECK(thing_to_uncross, src, REVERSE_DIR(border_escaped_through), TRUE, hit_atoms))
 					continue
-				thing_to_uncross.do_projectile_hit(src)
-				if( (ammo.ammo_behavior_flags & AMMO_PASS_THROUGH_MOVABLE) || (ismob(thing_to_uncross) && CHECK_BITFIELD(ammo.ammo_behavior_flags, AMMO_PASS_THROUGH_MOB)) )
-					hit_atoms += thing_to_uncross
-					continue
-				end_of_movement = TRUE
-				break
+				if(impact_stops_projectile(thing_to_uncross))
+					end_of_movement = TRUE
+					break
 			uncross_scheduled.Cut()
 			if(end_of_movement)
 				break
@@ -1247,12 +1250,9 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 					continue
 				if(!PROJECTILE_HIT_CHECK(thing_to_uncross, src, REVERSE_DIR(movement_dir), TRUE, hit_atoms))
 					continue
-				thing_to_uncross.do_projectile_hit(src)
-				if( (ammo.ammo_behavior_flags & AMMO_PASS_THROUGH_MOVABLE) || (ismob(thing_to_uncross) && CHECK_BITFIELD(ammo.ammo_behavior_flags, AMMO_PASS_THROUGH_MOB)) )
-					hit_atoms += thing_to_uncross
-					continue
-				end_of_movement = TRUE
-				break
+				if(impact_stops_projectile(thing_to_uncross))
+					end_of_movement = TRUE
+					break
 			uncross_scheduled.Cut()
 			if(end_of_movement)
 				break
@@ -1264,12 +1264,9 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 					continue
 				if(!PROJECTILE_HIT_CHECK(thing_to_uncross, src, REVERSE_DIR(movement_dir), TRUE, hit_atoms))
 					continue //We act as if we were entering the tile through the opposite direction, to check for barricade blockage.
-				thing_to_uncross.do_projectile_hit(src)
-				if( (ammo.ammo_behavior_flags & AMMO_PASS_THROUGH_MOVABLE) || (ismob(thing_to_uncross) && CHECK_BITFIELD(ammo.ammo_behavior_flags, AMMO_PASS_THROUGH_MOB)) )
-					hit_atoms += thing_to_uncross
-					continue
-				end_of_movement = TRUE
-				break
+				if(impact_stops_projectile(thing_to_uncross))
+					end_of_movement = TRUE
+					break
 			uncross_scheduled.len = 0
 			if(end_of_movement)
 				break

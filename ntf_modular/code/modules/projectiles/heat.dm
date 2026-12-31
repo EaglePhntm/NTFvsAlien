@@ -38,7 +38,7 @@
 	human_damage_limit = 30
 	penetration = 300
 	damage_falloff = 0
-	max_range = 3
+	max_range = 4
 	accuracy = 100
 	barricade_clear_distance = 0
 	bullet_color = LIGHT_COLOR_FIRE
@@ -67,9 +67,11 @@
 
 /datum/ammo/heat_jet/low_velocity
 	damage = 180
+	max_range = 3
 
 /datum/ammo/heat_jet/grenade
 	damage = 120
+	max_range = 3
 
 /atom/movable/projectile/hitscan/heat_jet
 	effect_type = /atom/movable/hitscan_projectile_effect/heat_jet
@@ -79,21 +81,29 @@
 	var/atom/movable/projectile/carrier
 	var/atom/contact
 
+	/// Combined bullet armor of the obstacles already crossed by this jet.
+	var/cover_resistance = 0
+
+/atom/movable/projectile/hitscan/heat_jet/pierces_target(atom/target)
+	if(ismob(target))
+		return ..()
+	// A mech already distributes the entire hit between its hull and pilot.
+	// PROJECTILE_HIT_CHECK filters immune movables. Ordinary walls inherit PROJECTILE_IMMUNE from /atom.
+	if(ismecha(target) || (target.resistance_flags & INDESTRUCTIBLE))
+		return FALSE
+	cover_resistance += max(0, target.get_hard_armor(BULLET)) + max(0, target.get_soft_armor(BULLET))
+	// Only the ability to cross more cover falls off. Preserve the hit's actual AP.
+	return cover_resistance < penetration * (proj_max_range - distance_travelled) / proj_max_range
+
 /atom/movable/projectile/hitscan/heat_jet/scan_a_turf(turf/turf_to_scan, cardinal_move)
 	if(!carrier)
 		return ..()
 
 	// The rocket already resolved accuracy and cover. Hit that exact atom once,
 	// even on a tile shared with other targets. An airburst starts in open space.
-	var/stopped = !ismob(contact) && (!isturf(contact) || contact.density)
+	var/stopped = (!isturf(contact) || contact.density) && impact_stops_projectile(contact)
 	var/atom/movable/hitscan_projectile_effect/flash = new effect_type(turf_to_scan, dir_angle, 0, 0, 1, stopped ? "impact_laser" : "muzzle_laser", ammo.bullet_color)
 	QDEL_IN(flash, effect_duration)
-	if(isturf(contact))
-		if(contact.density)
-			contact.bullet_act(src)
-	else
-		hit_atoms += contact
-		contact.do_projectile_hit(src)
 	contact = null
 	carrier = null
 	return stopped
