@@ -2,7 +2,7 @@
  * Specimens: heavy sample containers that turn up around the ground map in waves, for the factions and the hive to fight over.
  * - Humans carry one in both hands to an export pad or the supply elevator. It pays into requisitions like an intel disk, at under a third of one.
  * - Xenomorphs tear one apart, or drag it to their silo for psy points.
- * Runs in the infestation modes that have intel computers. The items are in specimen_items.dm.
+ * Runs in the infestation modes that have intel computers, except Nuclear War. The items are in specimen_items.dm.
  */
 
 /// How long after the shutters open the first wave comes.
@@ -64,11 +64,12 @@ SUBSYSTEM_DEF(specimens)
 	next_wave = world.time + SPECIMEN_WAVE_INTERVAL
 	INVOKE_ASYNC(src, PROC_REF(spawn_wave))
 
-/// Whether this is a mode where intel computers get used.
+/// Whether specimens turn up in this mode.
 /datum/controller/subsystem/specimens/proc/mode_has_specimens()
 	var/static/list/without = typecacheof(list(
 		/datum/game_mode/infestation/crash,
 		/datum/game_mode/infestation/colony_fall,
+		/datum/game_mode/infestation/nuclear_war, // Too distracting there.
 		/datum/game_mode/infestation/secret_of_life/alienonly/whiskey_outpost,
 	))
 	return istype(SSticker.mode, /datum/game_mode/infestation) && !is_type_in_typecache(SSticker.mode, without)

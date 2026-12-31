@@ -59,12 +59,12 @@ SUBSYSTEM_DEF(rescue)
 		next_wave = world.time + rand(RESCUE_INTERVAL_MIN, RESCUE_INTERVAL_MAX)
 		INVOKE_ASYNC(src, PROC_REF(strand_colonists)) // It reads the whole map, so it sleeps.
 
-/// Whether colonists get stranded in this mode: the main ones, where intel computers run too.
+/// Whether colonists get stranded in this mode. Not in Nuclear War, where they would be too distracting.
 /proc/mode_has_rescues()
 	var/datum/game_mode/mode = SSticker.mode
 	if(!mode || (mode.round_type_flags2 & MODE_2_SURVIVAL) || istype(mode, /datum/game_mode/infestation/secret_of_life/alienonly))
 		return FALSE
-	return istype(mode, /datum/game_mode/infestation/secret_of_life) || istype(mode, /datum/game_mode/infestation/nuclear_war) || istype(mode, /datum/game_mode/infestation/sovl_war)
+	return istype(mode, /datum/game_mode/infestation/secret_of_life) || istype(mode, /datum/game_mode/infestation/sovl_war)
 
 /// How many are alive and not home yet.
 /datum/controller/subsystem/rescue/proc/count_stranded()
