@@ -22,6 +22,7 @@ GLOBAL_LIST_EMPTY(spawn_eusmilitia)
 	var/mob/living/carbon/human/new_human = new(loc)
 	new_human.randomize_species_and_appearance()
 	new_human.apply_assigned_role_to_spawn(occupation, new_human.client, admin_action = TRUE)
+	new_human.cap_worn_armor(occupation.armor_cap())
 
 	switch(occupation.npc_type)
 		if("militant")
@@ -47,6 +48,15 @@ GLOBAL_LIST_EMPTY(spawn_eusmilitia)
 	ADD_TRAIT(new_human, TRAIT_PSY_DRAINED, "union") //cant be used for larva or psydrain.
 	ADD_TRAIT(new_human, TRAIT_MAPSPAWNED, "union")
 	qdel(src)
+
+/// The best armor these can have, whatever their outfit gave them. Their kit is old and badly kept.
+/datum/job/g16separatism/proc/armor_cap()
+	switch(npc_type)
+		if("advisor", "idleadvisor")
+			return MARINE_ARMOR_MEDIUM
+		if("deserter", "idledeserter")
+			return MARINE_ARMOR_LIGHT
+	return GLOB.worn_out_armor
 
 /obj/effect/landmark/spawn_marker/euseparatists/Initialize(mapload)
 	. = ..()

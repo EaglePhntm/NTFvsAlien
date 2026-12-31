@@ -50,6 +50,7 @@
 #include "code\datums\jobs\job\eastvietzhuan.dm"
 #include "code\datums\jobs\job\eusseparatist.dm"
 #include "code\datums\jobs\job\mothellian.dm"
+#include "code\datums\jobs\job\npc_armor.dm"
 #include "code\datums\jobs\job\shipside.dm"
 #include "code\datums\jobs\job\survivor.dm"
 #include "code\datums\keybinding\communication.dm"

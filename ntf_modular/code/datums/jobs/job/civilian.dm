@@ -21,6 +21,7 @@ GLOBAL_LIST_EMPTY(spawn_evzcivneutral)
 	occupation = SSjob.GetJobType(occupation) //get true job type ig
 	var/mob/living/carbon/human/new_human = new(loc)
 	new_human.apply_assigned_role_to_spawn(occupation, new_human.client, admin_action = TRUE)
+	new_human.cap_worn_armor(GLOB.worn_out_armor)
 	switch(occupation.npc_type)
 		if("normal")
 			new_human.AddComponent(/datum/component/ai_controller, /datum/ai_behavior/human/civilian) //not monkey business
