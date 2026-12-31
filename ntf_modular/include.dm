@@ -203,6 +203,7 @@
 #include "code\modules\client\preferences.dm"
 #include "code\modules\clothing\glasses\glasses.dm"
 #include "code\modules\clothing\glasses\night.dm"
+#include "code\modules\clothing\gloves\gloves.dm"
 #include "code\modules\clothing\head\head.dm"
 #include "code\modules\clothing\masks\breath.dm"
 #include "code\modules\clothing\masks\gasmask.dm"

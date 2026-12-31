@@ -987,3 +987,8 @@
 	name = "\improper Big ammo box (10x24mm AP)"
 	contains = list(/obj/item/big_ammo_box/ap)
 	cost = 200
+
+/datum/supply_packs/imports/ntfundersuit
+	name = "\improper NTF Undersuit"
+	contains = list(/obj/item/clothing/under/marine/jaeger)
+	cost = 10
