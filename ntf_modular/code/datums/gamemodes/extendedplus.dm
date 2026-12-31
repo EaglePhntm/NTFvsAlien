@@ -77,7 +77,6 @@
 		/datum/job/cult/standard = -1,
 		/datum/job/cult/leader = 2,
 		/datum/job/cult/specialist = 2,
-		/datum/job/cult/medic = 4, //2 more than should be for benos and shit that may be healed
 /* doesnt work anymore
 		/datum/job/mothellian/standard = 8,
 		/datum/job/mothellian/medic = 4,

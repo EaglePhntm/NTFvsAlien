@@ -384,7 +384,6 @@ GLOBAL_LIST_INIT(quick_loadouts, init_quick_loadouts())
 	faction = VENDOR_FACTION_CULT
 	categories = list(
 		"Cultist",
-		"Cultist Mender",
 		"Cultist Sect Leader",
 		"Cult Synthetic",
 	)

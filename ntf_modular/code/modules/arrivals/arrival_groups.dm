@@ -86,6 +86,6 @@
 	roles = list(
 		/datum/arrival_role/cultist/leader,
 		/datum/arrival_role/cultist,
-		/datum/arrival_role/cultist/medic,
+		/datum/arrival_role/cultist,
 		/datum/arrival_role/cultist,
 	)

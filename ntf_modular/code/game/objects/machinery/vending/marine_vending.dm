@@ -2568,7 +2568,7 @@
 
 /obj/machinery/vending/weapon/cult
 	name = "Cult weapon stash"
-	desc = "A stash filled with weapons perfect for serving our xock lords! Mostly same weapons as ICC since Cult is sort of a detachment of it."
+	desc = "A stash filled with weapons perfect for serving our xock lords! Blades, quiet guns and shrouds, for those who strike from the dark."
 	icon_state = "marinearmory"
 	icon_vend = "marinearmory-vend"
 	icon_deny = "marinearmory"
@@ -2578,24 +2578,46 @@
 
 	//want give that true limited stash feelin trust
 	products = list(
-		"Rifles" = list(
-			/obj/item/weapon/gun/rifle/icc_sharpshooter = 1,
-			/obj/item/ammo_magazine/rifle/icc_sharpshooter = -1,
-			/obj/item/weapon/gun/rifle/icc_battlecarbine = 1,
-			/obj/item/ammo_magazine/rifle/icc_battlecarbine = -1,
-			/obj/item/weapon/gun/rifle/icc_autoshotgun = 1,
-			/obj/item/ammo_magazine/rifle/icc_autoshotgun = -1,
-			/obj/item/ammo_magazine/rifle/icc_autoshotgun/rubber = -1,
-			/obj/item/weapon/gun/rifle/icc_assaultcarbine = 1,
-			/obj/item/ammo_magazine/rifle/icc_assaultcarbine = -1,
-			/obj/item/weapon/gun/rifle/mpi_km/black = 7, //ghetto ahh cult finds aks i guess who woulda thought
-			/obj/item/weapon/gun/rifle/som_carbine/black/standard = 1,
-			/obj/item/ammo_magazine/rifle/mpi_km/black = 25,
-			/obj/item/ammo_magazine/rifle/mpi_km/extended = 7,
-			/obj/item/weapon/gun/rifle/m16 = 3,
-			/obj/item/ammo_magazine/rifle/m16 = 15,
+		"Kits" = list(
+			/obj/item/storage/box/crate/cult_kit/shade = 3,
+			/obj/item/storage/box/crate/cult_kit/watcher = 2,
+			/obj/item/storage/box/crate/cult_kit/flayer = 4,
+		),
+		"Stealth" = list(
+			/obj/item/storage/backpack/marine/satchel/scout_cloak/cult = 3,
+			/obj/item/attachable/suppressor = -1,
+			/obj/item/clothing/glasses/night_vision = 4,
+			/obj/item/armor_module/module/mirage = 3,
+			/obj/item/explosive/grenade/smokebomb/cloak = 20,
+			/obj/item/explosive/grenade/sticky/cloaker = 15,
+			/obj/item/explosive/grenade/mirage = 15,
+		),
+		"Melee" = list(
+			/obj/item/weapon/combat_knife = -1,
+			/obj/item/attachable/bayonet = -1,
+			/obj/item/stack/throwing_knife = -1,
+			/obj/item/storage/belt/knifepouch = -1,
+			/obj/item/storage/holster/blade/machete/full = -1,
+		),
+		"Sidearm" = list(
+			/obj/item/weapon/gun/pistol/icc_dpistol = -1,
+			/obj/item/ammo_magazine/pistol/icc_dpistol = -1,
+			/obj/item/weapon/gun/pistol/vsd_pistol = 8,
+			/obj/item/ammo_magazine/pistol/vsd_pistol = -1,
+			/obj/item/weapon/gun/pistol/standard_pocketpistol = 8,
+			/obj/item/ammo_magazine/pistol/standard_pocketpistol = -1,
+			/obj/item/weapon/gun/pistol/c99/tranq = 2,
+			/obj/item/ammo_magazine/pistol/c99 = 6,
+			/obj/item/ammo_magazine/pistol/c99t = 6,
+			/obj/item/weapon/gun/pistol/g22/tranq = 1,
+			/obj/item/ammo_magazine/pistol/g22tranq = 4,
 		),
 		"SMGs" = list(
+			/obj/item/weapon/gun/smg/skorpion = 8,
+			/obj/item/ammo_magazine/smg/skorpion = -1,
+			/obj/item/weapon/gun/smg/uzi = 8,
+			/obj/item/ammo_magazine/smg/uzi = -1,
+			/obj/item/ammo_magazine/smg/uzi/extended = 15,
 			/obj/item/weapon/gun/smg/som = 4,
 			/obj/item/ammo_magazine/smg/som = -1,
 			/obj/item/ammo_magazine/smg/som/rubber = -1,
@@ -2608,8 +2630,9 @@
 			/obj/item/ammo_magazine/smg/icc_pdw = -1,
 		),
 		"Shotgun" = list(
-			/obj/item/weapon/gun/shotgun/pump/t35 = 2,
-			/obj/item/weapon/gun/shotgun/pump/trenchgun = 1,
+			/obj/item/weapon/gun/shotgun/double/sawn = 6,
+			/obj/item/weapon/gun/shotgun/pump/t35 = 4,
+			/obj/item/weapon/gun/shotgun/pump/trenchgun = 3,
 			/obj/item/weapon/gun/shotgun/combat = 1,
 			/obj/item/ammo_magazine/shotgun = -1,
 			/obj/item/ammo_magazine/shotgun/buckshot = -1,
@@ -2624,51 +2647,27 @@
 			/obj/item/ammo_magazine/handful/beanbag = -1,
 			/obj/item/ammo_magazine/handful/rubber_pellet = -1,
 		),
-		"Machinegun" = list(
-			/obj/item/weapon/gun/rifle/icc_mg = 1,
-			/obj/item/ammo_magazine/icc_mg = -1,
+		"Rifles" = list(
+			/obj/item/weapon/gun/rifle/icc_assaultcarbine = 2,
+			/obj/item/ammo_magazine/rifle/icc_assaultcarbine = -1,
+			/obj/item/weapon/gun/rifle/som_carbine/black/standard = 2,
+			/obj/item/ammo_magazine/rifle/mpi_km/carbine/black = 15,
 		),
-		"Specialized" = list(
-			/obj/item/weapon/gun/clf_heavyrifle = 1,
-			/obj/item/big_ammo_box/shotgun/clf_heavyrifle = 2,
-			/obj/item/weapon/gun/flamer/big_flamer = 1,
-			/obj/item/ammo_magazine/flamer_tank/backtank = 1,
-		),
-		"Melee" = list(
-			/obj/item/weapon/combat_knife = -1,
-			/obj/item/attachable/bayonet = -1,
-			/obj/item/stack/throwing_knife = -1,
-			/obj/item/storage/belt/knifepouch = -1,
-			/obj/item/storage/holster/blade/machete/full = -1,
-		),
-		"Sidearm" = list(
-			/obj/item/weapon/gun/pistol/icc_dpistol = -1,
-			/obj/item/ammo_magazine/pistol/icc_dpistol = -1,
-			/obj/item/weapon/gun/pistol/c99/tranq = 2,
-			/obj/item/ammo_magazine/pistol/c99 = 6,
-			/obj/item/ammo_magazine/pistol/c99t = 6,
-			/obj/item/weapon/gun/pistol/g22/tranq = 1,
-			/obj/item/ammo_magazine/pistol/g22tranq = 4,
+		"Marksman" = list(
+			/obj/item/weapon/gun/rifle/icc_sharpshooter = 2,
+			/obj/item/ammo_magazine/rifle/icc_sharpshooter = -1,
+			/obj/item/weapon/gun/rifle/chambered = 2,
+			/obj/item/ammo_magazine/rifle/chamberedrifle = -1,
 		),
 		"Grenades" = list(
-			/obj/item/weapon/gun/grenade_launcher/single_shot = 2,
-			/obj/item/weapon/gun/grenade_launcher/multinade_launcher/unloaded = 1,
-			/obj/item/weapon/gun/rifle/tx54 = 1,
-			/obj/item/ammo_magazine/rifle/tx54 = 3,
-			/obj/item/ammo_magazine/rifle/tx54/incendiary = 3,
-			/obj/item/ammo_magazine/rifle/tx54/smoke = 10,
-			/obj/item/ammo_magazine/rifle/tx54/smoke/tangle = 10,
 			/obj/item/explosive/grenade = 20,
 			/obj/item/explosive/grenade/m15 = 10,
 			/obj/item/explosive/grenade/sticky = 20,
 			/obj/item/explosive/grenade/sticky/trailblazer = 35,
 			/obj/item/explosive/grenade/incendiary = 10,
 			/obj/item/explosive/grenade/smokebomb = 10,
-			/obj/item/explosive/grenade/smokebomb/cloak = 10,
 			/obj/item/explosive/grenade/smokebomb/antigas = 3,
-			/obj/item/explosive/grenade/sticky/cloaker = 15,
 			/obj/item/explosive/grenade/smokebomb/drain = 5,
-			/obj/item/explosive/grenade/mirage = 15,
 			/obj/item/explosive/grenade/training = -1,
 			/obj/item/explosive/grenade/impact = 20,
 			/obj/item/explosive/grenade/phosphorus = 3,
@@ -2689,10 +2688,6 @@
 			/obj/item/explosive/grenade/incendiary/molotov = 50,
 			/obj/item/explosive/grenade/stick = 50,
 		),
-		"Heavy Weapons" = list(
-			/obj/item/storage/box/crate/sentry/ads = 1,
-			/obj/item/storage/box/crate/minisentry = 3,
-		),
 		"Attachments" = list(
 			/obj/item/attachable/bayonet = -1,
 			/obj/item/attachable/compensator = -1,
@@ -2709,9 +2704,6 @@
 			/obj/item/weapon/gun/rifle/pepperball/pepperball_mini = -1,
 			/obj/item/ammo_magazine/rifle/pepperball/pepperball_mini = -1,
 			/obj/item/attachable/stock/t76 = -1,
-			/obj/item/attachable/flamer_nozzle = -1,
-			/obj/item/attachable/flamer_nozzle/wide = -1,
-			/obj/item/attachable/flamer_nozzle/long = -1,
 		),
 		"Boxes" = list(
 			/obj/item/storage/box/visual/magazine = -1,

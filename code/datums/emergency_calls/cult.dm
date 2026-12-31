@@ -35,12 +35,6 @@
 		H.apply_assigned_role_to_spawn(J)
 		to_chat(H, span_notice("You are a sect leader of the local cell of the Cult of Evolution."))
 		return
-	if(medics < max_medics)
-		var/datum/job/J = SSjob.GetJobType(/datum/job/cult/medic)
-		H.apply_assigned_role_to_spawn(J)
-		to_chat(H, span_notice("You are a mender of the local cell of the Cult of Evolution."))
-		medics++
-		return
 	if(max_specialists > 0)
 		var/datum/job/J = SSjob.GetJobType(/datum/job/cult/specialist)
 		H.apply_assigned_role_to_spawn(J)

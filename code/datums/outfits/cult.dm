@@ -48,18 +48,19 @@
 	)
 
 
-/datum/outfit/job/cult/standard/mpi_km
-	belt = /obj/item/storage/belt/marine/som
-	suit_store = /obj/item/weapon/gun/rifle/mpi_km/standard
-	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/mpi_km = 6,
+/datum/outfit/job/cult/standard/knives
+	belt = /obj/item/storage/belt/knifepouch
+	suit_store = /obj/item/storage/holster/blade/machete/full
+	l_pocket = /obj/item/storage/pouch/pistol
+	l_pocket_contents = list(
+		/obj/item/weapon/gun/pistol/vsd_pistol = 1,
 	)
 
-/datum/outfit/job/cult/standard/mpi_km/update_contents()
-	backpack_contents += list(
-		/obj/item/storage/box/m94 = 1,
-		/obj/item/explosive/plastique = 1,
-		/obj/item/stack/sheet/metal/medium_stack = 1,
+	backpack_contents = list(
+		/obj/item/tool/crowbar/red = 1,
+		/obj/item/storage/box/MRE = 1,
+		/obj/item/ammo_magazine/pistol/vsd_pistol = 3,
+		/obj/item/explosive/grenade/smokebomb/cloak = 2,
 	)
 
 
@@ -125,81 +126,6 @@
 	)
 
 
-//the base loadout for all Cultist Menders
-/datum/outfit/job/cult/medic
-	name = "Cultist Mender"
-	jobtype = /datum/job/cult/medic
-
-	id = /obj/item/card/id/disguisable/cult
-	belt = /obj/item/storage/belt/lifesaver/full/upp
-	ears = /obj/item/radio/headset/distress/dutch
-	head = /obj/item/clothing/head/tgmcberet/bloodred
-	w_uniform = /obj/item/clothing/under/colonist/webbing
-	shoes = /obj/item/clothing/shoes/marine/clf/full
-	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
-	gloves = /obj/item/clothing/gloves/black
-	glasses = /obj/item/clothing/glasses/hud/health
-	suit_store = /obj/item/weapon/gun/smg/skorpion
-	l_pocket = /obj/item/storage/pouch/medical_injectors/medic
-	back = /obj/item/storage/backpack/marine/corpsman
-
-	backpack_contents = list(
-		/obj/item/defibrillator = 1,
-		/obj/item/roller = 1,
-		/obj/item/storage/box/MRE = 1,
-		/obj/item/tool/crowbar/red = 1,
-		/obj/item/storage/box/m94 = 1,
-		/obj/item/explosive/grenade/incendiary/molotov = 1,
-	)
-
-	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 2,
-	)
-
-
-/datum/outfit/job/cult/medic/uzi
-	suit_store = /obj/item/weapon/gun/smg/uzi/mag_harness
-	r_pocket = /obj/item/storage/holster/flarepouch
-	r_pocket_contents = list(
-		/obj/item/weapon/gun/grenade_launcher/single_shot/flare = 1,
-		/obj/item/explosive/grenade/flare = 6,
-	)
-
-/datum/outfit/job/cult/medic/uzi/update_contents()
-	backpack_contents += list(
-		/obj/item/ammo_magazine/smg/uzi/extended = 5,
-	)
-
-
-/datum/outfit/job/cult/medic/skorpion
-	suit_store = /obj/item/weapon/gun/smg/skorpion/mag_harness
-	r_pocket = /obj/item/storage/holster/flarepouch
-	r_pocket_contents = list(
-		/obj/item/weapon/gun/grenade_launcher/single_shot/flare = 1,
-		/obj/item/explosive/grenade/flare = 6,
-	)
-
-/datum/outfit/job/cult/medic/skorpion/update_contents()
-	backpack_contents += list(
-		/obj/item/ammo_magazine/smg/skorpion = 7,
-	)
-
-
-/datum/outfit/job/cult/medic/paladin
-	suit_store = /obj/item/weapon/gun/shotgun/pump/cmb/mag_harness
-	r_pocket = /obj/item/storage/pouch/shotgun
-	r_pocket_contents = list(
-		/obj/item/ammo_magazine/handful/buckshot = 2,
-		/obj/item/ammo_magazine/handful/flechette = 2,
-	)
-
-/datum/outfit/job/cult/medic/paladin/update_contents()
-	backpack_contents = list(
-		/obj/item/ammo_magazine/handful/buckshot = 2,
-		/obj/item/ammo_magazine/handful/flechette = 2,
-	)
-
-
 //The base loadout for all Cultist Champions
 /datum/outfit/job/cult/specialist
 	name = "Cultist Champion"
@@ -218,10 +144,10 @@
 	back = /obj/item/storage/backpack/cultpack
 
 	backpack_contents = list(
-		/obj/item/stack/sheet/metal/medium_stack = 1,
 		/obj/item/storage/box/MRE = 1,
 		/obj/item/tool/crowbar/red = 1,
-		/obj/item/explosive/plastique = 2,
+		/obj/item/stack/throwing_knife = 1,
+		/obj/item/explosive/plastique = 1,
 	)
 
 	webbing_contents = list(
@@ -232,43 +158,45 @@
 		/obj/item/weapon/gun/pistol/highpower = 1,
 	)
 
-/datum/outfit/job/cult/specialist/dpm
-	suit_store = /obj/item/weapon/gun/rifle/dpm
+/datum/outfit/job/cult/specialist/shade
+	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/cult
+	suit_store = /obj/item/weapon/gun/smg/skorpion/silenced
 
 	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/dpm = 6,
+		/obj/item/ammo_magazine/smg/skorpion = 6,
 	)
 
 	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 4,
-		/obj/item/explosive/grenade/smokebomb = 1,
+		/obj/item/explosive/grenade/smokebomb/cloak = 3,
 	)
 
 
-/datum/outfit/job/cult/specialist/clf_heavyrifle
-	suit_store = /obj/item/weapon/gun/clf_heavyrifle
-	back = /obj/item/big_ammo_box/clf_heavyrifle
-	belt = /obj/item/storage/belt/utility/full
-
-	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 4,
-		/obj/item/explosive/grenade/smokebomb = 1,
-	)
-
-	backpack_contents = null
-
-
-/datum/outfit/job/cult/specialist/clf_heavymachinegun
-	suit_store = /obj/item/weapon/gun/icc_hmg
-	belt = /obj/item/storage/belt/sparepouch
+/datum/outfit/job/cult/specialist/watcher
+	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/sniper/cult
+	suit_store = /obj/item/weapon/gun/rifle/chambered/silenced
+	glasses = /obj/item/clothing/glasses/night_vision
 
 	belt_contents = list(
-		/obj/item/ammo_magazine/icc_hmg = 3,
+		/obj/item/ammo_magazine/rifle/chamberedrifle = 6,
 	)
 
 	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 4,
-		/obj/item/explosive/grenade/smokebomb = 1,
+		/obj/item/explosive/grenade/smokebomb/cloak = 3,
+	)
+
+
+/datum/outfit/job/cult/specialist/flayer
+	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/cult
+	suit_store = /obj/item/weapon/gun/shotgun/pump/trenchgun
+	belt = /obj/item/storage/belt/shotgun
+
+	belt_contents = list(
+		/obj/item/ammo_magazine/handful/buckshot = 9,
+		/obj/item/ammo_magazine/handful/flechette = 5,
+	)
+
+	webbing_contents = list(
+		/obj/item/explosive/grenade/smokebomb/cloak = 3,
 	)
 
 
@@ -308,74 +236,71 @@
 	)
 
 
-/datum/outfit/job/cult/leader/assault_rifle
-	suit_store = /obj/item/weapon/gun/rifle/m16/ugl
+/datum/outfit/job/cult/leader/assault_carbine
+	suit_store = /obj/item/weapon/gun/rifle/icc_assaultcarbine
 
 	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/m16 = 6,
-	)
-
-	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 4,
-		/obj/item/explosive/grenade/smokebomb = 1,
-	)
-
-
-/datum/outfit/job/cult/leader/mpi_km
-	suit_store = /obj/item/weapon/gun/rifle/mpi_km/grenadier
-	belt = /obj/item/storage/belt/marine/som
-
-	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/mpi_km = 6,
-	)
-
-	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 4,
-		/obj/item/explosive/grenade/smokebomb = 1,
-	)
-
-
-/datum/outfit/job/cult/leader/som_rifle
-	suit_store = /obj/item/weapon/gun/rifle/som/basic
-	belt = /obj/item/storage/belt/marine/som
-
-	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/som = 6,
-	)
-
-	webbing_contents = list(
-		/obj/item/ammo_magazine/handful/micro_grenade = 2,
-		/obj/item/ammo_magazine/handful/micro_grenade/dragonbreath = 1,
-		/obj/item/ammo_magazine/handful/micro_grenade/cluster = 1,
-		/obj/item/ammo_magazine/handful/micro_grenade/smoke_burst = 1,
-	)
-
-
-/datum/outfit/job/cult/leader/upp_rifle
-	suit_store = /obj/item/weapon/gun/rifle/type71/flamer/standard
-
-	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/type71 = 6,
+		/obj/item/ammo_magazine/rifle/icc_assaultcarbine = 6,
 	)
 
 	webbing_contents = list(
 		/obj/item/explosive/grenade/stick = 2,
-		/obj/item/ammo_magazine/flamer_tank/mini = 2,
-		/obj/item/explosive/grenade/smokebomb = 1,
+		/obj/item/explosive/grenade/smokebomb/cloak = 2,
 	)
 
 
-/datum/outfit/job/cult/leader/lmg_d
-	suit_store = /obj/item/weapon/gun/rifle/lmg_d/magharness
+/datum/outfit/job/cult/leader/carbine
+	suit_store = /obj/item/weapon/gun/rifle/som_carbine/black/silenced
 	belt = /obj/item/storage/belt/marine/som
 
 	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/lmg_d = 6,
+		/obj/item/ammo_magazine/rifle/mpi_km/carbine/black = 6,
 	)
 
 	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 4,
-		/obj/item/explosive/grenade/smokebomb = 1,
+		/obj/item/explosive/grenade/stick = 2,
+		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+	)
+
+
+/datum/outfit/job/cult/leader/pdw
+	suit_store = /obj/item/weapon/gun/smg/icc_pdw
+
+	belt_contents = list(
+		/obj/item/ammo_magazine/smg/icc_pdw = 6,
+	)
+
+	webbing_contents = list(
+		/obj/item/explosive/grenade/stick = 2,
+		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+	)
+
+
+/datum/outfit/job/cult/leader/uzi
+	suit_store = /obj/item/weapon/gun/smg/uzi/silenced
+
+	belt_contents = list(
+		/obj/item/ammo_magazine/smg/uzi/extended = 6,
+	)
+
+	webbing_contents = list(
+		/obj/item/explosive/grenade/stick = 2,
+		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+	)
+
+
+/datum/outfit/job/cult/leader/trenchgun
+	suit_store = /obj/item/weapon/gun/shotgun/pump/trenchgun
+	belt = /obj/item/storage/belt/shotgun
+
+	belt_contents = list(
+		/obj/item/ammo_magazine/handful/buckshot = 9,
+		/obj/item/ammo_magazine/handful/flechette = 5,
+	)
+
+	webbing_contents = list(
+		/obj/item/explosive/grenade/stick = 2,
+		/obj/item/explosive/grenade/smokebomb/cloak = 2,
 	)
 
 /datum/outfit/job/civilian/synthetic/cult
@@ -391,32 +316,6 @@
 	r_pocket = /obj/item/storage/pouch/general/medium
 	l_pocket = /obj/item/storage/pouch/general/medium
 
-/datum/outfit/job/cult/tech
-	name = "Cultist Technomancer"
-	jobtype = /datum/job/cult/tech
-
-	id = /obj/item/card/id/disguisable/cult
-	belt = /obj/item/storage/belt/utility/full
-	ears = /obj/item/radio/headset/distress/dutch
-	w_uniform = /obj/item/clothing/under/techpriest
-	wear_suit = /obj/item/clothing/suit/modular/cult/techpriest_robe
-	shoes = /obj/item/clothing/shoes/techpriest
-	gloves = /obj/item/clothing/gloves/techpriest
-	head = /obj/item/clothing/head/techpriest
-	l_pocket = /obj/item/storage/pouch/general/medium
-	suit_store = /obj/item/weapon/gun/shotgun/pump/cmb/mag_harness
-	r_pocket = /obj/item/storage/pouch/shotgun
-	back = /obj/item/storage/backpack/lightpack
-
-	backpack_contents = list(
-		/obj/item/ammo_magazine/handful/buckshot = 2,
-		/obj/item/ammo_magazine/handful/flechette = 2,
-	)
-
-	r_pocket_contents = list(
-		/obj/item/ammo_magazine/handful/buckshot = 2,
-		/obj/item/ammo_magazine/handful/flechette = 2,
-	)
 /datum/outfit/job/cult/mo
 	name = "Cultist Archmender"
 	jobtype = /datum/job/cult/mo

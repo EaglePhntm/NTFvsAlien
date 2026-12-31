@@ -327,7 +327,7 @@ GLOBAL_LIST_INIT(ai_squad_presets, list(
 		/datum/job/cult/standard,
 		/datum/job/cult/standard,
 		/datum/job/cult/leader,
-		/datum/job/cult/medic,
+		/datum/job/cult/standard,
 		/datum/job/cult/specialist,
 		/datum/job/cult/standard,
 		/datum/job/cult/standard,
