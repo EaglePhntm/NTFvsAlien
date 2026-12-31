@@ -47,7 +47,7 @@
 	roundstart_template = /datum/map_template/shuttle/minidropship/clf
 
 /obj/docking_port/mobile/marine_dropship/minidropship/clf
-	name = "Technical Van"
+	name = "CLF Hover-Van"
 	id = SHUTTLE_CLFTADPOLE
 	dwidth = 0
 	dheight = 0
@@ -61,7 +61,7 @@
 	roundstart_template = /datum/map_template/shuttle/minidropship/cult
 
 /obj/docking_port/mobile/marine_dropship/minidropship/cult
-	name = "Technical Van"
+	name = "Cult Hover-Van"
 	id = SHUTTLE_CULTTADPOLE
 	dwidth = 0
 	dheight = 0

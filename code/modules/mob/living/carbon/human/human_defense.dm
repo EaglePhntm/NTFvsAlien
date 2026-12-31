@@ -381,11 +381,11 @@ Contains most of the procs that are called when a mob is attacked by something
 	var/reduce_prot_aura = protection_aura * 0.1
 
 	var/reduction = max(min(1, reduce_within_sight - reduce_prot_aura), 0.1) // Capped at 90% reduction
-	var/stun_duration = (LERP(1, 0.4, dist_pct) * reduction) * 20 //Max 1.5 beside Queen, 0.4 at the edge.
+	var/stun_duration = (LERP(2.5, 1, dist_pct) * reduction) * 20
 
-	to_chat(src, span_danger("An ear-splitting guttural roar tears through your mind and makes your world convulse!"))
+	to_chat(src, span_danger("An ear-splitting guttural roar tears through your mind and edges of your vision darken!"))
 	Stun(stun_duration)
-	Paralyze(stun_duration)
+	adjust_blindness(stun_duration * 0.1)
 	//15 Next to queen , 3 at max distance.
 	adjust_stagger(LERP(7, 3, dist_pct) * reduction SECONDS)
 	//Max 140 under Queen, 130 beside Queen, 70 at the edge. Reduction of 10 per tile distance from Queen.
