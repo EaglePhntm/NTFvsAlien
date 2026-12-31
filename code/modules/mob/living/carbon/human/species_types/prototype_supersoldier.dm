@@ -1,5 +1,6 @@
 /datum/species/human/prototype_supersoldier
 	name = "Prototype Supersoldier"
+	species_brief = "Novamed's experimental vat-grown super soldiers. Stronger, faster, and able to use tailored combat stims, at the cost of frailer critical-state resilience and indoctrinated single-mindedness."
 	//slowdown = -0.25
 	inherent_traits = list(TRAIT_TOO_TALL)
 	inherent_actions = list(/datum/action/supersoldier_stims,/datum/action/ability/indominable)

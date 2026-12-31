@@ -47,6 +47,7 @@
 	death_message = "shudders violently whilst spitting out error text before collapsing, their visual sensor darkening..."
 	special_death_message = "You have been shut down.<br><small>But it is not the end of you yet... if you still have your body, wait until somebody can resurrect you...</small>"
 	joinable_roundstart = TRUE
+	species_brief = "Corporate-built combat robots with strong punches, extra health, and high heat resistance. They don't breathe or feel pain and can self-repair, but cannot process chemicals and have no stamina."
 
 	inherent_actions = list(/datum/action/repair_self)
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \

@@ -172,34 +172,54 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 		return "_s"
 	return ""
 
-/proc/add_genital_emissive_overlay(list/genital_layers, mutable_appearance/overlay, mob/living/carbon/human/owner, list/emissive_list, color_index, emissive_visible = TRUE)
-	if(!emissive_visible || !owner || !owner.ntf_should_render_emissives() || !islist(emissive_list) || !emissive_list[color_index])
+/proc/add_genital_emissive_overlay(list/genital_layers, mutable_appearance/overlay, mob/living/carbon/human/owner, list/emissive_list, color_index, emissive_visible = TRUE, list/force_emissive_list = null)
+	if(!emissive_visible || !owner)
+		return
+	var/forced = islist(force_emissive_list) && force_emissive_list[color_index]
+	if(istype(owner, /mob/living/carbon/human/dummy))
+		// Preference previews flatten emissive planes into red masks, so render a preview-safe glow copy instead.
+		if(!forced)
+			return
+		var/mutable_appearance/preview_glow = mutable_appearance(overlay.icon, overlay.icon_state, overlay.layer + 0.01)
+		preview_glow.color = overlay.color
+		preview_glow.dir = overlay.dir
+		preview_glow.alpha = 150
+		preview_glow.blend_mode = BLEND_ADD
+		preview_glow.pixel_x = overlay.pixel_x
+		preview_glow.pixel_y = overlay.pixel_y
+		preview_glow.pixel_w = overlay.pixel_w
+		preview_glow.pixel_z = overlay.pixel_z
+		genital_layers += preview_glow
+		return
+	if(!owner.ntf_should_render_emissives())
+		return
+	if(!forced && (!islist(emissive_list) || !emissive_list[color_index]))
 		return
 	var/mutable_appearance/emissive_overlay = ntf_emissive_appearance_copy(overlay, owner)
 	if(emissive_overlay)
 		genital_layers += emissive_overlay
 
-/proc/add_genital_overlay_if_exists(list/genital_layers, icon_file, icon_state, draw_color, draw_layer, mob/living/carbon/human/owner = null, list/emissive_list = null, color_index = 1, emissive_visible = TRUE)
+/proc/add_genital_overlay_if_exists(list/genital_layers, icon_file, icon_state, draw_color, draw_layer, mob/living/carbon/human/owner = null, list/emissive_list = null, color_index = 1, emissive_visible = TRUE, list/force_emissive_list = null)
 	if(!icon_exists(icon_file, icon_state))
 		return
 	var/mutable_appearance/overlay = cached_genital_overlay(icon_file, icon_state, draw_color, draw_layer)
 	genital_layers += overlay
-	add_genital_emissive_overlay(genital_layers, overlay, owner, emissive_list, color_index, emissive_visible)
+	add_genital_emissive_overlay(genital_layers, overlay, owner, emissive_list, color_index, emissive_visible, force_emissive_list)
 
-/proc/add_genital_colored_overlay_if_exists(list/genital_layers, icon_file, icon_state, draw_color, draw_layer, secondary_color = null, mob/living/carbon/human/owner = null, list/emissive_list = null, emissive_visible = TRUE)
+/proc/add_genital_colored_overlay_if_exists(list/genital_layers, icon_file, icon_state, draw_color, draw_layer, secondary_color = null, mob/living/carbon/human/owner = null, list/emissive_list = null, emissive_visible = TRUE, list/force_emissive_list = null)
 	var/primary_state = "[icon_state]_primary"
 	if(icon_exists(icon_file, primary_state))
 		var/mutable_appearance/primary_overlay = cached_genital_overlay(icon_file, primary_state, draw_color, draw_layer)
 		genital_layers += primary_overlay
-		add_genital_emissive_overlay(genital_layers, primary_overlay, owner, emissive_list, 1, emissive_visible)
+		add_genital_emissive_overlay(genital_layers, primary_overlay, owner, emissive_list, 1, emissive_visible, force_emissive_list)
 		var/secondary_state = "[icon_state]_secondary"
 		if(secondary_color && icon_exists(icon_file, secondary_state))
 			var/mutable_appearance/secondary_overlay = cached_genital_overlay(icon_file, secondary_state, secondary_color, draw_layer)
 			genital_layers += secondary_overlay
-			add_genital_emissive_overlay(genital_layers, secondary_overlay, owner, emissive_list, 2, emissive_visible)
+			add_genital_emissive_overlay(genital_layers, secondary_overlay, owner, emissive_list, 2, emissive_visible, force_emissive_list)
 		return
 
-	add_genital_overlay_if_exists(genital_layers, icon_file, icon_state, draw_color, draw_layer, owner, emissive_list, 1, emissive_visible)
+	add_genital_overlay_if_exists(genital_layers, icon_file, icon_state, draw_color, draw_layer, owner, emissive_list, 1, emissive_visible, force_emissive_list)
 
 /proc/genital_draw_layer(datum/genital_visual/def, render_layer, direction)
 	var/base_layer
@@ -364,11 +384,18 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	if(def.emissive_var)
 		emissive_list = vars[def.emissive_var]
 
+	// Nipples use the breast secondary color layer (color index 2); vagina uses its primary layer.
+	var/list/force_emissive_list
+	if(def.style_var == "boobs" && species?.force_nipple_emissive)
+		force_emissive_list = list(FALSE, TRUE, FALSE)
+	else if(def.style_var == "vagina" && species?.force_vagina_emissive)
+		force_emissive_list = list(TRUE, FALSE, FALSE)
+
 	var/emissive_visible = genital_emissive_visible(def.position, dir)
 	for(var/render_layer in def.render_layers)
 		var/icon_state = genital_icon_state(def, style, render_size, render_layer, src)
 		var/draw_layer = genital_draw_layer(def, render_layer, dir)
-		add_genital_colored_overlay_if_exists(genital_layers, def.icon_file, icon_state, primary_color, draw_layer, secondary_color, src, emissive_list, emissive_visible)
+		add_genital_colored_overlay_if_exists(genital_layers, def.icon_file, icon_state, primary_color, draw_layer, secondary_color, src, emissive_list, emissive_visible, force_emissive_list)
 
 /mob/living/carbon/human/proc/update_genitals(save_character = TRUE)
 	if(overlays_standing[GENITAL_LAYER])

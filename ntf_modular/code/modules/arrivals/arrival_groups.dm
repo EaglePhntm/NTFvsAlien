@@ -78,7 +78,7 @@
 
 /datum/arrival_group/cult_cell
 	name = "Cult Cell"
-	description = "Members of the Cult of Evolution, each with a facehugger in their bag."
+	description = "Members of the Cult of Evolution."
 	briefing = list("The hive is short of hosts. You're here to change that.")
 	needed_faction = FACTION_CULT
 	weight = 6

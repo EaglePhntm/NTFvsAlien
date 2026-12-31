@@ -290,6 +290,8 @@ export const CharacterCustomization = (props) => {
             data[`character_creator_${row.id}_emissive_action_${colorIndex}`];
           const emissiveEnabled =
             !!data[`character_creator_${row.id}_emissive_${colorIndex}`];
+          const emissiveForced =
+            !!data[`character_creator_${row.id}_emissive_forced_${colorIndex}`];
           return (
             <Box
               key={`${row.id}-color-${colorIndex}`}
@@ -308,9 +310,13 @@ export const CharacterCustomization = (props) => {
                 <Button
                   compact
                   color={emissiveEnabled ? 'good' : undefined}
-                  disabled={!data.allow_emissives}
+                  disabled={emissiveForced || !data.allow_emissives}
                   icon="lightbulb"
-                  tooltip={`${label} emissive`}
+                  tooltip={
+                    emissiveForced
+                      ? `${label} emissive (always on for ${data.species})`
+                      : `${label} emissive`
+                  }
                   onClick={() =>
                     act(emissiveAction, {
                       field: row.id,
@@ -780,10 +786,26 @@ export const CharacterCustomization = (props) => {
               action={'species'}
               extra={
                 !usesClassicHumanBody
-                  ? colorSwatchButton(data.body_color, 'bodycolor', 'Body color')
+                  ? colorSwatchButton(
+                      data.body_color,
+                      'bodycolor',
+                      data.species_purple_skin_only
+                        ? 'Body color (shades of purple only)'
+                        : 'Body color',
+                    )
                   : null
               }
             />
+            {data.species_brief ? (
+              <LabeledList.Item label="About">
+                <Box
+                  color="label"
+                  style={{ whiteSpace: 'normal', lineHeight: 1.35 }}
+                >
+                  {data.species_brief}
+                </Box>
+              </LabeledList.Item>
+            ) : null}
             {canUseHumanBodyStyle ? (
               <Button.Checkbox
                 checked={usesClassicHumanBody}

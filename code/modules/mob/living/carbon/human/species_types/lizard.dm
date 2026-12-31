@@ -19,6 +19,7 @@
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	joinable_roundstart = TRUE
 	burn_mod = 0.9 //weak ass ability so get 0.9 than 0.95
+	species_brief = "Scaly reptilian humanoids with claws, tails, and a knack for surviving harsh environments. Slightly resistant to burn damage and able to use a powerful Tailsweep."
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	Reptilians are much like any other humanoid species, but with scaly skin, tails, and a variety of other reptilian features.<br /><br /> \
 	They are a diverse and adaptable species, found in a wide range of environments across the planet.<br /><br /> \

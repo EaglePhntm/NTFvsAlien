@@ -30,6 +30,7 @@
 	)
 	burn_mod = 0.9
 	taste_sensitivity = TASTE_SENSITIVE
+	species_brief = "Shark-like humanoids originally engineered as Syndicate shock troops. Sharp claws, keen taste, quick swimmers, and slightly resistant to burn damage."
 
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	The Akula are a species of humanoids that were created by the Syndicate in some old Novamed slums laboratory as a failed attempt to create a inter-continental shock troop or infiltrator.<br /><br /> \
@@ -69,6 +70,7 @@
 	)
 	stamina_mod = 0.95
 	slowdown = -1.05
+	species_brief = "A diverse umbrella of mammalian animal-like humanoids. Slightly faster and more agile than humans, with claw attacks and a Predator Stance that boosts speed and motion sensing."
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	Anthros is a general term for all animallike humanoids, they are not a specific species but rather a collection of different species that share similar traits, they can be found in all parts of the world and have a wide range of cultures and societies.<br /><br /> \
 	<b>Physiology</b>:<br /><br /> \
@@ -146,6 +148,7 @@
 	)
 	burn_mod = 0.9
 	liquid_slowdown = 0.7 //faster than xenos
+	species_brief = "Water-dwelling humanoids with gills, webbed limbs, and fish-like tails. Fast swimmers with natural blubber providing minor burn resistance."
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	Like Anthros, this is a general term for all water-dwelling humanoids, they are not a specific species but rather a collection of different species that share similar traits, they can be found in all parts of the world and have a wide range of cultures and societies.<br /><br /> \
 	<b>Physiology</b>:<br /><br /> \
@@ -175,6 +178,7 @@
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "insect"
 	brute_mod = 0.95
+	species_brief = "Hive-oriented insectoid humanoids protected by a hard exoskeleton with slight brute resistance. Can release supportive pheromones to heal, shield, or rally allies."
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	Insectoids are a fascinating species known for their insect-like characteristics and unique biology. They possess exoskeletons, multiple limbs, and often have specialized appendages for various tasks.<br /><br /> \
 	<b>Physiology</b>:<br /><br /> \
@@ -303,6 +307,7 @@
 	Skrell have a slight stamina damage resistance."
 	liquid_slowdown = 0.8
 	taste_sensitivity = TASTE_SENSITIVE
+	species_brief = "Amphibious humanoids with blubber insulation and sensitive taste. Quick swimmers with minor burn and stamina damage resistance."
 
 
 // Disabled SPLURT species placeholders keep the type paths and sprite wiring ready for later ports.
@@ -388,6 +393,7 @@
 	default_language_holder = /datum/language_holder/xeno
 	burn_mod = 1.05
 	brute_mod = 0.95
+	species_brief = "Corporate-engineered human-xenomorph hybrids with claws and chitin giving slight brute resistance. Can speak Xenomorph and sting with neurotoxin, but are slightly weak to fire."
 	var/list/action_list = list(
 		/datum/action/ability/activable/xenohybrid_tail_sting,
 	)
@@ -492,6 +498,7 @@
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	splurt_limb_prefix = "teshari"
+	species_brief = "Small, avian-like predatory humanoids with sharp claws and digitigrade legs."
 	digitigrade_leg_options = list("Normal", "Digitigrade", "Digitigrade 2")
 	digitigrade_limb_prefixes = list(
 		"Digitigrade" = "digitigrade_1",

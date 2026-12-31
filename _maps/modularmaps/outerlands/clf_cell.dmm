@@ -401,6 +401,12 @@
 /obj/machinery/light/bluegreen,
 /turf/open/floor/iron/kitchen,
 /area/antag_ship/clf_base/kitchen)
+"dc" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/obj/structure/ladder,
+/turf/open/floor/urban/tile/cementflat,
+/area/antag_ship/clf_base/sleeproom)
 "di" = (
 /obj/machinery/vending/black_market/clf_market,
 /turf/open/floor/urban_plating,
@@ -8944,7 +8950,7 @@ nB
 "}
 (28,1,2) = {"
 VL
-rj
+dc
 Rq
 jg
 jg

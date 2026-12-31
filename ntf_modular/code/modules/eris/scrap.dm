@@ -81,7 +81,7 @@
 /datum/storage/scrap
 	max_w_class = WEIGHT_CLASS_GIGANTIC
 	storage_slots = null
-	max_storage_space = 200
+	max_storage_space = 50 //was 200 but it makes item backgrounds too tiny and items render too stacked together.
 	use_sound = null
 
 // You take things out of a pile, you don't store them in there

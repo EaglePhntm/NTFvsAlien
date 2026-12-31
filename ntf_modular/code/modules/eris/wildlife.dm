@@ -34,6 +34,9 @@ GLOBAL_LIST_EMPTY(eris_wildlife)
 	if(!icon_living)
 		icon_living = icon_state
 	GLOB.eris_wildlife += src
+	//gotta scale them up to match our crazier damages and rof... May make bosses horrifyingly durable.
+	maxHealth *= 3
+	health *= 3
 
 /mob/living/simple_animal/hostile/eris/Destroy()
 	stop_walking()

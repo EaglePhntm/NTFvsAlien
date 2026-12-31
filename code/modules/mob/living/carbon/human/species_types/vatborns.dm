@@ -1,5 +1,6 @@
 /datum/species/human/vatborn
 	name = "Vatborn"
+	species_brief = "Artificially gestated humans raised for labor and service. Genetically human, with the same baseline resilience and adaptability as natural-born humans."
 	icobase = 'icons/mob/human_races/r_vatborn.dmi'
 	namepool = /datum/namepool/vatborn
 	limb_type = SPECIES_LIMB_CLONE

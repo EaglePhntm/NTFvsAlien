@@ -13,6 +13,7 @@
 	warcries = list("neuter" = 'sound/voice/moth_scream.ogg')
 	joinable_roundstart = TRUE
 	flesh_color = "#E5CD99"
+	species_brief = "Nocturnal, moth-like humanoids with large feathery wings and a talent for navigating dark environments. Their delicate wings can burn away in intense heat and fire."
 
 	reagent_tag = IS_MOTH
 

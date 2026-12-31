@@ -208,6 +208,9 @@
 			data["gender"] = gender
 			data["physique"] = physique
 			data["species"] = species || "Human"
+			var/datum/species/pref_species = GLOB.all_species[species || "Human"]
+			data["species_brief"] = pref_species?.species_brief || ""
+			data["species_purple_skin_only"] = !!pref_species?.purple_skin_only
 			data["human_body_style"] = human_body_style
 			data["ethnicity"] = ethnicity
 			data["ethnicities"] = sortList(GLOB.ethnicities_list)
@@ -642,6 +645,10 @@
 			var/new_color = input_preference_color(user, "Choose your body color:", "Body Color", body_color, initial(body_color))
 			if(!new_color)
 				return
+			var/datum/species/color_species = GLOB.all_species[species]
+			if(color_species?.purple_skin_only && !is_purple_skin_color(new_color))
+				to_chat(user, span_warning("[color_species.name] skin must be a shade of purple."))
+				return
 
 			body_color = new_color
 			update_preview_icon()
@@ -651,6 +658,10 @@
 				return
 			var/new_color = human_skin_tone_presets()[params["newValue"]]
 			if(!new_color)
+				return
+			var/datum/species/preset_species = GLOB.all_species[species]
+			if(preset_species?.purple_skin_only && !is_purple_skin_color(new_color))
+				to_chat(user, span_warning("[preset_species.name] skin must be a shade of purple."))
 				return
 			body_color = new_color
 			update_preview_icon()
@@ -790,8 +801,10 @@
 			var/datum/species/S = GLOB.all_species[species]
 			if(!(digitigrade_legs in digitigrade_leg_options()))
 				digitigrade_legs = "Normal"
-			if(should_refresh_species_body_color(old_species, S))
+			if(should_refresh_species_body_color(old_species, S) && S?.flesh_color)
 				body_color = S.flesh_color
+			if(S?.purple_skin_only && !is_purple_skin_color(body_color))
+				body_color = S.flesh_color || "#780064"
 			if(!isnull(S.species_description))
 				to_chat(user, span_notice("Species information: [S.species_description]"))
 			update_preview_icon()
