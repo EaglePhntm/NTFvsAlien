@@ -109,8 +109,17 @@
 	if(!isturf(a.loc))
 		return
 
+	// NTF ADDITION START, what the crafter is wearing isn't material. Hands and pockets still count.
+	var/list/worn = list()
+	if(isliving(a))
+		var/mob/living/crafter = a
+		worn = crafter.get_equipped_items()
+	// NTF ADDITION END
+
 	for(var/atom/movable/AM in range(radius_range, a))
 		if(blacklist && (AM.type in blacklist))
+			continue
+		if(AM in worn) // NTF ADDITION
 			continue
 		if(isitem(AM))
 			var/obj/item/item = AM
@@ -306,6 +315,19 @@
 	del_reqs return the list of parts resulting object will receive as argument of CheckParts proc, on the atom level it will add them all to the contents, on all other levels it calls ..() and does whatever is needed afterwards but from contents list already
 */
 
+/// NTF ADDITION. Uses up the plainest thing that fits: exactly what was asked for, then something with nothing in it, then anything
+/datum/component/personal_crafting/proc/find_ingredient(path, list/surroundings)
+	var/atom/movable/found
+	var/best_fit = 0
+	for(var/atom/movable/candidate AS in surroundings)
+		if(!istype(candidate, path))
+			continue
+		var/fit = 1 + (candidate.type == path ? 2 : 0) + (length(candidate.contents) ? 0 : 1)
+		if(fit > best_fit)
+			best_fit = fit
+			found = candidate
+	return found
+
 /datum/component/personal_crafting/proc/del_reqs(datum/crafting_recipe/R, atom/a)
 	. = list()
 
@@ -378,7 +400,7 @@
 			else
 				var/atom/movable/I
 				while(amt > 0)
-					I = locate(path_key) in surroundings
+					I = find_ingredient(path_key, surroundings) // NTF EDIT, was whichever came first
 					Deletion += I
 					surroundings -= I
 					amt--

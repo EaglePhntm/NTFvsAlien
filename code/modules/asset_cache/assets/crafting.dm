@@ -38,6 +38,15 @@
 
 	icon_file ||= initial(preview_item.icon_preview) || initial(preview_item.icon)
 	icon_state ||= initial(preview_item.icon_state_preview) || initial(preview_item.icon_state)
+	// NTF ADDITION START, recipes that take any kind of something would show nothing for it
+	if(!icon_state)
+		for(var/obj/variant AS in subtypesof(ingredient_typepath))
+			if(!initial(variant.icon_state))
+				continue
+			icon_file = initial(variant.icon)
+			icon_state = initial(variant.icon_state)
+			break
+	// NTF ADDITION END
 
 	if(PERFORM_ALL_TESTS(focus_only/bad_cooking_crafting_icons))
 		if(!icon_exists_or_scream(icon_file, icon_state))
@@ -51,7 +60,7 @@
 		TOOL_CROWBAR = icon('icons/obj/items/tools.dmi', "crowbar"),
 		TOOL_MULTITOOL = icon('icons/obj/items/tools.dmi', "multitool"),
 		TOOL_SCREWDRIVER = icon('icons/obj/items/tools.dmi', "screwdriver_map"),
-		TOOL_WIRECUTTER = icon('icons/obj/items/tools.dmi', "cutters_map"),
+		TOOL_WIRECUTTER = icon('icons/obj/items/tools.dmi', "cutters"),
 		TOOL_WRENCH = icon('icons/obj/items/tools.dmi', "wrench"),
 		TOOL_WELDER = icon('icons/obj/items/tools.dmi', "welder"),
 		TOOL_ANALYZER = icon('icons/obj/items/tools.dmi', "analyzer"),

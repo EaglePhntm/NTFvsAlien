@@ -487,6 +487,7 @@
 	tool_behaviors = list(TOOL_WELDER, TOOL_SCREWDRIVER)
 
 /datum/crafting_recipe/eris/gun/crossbow_bolts
+	category = CAT_WEAPON_AMMO
 	result = /obj/item/ammo_magazine/handful/crossbow_bolt
 	reqs = list(/obj/item/stack/rods = 5)
 	time = 2 SECONDS

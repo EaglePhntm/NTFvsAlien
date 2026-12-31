@@ -529,11 +529,15 @@
 	desc = "A strip of fabric covered in an all-natural adhesive. Holds things together with the power of thoughts and prayers."
 
 /obj/item/knife_part
-	name = "concealed knife grip"
-	desc = "A plasteel grip with screw fittings for a blade."
+	name = "knife part"
 	icon = 'ntf_modular/icons/eris/gear_more.dmi'
 	icon_state = "butterfly1"
 	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/knife_part/grip
+	name = "concealed knife grip"
+	desc = "A plasteel grip with screw fittings for a blade."
+	icon_state = "butterfly1"
 
 /obj/item/knife_part/blade
 	name = "knife blade"
@@ -785,6 +789,11 @@
 			return
 	if(!do_after(user, 1 SECONDS, NONE, src, BUSY_ICON_BUILD))
 		return
+	// Somebody may have unfolded another one meanwhile
+	for(var/obj/structure/barrier/ballistic/other in loc)
+		if(other != src && other.is_open)
+			balloon_alert(user, "no room!")
+			return
 	set_unfolded(!is_open, user.dir)
 
 /obj/structure/barrier/ballistic/proc/set_unfolded(new_state, new_dir)
@@ -810,6 +819,12 @@
 // ***************************************
 // *********** Recipes
 // ***************************************
+/// What recipes that take any of them call it
+/obj/item/clothing/under
+	name = "jumpsuit"
+
+/obj/item/shard
+	icon_state_preview = "large"
 
 /datum/crafting_recipe/eris/more_weapon_melee
 	category = CAT_WEAPON_MELEE
@@ -833,7 +848,7 @@
 	tool_behaviors = list(TOOL_WIRECUTTER)
 
 /datum/crafting_recipe/eris/more_weapon_melee/item_knife_part
-	result = /obj/item/knife_part
+	result = /obj/item/knife_part/grip
 	reqs = list(/obj/item/stack/sheet/plasteel = 4)
 
 /datum/crafting_recipe/eris/more_weapon_melee/knife_part_blade
@@ -842,7 +857,7 @@
 
 /datum/crafting_recipe/eris/more_weapon_melee/makeshift_butterfly_knife
 	result = /obj/item/weapon/makeshift/butterfly_knife
-	reqs = list(/obj/item/knife_part = 1, /obj/item/knife_part/blade = 1)
+	reqs = list(/obj/item/knife_part/grip = 1, /obj/item/knife_part/blade = 1)
 	tool_behaviors = list(TOOL_SCREWDRIVER)
 
 /datum/crafting_recipe/eris/more_weapon_melee/stack_throwing_knife
@@ -927,21 +942,25 @@
 	reqs = list(/obj/item/clothing/gloves = 1, /obj/item/stack/sheet/plasteel = 3, /obj/item/stack/medical/heal_pack/gauze/handmade = 2)
 
 /datum/crafting_recipe/eris/more_weapon_melee/item_makeshift_trap
+	category = CAT_EQUIPMENT
 	result = /obj/item/makeshift_trap
 	reqs = list(/obj/item/weapon/makeshift/choppa = 1, /obj/item/stack/sheet/metal = 20, /obj/item/stack/cable_coil = 2)
 	tool_behaviors = list(TOOL_SCREWDRIVER, TOOL_WRENCH)
 
 /datum/crafting_recipe/eris/more_weapon_melee/mine_makeshift
+	category = CAT_EQUIPMENT
 	result = /obj/item/explosive/mine/makeshift
 	reqs = list(/obj/item/makeshift_trap = 1, /obj/item/stack/sheet/metal = 10, /obj/item/stack/sheet/mineral/phoron = 5, /obj/item/assembly/igniter = 2, /obj/item/stack/cable_coil = 5)
 	tool_behaviors = list(TOOL_WELDER)
 
 /datum/crafting_recipe/eris/more_weapon_melee/grenade_pipebomb
+	category = CAT_EQUIPMENT
 	result = /obj/item/explosive/grenade/pipebomb
 	reqs = list(/obj/item/cell = 1, /obj/item/stack/sheet/plasteel = 2, /obj/item/stack/sheet/mineral/phoron = 1, /obj/item/assembly/igniter = 1, /obj/item/stack/cable_coil = 5)
 	tool_behaviors = list(TOOL_WELDER, TOOL_SCREWDRIVER, TOOL_WIRECUTTER)
 
 /datum/crafting_recipe/eris/more_weapon_melee/grenade_loudmouth
+	category = CAT_EQUIPMENT
 	result = /obj/item/explosive/grenade/loudmouth
 	reqs = list(/obj/item/cell = 1, /obj/item/stack/sheet/plasteel = 1, /obj/item/stack/cable_coil = 3, /obj/item/duct_tape = 1)
 	tool_behaviors = list(TOOL_MULTITOOL, TOOL_SCREWDRIVER)
