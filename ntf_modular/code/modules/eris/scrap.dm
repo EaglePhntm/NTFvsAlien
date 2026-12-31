@@ -352,6 +352,7 @@
 	)
 	rare_loot = list(
 		/obj/effect/spawner/random/makeshift_gun = 6,
+		/obj/effect/spawner/random/factory_gun = 3,
 		/obj/effect/spawner/random/weaponry/gun/sidearms = 3,
 		/obj/effect/spawner/random/weaponry/gun/shotgun = 1,
 		/obj/effect/spawner/random/weaponry/gun/rifles = 1,
