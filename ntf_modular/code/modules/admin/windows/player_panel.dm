@@ -1,6 +1,23 @@
 /// Everything an admin can do to one player and their mob.
 /datum/admin_window/player/panel
 	interface = "AdminPlayerPanel"
+	/// Reading history must never retarget moderation actions.
+	var/review_id
+
+/datum/admin_window/player/panel/ui_close(mob/user)
+	review_id = null
+	return ..()
+
+/datum/admin_window/player/panel/proc/review_record(id)
+	RETURN_TYPE(/datum/body_record)
+	if(!istext(id))
+		return
+	var/datum/player_details/details = get_details()
+	if(!details)
+		return inspected_body?.id == id ? inspected_body : null
+	for(var/datum/body_record/record AS in details.bodies)
+		if(record.id == id)
+			return record
 
 /// Panel button = the admin link that does it. They all act on the panel's mob.
 GLOBAL_LIST_INIT(player_panel_mob_links, list(
@@ -118,6 +135,7 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 /// Oldest first. The suffix is per account and character name. Never rename the actual mob.
 /datum/player_details/proc/body_rows(mob/shown, datum/body_record/inspected)
 	var/list/counts = list()
+	var/datum/body_record/previous_body_record = previous_body(shown)
 	. = list()
 	for(var/datum/body_record/record AS in bodies)
 		var/list/row = record.summary()
@@ -130,7 +148,7 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 		var/mob/other = record.body?.resolve()
 		row["exists"] = !!other
 		row["shown"] = shown ? other == shown : record == inspected
-		row["latest"] = record == last_controlled
+		row["latest"] = record == previous_body_record
 		row["playing"] = !!other && record.current_ckey == ckey
 		. += list(row)
 
@@ -152,6 +170,10 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 	.["mob"] = null
 	.["player"] = null
 	.["bodies"] = list()
+	.["review"] = null
+	if(.["rights"]["logs"] && review_id)
+		var/datum/body_record/review = review_record(review_id)
+		.["review"] = review?.details()
 	if(!details && .["inspected"])
 		.["bodies"] = list(.["inspected"])
 	.["moved_to"] = null
@@ -241,6 +263,15 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 	var/datum/player_details/details = get_details()
 	// Things to do with the player, whether they're connected or not.
 	switch(action)
+		if("review_body", "body_logs")
+			if(!check_rights(R_LOG))
+				return TRUE
+			var/datum/body_record/review = review_record(params["id"])
+			if(action == "review_body")
+				review_id = review?.id
+			else if(review)
+				owner.open_body_logs(review)
+			return TRUE
 		if("kick", "playtime")
 			if(action == "playtime" && (!CONFIG_GET(flag/use_exp_tracking) || !database_ready()))
 				return TRUE
@@ -285,6 +316,7 @@ GLOBAL_LIST_INIT(player_panel_transformations, list(
 				target = shown // Muting shows the panel of whatever they're in now.
 			return TRUE
 		if("go_to_player")
+			review_id = null
 			var/mob/current = details?.get_mob()
 			target = current && WEAKREF(current)
 			return TRUE

@@ -202,3 +202,51 @@ export function drawHeat(
   }
   ctx.putImageData(image, 0, 0);
 }
+
+// Sparse round minutes. See /datum/fight/proc/record_minute.
+export type FightMinute = [
+  minute: number,
+  attacks: number,
+  deaths: number,
+  friendly: number,
+  x: number,
+  y: number,
+  area: string,
+];
+
+export function matchesFight(
+  fight: { id: number; accounts: string[] },
+  text: string,
+  words: string[],
+) {
+  return words.every((word) => {
+    if (word.startsWith('@')) return fight.accounts.includes(word.slice(1));
+    if (/^#\d+$/.test(word)) return word === '#' + fight.id;
+    return text.includes(word);
+  });
+}
+
+export type MinuteRange = { first: number; end: number };
+
+export function minuteSummary(activity: FightMinute[], range: MinuteRange) {
+  let attacks = 0;
+  let deaths = 0;
+  let friendly = 0;
+  let last: FightMinute | undefined;
+  for (const entry of activity) {
+    if (entry[0] < range.first || entry[0] >= range.end) continue;
+    attacks += entry[1];
+    deaths += entry[2];
+    friendly += entry[3];
+    last = entry;
+  }
+  if (!last) return null;
+  return {
+    attacks,
+    deaths,
+    own_side_attacks: friendly,
+    x: last[4],
+    y: last[5],
+    area: last[6],
+  };
+}

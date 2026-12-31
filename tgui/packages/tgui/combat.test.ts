@@ -5,7 +5,10 @@ import {
   AttackSample,
   busiestLevel,
   currentPeriod,
+  FightMinute,
+  matchesFight,
   minuteBars,
+  minuteSummary,
   pixel,
 } from './interfaces/AdminTools/combat';
 
@@ -22,6 +25,46 @@ const recent = { from: 60, to: 0 };
 const ids = new Set([1, 2]);
 
 describe('Combat Overview', () => {
+  it('combines exact accounts with regular words and fight IDs', ({
+    expect,
+  }) => {
+    const fight = { id: 8, accounts: ['reed', 'jack'] };
+    expect(matchesFight(fight, 'reeds hall', ['@reed', 'hall', '#8'])).toBe(
+      true,
+    );
+    expect(matchesFight(fight, 'reeds hall', ['@reeds'])).toBe(false);
+    expect(matchesFight(fight, 'reeds hall', ['@ree'])).toBe(false);
+    expect(matchesFight(fight, 'reeds hall', [])).toBe(true);
+  });
+
+  it('moves pins and counts only events in clicked minutes, including death-only minutes', ({
+    expect,
+  }) => {
+    const events: FightMinute[] = [
+      [2, 5, 0, 1, 11, 3, 'Hall'],
+      [4, 0, 1, 0, 22, 4, 'West'],
+    ];
+    expect(minuteSummary(events, { first: 2, end: 3 })).toMatchObject({
+      attacks: 5,
+      deaths: 0,
+      own_side_attacks: 1,
+      x: 11,
+      area: 'Hall',
+    });
+    expect(minuteSummary(events, { first: 3, end: 4 })).toBeNull();
+    expect(minuteSummary(events, { first: 4, end: 5 })).toMatchObject({
+      attacks: 0,
+      deaths: 1,
+      x: 22,
+      area: 'West',
+    });
+    expect(minuteSummary(events, { first: 2, end: 5 })).toMatchObject({
+      attacks: 5,
+      deaths: 1,
+      x: 22,
+    });
+  });
+
   it('uses the newest fight at a tile and the newest time in its neighbourhood', ({
     expect,
   }) => {

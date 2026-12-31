@@ -14,6 +14,7 @@ import {
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
+import { BodyDetails, BodyRecordDetails } from './AdminBodyHistory';
 import {
   AdminWindowControls,
   AdminWindowData,
@@ -100,6 +101,7 @@ type Data = AdminWindowData & {
   mob?: Mob;
   moved_to?: { name: string; role: string };
   bodies?: Body[];
+  review?: BodyDetails;
   inspected?: Body;
   traits?: { id: string; sources: string[]; admin_added: boolean }[];
   all_traits: TraitInfo[];
@@ -125,7 +127,15 @@ export const AdminPlayerPanel = () => {
     !mob && player ? 'Account' : 'Actions',
   );
   const tab =
-    selectedTab === 'Bodies' && !data.rights.logs ? 'Actions' : selectedTab;
+    data.review && data.rights.logs
+      ? 'Bodies'
+      : selectedTab === 'Bodies' && !data.rights.logs
+        ? 'Actions'
+        : selectedTab;
+  const showHistory = (id: string) => {
+    act('review_body', { id });
+    setTab('Bodies');
+  };
   const tabs = TABS.filter(([name]) => name !== 'Bodies' || data.rights.logs);
   const title = [
     player?.key,
@@ -144,7 +154,7 @@ export const AdminPlayerPanel = () => {
       <Window.Content className="AdminWindow">
         <Stack vertical fill>
           <Stack.Item>
-            <Header />
+            <Header showHistory={showHistory} />
             {!!mob?.occupant && mob.occupant !== player?.key && (
               <NoticeBox danger>
                 {mob.occupant} controls this body. Account actions still apply
@@ -160,7 +170,7 @@ export const AdminPlayerPanel = () => {
                 </Button>
               </NoticeBox>
             )}
-            {!mob && (
+            {!mob && (data.inspected || !data.bodies?.length) && (
               <NoticeBox>
                 {data.inspected ? (
                   <>
@@ -185,7 +195,10 @@ export const AdminPlayerPanel = () => {
                   key={name}
                   icon={icon}
                   selected={tab === name}
-                  onClick={() => setTab(name)}
+                  onClick={() => {
+                    if (data.review) act('review_body', {});
+                    setTab(name);
+                  }}
                 >
                   {name === 'Traits' ? 'Add/Remove Traits' : name}
                   {name === 'Bodies' &&
@@ -196,13 +209,40 @@ export const AdminPlayerPanel = () => {
             </Tabs>
           </Stack.Item>
           <Stack.Item grow>
-            <Section fill scrollable>
-              {tab === 'Actions' && <Actions />}
-              {tab === 'Account' && <Account />}
-              {tab === 'Transform' && <Transform />}
-              {tab === 'Traits' && <Traits />}
-              {tab === 'Bodies' && <Bodies />}
-            </Section>
+            {tab === 'Bodies' && data.review ? (
+              <Stack vertical fill>
+                <Stack.Item>
+                  <Button
+                    icon="arrow-left"
+                    onClick={() => {
+                      act('review_body', {});
+                      setTab('Bodies');
+                    }}
+                  >
+                    Back to {player?.key ? player.key + "'s bodies" : 'bodies'}
+                  </Button>
+                </Stack.Item>
+                <Stack.Item grow basis={0}>
+                  <BodyRecordDetails
+                    key={data.review.id}
+                    body={{
+                      ...data.review,
+                      name:
+                        data.bodies?.find((body) => body.id === data.review?.id)
+                          ?.name || data.review.name,
+                    }}
+                  />
+                </Stack.Item>
+              </Stack>
+            ) : (
+              <Section key={tab} fill scrollable>
+                {tab === 'Actions' && <Actions />}
+                {tab === 'Account' && <Account />}
+                {tab === 'Transform' && <Transform />}
+                {tab === 'Traits' && <Traits />}
+                {tab === 'Bodies' && <Bodies />}
+              </Section>
+            )}
           </Stack.Item>
         </Stack>
       </Window.Content>
@@ -210,12 +250,11 @@ export const AdminPlayerPanel = () => {
   );
 };
 
-const Header = () => {
+const Header = ({ showHistory }: { showHistory: (id: string) => void }) => {
   const { act, data } = useBackend<Data>();
   const { player, mob, rights } = data;
   const ckey = player?.ckey;
   const place = mob ? mob.place : player?.last_place;
-  const bodyId = mob?.body_id || data.inspected?.id;
   const latest =
     data.bodies?.find((body) => body.latest) ||
     data.bodies?.[data.bodies.length - 1];
@@ -259,12 +298,20 @@ const Header = () => {
                 </Box>
               )}
             </LabeledList.Item>
-            {!!latest && (mob?.kind === 'lobby' || mob?.kind === 'ghost') && (
-              <LabeledList.Item label="Last body">
-                {plain(latest.name)} · {latest.status}
+            {mob?.kind === 'ghost' && !latest && rights.logs && (
+              <LabeledList.Item label="Previous body">
+                No linked body recorded
               </LabeledList.Item>
             )}
-            <LabeledList.Item label={mob ? 'Place' : 'Last place'}>
+            <LabeledList.Item
+              label={
+                mob?.kind === 'ghost'
+                  ? 'Ghost at'
+                  : mob
+                    ? 'Place'
+                    : 'Last place'
+              }
+            >
               <PlaceButton place={place} />
             </LabeledList.Item>
           </LabeledList>
@@ -299,6 +346,35 @@ const Header = () => {
           )}
         </Stack.Item>
       </Stack>
+      {!!latest &&
+        (mob?.kind === 'lobby' ||
+          mob?.kind === 'ghost' ||
+          (!mob && !data.inspected)) && (
+          <Box mt={0.6} p={0.6} backgroundColor="#232c34">
+            <Box bold inline mr={1}>
+              Previous body
+            </Box>
+            {plain(latest.name)} · {latest.role} ·{' '}
+            <Box inline color={stateColor(latest.status)}>
+              {latest.status}
+            </Box>{' '}
+            <Button
+              icon="location-dot"
+              tooltip="Jump to the body or its last recorded location"
+              onClick={() => act('jump_body', { id: latest.id })}
+            >
+              Jump to body
+            </Button>
+            {data.review?.id !== latest.id && (
+              <Button
+                icon="clock-rotate-left"
+                onClick={() => showHistory(latest.id)}
+              >
+                View history
+              </Button>
+            )}
+          </Box>
+        )}
       <Box mt={1}>
         <Button
           icon="envelope"
@@ -344,14 +420,6 @@ const Header = () => {
           onClick={() => act('view_variables', { target_id: mob?.target_id })}
         >
           View Variables
-        </Button>
-        <Button
-          icon="skull"
-          disabled={!rights.logs || !bodyId}
-          tooltip="Who played this body, what hit it, and where it has been"
-          onClick={() => act('open_body', { id: bodyId })}
-        >
-          Body History
         </Button>
       </Box>
     </Section>
@@ -940,6 +1008,9 @@ const Bodies = () => {
           <Table.Row key={body.id} className="candystripe">
             <Table.Cell p={0.5} bold>
               {plain(body.name)}
+              {!!body.latest && data.mob?.kind === 'ghost' && (
+                <Box color="#9ed9ff">Previous body</Box>
+              )}
             </Table.Cell>
             <Table.Cell>{body.role}</Table.Cell>
             <Table.Cell color={stateColor(body.status)}>
@@ -961,9 +1032,9 @@ const Bodies = () => {
               <Button
                 icon="skull"
                 disabled={!data.rights.logs}
-                onClick={() => act('open_body', { id: body.id })}
+                onClick={() => act('review_body', { id: body.id })}
               >
-                Body History
+                View history
               </Button>
               {!!body.exists && (
                 <Button

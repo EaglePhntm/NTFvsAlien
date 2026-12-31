@@ -1,4 +1,5 @@
-import { Fragment, useState } from 'react';
+import { storage } from 'common/storage';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Box,
   Button,
@@ -17,6 +18,7 @@ import {
   AdminWindowData,
   BanMode,
   Connection,
+  duration,
   MUTED,
   Place,
   PlaceButton,
@@ -111,13 +113,53 @@ const searchText = (player: PlayerRow) =>
     .join(' ')
     .toLowerCase();
 
+const VIEW_KEY = 'admin-player-overview-expanded';
+
 export const AdminPlayerOverview = () => {
   const { act, data } = useBackend<Data>();
   const { players = [], selected, rights } = data;
   const { width } = useAdminSize();
-  const identifiers = !!rights.ban && width >= 1140;
-  const compact = width < 990;
-  const narrow = width < 680;
+  const [view, setView] = useState<boolean>();
+  const expanded = !!view;
+  const narrow = width < 650;
+  const identifiers = expanded && !!rights.ban && width >= 1160;
+  const shortLabels = width < 1090;
+  const list = useRef<HTMLDivElement>(null);
+  const anchor = useRef<{ row: Element; offset: number } | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    // A late preference read must never undo a click.
+    storage
+      .get(VIEW_KEY)
+      .then((saved) => setView((current) => current ?? saved === true));
+  }, []);
+  const changeView = (next: boolean) => {
+    if (expanded === next) return;
+    const viewport = list.current;
+    if (viewport) {
+      const top = viewport.getBoundingClientRect().top;
+      const row = Array.from(
+        viewport.querySelectorAll('.AdminRoster__player'),
+      ).find((item) => item.getBoundingClientRect().bottom > top);
+      if (row) {
+        anchor.current = { row, offset: row.getBoundingClientRect().top - top };
+      }
+    }
+    setView(next);
+    storage.set(VIEW_KEY, next);
+  };
+  useLayoutEffect(() => {
+    const viewport = list.current;
+    const previous = anchor.current;
+    if (viewport && previous && viewport.contains(previous.row)) {
+      viewport.scrollTop +=
+        previous.row.getBoundingClientRect().top -
+        viewport.getBoundingClientRect().top -
+        previous.offset;
+    }
+    anchor.current = undefined;
+  }, [expanded]);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState(0);
   const [sort, setSort] = useState<SortKey>('key');
@@ -148,18 +190,36 @@ export const AdminPlayerOverview = () => {
           <Stack.Item>
             <Section fitted p={1}>
               <Stack align="center" wrap>
-                <Stack.Item grow style={{ minWidth: '165px' }}>
+                <Stack.Item grow style={{ minWidth: '130px' }}>
                   <Input
                     fluid
                     autoFocus
                     value={search}
                     onChange={setSearch}
                     placeholder={
-                      rights.ban
-                        ? 'Search by player, character, old names, role, place, computer ID or IP'
-                        : 'Search by player, character, old names, role or place'
+                      narrow
+                        ? 'Search players…'
+                        : 'Search player, name, role or area…'
                     }
                   />
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    selected={!expanded}
+                    icon="bars"
+                    tooltip="One line per player"
+                    onClick={() => changeView(false)}
+                  >
+                    Compact
+                  </Button>
+                  <Button
+                    selected={expanded}
+                    icon="list"
+                    tooltip="Show status, area, faction and available identifiers"
+                    onClick={() => changeView(true)}
+                  >
+                    Expanded
+                  </Button>
                 </Stack.Item>
                 <Stack.Item style={{ whiteSpace: 'normal' }}>
                   <Button
@@ -167,14 +227,14 @@ export const AdminPlayerOverview = () => {
                     icon="skull"
                     onClick={() => act('body_history')}
                   >
-                    {compact ? 'Bodies' : 'Body History'}
+                    All bodies
                   </Button>
                   <Button
                     disabled={!rights.logs}
                     icon="crosshairs"
                     onClick={() => act('combat')}
                   >
-                    {compact ? 'Combat' : 'Combat Overview'}
+                    {shortLabels ? 'Combat' : 'Combat Overview'}
                   </Button>
                   <Button
                     icon="door-open"
@@ -190,7 +250,7 @@ export const AdminPlayerOverview = () => {
                     tooltip="Kick only the idle ones"
                     onClick={() => act('kick_lobby', { afk_only: true })}
                   >
-                    {compact ? 'Kick idle' : 'Kick idle in lobby'}
+                    {shortLabels ? 'Kick idle' : 'Kick idle in lobby'}
                   </Button>
                   <BanMode />
                 </Stack.Item>
@@ -217,8 +277,12 @@ export const AdminPlayerOverview = () => {
             </Section>
           </Stack.Item>
           <Stack.Item grow>
-            <Section fill scrollable>
-              <Table className="AdminRoster">
+            <div className="AdminRosterScroll" ref={list}>
+              <Table
+                className={
+                  expanded ? 'AdminRoster AdminRoster--expanded' : 'AdminRoster'
+                }
+              >
                 <Table.Row header>
                   {COLUMNS.filter(
                     ([id]) => identifiers || (id !== 'ip' && id !== 'cid'),
@@ -231,7 +295,7 @@ export const AdminPlayerOverview = () => {
                         id === 'status'
                           ? narrow
                             ? '58px'
-                            : '96px'
+                            : '82px'
                           : id === 'ip'
                             ? '119px'
                             : id === 'cid'
@@ -256,23 +320,39 @@ export const AdminPlayerOverview = () => {
                   ))}
                   <Table.Cell
                     header
-                    width={narrow ? '64px' : compact ? '153px' : '321px'}
+                    width={
+                      narrow
+                        ? '64px'
+                        : !expanded || width < 1020
+                          ? '153px'
+                          : '321px'
+                    }
                   />
                 </Table.Row>
-                {shown.map((player) => (
+                {shown.map((player, index) => (
                   <Fragment key={player.ckey}>
                     <Row
                       player={player}
                       identifiers={identifiers}
-                      compact={compact}
+                      compact={!expanded || width < 1020}
                       narrow={narrow}
                       open={player.ckey === selected}
+                      striped={index % 2 === 1}
                     />
+                    {expanded && (
+                      <Summary
+                        player={player}
+                        identifiers={identifiers}
+                        narrow={narrow}
+                        striped={index % 2 === 1}
+                      />
+                    )}
                     {player.ckey === selected && (
                       <Details
                         player={player}
                         identifiers={identifiers}
                         narrow={narrow}
+                        expanded={expanded}
                       />
                     )}
                   </Fragment>
@@ -285,7 +365,7 @@ export const AdminPlayerOverview = () => {
                     : 'Nobody has connected yet.'}
                 </NoticeBox>
               )}
-            </Section>
+            </div>
           </Stack.Item>
         </Stack>
       </Window.Content>
@@ -296,6 +376,7 @@ export const AdminPlayerOverview = () => {
 type RowProps = {
   player: PlayerRow;
   open?: boolean;
+  striped: boolean;
   compact: boolean;
   narrow: boolean;
   identifiers: boolean;
@@ -309,10 +390,16 @@ const Row = (props: RowProps) => {
 
   return (
     <Table.Row
-      className="candystripe"
+      className="AdminRoster__player"
       style={{ cursor: 'pointer' }}
       color={player.connected ? undefined : MUTED}
-      backgroundColor={open ? 'rgba(255, 255, 255, 0.12)' : undefined}
+      backgroundColor={
+        open
+          ? 'rgba(255, 255, 255, 0.12)'
+          : props.striped
+            ? 'rgba(255,255,255,0.045)'
+            : undefined
+      }
       onClick={() => act('select', { ckey })}
     >
       <Table.Cell py={0.25}>
@@ -335,7 +422,7 @@ const Row = (props: RowProps) => {
         </Box>
       </Table.Cell>
       <Table.Cell pr={0.5} bold>
-        {player.key}
+        <span title={player.key}>{player.key}</span>
         {player.rank && (
           <Box inline ml={1} color="#7fb2ff">
             {player.rank}
@@ -344,21 +431,18 @@ const Row = (props: RowProps) => {
       </Table.Cell>
       <Table.Cell pr={0.5}>{player.kind === 'lobby' ? '—' : name}</Table.Cell>
       <Table.Cell pr={0.5}>
-        {player.kind === 'ghost' && player.previous_role ? (
-          <>
-            <Box inline color="#aabfff" bold>
-              Ghost
-            </Box>{' '}
-            · {player.previous_role}
-          </>
-        ) : (
-          player.role
-        )}
-        {!compact && player.kind !== 'lobby' && player.state && (
-          <Box inline ml={1} color={stateColor(player.state)}>
-            {player.state}
-          </Box>
-        )}
+        <span title={player.previous_role || player.role}>
+          {player.kind === 'ghost' && player.previous_role ? (
+            <>
+              <Box inline color="#aabfff" bold>
+                Ghost
+              </Box>{' '}
+              · {player.previous_role}
+            </>
+          ) : (
+            player.role
+          )}
+        </span>
       </Table.Cell>
       {identifiers && (
         <>
@@ -375,12 +459,65 @@ const Row = (props: RowProps) => {
   );
 };
 
+const Summary = ({
+  player,
+  identifiers,
+  narrow,
+  striped,
+}: Omit<RowProps, 'compact' | 'open'>) => {
+  const { data } = useBackend<Data>();
+  const ago = player.connected ? player.idle : player.disconnected_ago;
+  return (
+    <Table.Row
+      backgroundColor={striped ? 'rgba(255,255,255,0.045)' : undefined}
+    >
+      <Table.Cell colSpan={identifiers ? 7 : 5}>
+        <div className="AdminRoster__summary">
+          {typeof ago === 'number' && (
+            <Box color={player.connected ? '#ffbf5b' : '#ff807a'}>
+              {player.connected ? 'Idle' : 'Left'} {duration(ago)}
+              {!player.connected && ' ago'}
+            </Box>
+          )}
+          {player.state && (
+            <Box color={stateColor(player.state)}>{player.state}</Box>
+          )}
+          {!!player.z && (
+            <Box>
+              {player.kind === 'ghost' && player.connected
+                ? 'Ghost at '
+                : !player.connected
+                  ? 'Last at '
+                  : ''}
+              <PlaceButton place={player} />
+            </Box>
+          )}
+          {!!player.faction && <span>{plain(player.faction)}</span>}
+          {!!data.rights.ban && !identifiers && (
+            <>
+              {!!player.cid && <span>CID {player.cid}</span>}
+              {!!player.ip && <span>IP {player.ip}</span>}
+            </>
+          )}
+          {narrow && (
+            <Box ml="auto">
+              <RowButtons player={player} compact moreOnly />
+            </Box>
+          )}
+        </div>
+      </Table.Cell>
+    </Table.Row>
+  );
+};
+
 const RowButtons = ({
   player,
   compact,
   narrow,
+  moreOnly,
 }: {
   player: PlayerRow;
+  moreOnly?: boolean;
   compact?: boolean;
   narrow?: boolean;
 }) => {
@@ -389,23 +526,27 @@ const RowButtons = ({
   const away = player.kind === 'gone' || player.kind === 'lobby';
   return (
     <>
-      <Button
-        icon="user"
-        tooltip="Player Panel"
-        onClick={() => act('open_player', { ckey })}
-      >
-        {!compact && 'Panel'}
-      </Button>
-      <Button
-        icon="location-dot"
-        tooltip={
-          player.kind === 'ghost' ? 'Jump to the ghost' : 'Jump as a ghost'
-        }
-        disabled={away}
-        onClick={() => act('jump', { ckey })}
-      >
-        {!compact && 'Jump'}
-      </Button>
+      {!moreOnly && (
+        <>
+          <Button
+            icon="user"
+            tooltip="Player Panel"
+            onClick={() => act('open_player', { ckey })}
+          >
+            {!compact && 'Panel'}
+          </Button>
+          <Button
+            icon="location-dot"
+            tooltip={
+              player.kind === 'ghost' ? 'Jump to the ghost' : 'Jump as a ghost'
+            }
+            disabled={away}
+            onClick={() => act('jump', { ckey })}
+          >
+            {!compact && 'Jump'}
+          </Button>
+        </>
+      )}
       {!narrow && (
         <>
           <Button
@@ -444,6 +585,7 @@ const Details = (props: {
   player: PlayerRow;
   identifiers: boolean;
   narrow: boolean;
+  expanded: boolean;
 }) => {
   const { act, data } = useBackend<Data>();
   const { player } = props;
@@ -471,9 +613,11 @@ const Details = (props: {
                   </Button>
                   <Button
                     icon="skull"
-                    onClick={() => act('open_body', { id: player.previous_id })}
+                    onClick={() =>
+                      act('review_previous', { ckey, id: player.previous_id })
+                    }
                   >
-                    Body History
+                    View history
                   </Button>
                 </>
               )}
@@ -484,31 +628,39 @@ const Details = (props: {
             plain(player.real_name) !== plain(player.name) && (
               <> · Real name: {plain(player.real_name)}</>
             )}
-          {!!data.rights.ban && !props.identifiers && (
+          {!!data.rights.ban && !props.expanded && (
             <>
               {' '}
               · CID {player.cid || '—'} · IP {player.ip || '—'}
             </>
           )}
-          {props.narrow && (
+          {props.narrow && !props.expanded && (
             <Box mt={0.5}>
               <RowButtons player={player} />
             </Box>
           )}
         </Box>
         <Stack align="center" wrap>
-          <Stack.Item>
-            {player.kind === 'ghost'
-              ? 'Ghost at'
-              : player.connected
-                ? 'At'
-                : 'Last at'}{' '}
-            <PlaceButton place={player} />
-          </Stack.Item>
-          {!!player.faction && (
-            <Stack.Item color={MUTED}>{plain(player.faction)}</Stack.Item>
+          {!props.expanded && (
+            <>
+              <Stack.Item>
+                {player.kind === 'ghost'
+                  ? 'Ghost at'
+                  : player.connected
+                    ? 'At'
+                    : 'Last at'}{' '}
+                <PlaceButton place={player} />
+              </Stack.Item>
+              {!!player.faction && (
+                <Stack.Item color={MUTED}>{plain(player.faction)}</Stack.Item>
+              )}
+            </>
           )}
-          <Stack.Item grow color={MUTED}>
+          <Stack.Item
+            grow
+            color={MUTED}
+            style={{ overflowWrap: 'anywhere', minWidth: 0 }}
+          >
             Names this round: {player.names?.map(plain).join(', ') || 'none'}
           </Stack.Item>
           <Stack.Item>

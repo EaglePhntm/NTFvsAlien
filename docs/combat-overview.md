@@ -15,14 +15,20 @@ In this example, **56 attempts** were logged within six tiles of **Central NT Co
 1. Leave **Auto** on to follow the busiest mapped level. The list covers all matching levels. Click a named level to leave fight detail and limit the map and list to that level. In Fights mode Auto compares totals for matching encounters. In Heat mode it uses retained attempts in the current interval when available.
 2. Hover over the heatmap to inspect the nearest recorded target tile, its coordinates and the count on that tile. The white dot under a lettered pin marks its exact target tile. Use **Jump here** on the corresponding hotspot to observe there. A fight card's jump goes to its latest recorded target, which may have moved.
 3. Click a hotspot, target tile or fight card to inspect that fight. The map now covers the entire selected fight, including activity outside the overview interval. Click a timestamp under **What happened** to jump to that event. **All fights** restores the filtered overview.
-4. For an earlier incident, click a bar in **Activity**. The interval stays fixed as new data arrives. The time presets follow the round clock. The chart shows all maps for the selected time range. Each bar includes whole round minutes, so the first bar may start up to 59 seconds before the filter. The fight list and heat overlay apply the actual interval.
+4. Click a bar in **Activity**. The selected interval appears below the bars and above the fight list. The circles and list show only attacks and deaths within that interval. A circle sits at the last recorded event in that interval. Heat uses retained target tiles. Click **Back** to resume the previous time range. The chart follows the current fight filters and map selection. Long rounds group several whole minutes per bar.
 5. Search for an area, character, account, faction or exact ID such as `#10`. Combine **Active**, **Deaths** and **Friendly fire** as needed. Use **Most attacks** for the largest fights or **Recent** for the latest activity. NPC-only fights are hidden by default.
 
 In the example below, two hotspots belong to fight #10. A and B account for 56 and 24 attempts. Another 18 were outside both squares. The area totals group those same 98 attempts by named area instead. The combat recorder classified 18 hits and 80 misses using the attack log. A blast in the timeline supplies context and does not itself establish that anybody was hit.
 
 ![Fight detail showing the same encounter in two locations, its events and participants](combat-overview/Fight.png)
 
-Use **Fights** from the expanded player row or the player's logs to open a separate window for that account. The server matches the participant's exact ckey. This view starts with the whole round and includes other participants' actions in those fights. The main overview keeps its selection and filters.
+Use **Fights** from the player row or logs to fill the ordinary Combat Overview search with an exact account such as `@reed`. Edit that text, combine it with an area or fight ID, or remove it to keep the other filters. **Clear** in the title bar closes any selected fight, resets search, time and level, and shows the whole round including NPC-only fights. A player filter includes the actions of everyone in each matching fight.
+
+![Exact account search with three matching fights](combat-overview/PlayerSearch.png)
+
+In this example, clicking the minute starting at 17:59:05 shows 25 attacks. Fight #10 accounts for 21 in Central Caves. Fight #5 accounts for four in South access. Opening a card still shows the entire encounter. The server stores one count and location entry per active fight minute so this works without requesting the per-attack heat overlay.
+
+![The same account and map with one minute selected](combat-overview/MinuteSelected.png)
 
 ## Finding a player or body
 
@@ -34,19 +40,33 @@ Open **Player Panel** in the admin menu. **Everyone** includes anyone who connec
 
 The title bar can minimize a panel to a movable strip, maximize it or restore its previous size and position. At smaller widths the roster keeps the panel and jump shortcuts visible. Expand a row to see the full role, previous names, exact connection status, additional controls and authorized identifiers. In a narrow combat window use **Map** and **Details** to change panes.
 
-![Roster with compact controls and long roles](combat-overview/Roster.png)
+Use **Compact** for one row per account. **Expanded** adds location, state, faction, idle or disconnect time and any identifiers your permissions allow. At narrow widths these appear below the name. Changing view keeps the window size, search, sort and selected row. The local preference stores only the view choice.
 
-![Expanded player at 510 by 440 pixels](combat-overview/Compact.png)
+![Compact at 880 by 560](combat-overview/RosterCompact.png)
+
+![Expanded at the same size](combat-overview/RosterExpanded.png)
 
 Ghosts with admin rights get a **PLAY** shortcut next to the five existing HUD controls. **BODY** and **MAP** require log access. **Jump to** in the Bodies tab and Body History uses the current body, then the removal tile, death location or last recorded trail point when the body is gone.
 
-Open the individual **Player Panel** and select **Bodies** to see the living mobs this account controlled during the round. Choose **Body History** on a row to see all controllers of that body. The history remains available when the body is gone. **Act on this one** requires an existing body and explicitly changes which body the panel targets.
+### Investigating a ghost or missing body
+
+1. Open the player's panel. In the sample below, Reed is observing West storage. **Previous body** identifies the dead rifleman. **Jump to body** goes to the body or the last recorded tile. **Ghost at** goes to the observer. If no body can be linked to the account, the panel says so.
+
+![A ghost and the previous body shown separately](combat-overview/GhostPanel.png)
+
+2. Choose **View history**. The same panel shows who controlled the character, where it died and what happened. In this example Finch took over after Reed left. Reading the record leaves the target of admin actions alone. **Logs** in the record follows the body. **Logs** in the player header follows the account when opened from the roster.
+
+![History within the player panel](combat-overview/BodyReview.png)
+
+3. Use **Back to Reed's bodies**. The first life ended in cryo. The second life has the same name with a number. **Act on this one** explicitly changes the panel target and requires an existing body. Use **All bodies** in the roster to browse the round. A direct in-world body link starts on that record, with **Browse all bodies** available.
+
+![The two lives on the same account after returning from the record](combat-overview/AccountBodies.png)
 
 Full cryo records **Cryo'd**, when it happened and where. Temporary **In hypersleep** ends when the same body wakes up. Respawning with the same name adds a separate entry with a number. The newest entry appears first. Numbers apply only to this account's list, so other players still see the character's original name.
 
 ![Two previous cryo entries and the active third body](combat-overview/Cryo.png)
 
-When a mob loses its key, admins with log access can still see recorded controllers. If several accounts used it and the last controller is unknown, use **Body History** to choose one. A historical key alone gives no reliable login time. These records last for the current round and work without SQL.
+When a mob loses its key, admins with log access can still see recorded controllers. If several accounts used it and the last controller is unknown, use **View history** to choose one. A historical key alone gives no reliable login time. These records last for the current round and work without SQL.
 
 ![Two successive occupants and the history of a removed body](combat-overview/History.png)
 
@@ -96,7 +116,6 @@ Loading a shell, selecting a weapon or marking a target for somebody else does n
 
 Search defaults to message text. For firing and construction actions it also matches the recorded account and destination area. **Include details** also searches the entry header, including names, locations and internal type paths. Matching headers are displayed so a result can be explained.
 
-
 **Source** selects the account across bodies or one body across occupants. Under **Combine**, click a type to show it alone, then click more to include them. For example, select **Attacks**, **Received**, **Speech** and **Surrenders** to read those events together in time order. A check marks each selected type. Click again to remove it. Removing the last selection restores **Everything**.
 
 The **Presets** buttons replace the current selection. You can add or remove types from a combat or communication preset. Even a category with zero entries is selectable. Press **Refresh** to check for new entries. Counts refer to the source before text search. The newest 400 matching entries are displayed.
@@ -107,8 +126,6 @@ The **Presets** buttons replace the current selection. You can add or remove typ
 - **Surrenders** isolates intentional human surrender and xeno xurrender emotes. These still go to the global emote log. Saying or typing similar words does not trigger the action filter. Individual entries are stored once.
 
 ![Four log categories selected together](combat-overview/PlayerLogs.png)
-
-![The account view for the sample player, showing three matching fights](combat-overview/ByPlayer.png)
 
 ## What changed and why
 
@@ -124,7 +141,7 @@ The previous overview put a single circle at the centre of each fight's bounding
 - Colours show relative density in the current view, with brighter colours indicating more activity. Each ranked location is a recorded target tile. Its count and timestamp cover a 13 by 13 square centred on it, including six tiles in each direction. These squares can cross walls and area boundaries.
 - The list ranks up to three non-overlapping squares. Ties favour more attempts on the centre tile, then more recent activity there. The fight ID opens the most recent fight on that centre tile. Nearby attempts can belong to multiple fights.
 - Filters select fights. The heatmap counts only matching samples in the chosen time period. Fight cards show full totals for encounters that overlap it. **Active** uses the existing 90-second timeout, which can also be extended by a death or explosion. The panel refreshes every ten seconds.
-- The server retains up to 4,096 recent target samples for the round, removing the oldest 256 at a time. A warning appears when the requested history may be incomplete. Up to 500 fight summaries are retained separately. When no matching samples remain, Auto uses summary totals and pins show fight IDs.
+- The server retains up to 4,096 recent target samples for the round, removing the oldest 256 at a time. A warning appears when the requested history may be incomplete. Up to 500 fight summaries are retained separately. When no matching samples remain, Auto uses summary totals and the circles show attack counts.
 
 ## Review and verification
 
@@ -162,6 +179,8 @@ The first hit took 0.27 ms with SQL off and 0.13 ms with a refused database conn
 The focused admin window test passed in two isolated BYOND 516.1669 worlds. One had SQL disabled. The other enabled SQL and used a closed loopback port, with the connection failure confirmed in the server log. The tests exercise the roster, reconnect timing, restricted identifiers, account matching, account and deleted-body logs, body occupants, and combat tracking. Both worlds used synthetic player records and a test map. The focused build excluded unrelated failing mech and armour tests and a problematic map item. These runs did not connect live players or write to a database.
 
 The screenshot uses the compiled TGUI with synthetic data. For a live check, connect two players with SQL disabled, change bodies, disconnect one player and inspect their **Logs** and **Bodies**. Reconnect and verify that time away was excluded. Repeat with an unreachable database and check that the account panel reports the outage.
+
+The BYOND 516.1687 admin window test with SQL disabled also checked two cryo removals and a respawn, a ghost linked to a body, recovering a controller from ckey history, rejecting an unrelated record, and inspecting an old life without changing the target. The browser walkthrough used simulated server replies in the compiled TGUI. It covered the ghost panel, opening and leaving a record, a disconnected account after cryo, a missing link, two similarly named accounts, clearing search, and empty and busy minutes. These are local checks. Live client routing and network delay still need a connected server.
 
 The screenshots show separate examples using the compiled TGUI with synthetic fights and accounts on game-generated minimaps. They were captured locally in desktop Chrome. The current overview example has six recent fights across two levels, one older fight and two empty levels. The earlier screenshots are historical examples from separate runs. No live player records were used in the screenshots.
 

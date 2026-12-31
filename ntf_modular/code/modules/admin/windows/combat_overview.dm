@@ -8,9 +8,19 @@
 	var/players_only = TRUE
 	/// Only the heat overlay needs per-attack coordinates.
 	var/show_heat = FALSE
-	/// Only set on a player's own combat window, never on the round overview.
-	var/player_filter
+	/// Seed the ordinary search field once per shortcut, including repeat clicks while open.
+	var/search_text
+	var/search_revision = 0
 	refresh_time = 10 SECONDS
+
+/datum/admin_window/combat_overview/proc/start_search(query)
+	search_text = query
+	search_revision++
+	selected_id = null
+
+/datum/admin_window/combat_overview/ui_close(mob/user)
+	search_text = null
+	return ..()
 
 /datum/admin_window/combat_overview/ui_static_data(mob/user)
 	if(ui_status(user) != UI_INTERACTIVE)
@@ -52,8 +62,6 @@
 	for(var/datum/fight/fight AS in SSround_history.fights)
 		if(players_only && !fight.has_players)
 			continue
-		if(player_filter && !fight.involves_player(player_filter))
-			continue
 		if(fight.id == selected_id)
 			selected = fight
 		if(show_heat)
@@ -71,31 +79,25 @@
 	.["fights"] = fights
 	.["selected"] = selected?.details()
 	.["players_only"] = players_only
-	.["player_filter"] = player_filter
-	.["minutes"] = SSround_history.minutes
-	.["round_seconds"] = SSticker.HasRoundStarted() ? seconds_since(SSticker.round_start_time) : null
+	.["search_text"] = search_text
+	.["search_revision"] = search_revision
+	.["round_seconds"] = SSticker.HasRoundStarted() ? (world.time - SSticker.round_start_time) / (1 SECONDS) : null
 	var/list/explosions = list()
 	for(var/datum/explosion_record/blast AS in SSround_history.explosions)
 		if(blast.heavy)
 			explosions += list(list("ago" = seconds_since(blast.time), "text" = capitalize(blast.describe())) + blast.place)
 	.["explosions"] = explosions
 
-/datum/fight/proc/involves_player(player_key)
-	if(!player_key)
-		return FALSE
-	for(var/fighter_id in fighters)
-		var/datum/fighter/fighter = fighters[fighter_id]
-		if(fighter.ckey == player_key)
-			return TRUE
-	return FALSE
-
 /datum/fight/proc/summary()
 	// Faction = how many of them fought.
 	var/list/sides = list()
 	var/list/player_keys = list()
+	var/list/accounts = list()
 	for(var/fighter_id in fighters)
 		var/datum/fighter/fighter = fighters[fighter_id]
 		sides[fighter.faction || "No faction"]++
+		if(fighter.ckey)
+			accounts += fighter.ckey
 		player_keys += fighter.name
 		if(fighter.key)
 			player_keys += fighter.key
@@ -109,6 +111,8 @@
 		"deaths" = deaths,
 		"has_players" = has_players,
 		"sides" = sides,
+		"accounts" = accounts,
+		"activity" = minute_activity,
 		"search" = "[jointext(player_keys, " ")] [jointext(areas, " ")]",
 	) + summary_place()
 
@@ -146,6 +150,10 @@
 		return
 	params ||= list()
 	switch(action)
+		if("clear_filters")
+			start_search(null)
+			players_only = FALSE
+			return TRUE
 		if("set_heat")
 			show_heat = params["enabled"] == TRUE
 			return TRUE

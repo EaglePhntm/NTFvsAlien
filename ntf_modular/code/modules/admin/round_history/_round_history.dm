@@ -33,8 +33,6 @@ SUBSYSTEM_DEF(round_history)
 	var/list/datum/fight/open_fights = list()
 	/// Every explosion worth remembering, oldest first.
 	var/list/datum/explosion_record/explosions = list()
-	/// Attacks and deaths in each minute of the round: list(list(attacks, deaths), ...)
-	var/list/minutes = list()
 
 GENERAL_PROTECT_DATUM(/datum/controller/subsystem/round_history)
 
@@ -51,7 +49,6 @@ GENERAL_PROTECT_DATUM(/datum/controller/subsystem/round_history)
 	attack_samples = SSround_history.attack_samples
 	samples_trimmed = SSround_history.samples_trimmed
 	explosions = SSround_history.explosions
-	minutes = SSround_history.minutes
 
 /datum/controller/subsystem/round_history/stat_entry(msg)
 	msg = "Bodies:[length(bodies)] Fights:[length(fights)]"

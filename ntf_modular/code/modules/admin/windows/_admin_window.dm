@@ -135,10 +135,8 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 			var/player_key = params["ckey"]
 			if(!check_rights(R_LOG) || !istext(player_key) || !GLOB.player_details[player_key])
 				return TRUE
-			// Keep the main overview's filters and selected fight intact.
-			var/datum/admin_window/combat_overview/combat = owner.get_admin_window(/datum/admin_window/combat_overview, "player:[player_key]")
-			combat.player_filter = player_key
-			combat.selected_id = null
+			var/datum/admin_window/combat_overview/combat = owner.get_admin_window(/datum/admin_window/combat_overview)
+			combat.start_search("@[player_key]")
 			combat.show()
 			return TRUE
 		if("ban_mode")
@@ -200,13 +198,16 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 	if(check_rights(R_VAREDIT))
 		owner.owner.debug_variables(thing)
 
-/datum/admins/proc/open_player_window(window_type, ckey)
+/datum/admins/proc/open_player_window(window_type, ckey, review_id = null)
 	if(!istext(ckey) || !GLOB.player_details[ckey]) // A number would find something too: windows send whatever they like.
 		return
 	var/datum/admin_window/player/window = get_admin_window(window_type, "player:[ckey]")
 	window.ckey = ckey
 	window.target = null
 	window.inspected_body = null
+	if(istype(window, /datum/admin_window/player/panel))
+		var/datum/admin_window/player/panel/panel = window
+		panel.review_id = review_id && check_rights_for(owner, R_LOG) ? panel.review_record(review_id)?.id : null
 	if(istype(window, /datum/admin_window/player/logs))
 		var/datum/admin_window/player/logs/log_window = window
 		log_window.by_player = TRUE
@@ -221,6 +222,9 @@ GENERAL_PROTECT_DATUM(/datum/admin_window)
 	window.ckey = ckey
 	window.target = WEAKREF(body)
 	window.inspected_body = body.body_record
+	if(istype(window, /datum/admin_window/player/panel))
+		var/datum/admin_window/player/panel/panel = window
+		panel.review_id = null
 	window.show()
 
 /**

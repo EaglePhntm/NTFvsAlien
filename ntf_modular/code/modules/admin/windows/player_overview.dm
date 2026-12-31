@@ -44,11 +44,7 @@
 	)
 	. += body ? place_data(body) : last_place
 	if(isobserver(body))
-		var/mob/dead/observer/ghost = body
-		var/mob/corpse = ghost.can_reenter_corpse?.resolve()
-		var/datum/body_record/previous = corpse?.body_record
-		if(!previous || !previous.players[ckey])
-			previous = last_controlled
+		var/datum/body_record/previous = previous_body(body)
 		if(previous)
 			// Keep the row and its ordinary jump tied to the observer.
 			.["previous_kind"] = ispath(previous.mob_type, /mob/living/carbon/human) ? "human" : ispath(previous.mob_type, /mob/living/carbon/xenomorph) ? "xeno" : "other"
@@ -56,6 +52,24 @@
 			.["name"] = previous.name || .["name"]
 			if(show_history)
 				.["previous_id"] = previous.id
+
+/// Roster and panel must agree. A ghost may still be linked to an older, re-enterable body.
+/datum/player_details/proc/previous_body(mob/who)
+	RETURN_TYPE(/datum/body_record)
+	if(isobserver(who))
+		var/mob/dead/observer/ghost = who
+		var/mob/living/corpse = ghost.can_reenter_corpse?.resolve()
+		if(isliving(corpse))
+			var/datum/body_record/previous = corpse.body_record
+			if(!previous?.players[ckey] && length(corpse.ckey_history))
+				previous = corpse.get_body_record()
+				previous.import_history(corpse)
+			if(previous?.players[ckey])
+				return previous
+	if(last_controlled)
+		return last_controlled
+	if(length(bodies))
+		return bodies[length(bodies)]
 
 /proc/overview_kind(mob/who)
 	if(isnewplayer(who))
@@ -97,6 +111,11 @@
 			var/datum/admin_window/body_history/window = owner.get_admin_window(/datum/admin_window/body_history)
 			window.show_nearby(null)
 			return
+		if("review_previous")
+			if(!check_rights(R_LOG) || !istext(params["ckey"]) || !istext(params["id"]))
+				return TRUE
+			owner.open_player_window(/datum/admin_window/player/panel, params["ckey"], params["id"])
+			return TRUE
 		if("combat")
 			if(!check_rights(R_LOG))
 				return

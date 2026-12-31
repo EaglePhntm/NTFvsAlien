@@ -19,8 +19,12 @@ import {
   busiestLevel,
   currentPeriod,
   drawHeat,
+  FightMinute,
   MapPicture,
+  matchesFight,
   minuteBars,
+  MinuteRange,
+  minuteSummary,
   Period,
   pixel,
 } from './AdminTools/combat';
@@ -49,6 +53,9 @@ type Fight = Place & {
   has_players: boolean;
   sides: Record<string, number>;
   search: string;
+  accounts: string[];
+  activity: FightMinute[];
+  sliced?: boolean;
 };
 
 type Fighter = {
@@ -84,7 +91,8 @@ type FightDetails = Fight & {
 };
 
 type Data = AdminWindowData & {
-  player_filter?: string;
+  search_text?: string;
+  search_revision: number;
   now: number;
   show_heat: boolean;
   samples?: AttackSample[];
@@ -93,7 +101,6 @@ type Data = AdminWindowData & {
   fights: Fight[];
   selected?: FightDetails;
   players_only: boolean;
-  minutes: [number, number][];
   round_seconds?: number;
   explosions: (Place & { ago: number; text: string })[];
 };
@@ -141,12 +148,19 @@ export const AdminCombatOverview = () => {
     samples = [],
     now,
   } = data;
+  const elapsed = data.round_seconds ?? 0;
+  const [slice, setSlice] = useState<MinuteRange | null>(null);
   const [range, setPeriod] = useState<Period>({
-    from: data.player_filter ? Infinity : 300,
+    from: data.search_text ? Infinity : 300,
     to: 0,
   });
-  const period = currentPeriod(range, data.round_seconds || 0);
-  const [search, setSearch] = useState('');
+  const period = slice
+    ? {
+        from: elapsed - slice.first * 60,
+        to: Math.max(0, elapsed - slice.end * 60),
+      }
+    : currentPeriod(range, elapsed);
+  const [search, setSearch] = useState(data.search_text ?? '');
   const [deadly, setDeadly] = useState(false);
   const [ownSide, setOwnSide] = useState(false);
   const [live, setLive] = useState(false);
@@ -156,33 +170,62 @@ export const AdminCombatOverview = () => {
   const [showBlasts, setShowBlasts] = useState(true);
   const [level, setLevel] = useState<number | null>(null);
   const [hover, setHover] = useState<number | null>(null);
-  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+  const candidates = useMemo(() => {
+    const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+    return fights.filter(
+      (fight) =>
+        (!live || fight.ongoing) &&
+        (!deadly || fight.deaths) &&
+        (!ownSide || fight.own_side_attacks) &&
+        (!words.length ||
+          matchesFight(
+            fight,
+            plain(
+              '#' +
+                fight.id +
+                ' ' +
+                fight.search +
+                ' ' +
+                fight.area +
+                ' ' +
+                Object.keys(fight.sides).join(' '),
+            ).toLowerCase(),
+            words,
+          )),
+    );
+  }, [fights, search, live, deadly, ownSide]);
+  // The bars and the list use the same fight filters, even after heat samples expire.
+  const minutes = useMemo(() => {
+    const totals: [number, number][] = [];
+    for (const fight of candidates) {
+      if (level !== null && level !== fight.z) continue;
+      for (const [minute, attacks, deaths] of fight.activity) {
+        const entry = (totals[minute] ??= [0, 0]);
+        entry[0] += attacks;
+        entry[1] += deaths;
+      }
+    }
+    return totals;
+  }, [candidates, level]);
   const shown = useMemo(
     () =>
-      fights
-        .filter(
-          (fight) =>
-            fight.ended_ago <= period.from &&
-            fight.started_ago >= period.to &&
-            (!live || fight.ongoing) &&
-            (!deadly || fight.deaths) &&
-            (!ownSide || fight.own_side_attacks) &&
-            words.every((word) =>
-              /^#\d+$/.test(word)
-                ? word === '#' + fight.id
-                : plain(
-                    `#${fight.id} ${fight.search} ${fight.area} ${Object.keys(fight.sides).join(' ')}`,
-                  )
-                    .toLowerCase()
-                    .includes(word),
-            ),
-        )
+      candidates
+        .flatMap((fight) => {
+          if (!slice) {
+            return fight.ended_ago <= period.from &&
+              fight.started_ago >= period.to
+              ? [fight]
+              : [];
+          }
+          const stats = minuteSummary(fight.activity, slice);
+          return stats ? [{ ...fight, ...stats, sliced: true }] : [];
+        })
         .sort(
           (a, b) =>
             (sortBySize ? b.attacks - a.attacks : 0) ||
             a.ended_ago - b.ended_ago,
         ),
-    [fights, search, live, deadly, ownSide, sortBySize, period.from, period.to],
+    [candidates, slice, sortBySize, period.from, period.to],
   );
   const levels = new Map<number, number>();
   for (const f of shown) {
@@ -219,8 +262,10 @@ export const AdminCombatOverview = () => {
     setHover(null);
     act('select', { id });
   };
-  const clearFilters = () => {
-    setSearch('');
+  const resetView = (query: string) => {
+    setSearch(query);
+    setHover(null);
+    setSlice(null);
     setDeadly(false);
     setOwnSide(false);
     setLive(false);
@@ -228,10 +273,28 @@ export const AdminCombatOverview = () => {
     setPeriod({ from: Infinity, to: 0 });
   };
 
+  const revision = useRef(data.search_revision);
+  useEffect(() => {
+    if (revision.current === data.search_revision) return;
+    revision.current = data.search_revision;
+    resetView(data.search_text ?? '');
+  }, [data.search_revision, data.search_text]);
+  const clearFilters = () => {
+    resetView('');
+    act('clear_filters');
+  };
+
   return (
     <Window
       buttons={
         <>
+          <Button
+            icon="times"
+            tooltip="Clear all filters and show every fight this round"
+            onClick={clearFilters}
+          >
+            Clear
+          </Button>
           {small && (
             <Button
               icon={showMap ? 'list' : 'map'}
@@ -244,9 +307,7 @@ export const AdminCombatOverview = () => {
         </>
       }
       title={
-        data.player_filter
-          ? 'Combat Overview · ' + data.player_filter
-          : 'Combat Overview'
+        search.trim() ? 'Combat Overview · ' + search.trim() : 'Combat Overview'
       }
       width={1050}
       height={700}
@@ -346,7 +407,14 @@ export const AdminCombatOverview = () => {
                   {map ? (
                     <FightMap
                       size={mapSize}
-                      key={map.z}
+                      key={[
+                        map.z,
+                        slice?.first,
+                        slice?.end,
+                        data.search_revision,
+                        range.from,
+                        search,
+                      ].join(':')}
                       map={map}
                       fights={local}
                       frame={frame}
@@ -366,7 +434,7 @@ export const AdminCombatOverview = () => {
                                   ? blast.ago <= selected.started_ago &&
                                     blast.ago >= selected.ended_ago
                                   : blast.ago <= period.from &&
-                                    blast.ago >= period.to),
+                                    (period.to === 0 || blast.ago > period.to)),
                             )
                           : []
                       }
@@ -381,9 +449,18 @@ export const AdminCombatOverview = () => {
               </Stack.Item>
               <Stack.Item grow style={{ minHeight: 125 }}>
                 <Timeline
-                  period={period}
+                  period={range}
+                  minutes={minutes}
+                  slice={slice}
                   setPeriod={(next) => {
                     setPeriod(next);
+                    setSlice(null);
+                    setHover(null);
+                    if (selected) select(null);
+                  }}
+                  onSlice={(next) => {
+                    setSlice(next);
+                    setHover(null);
                     if (selected) select(null);
                   }}
                 />
@@ -412,8 +489,8 @@ export const AdminCombatOverview = () => {
                   >
                     {!frame.total && (
                       <Box color={MUTED}>
-                        No target tiles recorded for this view. Pins show fight
-                        IDs at their summary locations.
+                        No target tiles recorded for this view. Circles show
+                        attack counts at recorded locations.
                       </Box>
                     )}
                     {frame.peaks.map((p, i) => (
@@ -530,14 +607,12 @@ export const AdminCombatOverview = () => {
                         >
                           Friendly fire
                         </Button.Checkbox>
-                        {!data.player_filter && (
-                          <Button.Checkbox
-                            checked={!data.players_only}
-                            onClick={() => act('toggle_players_only')}
-                          >
-                            Include NPC-only
-                          </Button.Checkbox>
-                        )}
+                        <Button.Checkbox
+                          checked={!data.players_only}
+                          onClick={() => act('toggle_players_only')}
+                        >
+                          Include NPC-only
+                        </Button.Checkbox>
                       </>
                     }
                   >
@@ -547,7 +622,7 @@ export const AdminCombatOverview = () => {
                           fluid
                           value={search}
                           onChange={setSearch}
-                          placeholder="Find a player, area, faction or #fight"
+                          placeholder="Player, @ckey, area, faction or #fight"
                         />
                       </Stack.Item>
                       <Stack.Item>
@@ -563,17 +638,34 @@ export const AdminCombatOverview = () => {
                         >
                           Most attacks
                         </Button>
-                        <Button
-                          icon="rotate"
-                          tooltip="Clear filters and show the whole round"
-                          onClick={clearFilters}
-                        />
                       </Stack.Item>
                     </Stack>
+                    {slice && (
+                      <Box mb={0.6} color="#a7dbff">
+                        {clockTime(data.clock, period.from)} –{' '}
+                        {clockTime(data.clock, period.to)} ·{' '}
+                        {count(
+                          listed.reduce(
+                            (total, fight) => total + fight.attacks,
+                            0,
+                          ),
+                          'attack',
+                        )}
+                        <Button
+                          ml={1}
+                          icon="undo"
+                          onClick={() => setSlice(null)}
+                        >
+                          Back
+                        </Button>
+                      </Box>
+                    )}
                     {!listed.length && (
                       <NoticeBox>
                         {fights.length
-                          ? 'No fights match these filters.'
+                          ? slice
+                            ? 'No matching fights during this interval.'
+                            : 'No fights match these filters.'
                           : 'No fights to show.'}{' '}
                         <Button onClick={clearFilters}>Whole round</Button>
                       </NoticeBox>
@@ -619,9 +711,11 @@ const FightFacts = (props: { fight: Fight }) => {
 };
 
 const whenText = (fight: Fight) =>
-  `${fight.ongoing ? 'Active' : `Ended ${duration(fight.ended_ago)} ago`} · ${duration(
-    fight.started_ago - fight.ended_ago,
-  )} total`;
+  fight.sliced
+    ? 'In selection'
+    : `${fight.ongoing ? 'Active' : `Ended ${duration(fight.ended_ago)} ago`} · ${duration(
+        fight.started_ago - fight.ended_ago,
+      )} total`;
 
 type CardProps = {
   hover: boolean;
@@ -1038,14 +1132,18 @@ const FightMap = (props: MapProps) => {
 };
 
 type TimelineProps = {
+  minutes: [number, number][];
+  slice: MinuteRange | null;
+  onSlice: (slice: MinuteRange | null) => void;
   period: Period;
   setPeriod: (period: Period) => void;
 };
 
 const Timeline = (props: TimelineProps) => {
   const { data } = useBackend<Data>();
-  const { minutes = [], round_seconds, clock } = data;
-  const { period, setPeriod } = props;
+  const { round_seconds, clock } = data;
+  const { period, setPeriod, minutes, slice, onSlice } = props;
+  const elapsed = round_seconds ?? 0;
   const bars = minuteBars(minutes, round_seconds || 0, period);
   const most = Math.max(1, ...bars.map((bar) => bar.attacks));
 
@@ -1057,7 +1155,7 @@ const Timeline = (props: TimelineProps) => {
         <Button
           key={name}
           tooltip={name}
-          selected={period.to === 0 && period.from === seconds}
+          selected={!slice && period.to === 0 && period.from === seconds}
           onClick={() => setPeriod({ from: seconds, to: 0 })}
         >
           {Number.isFinite(seconds) ? seconds / 60 + 'm' : 'Round'}
@@ -1069,57 +1167,77 @@ const Timeline = (props: TimelineProps) => {
       ) : (
         <>
           <Stack g={0} align="flex-end" height="61px">
-            {bars.map((bar, index) => (
-              <Stack.Item key={index} grow basis={0} ml={0}>
-                <Tooltip
-                  content={`${clockTime(clock, bar.from)} to ${clockTime(
-                    clock,
-                    bar.to,
-                  )}: ${count(bar.attacks, 'attack')}, ${count(bar.deaths, 'death')}. Click to show only this.`}
-                >
-                  <Box
-                    style={{
-                      cursor: 'pointer',
-                      height: '61px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'flex-end',
-                      alignItems: 'center',
-                      padding: '0 1px',
-                    }}
-                    onClick={() =>
-                      setPeriod({
-                        from: bar.from,
-                        to: bar.to,
-                        anchor: round_seconds,
-                      })
-                    }
+            {bars.map((bar, index) => {
+              const first = Math.round((elapsed - bar.from) / 60);
+              const end =
+                bar.to > 0
+                  ? Math.round((elapsed - bar.to) / 60)
+                  : Math.floor(elapsed / 60) + 1;
+              const active =
+                !!slice && first === slice.first && end === slice.end;
+              return (
+                <Stack.Item key={index} grow basis={0} ml={0}>
+                  <Tooltip
+                    content={`${clockTime(clock, bar.from)} to ${clockTime(
+                      clock,
+                      bar.to,
+                    )}: ${count(bar.attacks, 'attack')}, ${count(bar.deaths, 'death')}. Click to show only this.`}
                   >
-                    {!!bar.deaths && (
-                      <Icon name="skull" color={DANGER} size={0.8} />
-                    )}
                     <Box
-                      width="100%"
-                      maxWidth="24px"
-                      backgroundColor={bar.attacks ? FIGHT_COLOR : '#4a4a4a'}
+                      className="CombatMinute"
                       style={{
-                        height: `${bar.attacks ? Math.max(3, (bar.attacks / most) * 44) : 1}px`,
-                        borderRadius: '3px 3px 0 0',
+                        cursor: 'pointer',
+                        backgroundColor: active ? '#334f69' : undefined,
+                        boxShadow: active ? 'inset 0 -2px #9ed9ff' : undefined,
+                        height: '61px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'flex-end',
+                        alignItems: 'center',
+                        padding: '0 1px',
                       }}
-                    />
-                  </Box>
-                </Tooltip>
+                      onClick={() => onSlice(active ? null : { first, end })}
+                    >
+                      {!!bar.deaths && (
+                        <Icon name="skull" color={DANGER} size={0.8} />
+                      )}
+                      <Box
+                        width="100%"
+                        maxWidth="24px"
+                        backgroundColor={bar.attacks ? FIGHT_COLOR : '#4a4a4a'}
+                        style={{
+                          height: `${bar.attacks ? Math.max(3, (bar.attacks / most) * 44) : 1}px`,
+                          borderRadius: '3px 3px 0 0',
+                        }}
+                      />
+                    </Box>
+                  </Tooltip>
+                </Stack.Item>
+              );
+            })}
+          </Stack>
+          {slice ? (
+            <Stack align="center" mt={0.3}>
+              <Stack.Item grow color="#a7dbff" bold>
+                {clockTime(clock, elapsed - slice.first * 60)} –{' '}
+                {clockTime(clock, Math.max(0, elapsed - slice.end * 60))}
               </Stack.Item>
-            ))}
-          </Stack>
-          <Stack color={MUTED} mt={0.5}>
-            <Stack.Item grow>
-              {clockTime(clock, bars[0].from)} · all maps, whole minutes
-            </Stack.Item>
-            <Stack.Item>
-              {clockTime(clock, bars[bars.length - 1].to)}
-            </Stack.Item>
-          </Stack>
+              <Stack.Item>
+                <Button icon="undo" onClick={() => onSlice(null)}>
+                  Back
+                </Button>
+              </Stack.Item>
+            </Stack>
+          ) : (
+            <Stack color={MUTED} mt={0.5}>
+              <Stack.Item grow>
+                {clockTime(clock, bars[0].from)} · whole minutes
+              </Stack.Item>
+              <Stack.Item>
+                {clockTime(clock, bars[bars.length - 1].to)}
+              </Stack.Item>
+            </Stack>
+          )}
         </>
       )}
     </Section>

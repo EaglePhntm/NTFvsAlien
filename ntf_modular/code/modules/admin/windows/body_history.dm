@@ -7,6 +7,8 @@
 	interface = "AdminBodyHistory"
 	/// The /datum/body_record id being looked at.
 	var/selected_id
+	/// A direct body link starts on the record, without the round directory.
+	var/focused = FALSE
 	/// The turf to list bodies near, or null to list all of them.
 	var/turf/center
 	/// Whether to leave out bodies that nobody ever played when listing all of them.
@@ -14,12 +16,14 @@
 	refresh_time = 0
 
 /datum/admin_window/body_history/proc/show_body(id)
+	focused = TRUE
 	center = null
 	selected_id = id
 	show()
 
 /// Lists the bodies that are, or died, near `where`.
 /datum/admin_window/body_history/proc/show_nearby(turf/where)
+	focused = FALSE
 	center = where
 	selected_id = null
 	if(where)
@@ -40,6 +44,10 @@
 	for(var/datum/body_record/record AS in SSround_history.bodies)
 		if(record.id == selected_id)
 			selected = record
+			if(focused)
+				break
+		if(focused)
+			continue
 		var/distance
 		if(center)
 			distance = record.distance_from(center)
@@ -48,6 +56,7 @@
 		else if(players_only && !length(record.players))
 			continue
 		bodies += list(record.summary() + list("distance" = distance))
+	.["focused"] = focused
 	.["bodies"] = bodies
 	.["center"] = center && place_data(center)
 	.["range"] = BODY_SEARCH_RANGE
@@ -123,6 +132,7 @@
 			selected_id = istext(params["id"]) ? params["id"] : null
 			return TRUE
 		if("show_all")
+			focused = FALSE
 			center = null
 			return TRUE
 		if("show_nearby")

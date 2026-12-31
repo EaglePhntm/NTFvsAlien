@@ -59,7 +59,32 @@
 .AdminWindow {
   font-size: 0.94rem;
 
+  .AdminRosterScroll {
+    height: 100%;
+    overflow: auto;
+    overflow-anchor: none;
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+
   .AdminRoster {
+    &--expanded .AdminRoster__player td:not([colspan]) {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding-top: 0.42rem;
+    }
+
+    &__summary {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.22rem 0.85rem;
+      padding: 0 0.4rem 0.45rem 1.45rem;
+      color: #b7bec7;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
     table-layout: fixed;
     width: 100%;
 
@@ -88,4 +113,8 @@
       white-space: normal;
     }
   }
+}
+
+.AdminWindow .CombatMinute:hover {
+  background-color: rgba(130, 193, 246, 0.18);
 }

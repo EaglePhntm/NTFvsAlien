@@ -33,6 +33,8 @@
 	var/list/last_target
 	/// Area name = attacks there.
 	var/list/areas = list()
+	/// One entry per active round minute, retained with the fight when heat samples expire.
+	var/list/minute_activity = list()
 	var/attacks = 0
 	var/own_side_attacks = 0
 	var/deaths = 0
@@ -174,13 +176,30 @@ GENERAL_PROTECT_DATUM(/datum/explosion_record)
 		open_fights -= smallest
 	fights -= smallest
 
-/datum/controller/subsystem/round_history/proc/count_minute(index)
-	var/minute = round((world.time - SSticker.round_start_time) / (1 MINUTES)) + 1
-	if(!SSticker.HasRoundStarted() || minute < 1)
-		return
-	while(length(minutes) < minute)
-		minutes += list(list(0, 0))
-	minutes[minute][index]++
+/// Minute, attacks, deaths, friendly fire, last event x, y and area. See FightMinute in combat.ts.
+/datum/fight/proc/record_minute(turf/where, area_name, death = FALSE, friendly = FALSE, minute = null)
+	if(isnull(minute))
+		if(!SSticker.HasRoundStarted())
+			return
+		minute = round((world.time - SSticker.round_start_time) / (1 MINUTES))
+		if(minute < 0)
+			return
+	var/list/bucket
+	if(length(minute_activity))
+		bucket = minute_activity[length(minute_activity)]
+	if(!bucket || bucket[1] != minute)
+		bucket = list(minute, 0, 0, 0, where.x, where.y, area_name)
+		minute_activity += list(bucket)
+	else
+		bucket[5] = where.x
+		bucket[6] = where.y
+		bucket[7] = area_name
+	if(death)
+		bucket[3]++
+	else
+		bucket[2]++
+		if(friendly)
+			bucket[4]++
 
 /// Called for everything log_combat() logs. Keeps only one living thing or vehicle attacking another.
 /datum/controller/subsystem/round_history/proc/record_attack(atom/attacker, atom/victim, what_done, atom/object, addition)
@@ -209,11 +228,11 @@ GENERAL_PROTECT_DATUM(/datum/explosion_record)
 	fight.stretch_to(where)
 	sample_attack(fight, where)
 	fight.attacks++
-	count_minute(1)
 
 	var/datum/fighter/attacking = fight.get_fighter(attacker)
 	var/datum/fighter/attacked = fight.get_fighter(victim)
 	var/own_side = isliving(attacker) && isliving(victim) && attacking.faction && attacking.faction == attacked.faction
+	fight.record_minute(where, fight.last_target[5], friendly = own_side)
 	if(own_side)
 		fight.own_side_attacks++
 	if(!missed)
@@ -262,8 +281,9 @@ GENERAL_PROTECT_DATUM(/datum/explosion_record)
 	var/datum/fighter/fighter = fight.get_fighter(victim)
 	if(!fighter.fate)
 		fight.deaths++
-		fight.areas[get_area_name(where, TRUE)] += 0
-		count_minute(2)
+		var/area_name = get_area_name(where, TRUE)
+		fight.areas[area_name] += 0
+		fight.record_minute(where, area_name, death = TRUE)
 	fighter.fate = how || "Died"
 	fighter.health_last = victim.health
 	fight.stretch_to(where)

@@ -63,6 +63,22 @@
 	account.note_mob(ghost)
 	var/list/ghost_row = account.overview_row(FALSE, TRUE)
 	var/list/limited_row = account.overview_row(FALSE)
+	var/datum/admin_window/player/panel/ghost_panel = allocate(/datum/admin_window/player/panel)
+	ghost_panel.ckey = account.ckey
+	ghost_panel.target = WEAKREF(ghost)
+	var/list/ghost_bodies = account.body_rows(ghost, null)
+	TEST_ASSERT(ghost_bodies[3]["latest"] && !ghost_bodies[3]["shown"], "Ghost should see the previous body without targeting it")
+	TEST_ASSERT(ghost_panel.review_record(old.id) == old && ghost_panel.get_target() == ghost, "Reviewing a cryo record redirected actions away from the ghost")
+	TEST_ASSERT(!ghost_panel.review_record("missing") && !ghost_panel.review_record(1), "Invalid review target accepted")
+	var/mob/living/carbon/human/unrelated = allocate(/mob/living/carbon/human)
+	var/datum/body_record/other = unrelated.get_body_record()
+	ghost.can_reenter_corpse = WEAKREF(unrelated)
+	TEST_ASSERT(account.previous_body(ghost) == current && !ghost_panel.review_record(other.id), "Unrelated body was attributed to a ghost")
+	unrelated.ckey_history |= account.ckey
+	var/list/recovered = account.body_rows(ghost, null)
+	TEST_ASSERT(length(recovered) == 4 && recovered[4]["latest"] && ghost_panel.review_record(other.id) == other, "Ghost panel did not recover the linked body's ckey history")
+	TEST_ASSERT(account.overview_row(FALSE, TRUE)["previous_id"] == other.id && length(account.body_rows(ghost, null)) == 4, "Roster and panel disagree or duplicate the ghost's original body")
+	ghost.can_reenter_corpse = null
 	GLOB.player_details -= account.ckey
 	TEST_ASSERT(ghost_row["kind"] == "ghost" && ghost_row["previous_kind"] == "human" && ghost_row["previous_id"] == current.id, "Roster lost the ghost's human body or changed the current target")
 	TEST_ASSERT(!limited_row["previous_id"], "Roster sent a history link without log permission")
@@ -322,7 +338,21 @@
 	TEST_ASSERT_EQUAL(length(SSround_history.attack_samples), sample_count, "Medical interaction counted as conflict")
 	var/datum/fighter/participant = fight.get_fighter(first)
 	participant.ckey = "paneltest"
-	TEST_ASSERT(fight.involves_player("paneltest") && !fight.involves_player("panel") && !fight.involves_player(null), "Player fight filter must match an exact account")
+	TEST_ASSERT("paneltest" in fight.summary()["accounts"], "Missing exact participant account in search data")
+	overview.start_search("@paneltest")
+	var/list/filtered = overview.combat_data()
+	TEST_ASSERT(!filtered["selected"] && filtered["search_text"] == "@paneltest", "Player shortcut did not reset the selected fight and seed search")
+	overview.start_search("@paneltest")
+	TEST_ASSERT(overview.search_revision > filtered["search_revision"], "Repeated player shortcut did not refresh search")
+	overview.start_search(null)
+	TEST_ASSERT(!overview.search_text && length(overview.combat_data()["fights"]) == length(filtered["fights"]), "Search changed the round data")
+	var/before = length(fight.minute_activity)
+	fight.record_minute(other_tile, "West", friendly = TRUE, minute = 100000)
+	fight.record_minute(other_tile, "West", death = TRUE, minute = 100000)
+	fight.record_minute(get_turf(first), "East", minute = 100002)
+	TEST_ASSERT_EQUAL(length(fight.minute_activity), before + 2, "Must only allocate buckets for active minutes")
+	var/list/west = fight.minute_activity[before + 1]
+	TEST_ASSERT(west[2] == 1 && west[3] == 1 && west[4] == 1 && west[5] == other_tile.x && west[7] == "West", "Later activity overwrote earlier counts or location")
 	var/datum/status_effect/speech/stutter/derpspeech/speech = second.apply_status_effect(/datum/status_effect/speech/stutter/derpspeech)
 	speech.capitalize_prob = 0
 	speech.message_stutter_prob = 0

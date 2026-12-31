@@ -41,7 +41,7 @@ type Body = {
   distance?: number;
 };
 
-type BodyDetails = Body & {
+export type BodyDetails = Body & {
   faction?: string;
   type: string;
   players: {
@@ -72,6 +72,7 @@ type BodyDetails = Body & {
 type Data = AdminWindowData & {
   bodies: Body[];
   selected?: BodyDetails;
+  focused?: boolean;
   center?: Place;
   range: number;
   players_only: boolean;
@@ -119,89 +120,111 @@ export const AdminBodyHistory = () => {
     >
       <Window.Content className="AdminWindow">
         <Stack fill>
-          <Stack.Item width={Math.min(330, Math.floor(width * 0.34)) + 'px'}>
-            <Section
-              fill
-              scrollable
-              title={center ? 'Nearby' : 'This round'}
-              buttons={
-                <Button icon="rotate" onClick={() => act('refresh')}>
-                  Refresh
-                </Button>
-              }
-            >
-              <Box mb={1}>
-                <Button
-                  icon="location-dot"
-                  selected={!!center}
-                  tooltip={`Bodies, pieces and deaths within ${range} tiles of where you are`}
-                  onClick={() => act('show_nearby')}
-                >
-                  Near me
-                </Button>
-                <Button selected={!center} onClick={() => act('show_all')}>
-                  Everyone
-                </Button>
-                {!center && (
-                  <Button.Checkbox
-                    checked={!players_only}
-                    onClick={() => act('toggle_players_only')}
+          {!data.focused && (
+            <Stack.Item width={Math.min(330, Math.floor(width * 0.34)) + 'px'}>
+              <Section
+                fill
+                scrollable
+                title={center ? 'Nearby' : 'This round'}
+                buttons={
+                  <Button icon="rotate" onClick={() => act('refresh')}>
+                    Refresh
+                  </Button>
+                }
+              >
+                <Box mb={1}>
+                  <Button
+                    icon="location-dot"
+                    selected={!!center}
+                    tooltip={`Bodies, pieces and deaths within ${range} tiles of where you are`}
+                    onClick={() => act('show_nearby')}
                   >
-                    With NPCs
-                  </Button.Checkbox>
-                )}
-              </Box>
-              <Input
-                fluid
-                mb={1}
-                value={search}
-                onChange={setSearch}
-                placeholder="Search by player or character"
-              />
-              {!shown.length && (
-                <NoticeBox>
-                  {center
-                    ? `No bodies within ${range} tiles.`
-                    : 'No bodies yet.'}
-                </NoticeBox>
-              )}
-              {shown.map((body) => (
-                <Button
-                  key={body.id}
+                    Near me
+                  </Button>
+                  <Button selected={!center} onClick={() => act('show_all')}>
+                    Everyone
+                  </Button>
+                  {!center && (
+                    <Button.Checkbox
+                      checked={!players_only}
+                      onClick={() => act('toggle_players_only')}
+                    >
+                      With NPCs
+                    </Button.Checkbox>
+                  )}
+                </Box>
+                <Input
                   fluid
-                  mb={0.5}
-                  py={0.3}
-                  color="transparent"
-                  selected={selected?.id === body.id}
-                  onClick={() => act('select', { id: body.id })}
-                >
-                  <Box bold>{plain(body.name)}</Box>
-                  <Box>
-                    {body.keys.join(', ') || 'Never played'}, {body.role}
-                  </Box>
-                  <Box color={stateColor(body.status)}>
-                    {body.status}
-                    {typeof body.died_ago === 'number' &&
-                      ` ${duration(body.died_ago)} ago`}
-                    {typeof body.distance === 'number' &&
-                      ` · ${body.distance ? `${body.distance} tiles away` : 'right here'}`}
-                  </Box>
-                </Button>
-              ))}
-            </Section>
-          </Stack.Item>
-          <Stack.Item grow basis={0}>
-            {selected ? (
-              <Details body={selected} />
-            ) : (
-              <Section fill>
-                <NoticeBox>
-                  Pick a body on the left. You can also right-click a body, a
-                  severed limb, a brain or a pile of gibs in the game and choose
-                  its Body History there.
-                </NoticeBox>
+                  mb={1}
+                  value={search}
+                  onChange={setSearch}
+                  placeholder="Search by player or character"
+                />
+                {!shown.length && (
+                  <NoticeBox>
+                    {center
+                      ? `No bodies within ${range} tiles.`
+                      : 'No bodies yet.'}
+                  </NoticeBox>
+                )}
+                {shown.map((body) => (
+                  <Button
+                    key={body.id}
+                    fluid
+                    mb={0.5}
+                    py={0.3}
+                    color="transparent"
+                    selected={selected?.id === body.id}
+                    onClick={() => act('select', { id: body.id })}
+                  >
+                    <Box bold>{plain(body.name)}</Box>
+                    <Box>
+                      {body.keys.join(', ') || 'Never played'}, {body.role}
+                    </Box>
+                    <Box color={stateColor(body.status)}>
+                      {body.status}
+                      {typeof body.died_ago === 'number' &&
+                        ` ${duration(body.died_ago)} ago`}
+                      {typeof body.distance === 'number' &&
+                        ` · ${body.distance ? `${body.distance} tiles away` : 'right here'}`}
+                    </Box>
+                  </Button>
+                ))}
               </Section>
-            )}
+            </Stack.Item>
+          )}
+          <Stack.Item grow basis={0}>
+            <Stack vertical fill>
+              {data.focused && (
+                <Stack.Item>
+                  <Button
+                    icon="list"
+                    onClick={() => {
+                      setSearch('');
+                      act('show_all');
+                    }}
+                  >
+                    Browse all bodies
+                  </Button>
+                  <Button icon="rotate" onClick={() => act('refresh')}>
+                    Refresh
+                  </Button>
+                </Stack.Item>
+              )}
+              <Stack.Item grow basis={0}>
+                {selected ? (
+                  <BodyRecordDetails key={selected.id} body={selected} />
+                ) : (
+                  <Section fill>
+                    <NoticeBox>
+                      {data.focused
+                        ? 'This record is unavailable.'
+                        : 'Pick a body on the left to see its history.'}
+                    </NoticeBox>
+                  </Section>
+                )}
+              </Stack.Item>
+            </Stack>
           </Stack.Item>
         </Stack>
       </Window.Content>
@@ -209,7 +232,7 @@ export const AdminBodyHistory = () => {
   );
 };
 
-const Details = (props: { body: BodyDetails }) => {
+export const BodyRecordDetails = (props: { body: BodyDetails }) => {
   const { act, data } = useBackend<Data>();
   const { body } = props;
   const time = (ago: number) => (
