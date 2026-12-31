@@ -1,5 +1,5 @@
 /// Random tiles tried for every thing we want to place
-#define PLACEMENT_TRIES 12
+#define PLACEMENT_ATTEMPTS 12
 /// Tiles creatures keep from faction bases and spawn points
 #define CREATURE_GAP 10
 /// Chance for a locker or crate that came with the map to hide roaches, on the ground and on the ship
@@ -99,7 +99,7 @@ SUBSYSTEM_DEF(scavenging)
 
 /// Now and then something big lives out there
 /datum/controller/subsystem/scavenging/proc/place_boss(z_level)
-	for(var/i in 1 to PLACEMENT_TRIES)
+	for(var/i in 1 to PLACEMENT_ATTEMPTS)
 		var/turf/spot = find_clear_turf(z_level)
 		if(!spot || !has_room(spot) || !is_far_from_people(spot))
 			continue
@@ -114,7 +114,7 @@ SUBSYSTEM_DEF(scavenging)
 /// Returns a random clear floor tile, or null if none turned up. Can prefer tiles against a wall, where junk would gather.
 /datum/controller/subsystem/scavenging/proc/find_clear_turf(z_level, prefer_walls = FALSE)
 	var/turf/fallback
-	for(var/i in 1 to PLACEMENT_TRIES)
+	for(var/i in 1 to PLACEMENT_ATTEMPTS)
 		var/turf/candidate = locate(rand(8, world.maxx - 8), rand(8, world.maxy - 8), z_level)
 		if(!is_clear_turf(candidate))
 			continue
@@ -213,7 +213,7 @@ SUBSYSTEM_DEF(scavenging)
 	for(var/stowaway_type in coming_out)
 		new stowaway_type(drop_location())
 
-#undef PLACEMENT_TRIES
+#undef PLACEMENT_ATTEMPTS
 #undef CREATURE_GAP
 #undef LOCKER_ROACH_CHANCE_GROUND
 #undef LOCKER_ROACH_CHANCE_SHIP

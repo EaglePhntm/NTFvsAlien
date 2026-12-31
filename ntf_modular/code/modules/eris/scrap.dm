@@ -221,8 +221,9 @@
 	if(stepper.shoes || stepper.buckled || stepper.lying_angle || (stepper.species.species_flags & (ROBOTIC_LIMBS|NO_PAIN)))
 		return
 	to_chat(stepper, span_danger("You step on \the [src]!"))
-	stepper.apply_damage(5, BRUTE, pick(BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_PRECISE_R_FOOT), updating_health = TRUE)
-	stepper.Knockdown(3 SECONDS)
+	ASYNC
+		stepper.apply_damage(5, BRUTE, pick(BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_PRECISE_R_FOOT), updating_health = TRUE)
+		stepper.Knockdown(3 SECONDS)
 
 /// Makes found things look their age. Eris also wears down their stats, ours only look it
 /obj/item/proc/make_old()
