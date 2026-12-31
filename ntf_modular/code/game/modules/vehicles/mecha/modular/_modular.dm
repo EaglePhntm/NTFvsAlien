@@ -727,10 +727,11 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 
 /**
  * Radial menu (no tgui) for picking one of `choices`: either label -> value, or a plain list of
- * atoms or text. Atoms show as their icon; text shows as a labelled box. Returns the picked value,
- * or null.
+ * atoms or text. Atoms show as their icon; text shows as a labelled box, or as its image in `icons`
+ * (label -> image) with the label as the tooltip. `radius` widens the ring, for when it's crowded.
+ * Returns the picked value, or null.
  */
-/proc/modular_mech_pick(mob/user, atom/anchor, list/choices)
+/proc/modular_mech_pick(mob/user, atom/anchor, list/choices, list/icons, radius)
 	if(!length(choices))
 		return null
 	var/list/radial = list()
@@ -749,6 +750,8 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 		if(isatom(value))
 			var/atom/thing = value
 			option = image(thing.icon, thing.icon_state)
+		else if(icons?[key])
+			option = icons[key]
 		else
 			// Text options show their label (a couple of short lines; the tooltip has it in full).
 			option = image('ntf_modular/icons/mecha/modular/mech_hud.dmi', "hardpoint")
@@ -759,5 +762,5 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 			option.maptext_y = 2
 		radial[label] = option
 		values[label] = value
-	var/picked = show_radial_menu(user, anchor, radial, require_near = TRUE, tooltips = TRUE)
+	var/picked = show_radial_menu(user, anchor, radial, radius = radius, require_near = TRUE, tooltips = TRUE)
 	return picked ? values[picked] : null

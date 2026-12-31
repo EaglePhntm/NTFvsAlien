@@ -301,7 +301,13 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 		if(!silent)
 			to_chat(buyer, span_xenowarning("You cannot build in a dense location!"))
 		return FALSE
-
+	/*
+	var/area/buildzone = get_area(buyer)
+	if(buildzone.ceiling >= CEILING_UNDERGROUND)
+		if(!silent)
+			to_chat(buyer, span_xenowarning("We need open space to allow this structure to bombard enemies!"))
+		return FALSE
+	*/
 
 /datum/hive_upgrade/building/acid_maw
 	name = "Acid Maw"
@@ -331,6 +337,13 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 		if(!silent)
 			to_chat(buyer, span_xenowarning("You cannot build in a dense location!"))
 		return FALSE
+	/*
+	var/area/buildzone = get_area(buyer)
+	if(buildzone.ceiling >= CEILING_DEEP_UNDERGROUND)
+		if(!silent)
+			to_chat(buyer, span_xenowarning("We cannot fire this structure through deep cave ceilings! Find a shallow part of the cave to build in."))
+		return FALSE
+	*/
 
 /datum/hive_upgrade/building/mutation_chamber
 	psypoint_cost = MUTATION_CHAMBER_COST

@@ -91,6 +91,35 @@
 	ghost.reenter_corpse()
 
 
+
+/atom/movable/screen/ghost/admin_shortcut
+	icon_state = ""
+	mouse_opacity = MOUSE_OPACITY_OPAQUE
+	screen_loc = ui_ghost_base("+2", "")
+	name = "Player Panel"
+	maptext = "<center><span style='font-size:9px;background-color:#182432;color:white'>PLAY</span></center>"
+	maptext_y = 9
+	var/verb_type = /datum/admin_verb/player_panel
+
+/atom/movable/screen/ghost/admin_shortcut/bodies
+	name = "Body History"
+	screen_loc = ui_ghost_base("+3", "")
+	maptext = "<center><span style='font-size:9px;background-color:#182432;color:white'>BODY</span></center>"
+	verb_type = /datum/admin_verb/body_history
+
+/atom/movable/screen/ghost/admin_shortcut/combat
+	name = "Combat Overview"
+	screen_loc = ui_ghost_base("+4", "")
+	maptext = "<center><span style='font-size:9px;background-color:#182432;color:orange'>MAP</span></center>"
+	verb_type = /datum/admin_verb/combat_overview
+
+/atom/movable/screen/ghost/admin_shortcut/Click()
+	if(usr != hud?.mymob || !isobserver(usr) || !usr.client?.holder?.is_active_viewer(usr) || !check_rights(R_ADMIN))
+		return
+	if(verb_type != /datum/admin_verb/player_panel && !check_rights(R_LOG))
+		return
+	SSadmin_verbs.dynamic_invoke_verb(usr.client, verb_type)
+
 /datum/hud/ghost/New(mob/owner, ui_style='icons/mob/screen/white.dmi', ui_color, ui_alpha = 230)
 	. = ..()
 	var/atom/movable/screen/using
@@ -109,6 +138,11 @@
 
 	using = new /atom/movable/screen/ghost/zoom(null, src)
 	static_inventory += using
+	if(owner.client && check_rights_for(owner.client, R_ADMIN))
+		static_inventory += new /atom/movable/screen/ghost/admin_shortcut(null, src)
+		if(check_rights_for(owner.client, R_LOG))
+			static_inventory += new /atom/movable/screen/ghost/admin_shortcut/bodies(null, src)
+			static_inventory += new /atom/movable/screen/ghost/admin_shortcut/combat(null, src)
 
 /datum/hud/ghost/show_hud(version = 0, mob/viewmob)
 	// don't show this HUD if observing; show the HUD of the observee

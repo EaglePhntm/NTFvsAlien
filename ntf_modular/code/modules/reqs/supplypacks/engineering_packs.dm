@@ -114,6 +114,13 @@
 	contains = list(/obj/structure/largecrate/supply/floodlights)
 	cost = 100
 
+/datum/supply_packs/engineering/crate_rack
+	name = "Crate Rack"
+	notes = "Holds four crates. Mind how you roll it."
+	contains = list(/obj/structure/crate_rack)
+	cost = 5
+	containertype = null
+
 /datum/supply_packs/engineering/nuclear_cell
 	name = "Nuclear power cell"
 	notes = "A large, high-capacity cell that recharges itself."

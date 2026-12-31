@@ -86,7 +86,7 @@
 			log_say(log_text)
 		if(LOG_WHISPER)
 			log_whisper(log_text)
-		if(LOG_EMOTE)
+		if(LOG_EMOTE, LOG_SURRENDER)
 			log_emote(log_text)
 		if(LOG_HIVEMIND)
 			log_hivemind(log_text)

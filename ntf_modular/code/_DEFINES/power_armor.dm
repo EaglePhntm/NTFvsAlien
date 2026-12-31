@@ -26,10 +26,19 @@
 #define POWER_ARMOR_LEGS "legs"
 #define POWER_ARMOR_SECTIONS list(POWER_ARMOR_TORSO, POWER_ARMOR_ARMS, POWER_ARMOR_LEGS)
 
-// Where a knockdown came from, relative to the way the wearer faces.
+// Where someone is, relative to the way the wearer faces.
 #define POWER_ARMOR_FROM_FRONT "front"
 #define POWER_ARMOR_FROM_SIDE "side"
 #define POWER_ARMOR_FROM_BACK "back"
+
+// How hard something tries to knock a frame over. Sets the power, recovery time and shaking for staying up (see catch_strike()).
+#define POWER_ARMOR_STRIKE_HUMAN 1
+#define POWER_ARMOR_STRIKE_SMALL 2
+#define POWER_ARMOR_STRIKE_MEDIUM 3
+/// Too hard for the gyros.
+#define POWER_ARMOR_STRIKE_BIG 4
+/// Pellets and follow-through from the same attacker within this long count as one strike.
+#define POWER_ARMOR_STRIKE_WINDOW (0.3 SECONDS)
 
 /// Added to the chance for a shove to topple someone when their frame has no working gyros.
 #define POWER_ARMOR_DEAD_SHOVE_BONUS 25

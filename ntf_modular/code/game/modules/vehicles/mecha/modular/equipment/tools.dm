@@ -55,6 +55,13 @@
 	// Pulls a toppled exosuit back onto its feet.
 	if(mech_clamp_right_exosuit(src, source, target))
 		return ..()
+	var/obj/holder = target
+	if(carrying && isobj(holder) && holder.accept_from_clamp(carrying))
+		chassis.visible_message(span_notice("[chassis] loads something onto [holder]."))
+		playsound(chassis, 'sound/mecha/hydraulic.ogg', 50, TRUE)
+		return ..()
+	if(!carrying && isobj(holder) && holder.get_clamp_cargo())
+		target = holder.get_clamp_cargo()
 	if(carrying)
 		var/turf/drop_turf = get_turf(target)
 		if(!drop_turf || drop_turf.density || !chassis.Adjacent(drop_turf))
@@ -73,7 +80,9 @@
 	var/atom/movable/grabbed = target
 	chassis.visible_message(span_notice("[chassis] grips [grabbed] in its clamp."))
 	playsound(chassis, 'sound/mecha/hydraulic.ogg', 50, TRUE)
-	if(!do_after_mecha(grabbed, source, 1 SECONDS) || carrying || !can_grab(grabbed) || !chassis.Adjacent(grabbed))
+	// Off a rack or trailer, it's the rack or trailer that has to be in reach.
+	var/atom/movable/reached = holder == grabbed || !istype(holder) ? grabbed : holder
+	if(!do_after_mecha(reached, source, 1 SECONDS) || carrying || !can_grab(grabbed) || !chassis.Adjacent(reached))
 		return FALSE
 	grabbed.forceMove(src)
 	carrying = grabbed

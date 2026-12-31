@@ -7,7 +7,8 @@
  * steady, a wide chassis on narrow legs is not).
  *
  * The exosuit falls onto its front, back, or a side. A working arm catches it, so it never lands
- * on a side that has one. Equipment on the back props it up, so it rarely falls backwards.
+ * on a side that has one. Equipment on the back props it up, so it rarely falls backwards. One that's
+ * walking tends to go down forwards, and can end up on the tile ahead (see modular_crush.dm).
  *
  * A toppled exosuit can't move or turn, and can only use its weapons. It can't get itself up:
  * someone outside has to lever it upright with a crowbar, or another exosuit pulls it up with a
@@ -74,6 +75,9 @@
 	var/list/weights = list(MECH_FLIP_FRONT = 40, MECH_FLIP_BACK = 30, MECH_FLIP_LEFT = 15, MECH_FLIP_RIGHT = 15)
 	if(likely_side)
 		weights[likely_side] *= 3
+	// Its own momentum carries it forwards.
+	if(is_in_stride())
+		weights[MECH_FLIP_FRONT] *= 2
 	// A working arm catches the exosuit before it lands on that side.
 	if(left_arm?.covers_side(HARDPOINT_LEFT_HAND))
 		weights -= MECH_FLIP_LEFT
@@ -99,8 +103,14 @@
 /obj/vehicle/sealed/mecha/modular/proc/fall_over(side, cause = "topples")
 	if(flipped)
 		return FALSE
+	// Tripping in mid-stride can pitch it onto the tile ahead.
+	var/turf/lands_on
+	if(side == MECH_FLIP_FRONT && is_in_stride() && prob(MECH_FORWARD_FALL_CHANCE))
+		lands_on = get_forward_fall_turf(last_step_dir)
+	momentum = 0
 	set_legs_locked(FALSE)
-	get_binoculars_in_use()?.stop_zoom()
+	var/obj/item/mecha_parts/mecha_equipment/binoculars/binoculars = get_binoculars_in_use()
+	binoculars?.stop_zoom()
 	flipped = side
 	flip_dir = mech_flip_side_to_dir(side, dir)
 	facing_before_flip = dir
@@ -115,6 +125,10 @@
 	take_damage(rand(10, 20), BRUTE, 0, FALSE)
 	if(QDELETED(src))
 		return TRUE
+	if(lands_on)
+		crash_onto(lands_on)
+		if(QDELETED(src))
+			return TRUE
 	for(var/mob/living/pilot in LAZYCOPY(occupants))
 		pilot_falls(pilot, side)
 	update_hud()

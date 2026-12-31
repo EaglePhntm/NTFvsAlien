@@ -23,6 +23,8 @@ GLOBAL_DATUM(rail_gun, /obj/structure/ship_rail_gun)
 	var/chambered_tray = FALSE
 	var/loaded_tray = FALSE
 	var/ob_cannon_busy = FALSE
+	/// Only the current shot can be cancelled by its admin link.
+	var/impact_timerid
 
 /obj/structure/orbital_cannon/Initialize(mapload)
 	. = ..()
@@ -225,17 +227,21 @@ GLOBAL_DATUM(rail_gun, /obj/structure/ship_rail_gun)
 	var/impact_time = 10 SECONDS + (WARHEAD_FLY_TIME * (GLOB.current_orbit/3))
 
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/obj/structure/orbital_cannon, handle_ob_firing_effects), target), impact_time - (0.5 SECONDS))
-	var/impact_timerid = addtimer(CALLBACK(src, TYPE_PROC_REF(/obj/structure/orbital_cannon, impact_callback), target, inaccurate_fuel, user), impact_time, TIMER_STOPPABLE)
+	impact_timerid = addtimer(CALLBACK(src, TYPE_PROC_REF(/obj/structure/orbital_cannon, impact_callback), target, inaccurate_fuel, user), impact_time, TIMER_STOPPABLE)
 
-	var/canceltext = "Warhead: [tray.warhead.warhead_kind]. Impact at [ADMIN_VERBOSEJMP(target)] <a href='byond://?_src_=holder;[HrefToken(TRUE)];cancelob=[impact_timerid]'>\[CANCEL OB\]</a>"
+	var/canceltext = "Warhead: [tray.warhead.warhead_kind]. Impact at [ADMIN_VERBOSEJMP(target)] <a href='byond://?_src_=holder;[HrefToken(TRUE)];cancelob=[REF(src)];impact=[impact_timerid]'>\[CANCEL OB\]</a>"
 	message_admins("[span_prefix("OB FIRED:")] <span class='message linkify'> [canceltext]</span>")
 	log_game("OB fired by [user] at [AREACOORD(src)], OB type: [tray.warhead.warhead_kind], timerid to cancel: [impact_timerid]")
 	notify_ghosts("<b>[user]</b> has just fired \the <b>[src]</b> !", source = T, action = NOTIFY_JUMP)
 
 
 /obj/structure/orbital_cannon/proc/impact_callback(target, inaccurate_fuel, mob/firer)
+	impact_timerid = null
 	tray.warhead.warhead_impact(target, inaccurate_fuel, firer)
+	finish_shot()
 
+/obj/structure/orbital_cannon/proc/finish_shot()
+	impact_timerid = null
 	ob_cannon_busy = FALSE
 	chambered_tray = FALSE
 	tray.fuel_amt = 0

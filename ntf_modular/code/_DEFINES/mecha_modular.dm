@@ -338,3 +338,105 @@
 #define POWER_USAGE_LOW 3
 #define POWER_USAGE_MED 8
 #define POWER_USAGE_HIGH 16
+
+/*
+ * Heavy things hitting an exosuit, and falling over forwards (modular_crush.dm). Weights are in the same
+ * move_resist units as towing: a person is about 1000.
+ */
+/// Weight per point of max_integrity for ordinary objects (crates, machines, furniture).
+#define PHYSICAL_WEIGHT_PER_INTEGRITY 10
+/// Lightest and heaviest an ordinary object gets.
+#define PHYSICAL_WEIGHT_MIN 100
+#define PHYSICAL_WEIGHT_MAX 20000
+/// A thrown thing has to weigh more than this share of the exosuit's mass to rock it at all.
+#define MECH_IMPACT_MIN_RATIO 0.1
+/// Percent chance to topple, before stability, per whole exosuit mass thrown at it past that.
+#define MECH_IMPACT_TOPPLE_CHANCE 150
+#define MECH_IMPACT_TOPPLE_MAX 90
+/// Something heavy thrown at an exosuit does a point of damage per this much weight, up to the maximum.
+#define MECH_IMPACT_WEIGHT_PER_DAMAGE 40
+#define MECH_IMPACT_DAMAGE_MAX 120
+/// Armour does less against that much weight, and against things flung by a towline.
+#define MECH_IMPACT_PENETRATION 30
+/// Percent chance that an exosuit falling on its front while walking lunges onto the tile ahead.
+#define MECH_FORWARD_FALL_CHANCE 65
+/// Damage to people under a falling exosuit of MECH_CRUSH_MASS, and to objects.
+#define MECH_FALL_CRUSH_DAMAGE 60
+#define MECH_FALL_CRUSH_OBJECT_DAMAGE 200
+#define MECH_FALL_CRUSH_MASS 6000
+
+/// Thrown by hurl(), with its throwing damage raised for the flight.
+#define TRAIT_HURLED "hurled"
+#define HURL_TRAIT "hurl"
+/// Source of the pass flags and traits an exosuit gets while its jetpack holds it up.
+#define MECHA_FLIGHT_TRAIT "modular_mech_flight"
+
+/*
+ * Towed loads pushing things, and pulling things loose (equipment/towing_force.dm).
+ */
+/// A towed load can always push aside things up to this share of its own weight, however hard it is to pull.
+#define TOW_PUSH_SHARE 0.25
+/// Each second, a load squeezing someone against something does a point of damage per this much weight.
+#define TOW_SQUEEZE_WEIGHT_PER_DAMAGE 200
+#define TOW_SQUEEZE_DAMAGE_MIN 5
+#define TOW_SQUEEZE_DAMAGE_MAX 30
+/// How well things hold on against the towline, in the same units as tension.
+#define TOW_HOLD_WALL 10000
+#define TOW_HOLD_DOOR 8000
+#define TOW_HOLD_WINDOW 3000
+#define TOW_HOLD_BOLTED 3500
+/// Percent chance per pull that something comes loose when pulled exactly as hard as it holds.
+#define TOW_WRENCH_CHANCE 20
+/// Highest that chance gets.
+#define TOW_WRENCH_CHANCE_MAX 80
+/// Damage to a door or window for each pull, as a share of the tension.
+#define TOW_WRENCH_DAMAGE_MULT 0.01
+/// Share of its health something loses when it's torn off its bolts.
+#define TOW_UNANCHOR_DAMAGE 0.15
+/// Heaviest thing that flies at the exosuit when it comes loose, and the tension it takes.
+#define TOW_FLING_WEIGHT 6500
+#define TOW_FLING_TENSION 2000
+
+/*
+ * Crate racks and trailers.
+ */
+#define CRATE_RACK_CAPACITY 4
+/// Percent chance per tile and per crate that a moving rack falls over.
+#define CRATE_RACK_TIP_CHANCE 1.5
+/// Brute damage to anyone a loaded rack falls on, plus this much per crate.
+#define CRATE_RACK_CRUSH_DAMAGE 30
+#define CRATE_RACK_CRUSH_PER_CRATE 10
+/// Least damage an item spilled out of a crate does when it hits someone.
+#define SPILLED_ITEM_DAMAGE 8
+/// How many things one spill throws around. The rest just drop, to keep big crates cheap.
+#define SPILL_MAX_THROWN 25
+/// Percent chance for a spilled stack to split in two.
+#define SPILL_SPLIT_CHANCE 50
+/// Drag of a trailer on its wheels per unit of weight.
+#define TRAILER_ROLLING_DRAG 0.4
+/// Longest train of trailers.
+#define TRAILER_MAX_CHAIN 6
+
+/*
+ * New equipment.
+ */
+/// Metal resin projector: sheets it holds, its reach in tiles, and the metal armour plating costs.
+#define MECH_RESIN_MAX_METAL 200
+#define MECH_RESIN_MAX_PLASTEEL 100
+#define MECH_RESIN_RANGE 7
+#define MECH_RESIN_PLATING_METAL 2
+/// Time for an upgrade sprayed onto a standing barricade to set.
+#define MECH_RESIN_UPGRADE_TIME (1.5 SECONDS)
+/// Plasma gun modes.
+#define MECH_PLASMA_RAPID "rapid"
+#define MECH_PLASMA_BLAST "blast"
+#define MECH_PLASMA_WINDUP "wind-up"
+/// Cargo hold: how many things fit.
+#define MECH_CARGO_HOLD_SLOTS 4
+/// Dirt in one exosuit shovelful, a sandbag's worth each.
+#define MECH_SHOVEL_LOAD 25
+/// Jetpack fuel.
+#define MECH_JETPACK_FUEL 300
+/// Power link modes.
+#define MECH_LINK_DRAW "draw power"
+#define MECH_LINK_GIVE "give power"

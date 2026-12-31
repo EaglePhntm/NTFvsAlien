@@ -156,6 +156,7 @@ SUBSYSTEM_DEF(explosions)
 	var/max_range = max(devastation_range, heavy_impact_range, light_impact_range, weak_impact_range, flame_range, throw_range)
 	var/started_at = REALTIMEOFDAY
 
+	SSround_history?.record_explosion(epicenter, devastation_range, heavy_impact_range, light_impact_range, weak_impact_range, flame_range, explosion_cause, blame_mob) // NTF ADDITION
 	if(adminlog)
 		log_attack("Explosion with size ([devastation_range], [heavy_impact_range], [light_impact_range], [weak_impact_range], [flame_range]) in [loc_name(epicenter)], Apparent cause: [explosion_cause]. Mob responsible: [key_name(blame_mob)].")
 		if(blame_mob && !is_centcom_level(epicenter.z))

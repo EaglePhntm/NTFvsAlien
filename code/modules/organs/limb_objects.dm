@@ -124,6 +124,7 @@
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.faction = H.faction
+	brainmob.body_record = H.get_body_record() // NTF ADDITION: still the same person
 	if(H.mind)
 		H.mind.transfer_to(brainmob)
 	brainmob.container = src

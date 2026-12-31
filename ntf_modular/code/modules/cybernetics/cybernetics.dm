@@ -128,7 +128,8 @@
 	if(!emp_downtime || !online)
 		return
 	to_chat(implant_owner, span_warning("Your [name] shuts down with a spark!"))
-	shut_down(emp_downtime / max(severity, 1))
+	ASYNC
+		shut_down(emp_downtime / max(severity, 1))
 
 /// Takes it offline, to reboot after `downtime`.
 /obj/item/implant/cybernetic/proc/shut_down(downtime, silent = FALSE)
@@ -231,7 +232,8 @@
 	SIGNAL_HANDLER
 	if(!in_use() || source.stat == DEAD)
 		return
-	shut_down(flash_downtime, TRUE)
+	ASYNC
+		shut_down(flash_downtime, TRUE)
 	if(flashed)
 		var/datum/internal_organ/eyes/eyes = source.get_organ_slot(ORGAN_SLOT_EYES)
 		eyes?.take_damage(flash_eye_damage, TRUE)

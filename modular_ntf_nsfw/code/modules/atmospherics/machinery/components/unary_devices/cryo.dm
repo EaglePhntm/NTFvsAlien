@@ -307,7 +307,8 @@
 		if(tgui_alert(usr, "Would you like to enter hypersleep?", null, list("Yes", "No")) != "Yes")
 			return
 		human_usr.set_resting(TRUE)
-		human_usr.ghostize(TRUE, FALSE, TRUE)
+		if(human_usr.ghostize(TRUE, FALSE, TRUE))
+			human_usr.get_body_record().start_hypersleep(human_usr)
 
 /obj/structure/bed/chair/stasis/verb/send_away()
 	set name = "Fullcryo Occupant"
@@ -396,6 +397,7 @@
 
 	report_sex_results(occupant)
 	occupant.remove_filter("stasis_filter")
+	occupant.body_record?.end_hypersleep(occupant)
 	REMOVE_TRAIT(occupant, TRAIT_STASIS, type)
 	occupant = null
 	eject_items()

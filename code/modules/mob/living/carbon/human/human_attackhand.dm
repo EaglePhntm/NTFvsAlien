@@ -138,7 +138,7 @@
 			if (randn <= shove_knockdown_chance())
 				apply_effect(3 SECONDS, EFFECT_PARALYZE)
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, SHORT_SOUND_RANGE)
-				visible_message(span_danger("[human_user] pushes [src] over!"), null, null, 5)
+				visible_message(span_danger("[human_user] [IsParalyzed() ? "pushes [src] over" : "shoves [src], who stays standing"]!"), null, null, 5)
 				log_combat(human_user, src, "pushed")
 				return
 

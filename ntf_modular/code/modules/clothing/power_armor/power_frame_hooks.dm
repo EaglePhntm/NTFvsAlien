@@ -21,7 +21,7 @@
 	if(frame.pending_projectile && isnum(blocked) && def_zone == frame.pending_projectile.def_zone && damagetype == frame.pending_projectile.ammo.damage_type)
 		return ..()
 	if(attacker && !frame.pending_projectile)
-		frame.record_hit(attacker, "melee", 0)
+		frame.record_hit(attacker, "melee")
 	// Use the same random target as species.apply_damage, including for the unplated head.
 	if(!def_zone)
 		def_zone = ran_zone(null)
@@ -51,14 +51,12 @@
 		return 0
 	return ..(leaked, damagetype, organ, 0, sharp, edge, updating_health, 0, attacker)
 
-/// Projectiles: remember where the shot came from for knockdowns.
+/// Projectiles: remember who fired for knockdowns.
 /mob/living/carbon/human/do_projectile_hit(atom/movable/projectile/proj)
 	var/datum/power_frame/frame = get_power_frame()
 	if(!frame)
 		return ..()
-	var/turf/origin = proj.starting_turf || get_turf(proj.firer)
-	var/direction = (origin && origin != get_turf(src)) ? get_dir(src, origin) : REVERSE_DIR(proj.dir)
-	frame.record_hit(proj.firer, "projectile", direction)
+	frame.record_hit(proj.firer, "projectile")
 	return ..()
 
 /// Also cover rounds delivered directly to bullet_act. Keep secondary ammo effects separate.
@@ -91,12 +89,15 @@
 
 /mob/living/carbon/human/ex_act(severity)
 	var/datum/power_frame/frame = get_power_frame()
-	frame?.record_hit(null, "explosion", 0)
+	var/strength = POWER_ARMOR_STRIKE_SMALL
+	if(severity <= EXPLODE_HEAVY)
+		strength = severity <= EXPLODE_DEVASTATE ? POWER_ARMOR_STRIKE_BIG : POWER_ARMOR_STRIKE_MEDIUM
+	frame?.record_hit(null, "explosion", strength)
 	return ..()
 
 /mob/living/carbon/human/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount, damage_type, armor_type, effects, armor_penetration, isrightclick)
 	var/datum/power_frame/frame = get_power_frame()
-	frame?.record_hit(xeno_attacker, "melee", 0)
+	frame?.record_hit(xeno_attacker, "melee")
 	return ..()
 
 /mob/living/carbon/human/proc/frame_status_duration(amount)
@@ -181,17 +182,20 @@
 /mob/living/carbon/xenomorph/start_pulling(atom/movable/AM, force = move_force, suppress_message = TRUE, bypass_crit_delay = FALSE)
 	if(ishuman(AM) && AM != pulling)
 		var/mob/living/carbon/human/target = AM
-		pulling_from_front = target.get_power_frame()?.facing_side(get_dir(target, src)) == POWER_ARMOR_FROM_FRONT
+		var/datum/power_frame/power = target.get_power_frame()
+		pulling_from_front = power?.facing_side(get_dir(target, src)) == POWER_ARMOR_FROM_FRONT
 	. = ..()
 	if(ishuman(pulling))
 		var/mob/living/carbon/human/victim = pulling
-		victim.get_power_frame()?.update_held_down()
+		var/datum/power_frame/power = victim.get_power_frame()
+		power?.update_held_down()
 
 /mob/living/carbon/xenomorph/stop_pulling()
 	var/mob/living/carbon/human/victim = pulling
 	. = ..()
 	if(ishuman(victim))
-		victim.get_power_frame()?.update_held_down()
+		var/datum/power_frame/power = victim.get_power_frame()
+		power?.update_held_down()
 
 /mob/living/carbon/human/resist_grab()
 	var/datum/power_frame/frame = get_power_frame()
@@ -263,6 +267,14 @@
 	var/datum/power_frame/frame = victim.get_power_frame()
 	if(frame)
 		frame.held_by_lunge = TRUE
+
+/// Say who's pouncing before the knockdown, as AI xenos have no usr.
+/datum/action/ability/activable/xeno/pounce/trigger_pounce_effect(mob/living/living_target)
+	if(ishuman(living_target))
+		var/mob/living/carbon/human/victim = living_target
+		var/datum/power_frame/frame = victim.get_power_frame()
+		frame?.record_hit(xeno_owner, "melee")
+	return ..()
 
 /// Toxic clouds normally apply intoxication even when contact damage was fully blocked.
 /// Require both complete skin coverage and breathing protection. Acid mist is separate.

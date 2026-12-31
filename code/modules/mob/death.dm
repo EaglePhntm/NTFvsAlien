@@ -3,7 +3,9 @@
 /mob/proc/gib()
 	playsound(src, 'sound/effects/gib.ogg', 90, TRUE, 8)
 	gib_animation()
+	begin_gibbing("Blown apart") // NTF ADDITION: gibs can be traced back to the body
 	spawn_gibs()
+	end_gibbing() // NTF ADDITION
 	log_attack("[key_name(src)] has been gibbed.")
 	death(TRUE)
 
@@ -23,7 +25,9 @@
 //Dusting robots does not eject the MMI, so it's a bit more powerful than gib() /N
 /mob/proc/dust()
 	dust_animation()
+	begin_gibbing("Turned to ash") // NTF ADDITION
 	spawn_dust_remains()
+	end_gibbing() // NTF ADDITION
 	death(TRUE)
 
 

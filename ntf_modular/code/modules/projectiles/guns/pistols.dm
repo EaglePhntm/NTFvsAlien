@@ -86,25 +86,50 @@
 	hud_state = "pistol_tranq"
 	armor_type = "bullet"
 	damage = 15
+	sundering = 0 //a dart doesn't crack carapace
 	shell_speed = 3.3
 	shrapnel_chance = 0.2
-	var/inject_amount_min = 5
-	var/inject_amount_max = 8
+	///Units of soporific injected per hit, before armor
+	var/inject_amount = 1.8
+
+///How much of the sedative survives a xeno's acid blood
+#define TRANQ_ACID_BLOOD_MULT 0.25
+///A dart that gets this much of itself or less through a xeno's armor bounces off
+#define TRANQ_XENO_BOUNCE_THRESHOLD 0.5
+
+///Injects soporific, reduced by the armor on the body part that was hit. It takes about 2.4u to put someone to sleep, or 1.9u if their liver has failed; anything less wears off first, so keep single hits below that.
+/datum/ammo/proc/inject_tranquilizer(mob/living/carbon/victim, atom/movable/projectile/proj, dose)
+	dose = victim.modify_by_armor(dose, proj.armor_type, proj.penetration, proj.def_zone)
+	if(dose < 0.1) //reagents delete amounts this small
+		return
+	victim.reagents?.add_reagent(/datum/reagent/toxin/sleeptoxin, dose, no_overdose = TRUE)
+
+///Fills a xeno's stun bar if the dart gets through its carapace. Returns whether it did. Sundered armor lets more through.
+/datum/ammo/proc/tranquilize_xeno(mob/living/carbon/xenomorph/victim, atom/movable/projectile/proj)
+	if(victim.stat == DEAD)
+		return FALSE
+	var/share_through = victim.modify_by_armor(1, proj.armor_type, proj.penetration, proj.def_zone)
+	if(share_through <= TRANQ_XENO_BOUNCE_THRESHOLD)
+		if(ismob(proj.firer))
+			to_chat(proj.firer, span_warning("The dart bounces off [victim]!"))
+		return FALSE
+	victim.use_stun_health(proj.damage * (victim.xeno_caste.max_health / 200) * share_through * TRANQ_ACID_BLOOD_MULT)
+	return TRUE
+
+#undef TRANQ_ACID_BLOOD_MULT
+#undef TRANQ_XENO_BOUNCE_THRESHOLD
 
 /datum/ammo/bullet/pistol/tranq/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
 	if(iscarbon(target_mob) && !isxeno(target_mob))
-		var/mob/living/carbon/carbon_victim = target_mob
-		carbon_victim.reagents.add_reagent(/datum/reagent/toxin/sleeptoxin, rand(inject_amount_min,inject_amount_max), no_overdose = TRUE)
+		inject_tranquilizer(target_mob, proj, inject_amount)
 	else if(isxeno(target_mob))
-		var/mob/living/carbon/xenomorph/xtarg = target_mob
-		xtarg.use_stun_health(proj.damage * (xtarg.xeno_caste.max_health/200))
+		tranquilize_xeno(target_mob, proj)
 
 /datum/ammo/bullet/pistol/tranq/weak
 	name = "weak tranq bullet"
 	damage = 10
 	accuracy = -10 //like usual c99 ammo
-	inject_amount_min = 3
-	inject_amount_max = 5
+	inject_amount = 1
 
 /obj/item/weapon/gun/pistol/g22/tranq
 	name = "\improper P-22 custom pistol"

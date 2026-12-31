@@ -74,6 +74,7 @@
 	SEND_SIGNAL(src, COMSIG_XENOMORPH_GIBBING)
 
 	remains.icon_state = xeno_caste.gib_anim
+	get_body_record().add_piece(remains) // NTF ADDITION
 
 	check_blood_splash(35, BURN, 65, 2)
 

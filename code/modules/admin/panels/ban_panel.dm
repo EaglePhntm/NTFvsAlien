@@ -16,6 +16,10 @@
 			mute_string = "IC"
 		if(MUTE_OOC)
 			mute_string = "OOC"
+		if(MUTE_XOOC)
+			mute_string = "XOOC"
+		if(MUTE_MOOC)
+			mute_string = "MOOC"
 		if(MUTE_LOOC)
 			mute_string = "LOOC"
 		if(MUTE_PRAY)
@@ -160,6 +164,11 @@
 		qdel(query_build_ban_cache)
 
 ADMIN_VERB(ban_panel, R_BAN, "Ban Panel", "Opens the Ban panel.", ADMIN_CATEGORY_MAIN)
+	if(!SSdbcore.IsConnected())
+		var/account = ckey(tgui_input_text(user.mob, "Account to ban on this server only", "Local ban"))
+		if(account && user?.holder)
+			user.holder.local_ban(account)
+		return
 	user.holder.banpanel()
 
 /datum/admins/proc/banpanel(player_key, player_ip, player_cid, role, duration = 1440, applies_to_admins, reason, edit_id, page, admin_key)
@@ -459,6 +468,8 @@ ADMIN_VERB(ban_panel, R_BAN, "Ban Panel", "Opens the Ban panel.", ADMIN_CATEGORY
 	if(edit_id)
 		edit_ban(edit_id, player_key, ip_check, player_ip, cid_check, player_cid, use_last_connection, applies_to_admins, duration, interval, reason, mirror_edit, old_key, old_ip, old_cid, old_applies, page, admin_key, changes)
 	else
+		if(!confirm_discipline("Are you sure you want to ban [player_key || player_ip || player_cid] from [english_list(roles_to_ban)]?"))
+			return
 		create_ban(player_key, ip_check, player_ip, cid_check, player_cid, use_last_connection, applies_to_admins, duration, interval, severity, reason, roles_to_ban)
 
 
@@ -596,6 +607,9 @@ ADMIN_VERB(ban_panel, R_BAN, "Ban Panel", "Opens the Ban panel.", ADMIN_CATEGORY
 				qdel(i)
 
 ADMIN_VERB(unban_panel, R_BAN, "Unban Panel", "Opens the Ban panel.", ADMIN_CATEGORY_MAIN)
+	if(!SSdbcore.IsConnected())
+		user.holder.manage_local_bans()
+		return
 	user.holder.unbanpanel()
 
 /datum/admins/proc/unbanpanel(player_key, admin_key, player_ip, player_cid, ban_id, page = 0)

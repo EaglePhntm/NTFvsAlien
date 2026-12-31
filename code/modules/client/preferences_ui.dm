@@ -1069,20 +1069,20 @@
 			xeno_desc = new_record
 
 		if("profile_pic")
-			var/new_record = trim(html_encode(params["profilePic"]), MAX_MESSAGE_LEN)
-			if(!new_record)
+			var/new_record = params["profilePic"]
+			if(new_record != "!clear" && !is_web_display_url(new_record))
 				return
 			if(new_record == "!clear")
 				new_record = ""
-			profile_pic = new_record
+			profile_pic = html_encode(new_record)
 
 		if("xenoprofile_pic")
-			var/new_record = trim(html_encode(params["xenoprofilePic"]), MAX_MESSAGE_LEN)
-			if(!new_record)
+			var/new_record = params["xenoprofilePic"]
+			if(new_record != "!clear" && !is_web_display_url(new_record))
 				return
 			if(new_record == "!clear")
 				new_record = ""
-			xenoprofile_pic = new_record
+			xenoprofile_pic = html_encode(new_record)
 
 		if("metadata")
 			metadata = trim(html_encode(params["oocNotes"]), MAX_MESSAGE_LEN)

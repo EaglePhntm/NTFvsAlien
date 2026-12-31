@@ -309,6 +309,7 @@
 	return
 
 /obj/vehicle/sealed/mecha/modular/contents_explosion(severity)
+	SHOULD_CALL_PARENT(FALSE) //i fucking guess?
 	return
 
 /**
@@ -444,11 +445,16 @@
 			if(crossbow.has_room())
 				break
 		// Metal makes new line for a winch, unless there's a crossbow to load first.
-		if(!loading?.has_room() && get_winch()?.restock(W, user))
+		var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch = get_winch()
+		if(!loading?.has_room() && winch?.restock(W, user))
+			return
+		if(!loading?.has_room() && load_resin_builder(W, user))
 			return
 		if(loading)
 			loading.load_bolts(W, user)
 			return
+	if(istype(W, /obj/item/stack/sheet) && load_resin_builder(W, user))
+		return
 	if(try_install_subpart_from(W, user))
 		return
 	if(istype(W, /obj/item/mecha_parts/mecha_equipment))

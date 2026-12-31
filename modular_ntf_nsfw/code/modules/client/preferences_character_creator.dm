@@ -209,12 +209,12 @@
 	if(action in list("togglePreference", "setRoleHudIcon", "setFreeuseHudIcon"))
 		return handle_sex_preferences_ui_action(user, action, params)
 	if(action == "nsfwprofile_pic")
-		var/new_record = trim(html_encode(params["nsfwprofilePic"]), MAX_MESSAGE_LEN)
-		if(!new_record)
+		var/new_record = params["nsfwprofilePic"]
+		if(new_record != "!clear" && !is_web_display_url(new_record))
 			return FALSE
 		if(new_record == "!clear")
 			new_record = ""
-		nsfwprofile_pic = new_record
+		nsfwprofile_pic = html_encode(new_record)
 		return TRUE
 	if(action == "xenogender")
 		var/new_xgender = text2num(params["newValue"])
