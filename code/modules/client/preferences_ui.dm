@@ -210,7 +210,7 @@
 			data["species"] = species || "Human"
 			var/datum/species/pref_species = GLOB.all_species[species || "Human"]
 			data["species_brief"] = pref_species?.species_brief || ""
-			data["species_purple_skin_only"] = !!pref_species?.purple_skin_only
+			data["species_skin_tones"] = pref_species?.skin_tone_presets || list()
 			data["human_body_style"] = human_body_style
 			data["ethnicity"] = ethnicity
 			data["ethnicities"] = sortList(GLOB.ethnicities_list)
@@ -645,23 +645,19 @@
 			var/new_color = input_preference_color(user, "Choose your body color:", "Body Color", body_color, initial(body_color))
 			if(!new_color)
 				return
-			var/datum/species/color_species = GLOB.all_species[species]
-			if(color_species?.purple_skin_only && !is_purple_skin_color(new_color))
-				to_chat(user, span_warning("[color_species.name] skin must be a shade of purple."))
-				return
 
 			body_color = new_color
 			update_preview_icon()
 
 		if("bodycolor_preset")
-			if(human_body_style == HUMAN_BODY_STYLE_TGMC && !(species == "Prototype Supersoldier" && custom_supersoldier_parts))
-				return
-			var/new_color = human_skin_tone_presets()[params["newValue"]]
-			if(!new_color)
-				return
 			var/datum/species/preset_species = GLOB.all_species[species]
-			if(preset_species?.purple_skin_only && !is_purple_skin_color(new_color))
-				to_chat(user, span_warning("[preset_species.name] skin must be a shade of purple."))
+			var/list/presets = human_skin_tone_presets()
+			if(length(preset_species?.skin_tone_presets))
+				presets = preset_species.skin_tone_presets
+			else if(human_body_style == HUMAN_BODY_STYLE_TGMC && !(species == "Prototype Supersoldier" && custom_supersoldier_parts))
+				return
+			var/new_color = presets[params["newValue"]]
+			if(!new_color)
 				return
 			body_color = new_color
 			update_preview_icon()
@@ -729,7 +725,8 @@
 			SEND_SIGNAL(current_client, COMSIG_CLIENT_PREFERENCES_UIACTED)
 			return TRUE
 		if("toggle_hair_emissive")
-			hair_emissive = !hair_emissive
+			var/datum/species/hair_species = GLOB.all_species[species]
+			hair_emissive = hair_species?.force_hair_emissive ? TRUE : !hair_emissive
 			update_preview_icon()
 			save_preferences()
 			save_character()
@@ -738,7 +735,8 @@
 			SEND_SIGNAL(current_client, COMSIG_CLIENT_PREFERENCES_UIACTED)
 			return TRUE
 		if("toggle_eye_emissive")
-			eye_emissive = !eye_emissive
+			var/datum/species/eye_species = GLOB.all_species[species]
+			eye_emissive = eye_species?.force_eye_emissive ? TRUE : !eye_emissive
 			update_preview_icon()
 			save_preferences()
 			save_character()
@@ -803,8 +801,9 @@
 				digitigrade_legs = "Normal"
 			if(should_refresh_species_body_color(old_species, S) && S?.flesh_color)
 				body_color = S.flesh_color
-			if(S?.purple_skin_only && !is_purple_skin_color(body_color))
-				body_color = S.flesh_color || "#780064"
+			if(S?.force_emissives)
+				allow_emissives = TRUE
+			enforce_species_forced_emissives()
 			if(!isnull(S.species_description))
 				to_chat(user, span_notice("Species information: [S.species_description]"))
 			update_preview_icon()

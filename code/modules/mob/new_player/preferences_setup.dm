@@ -181,9 +181,6 @@
 	. = FALSE
 	species = sanitize_inlist(species, GLOB.all_species, initial(species))
 	body_color = sanitize_hexcolor(body_color, 6, TRUE, initial(body_color))
-	var/datum/species/skin_color_species = GLOB.all_species[species]
-	if(skin_color_species?.purple_skin_only && !is_purple_skin_color(body_color))
-		body_color = skin_color_species.flesh_color
 	moth_wings = sanitize_inlist(moth_wings, GLOB.moth_wings_list, initial(moth_wings))
 	allow_emissives = sanitize_integer(allow_emissives, FALSE, TRUE, initial(allow_emissives))
 
@@ -252,7 +249,17 @@
 		tail = initial(tail)
 		digitigrade_legs = initial(digitigrade_legs)
 	sanitize_body_markings()
+	enforce_species_forced_emissives()
 	return TRUE
+
+/datum/preferences/proc/enforce_species_forced_emissives()
+	var/datum/species/current_species = GLOB.all_species[species]
+	if(!current_species)
+		return
+	if(current_species.force_hair_emissive)
+		hair_emissive = TRUE
+	if(current_species.force_eye_emissive)
+		eye_emissive = TRUE
 
 /datum/preferences/proc/character_appearance_rebuild_is_safe()
 	if(!MC_RUNNING())

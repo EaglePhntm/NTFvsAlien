@@ -14,8 +14,8 @@
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
-	flesh_color = "#8d0075"
-	base_color =  "#8d0075"
+	flesh_color = "#7B009B"
+	base_color =  "#7B009B"
 	total_health = 115
 	brute_mod = 0.9
 	burn_mod = 1.1
@@ -26,13 +26,19 @@
 	force_eye_emissive = TRUE
 	force_nipple_emissive = TRUE
 	force_vagina_emissive = TRUE
-	purple_skin_only = TRUE
+	skin_tone_presets = list(
+		"Orchid" = "#AE54D4",
+		"Amethyst" = "#9B30B0",
+		"Violet" = "#7B009B",
+		"Midnight" = "#6A2E8E",
+		"Cannibal" = "#632595"
+	)
 	species_brief = "Purple-skinned humanoid with glowing mono-colored neon hair, eyes, vaginas, nipples and essence/blood. Denser muscles give extra health and stronger punches, and 'Last Stand' triggers a rage that allows them to briefly keep fighting when critically hurt - but they are weak to temperature, get hungry faster, and their glowing features give them away in the dark if not concealed."
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	The Resurgentis are one of the oldest species of humanoids after humans, they are the primary population of phantom city, the now biggest free city of the new world.<br /><br /> \
 	They have been -allegedly-, ancestrally created by the death god although they are not undead or anything, legends say, they are made from altered semi-undead humans who were supposed to be the superior race...<br /><br /> \
-	While their ancestors are semi-undead, their offspring, therefore entirety of the race except the tree originals are entirely living.<br /><br /> \
-	They usually aren't happy to hear about the racist remark towards them, 'reapers' to shorten their species name, for the reason their ancestors and certain today's groups have been associated with cannibalism,<br /><br /> \
+	While their ancestors are semi-undead, their offspring, therefore entirety of the race except the three originals are entirely living.<br /><br /> \
+	They usually aren't happy to hear about the racist remark towards them, '<b>reapers</b>' to shorten their species name, for the reason their ancestors and certain today's groups have been associated with cannibalism,<br /><br /> \
 	alongside certain cannibal tribes in 'middle ages' of the New World and even todays in no mans land.<br /><br /><br /><br /> \
 	<b>Physiology</b>:<br /><br /> \
 	Due to their allegedly designed physiology, they have a greater tolerance to pain and damage, mostly due to their denser muscles, slightly larger size and unique blood.<br /><br /> \
@@ -49,8 +55,8 @@
 	They are largely human-like behaving although somewhat more impulsive and prone to acting on their instincts.<br /><br /> \
 	Cryostatis is more disorienting to resurgentis than to other species, mentally and physically.<br /><br /> \
 	Resurgentis are the prime prey of Corrupted (the shadowy monsters that started emerging after the great war.), they are able to be corrupted into one of them through 'mind flayers' fog, except the white essence resurgentis, phantom city had to fight sieges of those things in the past.<br /><br />\
-	They are known for their aggressive behavior and tendency to go into a berserk rage when injured or provoked, especially if they are of weak will.<br /><br /><br /><br /> \
-	<br /><br /><b>Mechanics:</b><br /><br /> \
+	They are known for their aggressive behavior and tendency to go into a berserk rage when injured or provoked, especially if they are of weak will.<br /><br /><br /> \
+	<b>Mechanics:</b><br /><br /> \
 	-Last Stand-<br /><br />\
 	Resurgentis have a unique ability to go into a berserk rage when critically injured, granting them temporary healing, boosts to their speed and making them withstand dying out of pure rage and determination for its short duration, but leaving them exhausted once the effect ends. Cooldown is automatically refreshed in 5 minutes.<br /><br /> \
 	-Dense Muscles-<br /><br />\
@@ -67,12 +73,7 @@
 
 /datum/species/resurgentis/handle_appearance(mob/living/carbon/human/H)
 	. = ..()
-	if(!is_purple_skin_color(H.body_color))
-		H.body_color = flesh_color
-
-/datum/species/resurgentis/on_species_gain(mob/living/carbon/human/H, datum/species/old_species)
-	. = ..()
-	if(H && !is_purple_skin_color(H.body_color))
+	if(H.body_color == "#FFFFFF" || H.body_color == null)
 		H.body_color = flesh_color
 
 /datum/species/resurgentis/apply_damage(damage, damagetype, def_zone, blocked, sharp, edge, updating_health, penetration, mob/living/attacker, mob/living/carbon/human/victim)

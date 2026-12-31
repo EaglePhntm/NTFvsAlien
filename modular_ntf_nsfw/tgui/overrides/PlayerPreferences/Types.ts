@@ -67,7 +67,7 @@ type CharacterCustomizationData = {
   allow_emissives: boolean;
   species: string;
   species_brief?: string;
-  species_purple_skin_only?: boolean;
+  species_skin_tones?: Record<string, string>;
   human_body_style: string;
   synthetic_type: string;
   synthetic_body_base: string;

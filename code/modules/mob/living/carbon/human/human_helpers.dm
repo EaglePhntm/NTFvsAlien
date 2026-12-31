@@ -474,35 +474,9 @@
 
 	return eyes
 
-/proc/is_purple_skin_color(color)
-	if(!istext(color) || length(color) < 7)
-		return FALSE
-	var/r = hex2num(copytext(color, 2, 4)) / 255
-	var/g = hex2num(copytext(color, 4, 6)) / 255
-	var/b = hex2num(copytext(color, 6, 8)) / 255
-	var/maxc = max(r, g, b)
-	var/minc = min(r, g, b)
-	var/delta = maxc - minc
-	if(delta <= 0)
-		return FALSE
-	var/hue
-	if(maxc == r)
-		hue = 60 * (((g - b) / delta) % 6)
-	else if(maxc == g)
-		hue = 60 * (((b - r) / delta) + 2)
-	else
-		hue = 60 * (((r - g) / delta) + 4)
-	if(hue < 0)
-		hue += 360
-	var/sat = delta / maxc
-	// Purple/magenta shades only, with some darkness/saturation leeway.
-	return (hue >= 265 && hue <= 330 && sat >= 0.2 && maxc >= 0.12)
-
 /mob/living/carbon/human/proc/get_render_body_color()
 	if(get_effective_human_body_style() == HUMAN_BODY_STYLE_TGMC)
 		return "#FFFFFF"
-	if(species?.purple_skin_only && !is_purple_skin_color(body_color))
-		return sanitize_character_recolor(species.flesh_color)
 	if(species?.name == "Moth" && (!body_color || body_color == "#FFFFFF"))
 		return sanitize_character_recolor(species.flesh_color)
 	if((!body_color || body_color == initial(body_color)) && istype(species, /datum/species/human)) // Nobody picked a skin color, and plain white looks dead.

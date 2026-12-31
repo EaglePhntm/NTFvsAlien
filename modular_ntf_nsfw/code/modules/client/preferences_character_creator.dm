@@ -214,7 +214,22 @@
 	. = ..()
 	if(.)
 		sanitize_adult_character_preferences()
+		enforce_species_forced_emissives()
 	return .
+
+/datum/preferences/enforce_species_forced_emissives()
+	..()
+	var/datum/species/current_species = GLOB.all_species[species]
+	if(!current_species)
+		return
+	if(current_species.force_nipple_emissive)
+		var/list/boobs_emissives = sanitize_character_creator_emissive_list(genitalia_boobs_emissive)
+		boobs_emissives[2] = TRUE
+		genitalia_boobs_emissive = boobs_emissives
+	if(current_species.force_vagina_emissive)
+		var/list/vagina_emissives = sanitize_character_creator_emissive_list(genitalia_vagina_emissive)
+		vagina_emissives[1] = TRUE
+		genitalia_vagina_emissive = vagina_emissives
 
 /datum/preferences/handle_character_creator_accessory_action(action, mob/user, list/params = list())
 

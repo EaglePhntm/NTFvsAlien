@@ -48,16 +48,16 @@ const FACTION_STYLES: Record<
   string,
   { name?: string; icon: string; color: string }
 > = {
-  'Ninetails Corporation': { icon: 'shield-halved', color: '#4c8fd6' },
-  'Sons of Mars': { icon: 'fist-raised', color: '#d65a3c' },
-  'Colonial Militia': { icon: 'star', color: '#c9a227' },
-  'Colonial Liberation Force': { icon: 'fire', color: '#b5522b' },
-  'Cult of Evolution': { icon: 'eye', color: '#8f56c9' },
-  'Kurogane Neuro-Kinetics': { icon: 'microchip', color: '#3fa796' },
-  Archercorp: { icon: 'building', color: '#8a94a6' },
-  Neutral: { name: 'Colonists', icon: 'house-chimney', color: '#5fa35a' },
-  Alien: { name: 'Xenomorphs', icon: 'spider', color: '#a24fc4' },
-  'Normal Hive': { name: 'Xenomorphs', icon: 'spider', color: '#a24fc4' },
+  'Ninetails Corporation': { icon: 'shield-halved', color: '#ff0000' },
+  'Sons of Mars': { icon: 'fire', color: '#c7794c' },
+  'Colonial Militia': { icon: 'star', color: '#0077ff' },
+  'Colonial Liberation Force': { icon: 'fist-raised', color: '#067200' },
+  'Kurogane Neuro-Kinetics': { icon: 'microchip', color: '#ffc800' },
+  Archercorp: { icon: 'fa-solar-panel', color: 'rgb(0, 115, 255)' },
+  Neutral: { name: 'Factionless', icon: 'fa-question', color: '#868686' },
+  'Cult of Evolution': { icon: 'eye', color: '#6e0099' },
+  Alien: { name: 'Xenomorphs', icon: 'spider', color: '#6e0099' },
+  'Normal Hive': { name: 'Xenomorphs', icon: 'spider', color: '#6e0099' },
 };
 
 const styleOf = (faction: string) => {

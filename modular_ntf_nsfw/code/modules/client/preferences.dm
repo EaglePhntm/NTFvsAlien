@@ -169,12 +169,14 @@
 	READ_FILE(S["genitalia_testicles_color_secondary"], genitalia_testicles_color_secondary)
 	READ_FILE(S["genitalia_testicles_emissive"], genitalia_testicles_emissive)
 	sanitize_adult_character_preferences()
+	enforce_species_forced_emissives()
 
 /datum/preferences/save_character()
 	. = ..()
 	if(!. || !path)
 		return
 	sanitize_adult_character_preferences()
+	enforce_species_forced_emissives()
 	var/savefile/S = new /savefile(path)
 	if(!S)
 		return

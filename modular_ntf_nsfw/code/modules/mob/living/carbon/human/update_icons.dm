@@ -173,26 +173,9 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	return ""
 
 /proc/add_genital_emissive_overlay(list/genital_layers, mutable_appearance/overlay, mob/living/carbon/human/owner, list/emissive_list, color_index, emissive_visible = TRUE, list/force_emissive_list = null)
-	if(!emissive_visible || !owner)
+	if(!emissive_visible || !owner || !owner.ntf_should_render_emissives())
 		return
 	var/forced = islist(force_emissive_list) && force_emissive_list[color_index]
-	if(istype(owner, /mob/living/carbon/human/dummy))
-		// Preference previews flatten emissive planes into red masks, so render a preview-safe glow copy instead.
-		if(!forced)
-			return
-		var/mutable_appearance/preview_glow = mutable_appearance(overlay.icon, overlay.icon_state, overlay.layer + 0.01)
-		preview_glow.color = overlay.color
-		preview_glow.dir = overlay.dir
-		preview_glow.alpha = 150
-		preview_glow.blend_mode = BLEND_ADD
-		preview_glow.pixel_x = overlay.pixel_x
-		preview_glow.pixel_y = overlay.pixel_y
-		preview_glow.pixel_w = overlay.pixel_w
-		preview_glow.pixel_z = overlay.pixel_z
-		genital_layers += preview_glow
-		return
-	if(!owner.ntf_should_render_emissives())
-		return
 	if(!forced && (!islist(emissive_list) || !emissive_list[color_index]))
 		return
 	var/mutable_appearance/emissive_overlay = ntf_emissive_appearance_copy(overlay, owner)

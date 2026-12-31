@@ -172,6 +172,7 @@ export const CharacterCustomization = (props) => {
     !(isPrototypeSupersoldier && showSupersoldierParts);
   const ethnicityOptions = stringList(data.ethnicities);
   const skinToneEntries = Object.entries(data.human_skin_tones || {});
+  const speciesSkinToneEntries = Object.entries(data.species_skin_tones || {});
   const showSyntheticJobBody =
     data.species === 'Synthetic' ||
     data.species === 'Early Synthetic' ||
@@ -688,13 +689,7 @@ export const CharacterCustomization = (props) => {
               action={'species'}
               extra={
                 !usesClassicHumanBody
-                  ? colorSwatchButton(
-                      data.body_color,
-                      'bodycolor',
-                      data.species_purple_skin_only
-                        ? 'Body color (shades of purple only)'
-                        : 'Body color',
-                    )
+                  ? colorSwatchButton(data.body_color, 'bodycolor', 'Body color')
                   : null
               }
             />
@@ -731,6 +726,24 @@ export const CharacterCustomization = (props) => {
             {canUseHumanBodyStyle && !usesClassicHumanBody ? (
               <LabeledList.Item label="Skin tone">
                 {skinToneEntries.map(([tone, color]) => (
+                  <Button
+                    key={tone}
+                    compact
+                    selected={
+                      data.body_color?.toLowerCase() ===
+                      String(color).toLowerCase()
+                    }
+                    tooltip={String(color)}
+                    onClick={() => act('bodycolor_preset', { newValue: tone })}
+                  >
+                    <ColorBox color={String(color)} /> {tone}
+                  </Button>
+                ))}
+              </LabeledList.Item>
+            ) : null}
+            {speciesSkinToneEntries.length > 0 ? (
+              <LabeledList.Item label="Skin tone">
+                {speciesSkinToneEntries.map(([tone, color]) => (
                   <Button
                     key={tone}
                     compact

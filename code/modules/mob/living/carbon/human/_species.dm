@@ -53,8 +53,8 @@
 	var/force_nipple_emissive = FALSE
 	///If TRUE, this species always renders vagina overlays as emissive.
 	var/force_vagina_emissive = FALSE
-	///If TRUE, this species can only have shades of purple skin (body_color).
-	var/purple_skin_only = FALSE
+	///Optional associative list of "Label" = "#HEX" premade skin tone presets shown in the character editor.
+	var/list/skin_tone_presets
 	///Used in icon caching
 	var/race_key = 0
 	///Used in icon caching

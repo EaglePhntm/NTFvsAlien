@@ -701,9 +701,6 @@
 	quad_eyes_offset = sanitize_integer(quad_eyes_offset, -2, 2, initial(quad_eyes_offset))
 	quad_eyes_offset_width = sanitize_integer(quad_eyes_offset_width, -2, 2, initial(quad_eyes_offset_width))
 	body_color = sanitize_hexcolor(body_color, 6, TRUE, initial(body_color))
-	var/datum/species/skin_color_species = GLOB.all_species[species]
-	if(skin_color_species?.purple_skin_only && !is_purple_skin_color(body_color))
-		body_color = skin_color_species.flesh_color
 
 	moth_wings = sanitize_inlist(moth_wings, GLOB.moth_wings_list, initial(moth_wings))
 	allow_mismatched_parts = sanitize_integer(allow_mismatched_parts, FALSE, TRUE, initial(allow_mismatched_parts))
@@ -826,6 +823,7 @@
 	if(!real_name)
 		real_name = GLOB.namepool[/datum/namepool].get_random_name(gender)
 
+	enforce_species_forced_emissives()
 	return TRUE
 
 
@@ -912,9 +910,6 @@
 	quad_eyes_offset = sanitize_integer(quad_eyes_offset, -2, 2, initial(quad_eyes_offset))
 	quad_eyes_offset_width = sanitize_integer(quad_eyes_offset_width, -2, 2, initial(quad_eyes_offset_width))
 	body_color = sanitize_hexcolor(body_color, 6, TRUE, initial(body_color))
-	var/datum/species/skin_color_species = GLOB.all_species[species]
-	if(skin_color_species?.purple_skin_only && !is_purple_skin_color(body_color))
-		body_color = skin_color_species.flesh_color
 
 	moth_wings = sanitize_inlist(moth_wings, GLOB.moth_wings_list, initial(moth_wings))
 	allow_mismatched_parts = sanitize_integer(allow_mismatched_parts, FALSE, TRUE, initial(allow_mismatched_parts))
@@ -996,6 +991,7 @@
 	metadata_favs = sanitize_text(metadata_favs, initial(metadata_favs))
 	metadata_ooc_style = sanitize_integer(metadata_ooc_style, FALSE, TRUE, initial(metadata_ooc_style))
 
+	enforce_species_forced_emissives()
 	WRITE_FILE(S["be_special"], be_special)
 
 	WRITE_FILE(S["synthetic_name"], synthetic_name)
