@@ -95,3 +95,9 @@
 	desc = "A pamphlet containing a series of detailed guides and illustrations on the subject of carrying, handling, reloading and operating various heavy weapons. Demonstrates techinques on how to efficiently \"feed\" machineguns to \"loading\" rocket launchers and heavy railguns."
 	heavy_weapons = 1
 	max_skills = list(SKILL_HEAVY_WEAPONS = SKILL_HEAVY_WEAPONS_TRAINED)
+
+/obj/item/pamphlet/smartguns
+	name = "advanced smartgun handling guide"
+	desc = "A pamphlet containing a series of detailed guides and depictions on the subject of handling, operating, reloading and maintaining smartweaponry. From rifles and carbines to machineguns and shotguns, this is a detailed exposé on the workings of the latest smartguns in circulation."
+	smartgun = 1
+	max_skills = list(SKILL_SMARTGUN = SKILL_SMART_EXPERT)
