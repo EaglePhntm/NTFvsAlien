@@ -585,6 +585,7 @@
 #include "code\modules\puddles\puddle.dm"
 #include "code\modules\puddles\puddle_tests.dm"
 #include "code\modules\puddles\spills.dm"
+#include "code\modules\puddles\xeno_acid.dm"
 #include "code\modules\projectiles\guns\energy.dm"
 #include "code\modules\projectiles\guns\gun_system.dm"
 #include "code\modules\projectiles\guns\other.dm"

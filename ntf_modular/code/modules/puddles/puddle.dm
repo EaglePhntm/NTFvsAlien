@@ -36,13 +36,14 @@ SUBSYSTEM_DEF(puddles)
 	if(!resumed)
 		current_run = puddles.Copy()
 	while(length(current_run))
-		var/obj/effect/decal/cleanable/puddle/puddle = current_run[length(current_run)]
+		var/obj/effect/decal/cleanable/puddle/liquid/puddle = current_run[length(current_run)]
 		current_run.len--
 		if(!QDELETED(puddle))
 			puddle.dry_up()
 		if(MC_TICK_CHECK)
 			return
 
+/// Shared by everything that lies on the floor as a puddle: the looks, and joining up with its own kind.
 /obj/effect/decal/cleanable/puddle
 	name = "puddle"
 	desc = "Something has been spilled here."
@@ -51,7 +52,31 @@ SUBSYSTEM_DEF(puddles)
 	anchored = TRUE
 	alpha = 190
 
-/obj/effect/decal/cleanable/puddle/Initialize(mapload)
+/obj/effect/decal/cleanable/puddle/Destroy()
+	var/turf/old_turf = loc
+	. = ..()
+	if(isturf(old_turf))
+		update_neighbours(old_turf)
+
+/// Redraws the puddles of the same kind next to this tile, so that they join up or come apart.
+/obj/effect/decal/cleanable/puddle/proc/update_neighbours(turf/center)
+	for(var/direction in CARDINAL_DIRS)
+		var/obj/effect/decal/cleanable/puddle/neighbour = locate(type) in get_step(center, direction)
+		neighbour?.update_appearance(UPDATE_ICON)
+
+/obj/effect/decal/cleanable/puddle/update_icon_state()
+	. = ..()
+	var/joined = ""
+	// The names of the icon states list the directions in this order.
+	for(var/direction in list(SOUTH, NORTH, WEST, EAST))
+		if(locate(type) in get_step(src, direction))
+			joined += "[direction]"
+	icon_state = joined || "puddle"
+
+/// A real liquid, with whatever chemicals were spilled in it.
+/obj/effect/decal/cleanable/puddle/liquid
+
+/obj/effect/decal/cleanable/puddle/liquid/Initialize(mapload)
 	. = ..()
 	create_reagents(PUDDLE_MAX_VOLUME, NO_REACT)
 	SSpuddles.puddles += src
@@ -60,35 +85,17 @@ SUBSYSTEM_DEF(puddles)
 	)
 	AddElement(/datum/element/connect_loc, connections)
 
-/obj/effect/decal/cleanable/puddle/Destroy()
+/obj/effect/decal/cleanable/puddle/liquid/Destroy()
 	SSpuddles.puddles -= src
 	SSpuddles.current_run -= src
-	var/turf/old_turf = loc
-	. = ..()
-	if(isturf(old_turf))
-		update_neighbours(old_turf)
+	return ..()
 
-/obj/effect/decal/cleanable/puddle/examine(mob/user)
+/obj/effect/decal/cleanable/puddle/liquid/examine(mob/user)
 	. = ..()
 	. += span_notice("There are about [CEILING(reagents.total_volume, 1)] units here. An open container can scoop some up, and a mop gets rid of it.")
 
-/// Redraws the puddles next to this tile, so that they join up or come apart.
-/obj/effect/decal/cleanable/puddle/proc/update_neighbours(turf/center)
-	for(var/direction in CARDINAL_DIRS)
-		var/obj/effect/decal/cleanable/puddle/neighbour = locate() in get_step(center, direction)
-		neighbour?.update_appearance(UPDATE_ICON)
-
-/obj/effect/decal/cleanable/puddle/update_icon_state()
-	. = ..()
-	var/joined = ""
-	// The names of the icon states list the directions in this order.
-	for(var/direction in list(SOUTH, NORTH, WEST, EAST))
-		if(locate(/obj/effect/decal/cleanable/puddle) in get_step(src, direction))
-			joined += "[direction]"
-	icon_state = joined || "puddle"
-
 /// Takes its colour and name from what is in it.
-/obj/effect/decal/cleanable/puddle/proc/update_contents()
+/obj/effect/decal/cleanable/puddle/liquid/proc/update_contents()
 	var/datum/reagent/main = reagents.get_master_reagent()
 	if(!main)
 		return
@@ -101,7 +108,7 @@ SUBSYSTEM_DEF(puddles)
 	color = new_color
 
 /// Loses a little to the air. Blood takes the longest.
-/obj/effect/decal/cleanable/puddle/proc/dry_up()
+/obj/effect/decal/cleanable/puddle/liquid/proc/dry_up()
 	if(!isopenturf(loc) || isspaceturf(loc))
 		qdel(src)
 		return
@@ -109,7 +116,7 @@ SUBSYSTEM_DEF(puddles)
 	if(reagents.total_volume < PUDDLE_MIN_VOLUME)
 		qdel(src)
 
-/obj/effect/decal/cleanable/puddle/attackby(obj/item/I, mob/user, params)
+/obj/effect/decal/cleanable/puddle/liquid/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/reagent_containers) && I.is_refillable())
 		var/obj/item/reagent_containers/container = I
 		if(container.reagents.holder_full())
@@ -124,7 +131,7 @@ SUBSYSTEM_DEF(puddles)
 		return TRUE
 	return ..()
 
-/obj/effect/decal/cleanable/puddle/proc/on_cross(datum/source, atom/movable/crosser, oldloc, oldlocs)
+/obj/effect/decal/cleanable/puddle/liquid/proc/on_cross(datum/source, atom/movable/crosser, oldloc, oldlocs)
 	SIGNAL_HANDLER
 	if(!isliving(crosser) || crosser.throwing || CHECK_MULTIPLE_BITFIELDS(crosser.pass_flags, HOVERING))
 		return
@@ -145,13 +152,13 @@ SUBSYSTEM_DEF(puddles)
 		walker.slip(src, 0.5 SECONDS, 0.3 SECONDS, TRUE)
 
 /// Acid burns whoever steps in it, less so through armour. Xenomorphs don't mind it.
-/obj/effect/decal/cleanable/puddle/proc/burn_feet(mob/living/walker, datum/reagent/toxin/acid/acid)
+/obj/effect/decal/cleanable/puddle/liquid/proc/burn_feet(mob/living/walker, datum/reagent/toxin/acid/acid)
 	if(isxeno(walker) || walker.stat == DEAD || acid.volume < PUDDLE_MIN_VOLUME)
 		return
 	to_chat(walker, span_danger("[src] burns your feet!"))
 	walker.apply_damage(4 * acid.toxpwr, BURN, pick(BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_PRECISE_R_FOOT), ACID, updating_health = TRUE)
 
-/obj/effect/decal/cleanable/puddle/fire_act(burn_level)
+/obj/effect/decal/cleanable/puddle/liquid/fire_act(burn_level)
 	. = ..()
 	var/alcohol = 0
 	for(var/datum/reagent/consumable/ethanol/drink in reagents.reagent_list)
@@ -220,7 +227,7 @@ SUBSYSTEM_DEF(puddles)
 			total += next.take_up_puddle(pool, pool_data)
 
 	for(var/turf/wet_turf AS in covered)
-		var/obj/effect/decal/cleanable/puddle/puddle = locate() in wet_turf
+		var/obj/effect/decal/cleanable/puddle/liquid/puddle = locate() in wet_turf
 		if(!puddle)
 			if(length(SSpuddles.puddles) >= PUDDLE_LIMIT)
 				continue
@@ -229,7 +236,7 @@ SUBSYSTEM_DEF(puddles)
 			puddle.reagents.add_reagent(reagent_type, pool[reagent_type] / length(covered), pool_data[reagent_type], no_react = TRUE)
 		puddle.update_contents()
 	for(var/turf/wet_turf AS in covered)
-		var/obj/effect/decal/cleanable/puddle/puddle = locate() in wet_turf
+		var/obj/effect/decal/cleanable/puddle/liquid/puddle = locate() in wet_turf
 		if(!puddle)
 			continue
 		puddle.update_appearance(UPDATE_ICON)
@@ -237,7 +244,7 @@ SUBSYSTEM_DEF(puddles)
 
 /// Adds what lies on this tile to the pool and empties the puddle. Returns how much that was.
 /turf/proc/take_up_puddle(list/pool, list/pool_data)
-	var/obj/effect/decal/cleanable/puddle/puddle = locate() in src
+	var/obj/effect/decal/cleanable/puddle/liquid/puddle = locate() in src
 	if(!puddle)
 		return 0
 	. = puddle.reagents.total_volume

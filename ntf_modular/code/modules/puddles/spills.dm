@@ -46,7 +46,7 @@
 
 // ---- Breaking ----
 
-/// Breaking a container soaks who it hits and leaves the rest on the floor, whether it had a lid on or not.
+/// Empties the container over who it hits and leaves the rest on the floor, whether it had a lid on or not.
 /obj/item/reagent_containers/proc/spill_on_break(atom/target, mob/user)
 	if(QDELETED(src) || !target || !reagents?.total_volume)
 		return
@@ -93,6 +93,17 @@
 	playsound(landed_on, SFX_SHATTER, 25, TRUE, MEDIUM_SOUND_RANGE)
 	new /obj/item/shard(landed_on)
 	qdel(src)
+
+/// Open beakers and buckets lose what is in them when they are thrown. Closed ones keep it.
+/obj/item/reagent_containers/glass/throw_impact(atom/hit_atom, speed, bounce)
+	. = ..()
+	if(QDELETED(src) || !isturf(loc) || !is_open_container()) // Not in someone's hands because they caught it.
+		return
+	if(!reagents?.total_volume)
+		return
+	visible_message(span_warning("[src] spills all over!"))
+	playsound(src, 'sound/effects/slosh.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
+	spill_on_break(hit_atom)
 
 /obj/item/reagent_containers/cup/soda_cans/burst_soda(atom/target, hide_message = FALSE)
 	if(target)
