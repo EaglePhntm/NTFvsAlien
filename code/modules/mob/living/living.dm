@@ -222,6 +222,11 @@
 		return
 	if(new_z)
 		SSmobs.clients_by_zlevel[new_z] += src
+		// NTF ADDITION START - Animals go to sleep on levels without players, and nothing ever woke them again
+		var/list/sleepers = SSidlenpcpool.idle_mobs_by_zlevel[new_z]
+		for(var/mob/living/simple_animal/sleeper AS in sleepers.Copy())
+			sleeper.toggle_ai(AI_ON)
+		// NTF ADDITION END
 	registered_z = new_z
 
 /mob/living/proc/do_camera_update(obj/item/radio/headset/mainship/headset)

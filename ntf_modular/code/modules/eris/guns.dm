@@ -305,7 +305,7 @@
 		balloon_alert(user, "parts missing!")
 		return
 	balloon_alert(user, "assembling...")
-	if(!do_after(user, 4 SECONDS, NONE, src, BUSY_ICON_BUILD) || !is_complete())
+	if(!do_after(user, 4 SECONDS, NONE, src, BUSY_ICON_BUILD) || !is_complete() || !user.is_holding(src))
 		return
 	var/obj/item/weapon/gun/built = new result(user.drop_location())
 	user.temporarilyRemoveItemFromInventory(src)

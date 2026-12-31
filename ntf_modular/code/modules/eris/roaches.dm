@@ -46,7 +46,9 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 	/// Seconds a meal takes
 	var/eating_time = 15 SECONDS
 	/// The body it's on its way to
-	var/mob/living/eat_target
+	var/datum/weakref/eat_target
+	/// Runs until it gives up on getting there
+	COOLDOWN_DECLARE(meal_patience)
 	var/eating = FALSE
 	/// Blattedin ready to be let out as a cloud, how much it gains every tick and how far it spreads
 	var/gas_sac = 0
@@ -57,9 +59,12 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 	. = ..()
 	pixel_x = initial(pixel_x) + rand(-6, 6)
 	pixel_y = initial(pixel_y) + rand(-6, 6)
+	if(!mapload)
+		find_overseer()
 
 /mob/living/simple_animal/hostile/eris/roach/Destroy()
 	eat_target = null
+	overseer?.remove_member(src)
 	return ..()
 
 /mob/living/simple_animal/hostile/eris/roach/on_bite(mob/living/victim)
@@ -71,10 +76,16 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 // When roaches die near a leader, the leader may call for reinforcements
 /mob/living/simple_animal/hostile/eris/roach/on_death()
 	eat_target = null
+	overseer?.remove_member(src)
 	for(var/mob/living/simple_animal/hostile/eris/roach/fuhrer/leader in range(8, src))
 		if(leader != src && leader.stat != DEAD)
 			leader.distress_call()
 	return ..()
+
+// Hurting one wakes the whole swarm
+/mob/living/simple_animal/hostile/eris/roach/on_hurt(amount)
+	. = ..()
+	overseer?.awaken()
 
 /// Healing vapors mend roaches, and sometimes bring them back
 /mob/living/simple_animal/hostile/eris/roach/proc/breathe_blattedin()
@@ -90,7 +101,11 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 
 /mob/living/simple_animal/hostile/eris/roach/Life(seconds_per_tick, times_fired)
 	. = ..()
-	if(!gas_gain || stat == DEAD)
+	if(stat == DEAD)
+		return
+	if(!target && prob(25))
+		find_overseer()
+	if(!gas_gain)
 		return
 	gas_sac = min(gas_sac + gas_gain, 40)
 	if(target && prob(7))
@@ -124,22 +139,25 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 		return
 	if(target || !isturf(loc))
 		return ..()
-	if(eat_target && (QDELETED(eat_target) || get_dist(src, eat_target) > 8))
+	var/mob/living/body = eat_target?.resolve()
+	if(eat_target && (!body || get_dist(src, body) > 8 || (COOLDOWN_FINISHED(src, meal_patience) && !Adjacent(body))))
 		eat_target = null
 		stop_automated_movement = FALSE
 	if(!eat_target)
 		if(prob(20))
-			eat_target = find_carrion(5)
+			body = find_carrion(5)
+			eat_target = body && WEAKREF(body)
+			COOLDOWN_START(src, meal_patience, 10 SECONDS)
 		return ..()
-	if(!Adjacent(eat_target))
+	if(!Adjacent(body))
 		stop_automated_movement = TRUE
-		Goto(eat_target, move_to_delay, 1)
+		Goto(body, move_to_delay, 1)
 		return
-	INVOKE_ASYNC(src, PROC_REF(eat_body), eat_target)
+	INVOKE_ASYNC(src, PROC_REF(eat_body), body)
 
 /mob/living/simple_animal/hostile/eris/roach/proc/eat_body(mob/living/body)
 	eating = TRUE
-	walk(src, 0)
+	stop_walking()
 	visible_message(span_notice("[src] starts to eat [body]."))
 	sleep(eating_time)
 	eating = FALSE
@@ -572,6 +590,7 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 
 /mob/living/simple_animal/hostile/eris/roach/fuhrer/on_hurt(amount)
 	. = ..()
+	check_casualty()
 	distress_call()
 
 /// Every hurt taken and every roach lost nearby makes a call more likely
@@ -651,6 +670,7 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 
 /mob/living/simple_animal/hostile/eris/roach/kaiser/on_hurt(amount)
 	. = ..()
+	check_casualty()
 	if(!length(call_markers) || health > call_markers[1])
 		return
 	call_markers.Cut(1, 2)
