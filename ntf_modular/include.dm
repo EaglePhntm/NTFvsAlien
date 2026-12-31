@@ -30,6 +30,8 @@
 #include "code\datums\gamemodes\extendedsurv.dm"
 #include "code\datums\gamemodes\mode_checks.dm"
 #include "code\datums\gamemodes\nuclear_war_plus.dm"
+#include "code\datums\gamemodes\solmode\control_point_tests.dm"
+#include "code\datums\gamemodes\solmode\control_points.dm"
 #include "code\datums\gamemodes\solmode\faction_tasks.dm"
 #include "code\datums\gamemodes\solmode\insurgency.dm"
 #include "code\datums\gamemodes\solmode\insurgency_slots.dm"
