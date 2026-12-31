@@ -17,9 +17,43 @@
 		return
 	return ..()
 
-/obj/item/clothing/mask/facehugger/on_cross(datum/source, atom/movable/target, oldloc, oldlocs)
-	if(is_carried_by_sister(target))
+/obj/item/clothing/mask/facehugger/HasProximity(atom/movable/AM)
+	if(is_carried_by_sister(AM))
+		return FALSE
+	return ..()
+
+/obj/alien/egg/should_proc_burst(mob/living/carbon/carbon_mover)
+	return !is_carried_by_sister(carbon_mover) && ..()
+
+// Sticky weeds slow down whoever walks through them.
+/obj/alien/weeds/slow_down_crosser(atom/movable/crosser, slow_amount = cross_slowdown)
+	if(is_carried_by_sister(crosser))
 		return
+	return ..()
+
+// Hive buildings tell the whole hive when a hostile comes near.
+/obj/structure/xeno/HasProximity(atom/movable/hostile)
+	if(is_carried_by_sister(hostile))
+		return
+	return ..()
+
+/obj/structure/xeno/hivemindcore/hivemind_proxy_alert(datum/source, atom/movable/hostile)
+	if(is_carried_by_sister(hostile))
+		return
+	return ..()
+
+/obj/structure/xeno/xeno_turret/scan()
+	. = ..()
+	for(var/mob/living/carbon/human/target in potential_hostiles)
+		if(is_carried_by_sister(target))
+			potential_hostiles -= target
+
+// Puddles of acid
+/mob/living/carbon/human/acid_spray_entered(datum/source, obj/effect/xenomorph/spray/acid_spray, acid_damage, slow_amt)
+	if(HAS_TRAIT(src, TRAIT_HAULED) && devouring_mob)
+		// Nobody knows whose it is once its maker is gone, so then it counts as ours.
+		if(!acid_spray.xeno_owner || acid_spray.xeno_owner.issamexenohive(devouring_mob))
+			return
 	return ..()
 
 #if defined(UNIT_TESTS)
@@ -45,7 +79,10 @@
 	ours.trap_type = TRAP_ACID_WEAK
 	ours.trigger_trap(null, victim)
 	TEST_ASSERT(ours.trap_type == TRAP_ACID_WEAK, "They set off the trap")
+	var/obj/alien/egg/our_egg = allocate(/obj/alien/egg/hugger, run_loc_floor_bottom_left, hauler.get_xeno_hivenumber())
+	TEST_ASSERT(!our_egg.should_proc_burst(victim), "They'd make an egg burst")
 	victim.handle_unhaul()
 	TEST_ASSERT(!ours.is_carried_by_sister(victim), "They're still safe after being put down")
+	TEST_ASSERT(our_egg.should_proc_burst(victim), "Eggs ignore them after they've been put down")
 
 #endif

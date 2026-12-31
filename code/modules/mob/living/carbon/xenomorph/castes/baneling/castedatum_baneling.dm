@@ -45,6 +45,7 @@
 		/datum/action/ability/xeno_action/psychic_influence,
 		/datum/action/ability/xeno_action/watch_xeno/baneling,
 		/datum/action/ability/activable/xeno/psydrain,
+		/datum/action/ability/activable/xeno/devour, // NTF EDIT
 		/datum/action/ability/xeno_action/spawn_pod,
 		/datum/action/ability/xeno_action/select_reagent/baneling,
 		/datum/action/ability/xeno_action/baneling_explode,
@@ -67,6 +68,7 @@
 		/datum/action/ability/xeno_action/psychic_influence,
 		/datum/action/ability/xeno_action/watch_xeno/baneling,
 		/datum/action/ability/activable/xeno/psydrain,
+		/datum/action/ability/activable/xeno/devour, // NTF EDIT
 		/datum/action/ability/xeno_action/spawn_pod,
 		/datum/action/ability/xeno_action/select_reagent/baneling,
 		/datum/action/ability/xeno_action/baneling_explode,

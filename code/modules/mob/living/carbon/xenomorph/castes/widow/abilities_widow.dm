@@ -105,7 +105,7 @@
 			continue
 		if(victim.stat == DEAD) /// Add || CONSCIOUS after testing
 			continue
-		if(HAS_TRAIT(victim, TRAIT_LEASHED))
+		if(HAS_TRAIT(victim, TRAIT_LEASHED) || is_carried_by_sister(victim)) // NTF EDIT
 			continue
 		if(check_path(src, victim, pass_flags_checked = PASS_PROJECTILE) != get_turf(victim))
 			continue

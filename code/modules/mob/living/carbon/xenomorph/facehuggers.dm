@@ -334,7 +334,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 		if((M.key && (M.afk_status == MOB_RECENTLY_DISCONNECTED || M.afk_status == MOB_DISCONNECTED)) || HAS_TRAIT(M, TRAIT_STASIS))
 			continue
 
-		if(!M.can_be_facehugged(src))
+		if(!M.can_be_facehugged(src) || is_carried_by_sister(M)) // NTF EDIT
 			continue
 
 		chosen_target = M
