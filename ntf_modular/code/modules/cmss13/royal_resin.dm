@@ -120,9 +120,9 @@
 
 	SStgui.close_user_uis(buyer, purchases)
 	var/chosen = show_radial_menu(buyer, buyer, choices, radius = 48, custom_check = CALLBACK(src, PROC_REF(is_choosing_boon), buyer), tooltips = TRUE)
-	var/datum/hive_boon/chosen_type = types_by_name[chosen]
-	if(!chosen_type)
+	if(!chosen)
 		return FALSE
+	var/datum/hive_boon/chosen_type = types_by_name[chosen]
 	if(tgui_alert(buyer, "[initial(chosen_type.desc)] It costs [initial(chosen_type.cost)] of our [royal_resin] royal resin.", initial(chosen_type.name), list("Yes", "No"), 20 SECONDS) != "Yes")
 		return FALSE
 
@@ -363,7 +363,7 @@
 		boon.damaged_walls |= src
 
 /obj/structure/xeno/cm/proc/is_fortified()
-	return !!GLOB.hive_datums[hivenumber].get_boon(/datum/hive_boon/fortification)
+	return !!GLOB.hive_datums[hivenumber]?.get_boon(/datum/hive_boon/fortification)
 
 /obj/structure/xeno/cm/cluster
 	COOLDOWN_DECLARE(fortified_repair)

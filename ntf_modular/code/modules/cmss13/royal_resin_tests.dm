@@ -8,6 +8,7 @@
 	var/mob/living/carbon/xenomorph/sister = allocate(/mob/living/carbon/xenomorph/runner, null, TRUE, XENO_HIVE_ALPHA)
 	var/mob/living/carbon/xenomorph/stranger = allocate(/mob/living/carbon/xenomorph/runner, null, TRUE, XENO_HIVE_BETA)
 	var/list/before = get_stats(sister)
+	var/evolution_before = get_evolution_gain(sister)
 
 	var/list/datum/hive_boon/boons = list()
 	for(var/boon_type in list(/datum/hive_boon/fire, /datum/hive_boon/aggression/major, /datum/hive_boon/evolution))
@@ -19,6 +20,8 @@
 		TEST_ASSERT_EQUAL(get_slash_bonus(blessed_xeno), 10, "A blessed xeno got the wrong slash bonus")
 	TEST_ASSERT(stranger.modify_by_armor(100, FIRE) > 0, "Another hive got the fire boon")
 	TEST_ASSERT_EQUAL(get_slash_bonus(stranger), 0, "Another hive got the slash boon")
+
+	TEST_ASSERT_EQUAL(get_evolution_gain(sister), evolution_before * 2, "Evolution isn't twice as fast")
 
 	// Being blessed again doesn't stack
 	for(var/datum/hive_boon/boon AS in boons)
@@ -33,6 +36,7 @@
 		boon.expire()
 	TEST_ASSERT_EQUAL(length(hive.active_boons), 0, "An expired boon is still active")
 	TEST_ASSERT_EQUAL(get_slash_bonus(sister), 0, "The slash bonus outlived its boon")
+	TEST_ASSERT_EQUAL(get_evolution_gain(sister), evolution_before, "Evolution didn't go back to normal")
 	var/list/after = get_stats(sister)
 	for(var/stat in before)
 		TEST_ASSERT_EQUAL(after[stat], before[stat], "Boons changed [stat] for good")
@@ -45,6 +49,11 @@
 		"fire damage" = xeno.modify_by_armor(100, FIRE),
 		"flammability" = !HAS_TRAIT(xeno, TRAIT_NON_FLAMMABLE),
 	)
+
+/datum/unit_test/hive_boons/proc/get_evolution_gain(mob/living/carbon/xenomorph/xeno)
+	xeno.evolution_stored = 0
+	xeno.update_evolving(2)
+	return xeno.evolution_stored
 
 /// How much damage signal handlers add to a slash
 /datum/unit_test/hive_boons/proc/get_slash_bonus(mob/living/carbon/xenomorph/xeno)
