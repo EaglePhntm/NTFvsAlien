@@ -4700,11 +4700,8 @@
 			/obj/item/storage/box/crate/cult_kit/flayer = 4,
 		),
 		"Stealth" = list(
-			/obj/item/storage/backpack/marine/satchel/scout_cloak/cult = 1,
 			/obj/item/attachable/suppressor = -1,
-			/obj/item/armor_module/module/mirage = 3,
-			/obj/item/explosive/grenade/smokebomb/cloak = 20,
-			/obj/item/explosive/grenade/sticky/cloaker = 15,
+			/obj/item/explosive/grenade/smokebomb = 30,
 			/obj/item/explosive/grenade/mirage = 15,
 		),
 		"Melee" = list(
@@ -4773,9 +4770,7 @@
 			/obj/item/explosive/grenade/sticky = 20,
 			/obj/item/explosive/grenade/sticky/trailblazer = 35,
 			/obj/item/explosive/grenade/incendiary = 10,
-			/obj/item/explosive/grenade/smokebomb = 10,
 			/obj/item/explosive/grenade/smokebomb/antigas = 3,
-			/obj/item/explosive/grenade/smokebomb/drain = 5,
 			/obj/item/explosive/grenade/training = -1,
 			/obj/item/explosive/grenade/impact = 20,
 			/obj/item/explosive/grenade/phosphorus = 3,

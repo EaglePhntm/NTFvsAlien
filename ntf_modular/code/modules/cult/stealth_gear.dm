@@ -1,9 +1,5 @@
 // The cult worships the xenomorphs and hunts the way they do: unseen, up close and in the dark. Its weapon stash hands these out.
 
-/obj/item/storage/backpack/marine/satchel/scout_cloak/cult
-	name = "shroud of the unseen"
-	desc = "A stolen presence reduction device, smeared with dried resin and scratched with prayers to the queen mother. The hunters of the hive need no machine to go unseen, but flesh as weak as yours does. It hides whoever wears it on their back until its power runs out. Moving slowly makes it last, and violence gives you away. Serves as a satchel."
-
 /obj/item/weapon/gun/smg/skorpion/silenced
 	starting_attachment_types = list(/obj/item/attachable/foldable/skorpion_stock, /obj/item/attachable/suppressor, /obj/item/attachable/magnetic_harness)
 
@@ -58,18 +54,17 @@
 	kit_contents = list(
 		/obj/item/weapon/gun/smg/skorpion/silenced = 1,
 		/obj/item/ammo_magazine/smg/skorpion = 6,
-		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+		/obj/item/explosive/grenade/smokebomb = 2,
 	)
 
 /obj/item/storage/box/crate/cult_kit/flayer
 	name = "flayer's kit"
-	desc = "\"You were born without claws. Take these, and open the way for her children.\" Holds a sawn-off shotgun, a machete, and an armor module that leaves a false image of you behind."
+	desc = "\"You were born without claws. Take these, and open the way for her children.\" Holds a sawn-off shotgun, a machete, and smoke to hide your approach."
 	kit_contents = list(
-		/obj/item/armor_module/module/mirage = 1,
 		/obj/item/weapon/gun/shotgun/double/sawn = 1,
 		/obj/item/ammo_magazine/handful/buckshot = 5,
 		/obj/item/storage/holster/blade/machete/full = 1,
-		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+		/obj/item/explosive/grenade/smokebomb = 2,
 	)
 
 #if defined(UNIT_TESTS)

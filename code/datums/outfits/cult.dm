@@ -60,7 +60,7 @@
 		/obj/item/tool/crowbar/red = 1,
 		/obj/item/storage/box/MRE = 1,
 		/obj/item/ammo_magazine/pistol/vsd_pistol = 3,
-		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+		/obj/item/explosive/grenade/smokebomb = 2,
 	)
 
 
@@ -166,7 +166,7 @@
 	)
 
 	webbing_contents = list(
-		/obj/item/explosive/grenade/smokebomb/cloak = 3,
+		/obj/item/explosive/grenade/smokebomb = 3,
 	)
 
 
@@ -180,7 +180,7 @@
 	)
 
 	webbing_contents = list(
-		/obj/item/explosive/grenade/smokebomb/cloak = 3,
+		/obj/item/explosive/grenade/smokebomb = 3,
 	)
 
 
@@ -229,7 +229,7 @@
 
 	webbing_contents = list(
 		/obj/item/explosive/grenade/stick = 2,
-		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+		/obj/item/explosive/grenade/smokebomb = 2,
 	)
 
 
@@ -242,7 +242,7 @@
 
 	webbing_contents = list(
 		/obj/item/explosive/grenade/stick = 2,
-		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+		/obj/item/explosive/grenade/smokebomb = 2,
 	)
 
 
@@ -257,7 +257,7 @@
 
 	webbing_contents = list(
 		/obj/item/explosive/grenade/stick = 2,
-		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+		/obj/item/explosive/grenade/smokebomb = 2,
 	)
 
 /datum/outfit/job/civilian/synthetic/cult
@@ -281,7 +281,7 @@
 	w_uniform = /obj/item/clothing/under/rank/medical/blue
 	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	shoes = /obj/item/clothing/shoes/marine/clf/full
-	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/cult // The only one of the cult who starts with it.
+	back = /obj/item/storage/backpack/lightpack
 	gloves = /obj/item/clothing/gloves/latex
 	glasses = /obj/item/clothing/glasses/hud/health
 	r_pocket = /obj/item/storage/pouch/surgery
