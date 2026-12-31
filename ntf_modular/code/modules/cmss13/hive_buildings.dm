@@ -343,7 +343,7 @@
 
 /obj/structure/xeno/cm/egg_morpher/proc/on_host_entered(datum/source, atom/movable/entered)
 	SIGNAL_HANDLER
-	if(!stored_huggers || !COOLDOWN_FINISHED(src, hugger_launch) || !iscarbon(entered) || issamexenohive(entered))
+	if(!stored_huggers || !COOLDOWN_FINISHED(src, hugger_launch) || !iscarbon(entered) || issamexenohive(entered) || is_carried_by_sister(entered))
 		return
 	COOLDOWN_START(src, hugger_launch, 2 SECONDS)
 	INVOKE_ASYNC(src, PROC_REF(launch_hugger), entered)

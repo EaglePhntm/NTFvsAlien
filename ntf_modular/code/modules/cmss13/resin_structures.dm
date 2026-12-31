@@ -39,7 +39,7 @@
 
 /obj/alien/resin/spike/proc/on_entered(datum/source, atom/movable/crosser)
 	SIGNAL_HANDLER
-	if(!iscarbon(crosser) || issamexenohive(crosser) || crosser.throwing || (crosser.pass_flags & HOVERING))
+	if(!iscarbon(crosser) || issamexenohive(crosser) || is_carried_by_sister(crosser) || crosser.throwing || (crosser.pass_flags & HOVERING))
 		return
 	var/mob/living/carbon/victim = crosser
 	if(victim.stat == DEAD || victim.buckled)

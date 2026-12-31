@@ -20,7 +20,7 @@
 	SIGNAL_HANDLER
 	if(!trap_type)
 		return
-	if(issamexenohive(AM))
+	if(issamexenohive(AM) || is_carried_by_sister(AM))
 		return
 	playsound(src, SFX_ALIEN_RESIN_BREAK, 25, FALSE, MEDIUM_SOUND_RANGE)
 	if(iscarbon(AM))

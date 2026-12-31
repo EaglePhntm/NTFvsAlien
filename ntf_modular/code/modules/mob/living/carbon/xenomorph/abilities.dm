@@ -624,8 +624,8 @@
 		xeno_owner.eaten_mob = target
 		if(xeno_owner.eaten_mob?.mob_size && !ismonkey(xeno_owner.eaten_mob) && !isxenolarva(xeno_owner.eaten_mob))
 			xeno_owner.add_movespeed_modifier("hauler", TRUE, 0, NONE, TRUE, xeno_owner.eaten_mob.mob_size/1.5)
+		xeno_owner.eaten_mob.handle_haul(xeno_owner) // First, so that they don't set off a trap we're standing on.
 		xeno_owner.eaten_mob.forceMove(xeno_owner.loc, get_dir(target.loc, xeno_owner.loc))
-		xeno_owner.eaten_mob.handle_haul(xeno_owner)
 
 // Releasing a hauled mob
 /datum/action/ability/activable/xeno/devour/proc/release_haul(stuns = FALSE)
