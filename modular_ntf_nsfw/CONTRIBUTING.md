@@ -87,7 +87,7 @@ Do not put an NSFW-only type in a base loot list. A map spawner is only needed w
 
 Facehuggers
 
-Do not add adult behavior to the ordinary base /obj/item/clothing/mask/facehugger hierarchy. That makes plain object-tree entries behave differently from their names and makes map mistakes easy. Adult behavior belongs on the explicit /obj/item/clothing/mask/facehugger/latching hierarchy; base facehugger and combat hugger types stay safe. Give new NSFW-only huggers their own spawner pairs.
+There are two kinds, and the module changes both. Normal huggers are the parent type, /obj/item/clothing/mask/facehugger: they can attach to three slots, leave an embryo, and die. Latching huggers, /obj/item/clothing/mask/facehugger/latching, are children of it that stay attached. Behavior that every hugger shares goes on the parent, in the module, and only what makes latching ones different goes on /latching. The parent in code/ stays safe for the default build. Give new NSFW-only huggers their own spawner pairs.
 
 Testing
 

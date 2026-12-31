@@ -93,7 +93,7 @@
 // ***************************************
 /mob/living/carbon/xenomorph/larva/Life()
 	..()
-	if(!mind && !stat && loc)
+	if(!mind && !stat && isturf(loc)) // Not while still inside a host, it has to burst first.
 		var/obj/alien/weeds/W = locate(/obj/alien/weeds) in view(7, src)
 		if(W)
 			walk_to(src, W, 1, 1)
