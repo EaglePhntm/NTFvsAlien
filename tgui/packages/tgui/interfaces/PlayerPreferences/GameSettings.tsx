@@ -316,6 +316,15 @@ export const GameSettings = (props) => {
                 rightLabel={'Disabled'}
               />
               <ToggleFieldPreference
+                label="Reference images on examine"
+                value="show_reference_images"
+                action="show_reference_images"
+                leftValue={1}
+                leftLabel={'Shown'}
+                rightValue={0}
+                rightLabel={'Hidden'}
+              />
+              <ToggleFieldPreference
                 label="Show typing indicator"
                 value="show_typing"
                 action="show_typing"

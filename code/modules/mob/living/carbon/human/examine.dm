@@ -573,7 +573,7 @@
 		msg += "You have not set your OOC Notes yet! <a href='?src=\ref[src];ooc_notes=1'>\[Edit\]</a>"
 	if(!skipface)
 		if(profile_pic)
-			msg += "\n[span_reference_image(profile_pic)]" // NTF EDIT - hidden until opened
+			msg += "\n[span_reference_image(profile_pic, user)]" // NTF EDIT - can be shown and hidden
 
 // removed hollow examine from humans
 	if(HAS_TRAIT(src, TRAIT_HOLLOW))

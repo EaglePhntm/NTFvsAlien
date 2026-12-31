@@ -255,6 +255,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/max_chat_length = CHAT_MESSAGE_MAX_LENGTH
 	///Whether emotes will be displayed on runechat. Requires chat_on_map to have effect.
 	var/see_rc_emotes = TRUE
+	///Whether characters' reference images start open when you examine them. NTF EDIT
+	var/show_reference_images = TRUE
 
 	///Should we automatically fit the viewport?
 	var/auto_fit_viewport = TRUE
