@@ -447,6 +447,7 @@
 #include "code\modules\cooking\recipes\soup_styles.dm"
 #include "code\modules\cooking\restaurant\customers.dm"
 #include "code\modules\cooking\restaurant\venue.dm"
+#include "code\modules\cult\hivemind.dm"
 #include "code\modules\cult\stealth_gear.dm"
 #include "code\modules\cybernetics\cybernetics.dm"
 #include "code\modules\cybernetics\cybernetics_loadout.dm"

@@ -30,6 +30,7 @@
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"As a Xeno cultist, you are an ex worker of the colonies or a defector from one of the main factions. Whatever your reasons, you are now a servant of Xenomorphs and the cult of evolution, xenomorphs, the overevolved beings that you must serve.
 You can understand but not speak xeno language but they can understand your language already, Obey your Xenomorph masters.
+You hear the hivemind, and can speak to the hive and the rest of the cult through it. Start your message with <b>:a</b> or <b>.a</b> to do so.
 Your primary goal is to serve the hive, and ultimate goal is to liberate the colonies from all forces so the Xenos may reclaim the lands and spread their kind across the sector until all are ascended into xenohood."}
 
 //Cultist
