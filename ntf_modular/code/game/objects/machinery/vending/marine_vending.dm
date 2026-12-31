@@ -2568,7 +2568,7 @@
 
 /obj/machinery/vending/weapon/cult
 	name = "Cult weapon stash"
-	desc = "A stash filled with weapons perfect for serving our xock lords! Blades, quiet guns and shrouds, for those who strike from the dark."
+	desc = "Blades, quiet guns and shrouds, laid out like offerings and slick with something that isn't oil. Everything the faithful need to bring the hive its hosts."
 	icon_state = "marinearmory"
 	icon_vend = "marinearmory-vend"
 	icon_deny = "marinearmory"

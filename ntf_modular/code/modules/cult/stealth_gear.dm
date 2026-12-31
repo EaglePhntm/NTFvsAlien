@@ -1,12 +1,12 @@
-// The cult fights from the dark: quiet guns, blades and camouflage. Its weapon stash hands these out.
+// The cult worships the xenomorphs and hunts the way they do: unseen, up close and in the dark. Its weapon stash hands these out.
 
 /obj/item/storage/backpack/marine/satchel/scout_cloak/cult
 	name = "shroud of the unseen"
-	desc = "A stolen presence reduction device, daubed with the cult's marks. It bends light around whoever wears it on their back, until its power runs out. Moving slowly makes it last, and violence gives you away. Serves as a satchel."
+	desc = "A stolen presence reduction device, smeared with dried resin and scratched with prayers to the queen mother. The hunters of the hive need no machine to go unseen, but flesh as weak as yours does. It hides whoever wears it on their back until its power runs out. Moving slowly makes it last, and violence gives you away. Serves as a satchel."
 
 /obj/item/storage/backpack/marine/satchel/scout_cloak/sniper/cult
 	name = "shroud of the watcher"
-	desc = "A stolen thermal cloak, daubed with the cult's marks. It hides you almost completely while you stay still, and not at all while you move. Serves as a satchel."
+	desc = "A stolen thermal cloak, stiff with dried resin. Shed skin from a real hunter has been stitched into the hood. It hides you almost completely while you stay still, and not at all while you move. Serves as a satchel."
 
 /obj/item/weapon/gun/smg/skorpion/silenced
 	starting_attachment_types = list(/obj/item/attachable/foldable/skorpion_stock, /obj/item/attachable/suppressor, /obj/item/attachable/magnetic_harness)
@@ -46,7 +46,7 @@
 
 /obj/item/storage/box/crate/cult_kit/shade
 	name = "shade's kit"
-	desc = "For whoever walks up to them unseen. Holds a shroud that works on the move, a silenced submachinegun, and smoke to leave in."
+	desc = "\"Walk as the hunter walks. Let them feel you before they see you.\" Holds a shroud that works on the move, a silenced submachinegun, and smoke to leave in."
 	kit_contents = list(
 		/obj/item/storage/backpack/marine/satchel/scout_cloak/cult = 1,
 		/obj/item/weapon/gun/smg/skorpion/silenced = 1,
@@ -56,7 +56,7 @@
 
 /obj/item/storage/box/crate/cult_kit/watcher
 	name = "watcher's kit"
-	desc = "For whoever waits. Holds a shroud that works while you lie still, a silenced bolt action rifle, and goggles for the dark."
+	desc = "\"The egg is patient. Be patient, and they will come to you.\" Holds a shroud that works while you stay still, a silenced bolt action rifle, and goggles for the dark."
 	kit_contents = list(
 		/obj/item/storage/backpack/marine/satchel/scout_cloak/sniper/cult = 1,
 		/obj/item/weapon/gun/rifle/chambered/silenced = 1,
@@ -68,7 +68,7 @@
 
 /obj/item/storage/box/crate/cult_kit/flayer
 	name = "flayer's kit"
-	desc = "For whoever gets close. Holds a sawn-off shotgun, a machete, and an armor module that leaves a false image of you behind."
+	desc = "\"You were born without claws. Take these, and open the way for her children.\" Holds a sawn-off shotgun, a machete, and an armor module that leaves a false image of you behind."
 	kit_contents = list(
 		/obj/item/armor_module/module/mirage = 1,
 		/obj/item/weapon/gun/shotgun/double/sawn = 1,
