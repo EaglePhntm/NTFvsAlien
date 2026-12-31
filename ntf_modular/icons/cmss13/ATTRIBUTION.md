@@ -17,6 +17,7 @@ Authors: the CM-SS13 development team. Its ATTRIBUTION.txt for icons/mob/xenos a
 | maintenance_tunnels.dmi | icons/obj/structures/ladders.dmi | three of its states |
 | ovipositor.dmi | icons/mob/xenos/castes/tier_4/ovipositor.dmi | none |
 | ovipositor_action.dmi | icons/mob/hud/actions_xeno.dmi | one of its states |
+| hive_boons.dmi | icons/ui_icons/hivebuff_radial.dmi | seven of its states; `cm_royal` is the active pylon from structures64x64.dmi, shrunk to 32x32 |
 | joined_door* | icons/mob/xenos/effects.dmi | arranged for our door states |
 | joined_weedwall, weeds_joined | icons/mob/xenos/weeds.dmi | put together into whole tiles; states sorted under our names |
 | joined_weedwall_sticky, joined_weedwall_resting, and the green and white states in weeds_joined | icons/mob/xenos/weeds.dmi | tinted green or pale, as CM has no sticky or resting weeds |
