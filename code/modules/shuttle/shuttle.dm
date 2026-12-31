@@ -427,8 +427,11 @@
 /obj/docking_port/mobile/Initialize(mapload)
 	. = ..()
 
+	// NTF EDIT START: This was the number of shuttles, so after one left, a new one could get the id of another and be sent off in its place.
+	var/static/unnamed_shuttles = 0
 	if(!id)
-		id = "[length(SSshuttle.mobile)]"
+		id = "[++unnamed_shuttles]"
+	// NTF EDIT END
 	if(name == "shuttle")
 		name = "shuttle[length(SSshuttle.mobile)]"
 
@@ -661,6 +664,9 @@
 		for(var/mob/living/L in T.GetAllContents())
 			// Ghostize them and put them in nullspace stasis (for stat & possession checks)
 			L.notransform = TRUE
+			if(send_to_first_body(L)) // NTF EDIT: Response teams go back to the bodies they had.
+				L.moveToNullspace()
+				continue
 			var/mob/dead/observer/O = L.ghostize(FALSE)
 			if(O)
 				GLOB.key_to_time_of_role_death[O.key] = world.time

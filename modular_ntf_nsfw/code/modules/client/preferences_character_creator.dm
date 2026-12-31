@@ -37,6 +37,15 @@
 /datum/preferences/proc/character_creator_genital_emissive_var(id)
 	return "[id]_emissive"
 
+/proc/genital_emissive_forced(id, color_index, datum/species/check_species)
+	if(!check_species)
+		return FALSE
+	if(id == "genitalia_boobs" && color_index == 2)
+		return !!check_species.force_nipple_emissive
+	if(id == "genitalia_vagina" && color_index == 1)
+		return !!check_species.force_vagina_emissive
+	return FALSE
+
 /datum/preferences/proc/character_creator_genital_color_action(id, color_index)
 	return character_creator_genital_color_var(id, color_index)
 
@@ -146,6 +155,7 @@
 	add_character_creator_flat_row(data, row_ids, "genitalia_testicles", "Testicles", character_creator_genital_options("genitalia_testicles"), null, genitalia_testicles, "None", "genitalia_testicles_size", genitalia_testicles_size || initial(genitalia_testicles_size), "number", 0, 8, "soft_anatomy")
 	add_character_creator_flat_row(data, row_ids, "genitalia_vagina", "Vagina", character_creator_genital_options("genitalia_vagina"), null, genitalia_vagina, "Default", null, null, null, null, null, "soft_anatomy")
 	add_character_creator_flat_row(data, row_ids, "genitalia_belly", "Belly", character_creator_genital_options("genitalia_belly"), null, genitalia_belly, "None", "genitalia_belly_size", genitalia_belly_size || initial(genitalia_belly_size), "number", 0, 10, "soft_anatomy")
+	var/datum/species/creator_species = GLOB.all_species[species]
 	for(var/id in row_ids)
 		var/color_count = character_creator_genital_color_count(id)
 		data["character_creator_[id]_color_count"] = color_count
@@ -154,7 +164,9 @@
 			data["character_creator_[id]_color_[color_index]"] = vars[color_var]
 			data["character_creator_[id]_color_action_[color_index]"] = character_creator_genital_color_action(id, color_index)
 			var/list/emissive_list = vars[character_creator_genital_emissive_var(id)]
-			data["character_creator_[id]_emissive_[color_index]"] = allow_emissives && islist(emissive_list) && emissive_list[color_index]
+			var/forced_emissive = genital_emissive_forced(id, color_index, creator_species)
+			data["character_creator_[id]_emissive_[color_index]"] = forced_emissive || (allow_emissives && islist(emissive_list) && emissive_list[color_index])
+			data["character_creator_[id]_emissive_forced_[color_index]"] = forced_emissive
 			data["character_creator_[id]_emissive_action_[color_index]"] = "toggle_character_creator_emissive"
 	data["character_creator_genital_row_ids"] = row_ids
 	data["character_creator_genital_row_count"] = length(row_ids)
@@ -283,6 +295,9 @@
 	if(action == "toggle_character_creator_emissive")
 		var/field = params["field"]
 		var/color_index = sanitize_integer(params["color_index"], 1, 3, 1)
+		if(field in genital_actions)
+			if(genital_emissive_forced(field, color_index, GLOB.all_species[species]))
+				return TRUE
 		var/emissive_var
 		if(field in genital_actions)
 			emissive_var = character_creator_genital_emissive_var(field)

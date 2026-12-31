@@ -27,8 +27,6 @@ GLOBAL_LIST_EMPTY(party_bodies)
 	var/choosing = FALSE
 	var/draw_time = 0
 	var/choice_timer
-	/// Whether ghosts take their mind along. If not, they can go back to it.
-	var/needs_mind = TRUE
 	/// Body -> its raffle.
 	var/list/bodies = list()
 
@@ -189,7 +187,7 @@ GLOBAL_LIST_EMPTY(party_bodies)
 
 /// Gives a body to a ghost who didn't come by a raffle. They can't take one while others are still choosing.
 /datum/ghost_party/proc/claim(mob/dead/observer/ghost, mob/living/body)
-	if(choosing || !(body in bodies))
+	if(choosing || !isobserver(ghost) || !(body in bodies))
 		return FALSE
 	var/refusal = get_refusal(ghost)
 	if(refusal)
@@ -207,6 +205,7 @@ GLOBAL_LIST_EMPTY(party_bodies)
 // ---- The raffle of one of them ----
 
 /datum/ghost_raffle/body/member
+	needs_mind = FALSE
 	var/datum/ghost_party/party
 
 /datum/ghost_raffle/body/member/New(mob/living/new_body, datum/ghost_party/new_party, role, role_text)
@@ -216,7 +215,6 @@ GLOBAL_LIST_EMPTY(party_bodies)
 	text = role_text
 	group_name = party.name
 	group_text = party.text
-	needs_mind = party.needs_mind
 
 /datum/ghost_raffle/body/member/Destroy()
 	party = null

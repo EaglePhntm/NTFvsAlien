@@ -251,7 +251,7 @@
 	message_admins("[ADMIN_TPMONTY(xeno_user)] set [faction] IFF recognition: [faction] -> [target_faction] = [new_relation] (one-way).")
 	to_chat(xeno_user, span_xenonotice("Our hive IFF now recognizes [target_faction] as [uppertext(new_relation)]. This does not change how [target_faction] sees us."))
 	if(new_relation != FACTION_RELATION_NEUTRAL) //don't spam neutraling
-		xeno_message("[faction] IFF now recognizes [target_faction] as [uppertext(new_relation)] (set by [xeno_user.name]). This is one-way.", force = TRUE)
+		xeno_message("[faction] IFF now recognizes [target_faction] as [uppertext(new_relation)] (set by [xeno_user.name]).", force = TRUE)
 	return TRUE
 
 /datum/hive_status/ui_static_data(mob/user)

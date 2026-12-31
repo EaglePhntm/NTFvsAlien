@@ -88,6 +88,7 @@
 	icon_state = "ghettowelder"
 
 /obj/item/tool/weldingtool/improvised/update_overlays()
+	SHOULD_CALL_PARENT(FALSE)
 	return list()
 
 /obj/item/weapon/makeshift

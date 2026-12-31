@@ -49,6 +49,12 @@
 	var/force_hair_emissive = FALSE
 	///If TRUE, this species always renders eyes as emissive.
 	var/force_eye_emissive = FALSE
+	///If TRUE, this species always renders nipple (breast secondary) overlays as emissive.
+	var/force_nipple_emissive = FALSE
+	///If TRUE, this species always renders vagina overlays as emissive.
+	var/force_vagina_emissive = FALSE
+	///If TRUE, this species can only have shades of purple skin (body_color).
+	var/purple_skin_only = FALSE
 	///Used in icon caching
 	var/race_key = 0
 	///Used in icon caching
@@ -184,6 +190,8 @@
 	/// NTF ADDITION START
 	var/has_underwear_slots = FALSE
 	var/species_description = null
+	///Short lore/mechanics summary displayed in the character editor's Species tab.
+	var/species_brief
 
 	var/hunger_mult = 1
 

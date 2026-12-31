@@ -14,8 +14,8 @@
 	coughs = list(MALE = SFX_MALE_COUGH, FEMALE = SFX_FEMALE_COUGH)
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
-	flesh_color = "#780064"
-	base_color =  "#780064"
+	flesh_color = "#8d0075"
+	base_color =  "#8d0075"
 	total_health = 115
 	brute_mod = 0.9
 	burn_mod = 1.1
@@ -24,6 +24,10 @@
 	force_emissives = TRUE
 	force_hair_emissive = TRUE
 	force_eye_emissive = TRUE
+	force_nipple_emissive = TRUE
+	force_vagina_emissive = TRUE
+	purple_skin_only = TRUE
+	species_brief = "Purple-skinned humanoid with glowing mono-colored neon hair, eyes, vaginas, nipples and essence/blood. Denser muscles give extra health and stronger punches, and 'Last Stand' triggers a rage that allows them to briefly keep fighting when critically hurt - but they are weak to temperature, get hungry faster, and their glowing features give them away in the dark if not concealed."
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	The Resurgentis are one of the oldest species of humanoids after humans, they are the primary population of phantom city, the now biggest free city of the new world.<br /><br /> \
 	They have been -allegedly-, ancestrally created by the death god although they are not undead or anything, legends say, they are made from altered semi-undead humans who were supposed to be the superior race...<br /><br /> \
@@ -63,7 +67,12 @@
 
 /datum/species/resurgentis/handle_appearance(mob/living/carbon/human/H)
 	. = ..()
-	if(H.body_color == "#FFFFFF" || H.body_color == null)
+	if(!is_purple_skin_color(H.body_color))
+		H.body_color = flesh_color
+
+/datum/species/resurgentis/on_species_gain(mob/living/carbon/human/H, datum/species/old_species)
+	. = ..()
+	if(H && !is_purple_skin_color(H.body_color))
 		H.body_color = flesh_color
 
 /datum/species/resurgentis/apply_damage(damage, damagetype, def_zone, blocked, sharp, edge, updating_health, penetration, mob/living/attacker, mob/living/carbon/human/victim)
@@ -145,6 +154,12 @@
 			continue
 		if(affected_mob.stat || affected_mob == carbon_owner) //We don't care about the dead/unconsious
 			continue
+
+		if(istype(affected_mob, /mob/living/simple_animal))
+			var/mob/living/simple_animal/simpl = affected_mob
+			simpl.adjust_jitter(rage_power)
+			simpl.adjust_slowdown(rage_power)
+			simpl.adjustHealth(rage_power/2) //would be funny to kill them by rage if they are low hp..
 
 		affected_mob.adjust_stagger(1 SECONDS)
 		shake_camera(affected_mob, 1 SECONDS, 1)

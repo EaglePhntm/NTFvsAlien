@@ -92,7 +92,7 @@
 			if(!ispath(structure_path, required_structure_path) || R.blacklist.Find(structure_path))
 				continue
 
-			needed_amount -= structures[required_structure_path]
+			needed_amount -= length(structures[structure_path]) // NTF EDIT, was taking away the list itself
 			requirements_list[required_structure_path] = structures[structure_path] // Store an instance of what we are using for check_requirements
 			if(needed_amount <= 0)
 				break

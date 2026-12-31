@@ -36,14 +36,8 @@
 
 /// Puts the ghost in the body.
 /datum/arrival_role/proc/join(mob/dead/observer/ghost, mob/living/member, datum/arrival_group/group)
-	var/left_a_body = leave_body_behind(ghost, member)
-	member.key = ghost.key
-	if(!member.mind) // Logging in makes one, but they may have lost their connection just now.
-		member.mind_initialize()
+	play_another_body(ghost, member)
 	set_up(member, group)
-	if(left_a_body)
-		var/datum/action/return_to_first_body/action = new
-		action.give_action(member)
 
 /// Everything that needs them to have a player.
 /datum/arrival_role/proc/set_up(mob/living/carbon/human/member, datum/arrival_group/group)

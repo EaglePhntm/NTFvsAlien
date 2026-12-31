@@ -81,7 +81,7 @@
 /datum/storage/scrap
 	max_w_class = WEIGHT_CLASS_GIGANTIC
 	storage_slots = null
-	max_storage_space = 200
+	max_storage_space = 50 //was 200 but it makes item backgrounds too tiny and items render too stacked together.
 	use_sound = null
 
 // You take things out of a pile, you don't store them in there
@@ -221,8 +221,9 @@
 	if(stepper.shoes || stepper.buckled || stepper.lying_angle || (stepper.species.species_flags & (ROBOTIC_LIMBS|NO_PAIN)))
 		return
 	to_chat(stepper, span_danger("You step on \the [src]!"))
-	stepper.apply_damage(5, BRUTE, pick(BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_PRECISE_R_FOOT), updating_health = TRUE)
-	stepper.Knockdown(3 SECONDS)
+	ASYNC
+		stepper.apply_damage(5, BRUTE, pick(BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_PRECISE_R_FOOT), updating_health = TRUE)
+		stepper.Knockdown(3 SECONDS)
 
 /// Makes found things look their age. Eris also wears down their stats, ours only look it
 /obj/item/proc/make_old()
@@ -351,6 +352,7 @@
 	)
 	rare_loot = list(
 		/obj/effect/spawner/random/makeshift_gun = 6,
+		/obj/effect/spawner/random/factory_gun = 3,
 		/obj/effect/spawner/random/weaponry/gun/sidearms = 3,
 		/obj/effect/spawner/random/weaponry/gun/shotgun = 1,
 		/obj/effect/spawner/random/weaponry/gun/rifles = 1,

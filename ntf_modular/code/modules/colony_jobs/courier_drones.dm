@@ -294,7 +294,7 @@
 /obj/item/colony_parcel
 	name = "parcel"
 	desc = "A brown paper parcel."
-	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	icon_state = "parcel"
 	w_class = WEIGHT_CLASS_BULKY
 	var/obj/structure/job_drone/courier/parcel/owner

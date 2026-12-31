@@ -2,6 +2,10 @@
  * Weedbound walls and doors: what construct nodes grow into. They collapse when the weeds under them go.
  * Ported from CM-SS13, code/modules/mob/living/carbon/xenomorph/strains/castes/hivelord/designer.dm (AGPL v3).
  */
+/// Whether xenos are building with quickbuild points right now
+/proc/is_quickbuild_active()
+	return CHECK_BITFIELD(SSticker.mode?.round_type_flags, MODE_ALLOW_XENO_QUICKBUILD) && SSresinshaping.active
+
 /turf/closed/wall/resin/weedbound
 	name = "weedbound resin wall"
 	desc = "An oddly solidified resin wall with a layered pattern that reminds you of flower buds."
@@ -23,6 +27,12 @@
 
 /turf/closed/wall/resin/weedbound/thicken()
 	return FALSE
+
+// Nobody spent a quickbuild point on this, so clearing it doesn't give one back
+/turf/closed/wall/resin/weedbound/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
+	if((xeno_attacker.status_flags & INCORPOREAL) || xeno_attacker.handcuffed || !issamexenohive(xeno_attacker) || !is_quickbuild_active())
+		return ..()
+	take_damage(max_integrity)
 
 /turf/closed/wall/resin/weedbound/examine(mob/user)
 	. = ..()
@@ -64,6 +74,12 @@
 /obj/structure/mineral_door/resin/weedbound/Initialize(mapload, _hivenumber)
 	. = ..()
 	RegisterSignal(loc, COMSIG_TURF_WEED_REMOVED, PROC_REF(on_weed_expire))
+
+/obj/structure/mineral_door/resin/weedbound/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
+	if(!isturf(xeno_attacker.loc) || xeno_attacker.handcuffed || xeno_attacker.a_intent != INTENT_HARM || !issamexenohive(xeno_attacker) || !is_quickbuild_active())
+		return ..()
+	qdel(src)
+	return TRUE
 
 /obj/structure/mineral_door/resin/weedbound/proc/on_weed_expire()
 	SIGNAL_HANDLER

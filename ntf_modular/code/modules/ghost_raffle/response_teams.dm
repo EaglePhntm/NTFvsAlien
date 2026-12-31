@@ -68,19 +68,12 @@
 	party.add_body(body, get_team_role_name(body), body == leader ? "Leads the team." : null)
 	return body
 
-/// Puts somebody in an open body. That deletes the last body they had.
-/datum/emergency_call/proc/enlist(datum/mind/recruit, mob/living/body)
-	var/mob/old_body = recruit.current
-	recruit.transfer_to(body, TRUE)
-	body.fully_replace_character_name(recruit.name, body.real_name)
-	if(old_body != body && !QDELETED(old_body))
-		qdel(old_body)
-	members += recruit
+/// Puts a ghost in an open body. They can go back to their own later.
+/datum/emergency_call/proc/enlist(mob/dead/observer/ghost, mob/living/body)
+	play_another_body(ghost, body)
+	members += body.mind
 	if(ishuman(body))
-		var/mob/living/carbon/human/person = body
-		var/obj/item/card/id/card = person.wear_id
-		if(istype(card) && recruit.initial_account)
-			card.associated_account_number = recruit.initial_account.account_number
+		get_or_create_account(body)
 	to_chat(body, "<p style='font-size:1.5em'>[span_notice("You are \a [get_team_role_name(body)] in the response team: [name].[body == leader ? " You lead it." : ""]")]</p>")
 	print_backstory(body)
 	if(was_purchased)
@@ -91,6 +84,8 @@
 		launched = TRUE
 		addtimer(CALLBACK(src, PROC_REF(launch_shuttle)), LAUNCH_DELAY)
 		to_chat(body, span_notice("You leave in [DisplayTimeText(LAUNCH_DELAY)]."))
+	if(GLOB.ghosts_left_behind[body.ckey])
+		to_chat(body, span_notice("You can go back to your old body with the button at the top of your screen, or by leaving on your shuttle once you're done. If someone revives it, you'll be asked."))
 
 /// Removes the bodies nobody plays. The shuttle calls this when it lands.
 /datum/emergency_call/proc/cleanup_unused_bodies()
@@ -128,7 +123,7 @@
 	team = new_team
 	announce = new_announce
 	name = team.name
-	text = "A response team of up to [team.mob_max][team.was_purchased ? ", hired by [team.purchasing_faction]" : ""]. Joining deletes your last body."
+	text = "A response team of up to [team.mob_max][team.was_purchased ? ", hired by [team.purchasing_faction]" : ""]. You can go back to the body you have now."
 	needed = team.get_needed_players()
 	return ..()
 
@@ -142,10 +137,6 @@
 	. = ..()
 	if(.)
 		return
-	if(!ghost.mind)
-		return "You don't have a mind."
-	if(isliving(ghost.mind.current) && ghost.mind.current.stat != DEAD)
-		return "You can't join a response team while your body is still alive."
 	if(isxeno(team.leader) && is_banned_from(ghost.ckey, ROLE_XENOMORPH))
 		return "You're banned from playing xenomorphs."
 
@@ -153,12 +144,10 @@
 	return team.do_activate(announce)
 
 /datum/ghost_party/response_team/give_body(mob/dead/observer/ghost, mob/living/body)
-	if(!ghost.mind)
-		return FALSE
 	remove_body(body)
 	log_game("[key_name(ghost)] joined the response team \"[name]\" as [get_team_role_name(body)].")
 	message_admins("[key_name_admin(ghost)] joined the response team \"[name]\" as [get_team_role_name(body)].")
-	team.enlist(ghost.mind, body)
+	team.enlist(ghost, body)
 	return TRUE
 
 /datum/ghost_party/response_team/after_draw()

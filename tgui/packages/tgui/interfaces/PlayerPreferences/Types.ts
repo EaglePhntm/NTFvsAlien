@@ -65,6 +65,8 @@ type CharacterCustomizationData = {
   allow_mismatched_parts: boolean;
   allow_emissives: boolean;
   species: string;
+  species_brief?: string;
+  species_purple_skin_only?: boolean;
   human_body_style: string;
   synthetic_type: string;
   synthetic_body_base: string;

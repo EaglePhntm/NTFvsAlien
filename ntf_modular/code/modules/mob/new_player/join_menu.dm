@@ -6,7 +6,7 @@ GLOBAL_LIST_INIT(join_menu_faction_texts, list(
 	FACTION_SOM = "The Sons of Mars, the military detachment of the New Mars Union, with weaponised mining weapons and martian old world tech.",
 	FACTION_ICC = "The colonists and the militia that holds the local colony, along with its marshals. They keep the peace and defend the people who live there. Always aligned to who the colony population is with.",
 	FACTION_CLF = "A scattered cell of armed ter-freedom fighters who want everyone else off this world. Equipped with whatever they can get their hands on, many in numbers. Spreads like cancer.",
-	FACTION_CULT = "Humans who believe or are brainwashed to believe the evolutionary superiority of the hive and would do anything to eartn the right to ascend to it.",
+	FACTION_CULT = "Humans who believe or are brainwashed to believe the evolutionary superiority of the hive and would do anything to earn the right to ascend to it.",
 	FACTION_VSD = "Kurogane Neuro-Kinetics, a megacorporation within Corporate-Council dabbling in railgun and neuralware technology, here to benefit from the chaos and play to their investors' agenda while maintaining their position.",
 	FACTION_NANOTRASEN = "ArcherCorp's asset protection team. Few in number, well paid and well armed with old world knowledge and tech. They are generally isolationist unless their investments are at risk.",
 	FACTION_XENO_NORMAL = "The local xenomorph hive. Grow, expand hive, take hosts, and serve your queen and queen mother before all.",

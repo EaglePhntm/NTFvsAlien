@@ -31,7 +31,7 @@
 /obj/structure/maintenance_fault/weak_ceiling
 	name = "weak ceiling"
 	desc = "The rock overhead is cracked. It needs propping up with wooden planks. Don't run under it."
-	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	icon_state = "weak_ceiling"
 	layer = LOW_OBJ_LAYER
 	fix_material = /obj/item/stack/sheet/wood
@@ -67,7 +67,7 @@
 /obj/structure/mine_prop
 	name = "pit prop"
 	desc = "Rough timber holding the ceiling up."
-	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	icon_state = "prop"
 	anchored = TRUE
 	density = FALSE

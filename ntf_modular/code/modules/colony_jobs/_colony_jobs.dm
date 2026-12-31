@@ -20,6 +20,8 @@
 #define FIRST_PATIENT_TIME (15 MINUTES)
 #define PATIENT_INTERVAL_MIN (20 MINUTES)
 #define PATIENT_INTERVAL_MAX (35 MINUTES)
+#define WORK_INTERVAL_MIN (5 MINUTES)
+#define WORK_INTERVAL_MAX (10 MINUTES)
 
 /mob/living/carbon/human
 	/// TRUE for people who are here to give out work. Examining them says that nobody is playing them.
@@ -51,6 +53,7 @@ SUBSYSTEM_DEF(colony_jobs)
 	/// Crashed pods that are still here, with their patients.
 	var/list/crash_landings = list()
 	var/next_patient = 0
+	var/next_work = 0
 	/// Work that turned up since the last radio report: description -> where.
 	var/list/new_work = list()
 
@@ -70,15 +73,18 @@ SUBSYSTEM_DEF(colony_jobs)
 
 /// Adds a little new work. Runs every minute.
 /datum/controller/subsystem/colony_jobs/proc/make_work()
+	if(world.time >= next_patient && !length(crash_landings))
+		next_patient = world.time + rand(PATIENT_INTERVAL_MIN, PATIENT_INTERVAL_MAX)
+		crash_land_patients()
+	if(world.time <= next_work)
+		next_work = world.time + rand(WORK_INTERVAL_MIN, WORK_INTERVAL_MAX)
+		return
 	grow_trees(1)
 	make_maintenance_work()
 	make_mine_work()
 	make_civilian_work()
 	make_ship_work()
 	report_new_work()
-	if(world.time >= next_patient && !length(crash_landings))
-		next_patient = world.time + rand(PATIENT_INTERVAL_MIN, PATIENT_INTERVAL_MAX)
-		crash_land_patients()
 
 /// Reads the map and sets up what's there from the start of the round.
 /datum/controller/subsystem/colony_jobs/proc/start_jobs()
@@ -130,9 +136,11 @@ SUBSYSTEM_DEF(colony_jobs)
 		CHECK_TICK
 	return null
 
-/// TRUE for an open turf away from bases, landing zones and anything solid. With crush_plants, trees and bushes don't count.
-/proc/is_free_job_turf(turf/candidate, crush_plants = FALSE)
-	if(!isopenturf(candidate) || candidate.density || isspaceturf(candidate) || istype(candidate, /turf/open/liquid))
+/// TRUE for an open turf away from bases, landing zones and anything solid. With crush_plants, trees and bushes don't count. With allow_water, neither does water.
+/proc/is_free_job_turf(turf/candidate, crush_plants = FALSE, allow_water = FALSE)
+	if(!isopenturf(candidate) || candidate.density || isspaceturf(candidate))
+		return FALSE
+	if(istype(candidate, /turf/open/liquid) && !(allow_water && istype(candidate, /turf/open/liquid/water)))
 		return FALSE
 	var/area/candidate_area = candidate.loc
 	if(istype(candidate_area, /area/shuttle) || (candidate_area.area_flags & (MARINE_BASE|NEAR_FOB|NO_CONSTRUCTION)))

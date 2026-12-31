@@ -1,7 +1,6 @@
 // What ghosts see of a group of arrivals. How they join is in ghost_raffle/ghost_party.dm.
 
 /datum/ghost_party/arrivals
-	needs_mind = FALSE
 	var/datum/arrival_group/group
 
 /datum/ghost_party/arrivals/New(datum/arrival_group/new_group)

@@ -1,12 +1,10 @@
 /**
  * Shared base for the wildlife ported from CEV-Eris and Sojourn (AGPL v3).
  * Original: code/modules/mob/living/carbon/superior_animal/
- * Stats, names, descriptions, sprites and sounds are theirs. The brain is our own hostile simple animal AI.
+ * Stats, names, descriptions, sprites and sounds are theirs. How they think and move is in wildlife_ai.dm.
  */
 
-/// Breeding stops while this many of these creatures are alive: 60 more than the round started with
-#define WILDLIFE_BREEDING_LIMIT (SSscavenging.creatures_placed + 60)
-
+/// Every one of these creatures that is alive
 GLOBAL_LIST_EMPTY(eris_wildlife)
 
 /mob/living/simple_animal/hostile/eris
@@ -36,8 +34,12 @@ GLOBAL_LIST_EMPTY(eris_wildlife)
 	if(!icon_living)
 		icon_living = icon_state
 	GLOB.eris_wildlife += src
+	//gotta scale them up to match our crazier damages and rof... May make bosses horrifyingly durable.
+	maxHealth *= 3
+	health *= 3
 
 /mob/living/simple_animal/hostile/eris/Destroy()
+	stop_walking()
 	toggle_ai(AI_OFF) // Leaves the list of its level while it still has one
 	GLOB.eris_wildlife -= src
 	return ..()
@@ -58,16 +60,6 @@ GLOBAL_LIST_EMPTY(eris_wildlife)
 	if(health < old_health && stat != DEAD)
 		on_hurt(old_health - health)
 
-/// Called after losing health to anything, while still alive. Wakes it up and has it look for whoever did that.
-/mob/living/simple_animal/hostile/eris/proc/on_hurt(amount)
-	if(ckey || AIStatus == AI_OFF)
-		return
-	if(AIStatus != AI_ON)
-		toggle_ai(AI_ON)
-		FindTarget()
-	else if(target && prob(40)) // Sometimes it goes for someone closer
-		FindTarget()
-
 // Animals count any floor as something they can't push off from, and would stand still on it
 /mob/living/simple_animal/hostile/eris/Process_Spacemove(check_drift = 0)
 	if(isturf(loc) && !isspaceturf(loc))
@@ -80,22 +72,29 @@ GLOBAL_LIST_EMPTY(eris_wildlife)
 /mob/living/simple_animal/hostile/eris/AttackingTarget()
 	melee_damage = rand(melee_damage_lower, melee_damage_upper)
 	var/atom/victim = target
+	if(ishuman(victim)) // The rest show it by themselves
+		do_attack_animation(victim)
 	. = ..()
 	if(isliving(victim) && !QDELETED(victim) && !QDELETED(src) && stat != DEAD)
 		on_bite(victim)
 
 /// Called after we bit someone
 /mob/living/simple_animal/hostile/eris/proc/on_bite(mob/living/victim)
-	if(poison_type && poison_per_bite && victim.reagents?.get_reagent_amount(poison_type) < 20)
+	if(poison_type && poison_per_bite && !isxeno(victim) && victim.reagents?.get_reagent_amount(poison_type) < 20)
 		victim.reagents?.add_reagent(poison_type, poison_per_bite)
 
 /mob/living/simple_animal/hostile/eris/Shoot(atom/targeted_atom)
 	if(QDELETED(targeted_atom) || targeted_atom == targets_from.loc || targeted_atom == targets_from)
 		return
-	if(projectilesound)
-		playsound(src, projectilesound, 50, TRUE)
+	var/datum/ammo/ammo = GLOB.ammo_list[ammotype]
+	var/shot_sound = projectilesound
+	if(!shot_sound && istype(ammo, /datum/ammo/sojourn))
+		var/datum/ammo/sojourn/creature_ammo = ammo
+		shot_sound = creature_ammo.shot_sound
+	if(shot_sound)
+		playsound(src, shot_sound, 50, TRUE)
 	var/atom/movable/projectile/shot = new(get_turf(targets_from))
-	shot.generate_bullet(GLOB.ammo_list[ammotype])
+	shot.generate_bullet(ammo)
 	shot.fire_at(targeted_atom, src, src)
 
 /mob/living/simple_animal/hostile/eris/attackby(obj/item/attacking_item, mob/living/user, params)

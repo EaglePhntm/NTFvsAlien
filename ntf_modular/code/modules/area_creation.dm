@@ -19,7 +19,7 @@
 
 /atom/movable/screen/area_creation
 	name = "create area"
-	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	icon_state = "area_button_Midnight"
 	screen_loc = "EAST-4:22,SOUTH:21"
 	mouse_over_pointer = MOUSE_HAND_POINTER

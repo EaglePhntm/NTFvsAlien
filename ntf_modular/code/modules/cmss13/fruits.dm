@@ -90,7 +90,10 @@
 	var/datum/status_effect/spore_frenzy/frenzy = istype(living_owner) ? living_owner.has_status_effect(/datum/status_effect/spore_frenzy) : null
 	if(!frenzy || !frenzy.cooldown_reduction || cooldown_timer)
 		return ..()
-	var/cooldown_length = (cooldown_override || get_cooldown()) * (1 - frenzy.cooldown_reduction)
+	var/cooldown_length = cooldown_override || get_cooldown()
+	if(cooldown_length <= 0) // Nothing to shorten, so keep it for an ability that needs it.
+		return ..()
+	cooldown_length *= 1 - frenzy.cooldown_reduction
 	frenzy.cooldown_reduction = 0
 	return ..(cooldown_length)
 
@@ -110,9 +113,18 @@
 	to_chat(eater, span_xenonotice("[src] invigorates us to move faster!"))
 	return ..()
 
+GLOBAL_LIST_INIT(cm_fruits, list(
+	/obj/structure/xeno/plant/lesser_fruit,
+	/obj/structure/xeno/plant/unstable_fruit,
+	/obj/structure/xeno/plant/spore_fruit,
+	/obj/structure/xeno/plant/speed_fruit,
+))
+
 /datum/action/ability/xeno_action/sow/New(Target)
 	. = ..()
-	for(var/obj/structure/xeno/plant/fruit_type AS in list(/obj/structure/xeno/plant/lesser_fruit, /obj/structure/xeno/plant/unstable_fruit, /obj/structure/xeno/plant/spore_fruit, /obj/structure/xeno/plant/speed_fruit))
+	if(!is_cm_hive_allowed())
+		return
+	for(var/obj/structure/xeno/plant/fruit_type AS in GLOB.cm_fruits)
 		if(fruit_type in GLOB.plant_type_list)
 			continue
 		GLOB.plant_type_list += fruit_type

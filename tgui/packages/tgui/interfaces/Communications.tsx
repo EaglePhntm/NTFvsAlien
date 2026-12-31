@@ -693,8 +693,38 @@ const Loans = ({ act, data }: { act: ActionFn; data: CommData }) => (
   </Stack>
 );
 
+// A distress call that nobody has answered yet, hired or not.
+const WaitingTeam = ({ act, data }: { act: ActionFn; data: CommData }) => {
+  const waiting = data.erts?.waiting;
+  if (!waiting) {
+    return null;
+  }
+  return (
+    <Box my={1}>
+      <NoticeBox info>
+        <Stack align="center">
+          <Stack.Item grow>
+            {waiting.name}: waiting for an answer ({waiting.interested} of{' '}
+            {waiting.needed}).
+          </Stack.Item>
+          <Stack.Item>
+            <Button.Confirm
+              color="bad"
+              disabled={!data.fullyAuthenticated}
+              onClick={() => act('calloffteam')}
+            >
+              Call off
+            </Button.Confirm>
+          </Stack.Item>
+        </Stack>
+      </NoticeBox>
+    </Box>
+  );
+};
+
 const DistressOptions = ({ act, data }: { act: ActionFn; data: CommData }) => (
   <Section title="Distress Beacon">
+    <WaitingTeam act={act} data={data} />
     <Stack vertical>
       {!!data.distressAllowed && (
         <Stack.Item>
@@ -771,27 +801,7 @@ const ErtPurchases = ({ act, data }: { act: ActionFn; data: CommData }) => {
             ${erts?.securityBalance ?? 0}
           </LabeledList.Item>
         </LabeledList>
-        {!!erts?.waiting && (
-          <Box mt={1}>
-            <NoticeBox info>
-              <Stack align="center">
-                <Stack.Item grow>
-                  {erts.waiting.name}: waiting for an answer (
-                  {erts.waiting.interested} of {erts.waiting.needed}).
-                </Stack.Item>
-                <Stack.Item>
-                  <Button.Confirm
-                    color="bad"
-                    disabled={!data.fullyAuthenticated}
-                    onClick={() => act('calloffteam')}
-                  >
-                    Call off
-                  </Button.Confirm>
-                </Stack.Item>
-              </Stack>
-            </NoticeBox>
-          </Box>
-        )}
+        <WaitingTeam act={act} data={data} />
         {!!erts?.beaconBusy && !erts.waiting && (
           <Box mt={1}>
             <NoticeBox>

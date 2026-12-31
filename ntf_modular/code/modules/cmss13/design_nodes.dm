@@ -35,9 +35,7 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 	hivenumber = _hivenumber || hivenumber
 	marks_door = _marks_door
 	if(_designer)
-		designer = _designer
-		LAZYADD(designer.design_nodes, src)
-		RegisterSignal(designer, COMSIG_QDELETING, PROC_REF(on_designer_gone))
+		set_designer(_designer)
 	prepare_huds()
 	var/datum/atom_hud/xeno_tactical/tactical_hud = GLOB.huds[DATA_HUD_XENO_TACTICAL]
 	tactical_hud.add_to_hud(src)
@@ -53,6 +51,15 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 		LAZYREMOVE(designer.design_nodes, src)
 		designer = null
 	return ..()
+
+/// Makes this node count towards what this xeno sustains
+/obj/alien/resin/design/proc/set_designer(mob/living/carbon/xenomorph/new_designer)
+	if(designer)
+		UnregisterSignal(designer, COMSIG_QDELETING)
+		LAZYREMOVE(designer.design_nodes, src)
+	designer = new_designer
+	LAZYADD(designer.design_nodes, src)
+	RegisterSignal(designer, COMSIG_QDELETING, PROC_REF(on_designer_gone))
 
 /obj/alien/resin/design/proc/on_designer_gone(datum/source)
 	SIGNAL_HANDLER
@@ -176,11 +183,18 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 /datum/action/ability/activable/xeno/secrete_resin
 	/// The node under what we're building right now
 	var/obj/alien/resin/design/node_in_use
+	/// What we started building on that node
+	var/node_build_type
 	/// The design abilities that came with this one
 	var/list/datum/action/ability/design_abilities
 
 /// Helper nodes are there to be built on, so they aren't in the way
 /datum/action/ability/activable/xeno/secrete_resin/can_build_here(turf/T, silent = FALSE)
+	// Time and cost were worked out for what we started with, so it can't become something else halfway.
+	if(node_in_use && xeno_owner.selected_resin != node_build_type)
+		if(!silent)
+			owner.balloon_alert(owner, "changed what to build!")
+		return FALSE
 	var/obj/alien/resin/design/node = locate() in T
 	if(!node || istype(node, /obj/alien/resin/design/construct_node) || node.hivenumber != owner.get_xeno_hivenumber())
 		return ..()
@@ -193,12 +207,15 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 	if(!node || istype(node, /obj/alien/resin/design/construct_node) || node.hivenumber != owner.get_xeno_hivenumber())
 		return ..()
 	node_in_use = node
-	var/old_cost = ability_cost
+	node_build_type = xeno_owner.selected_resin
 	if(istype(node, /obj/alien/resin/design/cost_node))
 		ability_cost *= 0.5
 	. = ..()
-	ability_cost = old_cost
 	node_in_use = null
+	node_build_type = null
+	// Not the cost from before, as another structure may have been picked meanwhile.
+	if(xeno_owner)
+		ability_cost = initial(ability_cost) + GLOB.xeno_resin_costs[xeno_owner.selected_resin]
 	if(. && !QDELETED(node))
 		qdel(node)
 
@@ -209,7 +226,7 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 
 /datum/action/ability/activable/xeno/secrete_resin/give_action(mob/living/L)
 	. = ..()
-	if(design_abilities || !isxeno(L))
+	if(design_abilities || !isxeno(L) || !is_cm_hive_allowed())
 		return
 	design_abilities = list()
 	var/list/to_give = list(/datum/action/ability/activable/xeno/place_design, /datum/action/ability/activable/xeno/place_mark)
@@ -219,6 +236,13 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 		var/datum/action/ability/design_ability = new ability_type(L)
 		design_abilities += design_ability
 		design_ability.give_action(L)
+
+/// Maturing takes away every ability the caste doesn't list, and these came with us instead
+/datum/action/ability/activable/xeno/secrete_resin/on_xeno_upgrade()
+	. = ..()
+	for(var/datum/action/ability/design_ability AS in design_abilities)
+		if(!design_ability.owner)
+			design_ability.give_action(owner)
 
 /datum/action/ability/activable/xeno/secrete_resin/remove_action(mob/living/carbon/xenomorph/old_owner)
 	QDEL_LIST(design_abilities)

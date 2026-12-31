@@ -345,11 +345,8 @@
 	return current_species?.digitigrade_leg_options || list("Normal")
 
 /datum/preferences/proc/should_refresh_species_body_color(datum/species/old_species, datum/species/new_species)
-	if(!new_species || new_species.name != "Moth")
-		return FALSE
-	if(!body_color || body_color == initial(body_color))
-		return TRUE
-	return old_species?.flesh_color && body_color == old_species.flesh_color
+	// Always adopt the new species' flesh_color when switching races.
+	return !!new_species
 
 /datum/preferences/proc/handle_character_creator_accessory_action(action, mob/user, list/params = list())
 	if(action == "set_character_creator_part_value")

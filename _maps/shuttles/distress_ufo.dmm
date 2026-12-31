@@ -78,7 +78,7 @@
 /turf/open/shuttle/brig,
 /area/shuttle/ert)
 "r" = (
-/obj/machinery/computer/shuttle/ert,
+/obj/machinery/computer/camera_advanced/shuttle_docker/minidropship/response_team,
 /turf/open/shuttle/brig,
 /area/shuttle/ert)
 "s" = (

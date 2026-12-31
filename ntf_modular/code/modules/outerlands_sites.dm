@@ -39,10 +39,11 @@
 		set_up_outerlands()
 
 /datum/controller/subsystem/colony_jobs/proc/set_up_outerlands()
-	if(!length(GLOB.outerlands_exits))
+	var/list/ways = SSouterlands.ways_out()
+	if(!length(ways))
 		return
 	var/outer_z = world.maxz
-	for(var/obj/structure/outerlands_exit/way AS in GLOB.outerlands_exits) // Some are on the open level above.
+	for(var/turf/way AS in ways) // Some are on the open level above.
 		outer_z = min(outer_z, way.z)
 	find_outer_turfs(outer_z)
 
@@ -76,10 +77,10 @@
 /datum/controller/subsystem/colony_jobs/proc/find_outer_turfs(outer_z)
 	var/list/seen = list()
 	var/list/queue = list()
-	for(var/obj/structure/outerlands_exit/way AS in GLOB.outerlands_exits)
+	for(var/turf/way AS in SSouterlands.ways_out())
 		if(way.z == outer_z)
-			queue += get_turf(way)
-			seen[get_turf(way)] = TRUE
+			queue += way
+			seen[way] = TRUE
 	for(var/index = 1, index <= length(queue), index++)
 		var/turf/spot = queue[index]
 		if(spot.loc.type == /area/outerlands)
