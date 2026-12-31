@@ -167,6 +167,23 @@
 		var/mob/living/carbon/C = affected_mob
 		C.med_hud_set_status()
 		affected_mob.adjust_jitter(stage * 5)
+	show_symptoms()
+	switch(stage)
+		if(5)
+			var/mob/living/carbon/xenomorph/larva/waiting_larva = locate() in affected_mob
+			if(!waiting_larva)
+				become_larva()
+		if(6)
+			larva_autoburst_countdown--
+			if(larva_autoburst_countdown < 1)
+				if(istype(new_xeno) && (!QDELING(new_xeno)) && (new_xeno.loc == affected_mob))
+					new_xeno.initiate_burst(affected_mob, src)
+				else
+					qdel(src)
+
+
+/// Lets the host feel it growing
+/obj/item/alien_embryo/proc/show_symptoms()
 	switch(stage)
 		if(2)
 			if(prob(2))
@@ -186,18 +203,6 @@
 					affected_mob.jitter(105)
 			if(prob(2))
 				to_chat(affected_mob, span_warning("[pick("Your chest hurts badly", "It becomes difficult to breathe", "Your heart starts beating rapidly, and each beat is painful")]."))
-		if(5)
-			var/mob/living/carbon/xenomorph/larva/waiting_larva = locate() in affected_mob
-			if(!waiting_larva)
-				become_larva()
-		if(6)
-			larva_autoburst_countdown--
-			if(larva_autoburst_countdown < 1)
-				if(istype(new_xeno) && (!QDELING(new_xeno)) && (new_xeno.loc == affected_mob))
-					new_xeno.initiate_burst(affected_mob, src)
-				else
-					qdel(src)
-
 
 //We look for a candidate. If found, we spawn the candidate as a larva.
 //Order of priority is bursted individual (if xeno is enabled), then random candidate, and then it's up for grabs and spawns braindead.
@@ -241,13 +246,21 @@
 		return
 
 	to_chat(src, span_danger("We start slithering out of [victim]!"))
-	victim.emote_burstscream()
+	show_burst_start(victim, embryo)
 	victim.Paralyze(15 SECONDS)
-	victim.visible_message(span_danger("\The [victim] starts shaking uncontrollably!"), \
-								span_danger("You feel something ripping up your insides!"))
 	victim.jitter(150)
 
 	burst_timer = addtimer(CALLBACK(src, PROC_REF(burst), victim, embryo), 3 SECONDS, TIMER_STOPPABLE)
+
+/// What people see and hear when we start to come out
+/mob/living/carbon/xenomorph/larva/proc/show_burst_start(mob/living/victim, obj/item/alien_embryo/embryo)
+	victim.emote_burstscream()
+	victim.visible_message(span_danger("\The [victim] starts shaking uncontrollably!"), \
+								span_danger("You feel something ripping up your insides!"))
+
+/// What people see when we are out
+/mob/living/carbon/xenomorph/larva/proc/show_burst(mob/living/victim, obj/item/alien_embryo/embryo)
+	victim.visible_message("<span class='danger'>The Larva bursts out of [victim]!</span>")
 
 /mob/living/carbon/xenomorph/larva/proc/burst(mob/living/victim, obj/item/alien_embryo/embryo)
 	if(timeleft(burst_timer))
@@ -262,7 +275,7 @@
 	else
 		forceMove(get_turf(victim)) //moved to the turf directly so we don't get stuck inside a cryopod or another mob container.
 	playsound(src, pick('sound/voice/alien/chestburst.ogg','sound/voice/alien/chestburst2.ogg'), 10)
-	victim.visible_message("<span class='danger'>The Larva bursts out of [victim]!</span>")
+	show_burst(victim, embryo)
 	GLOB.round_statistics.total_larva_burst++
 	SSblackbox.record_feedback("tally", "round_statistics", 1, "total_larva_burst")
 	if(istype(embryo))
