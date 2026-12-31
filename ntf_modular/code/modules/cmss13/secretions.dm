@@ -24,6 +24,21 @@
 	for(var/path in cm_structures)
 		buildable_structures += path
 
+/// The menu goes by position, so our list has to be in the same order as the menu's
+/datum/action/ability/activable/xeno/secrete_resin/proc/sort_buildable_structures()
+	var/list/sorted = list()
+	for(var/menu_name in GLOB.resin_images_list)
+		for(var/path in buildable_structures)
+			if(GLOB.xeno_resin_keys[path] == menu_name)
+				sorted += path
+				break
+	buildable_structures = sorted | buildable_structures
+
+// Not in New(), as other modules add theirs there after us
+/datum/action/ability/activable/xeno/secrete_resin/give_action(mob/living/L)
+	sort_buildable_structures()
+	return ..()
+
 /datum/action/ability/activable/xeno/secrete_resin/can_build_here(turf/T, silent = FALSE)
 	. = ..()
 	if(!.)
@@ -42,10 +57,10 @@
 	if(!limit)
 		return
 	var/amount = 0
-	for(var/datum/weakref/built_ref AS in limited_structures)
+	for(var/datum/weakref/built_ref AS in xeno_owner.limited_structures)
 		var/atom/built = built_ref.resolve()
 		if(!built || QDELETED(built))
-			limited_structures -= built_ref
+			LAZYREMOVE(xeno_owner.limited_structures, built_ref)
 			continue
 		if(built.type == xeno_owner.selected_resin)
 			amount++
@@ -55,9 +70,24 @@
 		owner.balloon_alert(owner, "can't sustain more of those")
 	return FALSE
 
-/datum/action/ability/activable/xeno/secrete_resin
+/mob/living/carbon/xenomorph
 	/// Weakrefs to what we built that has a limit
-	var/list/datum/weakref/limited_structures = list()
+	var/list/datum/weakref/limited_structures
+
+/// What we sustain comes along to the new body, or evolving would allow another full set
+/mob/living/carbon/xenomorph/finish_evolve(new_mob_type)
+	var/list/old_structures = limited_structures?.Copy()
+	var/list/old_marks = resin_marks?.Copy()
+	var/list/old_nodes = design_nodes?.Copy()
+	. = ..()
+	var/mob/living/carbon/xenomorph/new_xeno = .
+	if(!istype(new_xeno) || QDELETED(new_xeno))
+		return
+	new_xeno.limited_structures = old_structures
+	new_xeno.resin_marks = old_marks
+	for(var/obj/alien/resin/design/node AS in old_nodes)
+		if(!QDELETED(node))
+			node.set_designer(new_xeno)
 
 /datum/action/ability/activable/xeno/secrete_resin/get_wait()
 	. = ..()
@@ -76,4 +106,4 @@
 	var/built_type = xeno_owner.selected_resin
 	var/atom/built = ispath(built_type, /turf) ? T : locate(built_type) in T
 	if(built?.type == built_type)
-		limited_structures += WEAKREF(built)
+		LAZYADD(xeno_owner.limited_structures, WEAKREF(built))

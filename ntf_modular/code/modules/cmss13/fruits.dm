@@ -90,7 +90,10 @@
 	var/datum/status_effect/spore_frenzy/frenzy = istype(living_owner) ? living_owner.has_status_effect(/datum/status_effect/spore_frenzy) : null
 	if(!frenzy || !frenzy.cooldown_reduction || cooldown_timer)
 		return ..()
-	var/cooldown_length = (cooldown_override || get_cooldown()) * (1 - frenzy.cooldown_reduction)
+	var/cooldown_length = cooldown_override || get_cooldown()
+	if(cooldown_length <= 0) // Nothing to shorten, so keep it for an ability that needs it.
+		return ..()
+	cooldown_length *= 1 - frenzy.cooldown_reduction
 	frenzy.cooldown_reduction = 0
 	return ..(cooldown_length)
 

@@ -39,8 +39,32 @@
 
 /obj/alien/resin/marker/examine(mob/user)
 	. = ..()
-	if(isxeno(user) || isobserver(user))
+	if((isxeno(user) && issamexenohive(user)) || isobserver(user))
 		. += span_xenonotice("[get_mark_meanings()[meaning]][creator_name ? " Left by [creator_name]." : ""]")
+
+/// Whether this is something of a hive that other hives shouldn't see on their tactical HUD
+/proc/is_hidden_hive_mark(atom/mark, mob/viewer)
+	if(!isxeno(viewer) || !(istype(mark, /obj/alien/resin/marker) || istype(mark, /obj/alien/resin/design)))
+		return FALSE
+	var/obj/alien/resin/hive_mark = mark
+	return hive_mark.hivenumber != viewer.get_xeno_hivenumber()
+
+/datum/atom_hud/xeno_tactical/add_to_single_hud(mob/M, atom/A)
+	if(is_hidden_hive_mark(A, M))
+		return
+	return ..()
+
+/// Somebody who changes hives sees the new hive's marks, and no longer the old one's
+/mob/living/carbon/xenomorph/add_to_hive(datum/hive_status/HS, force = FALSE, prevent_ruler = FALSE)
+	. = ..()
+	if(!client)
+		return
+	var/datum/atom_hud/xeno_tactical/tactical_hud = GLOB.huds[DATA_HUD_XENO_TACTICAL]
+	if(!tactical_hud.hudusers[src])
+		return
+	for(var/obj/alien/resin/mark in tactical_hud.hudatoms)
+		tactical_hud.remove_from_single_hud(src, mark)
+		tactical_hud.add_to_single_hud(src, mark)
 
 /// Meanings as icon state = what it says
 /proc/get_mark_meanings()
@@ -67,7 +91,10 @@
 	target_flags = ABILITY_TURF_TARGET
 	use_state_flags = ABILITY_USE_LYING|ABILITY_USE_STAGGERED
 	ability_cost = 25
-	var/list/datum/weakref/marks = list()
+
+/mob/living/carbon/xenomorph
+	/// Weakrefs to the marks we have left, oldest first
+	var/list/datum/weakref/resin_marks
 
 /datum/action/ability/activable/xeno/place_mark/use_ability(atom/A)
 	var/turf/target_turf = get_turf(A)
@@ -95,15 +122,15 @@
 	return succeed_activate()
 
 /datum/action/ability/activable/xeno/place_mark/proc/place_mark(turf/target_turf, meaning)
-	for(var/datum/weakref/mark_ref AS in marks)
+	for(var/datum/weakref/mark_ref AS in xeno_owner.resin_marks)
 		if(!mark_ref.resolve())
-			marks -= mark_ref
-	if(length(marks) >= MAX_RESIN_MARKS)
-		var/datum/weakref/oldest = marks[1]
-		marks -= oldest
+			LAZYREMOVE(xeno_owner.resin_marks, mark_ref)
+	if(length(xeno_owner.resin_marks) >= MAX_RESIN_MARKS)
+		var/datum/weakref/oldest = xeno_owner.resin_marks[1]
+		LAZYREMOVE(xeno_owner.resin_marks, oldest)
 		qdel(oldest.resolve())
 	var/obj/alien/resin/marker/mark = new(target_turf, xeno_owner.get_xeno_hivenumber(), meaning, xeno_owner.real_name)
-	marks += WEAKREF(mark)
+	LAZYADD(xeno_owner.resin_marks, WEAKREF(mark))
 	xeno_message("[xeno_owner] has left a mark in [get_area(target_turf)]: [get_mark_meanings()[meaning]]", "xenonotice", 3, xeno_owner.get_xeno_hivenumber(), FALSE, mark)
 
 #undef MAX_RESIN_MARKS

@@ -279,6 +279,7 @@
 #include "code\modules\cmss13\resin_marks.dm"
 #include "code\modules\cmss13\resin_structures.dm"
 #include "code\modules\cmss13\secretions.dm"
+#include "code\modules\cmss13\secretions_tests.dm"
 #include "code\modules\cmss13\skeletal_resin.dm"
 #include "code\modules\cmss13\weedbound.dm"
 #include "code\modules\cm_phone\internal_phone.dm"
