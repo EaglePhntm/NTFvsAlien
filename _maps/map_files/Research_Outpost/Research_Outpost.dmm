@@ -1803,6 +1803,9 @@
 	},
 /area/outpost/hallway/northern)
 "iy" = (
+/obj/effect/landmark/static_comms/net_two{
+	in_nuclear_war = 0
+	},
 /turf/open/floor/plating/dmg3,
 /area/outpost/hallway/south_east)
 "iz" = (
@@ -10636,6 +10639,12 @@
 	dir = 1
 	},
 /area/outpost/medbay)
+"VF" = (
+/obj/effect/landmark/static_comms/net_one{
+	in_nuclear_war = 0
+	},
+/turf/open/floor/tile/dark,
+/area/outpost/arrivals)
 "VH" = (
 /obj/effect/spawner/random/engineering/tool,
 /turf/open/floor/tile/dark/yellow2{
@@ -16460,7 +16469,7 @@ Og
 VC
 Vt
 Vt
-Vt
+VF
 Vt
 OH
 Vt

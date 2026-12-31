@@ -294,7 +294,7 @@
 	. = ..()
 	if(stored_huggers >= max_grown_huggers || !COOLDOWN_FINISHED(src, hugger_growth))
 		return
-	COOLDOWN_START(src, hugger_growth, 2 MINUTES)
+	COOLDOWN_START(src, hugger_growth, GLOB.hive_datums[hivenumber].ruler_on_ovipositor() ? 1 MINUTES : 2 MINUTES)
 	stored_huggers++
 
 /obj/structure/xeno/cm/egg_morpher/proc/on_host_entered(datum/source, atom/movable/entered)
@@ -417,7 +417,7 @@
 	var/time_to_hatch = 10 MINUTES
 	/// Announced that it stopped growing
 	var/announced_paused = FALSE
-	/// Votes as xeno = amount
+	/// Votes as REF(xeno) = amount, so that we don't hold on to xenos who die or evolve
 	var/list/votes = list()
 	/// Who will be the King
 	var/client/chosen_client
@@ -491,7 +491,7 @@
 /obj/structure/xeno/cm/king_cocoon/proc/cast_vote(mob/living/carbon/xenomorph/voter, list/candidates)
 	var/mob/living/carbon/xenomorph/choice = tgui_input_list(voter, "Vote for a sister you wish to become the King.", "Choose a xeno", candidates, timeout = 20 SECONDS)
 	if(choice && !QDELETED(src) && stage == KING_STAGE_VOTE)
-		votes[choice]++
+		votes[REF(choice)]++
 
 /// Asks candidates in order of votes until one accepts
 /obj/structure/xeno/cm/king_cocoon/proc/pick_king()
@@ -500,7 +500,7 @@
 	while(length(candidates) && !chosen_client && !QDELETED(src) && stage == KING_STAGE_PICK)
 		var/mob/living/carbon/xenomorph/best = candidates[1]
 		for(var/mob/living/carbon/xenomorph/candidate AS in candidates)
-			if(votes[candidate] > votes[best])
+			if(votes[REF(candidate)] > votes[REF(best)])
 				best = candidate
 		candidates -= best
 		if(QDELETED(best) || !best.client)
@@ -539,6 +539,11 @@
 	upgrade_flags = UPGRADE_FLAG_USES_TACTICAL
 	/// Most the hive can have at once, 0 for no limit
 	var/hive_limit = 0
+
+/datum/hive_upgrade/building/cm/New()
+	. = ..()
+	if(!is_cm_hive_allowed())
+		gamemode_flags = NONE
 
 /datum/hive_upgrade/building/cm/can_buy(mob/living/carbon/xenomorph/buyer, silent = TRUE)
 	. = ..()

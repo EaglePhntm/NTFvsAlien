@@ -9,14 +9,14 @@
 	icon_state = "fast"
 	max_integrity = 30
 	slow_amt = 0
-	/// Speed xenos get from each step on it
-	var/speed_amt = 0.7
+	/// Part of their movement delay that xenos lose on it
+	var/delay_reduction = 0.2
 
 /obj/alien/resin/sticky/fast/on_loc_entered(datum/source, atom/movable/crosser)
 	if(!isxeno(crosser) || !issamexenohive(crosser))
 		return
 	var/mob/living/carbon/xenomorph/crossing_xeno = crosser
-	crossing_xeno.next_move_slowdown -= speed_amt
+	crossing_xeno.next_move_slowdown -= max(crossing_xeno.cached_multiplicative_slowdown, 0) * delay_reduction
 
 /obj/alien/resin/spike
 	name = "resin spike"
@@ -93,6 +93,8 @@
 			return FALSE
 		var/mob/living/carbon/xenomorph/sister = possible_target
 		return sister.is_on_fire()
+	if(isxeno(possible_target)) // The acid only burns humans.
+		return FALSE
 	if(possible_target.lying_angle || possible_target.incapacitated() || HAS_TRAIT(possible_target, TRAIT_TURRET_HIDDEN))
 		return FALSE
 	return !istype(possible_target.buckled, /obj/structure/bed/nest)
@@ -262,6 +264,7 @@
 	var/range = 3
 
 /obj/item/explosive/grenade/sticky/xeno/acid/alien/update_overlays()
+	..() // The usual overlays are drawn for the other sprite.
 	. = list()
 	if(active)
 		var/mutable_appearance/glow = mutable_appearance(icon, "+neuro_nade_active")

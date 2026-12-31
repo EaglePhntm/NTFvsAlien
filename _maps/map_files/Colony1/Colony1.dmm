@@ -10224,6 +10224,12 @@
 "nAw" = (
 /turf/open/floor/plating/ground/snow/layer0,
 /area/mainship/groundhq/ntf/engineering/lower_engineering)
+"nAx" = (
+/obj/effect/landmark/static_comms/net_two{
+	in_nuclear_war = 0
+	},
+/turf/open/floor/plating/ground/snow/layer0,
+/area/mainship/groundhq/ntf/engineering/lower_engineering)
 "nAX" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/orange/corner{
@@ -11852,6 +11858,14 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/groundhq/ntf/hallways/bathroom)
 "pBf" = (
+/turf/open/floor/mainship/mono,
+/area/mainship/groundhq/ntf/hallways/stern_hallway{
+	name = "HQ Eastern hallways"
+	})
+"pBg" = (
+/obj/effect/landmark/static_comms/net_one{
+	in_nuclear_war = 0
+	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/hallways/stern_hallway{
 	name = "HQ Eastern hallways"
@@ -20925,7 +20939,7 @@ iAX
 nUZ
 nAw
 nAw
-nAw
+nAx
 nAw
 saC
 tDx
@@ -34080,7 +34094,7 @@ pBf
 pBf
 pBf
 pBf
-pBf
+pBg
 iJL
 chI
 ovr
