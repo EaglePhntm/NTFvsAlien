@@ -819,6 +819,12 @@
 	},
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/surface/building/cargo)
+"ed" = (
+/obj/effect/landmark/static_comms/net_one{
+	in_nuclear_war = 0
+	},
+/turf/open/floor/plating/ground/concrete,
+/area/orion_outpost/surface/building/vehicledepot)
 "ee" = (
 /obj/machinery/computer3,
 /obj/structure/table/mainship,
@@ -9198,6 +9204,12 @@
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/mars/random/cave/darker,
 /area/orion_outpost/ground/underground/caveS)
+"QA" = (
+/obj/effect/landmark/static_comms/net_two{
+	in_nuclear_war = 0
+	},
+/turf/open/floor/plating/ground/desertdam/asphalt,
+/area/orion_outpost/surface/building/barracks)
 "QB" = (
 /turf/closed/wall/mainship/gray,
 /area/orion_outpost/surface/building/prep)
@@ -18719,7 +18731,7 @@ zJ
 ku
 OP
 dZ
-dZ
+ed
 dZ
 lB
 li
@@ -19821,7 +19833,7 @@ Zl
 Jd
 Qu
 Qu
-Qu
+QA
 Jd
 Zl
 Zy
