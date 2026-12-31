@@ -94,6 +94,7 @@
 
 /mob/living/carbon/human/rescue_survivor/on_death()
 	. = ..()
+	SSminimaps.remove_marker(src)
 	GLOB.round_statistics.total_human_deaths[faction]-- // They don't count.
 	SSblackbox.record_feedback("tally", "round_statistics", -1, "total_human_deaths[faction]")
 	GLOB.dead_human_list -= src
@@ -154,6 +155,10 @@
 	if(!found)
 		found = TRUE
 		log_game("[key_name(user)] found [real_name] at [AREACOORD(src)].")
+		var/side = objective_side_name(user.faction)
+		var/place = get_area_name(src, TRUE)
+		announce_objective("[capitalize(side)] has found [real_name] alive in [place], and has to bring them home.", "[capitalize(side)] has found a frightened host in [place]. Don't let them leave with it!", "Colonial Distress Monitor", src)
+		show_on_map(user.faction)
 	face_atom(user)
 	if(!can_walk())
 		say(pick("I can't walk like this. Can you patch me up?", "I'm hurt. You'll have to carry me.", "My wounds... please, do something."))
@@ -176,10 +181,17 @@
 	leader_ref = WEAKREF(leader)
 	// Their rescuers' sentries and barricades should know them. They stay out of the faction's list of people.
 	faction = leader.faction
+	show_on_map(faction)
 	var/obj/item/card/id/card = get_idcard()
 	if(card)
 		card.iff_signal = GLOB.faction_to_iff[faction] || NONE
 	AddComponent(/datum/component/ai_controller, /datum/ai_behavior/human/civilian/rescue_survivor, leader)
+
+/// Puts them on the map of whoever found them, so that others can come and help.
+/mob/living/carbon/human/rescue_survivor/proc/show_on_map(for_faction)
+	SSminimaps.remove_marker(src)
+	var/flag = GLOB.faction_to_minimap_flag[for_faction] || MINIMAP_FLAG_SURVIVOR
+	SSminimaps.add_marker(src, flag, image('icons/UI_icons/map_blips.dmi', null, "campaign_objective", MINIMAP_BLIPS_LAYER_HIGH))
 
 /mob/living/carbon/human/rescue_survivor/proc/stop_following()
 	leader_ref = null
@@ -241,6 +253,7 @@
 	rescued = TRUE // First, so that nobody can be paid twice.
 	leaves_at = world.time + HOME_STAY_TIME
 	stop_following()
+	SSminimaps.remove_marker(src)
 	SSrescue.reward(home, src)
 	if(stat == CONSCIOUS)
 		say(pick("I made it. I actually made it. Thank you!", "We're safe? Oh, thank you!", "I never thought I'd get out of there."))

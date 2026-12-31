@@ -213,6 +213,9 @@ SUBSYSTEM_DEF(rescue)
 	brought_home[faction]++
 	var/credited = SSpoints.add_supply_points(faction, RESCUE_REWARD * REQUISITION_COST_MULTIPLIER, FALSE, TRUE)
 	faction_announce("[survivor.real_name] is safe with us. [credited] credits were added to the requisitions budget.", "Colonial Distress Monitor", should_play_sound = FALSE, to_faction = faction)
+	var/left = count_stranded()
+	var/side = capitalize(objective_side_name(faction))
+	announce_objective("[side] has brought [survivor.real_name] home alive. [left] still out there.", "[side] has taken a host away from us. [left] still out there.", "Colonial Distress Monitor")
 	log_game("[faction] rescued [survivor.real_name] for [credited] credits.")
 
 // ---- Progress ----

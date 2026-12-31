@@ -35,6 +35,7 @@
 #include "code\datums\gamemodes\solmode\faction_tasks.dm"
 #include "code\datums\gamemodes\solmode\insurgency.dm"
 #include "code\datums\gamemodes\solmode\insurgency_slots.dm"
+#include "code\datums\gamemodes\solmode\objective_announcements.dm"
 #include "code\datums\gamemodes\solmode\objectives_computer.dm"
 #include "code\datums\gamemodes\solmode\rescue_counts.dm"
 #include "code\datums\gamemodes\solmode\rescue_mission.dm"

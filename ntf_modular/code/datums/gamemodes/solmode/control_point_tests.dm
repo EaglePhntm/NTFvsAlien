@@ -15,6 +15,7 @@
 
 	point.advance(hive, 20)
 	TEST_ASSERT(!point.holder && point.claimant == FACTION_XENO_NORMAL, "It should be half claimed")
+	TEST_ASSERT(point.taker == FACTION_XENO_NORMAL, "It should show that it's being claimed")
 	var/before = point.progress
 	point.advance(hive + alpha, 20)
 	TEST_ASSERT(point.contested && point.progress == before, "Enemies who are there together should stop it")
@@ -25,8 +26,10 @@
 	TEST_ASSERT(point.holder == FACTION_XENO_NORMAL, "One person should have claimed it by now")
 	point.advance(alpha, 20)
 	TEST_ASSERT(point.holder == FACTION_XENO_NORMAL && point.progress < 100, "It should be half taken")
+	TEST_ASSERT(point.taker == FACTION_XENO_ALPHA, "It should show who is taking it")
 	point.advance(hive, 46)
 	TEST_ASSERT(point.progress == 100, "Its holder should have won it back")
+	TEST_ASSERT(!point.taker, "It should have stopped showing that it's being taken")
 	point.advance(alpha, 46)
 	TEST_ASSERT(!point.holder, "It should have been taken away")
 	point.advance(alpha, 46)

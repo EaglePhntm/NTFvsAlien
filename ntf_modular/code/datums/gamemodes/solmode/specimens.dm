@@ -193,6 +193,8 @@ SUBSYSTEM_DEF(specimens)
 	GLOB.round_statistics.specimens_sold++
 	GLOB.round_statistics.points_from_specimens += credited
 	log_game("[sold] was sold by [faction] for [credited] credits.")
+	var/side = capitalize(objective_side_name(faction))
+	announce_objective("[side] has sold \a [sold].", "[side] has carried off \a [sold].", "NTC Research Division", should_play_sound = FALSE)
 	advance_tasks(faction)
 
 /datum/controller/subsystem/specimens/proc/on_claimed(obj/item/specimen/claimed, mob/living/carbon/xenomorph/claimer, psy_points)

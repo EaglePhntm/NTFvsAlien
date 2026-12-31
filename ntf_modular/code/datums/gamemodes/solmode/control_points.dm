@@ -23,7 +23,7 @@
 #define CONTROL_POINT_PAY_INTERVAL (5 MINUTES)
 /// What one earns in every interval, before the requisitions multiplier. In an hour that's about one intel disk, which is 350.
 #define CONTROL_POINT_VALUE 30
-/// The least time between two warnings that one is being taken.
+/// The least time between two announcements that the same one is being taken.
 #define CONTROL_POINT_WARNING_TIME (1 MINUTES)
 
 SUBSYSTEM_DEF(control_points)
@@ -222,6 +222,8 @@ SUBSYSTEM_DEF(control_points)
 	var/progress = 0
 	/// TRUE while enemies stand around it together. Nothing changes then, and it earns nothing.
 	var/contested = FALSE
+	/// The faction that is taking it from its holder or claiming it right now. The map flashes then.
+	var/taker
 	/// What the tower and the map show now.
 	var/shown_state
 	COOLDOWN_DECLARE(warning_cooldown)
@@ -260,7 +262,7 @@ SUBSYSTEM_DEF(control_points)
 	return claimant ? "being claimed by [short_name(claimant)], [round(progress)]%" : owner
 
 /obj/structure/control_point/proc/short_name(faction)
-	return get_hive_of_faction(faction) ? (faction == FACTION_XENO_NORMAL ? "the hive" : faction) : (GLOB.faction_to_acronym[faction] || faction)
+	return objective_side_name(faction)
 
 /// Goes by who is around it, and lets it earn.
 /obj/structure/control_point/proc/check_people(seconds)
@@ -289,6 +291,7 @@ SUBSYSTEM_DEF(control_points)
 /// Moves it along, with these people around it for this many seconds.
 /obj/structure/control_point/proc/advance(list/people, seconds)
 	contested = FALSE
+	taker = null
 	if(!length(people))
 		var/drift = 100 / CONTROL_POINT_RESET_SECONDS * seconds
 		progress = holder ? min(100, progress + drift) : max(0, progress - drift)
@@ -313,31 +316,51 @@ SUBSYSTEM_DEF(control_points)
 	var/current = holder || claimant
 	if(current && current != leader && !factions_are_mutually_allied(current, leader))
 		progress = max(0, progress - step)
-		if(holder && COOLDOWN_FINISHED(src, warning_cooldown))
-			COOLDOWN_START(src, warning_cooldown, CONTROL_POINT_WARNING_TIME)
-			SScontrol_points.tell_faction(holder, "Tower [letter] in [get_area_name(src, TRUE)] is being taken from us!", TRUE)
+		taker = leader
+		announce_taking()
 		if(!progress)
 			claimant = null
 			set_holder(null, leader)
 		return
 	if(!current)
 		claimant = leader
+	if(!holder)
+		taker = claimant
+		announce_taking()
 	progress = min(100, progress + step)
 	if(!holder && progress >= 100)
+		taker = null
 		set_holder(claimant)
 
-/obj/structure/control_point/proc/set_holder(new_holder, taker)
+/// Lets everybody know that somebody is going for it, while there's still time to do something about it.
+/obj/structure/control_point/proc/announce_taking()
+	if(!COOLDOWN_FINISHED(src, warning_cooldown))
+		return
+	COOLDOWN_START(src, warning_cooldown, CONTROL_POINT_WARNING_TIME)
+	var/place = "tower [letter] in [get_area_name(src, TRUE)]"
+	var/side = short_name(taker)
+	var/from = holder ? " from [short_name(holder)]" : ""
+	announce_objective("[capitalize(side)] is taking [place][from]!", "[capitalize(side)] is taking [place][from]!", "Colonial Sensor Network", src)
+	if(!holder)
+		return
+	for(var/mob/living/carbon/human/person AS in GLOB.alive_human_list)
+		if(person.faction == holder && person.client)
+			person.play_screen_text(HUD_ANNOUNCEMENT_FORMATTING("<u>TOWER [letter] IS UNDER ATTACK</u>", "[get_area_name(src, TRUE)]", CENTER_ALIGN_TEXT), /atom/movable/screen/text/screen_text/command_order)
+
+/obj/structure/control_point/proc/set_holder(new_holder, new_taker)
 	if(holder == new_holder)
 		return
 	var/place = "[letter] in [get_area_name(src, TRUE)]"
 	if(holder)
 		SScontrol_points.tell_faction(holder, "We have lost tower [place].", TRUE)
-		log_game("[holder] lost control point [place] to [taker].")
+		log_game("[holder] lost control point [place] to [new_taker].")
 	holder = new_holder
 	claimant = null
 	if(holder)
 		playsound(src, 'sound/machines/ping.ogg', 40, FALSE)
-		SScontrol_points.tell_faction(holder, "Tower [place] is ours. Hold it!")
+		COOLDOWN_RESET(src, warning_cooldown) // Whoever goes for it next is news.
+		var/news = "Tower [place] now belongs to [short_name(holder)]."
+		announce_objective(news, news, "Colonial Sensor Network", src)
 		log_game("[holder] took control point [place].")
 
 /// Shows its state on the tower, in the light around it and on everybody's map.
@@ -345,7 +368,7 @@ SUBSYSTEM_DEF(control_points)
 	var/side = holder || claimant
 	var/colour = side ? side_colour(side) : COLOR_WHITE
 	maptext = MAPTEXT("<center><span style='color: [contested ? COLOR_YELLOW : colour]'>[letter]: [contested ? "contested" : side ? "[uppertext(short_name(side))] [round(progress)]%" : "unclaimed"]</span></center>")
-	var/new_state = "[holder]-[claimant]-[contested]-[progress < 100]"
+	var/new_state = "[holder]-[claimant]-[taker]-[contested]"
 	if(new_state == shown_state)
 		return
 	shown_state = new_state
@@ -373,18 +396,35 @@ SUBSYSTEM_DEF(control_points)
 	var/side = holder || claimant
 	var/look = get_hive_of_faction(side) ? "xeno" : GLOB.faction_to_formatted_text[side]
 	icon_state = look ? "sensor_[holder ? "" : "cap_"][look]" : "sensor"
+	var/taker_look = get_hive_of_faction(taker) ? "xeno" : GLOB.faction_to_formatted_text[taker]
+	if(holder && look && taker_look && look != taker_look)
+		icon_state += "_decap_[taker_look]"
 
 /obj/structure/control_point/proc/update_marker()
 	SSminimaps.remove_marker(src)
 	if(!SSminimaps.minimaps_by_z["[z]"])
 		return
-	var/look = get_hive_of_faction(holder) ? "Xeno" : GLOB.faction_to_formatted_text[holder]
-	var/image/blip = image('icons/UI_icons/map_blips.dmi', null, "campaign_objective[look && !contested ? "_[look]" : ""]", MINIMAP_BLIPS_LAYER_HIGH)
-	if(contested)
-		blip.color = COLOR_YELLOW
-	else if(holder && !look)
-		blip.color = side_colour(holder)
+	// Flashes between their colour and nobody's while somebody claims it, and blinks while it's being taken or fought over.
+	var/side = holder || claimant
+	var/look = get_hive_of_faction(side) ? "Xeno" : GLOB.faction_to_formatted_text[side]
+	var/blinking = contested || taker
+	var/state = "campaign_objective"
+	if(contested || (side && !look))
+		state += blinking ? "_decap_tgmc" : "_tgmc"
+	else if(side)
+		state += "[holder ? (taker ? "_decap" : "") : (taker ? "_capturing" : "_decap")]_[look]"
+	var/image/blip = image('icons/UI_icons/map_blips.dmi', null, state, MINIMAP_BLIPS_LAYER_HIGH)
+	if(contested || (side && !look))
+		blip.color = recolour(contested ? COLOR_YELLOW : side_colour(side))
 	SSminimaps.add_marker(src, MINIMAP_FLAG_ALL, blip)
+
+/// A colour matrix that turns the blue map icon into this colour.
+/obj/structure/control_point/proc/recolour(colour)
+	var/list/parts = rgb2num(colour)
+	var/red = parts[1] / 255
+	var/green = parts[2] / 255
+	var/blue = parts[3] / 255
+	return list(red * 0.2, green * 0.2, blue * 0.2, red * 0.4, green * 0.4, blue * 0.4, red * 0.5, green * 0.5, blue * 0.5)
 
 // ---- Admins ----
 
