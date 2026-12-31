@@ -316,6 +316,7 @@ and at the same time Kurogane is pressured into playing along with SOM by their 
 
 /datum/job/vsd_squad/medical/ripperdoc/after_spawn(mob/living/carbon/new_mob, mob/user, latejoin = FALSE)
 	. = ..()
+	ADD_TRAIT(new_mob, TRAIT_RESEARCHER, "[type]")
 	if(!ishuman(new_mob))
 		return
 	var/mob/living/carbon/human/new_human = new_mob
@@ -340,4 +341,4 @@ and at the same time Kurogane is pressured into playing along with SOM by their 
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"You are a doctor stationed aboard the KN ship.
 You are tasked with keeping the KN operatives healthy and strong, usually in the form of surgery.
-You are also an expert when it comes to medication and treatment. If you do not know what you are doing, <b>mentorhelp</b> so a mentor can assist you... You are also sidetasked to keep the tech running"}
+You are also an expert when it comes to medication and treatment. If you do not know what you are doing, <b>mentorhelp</b> so a mentor can assist you... You are also sidetasked to keep the tech running. You are capable of performing research tasks, though your job as a medical doctor should come first."}

@@ -18,6 +18,10 @@
 	name = "panties - lingerie"
 	icon_state = "panties_kinky"
 
+/obj/item/clothing/underwear/undies/female_kinky_black
+	name = "panties - lingerie full black"
+	icon_state = "panties_kinky_black"
+
 /datum/greyscale_config/undies_nsfw
 	icon_file = 'ntf_modular/modules/underwear/underwear/underwear.dmi'
 	json_config = 'modular_ntf_nsfw/modules/underwear/undies.json'

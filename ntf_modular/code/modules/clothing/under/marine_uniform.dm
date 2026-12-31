@@ -15,6 +15,42 @@
 	desc = "Maid in China."
 	icon_state = "maid"
 
+/obj/item/clothing/under/dress/sophisticated/maid
+	name = "maid dress"
+	icon = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi'
+	worn_icon_list = list(
+		slot_w_uniform_str = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi',
+	)
+	desc = "More sophisticated than a dress maid in china."
+	icon_state = "maidrt"
+
+/obj/item/clothing/under/dress/sophisticated/maid/alt
+	name = "aproned maid dress"
+	icon = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi'
+	worn_icon_list = list(
+		slot_w_uniform_str = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi',
+	)
+	desc = "More sophisticated than a dress maid in china."
+	icon_state = "maidrtalt"
+
+/obj/item/clothing/under/dress/sophisticated/maid/alt2
+	name = "aproned maid dress tie"
+	icon = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi'
+	worn_icon_list = list(
+		slot_w_uniform_str = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi',
+	)
+	desc = "More sophisticated than a dress maid in china."
+	icon_state = "maidrtalt2"
+
+/obj/item/clothing/under/dress/sophisticated/maid/alt3
+	name = "aproned maid dress alternative"
+	icon = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi'
+	worn_icon_list = list(
+		slot_w_uniform_str = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi',
+	)
+	desc = "More sophisticated than a dress maid in china."
+	icon_state = "maidrtalt3"
+
 /obj/item/clothing/under/schoolgirl
 	name = "schoolgirl costume"
 	desc = "Looks like some kind of schoolgirl cosplay outfit."
