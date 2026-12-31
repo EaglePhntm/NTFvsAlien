@@ -222,6 +222,7 @@
 /obj/structure/maintenance_fault/apc
 	name = "tripped breaker"
 	desc = "The breaker in this APC has tripped, and the area has no power. A multitool would reset it."
+	icon = 'ntf_modular/icons/effects/effects.dmi'
 	icon_state = "electricity"
 	fix_tool = TOOL_MULTITOOL
 	repair_name = "resetting an APC breaker"
