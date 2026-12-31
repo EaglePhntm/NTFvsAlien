@@ -1,7 +1,8 @@
 /*
  * Xenomorph pilots. Any xeno can climb into a modular exosuit (drag yourself onto it, like anyone
  * else) and work it from the same HUD as a human pilot. The exception is the hivemind, which is only a
- * projection of its core: it returns there as soon as it isn't standing on weeds.
+ * projection of its core: it returns there as soon as it isn't standing on weeds. If there's a free
+ * seat, it doesn't matter who's in the others.
  *
  * - Their own abilities don't work from inside: their hands are at the controls. Slashing does, out of
  *   an open cockpit with HANDS on (modular_reach.dm).
@@ -35,9 +36,6 @@
 		return "We can't climb into [src] while restrained."
 	if(xeno.eaten_mob)
 		return "There's no room in [src] for us and who we're carrying."
-	for(var/mob/living/occupant in occupants)
-		if(!xeno.issamexenohive(occupant))
-			return "[occupant] is in the way. We'll have to pull them out first."
 	return null
 
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
@@ -65,6 +63,23 @@
 	var/mob/living/carbon/xenomorph/xeno = M
 	xeno.selected_ability?.deselect()
 	xeno.update_action_buttons()
+
+// The base mech takes the side of whoever got in last. With mixed crews, it stays on its driver's.
+/obj/vehicle/sealed/mecha/modular/moved_inside(mob/living/newoccupant, is_passenger = FALSE)
+	. = ..()
+	if(!. || is_driver(newoccupant))
+		return
+	for(var/mob/living/driver in return_drivers())
+		if(driver.faction == faction)
+			return
+		faction = driver.faction
+		// Some sides share a HUD, so it comes off all of them before going on the right one.
+		for(var/side in GLOB.faction_to_data_hud)
+			var/datum/atom_hud/old_hud = GLOB.huds[GLOB.faction_to_data_hud[side]]
+			old_hud.remove_from_hud(src)
+		var/datum/atom_hud/side_hud = GLOB.huds[GLOB.faction_to_data_hud[faction]]
+		side_hud?.add_to_hud(src)
+		return
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	. = ..()
