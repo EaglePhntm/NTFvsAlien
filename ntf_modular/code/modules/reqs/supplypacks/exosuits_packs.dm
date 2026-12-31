@@ -188,20 +188,6 @@
 	contains = list(/obj/item/mecha_parts/mecha_equipment/mech_jetpack)
 	cost = 60
 
-/datum/supply_packs/modular_exosuit/trolley
-	name = "Cargo Trolley"
-	notes = "Carries one crate or machine behind a tug or an exosuit."
-	contains = list(/obj/vehicle/train/cargo/trolley)
-	cost = 10
-	containertype = null
-
-/datum/supply_packs/modular_exosuit/crate_rack
-	name = "Crate Rack"
-	notes = "Holds four crates. Mind how you roll it."
-	contains = list(/obj/structure/crate_rack)
-	cost = 5
-	containertype = null
-
 /datum/supply_packs/modular_exosuit/spotlight
 	name = "spotlights"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/spotlight)

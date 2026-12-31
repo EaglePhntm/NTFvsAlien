@@ -23,3 +23,10 @@ VEHICLES
 	contains = list(/obj/structure/largecrate/supply/vehicle/truck_treaded)
 	cost = 600
 	faction_lock = list(FACTION_TERRAGOV, FACTION_ICC)
+
+/datum/supply_packs/vehicles/trolley
+	name = "Cargo Trolley"
+	notes = "Carries one crate or machine behind a tug or an exosuit."
+	contains = list(/obj/vehicle/train/cargo/trolley)
+	cost = 10
+	containertype = null
