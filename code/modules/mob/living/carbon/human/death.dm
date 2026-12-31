@@ -13,7 +13,9 @@
 		if(prob(100 - E.get_damage()))
 			// Override the current limb status
 			E.droplimb(gibbing = TRUE, silent = TRUE)
-	return ..()
+	. = ..()
+	if(!QDELETED(src)) //something kept us from dying
+		update_body(1, 1)
 
 /mob/living/carbon/human/gib_animation()
 	var/datum/ethnicity/ethnic_datum = GLOB.ethnicities_list[ethnicity]
@@ -48,10 +50,13 @@
 	if(!silent && species.death_sound)
 		playsound(loc, species.death_sound, 50, TRUE)
 	if(faction)
+		var/area_name = get_area_name(src)
 		for(var/mob/living/carbon/human/human AS in GLOB.alive_human_list)
+			if(!human.client) //nobody there to see it
+				continue
 			if(factions_are_mutually_allied(human.faction, faction))
-				human.play_screen_text(HUD_ANNOUNCEMENT_FORMATTING("<u>ALERT:</u>", "[src.name] K.I.A at: [get_area_name(src)].", LEFT_ALIGN_TEXT), /atom/movable/screen/text/screen_text/command_order/automated/death_alert)
-				to_chat(human, span_danger("(N-UI) DeathRattle: '[src]' died at [get_area_name(src)]."))
+				human.play_screen_text(HUD_ANNOUNCEMENT_FORMATTING("<u>ALERT:</u>", "[src.name] K.I.A at: [area_name].", LEFT_ALIGN_TEXT), /atom/movable/screen/text/screen_text/command_order/automated/death_alert)
+				to_chat(human, span_danger("(N-UI) DeathRattle: '[src]' died at [area_name]."))
 		playsound(loc, 'sound/effects/radiostatic.ogg', 40, TRUE)
 	return ..()
 

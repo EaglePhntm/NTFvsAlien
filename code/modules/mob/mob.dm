@@ -121,6 +121,8 @@
 	var/range = 7
 	if(vision_distance)
 		range = vision_distance
+	if(!may_have_audience(src, range))
+		return
 
 	var/raw_msg = message
 	if(visible_message_flags & EMOTE_MESSAGE)
@@ -198,6 +200,8 @@
 	var/raw_msg = message
 	if(hearing_distance)
 		range = hearing_distance
+	if(!may_have_audience(src, range))
+		return
 	if(audible_message_flags & EMOTE_MESSAGE)
 		message = "[emote_prefix]<b>[src]</b> [message]"
 	for(var/mob/M in get_hearers_in_view(range, src))
@@ -229,6 +233,8 @@
 	var/raw_msg = message
 	if(hearing_distance)
 		range = hearing_distance
+	if(!may_have_audience(src, range))
+		return
 	if(audible_message_flags & EMOTE_MESSAGE)
 		message = "[emote_prefix]<b>[src]</b> [message]"
 	for(var/mob/M in get_hearers_in_view(range, src))

@@ -12,15 +12,6 @@
 		return
 	//Forming icon for the limb
 
-	//Setting base icon for this mob's race
-	var/icon/base
-	if(H.species && H.species.icobase)
-		base = icon(H.species.icobase)
-	else
-		base = icon('icons/mob/human_races/r_human.dmi')
-
-
-	icon = base
 	var/datum/ethnicity/E = GLOB.ethnicities_list[H.ethnicity]
 
 	var/e_icon

@@ -6,6 +6,7 @@
 	plane = WALL_PLANE
 	density = TRUE
 	opacity = TRUE
+	needs_debris_element = TRUE
 
 ///Base state, for icon_state updates.
 	var/walltype
@@ -13,10 +14,6 @@
 	var/junctiontype = NONE
 	///used for plasmacutter deconstruction
 	var/open_turf_type = /turf/open/floor/plating
-
-/turf/closed/Initialize(mapload)
-	. = ..()
-	add_debris_element()
 
 /turf/closed/hitby(atom/movable/AM, speed = 5)
 	AM.set_throwing(FALSE)

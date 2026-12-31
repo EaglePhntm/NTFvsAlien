@@ -964,6 +964,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		proj.penetration *= proj.ammo.on_pierce_multiplier
 		proj.sundering *= proj.ammo.on_pierce_multiplier
 	ADD_TRAIT(proj, TRAIT_PROJ_HIT_SOMETHING, BULLET_ACT_TRAIT)
+	setup_debris()
 	SEND_SIGNAL(src, COMSIG_ATOM_BULLET_ACT, proj)
 
 

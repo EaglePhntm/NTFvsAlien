@@ -11,3 +11,4 @@
 	hud_set_job(faction) //sprout icon updates
 	update_body()
 	update_hair()
+	handle_regular_hud_updates() //pain and crit effects aren't kept up to date while nobody is in here

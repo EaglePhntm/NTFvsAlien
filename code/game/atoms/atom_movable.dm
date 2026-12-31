@@ -152,7 +152,7 @@
 
 	if(opacity)
 		AddElement(/datum/element/light_blocking)
-	if(light_system == MOVABLE_LIGHT)
+	if(light_system == MOVABLE_LIGHT && light_on) //The rest get theirs in set_light_on(). Every item has this light system, and hardly any of them are ever lit.
 		AddComponent(/datum/component/overlay_lighting)
 
 	if(pass_flags)

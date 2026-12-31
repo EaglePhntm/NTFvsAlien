@@ -31,9 +31,15 @@
 	var/light_initial_color = LIGHT_COLOR_GREEN
 	///For minimap icon change if sentry is firing
 	var/firing
+	///What our minimap marker was last drawn for, so it's only drawn again once something about it changed
+	var/drawn_marker
 
 ///Change minimap icon if its firing or not firing
 /obj/structure/xeno/xeno_turret/update_minimap_icon()
+	var/wanted_marker = "[x],[y],[z] [hivenumber] [firing ? "firing" : "passive"]"
+	if(wanted_marker == drawn_marker && SSminimaps.images_by_source[src])
+		return
+	drawn_marker = wanted_marker
 	SSminimaps.remove_marker(src)
 	SSminimaps.add_marker(src, GLOB.hivenumber_to_minimap_flag[hivenumber], image('icons/UI_icons/map_blips.dmi', null, "xeno_turret[firing ? "_firing" : "_passive"]", MINIMAP_BLIPS_LAYER))
 

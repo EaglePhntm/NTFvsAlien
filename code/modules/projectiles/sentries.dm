@@ -35,6 +35,8 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	var/iff_signal = NONE
 	///For minimap icon change if sentry is firing
 	var/firing
+	///What our minimap marker was last drawn for, so it's only drawn again once something about it changed
+	var/drawn_marker
 	var/hivenumber = FALSE
 
 //------------------------------------------------------------------
@@ -91,14 +93,18 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 
 ///Change minimap icon if its firing or not firing
 /obj/machinery/deployable/mounted/sentry/proc/update_minimap_icon()
-	SSminimaps.remove_marker(src)
-	if(!z)
-		return
 	var/marker_flags = 0
 	if(faction && GLOB.faction_to_minimap_flag[faction])
 		marker_flags |= GLOB.faction_to_minimap_flag[faction]
 	if(!marker_flags)
 		marker_flags = MINIMAP_FLAG_MARINE
+	var/wanted_marker = "[x],[y],[z] [marker_flags] [firing ? "firing" : "passive"]"
+	if(wanted_marker == drawn_marker && SSminimaps.images_by_source[src])
+		return
+	drawn_marker = wanted_marker
+	SSminimaps.remove_marker(src)
+	if(!z)
+		return
 	SSminimaps.add_marker(src, marker_flags, image('icons/UI_icons/map_blips.dmi', null, "sentry[firing ? "_firing" : "_passive"]", MINIMAP_BLIPS_LAYER))
 
 /obj/machinery/deployable/mounted/sentry/update_icon_state()
