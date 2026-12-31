@@ -93,5 +93,7 @@
 
 // Spans that use embedded tgui components:
 // Sorted alphabetically
+/// A character's reference image on examine. It starts hidden and only loads once someone opens it. NTF EDIT
+#define span_reference_image(url) ("<span class='info'>" + span_collapsible("Reference Image", "<img src=\"" + url + "\" width=300 height=350 loading='lazy'/>") + "</span>")
 #define span_collapsible(title, main_text) ("<span data-component=\"Collapsible\" data-content=\"" + title + "\" class=\"collapsible\">"+ boxed_message(main_text) + "</span>")
 #define span_tooltip(tip, main_text) ("<span data-component=\"Tooltip\" data-content=\"" + tip + "\" class=\"tooltip\">" + main_text + "</span>")
