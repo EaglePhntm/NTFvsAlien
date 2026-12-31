@@ -575,6 +575,11 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	construction = SKILL_CONSTRUCTION_METAL
 	engineer = SKILL_ENGINEER_METAL
 
+/datum/skills/crafty/cultist // The cult builds what the hive can't, and has no engineers of its own.
+	name = "Cultist"
+	construction = SKILL_CONSTRUCTION_PLASTEEL
+	engineer = SKILL_ENGINEER_PLASTEEL
+
 /datum/skills/craftier
 	name = "Craftier Private"
 	construction = SKILL_CONSTRUCTION_PLASTEEL
