@@ -236,11 +236,11 @@
 	)
 
 
-/datum/outfit/job/cult/leader/assault_carbine
-	suit_store = /obj/item/weapon/gun/rifle/icc_assaultcarbine
+/datum/outfit/job/cult/leader/krinkov
+	suit_store = /obj/item/weapon/gun/rifle/mpi_km/krinkov
 
 	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/icc_assaultcarbine = 6,
+		/obj/item/ammo_magazine/rifle/mpi_km/carbine/black = 6,
 	)
 
 	webbing_contents = list(
