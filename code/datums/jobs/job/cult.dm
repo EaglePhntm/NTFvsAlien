@@ -64,7 +64,6 @@ Your primary goal is to serve the hive, and ultimate goal is to liberate the col
 	multiple_outfits = TRUE
 	outfits = list(
 		/datum/outfit/job/cult/specialist/shade,
-		/datum/outfit/job/cult/specialist/watcher,
 		/datum/outfit/job/cult/specialist/flayer,
 	)
 	jobworth = list(

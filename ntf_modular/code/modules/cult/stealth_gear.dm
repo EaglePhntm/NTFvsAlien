@@ -4,10 +4,6 @@
 	name = "shroud of the unseen"
 	desc = "A stolen presence reduction device, smeared with dried resin and scratched with prayers to the queen mother. The hunters of the hive need no machine to go unseen, but flesh as weak as yours does. It hides whoever wears it on their back until its power runs out. Moving slowly makes it last, and violence gives you away. Serves as a satchel."
 
-/obj/item/storage/backpack/marine/satchel/scout_cloak/sniper/cult
-	name = "shroud of the watcher"
-	desc = "A stolen thermal cloak, stiff with dried resin. Shed skin from a real hunter has been stitched into the hood. It hides you almost completely while you stay still, and not at all while you move. Serves as a satchel."
-
 /obj/item/weapon/gun/smg/skorpion/silenced
 	starting_attachment_types = list(/obj/item/attachable/foldable/skorpion_stock, /obj/item/attachable/suppressor, /obj/item/attachable/magnetic_harness)
 
@@ -15,14 +11,8 @@
 	default_ammo_type = /obj/item/ammo_magazine/smg/uzi/extended
 	starting_attachment_types = list(/obj/item/attachable/suppressor, /obj/item/attachable/magnetic_harness)
 
-/obj/item/weapon/gun/rifle/chambered/silenced
-	starting_attachment_types = list(/obj/item/attachable/scope/unremovable/tl127, /obj/item/attachable/stock/tl127stock, /obj/item/attachable/suppressor)
-
 /obj/item/weapon/gun/rifle/som_carbine/black/silenced
 	starting_attachment_types = list(/obj/item/attachable/foldable/som_carbine, /obj/item/attachable/reddot, /obj/item/attachable/suppressor)
-
-/obj/item/weapon/gun/pistol/standard_pocketpistol/silenced
-	starting_attachment_types = list(/obj/item/attachable/suppressor)
 
 // ---- Kits ----
 
@@ -52,18 +42,6 @@
 		/obj/item/weapon/gun/smg/skorpion/silenced = 1,
 		/obj/item/ammo_magazine/smg/skorpion = 6,
 		/obj/item/explosive/grenade/smokebomb/cloak = 2,
-	)
-
-/obj/item/storage/box/crate/cult_kit/watcher
-	name = "watcher's kit"
-	desc = "\"The egg is patient. Be patient, and they will come to you.\" Holds a shroud that works while you stay still, a silenced bolt action rifle, and goggles for the dark."
-	kit_contents = list(
-		/obj/item/storage/backpack/marine/satchel/scout_cloak/sniper/cult = 1,
-		/obj/item/weapon/gun/rifle/chambered/silenced = 1,
-		/obj/item/ammo_magazine/rifle/chamberedrifle = 5,
-		/obj/item/clothing/glasses/night_vision = 1,
-		/obj/item/weapon/gun/pistol/standard_pocketpistol/silenced = 1,
-		/obj/item/ammo_magazine/pistol/standard_pocketpistol = 2,
 	)
 
 /obj/item/storage/box/crate/cult_kit/flayer
@@ -96,7 +74,7 @@
 				if(packed.type == thing)
 					amount++
 			TEST_ASSERT(amount == kit.kit_contents[thing], "[kit_type] has [amount] of [thing]")
-	for(var/gun_type in list(/obj/item/weapon/gun/smg/skorpion/silenced, /obj/item/weapon/gun/smg/uzi/silenced, /obj/item/weapon/gun/rifle/chambered/silenced, /obj/item/weapon/gun/rifle/som_carbine/black/silenced, /obj/item/weapon/gun/pistol/standard_pocketpistol/silenced))
+	for(var/gun_type in list(/obj/item/weapon/gun/smg/skorpion/silenced, /obj/item/weapon/gun/smg/uzi/silenced, /obj/item/weapon/gun/rifle/som_carbine/black/silenced))
 		var/obj/item/weapon/gun/gun = allocate(gun_type)
 		TEST_ASSERT(HAS_TRAIT(gun, TRAIT_GUN_SILENCED), "[gun_type] isn't silenced")
 

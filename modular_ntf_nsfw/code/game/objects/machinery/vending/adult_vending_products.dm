@@ -4697,7 +4697,6 @@
 	products = list(
 		"Kits" = list(
 			/obj/item/storage/box/crate/cult_kit/shade = 3,
-			/obj/item/storage/box/crate/cult_kit/watcher = 2,
 			/obj/item/storage/box/crate/cult_kit/flayer = 4,
 		),
 		"Stealth" = list(
@@ -4773,12 +4772,6 @@
 			/obj/item/weapon/gun/rifle/mpi_km/krinkov = 2,
 			/obj/item/weapon/gun/rifle/som_carbine/black/standard = 2,
 			/obj/item/ammo_magazine/rifle/mpi_km/carbine/black = 30,
-		),
-		"Marksman" = list(
-			/obj/item/weapon/gun/rifle/icc_sharpshooter = 2,
-			/obj/item/ammo_magazine/rifle/icc_sharpshooter = -1,
-			/obj/item/weapon/gun/rifle/chambered = 2,
-			/obj/item/ammo_magazine/rifle/chamberedrifle = -1,
 		),
 		"Grenades" = list(
 			/obj/item/explosive/grenade = 20,

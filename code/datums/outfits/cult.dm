@@ -171,20 +171,6 @@
 	)
 
 
-/datum/outfit/job/cult/specialist/watcher
-	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/sniper/cult
-	suit_store = /obj/item/weapon/gun/rifle/chambered/silenced
-	glasses = /obj/item/clothing/glasses/night_vision
-
-	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/chamberedrifle = 6,
-	)
-
-	webbing_contents = list(
-		/obj/item/explosive/grenade/smokebomb/cloak = 3,
-	)
-
-
 /datum/outfit/job/cult/specialist/flayer
 	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/cult
 	suit_store = /obj/item/weapon/gun/shotgun/pump/trenchgun
