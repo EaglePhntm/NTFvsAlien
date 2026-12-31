@@ -612,6 +612,10 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	engineer = SKILL_ENGINEER_METAL
 	leadership = SKILL_LEAD_TRAINED
 
+/datum/skills/sl/clf/cult // Only sect leaders and champions can build with plasteel.
+	construction = SKILL_CONSTRUCTION_PLASTEEL
+	engineer = SKILL_ENGINEER_PLASTEEL
+
 /datum/skills/sl/upp
 	name = "UPP Leader"
 	combat = SKILL_COMBAT_TRAINED
@@ -688,6 +692,8 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	combat = SKILL_COMBAT_TRAINED
 	medical = SKILL_MEDICAL_PRACTICED
 	surgery = SKILL_SURGERY_TRAINED
+	construction = SKILL_CONSTRUCTION_PLASTEEL
+	engineer = SKILL_ENGINEER_PLASTEEL
 	leadership = SKILL_LEAD_EXPERT
 	smartgun = SKILL_SMART_TRAINED //CoE armory has a chance to spawn a free SG29 the champion can use
 

@@ -93,12 +93,6 @@
 /datum/job/cult/standard
 	html_description = "<b>Duty</b>: Serve the hive. Fight for it, build for it, and bring it hosts."
 
-/datum/job/cult/medic
-	html_description = "<b>Duty</b>: Serve the hive by keeping its human followers alive."
-
-/datum/job/cult/tech
-	html_description = "<b>Duty</b>: Serve the hive. Build the cult's defenses, and break other people's."
-
 /datum/job/cult/specialist
 	html_description = "<b>Duty</b>: Serve the hive as one of the cult's strongest fighters."
 

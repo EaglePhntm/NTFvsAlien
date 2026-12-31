@@ -193,9 +193,6 @@
 /datum/arrival_role/cultist/leader
 	job = /datum/job/cult/leader
 
-/datum/arrival_role/cultist/medic
-	job = /datum/job/cult/medic
-
 /// Cultists wake it up instead of crushing it. It only leaps at people who aren't with the hive.
 /obj/item/clothing/mask/facehugger/stasis/attack_self(mob/user)
 	if(!stasis || stat == DEAD || !ishuman(user) || !issamexenohive(user))

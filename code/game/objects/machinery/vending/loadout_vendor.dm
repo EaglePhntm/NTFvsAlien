@@ -132,7 +132,6 @@
 	faction = VENDOR_FACTION_CULT
 	categories = list(
 		"Cultist",
-		"Cultist Mender",
 		"Cultist Sect Leader",
 		"Cult Synthetic",
 	)

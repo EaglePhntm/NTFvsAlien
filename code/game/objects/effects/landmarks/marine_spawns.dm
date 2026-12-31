@@ -214,7 +214,7 @@
 
 /obj/effect/landmark/start/job/cult/medic
 	icon_state = "Shaft Miner"
-	job = /datum/job/cult/medic
+	job = /datum/job/cult/standard // The cult has no medics of its own any more. Maps still have their spawn points.
 
 /obj/effect/landmark/start/job/cult/specialist
 	icon_state = "Shaft Miner"

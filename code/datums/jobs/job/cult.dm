@@ -30,6 +30,7 @@
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"As a Xeno cultist, you are an ex worker of the colonies or a defector from one of the main factions. Whatever your reasons, you are now a servant of Xenomorphs and the cult of evolution, xenomorphs, the overevolved beings that you must serve.
 You can understand but not speak xeno language but they can understand your language already, Obey your Xenomorph masters.
+You hear the hivemind, and can speak to the hive and the rest of the cult through it. Start your message with <b>:a</b> or <b>.a</b> to do so.
 Your primary goal is to serve the hive, and ultimate goal is to liberate the colonies from all forces so the Xenos may reclaim the lands and spread their kind across the sector until all are ascended into xenohood."}
 
 //Cultist
@@ -43,37 +44,11 @@ Your primary goal is to serve the hive, and ultimate goal is to liberate the col
 	outfits = list(
 		/datum/outfit/job/cult/standard/uzi,
 		/datum/outfit/job/cult/standard/skorpion,
-		/datum/outfit/job/cult/standard/mpi_km,
+		/datum/outfit/job/cult/standard/knives,
 		/datum/outfit/job/cult/standard/shotgun,
 		/datum/outfit/job/cult/standard/garand,
 		/datum/outfit/job/cult/standard/fanatic,
 		/datum/outfit/job/cult/standard/som_smg,
-	)
-
-//Cultist Mender
-/datum/job/cult/medic
-	title = "Cultist Mender"
-	paygrade = "CLTM"
-	comm_title = "CLTM"
-	minimap_icon = "CLTM"
-	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
-	skills_type = /datum/skills/combat_medic/crafty
-	outfit = /datum/outfit/job/cult/medic/uzi
-	multiple_outfits = TRUE
-	outfits = list(
-		/datum/outfit/job/cult/medic/uzi,
-		/datum/outfit/job/cult/medic/skorpion,
-		/datum/outfit/job/cult/medic/paladin,
-	)
-	access = ALL_CULT_ACCESS
-	minimal_access = ALL_CULT_ACCESS
-	jobworth = list(
-		/datum/job/terragov/squad/smartgunner = SMARTIE_POINTS_MEDIUM,
-		/datum/job/terragov/squad/specialist = SMARTIE_POINTS_MEDIUM,
-		/datum/job/terragov/squad/corpsman = SMARTIE_POINTS_REGULAR,
-		/datum/job/terragov/squad/engineer = SMARTIE_POINTS_REGULAR,
-		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
-		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 
 //Cultist Champion
@@ -89,9 +64,8 @@ Your primary goal is to serve the hive, and ultimate goal is to liberate the col
 	minimal_access = ALL_CULT_ACCESS
 	multiple_outfits = TRUE
 	outfits = list(
-		/datum/outfit/job/cult/specialist/dpm,
-		/datum/outfit/job/cult/specialist/clf_heavyrifle,
-		/datum/outfit/job/cult/specialist/clf_heavymachinegun,
+		/datum/outfit/job/cult/specialist/shade,
+		/datum/outfit/job/cult/specialist/flayer,
 	)
 	jobworth = list(
 		/datum/job/terragov/squad/smartgunner = SMARTIE_POINTS_HIGH,
@@ -110,15 +84,13 @@ Your primary goal is to serve the hive, and ultimate goal is to liberate the col
 	comm_title = "CLTL"
 	minimap_icon = "CLTL"
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
-	skills_type = /datum/skills/sl/clf // Named before the cult had a faction of its own.
-	outfit = /datum/outfit/job/cult/leader/assault_rifle
+	skills_type = /datum/skills/sl/clf/cult
+	outfit = /datum/outfit/job/cult/leader/pdw
 	multiple_outfits = TRUE
 	outfits = list(
-		/datum/outfit/job/cult/leader/assault_rifle,
-		/datum/outfit/job/cult/leader/mpi_km,
-		/datum/outfit/job/cult/leader/som_rifle,
-		/datum/outfit/job/cult/leader/upp_rifle,
-		/datum/outfit/job/cult/leader/lmg_d,
+		/datum/outfit/job/cult/leader/pdw,
+		/datum/outfit/job/cult/leader/uzi,
+		/datum/outfit/job/cult/leader/trenchgun,
 	)
 	supervisors = "the xenomorphs"
 	jobworth = list(
@@ -215,24 +187,6 @@ Your primary goal is to serve the hive, and ultimate goal is to liberate the col
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"Your primary job is to support and assist all cult departments and personnel on-board.
 In addition, being a Synthetic gives you knowledge in every field and specialization possible on-board the ship."}
-
-/datum/job/cult/tech
-	title = "Cultist Technomancer"
-	paygrade = "CLTW"
-	comm_title = "CLTW"
-	minimap_icon = "CLT4"
-	skills_type = /datum/skills/combat_engineer
-	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
-	outfit = /datum/outfit/job/cult/tech
-	multiple_outfits = FALSE
-	jobworth = list(
-		/datum/job/terragov/squad/smartgunner = SMARTIE_POINTS_MEDIUM,
-		/datum/job/terragov/squad/specialist = SMARTIE_POINTS_MEDIUM,
-		/datum/job/terragov/squad/corpsman = SMARTIE_POINTS_REGULAR,
-		/datum/job/terragov/squad/engineer = SMARTIE_POINTS_REGULAR,
-		/datum/job/terragov/silicon/synthetic = SYNTH_POINTS_REGULAR,
-		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
-	)
 
 /datum/job/cult/mo
 	title = "Cultist Archmender"
