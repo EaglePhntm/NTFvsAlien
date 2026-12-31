@@ -119,7 +119,7 @@
 	var/static/list/payloads = list(
 		"HE" = /datum/ammo/grenade_container/exosuit,
 		"frag" = /datum/ammo/grenade_container/exosuit/frag,
-		"HEAT" = /datum/ammo/rocket/atgun_shell,
+		"HEAT" = /datum/ammo/rocket/recoilless/heat/exosuit,
 	)
 	var/payload = "HE"
 

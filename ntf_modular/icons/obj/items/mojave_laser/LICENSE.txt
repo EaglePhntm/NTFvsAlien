@@ -1,0 +1,7 @@
+projectiles_muzzle.dmi, projectiles_tracer.dmi and projectiles_impact.dmi
+are unchanged copies from Mojave Sun, mojave/icons/objects/projectiles/.
+https://github.com/Mojave-Sun/mojave-sun
+
+Credit Mojave Sun. Their mojave/ icons are licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0.
+https://creativecommons.org/licenses/by-nc-sa/3.0/

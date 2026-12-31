@@ -181,12 +181,7 @@
 
 /// TRUE for a shaped charge: its jet always finds a component, whether or not it hits the pilot.
 /obj/vehicle/sealed/mecha/modular/proc/is_shaped_charge(datum/ammo/ammo)
-	var/static/list/shaped_charges = typecacheof(list(
-		/datum/ammo/rocket/recoilless/heat,
-		/datum/ammo/rocket/som/heat,
-		/datum/ammo/rocket/icc_lowvel_heat,
-	))
-	return !!shaped_charges[ammo.type]
+	return istype(ammo, /datum/ammo/heat_jet)
 
 /// How much of a shot at the chest gets inside, 0-1.
 /obj/vehicle/sealed/mecha/modular/proc/get_component_share(atom/movable/projectile/shot, attack_dir)

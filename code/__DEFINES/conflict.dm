@@ -42,6 +42,9 @@
 //Ammo defines for gun/projectile related things.
 //ammo_behavior_flags
 
+/// An ammo hit hook delivered the impact itself. Skip the carrier's bullet_act.
+#define AMMO_HIT_HANDLED "ammo_hit_handled"
+
 ///Ammo will impact a targeted open turf instead of continuing past it
 #define AMMO_TARGET_TURF (1<<0)
 ///Xeno type projectile

@@ -252,7 +252,10 @@
 	rolled_zone = zone
 
 /obj/vehicle/sealed/mecha/modular/bullet_act(atom/movable/projectile/proj)
-	var/zone = proj == rolled_projectile ? rolled_zone : roll_hit_zone(proj)
+	// A contact jet hits the same part that set off the warhead.
+	var/atom/movable/projectile/hitscan/heat_jet/jet = proj
+	var/already_rolled = proj == rolled_projectile || (istype(jet) && jet.carrier && jet.carrier == rolled_projectile)
+	var/zone = already_rolled ? rolled_zone : roll_hit_zone(proj)
 	rolled_projectile = null
 	rolled_zone = null
 	if(!zone)
@@ -284,6 +287,9 @@
 	// carries.
 	var/carried = proj.damage
 	var/pilot_damage = pilot ? carried * pilot_share : 0
+	// Through intact armour the hull takes the balance. A shot through an opening can miss the hull entirely.
+	if(shaped_charge && ishuman(pilot) && body?.is_enclosed() && !body.is_wrecked())
+		pilot_damage = min(pilot_damage, proj.ammo.get_human_damage_limit(pilot, zone))
 	if(pilot_damage < carried)
 		proj.damage = carried - pilot_damage
 		pending_hit_zone = zone

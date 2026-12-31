@@ -85,6 +85,12 @@
 	var/datum/limb/target = isorgan(def_zone) ? def_zone : get_limb(def_zone)
 	var/datum/power_section/section = target && frame.section_for_limb(target)
 	if(section?.has_plating())
+		var/datum/ammo/heat_jet/jet = shot.ammo
+		if(istype(jet) && !section.is_broken())
+			// The plate breaks up the jet without soaking any of the wearer's hit.
+			section.take_damage(jet.plate_wear)
+			Knockdown(jet.plated_knockdown, ignore_canstun = TRUE)
+			return
 		return section.absorb(., armor_type, damage_amount)
 
 /mob/living/carbon/human/ex_act(severity)
@@ -92,8 +98,30 @@
 	var/strength = POWER_ARMOR_STRIKE_SMALL
 	if(severity <= EXPLODE_HEAVY)
 		strength = severity <= EXPLODE_DEVASTATE ? POWER_ARMOR_STRIKE_BIG : POWER_ARMOR_STRIKE_MEDIUM
-	frame?.record_hit(null, "explosion", strength)
-	return ..()
+	if(!frame || (status_flags & GODMODE))
+		return ..()
+	frame.record_hit(null, "explosion", strength)
+	// Resolve the wearer's wounds against the protection they had when the blast arrived.
+	var/previous = frame.resolving_blast
+	frame.resolving_blast = TRUE
+	. = ..()
+	if(QDELETED(frame))
+		return
+	frame.resolving_blast = previous
+	var/wear = 0
+	switch(severity)
+		if(EXPLODE_WEAK)
+			wear = 10
+		if(EXPLODE_LIGHT)
+			wear = 60
+		if(EXPLODE_HEAVY, EXPLODE_DEVASTATE)
+			wear = POWER_ARMOR_MAX_INTEGRITY
+	frame.apply_blast_wear(wear)
+
+/datum/power_frame/proc/apply_blast_wear(wear)
+	for(var/key in sections)
+		var/datum/power_section/section = sections[key]
+		section.take_damage(wear)
 
 /mob/living/carbon/human/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount, damage_type, armor_type, effects, armor_penetration, isrightclick)
 	var/datum/power_frame/frame = get_power_frame()

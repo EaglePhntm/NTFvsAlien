@@ -47,6 +47,8 @@ GLOBAL_LIST_INIT(no_sticky_resin, typecacheof(list(/obj/item/clothing/mask/faceh
 	var/scatter = 0
 	///This is the base damage of the bullet as it is fired
 	var/damage = 0
+	/// Maximum damage transferred to a human before armour. Zero means unrestricted.
+	var/human_damage_limit = 0
 	///How much damage the bullet loses per turf traveled
 	var/damage_falloff = 1
 	///BRUTE, BURN, TOX, OXY, CLONE are the only things that should be in here
@@ -89,6 +91,9 @@ GLOBAL_LIST_INIT(no_sticky_resin, typecacheof(list(/obj/item/clothing/mask/faceh
 	var/incendiary_strength = 10
 	///Plasma drained from xenos on hit
 	var/plasma_drain = 0
+
+/datum/ammo/proc/get_human_damage_limit(mob/living/carbon/human/target, zone)
+	return human_damage_limit
 
 /datum/ammo/proc/do_at_max_range(turf/target_turf, atom/movable/projectile/proj)
 	return

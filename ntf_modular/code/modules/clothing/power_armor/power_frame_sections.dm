@@ -161,13 +161,14 @@ GLOBAL_VAR_INIT(power_armor_blocked_slash_stamina, 5)
 	return clamp(plating.getRating(armor_type) * factor, 0, POWER_ARMOR_MAX_REDUCTION)
 
 /// Armor and penetration have already been resolved. Never apply the percentage twice.
-/// `raw_damage` is the hit before armor: fire and acid eat at the plates themselves.
+/// Fire and acid use raw damage. Explosions wear each section once in ex_act.
 /datum/power_section/proc/absorb(damage, armor_type, raw_damage = damage, atom/attacker)
 	. = max(0, damage)
 	if(!has_plating() || is_broken())
 		return
 	. = max(0, damage - get_threshold(armor_type, attacker))
-	take_damage((armor_type == FIRE || armor_type == ACID ? raw_damage : damage) * POWER_ARMOR_WEAR_RATE)
+	if(armor_type != BOMB || !frame.resolving_blast)
+		take_damage((armor_type == FIRE || armor_type == ACID ? raw_damage : damage) * POWER_ARMOR_WEAR_RATE)
 
 /datum/power_section/proc/take_damage(amount)
 	if(amount <= 0 || !has_plating() || is_broken())
