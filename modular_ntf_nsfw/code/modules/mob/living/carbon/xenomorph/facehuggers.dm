@@ -1,14 +1,15 @@
-//facehuggers which dont die after job's done but persist and are harder to remove.
-
-// Adult latching huggers are the only huggers that use the extra adult slots and sprites.
-/obj/item/clothing/mask/facehugger/latching
+// There are two kinds of facehugger. The normal ones are the parent type: they can go for three slots, leave an embryo and die.
+// Latching ones are their children, further down, and stay on. What all huggers do belongs on the parent.
+/obj/item/clothing/mask/facehugger
 	equip_slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_UNDERWEAR|ITEM_SLOT_SHIRT
 	worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face", slot_underwear_str = "facehugger_crotch", slot_shirt_str = "facehugger_back")
 	worn_icon_list = list(slot_wear_mask_str = 'ntf_modular/icons/Xeno/Effects.dmi', slot_underwear_str = 'ntf_modular/icons/Xeno/Effects.dmi', slot_shirt_str = 'ntf_modular/icons/Xeno/Effects.dmi')
+
+//facehuggers which dont die after job's done but persist and are harder to remove.
+/obj/item/clothing/mask/facehugger/latching
 	name = "evolved larval facehugger"
 	desc = "It has some sort of weird pulsating gigantic (for it's size) alien cock with bountiful massive balls and a strong boney tail."
 	face_tint = TINT_5 //we want those to let more sight since they are persistent
-	var/target_hole = HOLE_MOUTH
 	var/filter_color
 	var/datum/reagent/injected_chemical_type
 	var/amount_injected = 8
@@ -139,10 +140,9 @@
 		thrust_effect()
 
 /obj/item/clothing/mask/facehugger/latching/dropped(mob/user)
+	clear_latching_user()
 	if(QDELETED(src))
 		return
-	if(wearer)
-		UnregisterSignal(wearer, COMSIG_LIVING_IGNITED)
 	reset_attach_status()
 	if(QDELETED(src))
 		return
@@ -409,6 +409,10 @@
 
 //lets change eggs to have a new state of maturity
 
+/datum/action/ability/xeno_action/lay_egg
+	/// What advanced eggs have in them when we can't select a hugger
+	var/hugger_to_use = /obj/item/clothing/mask/facehugger/latching
+
 /datum/action/ability/xeno_action/lay_egg/advanced
 	name = "Lay Egg (Latching)"
 	desc = "Create an egg that will grow a larval hugger after a short delay. Empty eggs can have huggers inserted into them. Right click to toggle laying alternate latching variant."
@@ -631,7 +635,7 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 
 // The following overrides restore the adult attachment and impregnation paths.
 
-/obj/item/clothing/mask/facehugger/latching/try_attach(mob/living/hugged, mob/user, no_evade)
+/obj/item/clothing/mask/facehugger/try_attach(mob/living/hugged, mob/user, no_evade)
 	set_throwing(FALSE)
 	leaping = FALSE
 	update_icon()
@@ -729,7 +733,7 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 	hugged.equip_to_slot(src, SLOT_WEAR_MASK)
 	return TRUE
 
-/obj/item/clothing/mask/facehugger/latching/proc/attempt_lewd_attach(mob/living/carbon/human/target)
+/obj/item/clothing/mask/facehugger/proc/attempt_lewd_attach(mob/living/carbon/human/target)
 	target_hole = pick(HOLE_MOUTH, HOLE_VAGINA, HOLE_ASS)
 	if(target.wear_mask)
 		var/obj/item/clothing/mask/W = target.wear_mask
@@ -780,39 +784,51 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 	target_hole = HOLE_MOUTH //default to mouth
 	return FALSE //will mean its a non lewd hug if there is nothing blocking face and it picked mouth.
 
+/obj/item/clothing/mask/facehugger/try_impregnate(mob/living/carbon/human/target)
+	//ADD_TRAIT(src, TRAIT_NODROP, HUGGER_TRAIT)
+	var/as_planned = target?.wear_mask == src  || target?.w_underwear == src || target?.w_undershirt == src
+	var/flags = SEXPREF_ALL
+	if(target?.client)
+		flags = target.client.prefs.sex_pref_flags
+	if((target.can_be_facehugged(src, FALSE, FALSE, TRUE)) && !sterile && as_planned && can_implant_embryo(target)) //is hugger still on face and can they still be impregnated
+		if(source && (hivenumber == source.get_xeno_hivenumber()))
+			implant_embryo(target, target_hole, source = source)
+		else
+			implant_embryo(target, target_hole, force_xenohive = hivenumber)
+		sterile = TRUE
+		kill_hugger()
+	else
+		reset_attach_status(as_planned)
+		playsound(loc, 'sound/voice/alien/facehugger_dies.ogg', 25, 1, MEDIUM_SOUND_RANGE)
+		activetimer = addtimer(CALLBACK(src, PROC_REF(go_active)), activate_time, TIMER_STOPPABLE|TIMER_UNIQUE)
+		update_icon()
+	if(as_planned)
+		var/damage = 15
+		if(sterile || target.status_flags & XENO_HOST)
+			if(!target.client || (flags & SEXPREF_FACEHUGGER_LEWD))
+				switch(target_hole)
+					if(HOLE_MOUTH)
+						target.visible_message("<span class='danger'>[src] falls limp after fucking [target]'s face with it's proboscis!</span>")
+					if(HOLE_ASS)
+						target.visible_message("<span class='danger'>[src] falls limp after fucking [target]'s ass!</span>")
+					if(HOLE_VAGINA)
+						target.visible_message("<span class='danger'>[src] falls limp after fucking [target.gender==MALE ? "itself on [target]'s cock" : "[target]'s vagina"]!</span>")
+			if(ismonkey(target))
+				damage = target.check_shields(COMBAT_MELEE_ATTACK, damage, MELEE, shield_flags = SHIELD_FLAG_XENOMORPH)
+				if(damage)
+					target.apply_damage(damage, BRUTE, BODY_ZONE_PRECISE_GROIN, MELEE, updating_health = TRUE)
+		else //Huggered but not impregnated, deal damage.
+			if((flags & SEXPREF_FACEHUGGER_LEWD))
+				target.visible_message(span_danger("[src] frantically claws and fucks [target] before falling down!"),span_danger("[src] frantically claws and fucks you before falling down! Auugh!"))
+			else
+				target.visible_message(span_danger("[src] frantically claws [target] before falling down!"),span_danger("[src] frantically claws you before falling down! Auugh!"))
+			damage = target.check_shields(COMBAT_MELEE_ATTACK, damage, MELEE, shield_flags = SHIELD_FLAG_XENOMORPH)
+			if(damage)
+				target.apply_damage(damage, BRUTE, BODY_ZONE_PRECISE_GROIN, MELEE, updating_health = TRUE)
+
 /// Kills the hugger, should be self explanatory
 
 /mob/living/carbon/human/can_be_facehugged(obj/item/clothing/mask/facehugger/F, check_death = TRUE, check_mask = TRUE, provoked = FALSE)
-	if(!istype(F, /obj/item/clothing/mask/facehugger/latching))
-		if(check_death && stat == DEAD)
-			return FALSE
-
-		if(!provoked && F.issamexenohive(src)) //Check for our hive
-			return FALSE
-
-		if(F.combat_hugger) //Combat huggers will attack anything else
-			return TRUE
-
-		if((status_flags & GODMODE) || F.stat == DEAD)
-			return FALSE
-
-		if(species?.species_flags & SPECIES_NO_HUG)
-			return FALSE
-
-		if(is_on_fire())
-			return FALSE
-
-		if(check_mask && wear_mask)
-			var/obj/item/W = wear_mask
-			if(HAS_TRAIT(W, TRAIT_NODROP))
-				return FALSE
-			if(istype(W, /obj/item/clothing/mask/facehugger))
-				var/obj/item/clothing/mask/facehugger/hugger = W
-				if(hugger.stat != DEAD)
-					return FALSE
-
-		return TRUE
-
 	if(check_death && stat == DEAD)
 		return FALSE
 
@@ -856,9 +872,9 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 
 	return TRUE
 
-// Adult attachment behavior lives only on the explicit latching hugger types.
-// Base facehuggers and combat huggers keep the safe mask-slot-only behavior.
-/obj/item/clothing/mask/facehugger/latching/facehugger_register_source(mob/living/carbon/xenomorph/S)
+// Restore the original NTF lewd attachment behavior for facehuggers only when
+// the module is compiled. The non-adult base only targets the mask slot.
+/obj/item/clothing/mask/facehugger/facehugger_register_source(mob/living/carbon/xenomorph/S)
 	. = ..()
 	if(!isxenofacehugger(source))
 		return
@@ -869,19 +885,13 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 	if(!(flags & SEXPREF_FACEHUGGER_LEWD))
 		worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_stop", slot_underwear_str = "facehugger_crotch_stop", slot_shirt_str = "facehugger_back_stop")
 
-/obj/item/clothing/mask/facehugger/latching/equipped(mob/living/user, slot)
+/obj/item/clothing/mask/facehugger/equipped(mob/living/user, slot)
 	. = ..()
 	if(!user)
 		return
 	if(slot != SLOT_WEAR_MASK && slot != SLOT_UNDERWEAR && slot != SLOT_SHIRT)
-		if(istype(src, /obj/item/clothing/mask/facehugger/latching))
-			var/obj/item/clothing/mask/facehugger/latching/L = src
-			L.clear_latching_user()
 		return
 	if(stat == DEAD)
-		if(istype(src, /obj/item/clothing/mask/facehugger/latching))
-			var/obj/item/clothing/mask/facehugger/latching/L = src
-			L.clear_latching_user()
 		return
 	var/flags = SEXPREF_ALL
 	if(user.client)
@@ -904,13 +914,19 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 			addtimer(CALLBACK(src, PROC_REF(try_impregnate), user), IMPREGNATION_TIME)
 	if(!sterile && (!user.client || (flags & SEXPREF_FACEHUGGER_LEWD)) && !istype(src, /obj/item/clothing/mask/facehugger/latching))
 		playsound(src, 'modular_ntf_nsfw/sound/effects/alien_plapping.ogg', 5)
-	if(istype(src, /obj/item/clothing/mask/facehugger/latching))
-		var/obj/item/clothing/mask/facehugger/latching/L = src
-		L.setup_latching(user)
+
+/// Latching huggers do what every hugger does when put on, and then hold on to their wearer
+/obj/item/clothing/mask/facehugger/latching/equipped(mob/living/user, slot)
+	. = ..()
+	if(!user || stat == DEAD || (slot != SLOT_WEAR_MASK && slot != SLOT_UNDERWEAR && slot != SLOT_SHIRT))
+		clear_latching_user()
+		return
+	setup_latching(user)
 
 /obj/item/clothing/mask/facehugger/latching/proc/setup_latching(mob/living/user)
 	if(user.sexcon && !user.sexcon.can_use_vagina() && target_hole == HOLE_VAGINA)
 		target_hole = HOLE_ASS
+	clear_latching_user() // It may go from one slot to another.
 	wearer = user
 	COOLDOWN_START(src, implant_cooldown, special_effect_delay/2)
 	RegisterSignal(wearer, COMSIG_LIVING_IGNITED, PROC_REF(burn_moment))
