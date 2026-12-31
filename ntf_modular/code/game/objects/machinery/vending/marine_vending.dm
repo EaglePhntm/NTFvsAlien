@@ -2568,7 +2568,7 @@
 
 /obj/machinery/vending/weapon/cult
 	name = "Cult weapon stash"
-	desc = "Blades, quiet guns and shrouds, laid out like offerings and slick with something that isn't oil. Everything the faithful need to bring the hive its hosts."
+	desc = "Blades and quiet guns, laid out like offerings and slick with something that isn't oil. Everything the faithful need to bring the hive its hosts."
 	icon_state = "marinearmory"
 	icon_vend = "marinearmory-vend"
 	icon_deny = "marinearmory"
@@ -2583,7 +2583,7 @@
 			/obj/item/storage/box/crate/cult_kit/flayer = 4,
 		),
 		"Stealth" = list(
-			/obj/item/storage/backpack/marine/satchel/scout_cloak/cult = 3,
+			/obj/item/storage/backpack/marine/satchel/scout_cloak/cult = 1,
 			/obj/item/attachable/suppressor = -1,
 			/obj/item/clothing/glasses/night_vision = 4,
 			/obj/item/armor_module/module/mirage = 3,
@@ -2601,11 +2601,11 @@
 		"Sidearm" = list(
 			/obj/item/weapon/gun/pistol/icc_dpistol = -1,
 			/obj/item/ammo_magazine/pistol/icc_dpistol = -1,
-			/obj/item/weapon/gun/pistol/vsd_pistol = 8,
+			/obj/item/weapon/gun/pistol/vsd_pistol/silenced = 8,
 			/obj/item/ammo_magazine/pistol/vsd_pistol = -1,
-			/obj/item/weapon/gun/pistol/standard_pocketpistol = 8,
+			/obj/item/weapon/gun/pistol/standard_pocketpistol/silenced = 8,
 			/obj/item/ammo_magazine/pistol/standard_pocketpistol = -1,
-			/obj/item/weapon/gun/revolver/upp = 8,
+			/obj/item/weapon/gun/revolver/upp/silenced = 8,
 			/obj/item/ammo_magazine/revolver/upp = -1,
 			/obj/item/weapon/gun/revolver/judge = 1,
 			/obj/item/ammo_magazine/revolver/judge = -1,
@@ -2617,20 +2617,20 @@
 			/obj/item/ammo_magazine/pistol/g22tranq = 4,
 		),
 		"SMGs" = list(
-			/obj/item/weapon/gun/smg/skorpion = 8,
+			/obj/item/weapon/gun/smg/skorpion/silenced = 8,
 			/obj/item/ammo_magazine/smg/skorpion = -1,
-			/obj/item/weapon/gun/smg/uzi = 8,
+			/obj/item/weapon/gun/smg/uzi/silenced = 8,
 			/obj/item/ammo_magazine/smg/uzi = -1,
 			/obj/item/ammo_magazine/smg/uzi/extended = 15,
-			/obj/item/weapon/gun/smg/som = 4,
+			/obj/item/weapon/gun/smg/som/silenced = 4,
 			/obj/item/ammo_magazine/smg/som = -1,
 			/obj/item/ammo_magazine/smg/som/rubber = -1,
 			/obj/item/ammo_magazine/smg/som/ap = 8,
 			/obj/item/ammo_magazine/smg/som/incendiary = 5,
 			/obj/item/ammo_magazine/smg/som/squashhead = 3,
-			/obj/item/weapon/gun/smg/icc_machinepistol = 7,
+			/obj/item/weapon/gun/smg/icc_machinepistol/silenced = 7,
 			/obj/item/ammo_magazine/smg/icc_machinepistol = -1,
-			/obj/item/weapon/gun/smg/icc_pdw = 5,
+			/obj/item/weapon/gun/smg/icc_pdw/silenced = 5,
 			/obj/item/ammo_magazine/smg/icc_pdw = -1,
 		),
 		"Shotgun" = list(
@@ -2650,11 +2650,6 @@
 			/obj/item/ammo_magazine/handful/tracker = 5,
 			/obj/item/ammo_magazine/handful/beanbag = -1,
 			/obj/item/ammo_magazine/handful/rubber_pellet = -1,
-		),
-		"Rifles" = list(
-			/obj/item/weapon/gun/rifle/mpi_km/krinkov = 2,
-			/obj/item/weapon/gun/rifle/som_carbine/black/standard = 2,
-			/obj/item/ammo_magazine/rifle/mpi_km/carbine/black = 30,
 		),
 		"Grenades" = list(
 			/obj/item/explosive/grenade = 20,

@@ -27,7 +27,7 @@
 /datum/outfit/job/cult/standard/uzi
 	back = /obj/item/storage/backpack
 	belt = /obj/item/storage/belt/knifepouch
-	suit_store = /obj/item/weapon/gun/smg/uzi/mag_harness
+	suit_store = /obj/item/weapon/gun/smg/uzi/silenced
 
 /datum/outfit/job/cult/standard/uzi/update_contents()
 	backpack_contents += list(
@@ -39,7 +39,7 @@
 /datum/outfit/job/cult/standard/skorpion
 	back = /obj/item/storage/backpack
 	belt = /obj/item/weapon/gun/shotgun/double/sawn
-	suit_store = /obj/item/weapon/gun/smg/skorpion/mag_harness
+	suit_store = /obj/item/weapon/gun/smg/skorpion/silenced
 
 /datum/outfit/job/cult/standard/skorpion/update_contents()
 	backpack_contents += list(
@@ -53,7 +53,7 @@
 	suit_store = /obj/item/storage/holster/blade/machete/full
 	l_pocket = /obj/item/storage/pouch/pistol
 	l_pocket_contents = list(
-		/obj/item/weapon/gun/pistol/vsd_pistol = 1,
+		/obj/item/weapon/gun/pistol/vsd_pistol/silenced = 1,
 	)
 
 	backpack_contents = list(
@@ -86,7 +86,7 @@
 	wear_suit = /obj/item/clothing/suit/storage/marine/boomvest/fast
 	l_hand = /obj/item/clothing/suit/modular/cult/cultist_robe
 	belt = /obj/item/weapon/gun/shotgun/double/sawn
-	suit_store = /obj/item/weapon/gun/smg/skorpion/mag_harness
+	suit_store = /obj/item/weapon/gun/smg/skorpion/silenced
 
 /datum/outfit/job/cult/standard/fanatic/update_contents()
 	backpack_contents += list(
@@ -98,7 +98,7 @@
 
 /datum/outfit/job/cult/standard/som_smg
 	belt = /obj/item/storage/belt/marine/som
-	suit_store = /obj/item/weapon/gun/smg/som/basic
+	suit_store = /obj/item/weapon/gun/smg/som/silenced
 	belt_contents = list(
 		/obj/item/ammo_magazine/smg/som = 6,
 	)
@@ -139,6 +139,7 @@
 	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	gloves = /obj/item/clothing/gloves/black
 	head = /obj/item/clothing/head/helmet/marine
+	glasses = /obj/item/clothing/glasses/night_vision
 	r_pocket = /obj/item/storage/pouch/pistol
 	l_pocket = /obj/item/storage/pouch/medical_injectors/firstaid
 	back = /obj/item/storage/backpack/cultpack
@@ -155,11 +156,10 @@
 	)
 
 	r_pocket_contents = list(
-		/obj/item/weapon/gun/pistol/highpower = 1,
+		/obj/item/weapon/gun/pistol/highpower/silenced = 1,
 	)
 
 /datum/outfit/job/cult/specialist/shade
-	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/cult
 	suit_store = /obj/item/weapon/gun/smg/skorpion/silenced
 
 	belt_contents = list(
@@ -172,7 +172,6 @@
 
 
 /datum/outfit/job/cult/specialist/flayer
-	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/cult
 	suit_store = /obj/item/weapon/gun/shotgun/pump/trenchgun
 	belt = /obj/item/storage/belt/shotgun
 
@@ -218,39 +217,12 @@
 	)
 
 	r_pocket_contents = list(
-		/obj/item/weapon/gun/pistol/highpower = 1,
-	)
-
-
-/datum/outfit/job/cult/leader/krinkov
-	suit_store = /obj/item/weapon/gun/rifle/mpi_km/krinkov
-
-	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/mpi_km/carbine/black = 6,
-	)
-
-	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 2,
-		/obj/item/explosive/grenade/smokebomb/cloak = 2,
-	)
-
-
-/datum/outfit/job/cult/leader/carbine
-	suit_store = /obj/item/weapon/gun/rifle/som_carbine/black/silenced
-	belt = /obj/item/storage/belt/marine/som
-
-	belt_contents = list(
-		/obj/item/ammo_magazine/rifle/mpi_km/carbine/black = 6,
-	)
-
-	webbing_contents = list(
-		/obj/item/explosive/grenade/stick = 2,
-		/obj/item/explosive/grenade/smokebomb/cloak = 2,
+		/obj/item/weapon/gun/pistol/highpower/silenced = 1,
 	)
 
 
 /datum/outfit/job/cult/leader/pdw
-	suit_store = /obj/item/weapon/gun/smg/icc_pdw
+	suit_store = /obj/item/weapon/gun/smg/icc_pdw/silenced
 
 	belt_contents = list(
 		/obj/item/ammo_magazine/smg/icc_pdw = 6,
@@ -310,7 +282,7 @@
 	w_uniform = /obj/item/clothing/under/rank/medical/blue
 	wear_suit = /obj/item/clothing/suit/modular/cult/cultist_robe
 	shoes = /obj/item/clothing/shoes/marine/clf/full
-	back = /obj/item/storage/backpack/lightpack
+	back = /obj/item/storage/backpack/marine/satchel/scout_cloak/cult // The only one of the cult who starts with it.
 	gloves = /obj/item/clothing/gloves/latex
 	glasses = /obj/item/clothing/glasses/hud/health
 	r_pocket = /obj/item/storage/pouch/surgery
@@ -352,7 +324,7 @@
 	)
 
 	r_pocket_contents = list(
-		/obj/item/weapon/gun/pistol/highpower = 1,
+		/obj/item/weapon/gun/pistol/highpower/silenced = 1,
 	)
 
 	webbing_contents = list(

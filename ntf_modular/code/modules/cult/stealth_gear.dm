@@ -11,8 +11,26 @@
 	default_ammo_type = /obj/item/ammo_magazine/smg/uzi/extended
 	starting_attachment_types = list(/obj/item/attachable/suppressor, /obj/item/attachable/magnetic_harness)
 
-/obj/item/weapon/gun/rifle/som_carbine/black/silenced
-	starting_attachment_types = list(/obj/item/attachable/foldable/som_carbine, /obj/item/attachable/reddot, /obj/item/attachable/suppressor)
+/obj/item/weapon/gun/smg/som/silenced
+	starting_attachment_types = list(/obj/item/attachable/verticalgrip, /obj/item/attachable/magnetic_harness, /obj/item/attachable/suppressor)
+
+/obj/item/weapon/gun/smg/icc_pdw/silenced
+	starting_attachment_types = list(/obj/item/attachable/stock/icc_pdw, /obj/item/attachable/suppressor)
+
+/obj/item/weapon/gun/smg/icc_machinepistol/silenced
+	starting_attachment_types = list(/obj/item/attachable/foldable/icc_machinepistol, /obj/item/attachable/suppressor)
+
+/obj/item/weapon/gun/pistol/vsd_pistol/silenced
+	starting_attachment_types = list(/obj/item/attachable/suppressor)
+
+/obj/item/weapon/gun/pistol/standard_pocketpistol/silenced
+	starting_attachment_types = list(/obj/item/attachable/suppressor)
+
+/obj/item/weapon/gun/pistol/highpower/silenced
+	starting_attachment_types = list(/obj/item/attachable/suppressor)
+
+/obj/item/weapon/gun/revolver/upp/silenced
+	starting_attachment_types = list(/obj/item/attachable/suppressor)
 
 // ---- Kits ----
 
@@ -36,11 +54,11 @@
 
 /obj/item/storage/box/crate/cult_kit/shade
 	name = "shade's kit"
-	desc = "\"Walk as the hunter walks. Let them feel you before they see you.\" Holds a shroud that works on the move, a silenced submachinegun, and smoke to leave in."
+	desc = "\"Walk as the hunter walks. Let them feel you before they see you.\" Holds a silenced submachinegun, goggles for the dark, and smoke to leave in."
 	kit_contents = list(
-		/obj/item/storage/backpack/marine/satchel/scout_cloak/cult = 1,
 		/obj/item/weapon/gun/smg/skorpion/silenced = 1,
 		/obj/item/ammo_magazine/smg/skorpion = 6,
+		/obj/item/clothing/glasses/night_vision = 1,
 		/obj/item/explosive/grenade/smokebomb/cloak = 2,
 	)
 
@@ -74,7 +92,7 @@
 				if(packed.type == thing)
 					amount++
 			TEST_ASSERT(amount == kit.kit_contents[thing], "[kit_type] has [amount] of [thing]")
-	for(var/gun_type in list(/obj/item/weapon/gun/smg/skorpion/silenced, /obj/item/weapon/gun/smg/uzi/silenced, /obj/item/weapon/gun/rifle/som_carbine/black/silenced))
+	for(var/gun_type in list(/obj/item/weapon/gun/smg/skorpion/silenced, /obj/item/weapon/gun/smg/uzi/silenced, /obj/item/weapon/gun/smg/som/silenced, /obj/item/weapon/gun/smg/icc_pdw/silenced, /obj/item/weapon/gun/smg/icc_machinepistol/silenced, /obj/item/weapon/gun/pistol/vsd_pistol/silenced, /obj/item/weapon/gun/pistol/standard_pocketpistol/silenced, /obj/item/weapon/gun/pistol/highpower/silenced, /obj/item/weapon/gun/revolver/upp/silenced))
 		var/obj/item/weapon/gun/gun = allocate(gun_type)
 		TEST_ASSERT(HAS_TRAIT(gun, TRAIT_GUN_SILENCED), "[gun_type] isn't silenced")
 

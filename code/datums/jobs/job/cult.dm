@@ -84,11 +84,9 @@ Your primary goal is to serve the hive, and ultimate goal is to liberate the col
 	minimap_icon = "CLTL"
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
 	skills_type = /datum/skills/sl/clf/cult
-	outfit = /datum/outfit/job/cult/leader/krinkov
+	outfit = /datum/outfit/job/cult/leader/pdw
 	multiple_outfits = TRUE
 	outfits = list(
-		/datum/outfit/job/cult/leader/krinkov,
-		/datum/outfit/job/cult/leader/carbine,
 		/datum/outfit/job/cult/leader/pdw,
 		/datum/outfit/job/cult/leader/uzi,
 		/datum/outfit/job/cult/leader/trenchgun,
