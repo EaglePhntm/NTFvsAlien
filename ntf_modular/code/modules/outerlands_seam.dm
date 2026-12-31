@@ -410,7 +410,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 
 /obj/structure/pass_sign
 	name = "trail sign"
-	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	icon_state = "trail_marker"
 	anchored = TRUE
 	density = FALSE

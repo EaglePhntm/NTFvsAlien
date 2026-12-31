@@ -38,7 +38,7 @@
 /obj/structure/pothole
 	name = "pothole"
 	desc = "The road has caved in here. Walk, don't run. It can be filled in with a shovel."
-	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	icon_state = "pothole"
 	anchored = TRUE
 	density = FALSE
@@ -104,7 +104,7 @@
 /obj/structure/pothole_rubble
 	name = "collapsed road"
 	desc = "A slope of broken asphalt under a hole in the ceiling. You could climb out."
-	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	icon_state = "rubble"
 	anchored = TRUE
 	density = FALSE
@@ -142,7 +142,7 @@
 /// Something broken that takes one tool, or some material, to fix.
 /obj/structure/maintenance_fault
 	name = "fault"
-	icon = 'icons/effects/effects.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	anchored = TRUE
 	density = FALSE
 	resistance_flags = RESIST_ALL
@@ -205,7 +205,7 @@
 /obj/structure/maintenance_fault/leak
 	name = "leaking pipe"
 	desc = "Steam hisses out of a loose joint. A wrench would tighten it."
-	icon_state = "smoke"
+	icon_state = "leaky_pipe"
 	alpha = 140
 	fix_tool = TOOL_WRENCH
 	repair_name = "fixing a leaking pipe"

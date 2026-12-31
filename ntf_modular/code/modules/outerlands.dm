@@ -379,7 +379,7 @@ SUBSYSTEM_DEF(outerlands)
 /obj/structure/outerlands_exit
 	name = "trail marker"
 	desc = "Ropes and a signpost, left by whoever came this way first."
-	icon = 'ntf_modular/icons/placeholder_sprites.dmi'
+	icon = 'ntf_modular/icons/misc.dmi'
 	icon_state = "trail_marker"
 	anchored = TRUE
 	density = FALSE
