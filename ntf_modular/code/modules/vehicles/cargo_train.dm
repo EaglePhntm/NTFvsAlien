@@ -73,12 +73,15 @@
 	if(istype(was_behind) && !QDELETED(was_behind))
 		was_behind.refresh_train()
 
-// Dragging one car onto another hitches it on behind, whichever way they face.
+// Dragging one car onto another hitches it on behind, whichever way they face. Doing it again unhitches it.
 /obj/vehicle/train/cargo/latch(obj/vehicle/train/T, mob/user, silent = FALSE)
 	if(!user)
 		return ..()
 	if(!istype(T) || !Adjacent(T))
 		return FALSE
+	if(T.lead == src)
+		T.unattach(user, silent)
+		return TRUE
 	// To the end of the train, not the middle.
 	var/obj/vehicle/train/last_car = src
 	while(last_car.tow && last_car.tow != T)
@@ -210,11 +213,11 @@
 		. += span_warning("It's on its side. You could push it back onto its wheels with your hands.")
 		return
 	if(cargo)
-		. += span_notice("Strapped to it: \a [cargo]. Click it with an empty hand to unload.")
+		. += span_notice("Strapped to it: \a [cargo]. Click it with an empty hand to unload it.")
 	else
 		. += span_notice("Drag something big onto it to load it.")
 	if(hauler || lead)
-		. += span_notice("It's hitched to [hauler || lead]. Alt-click it to unhitch it.")
+		. += span_notice("It's hitched to [hauler || lead]. Click it with an empty hand to unhitch it.")
 	else
 		. += span_notice("Drag it onto a tug, another trolley or an exosuit to hitch it on.")
 
@@ -298,35 +301,55 @@
 		if(do_after(user, TROLLEY_RIGHT_TIME, NONE, src, BUSY_ICON_GENERIC))
 			set_rolled(FALSE)
 		return TRUE
-	if(!cargo)
-		return
-	var/atom/movable/picked = cargo
 	// A generator can be run where it stands.
-	var/obj/machinery/power/port_gen/generator = picked
+	var/obj/machinery/power/port_gen/generator = cargo
+	var/list/choices = list()
 	if(istype(generator))
-		var/choice = modular_mech_pick(user, src, list((generator.active ? "turn off" : "turn on") = "switch", "unload" = "unload"))
-		if(!choice || !can_be_worked_by(user) || picked != cargo)
-			return TRUE
-		if(choice == "switch")
-			if(!generator.active && !generator.HasFuel())
-				to_chat(user, span_warning("[generator] has no fuel."))
-				return TRUE
-			generator.TogglePower()
-			user.visible_message(span_notice("[user] turns [generator] [generator.active ? "on" : "off"]."))
-			return TRUE
-	if(!do_after(user, TROLLEY_USE_TIME, NONE, src, BUSY_ICON_GENERIC) || picked != cargo)
-		return TRUE
-	picked.forceMove(get_turf(user))
-	user.visible_message(span_notice("[user] unloads [picked] from [src]."), span_notice("You unload [picked] from [src]."))
+		choices[generator.active ? "turn off" : "turn on"] = "switch"
+	if(cargo)
+		choices["unload"] = "unload"
+	if(hauler || lead)
+		choices["unhitch"] = "unhitch"
+	if(!length(choices))
+		return
+	var/atom/movable/was_aboard = cargo
+	var/choice = length(choices) == 1 ? choices[choices[1]] : modular_mech_pick(user, src, choices)
+	if(choice && can_be_worked_by(user) && (choice == "unhitch" || was_aboard == cargo))
+		do_by_hand(choice, user)
 	return TRUE
 
-/obj/vehicle/train/cargo/trolley/AltClick(mob/living/user)
-	if(!can_be_worked_by(user) || !(hauler || lead))
-		return ..()
+/// Does what `user` picked: "switch" a generator, "unload" or "unhitch".
+/obj/vehicle/train/cargo/trolley/proc/do_by_hand(choice, mob/living/user)
+	switch(choice)
+		if("unhitch")
+			unattach(user)
+		if("switch")
+			var/obj/machinery/power/port_gen/generator = cargo
+			if(!istype(generator))
+				return
+			if(!generator.active && !generator.HasFuel())
+				to_chat(user, span_warning("[generator] has no fuel."))
+				return
+			generator.TogglePower()
+			user.visible_message(span_notice("[user] turns [generator] [generator.active ? "on" : "off"]."))
+		if("unload")
+			var/atom/movable/unloading = cargo
+			if(!unloading || !do_after(user, TROLLEY_USE_TIME, NONE, src, BUSY_ICON_GENERIC) || unloading != cargo)
+				return
+			unloading.forceMove(get_turf(user))
+			user.visible_message(span_notice("[user] unloads [unloading] from [src]."), span_notice("You unload [unloading] from [src]."))
+
+// Off whatever's pulling it, an exosuit included.
+/obj/vehicle/train/cargo/trolley/unattach(mob/user, silent = FALSE)
 	if(hauler)
-		hauler.unhitch_trailer(user)
-	else
-		unattach(user)
+		return hauler.unhitch_trailer(user, silent)
+	return ..()
+
+// The exosuit's crew can do it from inside.
+/obj/vehicle/train/cargo/trolley/AltClick(mob/living/user)
+	if(!(hauler || lead) || !can_be_worked_by(user) && !(user in hauler?.occupants))
+		return ..()
+	unattach(user)
 
 /obj/vehicle/train/cargo/trolley/accept_from_clamp(atom/movable/thing)
 	return load_cargo(thing)
@@ -410,6 +433,9 @@
 		return ..()
 	if(!isliving(user) || user.incapacitated() || !user.Adjacent(src) || !user.Adjacent(dropping))
 		return
+	if(dropping == hitched_trailer)
+		unhitch_trailer(user)
+		return
 	hitch_trailer(dropping, user)
 
 /// Hitches `trailer`, and whatever's behind it, on behind the exosuit.
@@ -433,6 +459,8 @@
 	trailer.hauler = src
 	trailer.RegisterSignal(src, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/obj/vehicle/train/cargo/trolley, on_hauler_moved))
 	visible_message(span_notice("[user || src] hitches [trailer] to [user ? src : "itself"]."))
+	if(user)
+		to_chat(user, span_notice("Click [trailer] with an empty hand to unhitch it again."))
 	playsound(src, 'sound/items/ratchet.ogg', 40, TRUE)
 	trailer.refresh_train()
 	return TRUE

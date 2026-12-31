@@ -136,6 +136,7 @@
 	unplug()
 	linked = socket
 	RegisterSignal(linked, COMSIG_QDELETING, PROC_REF(on_socket_lost))
+	RegisterSignal(linked, COMSIG_MOVABLE_MOVED, PROC_REF(on_socket_moved))
 	RegisterSignal(mech, COMSIG_MOVABLE_MOVED, PROC_REF(on_mech_moved))
 	draw_cable()
 	START_PROCESSING(SSobj, src)
@@ -151,6 +152,8 @@
 
 /datum/mech_power_link/proc/draw_cable()
 	QDEL_NULL(cable)
+	if(!linked)
+		return
 	// Beams go between things on the map: one on a trailer is drawn to the trailer.
 	var/atom/end = isturf(linked.loc) ? linked : linked.loc
 	cable = mech.beam(end, icon = 'ntf_modular/icons/effects/power_cable.dmi', icon_state = "cable", max_distance = MECH_LINK_TRAILER_RANGE + 2)
@@ -158,7 +161,7 @@
 /datum/mech_power_link/proc/unplug(reason)
 	if(!linked)
 		return
-	UnregisterSignal(linked, COMSIG_QDELETING)
+	UnregisterSignal(linked, list(COMSIG_QDELETING, COMSIG_MOVABLE_MOVED))
 	UnregisterSignal(mech, COMSIG_MOVABLE_MOVED)
 	linked = null
 	last_flow = 0
@@ -172,6 +175,15 @@
 /datum/mech_power_link/proc/on_socket_lost()
 	SIGNAL_HANDLER
 	unplug("The other end of the power cable is gone.")
+
+/// The cable stays in the generator as it's loaded onto a trailer or taken off one, and comes out if it's put
+/// in anything else or carried out of reach.
+/datum/mech_power_link/proc/on_socket_moved(obj/machinery/power/source, atom/old_loc)
+	SIGNAL_HANDLER
+	if(!isturf(source.loc) && !istype(source.loc, /obj/vehicle/train/cargo/trolley) || !is_in_reach(source))
+		unplug("The power cable came unplugged.")
+	else if(source.loc != old_loc && !(isturf(source.loc) && isturf(old_loc)))
+		INVOKE_ASYNC(src, PROC_REF(draw_cable))
 
 /*
  * Moving about with it plugged in.
