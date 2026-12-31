@@ -1,5 +1,5 @@
 /*
- * People who join a group of arrivals keep the body they had.
+ * People who join a group of arrivals or a response team keep the body they had.
  * An invisible ghost stays with that body in their place, so medical scanners and defibrillators still see that it has an owner.
  * Going back hands the player over to that ghost, which then returns to the body if it's alive.
  */
@@ -13,6 +13,21 @@ GLOBAL_LIST_EMPTY(ghosts_left_behind)
 	/// The body they play as in the meantime.
 	var/datum/weakref/new_body
 	COOLDOWN_DECLARE(revival_notice)
+
+/// Lets a ghost play this body. If they still have one of their own, they can go back to it later.
+/proc/play_another_body(mob/dead/observer/ghost, mob/living/body)
+	var/left_a_body = leave_body_behind(ghost, body)
+	body.key = ghost.key
+	if(!body.mind) // Logging in makes one, but they may have lost their connection just now.
+		body.mind_initialize()
+	if(left_a_body)
+		var/datum/action/return_to_first_body/action = new
+		action.give_action(body)
+
+/// Sends somebody who is leaving for good back to their first body. Returns FALSE if they don't have one.
+/proc/send_to_first_body(mob/living/person)
+	var/mob/dead/observer/left_behind/place = person.ckey && GLOB.ghosts_left_behind[person.ckey]
+	return place ? place.go_back(person, offer_body = FALSE) : FALSE
 
 /// Takes a ghost's place at its body. Returns null if it has no body to go back to.
 /proc/leave_body_behind(mob/dead/observer/ghost, mob/living/new_body)
@@ -103,8 +118,8 @@ GLOBAL_LIST_EMPTY(ghosts_left_behind)
 	if(tgui_alert(player, "Someone is reviving your first body. Go back to it?", "Revival", list("Go back", "Stay here"), 30 SECONDS) == "Go back")
 		go_back(player)
 
-/// Puts the player back at their first body: inside it if it's alive, as its ghost if not.
-/mob/dead/observer/left_behind/proc/go_back(mob/player)
+/// Puts the player back at their first body: inside it if it's alive, as its ghost if not. With offer_body, others can carry on as the one they leave.
+/mob/dead/observer/left_behind/proc/go_back(mob/player, offer_body = TRUE)
 	if(QDELETED(src) || QDELETED(player) || player.ckey != owner_ckey)
 		return FALSE
 	var/mob/living/body = can_reenter_corpse?.resolve()
@@ -134,14 +149,30 @@ GLOBAL_LIST_EMPTY(ghosts_left_behind)
 		return TRUE
 	for(var/datum/action/return_to_first_body/action in arrival.actions)
 		action.remove_action(arrival)
-	if(arrival.stat != DEAD)
-		arrival.offer_mob() // Someone else can carry on as them.
+	if(offer_body && arrival.stat != DEAD)
+		arrival.offer_mob()
 	return TRUE
+
+/// Whoever dies as somebody else hears that they can still go back.
+/mob/dead/observer/Login()
+	. = ..()
+	var/mob/dead/observer/left_behind/place = GLOB.ghosts_left_behind[ckey]
+	if(!client || !place || place == src)
+		return
+	var/mob/living/body = place.can_reenter_corpse?.resolve()
+	if(body)
+		to_chat(src, span_boldnotice("You can still <a href='byond://?src=[REF(src)];first_body=1'>go back to your first body</a>, [body.real_name]. They're [body.stat == DEAD ? "dead, but can be revived" : "alive"]."))
+
+/mob/dead/observer/Topic(href, list/href_list)
+	if(!href_list["first_body"])
+		return ..()
+	if(usr == src)
+		return_to_first_body()
 
 /mob/dead/observer/verb/return_to_first_body()
 	set category = "Ghost"
 	set name = "Return To First Body"
-	set desc = "Go back to the body you had before you joined a group of arrivals."
+	set desc = "Go back to the body you had before you joined a group of arrivals or a response team."
 
 	var/mob/dead/observer/left_behind/place = GLOB.ghosts_left_behind[ckey]
 	if(!place)
@@ -149,7 +180,7 @@ GLOBAL_LIST_EMPTY(ghosts_left_behind)
 		return
 	place.go_back(src)
 
-/// Given to arrivals who left a body behind.
+/// Given to people who left a body behind.
 /datum/action/return_to_first_body
 	name = "Return To Your First Body"
 	desc = "Leave this body, and go back to the one you had before."

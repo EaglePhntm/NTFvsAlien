@@ -195,7 +195,7 @@
 	pickable = FALSE
 
 /datum/map_template/shuttle/minidropship/cult
-	suffix = "_cult"
+	suffix = "_coe"
 	display_name = "Cult Technical"
 	pickable = FALSE
 

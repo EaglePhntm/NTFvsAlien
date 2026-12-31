@@ -219,13 +219,13 @@ ADMIN_VERB(land_temporary_shuttle, R_FUN, "Land Temporary Shuttle", "Lands a shu
 	return block(locate(west, south, site.z), locate(east, north, site.z))
 
 /// TRUE if everything the shuttle would come down on is clear, open ground.
-/proc/can_land_charter(obj/docking_port/mobile/shuttle, turf/site)
+/proc/can_land_charter(obj/docking_port/mobile/shuttle, turf/site, allow_water = FALSE)
 	var/list/footprint = charter_footprint(shuttle, site)
 	if(!length(footprint))
 		return FALSE
 	for(var/turf/spot AS in footprint)
 		var/area/spot_area = spot.loc
-		if(spot_area.ceiling >= CEILING_GLASS || !is_free_job_turf(spot, TRUE) || (locate(/mob/living) in spot))
+		if(spot_area.ceiling >= CEILING_GLASS || !is_free_job_turf(spot, TRUE, allow_water) || (locate(/mob/living) in spot))
 			return FALSE
 	return TRUE
 

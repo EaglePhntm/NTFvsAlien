@@ -130,9 +130,11 @@ SUBSYSTEM_DEF(colony_jobs)
 		CHECK_TICK
 	return null
 
-/// TRUE for an open turf away from bases, landing zones and anything solid. With crush_plants, trees and bushes don't count.
-/proc/is_free_job_turf(turf/candidate, crush_plants = FALSE)
-	if(!isopenturf(candidate) || candidate.density || isspaceturf(candidate) || istype(candidate, /turf/open/liquid))
+/// TRUE for an open turf away from bases, landing zones and anything solid. With crush_plants, trees and bushes don't count. With allow_water, neither does water.
+/proc/is_free_job_turf(turf/candidate, crush_plants = FALSE, allow_water = FALSE)
+	if(!isopenturf(candidate) || candidate.density || isspaceturf(candidate))
+		return FALSE
+	if(istype(candidate, /turf/open/liquid) && !(allow_water && istype(candidate, /turf/open/liquid/water)))
 		return FALSE
 	var/area/candidate_area = candidate.loc
 	if(istype(candidate_area, /area/shuttle) || (candidate_area.area_flags & (MARINE_BASE|NEAR_FOB|NO_CONSTRUCTION)))
