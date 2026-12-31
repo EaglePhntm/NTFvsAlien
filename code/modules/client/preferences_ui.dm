@@ -295,6 +295,7 @@
 			data["max_chat_length"] = max_chat_length
 			data["see_chat_non_mob"] = see_chat_non_mob
 			data["see_rc_emotes"] = see_rc_emotes
+			data["show_reference_images"] = show_reference_images // NTF EDIT
 			data["toggle_bump_attacking"] = toggle_bump_attacking
 			data["mute_others_combat_messages"] = mute_others_combat_messages
 			data["mute_self_combat_messages"] = mute_self_combat_messages
@@ -1276,6 +1277,9 @@
 
 		if("see_rc_emotes")
 			see_rc_emotes = !see_rc_emotes
+
+		if("show_reference_images") // NTF EDIT
+			show_reference_images = !show_reference_images
 
 		if("toggle_bump_attacking")
 			toggle_bump_attacking = !toggle_bump_attacking

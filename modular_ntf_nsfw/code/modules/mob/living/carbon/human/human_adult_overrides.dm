@@ -11,9 +11,9 @@
 		skipface |= wear_mask.inv_hide_flags & HIDEFACE
 	if(!skipface)
 		if(profile_pic && !w_uniform && nsfwprofile_pic)
-			msg = replacetext(msg, "<span class='info'><img src=[profile_pic] width=300 height=350/></span>", "")
+			msg = replacetext(msg, "\n[span_reference_image(profile_pic, user)]", "")
 		if(nsfwprofile_pic && !w_uniform)
-			msg += "<span class='info'><img src=[nsfwprofile_pic] width=300 height=350/></span>"
+			msg += "\n[span_reference_image(nsfwprofile_pic, user)]"
 	var/aphrotoxin_amount = reagents?.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin)
 	if(aphrotoxin_amount)
 		msg += "Aphrotoxin([aphrotoxin_amount]u): A strong aphrodisiac, will cause shuffling around, exhaustion, difficulty to focus and increase arousal. Metabolizes very slowly.\n"

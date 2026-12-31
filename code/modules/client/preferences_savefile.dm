@@ -200,6 +200,7 @@
 	READ_FILE(S["max_chat_length"], max_chat_length)
 	READ_FILE(S["see_chat_non_mob"], see_chat_non_mob)
 	READ_FILE(S["see_rc_emotes"], see_rc_emotes)
+	READ_FILE(S["show_reference_images"], show_reference_images) // NTF EDIT
 
 	// Tgui options
 	READ_FILE(S["tgui_lock"], tgui_lock)
@@ -275,6 +276,7 @@
 	max_chat_length = sanitize_integer(max_chat_length, 1, CHAT_MESSAGE_MAX_LENGTH, initial(max_chat_length))
 	see_chat_non_mob = sanitize_integer(see_chat_non_mob, FALSE, TRUE, initial(see_chat_non_mob))
 	see_rc_emotes = sanitize_integer(see_rc_emotes, FALSE, TRUE, initial(see_rc_emotes))
+	show_reference_images = sanitize_integer(show_reference_images, FALSE, TRUE, initial(show_reference_images)) // NTF EDIT
 
 	tgui_lock = sanitize_integer(tgui_lock, FALSE, TRUE, initial(tgui_lock))
 	ui_scale = sanitize_integer(ui_scale, FALSE, TRUE, initial(ui_scale))
@@ -359,6 +361,7 @@
 	max_chat_length = sanitize_integer(max_chat_length, 1, CHAT_MESSAGE_MAX_LENGTH, initial(max_chat_length))
 	see_chat_non_mob = sanitize_integer(see_chat_non_mob, FALSE, TRUE, initial(see_chat_non_mob))
 	see_rc_emotes = sanitize_integer(see_rc_emotes, FALSE, TRUE, initial(see_rc_emotes))
+	show_reference_images = sanitize_integer(show_reference_images, FALSE, TRUE, initial(show_reference_images)) // NTF EDIT
 
 	tgui_lock = sanitize_integer(tgui_lock, FALSE, TRUE, initial(tgui_lock))
 	ui_scale = sanitize_integer(ui_scale, FALSE, TRUE, initial(ui_scale))
@@ -426,6 +429,7 @@
 	WRITE_FILE(S["max_chat_length"], max_chat_length)
 	WRITE_FILE(S["see_chat_non_mob"], see_chat_non_mob)
 	WRITE_FILE(S["see_rc_emotes"], see_rc_emotes)
+	WRITE_FILE(S["show_reference_images"], show_reference_images) // NTF EDIT
 
 	// Tgui options
 	WRITE_FILE(S["tgui_lock"], tgui_lock)

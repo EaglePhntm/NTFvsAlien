@@ -267,7 +267,7 @@
 		. += "\n<span class='info'>[span_collapsible("Flavor Text", "[xeno_desc]")]</span>"
 
 	if(xenoprofile_pic)
-		. += "<span class='info'><img src=[xenoprofile_pic] width=300 height=350/></span>"
+		. += "\n[span_reference_image(xenoprofile_pic, user)]" // NTF EDIT - can be shown and hidden
 
 	if(stat == DEAD)
 		. += "<span class='deadsay'>[p_they(TRUE)] is DEAD. Kicked the bucket. Off to that great hive in the sky.</span>"
