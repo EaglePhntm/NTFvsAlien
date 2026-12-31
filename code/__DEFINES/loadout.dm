@@ -274,16 +274,29 @@ GLOBAL_LIST_INIT(specialist_gear_listed_products, list(
 
 GLOBAL_LIST_INIT(vanguard_gear_listed_products, list(
 
-	/obj/effect/vendor_bundle/vanguard = list(CAT_ESS, "Essential Vanguard Set", 0, "white"),
+	/obj/effect/vendor_bundle/vanguard = list(CAT_ESS, "Essential Vanguard Set (SP-13 PDW)", 0, "white"),
+	/obj/effect/vendor_bundle/vanguard/sp28 = list(CAT_ESS, "Essential Vanguard Set (SP-28 MP)", 0, "white"),
+	/obj/effect/vendor_bundle/vanguard/sp45 = list(CAT_ESS, "Essential Vanguard Set (SP-45 HG)", 0, "white"),
+	/obj/effect/vendor_bundle/vanguard/sp57 = list(CAT_ESS, "Essential Vanguard Set (SP-57 HG)", 0, "white"),
 	/obj/item/storage/holster/belt/mateba/officer/full = list(CAT_CDSUP, "Mateba Revolver Belt (Full)", 15, "orange"),
+	/obj/item/storage/holster/belt/pistol/m4a3/specops = list(CAT_CDSUP, "P-1911SO Handgun Belt (Full)", 15, "orange"),
 	/obj/item/armor_module/module/tyr_extra_armor = list(CAT_CDSUP, "Tyr mk 2 Armor reinforcement", 5,"orange"),
 	/obj/item/armor_module/module/hlin_explosive_armor = list(CAT_CDSUP, "Hlin Explosive Compensation Module", 5,"orange"),
 	/obj/item/ammo_magazine/packet/mateba = list(CAT_CDSUP, "Mateba .454 casull Packet", 1, "black"),
+	/obj/item/ammo_magazine/pistol/m1911/ap = list(CAT_CDSUP, "P-1911 AP magazine", 1, "black"),
 	/obj/item/ammo_magazine/rifle/nt_halter/smart = list(CAT_CDSUP, "NT-Halter Smart magazine", 1, "black"),
+	/obj/item/ammo_magazine/rifle/tx8 = list(CAT_CDSUP, "BR-8 High Velocity Magazine", 1, "black"),
+	/obj/item/ammo_magazine/rifle/mpar/smart = list(CAT_CDSUP, "MPAR Smart magazine", 1, "black"),
+	/obj/item/ammo_magazine/rifle/standard_smartcarbine = list(CAT_CDSUP, "SG-30 magazine", 1, "black"),
+	/obj/item/ammo_magazine/rapid_smartmachinegun = list(CAT_CDSUP, "SG-249 box magazine", 2, "black"),
+	/obj/item/ammo_magazine/rifle/sg_autoshotgun = list(CAT_CDSUP, "SG-12 slug drum magazine", 2, "black"),
+	/obj/item/ammo_magazine/rifle/sg_autoshotgun/explosive = list(CAT_CDSUP, "SG-12 High Explosive drum", 2, "black"),
 	/obj/item/reagent_containers/hypospray/autoinjector/combat_advanced = list(CAT_CDSUP, "Injector (Advanced)", 3, "orange"),
 	/obj/item/storage/box/crate/loot/scoutrifle_pack_spec = list(CAT_CDSUP, "BR-8 Scout Rifle, (Mines, Light Footed skillsoft, NVG)", 21, "black"),
-	/obj/item/storage/box/crate/loot/gheist_pack_spec = list(CAT_CDSUP, "NTF Multi-Purpose Adaptive Rifle (NVG, Light Footed skillsoft, Rifle Pamphlet)", 21, "orange"),
-	/obj/item/storage/box/crate/loot/targetrifle_pack_spec = list(CAT_SGSUP, "SG-62 Target Rifle (and fuckton of ammo)", 21, "orange"),
+	/obj/item/storage/box/crate/loot/gheist_pack_spec = list(CAT_CDSUP, "NTF Multi-Purpose Adaptive Rifle (NVG, Light Footed skillsoft, Rifle Pamphlet)", 21, "black"),
+	/obj/item/storage/box/crate/loot/carbine_pack_vang = list(CAT_CDSUP, "SG-30 Carbine (NVG, Light Footed skillsoft, HEDP Rig MKII)", 21, "orange"),
+	/obj/item/storage/box/crate/loot/slmg_pack_vang = list(CAT_CDSUP, "SG-249 LMG (NVG, Smartgun Pamphlet, Constitution One)", 21, "orange"),
+	/obj/item/storage/box/crate/loot/breacher_pack_vang = list(CAT_CDSUP, "SG-12 Autoshotgun (NVG, Smartgun Pamphlet, Constitution One)", 21, "orange"),
 ))
 
 GLOBAL_LIST_INIT(pmc_standard_gear_listed_products, list(
