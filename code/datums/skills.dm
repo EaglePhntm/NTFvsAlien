@@ -575,11 +575,6 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	construction = SKILL_CONSTRUCTION_METAL
 	engineer = SKILL_ENGINEER_METAL
 
-/datum/skills/crafty/cultist // The cult builds what the hive can't, and has no engineers of its own.
-	name = "Cultist"
-	construction = SKILL_CONSTRUCTION_PLASTEEL
-	engineer = SKILL_ENGINEER_PLASTEEL
-
 /datum/skills/craftier
 	name = "Craftier Private"
 	construction = SKILL_CONSTRUCTION_PLASTEEL
@@ -616,6 +611,10 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	construction = SKILL_CONSTRUCTION_METAL
 	engineer = SKILL_ENGINEER_METAL
 	leadership = SKILL_LEAD_TRAINED
+
+/datum/skills/sl/clf/cult // Only sect leaders and champions can build with plasteel.
+	construction = SKILL_CONSTRUCTION_PLASTEEL
+	engineer = SKILL_ENGINEER_PLASTEEL
 
 /datum/skills/sl/upp
 	name = "UPP Leader"
@@ -693,6 +692,8 @@ engineer, construction, leadership, medical, surgery, pilot, police, powerloader
 	combat = SKILL_COMBAT_TRAINED
 	medical = SKILL_MEDICAL_PRACTICED
 	surgery = SKILL_SURGERY_TRAINED
+	construction = SKILL_CONSTRUCTION_PLASTEEL
+	engineer = SKILL_ENGINEER_PLASTEEL
 	leadership = SKILL_LEAD_EXPERT
 	smartgun = SKILL_SMART_TRAINED //CoE armory has a chance to spawn a free SG29 the champion can use
 
