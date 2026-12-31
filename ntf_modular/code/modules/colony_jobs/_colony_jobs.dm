@@ -8,6 +8,7 @@
  * - Orders (courier_drones.dm): drones that want a meal, a drink, produce, medicine, a parcel, music or a survey.
  * - Ship work (ship_jobs.dm): some of the same chores, faults and orders, aboard the ship.
  * - Rescue (crash_patient.dm): injured people crash-land and pay to be treated, or can be captured and sold.
+ * All of it is listed on the job boards and tablets (job_board.dm).
  */
 
 /// The share of a sale that goes to the person who dug or chopped the goods up and sold them.
@@ -54,8 +55,6 @@ SUBSYSTEM_DEF(colony_jobs)
 	var/list/crash_landings = list()
 	var/next_patient = 0
 	var/next_work = 0
-	/// Work that turned up since the last radio report: description -> where.
-	var/list/new_work = list()
 
 /datum/controller/subsystem/colony_jobs/stat_entry(msg)
 	msg = "Potholes:[length(potholes)] Faults:[length(faults)] Lights:[length(broken_lights)] Mine:[length(mine_faults)]"
@@ -76,15 +75,14 @@ SUBSYSTEM_DEF(colony_jobs)
 	if(world.time >= next_patient && !length(crash_landings))
 		next_patient = world.time + rand(PATIENT_INTERVAL_MIN, PATIENT_INTERVAL_MAX)
 		crash_land_patients()
-	if(world.time <= next_work)
-		next_work = world.time + rand(WORK_INTERVAL_MIN, WORK_INTERVAL_MAX)
+	if(world.time < next_work)
 		return
+	next_work = world.time + rand(WORK_INTERVAL_MIN, WORK_INTERVAL_MAX)
 	grow_trees(1)
 	make_maintenance_work()
 	make_mine_work()
 	make_civilian_work()
 	make_ship_work()
-	report_new_work()
 
 /// Reads the map and sets up what's there from the start of the round.
 /datum/controller/subsystem/colony_jobs/proc/start_jobs()
@@ -111,11 +109,12 @@ SUBSYSTEM_DEF(colony_jobs)
 				road_turfs += spot
 			CHECK_TICK
 	find_ship_turfs()
+	place_job_boards()
 	next_patient = world.time + FIRST_PATIENT_TIME
 	grow_trees(INITIAL_TREES)
 	if(mine_z)
 		open_mine()
-	colony_radio("Colony Works Dispatch", "Automated dispatch online. Repairs, deliveries and odd jobs are called in on this channel and marked on your map, and they pay straight into your account. Ore and logs sell on the export pads.")
+	colony_radio("Colony Works Dispatch", "Automated dispatch online. Repairs, deliveries and odd jobs are on the job board and its tablets, and marked on your map. They pay straight into your account. Ore and logs sell on the export pads.")
 
 /// A random turf from one of the lists above that passes the check, or null. If thorough, it goes through all of them when guessing doesn't find one.
 /datum/controller/subsystem/colony_jobs/proc/find_ground_turf(datum/callback/check, list/candidates = ground_turfs, attempts = 300, thorough = FALSE)
@@ -164,33 +163,9 @@ SUBSYSTEM_DEF(colony_jobs)
 /proc/colony_radio(speaker_name, message, turf/from)
 	colony_disaster_radio(list(FACTION_NEUTRAL), speaker_name, message, from)
 
-/// Reads out the work that turned up since the last report, all in one message.
-/datum/controller/subsystem/colony_jobs/proc/report_new_work()
-	if(length(new_work))
-		colony_radio("Colony Works Dispatch", new_work_message(new_work))
-		new_work.Cut()
-	if(length(new_ship_work))
-		colony_disaster_radio(list(FACTION_TERRAGOV), "Ship Services", new_work_message(new_ship_work), pick(ship_turfs))
-		new_ship_work.Cut()
-
-/proc/new_work_message(list/work)
-	var/list/told = work.Copy(1, min(length(work), 6) + 1) // A longer message would be cut off.
-	if(length(work) > length(told))
-		told += "[length(work) - length(told)] more"
-	return "New jobs: [english_list(told)]. They're marked on your map."
-
-/// Puts a new job in the next radio report.
-/proc/report_colony_job(atom/job, description)
-	var/turf/where = get_turf(job)
-	var/text = "[description] at [get_area_name(where)] ([where.x], [where.y])"
-	if(is_mainship_level(where.z))
-		SScolony_jobs.new_ship_work += text
-	else
-		SScolony_jobs.new_work += text
-
-/// Shows a job on everyone's map.
-/proc/mark_colony_job(atom/job, icon_state)
-	SSminimaps.add_marker(job, MINIMAP_FLAG_ALL, image('icons/UI_icons/map_blips.dmi', null, icon_state, MINIMAP_BLIPS_LAYER))
+/// Shows a job, or a way to one, on everyone's map.
+/proc/mark_colony_job(atom/job, icon_state, icon = 'ntf_modular/icons/UI_icons/map_blips.dmi')
+	SSminimaps.add_marker(job, MINIMAP_FLAG_ALL, image(icon, null, icon_state, MINIMAP_BLIPS_LAYER))
 
 /// Pays someone for a job, into their personal account.
 /proc/pay_colony_job(mob/living/carbon/human/worker, amount, purpose)

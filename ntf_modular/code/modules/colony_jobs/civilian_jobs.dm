@@ -76,8 +76,12 @@
 
 /obj/structure/maintenance_fault/chore
 	sends_drone = FALSE
+	job_category = JOB_CHORE
 	/// If set, any of these will do instead of a tool or material.
 	var/list/fix_items
+
+/obj/structure/maintenance_fault/chore/get_job_details()
+	return desc
 
 /obj/structure/maintenance_fault/chore/Initialize(mapload)
 	. = ..()
@@ -130,6 +134,9 @@
 	/// What's left to do, in order.
 	var/list/steps = list(TOOL_SCREWDRIVER, TOOL_WIRECUTTER, TOOL_MULTITOOL, TOOL_WRENCH)
 
+/obj/structure/maintenance_fault/chore/robot/get_job_details()
+	return "It needs a [english_list(steps)], in that order."
+
 /obj/structure/maintenance_fault/chore/robot/examine(mob/user)
 	. = ..()
 	switch(steps[1])
@@ -161,6 +168,7 @@
 /obj/structure/maintenance_fault/chore/reading
 	name = "strange reading"
 	desc = "The air shimmers here. A multitool, a health analyzer or a motion detector could record it."
+	icon = 'icons/effects/effects.dmi'
 	icon_state = "shieldsparkles"
 	alpha = 160
 	pay = READING_PAY

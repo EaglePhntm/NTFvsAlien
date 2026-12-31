@@ -29,6 +29,7 @@
 	var/image/holder = hud_list[XENO_TACTICAL_HUD]
 	holder.icon = icon
 	holder.icon_state = meaning
+	put_hud_mark_in_view(holder)
 	SSminimaps.add_marker(src, GLOB.hivenumber_to_minimap_flag[hivenumber], image('ntf_modular/icons/cmss13/map_blips.dmi', null, "marker_node", MINIMAP_BLIPS_LAYER))
 
 /obj/alien/resin/marker/Destroy()

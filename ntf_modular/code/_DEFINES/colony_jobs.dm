@@ -7,3 +7,9 @@
 /// Assay site on ore dug out of the mine.
 #define MINESHAFT_SITE "Mineshaft"
 #define SHUTTLE_CRASH_POD "crash_pod"
+// Kinds of work on the job board, and the names of their map markers.
+#define JOB_REPAIR "job_repair"
+#define JOB_CHORE "job_chore"
+#define JOB_ORDER "job_order"
+#define JOB_PATIENT "job_patient"
+#define JOB_SALVAGE "job_salvage"

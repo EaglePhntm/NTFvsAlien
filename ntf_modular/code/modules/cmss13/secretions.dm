@@ -53,8 +53,16 @@ GLOBAL_LIST_INIT(cm_resin_structures, list(
 	. = ..()
 	if(!.)
 		return
-	if(!is_cm_hive_allowed() && (xeno_owner.selected_resin in GLOB.cm_resin_structures))
+	if(!is_cm_hive_allowed() && (get_build_type() in GLOB.cm_resin_structures))
 		return FALSE
+	if(xeno_owner.can_sustain_structure(get_build_type()))
+		return
+	if(!silent)
+		owner.balloon_alert(owner, "can't sustain more of those")
+	return FALSE
+
+/// Whether we may have one more of this resin structure
+/mob/living/carbon/xenomorph/proc/can_sustain_structure(structure_type)
 	// As in CM, one xeno keeps only so many of these.
 	var/static/list/limits = list(
 		/obj/alien/resin/spike = 15,
@@ -65,22 +73,24 @@ GLOBAL_LIST_INIT(cm_resin_structures, list(
 		/obj/structure/xeno/shield_pillar = 1,
 		/obj/item/explosive/grenade/sticky/xeno/acid/alien = 1,
 	)
-	var/limit = limits[xeno_owner.selected_resin]
+	var/limit = limits[structure_type]
 	if(!limit)
-		return
+		return TRUE
 	var/amount = 0
-	for(var/datum/weakref/built_ref AS in xeno_owner.limited_structures)
+	for(var/datum/weakref/built_ref AS in limited_structures)
 		var/atom/built = built_ref.resolve()
 		if(!built || QDELETED(built))
-			LAZYREMOVE(xeno_owner.limited_structures, built_ref)
+			LAZYREMOVE(limited_structures, built_ref)
 			continue
-		if(built.type == xeno_owner.selected_resin)
+		if(built.type == structure_type)
 			amount++
-	if(amount < limit)
-		return
-	if(!silent)
-		owner.balloon_alert(owner, "can't sustain more of those")
-	return FALSE
+	return amount < limit
+
+/// Makes what we just built here count towards our limit
+/mob/living/carbon/xenomorph/proc/remember_structure(turf/built_on, structure_type)
+	var/atom/built = ispath(structure_type, /turf) ? built_on : locate(structure_type) in built_on
+	if(built?.type == structure_type)
+		LAZYADD(limited_structures, WEAKREF(built))
 
 /mob/living/carbon/xenomorph
 	/// Weakrefs to what we built that has a limit
@@ -103,7 +113,7 @@ GLOBAL_LIST_INIT(cm_resin_structures, list(
 
 /datum/action/ability/activable/xeno/secrete_resin/get_wait()
 	. = ..()
-	switch(xeno_owner.selected_resin)
+	switch(get_build_type())
 		if(/obj/structure/xeno/acid_pillar, /obj/structure/xeno/shield_pillar)
 			return . * 6
 		if(/obj/item/explosive/grenade/sticky/xeno/acid/alien)
@@ -112,10 +122,7 @@ GLOBAL_LIST_INIT(cm_resin_structures, list(
 			return . * 0.5
 
 /datum/action/ability/activable/xeno/secrete_resin/build_resin(turf/T, weed_flags = WEED_REQUIRES_LOS | WEED_TAKES_TIME | WEED_USES_PLASMA | WEED_NOTIFY, sound = SFX_ALIEN_RESIN_BUILD, silent = FALSE)
+	var/built_type = get_build_type()
 	. = ..()
-	if(!.)
-		return
-	var/built_type = xeno_owner.selected_resin
-	var/atom/built = ispath(built_type, /turf) ? T : locate(built_type) in T
-	if(built?.type == built_type)
-		LAZYADD(xeno_owner.limited_structures, WEAKREF(built))
+	if(.)
+		xeno_owner?.remember_structure(T, built_type)

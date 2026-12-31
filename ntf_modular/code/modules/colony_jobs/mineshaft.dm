@@ -247,7 +247,7 @@
 	var/obj/structure/ladder/mineshaft/top = new(ground_turf, null, bottom)
 	bottom.permanent = permanent
 	top.permanent = permanent
-	mark_colony_job(top, "ladder")
+	mark_colony_job(top, "ladder", 'icons/UI_icons/map_blips.dmi')
 	return top
 
 /obj/item/tool/pickaxe/examine(mob/user)

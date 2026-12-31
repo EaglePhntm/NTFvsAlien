@@ -63,10 +63,10 @@ Your headset has a private channel, <b>[RADIO_TOKEN_CLF]</b>. You recognise othe
 Sabotage, steal, recruit and ambush. You are not friends with the Cult of Evolution, the xenomorphs or the militia.<br><br>
 
 Your cell recently got an air-drop of unmarked supplies into the colony by a nearby cell, marked on various paper maps as pre-planned, you must hurry and recover it before it is stolen."}
-	if(length(GLOB.latejoinclfcell) && length(SSouterlands.ways_out()))
+	if(length(GLOB.latejoinclfcell) && SSouterlands.get_road_end())
 		. += "\nYour base is underground, out in the outerlands. "
 		if(SSouterlands.has_way_over_land())
-			. += "Up its ladders, the road that leaves the map to the north leads to the colony, and walking off the edge of the colony takes you back."
+			. += "Up its ladders, the road that leaves the map to the north leads to the colony, and a tunnel at the southern edge of the colony takes you back."
 		else
 			. += "Nobody can walk to this colony, so take the van that's parked up its ladders."
 

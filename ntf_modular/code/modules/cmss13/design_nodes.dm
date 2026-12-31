@@ -1,13 +1,11 @@
 /**
- * Design nodes: marks that builders place from a distance, for any sister of the hive to build.
+ * Design nodes: what builders put on weeds from a distance. Most are marks of what to build there (building_marks.dm).
+ * The helper nodes in this file make it faster or cheaper to build on top of them.
  * Ported from CM-SS13's Designer Hivelord, code/modules/mob/living/carbon/xenomorph/strains/castes/hivelord/designer.dm
  * (AGPL v3). Here every caste that secretes resin has them, and nodes stay when the one who placed them dies.
  */
 /// Most nodes one xeno can sustain. The oldest withers when they place another.
 #define MAX_DESIGN_NODES 36
-
-/// All construct nodes, as "hivenumber" = list(nodes)
-GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 
 /obj/alien/resin/design
 	name = "design node"
@@ -23,26 +21,32 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 	hud_possible = list(XENO_TACTICAL_HUD)
 	/// Added to the mark's icon state for this kind of node
 	var/mark_suffix = ""
-	/// Whether this marks a door rather than a wall
-	var/marks_door = FALSE
 	/// Plasma it takes to place
 	var/plasma_cost = 50
 	/// Who placed it
 	var/mob/living/carbon/xenomorph/designer
 
-/obj/alien/resin/design/Initialize(mapload, _hivenumber, mob/living/carbon/xenomorph/_designer, _marks_door)
+/obj/alien/resin/design/Initialize(mapload, _hivenumber, mob/living/carbon/xenomorph/_designer)
 	. = ..()
 	hivenumber = _hivenumber || hivenumber
-	marks_door = _marks_door
 	if(_designer)
 		set_designer(_designer)
 	prepare_huds()
 	var/datum/atom_hud/xeno_tactical/tactical_hud = GLOB.huds[DATA_HUD_XENO_TACTICAL]
 	tactical_hud.add_to_hud(src)
-	var/image/holder = hud_list[XENO_TACTICAL_HUD]
+	set_hud_mark(hud_list[XENO_TACTICAL_HUD])
+
+/// What our hive sees here
+/obj/alien/resin/design/proc/set_hud_mark(image/holder)
 	holder.icon = icon
-	holder.icon_state = "[marks_door ? "mark_door" : "mark_wall"][mark_suffix]"
+	holder.icon_state = "mark_wall[mark_suffix]"
 	holder.pixel_y = 5
+	put_hud_mark_in_view(holder)
+
+/// These lie on the floor, and pictures that only the hive sees don't show up there unless they're put above it.
+/obj/alien/resin/proc/put_hud_mark_in_view(image/holder)
+	SET_PLANE_EXPLICIT(holder, GAME_PLANE, src)
+	holder.layer = ABOVE_OBJ_LAYER
 
 /obj/alien/resin/design/Destroy()
 	var/datum/atom_hud/xeno_tactical/tactical_hud = GLOB.huds[DATA_HUD_XENO_TACTICAL]
@@ -98,126 +102,62 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 	if(isxeno(user) || isobserver(user))
 		. += span_notice("We sense that building on top of this node costs <b>half</b> as much plasma.")
 
-/// Any sister can feed this plasma to grow the marked wall or door
-/obj/alien/resin/design/construct_node
-	name = "construct design node"
-	icon_state = "static_constructnode"
-	plasma_cost = 70
-	/// Plasma it takes to build it
-	var/plasma_donation = 70
-	var/building = FALSE
-	/// The sister on her way here with Follow Marks
-	var/mob/living/carbon/xenomorph/claimed_by
-
-/obj/alien/resin/design/construct_node/Initialize(mapload, _hivenumber, mob/living/carbon/xenomorph/_designer, _marks_door)
-	. = ..()
-	LAZYADD(GLOB.construct_nodes_by_hive["[hivenumber]"], src)
-
-/obj/alien/resin/design/construct_node/Destroy()
-	LAZYREMOVE(GLOB.construct_nodes_by_hive["[hivenumber]"], src)
-	claimed_by = null
-	return ..()
-
-/obj/alien/resin/design/construct_node/examine(mob/user)
-	. = ..()
-	if(isxeno(user) || isobserver(user))
-		. += span_notice("Feeding it <b>[plasma_donation]</b> plasma by hand will grow a resin [marks_door ? "door" : "wall"].")
-
-/obj/alien/resin/design/construct_node/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
-	if(xeno_attacker.a_intent == INTENT_HARM || xeno_attacker.get_xeno_hivenumber() != hivenumber)
-		return ..()
-	feed(xeno_attacker)
-
-/// Takes plasma from the sister and starts growing. Returns TRUE if it did.
-/obj/alien/resin/design/construct_node/proc/feed(mob/living/carbon/xenomorph/feeder)
-	if(building)
-		balloon_alert(feeder, "already growing")
-		return FALSE
-	if(feeder.plasma_stored < plasma_donation)
-		balloon_alert(feeder, "need [plasma_donation - feeder.plasma_stored] more plasma")
-		return FALSE
-	feeder.use_plasma(plasma_donation)
-	to_chat(feeder, span_notice("The node latches onto us and consumes [plasma_donation] of our plasma."))
-	building = TRUE
-	// Hivelords, Carriers and the Queen grow thick ones, as in CM.
-	var/thick = isxenohivelord(feeder) || isxenocarrier(feeder) || isxenoqueen(feeder)
-	icon_state = marks_door ? "DoorConstruct" : (thick ? "ThickConstructSlow" : "WeakConstructSlow")
-	layer = ABOVE_OBJ_LAYER
-	addtimer(CALLBACK(src, PROC_REF(complete_construction), thick), 4 SECONDS)
-	return TRUE
-
-/obj/alien/resin/design/construct_node/proc/complete_construction(thick)
-	if(QDELETED(src))
-		return
-	var/turf/build_turf = get_turf(src)
-	for(var/mob/living/blocker in build_turf)
-		if(blocker.stat != DEAD && !isxeno(blocker))
-			visible_message(span_xenowarning("[src] can't grow around [blocker]."))
-			building = FALSE
-			icon_state = initial(icon_state)
-			layer = initial(layer)
-			return
-	var/node_hive = hivenumber
-	var/is_door = marks_door
-	qdel(src)
-	if(build_turf.density)
-		return
-	if(is_door)
-		var/door_type = thick ? /obj/structure/mineral_door/resin/weedbound/thick : /obj/structure/mineral_door/resin/weedbound
-		new door_type(build_turf, node_hive)
-	else
-		var/list/new_baseturfs = islist(build_turf.baseturfs) ? build_turf.baseturfs.Copy() : list(build_turf.baseturfs)
-		new_baseturfs |= build_turf.type
-		var/turf/closed/wall/resin/new_wall = build_turf.ChangeTurf(thick ? /turf/closed/wall/resin/weedbound/thick : /turf/closed/wall/resin/weedbound, new_baseturfs, CHANGETURF_KEEP_WEEDS)
-		if(istype(new_wall))
-			new_wall.hivenumber = node_hive
-	playsound(build_turf, SFX_ALIEN_RESIN_BUILD, 25)
-
 /mob/living/carbon/xenomorph
-	/// Design nodes we have placed, oldest first
+	/// Marks and helper nodes we have placed, oldest first
 	var/list/obj/alien/resin/design/design_nodes
+
+/// Lets go of the oldest node if we already sustain as many as we can
+/mob/living/carbon/xenomorph/proc/make_room_for_node()
+	if(length(design_nodes) >= MAX_DESIGN_NODES)
+		qdel(design_nodes[1])
+
+/// The helper node on this turf, of any hive or of this one
+/proc/get_helper_node(turf/spot, hivenumber)
+	for(var/obj/alien/resin/design/node in spot)
+		if(!istype(node, /obj/alien/resin/design/construct_node) && (!hivenumber || node.hivenumber == hivenumber))
+			return node
+
+/// Takes this hive's nodes off a turf for a moment, so they don't count as something in the way. Returns them.
+/proc/hide_design_nodes(turf/spot, hivenumber)
+	. = list()
+	for(var/obj/alien/resin/design/node in spot)
+		if(node.hivenumber != hivenumber)
+			continue
+		. += node
+		node.moveToNullspace()
+
+/proc/show_design_nodes(turf/spot, list/hidden)
+	for(var/obj/alien/resin/design/node AS in hidden)
+		if(!QDELETED(node))
+			node.forceMove(spot)
 
 // ***************************************
 // *********** Building on top of nodes
 // ***************************************
 /datum/action/ability/activable/xeno/secrete_resin
-	/// The node under what we're building right now
+	/// The helper node under what we're building right now
 	var/obj/alien/resin/design/node_in_use
-	/// What we started building on that node
-	var/node_build_type
 	/// The design abilities that came with this one
 	var/list/datum/action/ability/design_abilities
 
-/// Helper nodes are there to be built on, so they aren't in the way
+/// Marks and helper nodes of our hive are there to be built on, so they aren't in the way
 /datum/action/ability/activable/xeno/secrete_resin/can_build_here(turf/T, silent = FALSE)
-	// Time and cost were worked out for what we started with, so it can't become something else halfway.
-	if(node_in_use && xeno_owner.selected_resin != node_build_type)
-		if(!silent)
-			owner.balloon_alert(owner, "changed what to build!")
-		return FALSE
-	var/obj/alien/resin/design/node = locate() in T
-	if(!node || istype(node, /obj/alien/resin/design/construct_node) || node.hivenumber != owner.get_xeno_hivenumber())
-		return ..()
-	node.moveToNullspace()
+	var/list/hidden = hide_design_nodes(T, owner.get_xeno_hivenumber())
 	. = ..()
-	node.forceMove(T)
+	show_design_nodes(T, hidden)
 
 /datum/action/ability/activable/xeno/secrete_resin/build_resin(turf/T, weed_flags = WEED_REQUIRES_LOS | WEED_TAKES_TIME | WEED_USES_PLASMA | WEED_NOTIFY, sound = SFX_ALIEN_RESIN_BUILD, silent = FALSE)
-	var/obj/alien/resin/design/node = locate() in T
-	if(!node || istype(node, /obj/alien/resin/design/construct_node) || node.hivenumber != owner.get_xeno_hivenumber())
-		return ..()
-	node_in_use = node
-	node_build_type = xeno_owner.selected_resin
-	if(istype(node, /obj/alien/resin/design/cost_node))
-		ability_cost *= 0.5
+	node_in_use = get_helper_node(T, owner.get_xeno_hivenumber())
+	var/was_building = build_type
+	build_type = get_build_type() // Picking another structure meanwhile is for the next one.
 	. = ..()
 	node_in_use = null
-	node_build_type = null
-	// Not the cost from before, as another structure may have been picked meanwhile.
-	if(xeno_owner)
-		ability_cost = initial(ability_cost) + GLOB.xeno_resin_costs[xeno_owner.selected_resin]
-	if(. && !QDELETED(node))
-		qdel(node)
+	build_type = was_building
+	if(!.)
+		return
+	for(var/obj/alien/resin/design/node in T)
+		if(node.hivenumber == xeno_owner?.hivenumber)
+			qdel(node)
 
 /datum/action/ability/activable/xeno/secrete_resin/get_wait()
 	. = ..()
@@ -254,35 +194,22 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 /datum/action/ability/activable/xeno/place_design
 	name = "Place Design"
 	action_icon = 'ntf_modular/icons/cmss13/effects.dmi'
-	action_icon_state = "static_constructnode"
-	desc = "Mark weeds up to ten tiles away. Sisters can feed construct nodes to grow a wall or door. Use it on a node to remove it. Click the button again to choose what to place."
+	action_icon_state = "static_speednode"
+	desc = "Place nodes up to ten tiles away that make building on them faster or cheaper. Use it on a node to remove it. Click the button again to choose which."
 	target_flags = ABILITY_TURF_TARGET
 	use_state_flags = ABILITY_USE_LYING|ABILITY_USE_STAGGERED
 	var/max_reach = 10
-	var/obj/alien/resin/design/selected_design = /obj/alien/resin/design/construct_node
-	var/placing_doors = FALSE
+	var/obj/alien/resin/design/selected_design = /obj/alien/resin/design/speed_node
 
 /datum/action/ability/activable/xeno/place_design/action_activate()
 	if(xeno_owner.selected_ability != src)
 		return ..()
 	. = ..()
-	var/static/list/options = list(
-		"Construct node: wall" = image('ntf_modular/icons/cmss13/effects.dmi', "mark_wall"),
-		"Construct node: door" = image('ntf_modular/icons/cmss13/effects.dmi', "mark_door"),
-		"Optimized node" = image('ntf_modular/icons/cmss13/effects.dmi', "static_speednode"),
-		"Flexible node" = image('ntf_modular/icons/cmss13/effects.dmi', "static_costnode"),
-	)
-	var/choice = show_radial_menu(owner, owner, options, radius = 40)
-	if(!choice || !xeno_owner)
-		return
-	placing_doors = (choice == "Construct node: door")
-	switch(choice)
-		if("Optimized node")
-			selected_design = /obj/alien/resin/design/speed_node
-		if("Flexible node")
-			selected_design = /obj/alien/resin/design/cost_node
-		else
-			selected_design = /obj/alien/resin/design/construct_node
+	var/datum/action/ability/activable/xeno/secrete_resin/resin = xeno_owner.get_resin_ability()
+	resin?.open_building_menu()
+
+/datum/action/ability/activable/xeno/place_design/proc/set_design(obj/alien/resin/design/new_design)
+	selected_design = new_design
 	action_icon_state = selected_design::icon_state
 	update_button_icon()
 
@@ -292,31 +219,26 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 		xeno_owner.balloon_alert(xeno_owner, "too far away")
 		return fail_activate()
 	var/hivenumber = xeno_owner.get_xeno_hivenumber()
-	var/obj/alien/resin/design/old_node = locate() in target_turf
+	var/obj/alien/resin/design/old_node = get_helper_node(target_turf)
 	if(old_node)
 		if(old_node.hivenumber != hivenumber)
 			target_turf.balloon_alert(xeno_owner, "not our hive's")
 			return fail_activate()
-		if(istype(old_node, /obj/alien/resin/design/construct_node))
-			var/obj/alien/resin/design/construct_node/growing = old_node
-			if(growing.building)
-				return fail_activate()
 		target_turf.balloon_alert(xeno_owner, "removed")
 		qdel(old_node)
-		return succeed_activate()
+		return fail_activate()
 	if(!(locate(/obj/alien/weeds) in get_turf(xeno_owner)))
 		xeno_owner.balloon_alert(xeno_owner, "must stand on weeds")
 		return fail_activate()
-	var/problem = is_valid_for_resin_structure(target_turf, FALSE, placing_doors ? /obj/structure/mineral_door/resin : /turf/closed/wall/resin, hivenumber)
+	var/problem = get_mark_problem(target_turf, /turf/closed/wall/resin, hivenumber)
 	if(problem != NO_ERROR || target_turf.density)
 		target_turf.balloon_alert(xeno_owner, problem == ERROR_NO_WEED ? "no weeds there" : "can't build there")
 		return fail_activate()
 	if(xeno_owner.plasma_stored < selected_design::plasma_cost)
 		xeno_owner.balloon_alert(xeno_owner, "need [selected_design::plasma_cost - xeno_owner.plasma_stored] more plasma")
 		return fail_activate()
-	if(length(xeno_owner.design_nodes) >= MAX_DESIGN_NODES)
-		qdel(xeno_owner.design_nodes[1])
-	new selected_design(target_turf, hivenumber, xeno_owner, placing_doors)
+	xeno_owner.make_room_for_node()
+	new selected_design(target_turf, hivenumber, xeno_owner)
 	playsound(target_turf, SFX_ALIEN_RESIN_BUILD, 15)
 	return succeed_activate(selected_design::plasma_cost)
 

@@ -171,7 +171,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 	if(ready)
 		update_copies()
 		return
-	if(building || ready == FALSE || !length(SSouterlands.ways_out()))
+	if(building || ready == FALSE || !SSouterlands.get_road_end())
 		return
 	if(isnull(laid_out))
 		building = TRUE
@@ -220,14 +220,11 @@ SUBSYSTEM_DEF(outerlands_seam)
 /datum/controller/subsystem/outerlands_seam/proc/find_edges_and_fill()
 	var/started = REALTIMEOFDAY
 	ground_z = SSmapping.levels_by_trait(ZTRAIT_GROUND)[1]
-	outer_z = world.maxz
-	for(var/turf/way AS in SSouterlands.ways_out()) // Some are on the open level above the ground.
-		outer_z = min(outer_z, way.z)
+	outer_z = SSouterlands.get_road_end().z
 	for(var/x in road_x - 1 to road_x + 1)
 		if(!walkable(locate(x, world.maxy - 1, outer_z)))
 			log_world("Outerlands seam: the road at [road_x], [world.maxy] is blocked, so there's no way over land to any map.")
 			return
-	SSouterlands.find_edges() // Before the tunnel moves them.
 	if(!find_tunnel())
 		log_world("Outerlands seam: no rock to cut a tunnel through, so this map can only be reached by shuttle.")
 		return
@@ -367,7 +364,8 @@ SUBSYSTEM_DEF(outerlands_seam)
 		if(is_rock(spot)) // Somebody may have dug here already.
 			spot.ChangeTurf(tunnel_floor)
 	grow_fungus()
-	place_signs()
+	new /obj/effect/abstract/pass_marker(tunnel_mouth)
+	new /obj/effect/abstract/pass_marker(locate(road_x, outer_row - 3, outer_z))
 	var/datum/seam_line/tunnel_line = new(ground_z, ground_row, SSmapping.pass_z, pass_north_row(), tunnel_x, SEAM_VIEW_WIDTH, tunnel_depth)
 	var/datum/seam_line/road_line = new(SSmapping.pass_z, pass_south_row(), outer_z, outer_row, road_x, 1, 1)
 	lines += tunnel_line
@@ -393,32 +391,18 @@ SUBSYSTEM_DEF(outerlands_seam)
 		new /obj/structure/flora/drought/shroom/glow/trail(locate(tunnel_x + side, y, ground_z))
 		side = -side
 
-/// A sign by each way, which also marks it on the map.
-/datum/controller/subsystem/outerlands_seam/proc/place_signs()
-	place_sign(tunnel_mouth, NORTH, "a tunnel south to the mountain pass")
-	place_sign(locate(road_x, outer_row - 3, outer_z), SOUTH, "the road north to the mountain pass, and to the colony behind it")
+/// Shows a way over land on everyone's map.
+/obj/effect/abstract/pass_marker
+	name = "mountain pass"
+	invisibility = INVISIBILITY_ABSTRACT
 
-/datum/controller/subsystem/outerlands_seam/proc/place_sign(turf/beside, away, leads_to)
-	for(var/distance in 0 to 3)
-		for(var/side in list(-2, 2, -3, 3))
-			var/turf/spot = locate(beside.x + side, beside.y + (away == NORTH ? distance : -distance), beside.z)
-			if(!walkable(spot) || is_blocked_turf(spot))
-				continue
-			var/obj/structure/pass_sign/sign = new(spot)
-			sign.desc = "It points to [leads_to]."
-			return
-
-/obj/structure/pass_sign
-	name = "trail sign"
-	icon = 'ntf_modular/icons/misc.dmi'
-	icon_state = "trail_marker"
-	anchored = TRUE
-	density = FALSE
-	resistance_flags = RESIST_ALL
-
-/obj/structure/pass_sign/Initialize(mapload)
+/obj/effect/abstract/pass_marker/Initialize(mapload)
 	. = ..()
-	SSminimaps.add_marker(src, MINIMAP_FLAG_ALL, image('icons/UI_icons/map_blips.dmi', null, "rappel", MINIMAP_BLIPS_LAYER))
+	SSminimaps.add_marker(src, MINIMAP_FLAG_ALL, image('ntf_modular/icons/UI_icons/map_blips.dmi', null, "mountain_pass", MINIMAP_BLIPS_LAYER))
+
+/obj/effect/abstract/pass_marker/Destroy()
+	SSminimaps.remove_marker(src)
+	return ..()
 
 /obj/structure/flora/drought/shroom/glow/trail
 	light_range = 2.5
@@ -775,9 +759,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 	chat.message.loc = anchor
 	SET_PLANE_EXPLICIT(chat.message, RUNECHAT_PLANE, anchor)
 
-// ---- Ropes from the other edges and the trail markers lead to the pass, so everyone crosses the mountain ----
-
-/// A clear spot by the end of the pass nearest to the ground map, or to the outerlands.
+/// A clear spot by the end of the pass nearest to the ground map, or to the outerlands. For people who can't be put anywhere else.
 /datum/controller/subsystem/outerlands_seam/proc/pass_landing(ground_side)
 	var/list/spots = list()
 	var/turf/camp = ground_side ? pass_north_camp() : pass_south_camp()
@@ -785,51 +767,6 @@ SUBSYSTEM_DEF(outerlands_seam)
 		if(walkable(spot) && !is_blocked_turf(spot))
 			spots += spot
 	return length(spots) ? pick(spots) : camp
-
-/datum/controller/subsystem/outerlands/leave_ground(mob/living/traveller, edge)
-	if(!SSouterlands_seam.building)
-		return ..()
-	to_chat(traveller, span_warning("The way over the mountain is still closed. It should open within a minute."))
-	travellers[traveller] = null // They're asked again if they stay.
-	return FALSE
-
-/datum/controller/subsystem/outerlands/find_arrival(edge, near_x)
-	if(!SSouterlands_seam.ready || length(GLOB.outerlands_arrivals))
-		return ..()
-	return SSouterlands_seam.pass_landing(TRUE) || ..()
-
-/obj/structure/outerlands_exit/leave(mob/living/user)
-	if(SSouterlands_seam.building)
-		to_chat(user, span_warning("The way over the mountain is still closed. It should open within a minute."))
-		return
-	if(!SSouterlands_seam.ready || length(GLOB.ground_arrivals))
-		return ..()
-	if(user.do_actions || !do_after(user, 3 SECONDS, NONE, src, BUSY_ICON_GENERIC))
-		return
-	var/turf/landing = SSouterlands_seam.pass_landing(FALSE)
-	if(!landing)
-		return
-	log_game("[key_name(user)] left the outerlands for the mountain pass from [AREACOORD(user)].")
-	rappel_travel(user, landing)
-
-/obj/structure/outerlands_exit/examine(mob/user)
-	. = ..()
-	if(!SSouterlands.has_way_over_land())
-		. += span_notice("The trail ends here. The colony can only be reached by shuttle.")
-	else if(SSouterlands_seam.ready && !length(GLOB.ground_arrivals))
-		. += span_notice("The ropes lead to the foot of the mountain pass. The colony is on its other side.")
-	else
-		. += span_notice("You can head back towards the colony from here.")
-
-
-/// Nobody by the tunnel is asked about ropes, they're about to walk.
-/datum/controller/subsystem/outerlands/edge_near(turf/spot)
-	. = ..()
-	if(. && SSouterlands_seam.ready && abs(spot.x - SSouterlands_seam.tunnel_x) <= 4 && spot.y <= SSouterlands_seam.tunnel_mouth.y + 3)
-		return 0
-
-/datum/controller/subsystem/outerlands/can_land_on(turf/open/spot)
-	return istype(spot.loc, /area/outerlands/seam) ? FALSE : ..()
 
 #undef SEAM_DEPTH
 #undef SEAM_VIEW_WIDTH
