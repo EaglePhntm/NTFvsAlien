@@ -294,7 +294,7 @@
 	. = ..()
 	if(stored_huggers >= max_grown_huggers || !COOLDOWN_FINISHED(src, hugger_growth))
 		return
-	COOLDOWN_START(src, hugger_growth, 2 MINUTES)
+	COOLDOWN_START(src, hugger_growth, GLOB.hive_datums[hivenumber].ruler_on_ovipositor() ? 1 MINUTES : 2 MINUTES)
 	stored_huggers++
 
 /obj/structure/xeno/cm/egg_morpher/proc/on_host_entered(datum/source, atom/movable/entered)
