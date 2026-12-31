@@ -72,7 +72,7 @@
 	name = "Screech"
 	action_icon_state = "screech"
 	action_icon = 'icons/Xeno/actions/queen.dmi'
-	desc = "A large area knockdown that deafens nearby enemies and disorentates them. Stun and stagger amount depends on distance from the target, maximum stun of 1.5 seconds. Comes at the cost of shattering your armor for 20 seconds, starting 10 seconds after you use it."
+	desc = "A large area knockdown that deafens nearby enemies and disorentates them. Stun and stagger amount depends on distance from the target, maximum stun of 2 seconds."
 	ability_cost = 250
 	cooldown_duration = 100 SECONDS
 	keybind_flags = ABILITY_KEYBIND_USE_ABILITY
@@ -202,7 +202,7 @@
 			selected_screech = "screech"
 			name = "Screech ([ability_cost])"
 			desc = "A large area knockdown that causes pain and screen-shake."
-			to_chat(owner, span_xenonotice("Our screech will stun and deaf nearby enemies."))
+			to_chat(owner, span_xenonotice("Our screech will disable nearby enemies."))
 		if("Healing Screech")
 			selected_screech = "heal_screech"
 			name = "Healing Screech ([ability_cost])"
