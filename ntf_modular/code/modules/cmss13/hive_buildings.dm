@@ -540,6 +540,11 @@
 	/// Most the hive can have at once, 0 for no limit
 	var/hive_limit = 0
 
+/datum/hive_upgrade/building/cm/New()
+	. = ..()
+	if(!is_cm_hive_allowed())
+		gamemode_flags = NONE
+
 /datum/hive_upgrade/building/cm/can_buy(mob/living/carbon/xenomorph/buyer, silent = TRUE)
 	. = ..()
 	if(!. || !hive_limit)

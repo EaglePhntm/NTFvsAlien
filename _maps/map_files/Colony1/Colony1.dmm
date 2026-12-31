@@ -10225,7 +10225,9 @@
 /turf/open/floor/plating/ground/snow/layer0,
 /area/mainship/groundhq/ntf/engineering/lower_engineering)
 "nAx" = (
-/obj/effect/landmark/static_comms/net_two,
+/obj/effect/landmark/static_comms/net_two{
+	in_nuclear_war = 0
+	},
 /turf/open/floor/plating/ground/snow/layer0,
 /area/mainship/groundhq/ntf/engineering/lower_engineering)
 "nAX" = (
@@ -11861,7 +11863,9 @@
 	name = "HQ Eastern hallways"
 	})
 "pBg" = (
-/obj/effect/landmark/static_comms/net_one,
+/obj/effect/landmark/static_comms/net_one{
+	in_nuclear_war = 0
+	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/hallways/stern_hallway{
 	name = "HQ Eastern hallways"

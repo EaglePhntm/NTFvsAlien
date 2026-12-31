@@ -84,7 +84,7 @@
 
 /obj/machinery/telecomms/relay/preset/tower/mapcomms/examine(mob/user)
 	. = ..()
-	if(isxeno(user) && !corrupted)
+	if(isxeno(user) && !corrupted && is_cm_hive_allowed())
 		. += span_xenonotice("Once it's broken and our weeds reach it, a hive cluster within [TOWER_CAPTURE_RANGE] tiles can take it over, starting [DisplayTimeText(XENO_COMM_ACQUISITION_TIME)] into the operation.")
 
 /// A cluster gets the tower before plain weeds do, and can also grow over a recovery pylon that its own hive's weeds made
@@ -96,7 +96,7 @@
 
 /// Returns a cluster that can take us over right now
 /obj/machinery/telecomms/relay/preset/tower/mapcomms/proc/find_capturing_cluster()
-	if(relay_pylon || is_operational() || world.time < XENO_COMM_ACQUISITION_TIME || !COOLDOWN_FINISHED(src, corruption_delay))
+	if(!is_cm_hive_allowed() || relay_pylon || is_operational() || world.time < XENO_COMM_ACQUISITION_TIME || !COOLDOWN_FINISHED(src, corruption_delay))
 		return
 	// As in CM, towers can't be taken any more once the fight has moved to the ship
 	if(SSticker.current_state == GAME_STATE_FINISHED || SSmonitor.gamestate == SHIPSIDE)

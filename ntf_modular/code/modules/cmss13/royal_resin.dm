@@ -173,6 +173,11 @@
 	icon = "cm_royal"
 	upgrade_flags = UPGRADE_FLAG_MUST_BE_HIVE_RULER
 
+/datum/hive_upgrade/royal_boon/New()
+	. = ..()
+	if(!is_cm_hive_allowed())
+		gamemode_flags = NONE
+
 /datum/hive_upgrade/royal_boon/on_buy(mob/living/carbon/xenomorph/buyer)
 	if(!buyer.get_hive()?.choose_boon(buyer))
 		return FALSE

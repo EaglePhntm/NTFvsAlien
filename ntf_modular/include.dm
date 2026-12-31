@@ -277,6 +277,7 @@
 #include "code\modules\cmss13\hive_looks.dm"
 #include "code\modules\cmss13\maintenance_tunnels.dm"
 #include "code\modules\cmss13\movable_walls.dm"
+#include "code\modules\cmss13\nuclear_war.dm"
 #include "code\modules\cmss13\ovipositor.dm"
 #include "code\modules\cmss13\ovipositor_tests.dm"
 #include "code\modules\cmss13\resin_marks.dm"

@@ -113,9 +113,18 @@
 	to_chat(eater, span_xenonotice("[src] invigorates us to move faster!"))
 	return ..()
 
+GLOBAL_LIST_INIT(cm_fruits, list(
+	/obj/structure/xeno/plant/lesser_fruit,
+	/obj/structure/xeno/plant/unstable_fruit,
+	/obj/structure/xeno/plant/spore_fruit,
+	/obj/structure/xeno/plant/speed_fruit,
+))
+
 /datum/action/ability/xeno_action/sow/New(Target)
 	. = ..()
-	for(var/obj/structure/xeno/plant/fruit_type AS in list(/obj/structure/xeno/plant/lesser_fruit, /obj/structure/xeno/plant/unstable_fruit, /obj/structure/xeno/plant/spore_fruit, /obj/structure/xeno/plant/speed_fruit))
+	if(!is_cm_hive_allowed())
+		return
+	for(var/obj/structure/xeno/plant/fruit_type AS in GLOB.cm_fruits)
 		if(fruit_type in GLOB.plant_type_list)
 			continue
 		GLOB.plant_type_list += fruit_type

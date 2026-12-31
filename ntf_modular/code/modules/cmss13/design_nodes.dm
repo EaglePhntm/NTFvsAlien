@@ -226,7 +226,7 @@ GLOBAL_LIST_EMPTY(construct_nodes_by_hive)
 
 /datum/action/ability/activable/xeno/secrete_resin/give_action(mob/living/L)
 	. = ..()
-	if(design_abilities || !isxeno(L))
+	if(design_abilities || !isxeno(L) || !is_cm_hive_allowed())
 		return
 	design_abilities = list()
 	var/list/to_give = list(/datum/action/ability/activable/xeno/place_design, /datum/action/ability/activable/xeno/place_mark)

@@ -32,4 +32,24 @@
 	TEST_ASSERT_EQUAL(length(evolved.resin_marks), 1, "Evolving reset the resin marks")
 	qdel(evolved)
 
+/// Nothing from CM-SS13 is on offer in Nuclear War.
+/datum/unit_test/cm_hive_nuclear_war
+
+/datum/unit_test/cm_hive_nuclear_war/Run()
+	var/datum/game_mode/old_mode = SSticker.mode
+	SSticker.mode = new /datum/game_mode/infestation/nuclear_war
+	var/datum/action/ability/activable/xeno/secrete_resin/resin = new
+	resin.sort_buildable_structures()
+	var/list/offered = resin.buildable_structures & GLOB.cm_resin_structures
+	var/datum/hive_upgrade/building/cm/cluster/cluster = new
+	var/cluster_flags = cluster.gamemode_flags
+	var/datum/hive_upgrade/royal_boon/boon = new
+	var/boon_flags = boon.gamemode_flags
+	QDEL_NULL(SSticker.mode)
+	SSticker.mode = old_mode // Before anything can fail.
+	qdel(resin)
+	TEST_ASSERT(!length(offered), "Nuclear War lets xenos build [english_list(offered)]")
+	TEST_ASSERT_EQUAL(cluster_flags, NONE, "Nuclear War sells hive clusters")
+	TEST_ASSERT_EQUAL(boon_flags, NONE, "Nuclear War sells royal boons")
+
 #endif
