@@ -127,6 +127,7 @@
 	actions = list(
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
+		/datum/action/ability/activable/xeno/devour, // NTF EDIT - Not only for primordial ones
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/psydrain,
 		/datum/action/ability/xeno_action/dodge,
@@ -162,7 +163,7 @@
 	actions = list(
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
-		/datum/action/ability/activable/xeno/devour, // Primo Dancer can devour, as a treat.
+		/datum/action/ability/activable/xeno/devour,
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/psydrain,
 		/datum/action/ability/xeno_action/dodge,

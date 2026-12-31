@@ -636,6 +636,7 @@
 #include "code\modules\vehicles\vehicle_action_leak.dm"
 #include "code\modules\wall_tops.dm"
 #include "code\modules\xenomorph\acidwell.dm"
+#include "code\modules\xenomorph\haul_safety.dm"
 #include "code\modules\xenomorph\reqjellypod.dm"
 #include "modules\underwear\human_defines.dm"
 #include "modules\underwear\ui.dm"

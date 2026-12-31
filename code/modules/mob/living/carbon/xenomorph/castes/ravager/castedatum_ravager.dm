@@ -202,6 +202,7 @@
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/psydrain,
+		/datum/action/ability/activable/xeno/devour, // NTF EDIT
 		/datum/action/ability/activable/xeno/charge/acid,
 		/datum/action/ability/activable/xeno/ravage/acid,
 		/datum/action/ability/xeno_action/endure,
@@ -242,6 +243,7 @@
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/psydrain,
+		/datum/action/ability/activable/xeno/devour, // NTF EDIT
 		/datum/action/ability/activable/xeno/charge/acid,
 		/datum/action/ability/activable/xeno/ravage/acid,
 		/datum/action/ability/xeno_action/endure,
