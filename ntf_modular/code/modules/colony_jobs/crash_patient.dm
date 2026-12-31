@@ -1,5 +1,5 @@
 /*
- * One or more injured clones crash-land in a small pod and call for help on the colony radio.
+ * One or more injured people crash-land in a small pod and call for help on the colony radio, once. After that they're on the job board.
  * Treat them until they're fully healthy and everyone who worked on them is paid. They then walk off.
  * Or, if they're a hostile faction's, put them on an export pad alive to sell them. Their faction is fined for it.
  * The pod leaves after a while, and takes along anyone nobody came for.
@@ -109,13 +109,14 @@
 		var/mob/living/carbon/human/crash_patient/patient = new(length(floors) ? pick_n_take(floors) : dock.loc)
 		patients += patient
 		patient.set_up(src, faction)
-	mark_colony_job(dock, "medical")
+	post_colony_job(dock, "Injured in a crashed pod", JOB_PATIENT, "[amount == 1 ? "One person needs" : "[amount] people need"] treatment or surgery until they're fully healthy. Pays [PATIENT_PAY]c for each, and more for complicated cases.", PATIENT_PAY, leaves_at, TRUE)
 	call_for_help()
-	addtimer(CALLBACK(src, PROC_REF(call_for_help)), POD_STAY / 2)
 	addtimer(CALLBACK(src, PROC_REF(check_pod)), 30 SECONDS)
 
 /datum/crash_landing/Destroy()
 	SScolony_jobs.crash_landings -= src
+	if(dock)
+		close_colony_job(dock)
 	for(var/mob/living/carbon/human/crash_patient/patient AS in patients)
 		patient.landing = null
 	patients = null
@@ -134,7 +135,7 @@
 	var/mob/living/carbon/human/crash_patient/patient = waiting[1]
 	var/whose = patient.faction == FACTION_NEUTRAL ? "the colony" : patient.faction
 	var/others = length(waiting) > 1 ? ", with [length(waiting) - 1] more of us aboard" : ""
-	colony_radio(patient.real_name, "Mayday, this is [patient.real_name], cloned as a [patient.clone_job] for [whose][others]. [patient.personality.distress] We're down at [place] ([dock.x], [dock.y]) and need treatment. There's pay for it. The pod takes off again in [DisplayTimeText(leaves_at - world.time)].", dock.loc)
+	colony_radio(patient.real_name, "Mayday, this is [patient.real_name], [patient.patient_job] for [whose][others]. [patient.personality.distress] We're down at [place] ([dock.x], [dock.y]) and need treatment. There's pay for it. The pod takes off again in [DisplayTimeText(leaves_at - world.time)].", dock.loc)
 	log_game("[length(waiting)] crash patient\s ([patient.faction]) called for help from [AREACOORD(dock)].")
 
 /// Leaves once the time is up and nobody but patients who gave up is aboard.
@@ -150,7 +151,16 @@
 		if(shuttle_leaves_for_good(pod, passengers))
 			qdel(src)
 			return
+	if(!has_open_cases())
+		close_colony_job(dock)
 	addtimer(CALLBACK(src, PROC_REF(check_pod)), 30 SECONDS)
+
+/// Whether anyone who came with this pod still needs treatment.
+/datum/crash_landing/proc/has_open_cases()
+	for(var/mob/living/carbon/human/crash_patient/patient AS in patients)
+		if(!patient.leaving && patient.stat != DEAD)
+			return TRUE
+	return FALSE
 
 /mob/living/carbon/human/crash_patient
 	is_colony_npc = TRUE
@@ -166,7 +176,7 @@
 /mob/living/carbon/human/crash_patient/proc/set_up(datum/crash_landing/new_landing, new_faction)
 	landing = new_landing
 	gives_up_at = world.time + POD_STAY
-	become_clone(new_faction)
+	become_someone(new_faction)
 	injure()
 	check_timer = addtimer(CALLBACK(src, PROC_REF(check_up)), 10 SECONDS, TIMER_STOPPABLE|TIMER_LOOP)
 

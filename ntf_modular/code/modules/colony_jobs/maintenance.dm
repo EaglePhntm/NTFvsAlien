@@ -59,8 +59,7 @@
 		rubble = new(below, src)
 	var/static/list/connections = list(COMSIG_ATOM_ENTERED = PROC_REF(on_entered))
 	AddElement(/datum/element/connect_loc, connections)
-	mark_colony_job(src, "locator")
-	report_colony_job(src, "a [name]")
+	post_colony_job(src, capitalize(name), JOB_REPAIR, "Fill it in with a shovel. Walk near it, don't run.", POTHOLE_PAY)
 	addtimer(CALLBACK(SScolony_jobs, TYPE_PROC_REF(/datum/controller/subsystem/colony_jobs, send_drone), src), 2 SECONDS)
 
 /obj/structure/pothole/Destroy()
@@ -157,6 +156,11 @@
 	var/sends_drone = TRUE
 	var/pay = FAULT_PAY
 	var/repair_name = "a repair"
+	var/job_category = JOB_REPAIR
+
+/// What the job board says about it.
+/obj/structure/maintenance_fault/proc/get_job_details()
+	return "It needs [fix_tool ? "a [fix_tool]" : "[material_needed] [material_name]"]."
 
 /obj/structure/maintenance_fault/Initialize(mapload)
 	. = ..()
@@ -166,8 +170,7 @@
 		SScolony_jobs.ship_work += src
 	else
 		SScolony_jobs.faults += src
-	mark_colony_job(src, "engi")
-	report_colony_job(src, "a [name]")
+	post_colony_job(src, capitalize(name), job_category, get_job_details(), pay)
 	if(sends_drone)
 		addtimer(CALLBACK(SScolony_jobs, TYPE_PROC_REF(/datum/controller/subsystem/colony_jobs, send_drone), src), 2 SECONDS)
 
@@ -222,7 +225,6 @@
 /obj/structure/maintenance_fault/apc
 	name = "tripped breaker"
 	desc = "The breaker in this APC has tripped, and the area has no power. A multitool would reset it."
-	icon = 'ntf_modular/icons/effects/effects.dmi'
 	icon_state = "electricity"
 	fix_tool = TOOL_MULTITOOL
 	repair_name = "resetting an APC breaker"
@@ -306,8 +308,8 @@
 	var/obj/machinery/light/chosen = pick(candidates)
 	chosen.broken(TRUE)
 	broken_lights += chosen
-	mark_colony_job(chosen, "engi")
-	report_colony_job(chosen, "a broken light")
+	var/obj/item/light_bulb/bulb = chosen.light_type
+	post_colony_job(chosen, "Broken light", JOB_REPAIR, "It needs a new [initial(bulb.name)].", LIGHT_PAY)
 
 /obj/machinery/light/Destroy()
 	SScolony_jobs?.broken_lights -= src
@@ -317,7 +319,7 @@
 	. = ..()
 	if(status == LIGHT_OK && (src in SScolony_jobs.broken_lights))
 		SScolony_jobs.broken_lights -= src
-		SSminimaps.remove_marker(src)
+		close_colony_job(src)
 		pay_repair(user, LIGHT_PAY, "replacing a broken light")
 
 #undef POTHOLE_PAY

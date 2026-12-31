@@ -1,4 +1,4 @@
-// Paid odd jobs aboard the ship, for workers, morale officers, cooks, medics and anyone else who stays behind. They're reported on the ship's own radio.
+// Paid odd jobs aboard the ship, for workers, morale officers, cooks, medics and anyone else who stays behind. They're on the ship's own job board.
 
 #define MAX_SHIP_WORK 4
 #define SHIP_WORK_CHANCE 25
@@ -8,8 +8,6 @@
 	var/list/ship_turfs = list()
 	/// Chores, faults and courier drones aboard.
 	var/list/ship_work = list()
-	/// Work that turned up aboard since the last radio report.
-	var/list/new_ship_work = list()
 
 /// Halls and shared rooms, but nobody's quarters.
 /proc/get_shared_ship_areas()
@@ -89,13 +87,6 @@
 				/obj/structure/job_drone/courier/survey,
 			)
 			new courier_type(null, null, spot, find_ship_turf())
-
-/// Says something on the radio of whoever lives where the job is.
-/proc/job_radio(speaker_name, message, turf/from)
-	if(from && is_mainship_level(from.z))
-		colony_disaster_radio(list(FACTION_TERRAGOV), speaker_name, message, from)
-	else
-		colony_radio(speaker_name, message, from)
 
 #undef MAX_SHIP_WORK
 #undef SHIP_WORK_CHANCE

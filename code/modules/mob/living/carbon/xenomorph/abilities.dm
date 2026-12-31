@@ -318,11 +318,9 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 /datum/action/ability/activable/xeno/secrete_resin/update_button_icon()
 	if(!xeno_owner) //only on removal
 		return
-	var/atom/A = xeno_owner.selected_resin
-	var/image/selected_image = GLOB.resin_images_list[GLOB.xeno_resin_keys[A]]
-	if(selected_image)
-		action_icon_state = selected_image.icon_state
-		action_icon = selected_image.icon
+	var/list/look = get_resin_look(xeno_owner.selected_resin)
+	action_icon = look[1]
+	action_icon_state = look[2]
 	if(SSmonitor.gamestate == SHUTTERS_CLOSED && CHECK_BITFIELD(SSticker.mode?.round_type_flags, MODE_ALLOW_XENO_QUICKBUILD) && SSresinshaping.active)
 		button.cut_overlay(visual_references[VREF_MUTABLE_BUILDING_COUNTER])
 		var/mutable_appearance/number = visual_references[VREF_MUTABLE_BUILDING_COUNTER]
@@ -335,14 +333,11 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	return ..()
 
 /datum/action/ability/activable/xeno/secrete_resin/action_activate()
-	//Left click on the secrete resin button opens up radial menu (new type of changing structures).
+	//Left click on the secrete resin button opens the building menu.
 	if(xeno_owner.selected_ability != src)
 		return ..()
 	. = ..()
-	var/resin_choice = show_radial_menu(owner, owner, GLOB.resin_images_list, radius = 35)
-	if(!resin_choice)
-		return
-	set_resin_type(buildable_structures[GLOB.resin_images_list.Find(resin_choice)])
+	open_building_menu()
 
 /datum/action/ability/activable/xeno/secrete_resin/alternate_action_activate()
 	//Right click on secrete resin button cycles through to the next construction type (old method of changing structures).
@@ -377,7 +372,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		return
 
 	var/build_resin_modifier = 1
-	switch(xeno_owner.selected_resin)
+	switch(get_build_type())
 		if(/obj/alien/resin/sticky)
 			build_resin_modifier = 0.5
 
@@ -418,7 +413,8 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	// conditions may change, so we need to check again
 	if(!can_build_here(T, silent))
 		return fail_activate()
-	var/atom/AM = xeno_owner.selected_resin
+	var/build_type = get_build_type()
+	var/atom/AM = build_type
 	var/atom/new_resin
 	var/costs_points = TRUE
 	if(istype(T, /turf/closed/wall/resin))
@@ -426,14 +422,14 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(costs_points && CHECK_BITFIELD(weed_flags, WEED_COSTS_QB_POINTS) && SSresinshaping.quickbuild_points_by_hive[owner.get_xeno_hivenumber()] <= 0)
 		to_chat(owner, span_xenouserdanger("The hive has ran out of quickbuilding points! Wait until more sisters awaken or the marines land!"))
 		return fail_activate()
-	if(ispath(xeno_owner.selected_resin, /turf)) // We should change turfs, not spawn them in directly
+	if(ispath(build_type, /turf)) // We should change turfs, not spawn them in directly
 		var/list/baseturfs = islist(T.baseturfs) ? T.baseturfs : list(T.baseturfs)
 		if(!istype(T, /turf/closed/wall/resin))
 			baseturfs |= T.type
 		new_resin = T
-		T.ChangeTurf(xeno_owner.selected_resin, baseturfs, CHANGETURF_KEEP_WEEDS)
+		T.ChangeTurf(build_type, baseturfs, CHANGETURF_KEEP_WEEDS)
 	else
-		new_resin = new xeno_owner.selected_resin(T, xeno_owner.hivenumber)
+		new_resin = new build_type(T, xeno_owner.hivenumber)
 	if(CHECK_BITFIELD(weed_flags, WEED_NOTIFY))
 		xeno_owner.visible_message(span_xenowarning("\The [xeno_owner] regurgitates a thick substance and shapes it into \a [initial(AM.name)]!"), \
 		span_xenonotice("We regurgitate some resin and shape it into \a [initial(AM.name)]."), null, 5)
@@ -442,14 +438,14 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(new_resin)
 		if(CHECK_BITFIELD(weed_flags, WEED_USES_PLASMA))
 			add_cooldown(SSmonitor.gamestate == SHUTTERS_CLOSED ? get_cooldown()/2 : get_cooldown())
-			succeed_activate(SSmonitor.gamestate == SHUTTERS_CLOSED ? ability_cost/2 : ability_cost)
+			succeed_activate(get_build_cost())
 		if(costs_points &&CHECK_BITFIELD(weed_flags, WEED_COSTS_QB_POINTS))
 			SSresinshaping.quickbuild_points_by_hive[owner.get_xeno_hivenumber()]--
 	owner.record_structures_built()
 	return TRUE
 
 /datum/action/ability/activable/xeno/secrete_resin/proc/can_build_here(turf/T, silent = FALSE)
-	var/is_valid = is_valid_for_resin_structure(T, xeno_owner.selected_resin == /obj/structure/mineral_door/resin, xeno_owner.selected_resin, xeno_owner.get_xeno_hivenumber())
+	var/is_valid = is_valid_for_resin_structure(T, get_build_type() == /obj/structure/mineral_door/resin, get_build_type(), xeno_owner.get_xeno_hivenumber())
 	if(is_valid != NO_ERROR && silent)
 		return FALSE
 	switch(is_valid)

@@ -41,7 +41,9 @@
 	name = "courier UGV"
 	desc = "A small unmanned ground vehicle with a claw arm and a cargo hatch, sent by Colony Works."
 	color = list(0.6,0,0, 0,1.3,0, 0,0,2) // Blue, so it isn't taken for one at a repair job.
-	/// What it's after, over the radio and when examined.
+	/// What the job board calls it.
+	var/job_title = "Order"
+	/// What it's after, on the job board and when examined.
 	var/request
 	var/pay = 0
 	var/pay_reason
@@ -71,8 +73,7 @@
 
 /obj/structure/job_drone/courier/arrive(turf/spot)
 	. = ..()
-	mark_colony_job(src, "supply")
-	job_radio(name, "[request] I'm at [get_area_name(src)] ([x], [y]), paying [pay]c.", loc)
+	post_colony_job(src, job_title, JOB_ORDER, request, pay, world.time + COURIER_PATIENCE)
 	leave_timer = addtimer(CALLBACK(src, PROC_REF(give_up)), COURIER_PATIENCE, TIMER_STOPPABLE)
 
 /obj/structure/job_drone/courier/job_line()
@@ -104,7 +105,7 @@
 		return
 	leaving = TRUE
 	deltimer(leave_timer)
-	SSminimaps.remove_marker(src)
+	close_colony_job(src)
 	addtimer(CALLBACK(src, PROC_REF(leave), line), 1 SECONDS)
 
 /obj/structure/job_drone/courier/attackby(obj/item/I, mob/living/user, params)
@@ -129,6 +130,9 @@
 
 // ---- Food and drink ----
 
+/obj/structure/job_drone/courier/meal
+	job_title = "Meal wanted"
+
 /obj/structure/job_drone/courier/meal/set_request()
 	request = "Collecting one cooked meal for a hungry work crew. Packaged food will be refused."
 	pay = MEAL_PAY
@@ -143,6 +147,7 @@
 	return null
 
 /obj/structure/job_drone/courier/drink
+	job_title = "Drink wanted"
 	var/datum/reagent/wanted
 
 /obj/structure/job_drone/courier/drink/set_request()
@@ -166,6 +171,7 @@
 // ---- Medicine and care ----
 
 /obj/structure/job_drone/courier/medicine
+	job_title = "Prescription"
 	var/datum/reagent/wanted
 
 /obj/structure/job_drone/courier/medicine/set_request()
@@ -185,6 +191,9 @@
 		return "The prescription says [MEDICINE_ORDER] units of [initial(wanted.name)], in a pill or a bottle."
 	return null
 
+/obj/structure/job_drone/courier/comfort
+	job_title = "Comfort for the shelter"
+
 /obj/structure/job_drone/courier/comfort/set_request()
 	request = "Collecting for the shelter: a warm drink, a bedsheet or a snack for somebody who's had a rotten day."
 	pay = COMFORT_PAY
@@ -202,6 +211,7 @@
 
 /// Has a bounty on several of one thing. Takes them one at a time, or out of a bag.
 /obj/structure/job_drone/courier/bounty
+	job_title = "Bounty"
 	var/obj/item/wanted
 	/// What it's called, for more than one.
 	var/wanted_name
@@ -249,8 +259,13 @@
 				still_needed--
 	if(still_needed)
 		say("Accepted. [still_needed] to go.")
+		var/datum/colony_job/listing = SScolony_jobs.open_jobs[src]
+		listing?.details = "[request] [still_needed] to go."
 		return
 	satisfied(user)
+
+/obj/structure/job_drone/courier/bounty/produce
+	job_title = "Produce wanted"
 
 /obj/structure/job_drone/courier/bounty/produce/set_request()
 	wanted = pick(
@@ -268,6 +283,7 @@
 
 /// Lost a parcel somewhere else.
 /obj/structure/job_drone/courier/parcel
+	job_title = "Lost parcel"
 	var/obj/item/colony_parcel/parcel
 
 /obj/structure/job_drone/courier/parcel/set_request(turf/spot, turf/other_spot)
@@ -304,9 +320,10 @@
 	owner = new_owner
 	if(address)
 		desc = "A brown paper parcel. A courier UGV at [get_area_name(address)] ([address.x], [address.y]) is looking for it."
-	mark_colony_job(src, "supply")
+	mark_colony_job(src, JOB_ORDER)
 
 /obj/item/colony_parcel/Destroy()
+	SSminimaps.remove_marker(src)
 	if(owner?.parcel == src)
 		owner.parcel = null
 		if(!QDELETED(owner) && !owner.leaving)
@@ -317,6 +334,7 @@
 // ---- Music ----
 
 /obj/structure/job_drone/courier/music
+	job_title = "Live music wanted"
 	var/heard = 0
 	var/listen_timer
 	COOLDOWN_DECLARE(audience_reminder)
@@ -367,6 +385,7 @@
 
 /// Hands out a form that has to be filled in by a few different people.
 /obj/structure/job_drone/courier/survey
+	job_title = "Colony survey"
 	var/question
 	var/list/options
 

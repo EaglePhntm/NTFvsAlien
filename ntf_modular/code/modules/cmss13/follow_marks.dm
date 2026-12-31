@@ -6,13 +6,13 @@
 #define MARK_SEARCH_RANGE 30
 
 /**
- * Walks from one construct node to the next and feeds each of them. Not in CM-SS13, where nodes are fed by hand.
+ * Walks from one building mark to the next and builds what each of them shows. Not in CM-SS13, where nodes are fed by hand.
  */
 /datum/action/ability/xeno_action/follow_marks
 	name = "Follow Marks"
 	action_icon = 'ntf_modular/icons/cmss13/effects.dmi'
 	action_icon_state = "mark_wall"
-	desc = "Go to the hive's construct nodes and build them one after another. Moving yourself or using this again stops it."
+	desc = "Go to the hive's building marks and build them one after another. Moving yourself or using this again stops it."
 	action_type = ACTION_TOGGLE
 	use_state_flags = ABILITY_USE_BUSY
 	/// Whether we are going through the marks
@@ -85,7 +85,7 @@
 		if(!node)
 			break
 		node.claimed_by = xeno_owner
-		if(walk_to_node(node) && feed_node(node))
+		if(walk_to_node(node) && build_node(node))
 			built++
 			continue
 		if(!can_continue())
@@ -128,14 +128,14 @@
 			return FALSE
 	return FALSE
 
-/// Waits for enough plasma, then feeds the node. Returns TRUE if it started growing.
-/datum/action/ability/xeno_action/follow_marks/proc/feed_node(obj/alien/resin/design/construct_node/node)
-	if(node.plasma_donation > xeno_owner.xeno_caste.plasma_max)
+/// Waits for enough plasma, then builds on the mark. Returns TRUE if it did.
+/datum/action/ability/xeno_action/follow_marks/proc/build_node(obj/alien/resin/design/construct_node/node)
+	if(node.get_plasma_needed(xeno_owner) > xeno_owner.xeno_caste.plasma_max)
 		return FALSE
 	while(can_continue() && !QDELETED(node) && !node.building)
-		if(xeno_owner.plasma_stored >= node.plasma_donation)
+		if(xeno_owner.plasma_stored >= node.get_plasma_needed(xeno_owner))
 			xeno_owner.face_atom(node)
-			return node.feed(xeno_owner)
+			return node.build_by(xeno_owner)
 		stoplag(MARK_PLASMA_WAIT)
 	return FALSE
 

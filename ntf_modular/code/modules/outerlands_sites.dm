@@ -1,7 +1,7 @@
 /*
  * Things to find, fight over and earn from in the outerlands. All placed at round start, so nothing here has to be mapped:
  * - Phoron wells, intel computers and dig sites, added until there are enough of each. Ones placed on the map count.
- * - Caverns under the map, with ladders down. Only while its lowest level is still plain rock.
+ * - Caverns under the map, with ladders down. They leave alone whatever else is on its lowest level.
  * - Ore in the rock, for whoever digs through it.
  * - Classified files (an event): crack the case, then sell the disk or feed it to a silo. The faction it belongs to is fined, unless they sell it themselves.
  */
@@ -14,7 +14,7 @@
 #define CAVERN_LADDERS 5
 /// The least distance between two of these.
 #define SITE_SPACING 25
-/// How much rock is left between the caverns and a base on their level.
+/// How much rock is left between the caverns and anything else on their level.
 #define CAVERN_BASE_GAP 4
 /// How far they are from any base.
 #define BASE_SPACING 8
@@ -28,7 +28,7 @@
 // ---- Placing ----
 
 /datum/controller/subsystem/colony_jobs
-	/// The outerlands' open turfs that can be walked to from a way out.
+	/// The outerlands' open turfs that can be walked to from the end of the road.
 	var/list/outer_turfs = list()
 	/// Where things worth fighting over are in the outerlands.
 	var/list/outer_sites = list()
@@ -39,13 +39,11 @@
 		set_up_outerlands()
 
 /datum/controller/subsystem/colony_jobs/proc/set_up_outerlands()
-	var/list/ways = SSouterlands.ways_out()
-	if(!length(ways))
+	var/turf/road_end = SSouterlands.get_road_end()
+	if(!road_end)
 		return
-	var/outer_z = world.maxz
-	for(var/turf/way AS in ways) // Some are on the open level above.
-		outer_z = min(outer_z, way.z)
-	find_outer_turfs(outer_z)
+	var/outer_z = road_end.z
+	find_outer_turfs(road_end)
 
 	var/list/wells = list()
 	var/list/platinum_wells = list()
@@ -73,14 +71,11 @@
 	place_outer_sites(/obj/effect/landmark/excavation_site_spawner, OUTER_DIG_SITES - length(dig_sites))
 	place_cavern_ladders(outer_z)
 
-/// Spreads out from the ways out over everything that can be walked on.
-/datum/controller/subsystem/colony_jobs/proc/find_outer_turfs(outer_z)
+/// Spreads out from the end of the road over everything that can be walked on.
+/datum/controller/subsystem/colony_jobs/proc/find_outer_turfs(turf/road_end)
 	var/list/seen = list()
-	var/list/queue = list()
-	for(var/turf/way AS in SSouterlands.ways_out())
-		if(way.z == outer_z)
-			queue += way
-			seen[way] = TRUE
+	var/list/queue = list(road_end)
+	seen[road_end] = TRUE
 	for(var/index = 1, index <= length(queue), index++)
 		var/turf/spot = queue[index]
 		if(spot.loc.type == /area/outerlands)
@@ -133,7 +128,7 @@
 	. = ..()
 	carve_caverns()
 
-/// Makes tunnels and old sewer lines while the maps load. They keep clear of bases, and of the whole level once anything else is mapped on it.
+/// Makes tunnels and old sewer lines while the maps load, in plain rock and clear of anything mapped there.
 /datum/controller/subsystem/mapping/proc/carve_caverns()
 	var/list/outer_levels = levels_by_trait(ZTRAIT_ANTAG_MAIN_SHIP)
 	if(length(outer_levels) < 2)
@@ -141,13 +136,12 @@
 	var/lowest = outer_levels[1]
 	var/list/keep_clear = list()
 	for(var/turf/spot AS in Z_TURFS(lowest))
+		if(spot.type == /turf/closed/mineral && spot.loc.type == /area/outerlands/underground && !length(spot.contents))
+			continue
 		var/obj/effect/spawner/modularmap/marker = locate() in spot // The bases themselves load later.
-		if(marker)
-			for(var/turf/covered AS in block(locate(max(1, spot.x - CAVERN_BASE_GAP), max(1, spot.y - CAVERN_BASE_GAP), lowest), locate(min(world.maxx, spot.x + marker.spawner_width + CAVERN_BASE_GAP), min(world.maxy, spot.y + marker.spawner_height + CAVERN_BASE_GAP), lowest)))
-				keep_clear[covered] = TRUE
-	for(var/turf/spot AS in Z_TURFS(lowest))
-		if(!keep_clear[spot] && (spot.type != /turf/closed/mineral || spot.loc.type != /area/outerlands/underground || length(spot.contents)))
-			return
+		for(var/turf/covered AS in block(locate(max(1, spot.x - CAVERN_BASE_GAP), max(1, spot.y - CAVERN_BASE_GAP), lowest), locate(min(world.maxx, spot.x + marker?.spawner_width + CAVERN_BASE_GAP), min(world.maxy, spot.y + marker?.spawner_height + CAVERN_BASE_GAP), lowest)))
+			keep_clear[covered] = TRUE
+		CHECK_TICK
 	var/list/layout = mineshaft_layout(world.maxx, world.maxy, world.maxx * world.maxy / 2)
 	for(var/index in 1 to length(layout))
 		var/kind = layout[index]
@@ -178,11 +172,12 @@
 			ladder.name = "cavern entrance"
 			ladder.desc = "A ladder in a natural shaft, between the outerlands and the caverns below."
 			ladder.permanent = TRUE
-		mark_colony_job(top, "ladder")
+		mark_colony_job(top, "ladder", 'icons/UI_icons/map_blips.dmi')
 
 /// TRUE over an open bit of the caverns, away from the other entrances.
 /datum/controller/subsystem/colony_jobs/proc/is_cavern_entrance(list/ladders, turf/candidate)
-	if(!isopenturf(locate(candidate.x, candidate.y, SSmapping.cavern_z)))
+	var/turf/below = locate(candidate.x, candidate.y, SSmapping.cavern_z)
+	if(!istype(below, /turf/open/floor/plating/ground/desertdam/cave/inner_cave_floor/mineshaft) && !istype(below, /turf/open/floor/plating/mine_sewer)) // Not into somebody's base or a pond.
 		return FALSE
 	for(var/turf/ladder AS in ladders)
 		if(get_dist(ladder, candidate) < SITE_SPACING)

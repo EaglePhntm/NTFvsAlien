@@ -20,12 +20,19 @@
 /// The base procs pick an icon file by the kind of weed, so pick ours after them
 /obj/alien/weeds/weedwall/proc/set_weedwall_icon()
 	switch(color_variant)
-		if("green")
+		if("purple")
 			icon = 'ntf_modular/icons/cmss13/joined_weedwall_sticky.dmi'
-		if("white")
+		if("green")
 			icon = 'ntf_modular/icons/cmss13/joined_weedwall_resting.dmi'
 		else
 			icon = 'ntf_modular/icons/cmss13/joined_weedwall.dmi'
+
+/// The sacs in the menus have the colour of their weeds
+/datum/action/ability/activable/xeno/plant_weeds/update_button_icon()
+	var/image/weed_image = GLOB.weed_images_list[weed_type::name]
+	if(weed_image)
+		action_icon = weed_image.icon
+	return ..()
 
 /turf/closed/wall/resin
 	icon = 'ntf_modular/icons/cmss13/joined_resin.dmi'

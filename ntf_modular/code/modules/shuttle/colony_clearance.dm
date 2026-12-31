@@ -1,6 +1,6 @@
 /*
  * In some game modes the colony is closed at first. Only the militia, the colonists and the CLF, who know their way around, may come in until it opens.
- * Shuttles, drop pods, teleporters, rappels and the ways in from the outerlands ask is_refused_entry() and say why they don't work.
+ * Shuttles, drop pods, teleporters, dropship rappels and the mountain pass ask is_refused_entry() and say why they don't work.
  * Whoever still gets there from a ship or the outerlands some other way is put back.
  */
 
@@ -133,18 +133,6 @@
 /obj/machinery/deployable/teleporter/attempt_teleport(mob/living/user)
 	var/obj/item/teleporter_kit/kit = get_internal_item()
 	if(kit?.linked_teleporter && is_way_in(get_turf(src), get_turf(kit.linked_teleporter)) && find_refused(loc.contents))
-		tell_not_cleared(user)
-		return
-	return ..()
-
-/datum/controller/subsystem/outerlands/return_to_ground(mob/living/traveller, edge)
-	if(find_refused(traveller.get_z_move_affected(ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED)))
-		tell_not_cleared(traveller)
-		return FALSE
-	return ..()
-
-/obj/structure/outerlands_exit/leave(mob/living/user)
-	if(find_refused(user.get_z_move_affected(ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED)))
 		tell_not_cleared(user)
 		return
 	return ..()

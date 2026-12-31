@@ -1,10 +1,10 @@
 // What the join window says about colonist roles.
 
 /datum/job/survivor/assistant
-	html_description = "<b>Duty</b>: Lend a hand wherever it's needed. Clean up messes, return lost parcels, and take on any work the colony's radio reports."
+	html_description = "<b>Duty</b>: Lend a hand wherever it's needed. Clean up messes, return lost parcels, and take on any work on the job board."
 
 /datum/job/survivor/civilian
-	html_description = "<b>Duty</b>: Live here, with no fixed work. Listen to the colony's radio for paid jobs, or start something of your own."
+	html_description = "<b>Duty</b>: Live here, with no fixed work. Look at the job board for paid work, or start something of your own."
 
 /datum/job/survivor/scientist
 	html_description = "<b>Duty</b>: Research, and look into the strange readings that turn up around the colony."

@@ -1,7 +1,7 @@
 // Color variant defines.
 #define NORMAL_COLOR ""
-#define RESTING_COLOR "white"
-#define STICKY_COLOR "green"
+#define RESTING_COLOR "green"
+#define STICKY_COLOR "purple"
 
 //Stat defines
 #define RESTING_REGENERATION_MULTIPLIER 1.2
@@ -276,7 +276,7 @@
 // weed node - grows other weeds
 /obj/alien/weeds/node
 	name = WEED
-	desc = "A weird, pulsating purple node."
+	desc = "A weird, pulsating dark node."
 	max_integrity = 60
 	var/node_icon = "weednode"
 	/// list of all potential turfs that we can expand to
@@ -372,10 +372,10 @@
 //Sticky weed node
 /obj/alien/weeds/node/sticky
 	name = STICKY_WEED
-	desc = "A weird, pulsating blue node."
+	desc = "A weird, pulsating purple node."
 	weed_type = /obj/alien/weeds/sticky
 	color_variant = STICKY_COLOR
-	node_icon = "weednodegreen"
+	node_icon = "weednodepurple"
 	ability_cost_mult = 3
 	cross_slowdown = SLOWDOWN_STICKY
 
@@ -386,10 +386,10 @@
 //Resting weed node
 /obj/alien/weeds/node/resting
 	name = RESTING_WEED
-	desc = "A weird, pulsating pale node."
+	desc = "A weird, pulsating green node."
 	weed_type = /obj/alien/weeds/resting
 	color_variant = RESTING_COLOR
-	node_icon = "weednodewhite"
+	node_icon = "weednodegreen"
 	regeneration_multiplier = RESTING_REGENERATION_MULTIPLIER
 	sunder_recov_multiplier = RESTING_SUNDER_RECOV_MULTIPLIER
 	ability_cost_mult = 2

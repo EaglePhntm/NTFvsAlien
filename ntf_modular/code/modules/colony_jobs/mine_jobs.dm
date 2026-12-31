@@ -14,7 +14,9 @@
 			var/turf/sewer = find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_have_wall_fault)), sewer_turfs)
 			if(sewer)
 				var/obj/structure/maintenance_fault/fault = make_wall_fault(sewer)
+				var/datum/colony_job/listing = SScolony_jobs.open_jobs[fault]
 				fault.pay = SEWER_PAY
+				listing.pay = SEWER_PAY
 		else
 			var/turf/tunnel = find_ground_turf(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(can_have_mine_job)), tunnel_turfs)
 			if(tunnel)
@@ -88,8 +90,7 @@
 	. = ..()
 	value = rand(40, 90)
 	SScolony_jobs.lost_cargo += src
-	mark_colony_job(src, "supply")
-	report_colony_job(src, "lost cargo to recover")
+	post_colony_job(src, "Lost cargo", JOB_SALVAGE, "Drag the crate up a shaft and sell it on an export pad for a share of the price.")
 
 /obj/structure/closet/crate/lost_cargo/Destroy()
 	SScolony_jobs.lost_cargo -= src
