@@ -156,12 +156,17 @@
 	qdel(jet)
 
 /datum/unit_test/heat_warheads/proc/check_mechs()
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, FALSE)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/heavy_weapons, TRUE)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, TRUE, /obj/item/clothing/suit/modular, /obj/item/armor_module/armor/chest/marine, 63.45)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, TRUE, /obj/item/clothing/suit/modular/vsd_exoskeleton, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit, 91.8)
+	// The same perforation costs the frame the same amount with or without a pilot.
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 0, FALSE)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 0)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 95.8)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/heavy_weapons, 46.7, 114.2)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 112.7, TRUE, /obj/item/clothing/suit/modular, /obj/item/armor_module/armor/chest/marine)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 125.8, TRUE, /obj/item/clothing/suit/modular/vsd_exoskeleton, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/powerloader, 0, 30, coverage = 0)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/powerloader, 16.7, 66.5, coverage = 100)
 
-/datum/unit_test/heat_warheads/proc/check_chassis(mech_type, occupied, suit_type, plate_type, expected_injury = 27)
+/datum/unit_test/heat_warheads/proc/check_chassis(mech_type, expected_hull, expected_injury, occupied = TRUE, suit_type, plate_type, coverage = null)
 	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
 	var/obj/vehicle/sealed/mecha/modular/mech = allocate(mech_type, center)
 	mech.setDir(WEST)
@@ -174,23 +179,25 @@
 			TEST_ASSERT(torso, "Couldn't equip the armored pilot")
 		pilot.forceMove(mech)
 		mech.add_occupant(pilot)
-		mech.body.pilot_exposure = 100
+		mech.body.pilot_exposure = expected_injury ? 100 : 0
+	if(!isnull(coverage))
+		mech.body.pilot_coverage = coverage
 	var/list/components = mech.get_hittable_components(WEST)
 	var/frame_before = mech.obj_integrity
 	var/mob/living/carbon/human/behind = human_at(get_step(center, EAST))
 	fire_at_target(mech, /datum/ammo/rocket/recoilless/heat/mech)
 	var/hull = frame_before - mech.obj_integrity
 	var/pilot_injury = pilot ? delivered[pilot] : 0
-	var/broken = 0
+	var/damaged = 0
 	for(var/obj/item/component as anything in components)
-		if(component.is_component_broken())
-			broken++
-	log_test("HEAT [mech.name]: [hull] frame, [pilot_injury] pilot, [broken] broken components")
-	TEST_ASSERT_EQUAL(broken, 1, "Jet didn't damage exactly one internal component")
+		if(component.get_component_condition() < 1)
+			damaged++
+	log_test("HEAT [mech.name]: [hull] frame, [pilot_injury] pilot, [damaged] damaged components")
+	TEST_ASSERT_EQUAL(damaged, 1, "Jet didn't damage exactly one internal component")
 	TEST_ASSERT_EQUAL(delivered[behind], 0, "Jet continued through a solid mech")
 	TEST_ASSERT(abs(mech.body.get_total_damage() - hull) < 0.15, "Frame and chassis damage differ")
-	TEST_ASSERT(abs(pilot_injury - (occupied ? expected_injury : 0)) < 0.15, "Unexpected pilot damage")
-	TEST_ASSERT(abs(hull + pilot_injury - 200) < 0.15, "A pilot hit lost or duplicated jet damage")
+	TEST_ASSERT(abs(pilot_injury - expected_injury) < 0.15, "Unexpected pilot damage")
+	TEST_ASSERT(abs(hull - expected_hull) < 0.15, "Unexpected frame damage from a perforation")
 	if(torso)
 		TEST_ASSERT_EQUAL(torso.max_integrity - torso.integrity, 35, "Cockpit jet missed the pilot's plate")
 		TEST_ASSERT_EQUAL(pilot.AmountKnockdown(), 8 SECONDS, "Plated pilot escaped knockdown")
@@ -291,6 +298,9 @@
 	var/mob/living/carbon/human/first = human_at(get_step(start, EAST))
 	var/mob/living/carbon/human/second = human_at(get_step(first, EAST))
 	var/obj/vehicle/sealed/mecha/modular/premade/security/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/security, get_step(second, EAST))
+	// The bullet signal reports the frame's share after the cockpit split.
+	// Close the cockpit to penetration so this shot measures the entire incoming jet.
+	mech.mecha_flags |= CANNOT_OVERPENETRATE
 	RegisterSignal(mech, COMSIG_ATOM_BULLET_ACT, PROC_REF(record_hit))
 	var/atom/movable/projectile/rocket = new(start)
 	rocket.generate_bullet(/datum/ammo/rocket/recoilless/heat)
@@ -304,6 +314,7 @@
 	TEST_ASSERT_EQUAL(jet_angle, 90, "Jet changed direction")
 	TEST_ASSERT_EQUAL(weapon, start, "Jet lost the original source")
 
+	mech.mecha_flags &= ~CANNOT_OVERPENETRATE
 	// A contact hit should use the zone the shell rolled and stop at the hull.
 	rocket = new(start)
 	rocket.generate_bullet(/datum/ammo/rocket/som/heat)
@@ -335,7 +346,7 @@
 /// The Durand splits one cockpit hit across the occupants before its facing modifier.
 /datum/unit_test/heat_warheads/proc/check_durand()
 	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
-	for(var/count in 1 to 2)
+	for(var/count in 0 to 2)
 		var/obj/vehicle/sealed/mecha/ntf/durand/mech = allocate(/obj/vehicle/sealed/mecha/ntf/durand, center)
 		var/list/crew = list()
 		for(var/i in 1 to count)
@@ -348,8 +359,8 @@
 		fire_at_target(mech)
 		var/hull = start - mech.obj_integrity
 		for(var/mob/living/carbon/human/pilot in crew)
-			TEST_ASSERT_EQUAL(delivered[pilot], 27 / count, "Durand crew got the wrong share")
-		TEST_ASSERT(abs(hull - 173 * 0.75) < 0.11, "Durand discarded damage before applying frontal armor")
+			TEST_ASSERT(abs(delivered[pilot] - 90.525 / count) < 0.11, "Durand crew got the wrong share")
+		TEST_ASSERT(abs(hull - 30 * 0.75) < 0.11, "Durand frame damage changed with crew count or ignored frontal armor")
 		finish_blast(center)
 		log_test("Durand: [count] crew, [hull] jet, [start - mech.obj_integrity] total hull damage")
 		for(var/mob/living/carbon/human/pilot in crew)
