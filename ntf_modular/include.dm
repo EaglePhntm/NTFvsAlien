@@ -578,6 +578,7 @@
 #include "code\modules\mob\new_player\role_texts.dm"
 #include "code\modules\mob\new_player\sprite_accessories.dm"
 #include "code\modules\mob\ooc_notes.dm"
+#include "code\modules\molotov_recipe.dm"
 #include "code\modules\news\news_gear.dm"
 #include "code\modules\outerlands.dm"
 #include "code\modules\outerlands_pass.dm"
