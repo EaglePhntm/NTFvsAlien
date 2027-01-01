@@ -48,7 +48,7 @@
 
 /// A perforated plate spreads the jet. Use the struck section's current protection
 /// as a proxy for spread, with the affected area scaling with its square.
-/datum/ammo/heat_jet/proc/transferred_damage(mob/living/victim, zone, incoming)
+/datum/ammo/heat_jet/proc/transferred_damage(mob/living/victim, zone, incoming, cockpit_rating = 0)
 	if(!ishuman(victim))
 		return incoming
 	var/mob/living/carbon/human/human = victim
@@ -59,7 +59,18 @@
 		var/datum/power_section/section = limb && frame.section_for_limb(limb)
 		if(section?.has_plating() && !section.is_broken())
 			spread = section.plate.pa_armor().getRating(BULLET) * section.integrity_fraction() / 100
-	return round(incoming * min(1, tissue_transfer + spread * spread), DAMAGE_PRECISION)
+	var/transfer = min(1, tissue_transfer + spread * spread)
+	// Fragments from a pierced cockpit carry a fraction of what would otherwise
+	// pass through. A shot through an opening has no plate to throw fragments.
+	transfer += (1 - transfer) * clamp(cockpit_rating / 100, 0, 1)
+	return round(incoming * transfer, DAMAGE_PRECISION)
+
+/// Use the same AP loss as cover, gated by the mech's cockpit penetration check.
+/// Only the intercepted fraction damages the frame, even if the jet misses the crew.
+/datum/ammo/heat_jet/proc/cockpit_share(penetration, rating, pen_quality)
+	if(penetration <= 0)
+		return 0
+	return pen_quality * clamp(1 - rating / penetration, 0, 1)
 
 /datum/ammo/heat_jet/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
 	if(ishuman(target_mob))
