@@ -173,6 +173,10 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 		return FALSE
 
 /datum/hive_upgrade/building/on_buy(mob/living/carbon/xenomorph/buyer)
+	// NTF EDIT START
+	if(is_cm_hive_allowed())
+		return start_blessing_site(buyer, building_type, building_time) ? ..() : FALSE
+	// NTF EDIT END
 	if(!do_after(buyer, building_time, TRUE, buyer, BUSY_ICON_BUILD))
 		return FALSE
 
@@ -464,6 +468,10 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 	return TRUE
 
 /datum/hive_upgrade/defence/turret/on_buy(mob/living/carbon/xenomorph/buyer)
+	// NTF EDIT START
+	if(is_cm_hive_allowed())
+		return start_blessing_site(buyer, turret_type, build_time) ? ..() : FALSE
+	// NTF EDIT END
 	if(!do_after(buyer, build_time, TRUE, buyer, BUSY_ICON_BUILD))
 		return FALSE
 
@@ -521,6 +529,10 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 		return FALSE
 
 /datum/hive_upgrade/defence/gargoyle/on_buy(mob/living/carbon/xenomorph/buyer)
+	// NTF EDIT START
+	if(is_cm_hive_allowed())
+		return start_blessing_site(buyer, /obj/structure/xeno/resin_gargoyle, 3 SECONDS) ? ..() : FALSE
+	// NTF EDIT END
 	if(!do_after(buyer, 3 SECONDS, NONE, buyer, BUSY_ICON_BUILD))
 		return FALSE
 

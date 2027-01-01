@@ -47,6 +47,8 @@
 	walltype = "thickresin"
 
 /turf/closed/wall/resin/regenerating/thick
+	name = "thick resin wall"
+	desc = "Weird slime solidified into a thick wall."
 	icon = 'ntf_modular/icons/cmss13/joined_thickresin.dmi'
 	icon_state = "thickresin-0"
 	base_icon_state = "thickresin"
@@ -69,6 +71,7 @@
 	icon = 'ntf_modular/icons/cmss13/joined_door.dmi'
 
 /obj/structure/mineral_door/resin/thick
+	name = "thick resin door"
 	icon = 'ntf_modular/icons/cmss13/joined_door_thick.dmi'
 
 /obj/alien/resin/sticky

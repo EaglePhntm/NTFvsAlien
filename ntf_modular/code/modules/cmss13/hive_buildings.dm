@@ -667,8 +667,10 @@
 	building_type = /obj/structure/xeno/acid_pillar/strong
 	hive_limit = 4
 
+// Not for sale: Kings evolve here like any other caste. Admins can still spawn a hatchery.
 /datum/hive_upgrade/building/cm/king_cocoon
 	name = "King Hatchery"
+	gamemode_flags = NONE
 	desc = "Grows a King over ten minutes, as long as the hive holds two pylons. Everyone will know where it is."
 	psypoint_cost = 1200
 	icon = "cm_king"
