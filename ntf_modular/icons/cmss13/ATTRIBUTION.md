@@ -18,6 +18,9 @@ Authors: the CM-SS13 development team. Its ATTRIBUTION.txt for icons/mob/xenos a
 | ovipositor.dmi | icons/mob/xenos/castes/tier_4/ovipositor.dmi | none |
 | queen_eye.dmi | icons/mob/hud/actions_xeno.dmi | three of its states |
 | ovipositor_action.dmi | icons/mob/hud/actions_xeno.dmi | one of its states |
+| eggs.dmi | icons/mob/xenos/effects.dmi, icons/mob/hud/actions_xeno.dmi | three of their states |
+| egg_lefthand, egg_righthand | icons/mob/humans/onmob/inhands/items/xeno_items_lefthand.dmi and righthand | one state each |
+| eggsac.dmi | icons/mob/xenos/castes/tier_2/carrier.dmi | the egg overlays, moved down to fit our Carrier |
 | hive_boons.dmi | icons/ui_icons/hivebuff_radial.dmi | seven of its states; `cm_royal` is the active pylon from structures64x64.dmi, shrunk to 32x32 |
 | joined_door* | icons/mob/xenos/effects.dmi | arranged for our door states |
 | joined_weedwall, weeds_joined | icons/mob/xenos/weeds.dmi | put together into whole tiles; states sorted under our names |

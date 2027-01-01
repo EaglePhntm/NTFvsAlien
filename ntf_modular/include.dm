@@ -289,6 +289,8 @@
 #include "code\modules\cmss13\building_menu_abilities.dm"
 #include "code\modules\cmss13\comm_pylon.dm"
 #include "code\modules\cmss13\design_nodes.dm"
+#include "code\modules\cmss13\eggs.dm"
+#include "code\modules\cmss13\eggsac_carrier.dm"
 #include "code\modules\cmss13\follow_marks.dm"
 #include "code\modules\cmss13\fruits.dm"
 #include "code\modules\cmss13\glands.dm"

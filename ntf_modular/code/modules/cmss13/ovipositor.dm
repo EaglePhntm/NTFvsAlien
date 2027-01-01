@@ -8,9 +8,9 @@
 #define OVIPOSITOR_DECAY_TIME (50 SECONDS)
 /// Part of an egg made every second. CM makes 0.07 every two seconds, so an egg takes about 29 seconds.
 #define OVIPOSITOR_EGGS_PER_SECOND 0.035
-/// How far from herself she lays eggs
+/// How far from herself she can plant eggs, and how far we look for eggs she already laid
 #define OVIPOSITOR_EGG_RANGE 3
-/// She stops laying once this many eggs, hatched or not, are in range. CM stops at 25 things on her tile.
+/// She stops laying once this many eggs that nobody planted are in range. CM stops at 25 things on her tile.
 #define OVIPOSITOR_MAX_EGGS 25
 /// Remote building takes this much longer
 #define OVIPOSITOR_BUILD_TIME_MULT 1.2
@@ -203,29 +203,26 @@
 	if(egg_progress >= 1 && lay_ovipositor_egg())
 		egg_progress = 0
 
-/// Lays an egg on a free tile of our own weeds nearby. Returns FALSE if there's no room.
+/// Lays an egg next to us for our sisters to carry off. Returns FALSE if too many already wait.
 /mob/living/carbon/xenomorph/queen/proc/lay_ovipositor_egg()
 	var/egg_count = 0
-	for(var/obj/alien/egg/laid_egg in range(OVIPOSITOR_EGG_RANGE, src))
+	for(var/obj/item/xeno_egg/laid_egg in range(OVIPOSITOR_EGG_RANGE, src))
 		egg_count++
 	if(egg_count >= OVIPOSITOR_MAX_EGGS)
 		return FALSE
 
 	var/list/turf/free_turfs = list()
-	for(var/turf/nearby_turf AS in RANGE_TURFS(OVIPOSITOR_EGG_RANGE, src))
-		if(nearby_turf == loc || !has_own_weeds(nearby_turf))
-			continue
-		if(!nearby_turf.check_alien_construction(src, TRUE, /obj/alien/egg/hugger) || !line_of_sight(src, nearby_turf))
-			continue
-		free_turfs += nearby_turf
-	if(!length(free_turfs))
-		return FALSE
-
-	var/turf/egg_turf = pick(free_turfs)
-	new /obj/alien/egg/hugger(egg_turf, hivenumber)
+	for(var/turf/open/nearby_turf in RANGE_TURFS(1, src))
+		if(nearby_turf != loc && !isopenspaceturf(nearby_turf) && !is_blocked_turf(nearby_turf) && Adjacent(nearby_turf))
+			free_turfs += nearby_turf
+	var/turf/egg_turf = length(free_turfs) ? pick(free_turfs) : loc
+	new /obj/item/xeno_egg(egg_turf, hivenumber)
 	playsound(egg_turf, 'sound/effects/splat.ogg', 15, 1, SHORT_SOUND_RANGE)
 	record_traps_created()
 	return TRUE
+
+/mob/living/carbon/xenomorph/queen/get_egg_planting_range()
+	return ovipositor ? OVIPOSITOR_EGG_RANGE : ..()
 
 /// Whether our own hive's weeds are on this turf
 /mob/living/carbon/xenomorph/queen/proc/has_own_weeds(turf/checked_turf)
@@ -246,7 +243,7 @@
 	name = "Grow Ovipositor"
 	action_icon = 'ntf_modular/icons/cmss13/ovipositor_action.dmi'
 	action_icon_state = "grow_ovipositor"
-	desc = "Root yourself to our weeds with an egg sac that lays eggs around you. While attached you help the hive evolve and mature like an evolution tower. You can't move, spit or use your tail, but can look around as the Queen's Eye, and heal, spread weeds and secrete resin wherever our weeds are."
+	desc = "Root yourself to our weeds with an egg sac that lays eggs for your sisters to carry and plant. You can plant them up to three tiles away yourself. While attached you help the hive evolve and mature like an evolution tower. You can't move, spit or use your tail, but can look around as the Queen's Eye, and heal, spread weeds and secrete resin wherever our weeds are."
 	ability_cost = 500
 	cooldown_duration = OVIPOSITOR_COOLDOWN // Starts when we detach
 

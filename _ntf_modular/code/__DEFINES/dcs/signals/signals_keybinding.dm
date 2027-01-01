@@ -30,6 +30,8 @@
 #define COMSIG_XENOABILITY_Z_LEAP "xenoability_z_leap"
 #define COMSIG_XENOABILITY_BANELING_DASH_EXPLOSION "xenoability_baneling_dash_explosion"
 #define COMSIG_XENOABILITY_BANELING_SPAWN_POD "xenoability_baneling_spawn_pod"
+#define COMSIG_XENOABILITY_USE_EGG "xenoability_use_egg"
+#define COMSIG_XENOABILITY_GENERATE_EGGS "xenoability_generate_eggs"
 #define COMSIG_XENOABILITY_RESIN_SALVE "xenoability_resin_salve"
 #define COMSIG_XENOABILITY_PSYCHIC_INFLUENCE "xenoability_psychic_influence"
 #define COMSIG_XENOABILITY_TOGGLE_BUMP_ATTACK_ALLIES "xenoability_toggle_bump_attack_allies"
