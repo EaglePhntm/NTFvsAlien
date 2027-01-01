@@ -11,6 +11,13 @@
 	keybind_signal = COMSIG_XENOABILITY_TAIL_STAB
 	hotkey_keys = list("ShiftE")
 
+/datum/keybinding/xeno/z_leap
+	name = "z_leap"
+	full_name = "Leap Up"
+	description = "Leap to the level above, onto whatever is in front of us there."
+	keybind_signal = COMSIG_XENOABILITY_Z_LEAP
+	hotkey_keys = list("Unbound")
+
 /datum/keybinding/xeno/psychic_radiance
 	name = "psychic_radiance"
 	full_name = "Psychic Radiance"

@@ -565,6 +565,7 @@
 #include "code\modules\mob\living\carbon\xenomorph\xeno_defines.dm"
 #include "code\modules\mob\living\carbon\xenomorph\xenomorph.dm"
 #include "code\modules\mob\living\carbon\xenomorph\xenoprocs.dm"
+#include "code\modules\mob\living\carbon\xenomorph\z_leap.dm"
 #include "code\modules\mob\living\emote.dm"
 #include "code\modules\mob\living\living_defines.dm"
 #include "code\modules\mob\living\living_verbs.dm"
