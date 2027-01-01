@@ -130,7 +130,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 	var/points_requirement = (upgrade_flags & UPGRADE_FLAG_USES_TACTICAL) ? SSpoints.xeno_tactical_points_by_hive[buyer.get_xeno_hivenumber()] : SSpoints.xeno_strategic_points_by_hive[buyer.get_xeno_hivenumber()]
 	if(points_requirement < psypoint_cost)
 		if(!silent)
-			to_chat(buyer, span_xenowarning("You need [points_requirement] more [(upgrade_flags & UPGRADE_FLAG_USES_TACTICAL) ? "tactical" : "strategic"] points to request this blessing!"))
+			to_chat(buyer, span_xenowarning("You need [psypoint_cost - points_requirement] more [(upgrade_flags & UPGRADE_FLAG_USES_TACTICAL) ? "tactical" : "strategic"] points to request this blessing!"))
 		return FALSE
 	var/datum/hive_status/buyer_hive = buyer.get_hive()
 	if((upgrade_flags & UPGRADE_FLAG_MUST_BE_HIVE_RULER) && buyer_hive.living_xeno_ruler != buyer)

@@ -269,7 +269,7 @@
 	. = ..()
 	for(var/part_name in needed)
 		var/obj/item/gun_part/part = needed[part_name]
-		if(locate(part) in contents)
+		if(locate(part_name == "grip" ? /obj/item/gun_part/grip : part) in contents)
 			. += span_notice("It has a [part_name] installed.")
 		else
 			. += span_warning("It needs \a [part::name].")
@@ -398,6 +398,12 @@
 // *********** Recipes
 // ***************************************
 /// Eris makes these from sheets alone. A few gun parts are needed here, so that scavenging comes first.
+/datum/crafting_recipe/eris/New()
+	. = ..()
+	// A frame someone is putting parts in isn't a spare part
+	if(/obj/item/gun_part in reqs)
+		blacklist += typesof(/obj/item/gun_part/frame)
+
 /datum/crafting_recipe/eris/gun
 	category = CAT_WEAPON_RANGED
 	time = 10 SECONDS

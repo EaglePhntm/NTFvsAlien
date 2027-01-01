@@ -15,8 +15,15 @@
 <br>\[field\] : Inserts an invisible field which lets you start type from there. Useful for forms.
 <br>\[date\] : Inserts today's station date.
 <br>\[time\] : Inserts the current station time.
+<br>\[mapname\] and \[shipname\] : Insert the name of the ground map and the ship.
+<br>\[redacted\] : Inserts a blacked out word.
 <br>Pen exclusive commands
 <br>\[small\] - \[/small\] : Decreases the size of the text.
 <br>\[list\] - \[/list\] : A list.
 <br>\[*\] : A dot used for lists.
-<br>\[hr\] : Adds a horizontal rule."}
+<br>\[hr\] : Adds a horizontal rule.
+<br>\[table\] - \[/table\] : A table. Start each row with \[row\] and each cell with \[cell\].
+<br>\[grid\] - \[/grid\] : A table without lines.
+<br>\[pre\] - \[/pre\] : Keeps your spacing as typed.
+<br>\[fontred\], \[fontblue\] or \[fontgreen\] - \[/font\] : Colours the text.
+<br>\[logo\] and \[tgmclogo\] : Insert a logo."}

@@ -653,8 +653,8 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 	ammotype = /datum/ammo/roach_spit
 	projectilesound = 'sound/voice/alien/spitacid.ogg'
 	soft_armor = list(MELEE = 10, BULLET = 10, LASER = 15, ENERGY = 15, BOMB = 0, BIO = 25, FIRE = 0, ACID = 0)
-	/// Health left at which it calls for the horde next
-	var/list/call_markers = list(1500, 1000, 500)
+	/// Share of its health left at which it calls for the horde next
+	var/list/call_markers = list(1, 2 / 3, 1 / 3)
 	gas_gain = 2
 	gas_range = 2
 
@@ -671,7 +671,7 @@ GLOBAL_LIST_INIT(roach_breeds, list(
 /mob/living/simple_animal/hostile/eris/roach/kaiser/on_hurt(amount)
 	. = ..()
 	check_casualty()
-	if(!length(call_markers) || health > call_markers[1])
+	if(!length(call_markers) || health > maxHealth * call_markers[1])
 		return
 	call_markers.Cut(1, 2)
 	stir_burrows()
