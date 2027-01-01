@@ -49,16 +49,17 @@
 
 	max_larva_preg_at_once = 1
 
-/datum/game_mode
-///Timer used to track the countdown to hive collapse due to lack of silos or corrupted generators
-	var/siloless_hive_timer
-
+	//unlocked stage by stage pre-game
 	restricted_castes = list(
 		/datum/xeno_caste/runner, /datum/xeno_caste/sentinel, /datum/xeno_caste/defender,
 		/datum/xeno_caste/hunter, /datum/xeno_caste/warrior, /datum/xeno_caste/spitter, /datum/xeno_caste/bull, /datum/xeno_caste/puppeteer, /datum/xeno_caste/pyrogen, /datum/xeno_caste/wraith,
 		/datum/xeno_caste/gorger, /datum/xeno_caste/widow, /datum/xeno_caste/ravager, /datum/xeno_caste/praetorian, /datum/xeno_caste/boiler, /datum/xeno_caste/defiler, /datum/xeno_caste/crusher, /datum/xeno_caste/shrike, /datum/xeno_caste/behemoth, /datum/xeno_caste/warlock, /datum/xeno_caste/chimera, /datum/xeno_caste/reaper,
 		/datum/xeno_caste/king, /datum/xeno_caste/dragon
 	)
+
+/datum/game_mode
+///Timer used to track the countdown to hive collapse due to lack of silos or corrupted generators
+	var/siloless_hive_timer
 
 /datum/game_mode/infestation/nuclear_war/post_setup()
 	var/client_count = length(GLOB.whitelisted_clients)
