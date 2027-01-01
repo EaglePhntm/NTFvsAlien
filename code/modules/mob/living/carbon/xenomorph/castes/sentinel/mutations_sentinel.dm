@@ -179,6 +179,8 @@
 		return
 	damage_taken_so_far = 0
 	for (var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(xenomorph_owner, 1))
+		if(!can_touch_fake_z(xenomorph_owner, nearby_human)) //NTF EDIT: fake z levels
+			continue
 		if(nearby_human.stat == DEAD)
 			continue
 		var/datum/status_effect/stacking/intoxicated/debuff = nearby_human.has_status_effect(STATUS_EFFECT_INTOXICATED)

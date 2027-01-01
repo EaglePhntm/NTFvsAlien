@@ -105,6 +105,8 @@
 
 /obj/effect/particle_effect/smoke/proc/on_cross(datum/source, atom/movable/O, oldloc, oldlocs)
 	SIGNAL_HANDLER
+	if(!shares_fake_z(src, O)) //NTF EDIT: fake z levels
+		return
 	if(isliving(O))
 		O.effect_smoke(src)
 		return
@@ -137,6 +139,8 @@
 	T.effect_smoke(src)
 	for(var/V in T)
 		var/atom/A = V
+		if(!shares_fake_z(src, A)) //NTF EDIT: fake z levels
+			continue
 		A.effect_smoke(src)
 
 /obj/effect/particle_effect/smoke/proc/pre_chem_effect(mob/living/carbon/C)
@@ -203,6 +207,7 @@
 /obj/effect/particle_effect/smoke/proc/copy_stats(obj/effect/particle_effect/smoke/parent, merge = FALSE)
 	amount = parent.amount-1
 	origin = parent.origin
+	spread_fake_z(parent) //NTF EDIT: fake z levels
 	if(merge)
 		lifetime = max(parent.lifetime, lifetime)
 		strength = max(parent.strength, strength)
@@ -261,6 +266,7 @@
 	if(!QDELETED(_holder))
 		_location = get_turf(_holder)
 	var/obj/effect/particle_effect/smoke/S = new smoke_type(_location, range, lifetime)
+	S.inherit_fake_z(_holder) //NTF EDIT: fake z levels
 	S.apply_smoke_effect(get_turf(S))
 
 

@@ -20,6 +20,8 @@
 	SIGNAL_HANDLER
 	if(!trap_type)
 		return
+	if(!shares_fake_z(src, AM)) // fake z levels
+		return
 	if(issamexenohive(AM))
 		return
 	playsound(src, SFX_ALIEN_RESIN_BREAK, 25, FALSE, MEDIUM_SOUND_RANGE)

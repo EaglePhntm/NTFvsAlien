@@ -570,6 +570,8 @@
 	flick("crush_hard", src)
 	QDEL_IN(src, 0.5 SECONDS)
 	for(var/mob/living/victim in range(1, src))
+		if(!can_touch_fake_z(src, victim)) //NTF EDIT: fake z levels
+			continue
 		if(isxeno(victim))
 			continue
 		victim.apply_damage(PSY_CRUSH_BASE_DAMAGE, BURN, blocked = BOMB, updating_health = TRUE, attacker = blame_mob)
