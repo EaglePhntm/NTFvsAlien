@@ -577,6 +577,7 @@
 #include "code\modules\outerlands_seam_vehicles.dm"
 #include "code\modules\outerlands_sites.dm"
 #include "code\modules\paperwork\paper.dm"
+#include "code\modules\paperwork\pencode.dm"
 #include "code\modules\perfmon\print_perf.dm"
 #include "code\modules\perfmon\print_perf_verb.dm"
 #include "code\modules\pixel_shift\code\pixel_shift.dm"
