@@ -114,12 +114,16 @@
 		target_turf.balloon_alert(xeno_owner, "needs our weeds")
 		return fail_activate()
 	var/list/options = list()
+	var/list/meanings_by_text = list()
 	for(var/meaning in get_mark_meanings())
-		options[meaning] = image('ntf_modular/icons/cmss13/xeno_markers.dmi', meaning)
-	var/choice = show_radial_menu(xeno_owner, target_turf, options, radius = 48)
+		var/text = get_mark_meanings()[meaning]
+		options[text] = image('ntf_modular/icons/cmss13/xeno_markers.dmi', meaning)
+		meanings_by_text[text] = meaning
+	// Around us and not the mark, which can be under the ability buttons
+	var/choice = show_radial_menu(xeno_owner, xeno_owner, options, radius = 48, tooltips = TRUE)
 	if(!choice || QDELETED(src) || !can_use_ability(A, TRUE, ABILITY_IGNORE_SELECTED_ABILITY) || (locate(/obj/alien/resin/marker) in target_turf))
 		return fail_activate()
-	place_mark(target_turf, choice)
+	place_mark(target_turf, meanings_by_text[choice])
 	return succeed_activate()
 
 /datum/action/ability/activable/xeno/place_mark/proc/place_mark(turf/target_turf, meaning)

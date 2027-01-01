@@ -920,7 +920,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if((!ishuman(user) && parent.loc != user) || user.restrained())
 		return
 
-	var/turf/T = get_turf(src)
+	var/turf/T = get_turf(parent) // NTF EDIT, was src, which isn't anywhere, so everything inside was lost
 	hide_from(user)
 	for(var/obj/item/item in parent.contents)
 		remove_from_storage(item, T, user)
