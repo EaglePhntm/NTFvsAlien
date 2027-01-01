@@ -43,7 +43,7 @@
 	bullet_color = LIGHT_COLOR_FIRE
 
 	var/air_loss = 60
-	var/tissue_transfer = 0.16
+	var/tissue_transfer = 0.175
 	var/organ_share = 0.65
 	var/plate_wear = 35
 	var/plated_knockdown = 8 SECONDS
@@ -57,13 +57,13 @@
 	penetration = 260
 	max_range = 5
 	air_loss = 65
-	tissue_transfer = 0.18
+	tissue_transfer = 0.2
 
 /datum/ammo/heat_jet/grenade
 	damage = 120
 	penetration = 240
 	max_range = 4
-	tissue_transfer = 0.25
+	tissue_transfer = 0.275
 
 /// The wider the jet has become, the more material it displaces on its next hit.
 /datum/ammo/heat_jet/proc/penetration_cost(rating, remaining_ap)
