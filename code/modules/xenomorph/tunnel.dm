@@ -55,6 +55,10 @@ TUNNEL
 		return
 	if(tunnel_desc)
 		. += span_info("The Hivelord scent reads: \'[tunnel_desc]\'")
+	// NTF EDIT START
+	if(can_tear_down(user))
+		. += span_info("Click it on grab intent to tear it down.")
+	// NTF EDIT END
 
 /obj/structure/xeno/tunnel/deconstruct(disassembled = TRUE, mob/living/blame_mob)
 	visible_message(span_danger("[src] suddenly collapses!") )
@@ -73,6 +77,12 @@ TUNNEL
 
 	if(!(issamexenohive(xeno_attacker)))
 		return ..()
+
+	// NTF EDIT START - other structures use harm intent, but that is what xenos fight on, and they need to get into tunnels in a hurry
+	if(xeno_attacker.a_intent == INTENT_GRAB && can_tear_down(xeno_attacker))
+		tear_down(xeno_attacker)
+		return FALSE
+	// NTF EDIT END
 
 	if(xeno_attacker.anchored)
 		balloon_alert(xeno_attacker, "Cannot enter while immobile")
