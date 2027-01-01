@@ -644,6 +644,7 @@
 #include "code\modules\shuttle\shuttle_departure.dm"
 #include "code\modules\status_updates\status_updates.dm"
 #include "code\modules\upper_level.dm"
+#include "code\modules\missing_ceilings.dm"
 #include "code\modules\vehicles\armored\tank_modules.dm"
 #include "code\modules\vehicles\armored\truck.dm"
 #include "code\modules\vehicles\mecha\mecha_armor_delete_leak.dm"

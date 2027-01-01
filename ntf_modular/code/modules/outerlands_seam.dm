@@ -22,6 +22,15 @@
 /// Every item near the line is checked for a changed look once in this many ticks of the subsystem.
 #define SEAM_ITEM_SLICES 10
 
+/// The ground map's end of the tunnel, where the map has no area of its own for it.
+/area/mountain_tunnel
+	name = "Mountain Tunnel"
+	icon_state = "cave"
+	requires_power = FALSE
+	outside = FALSE
+	ceiling = CEILING_UNDERGROUND
+	minimap_color = MINIMAP_AREA_CAVES
+
 /// Copies of the terrain across the line. Nothing stays in here.
 /area/outerlands/seam
 	name = "Outskirts"
@@ -364,6 +373,7 @@ SUBSYSTEM_DEF(outerlands_seam)
 	for(var/turf/spot AS in tunnel_rock)
 		if(is_rock(spot)) // Somebody may have dug here already.
 			spot.ChangeTurf(tunnel_floor)
+	air_out_tunnel()
 	grow_fungus()
 	new /obj/effect/abstract/pass_marker(tunnel_mouth)
 	new /obj/effect/abstract/pass_marker(locate(road_x, outer_row - 3, outer_z))
@@ -384,6 +394,15 @@ SUBSYSTEM_DEF(outerlands_seam)
 	ready = TRUE
 	sound_levels = list(ground_z, SSmapping.pass_z, outer_z)
 	log_world("Outerlands seam: ready in [(REALTIMEOFDAY - started) / 10]s, levels [ground_z], [SSmapping.pass_z] and [outer_z].")
+
+/// The rock at the edge of many maps is in the space area, where there's no air and no warmth. That's no place for a tunnel.
+/datum/controller/subsystem/outerlands_seam/proc/air_out_tunnel()
+	var/area/mountain_tunnel/tunnel_area
+	for(var/turf/spot AS in block(locate(tunnel_x - 2, ground_row, ground_z), locate(tunnel_x + 2, tunnel_mouth.y, ground_z)))
+		if(!istype(spot.loc, /area/space))
+			continue
+		tunnel_area ||= new(null)
+		spot.change_area(spot.loc, tunnel_area)
 
 /// Glowing patches along the walls of the tunnel, so people see where it goes.
 /datum/controller/subsystem/outerlands_seam/proc/grow_fungus()
