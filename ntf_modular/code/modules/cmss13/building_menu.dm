@@ -20,9 +20,7 @@
 	return ..()
 
 /datum/action/ability/activable/xeno/secrete_resin/proc/open_building_menu()
-	if(!xeno_owner.building_menu)
-		xeno_owner.building_menu = new(xeno_owner)
-	xeno_owner.building_menu.ui_interact(xeno_owner)
+	xeno_owner.open_building_menu()
 
 /datum/building_menu/ui_state(mob/user)
 	return GLOB.always_state
@@ -43,6 +41,11 @@
 
 /datum/building_menu/proc/get_sow_ability()
 	return locate(/datum/action/ability/xeno_action/sow) in builder.actions
+
+/// The ability that places this on the spot, if they have it
+/datum/building_menu/proc/get_placing_ability(structure_type)
+	var/ability_type = get_building_menu_abilities()[structure_type]
+	return ability_type && builder.actions_by_path[ability_type]
 
 /datum/building_menu/proc/get_design_ability()
 	return builder.actions_by_path[/datum/action/ability/activable/xeno/place_design]
@@ -85,10 +88,10 @@
 	if(resin)
 		for(var/structure_type in resin.buildable_structures)
 			entries += list(make_entry("structure", structure_type, get_group(structure_type), initial(resin.ability_cost) + GLOB.xeno_resin_costs[structure_type], FALSE))
-	var/datum/action/ability/activable/xeno/plant_weeds/planting = get_plant_ability()
-	if(planting)
-		for(var/obj/alien/weeds/node/weed_type AS in planting.selectable_weed_typepaths)
-			entries += list(make_entry("weeds", weed_type, "Weeds", initial(planting.ability_cost) * planting.cost_multiplier * weed_type::ability_cost_mult, FALSE))
+	for(var/structure_type in get_building_menu_abilities())
+		var/datum/action/ability/placing = get_placing_ability(structure_type)
+		if(placing)
+			entries += list(make_entry("place", structure_type, "On the spot", placing.ability_cost, FALSE))
 	var/datum/action/ability/xeno_action/sow/sowing = get_sow_ability()
 	if(sowing)
 		for(var/plant_type in GLOB.plant_type_list)
@@ -104,7 +107,6 @@
 	var/datum/action/ability/activable/xeno/place_design/designing = get_design_ability()
 	.["picked"] = list(
 		"structure" = builder.get_resin_ability() ? "[builder.selected_resin]" : null,
-		"weeds" = planting ? "[planting.weed_type]" : null,
 		"plant" = "[builder.selected_plant]",
 		"node" = designing ? "[designing.selected_design]" : null,
 	)
@@ -128,15 +130,15 @@
 			resin.set_resin_type(picked)
 			ready_ability(resin)
 			return TRUE
-		if("weeds")
-			var/datum/action/ability/activable/xeno/plant_weeds/planting = get_plant_ability()
-			if(!planting || !(picked in planting.selectable_weed_typepaths))
+		if("place")
+			var/datum/action/ability/placing = get_placing_ability(picked)
+			if(!placing)
 				return
-			planting.weed_type = picked
-			planting.update_ability_cost()
-			planting.update_button_icon()
-			if(planting.max_range) // Otherwise the button plants right away.
-				ready_ability(planting)
+			if(istype(placing, /datum/action/ability/xeno_action/place_acidwell))
+				var/datum/action/ability/xeno_action/place_acidwell/well_ability = placing
+				well_ability.well_type = picked
+			if(placing.can_use_action())
+				INVOKE_ASYNC(placing, TYPE_PROC_REF(/datum/action, action_activate))
 			return TRUE
 		if("plant")
 			var/datum/action/ability/xeno_action/sow/sowing = get_sow_ability()

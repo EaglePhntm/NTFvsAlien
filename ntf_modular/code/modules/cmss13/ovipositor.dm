@@ -8,9 +8,9 @@
 #define OVIPOSITOR_DECAY_TIME (50 SECONDS)
 /// Part of an egg made every second. CM makes 0.07 every two seconds, so an egg takes about 29 seconds.
 #define OVIPOSITOR_EGGS_PER_SECOND 0.035
-/// How far from herself she lays eggs
+/// How far from herself she can plant eggs, and how far we look for eggs she already laid
 #define OVIPOSITOR_EGG_RANGE 3
-/// She stops laying once this many eggs, hatched or not, are in range. CM stops at 25 things on her tile.
+/// She stops laying once this many eggs that nobody planted are in range. CM stops at 25 things on her tile.
 #define OVIPOSITOR_MAX_EGGS 25
 /// Remote building takes this much longer
 #define OVIPOSITOR_BUILD_TIME_MULT 1.2
@@ -48,6 +48,8 @@
 	var/standing_icon
 	/// What our move resist was before we attached
 	var/standing_move_resist
+	/// What we look around with while attached
+	var/mob/camera/queen_eye/queen_eye
 
 /// Roots us to a new ovipositor
 /mob/living/carbon/xenomorph/queen/proc/attach_ovipositor()
@@ -78,6 +80,7 @@
 	if(!ovipositor)
 		return FALSE
 	ovipositor = FALSE
+	QDEL_NULL(queen_eye)
 	egg_progress = 0
 	REMOVE_TRAIT(src, TRAIT_IMMOBILE, OVIPOSITOR_TRAIT)
 	anchored = initial(anchored)
@@ -103,6 +106,13 @@
 /mob/living/carbon/xenomorph/queen/proc/update_ovipositor_abilities()
 	var/datum/action/ability/activable/xeno/plant_weeds/weed_ability = actions_by_path[/datum/action/ability/activable/xeno/plant_weeds]
 	weed_ability?.set_ovipositor_reach(ovipositor)
+	var/datum/action/ability/activable/xeno/psychic_cure/queen_give_heal/heal_ability = actions_by_path[/datum/action/ability/activable/xeno/psychic_cure/queen_give_heal]
+	heal_ability?.set_ovipositor_reach(ovipositor)
+	var/datum/action/ability/activable/xeno/secrete_resin/resin_ability = get_resin_ability()
+	for(var/datum/action/ability/design_ability AS in resin_ability?.design_abilities)
+		if(istype(design_ability, /datum/action/ability/activable/xeno/place_design))
+			var/datum/action/ability/activable/xeno/place_design/place_design = design_ability
+			place_design.max_reach = ovipositor ? INFINITY : initial(place_design.max_reach)
 	if(selected_ability?.blocked_by_ovipositor())
 		selected_ability.deselect()
 	update_action_buttons()
@@ -193,29 +203,26 @@
 	if(egg_progress >= 1 && lay_ovipositor_egg())
 		egg_progress = 0
 
-/// Lays an egg on a free tile of our own weeds nearby. Returns FALSE if there's no room.
+/// Lays an egg next to us for our sisters to carry off. Returns FALSE if too many already wait.
 /mob/living/carbon/xenomorph/queen/proc/lay_ovipositor_egg()
 	var/egg_count = 0
-	for(var/obj/alien/egg/laid_egg in range(OVIPOSITOR_EGG_RANGE, src))
+	for(var/obj/item/xeno_egg/laid_egg in range(OVIPOSITOR_EGG_RANGE, src))
 		egg_count++
 	if(egg_count >= OVIPOSITOR_MAX_EGGS)
 		return FALSE
 
 	var/list/turf/free_turfs = list()
-	for(var/turf/nearby_turf AS in RANGE_TURFS(OVIPOSITOR_EGG_RANGE, src))
-		if(nearby_turf == loc || !has_own_weeds(nearby_turf))
-			continue
-		if(!nearby_turf.check_alien_construction(src, TRUE, /obj/alien/egg/hugger) || !line_of_sight(src, nearby_turf))
-			continue
-		free_turfs += nearby_turf
-	if(!length(free_turfs))
-		return FALSE
-
-	var/turf/egg_turf = pick(free_turfs)
-	new /obj/alien/egg/hugger(egg_turf, hivenumber)
+	for(var/turf/open/nearby_turf in RANGE_TURFS(1, src))
+		if(nearby_turf != loc && !isopenspaceturf(nearby_turf) && !is_blocked_turf(nearby_turf) && Adjacent(nearby_turf))
+			free_turfs += nearby_turf
+	var/turf/egg_turf = length(free_turfs) ? pick(free_turfs) : loc
+	new /obj/item/xeno_egg(egg_turf, hivenumber)
 	playsound(egg_turf, 'sound/effects/splat.ogg', 15, 1, SHORT_SOUND_RANGE)
 	record_traps_created()
 	return TRUE
+
+/mob/living/carbon/xenomorph/queen/get_egg_planting_range()
+	return ovipositor ? OVIPOSITOR_EGG_RANGE : ..()
 
 /// Whether our own hive's weeds are on this turf
 /mob/living/carbon/xenomorph/queen/proc/has_own_weeds(turf/checked_turf)
@@ -236,7 +243,7 @@
 	name = "Grow Ovipositor"
 	action_icon = 'ntf_modular/icons/cmss13/ovipositor_action.dmi'
 	action_icon_state = "grow_ovipositor"
-	desc = "Root yourself to our weeds with an egg sac that lays eggs around you. While attached you can't move, spit or use your tail, but can heal, plant weed nodes and secrete resin wherever you can see our weeds."
+	desc = "Root yourself to our weeds with an egg sac that lays eggs for your sisters to carry and plant. You can plant them up to three tiles away yourself. While attached you help the hive evolve and mature like an evolution tower. You can't move, spit or use your tail, but can look around as the Queen's Eye, and heal, spread weeds and secrete resin wherever our weeds are."
 	ability_cost = 500
 	cooldown_duration = OVIPOSITOR_COOLDOWN // Starts when we detach
 
@@ -392,13 +399,13 @@
 		return
 	var/mob/living/carbon/xenomorph/queen/queen = owner
 	var/turf/target_turf = get_turf(A)
-	if(target_turf?.z != queen.z)
+	if(!is_on_connected_level(queen, target_turf))
 		if(!silent)
 			queen.balloon_alert(queen, "too far!")
 		return FALSE
-	if(!queen.has_own_weeds(target_turf))
+	if(!queen.has_own_weeds(target_turf) && !find_node_to_spread(target_turf))
 		if(!silent)
-			queen.balloon_alert(queen, "needs our weeds!")
+			queen.balloon_alert(queen, "not next to our weeds!")
 		return FALSE
 	return target_turf.check_disallow_alien_fortification(queen, silent)
 
@@ -409,7 +416,7 @@
 	if(SSmonitor.gamestate == SHUTTERS_CLOSED && CHECK_BITFIELD(SSticker.mode?.round_type_flags, MODE_ALLOW_XENO_QUICKBUILD) && SSresinshaping.active)
 		return ..()
 	var/turf/target_turf = get_turf(A)
-	if(target_turf?.z != xeno_owner.z)
+	if(!is_on_connected_level(xeno_owner, target_turf))
 		xeno_owner.balloon_alert(xeno_owner, "too far!")
 		return fail_activate()
 	build_resin(target_turf, WEED_TAKES_TIME|WEED_USES_PLASMA|WEED_NOTIFY)
@@ -422,7 +429,7 @@
 /datum/action/ability/activable/xeno/psychic_cure/queen_give_heal/check_distance(atom/target, silent)
 	if(!xeno_owner.is_on_ovipositor())
 		return ..()
-	if(target.z == xeno_owner.z)
+	if(is_on_connected_level(xeno_owner, target))
 		return TRUE
 	if(!silent)
 		xeno_owner.balloon_alert(xeno_owner, "too far!")

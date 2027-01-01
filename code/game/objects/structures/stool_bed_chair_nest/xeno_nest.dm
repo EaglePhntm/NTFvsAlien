@@ -154,7 +154,7 @@
 	. = ..()
 	if(LAZYLEN(buckled_mobs))
 		if(!istype(src, /obj/structure/bed/nest/wall))
-			. += image("icon_state" = "nest_overlay", "layer" = LYING_MOB_LAYER + 0.1)
+			. += image('icons/Xeno/Effects.dmi', icon_state = "nest_overlay", layer = LYING_MOB_LAYER + 0.1) // NTF EDIT - CM's own nest overlay hides whoever is in it, so every nest uses the tentacle nests' one
 
 /obj/structure/bed/nest/fire_act(burn_level)
 	take_damage(burn_level * 2, BURN, FIRE)

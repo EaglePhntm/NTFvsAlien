@@ -32,6 +32,10 @@
 		to_chat(src, span_warning("The ruler is dead. The hivemind is weakened. Despair!"))
 		return
 
+	if(!hive.can_speak_hivemind())
+		to_chat(src, span_warning("Our thoughts reach nobody. The hivemind needs a ruler or a hive core."))
+		return
+
 	log_talk(message, LOG_HIVEMIND)
 	var/rendered = "<span class='hivemind'>Hivemind, <b>[span_name("[job?.title || "Cultist"] [real_name]")]</b>[span_message(" whispers, <b>'[message]'</b>")]</span>"
 

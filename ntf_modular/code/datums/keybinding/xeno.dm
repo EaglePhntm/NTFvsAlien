@@ -11,11 +11,32 @@
 	keybind_signal = COMSIG_XENOABILITY_TAIL_STAB
 	hotkey_keys = list("ShiftE")
 
+/datum/keybinding/xeno/z_leap
+	name = "z_leap"
+	full_name = "Leap Up"
+	description = "Leap to the level above, onto whatever is in front of us there."
+	keybind_signal = COMSIG_XENOABILITY_Z_LEAP
+	hotkey_keys = list("Unbound")
+
 /datum/keybinding/xeno/psychic_radiance
 	name = "psychic_radiance"
 	full_name = "Psychic Radiance"
 	description = ""
 	keybind_signal = COMSIG_XENOABILITY_PSYCHIC_RADIANCE
+
+/datum/keybinding/xeno/use_egg
+	name = "use_egg"
+	full_name = "Carrier: Use Egg"
+	description = "Take an egg out of your storage, plant the one you hold, or store one from the ground."
+	keybind_signal = COMSIG_XENOABILITY_USE_EGG
+	hotkey_keys = list("Unbound")
+
+/datum/keybinding/xeno/generate_eggs
+	name = "generate_eggs"
+	full_name = "Eggsac Carrier: Generate Eggs"
+	description = "Start or stop turning plasma into eggs."
+	keybind_signal = COMSIG_XENOABILITY_GENERATE_EGGS
+	hotkey_keys = list("Unbound")
 
 /datum/keybinding/xeno/dash_explosion
 	name = "Dash Explosion"

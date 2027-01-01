@@ -369,7 +369,23 @@
 		hugger.go_idle()
 	balloon_alert(user, "[stored_huggers] left")
 
+/// Takes the hugger out of an egg somebody brought. Returns FALSE if there's no room for it.
+/obj/structure/xeno/cm/egg_morpher/proc/store_egg(mob/living/carbon/xenomorph/user)
+	if(!issamexenohive(user))
+		return FALSE
+	if(stored_huggers >= max_huggers)
+		balloon_alert(user, "full")
+		return FALSE
+	stored_huggers++
+	playsound(src, 'sound/effects/alien/egg_move.ogg', 20, TRUE)
+	balloon_alert(user, "[stored_huggers] stored")
+	return TRUE
+
 /obj/structure/xeno/cm/egg_morpher/attackby(obj/item/attacking_item, mob/user, params)
+	if(isxeno(user) && istype(attacking_item, /obj/item/xeno_egg))
+		if(store_egg(user))
+			qdel(attacking_item)
+		return TRUE
 	if(!isxeno(user) || !istype(attacking_item, /obj/item/clothing/mask/facehugger))
 		return ..()
 	var/obj/item/clothing/mask/facehugger/hugger = attacking_item
@@ -667,8 +683,10 @@
 	building_type = /obj/structure/xeno/acid_pillar/strong
 	hive_limit = 4
 
+// Not for sale: Kings evolve here like any other caste. Admins can still spawn a hatchery.
 /datum/hive_upgrade/building/cm/king_cocoon
 	name = "King Hatchery"
+	gamemode_flags = NONE
 	desc = "Grows a King over ten minutes, as long as the hive holds two pylons. Everyone will know where it is."
 	psypoint_cost = 1200
 	icon = "cm_king"

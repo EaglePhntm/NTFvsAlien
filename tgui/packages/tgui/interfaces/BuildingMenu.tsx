@@ -34,6 +34,7 @@ type Data = {
 
 const HINTS: Record<string, string> = {
   Plants: 'Grown on the spot with Sow.',
+  'On the spot': 'Made right where we are.',
   'Helper nodes': 'Put these down first, and build on top of them.',
 };
 

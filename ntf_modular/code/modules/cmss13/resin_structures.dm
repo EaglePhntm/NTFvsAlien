@@ -70,7 +70,7 @@
 /obj/structure/xeno/acid_pillar/process()
 	if(!COOLDOWN_FINISHED(src, firing))
 		return
-	var/mob/living/carbon/target
+	var/atom/target
 	var/closest = range + 1
 	for(var/mob/living/carbon/possible_target in view(range, src))
 		var/distance = get_dist(src, possible_target)
@@ -78,12 +78,33 @@
 			continue
 		closest = distance
 		target = possible_target
+	if(!target) // Fires only when there's nobody to shoot or to put out.
+		for(var/obj/fire/flames in view(range, src))
+			var/distance = get_dist(src, flames)
+			if(distance >= closest || !can_put_out(flames))
+				continue
+			closest = distance
+			target = flames
 	if(!target)
 		return
 	COOLDOWN_START(src, firing, firing_cooldown)
 	flick("acid_pillar_attack", src)
 	playsound(src, 'sound/effects/splat.ogg', 50, TRUE)
+	put_out(get_turf(src)) // The acid starts on the next tile.
 	acid_travel(get_turf(target), get_turf(src), 0)
+
+/// Whether our acid puts this fire out. The hive's own fire burns on.
+/obj/structure/xeno/acid_pillar/proc/can_put_out(obj/fire/flames)
+	return !istype(flames, /obj/fire/melting_fire)
+
+/// Puts out the fires and sisters on this tile
+/obj/structure/xeno/acid_pillar/proc/put_out(turf/wet_turf)
+	for(var/obj/fire/flames in wet_turf)
+		if(can_put_out(flames))
+			qdel(flames)
+	for(var/mob/living/carbon/xenomorph/sister in wet_turf)
+		if(issamexenohive(sister))
+			sister.extinguish_mob()
 
 /obj/structure/xeno/acid_pillar/proc/can_target(mob/living/carbon/possible_target)
 	if(possible_target.stat == DEAD)
@@ -110,9 +131,7 @@
 		if(obstacle.density && !(obstacle.allow_pass_flags & (PASS_LOW_STRUCTURE|PASS_AIR)) && !(obstacle.atom_flags & ON_BORDER))
 			return
 	xenomorph_spray(next_turf, 3 SECONDS, acid_damage)
-	for(var/mob/living/carbon/xenomorph/sister in next_turf)
-		if(issamexenohive(sister))
-			sister.extinguish_mob()
+	put_out(next_turf)
 	addtimer(CALLBACK(src, PROC_REF(acid_travel), target_turf, next_turf, distance_travelled + 1), 1)
 
 /obj/structure/xeno/acid_pillar/strong
@@ -206,7 +225,7 @@
 	playsound(src, SFX_ALIEN_RESIN_BREAK, 25, TRUE)
 	qdel(src)
 
-/// Throws most shots back at whoever fired them
+/// Throws most shots back towards whoever fired them
 /turf/closed/wall/resin/reflective
 	name = "resin reflective wall"
 	desc = "Weird hardened slime solidified into a fine, smooth wall."
@@ -217,19 +236,24 @@
 	max_integrity = 100
 	/// Chance of sending a shot back
 	var/chance_to_reflect = 75
+	/// How many degrees to either side a shot can stray on its way back
+	var/reflect_spread = 25
 
 /turf/closed/wall/resin/reflective/thicken()
 	return FALSE
 
 /turf/closed/wall/resin/reflective/bullet_act(atom/movable/projectile/proj)
 	// Someone hanging on the wall takes the shot instead, and a shot only bounces once.
-	if((locate(/mob/living/carbon) in src) || proj.reflected_by_resin || !prob(chance_to_reflect) || !(proj.ammo.ammo_behavior_flags & (AMMO_BALLISTIC|AMMO_ENERGY)) || !proj.firer)
+	if((locate(/mob/living/carbon) in src) || proj.reflected_by_resin || !prob(chance_to_reflect) || !(proj.ammo.ammo_behavior_flags & (AMMO_BALLISTIC|AMMO_ENERGY)) || !get_turf(proj.firer))
 		return ..()
 	var/atom/movable/projectile/bounced = new /atom/movable/projectile(get_step_towards(src, proj.firer))
 	bounced.generate_bullet(proj.ammo)
 	bounced.damage = proj.damage * 0.5
 	bounced.reflected_by_resin = TRUE
-	bounced.fire_at(proj.firer, null, src, max(proj.proj_max_range - proj.distance_travelled, 5), proj.projectile_speed)
+	// Roughly back where it came from, so it can hit anyone around the shooter, or nobody.
+	var/turf/shooter_turf = get_turf(proj.firer)
+	var/angle = round(Get_Pixel_Angle(shooter_turf.x - x, shooter_turf.y - y)) + rand(-reflect_spread, reflect_spread)
+	bounced.fire_at(null, null, src, max(proj.proj_max_range - proj.distance_travelled, 5), proj.projectile_speed, (angle + 360) % 360)
 	visible_message(span_warning("[proj] ricochets off [src]!"))
 	return TRUE
 
@@ -249,36 +273,3 @@
 /atom/movable/projectile
 	/// Whether a reflective resin wall already sent this back
 	var/reflected_by_resin = FALSE
-
-/obj/item/explosive/grenade/sticky/xeno/acid/alien
-	name = "acid grenade"
-	desc = "Sprays acid outwards when detonated."
-	icon = 'ntf_modular/icons/cmss13/grenade.dmi'
-	icon_state = "neuro_nade_greyscale"
-	greyscale_config = null
-	greyscale_colors = null
-	color = "#00ff00"
-	self_sticky = FALSE
-	throw_range = 4
-	/// How far the acid reaches
-	var/range = 3
-
-/obj/item/explosive/grenade/sticky/xeno/acid/alien/update_overlays()
-	..() // The usual overlays are drawn for the other sprite.
-	. = list()
-	if(active)
-		var/mutable_appearance/glow = mutable_appearance(icon, "+neuro_nade_active")
-		glow.appearance_flags |= RESET_COLOR|KEEP_APART
-		. += glow
-
-/obj/item/explosive/grenade/sticky/xeno/acid/alien/prime()
-	for(var/turf/acid_tile AS in filled_turfs(get_turf(src), range, "circle", TRUE))
-		xenomorph_spray(acid_tile, acid_duration, acid_damage * (1 - 0.2 * get_dist(src, acid_tile)), null, TRUE)
-	playsound(loc, SFX_ACID_BOUNCE, 35)
-	qdel(src)
-
-/obj/item/explosive/grenade/sticky/xeno/acid/alien/attack_self(mob/user)
-	if(!isxeno(user))
-		to_chat(user, span_warning("You don't know how to activate this!"))
-		return
-	return ..()

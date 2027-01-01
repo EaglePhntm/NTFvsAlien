@@ -8,11 +8,16 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 /// The tasks of every faction in a round. Each one is something to do to another faction's players.
 /datum/faction_task_list
 	var/list/datum/faction_task/tasks = list()
+	/// Whether the round has given out its own tasks. Admins can add more before or after that.
+	var/assigned = FALSE
+	/// Whether we watch people and tell newcomers
+	var/started = FALSE
 
 /// Gives each of these factions its tasks, and tells everybody.
 /datum/faction_task_list/proc/assign(list/factions)
-	if(length(tasks))
+	if(assigned)
 		return
+	assigned = TRUE
 	var/governing = get_governing_faction()
 	var/list/outsiders = factions - governing - FACTION_XENO_NORMAL
 	if(governing != FACTION_ICC)
@@ -40,9 +45,16 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 		else if(faction == FACTION_CLF && (governing in enemies))
 			enemy = governing
 		add_task(pick(suited_tasks(faction)), faction, enemy)
-	RegisterSignals(SSdcs, list(COMSIG_GLOB_PLAYER_LATE_SPAWNED, COMSIG_GLOB_PLAYER_ROUNDSTART_SPAWNED), PROC_REF(on_spawn), override = TRUE)
+	start()
 	for(var/mob/living/person in GLOB.player_list)
 		tell(person)
+
+/// Starts to watch people, and to tell newcomers what their faction is after.
+/datum/faction_task_list/proc/start()
+	if(started)
+		return
+	started = TRUE
+	RegisterSignals(SSdcs, list(COMSIG_GLOB_PLAYER_LATE_SPAWNED, COMSIG_GLOB_PLAYER_ROUNDSTART_SPAWNED), PROC_REF(on_spawn), override = TRUE)
 	addtimer(CALLBACK(src, PROC_REF(check_people)), TASK_CHECK_INTERVAL, TIMER_LOOP)
 
 /// The kinds of task that fit a faction.
@@ -54,8 +66,8 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 			return list(/datum/faction_task/take_prisoners, /datum/faction_task/kill_enemies, /datum/faction_task/get_leader)
 	return list(/datum/faction_task/take_prisoners, /datum/faction_task/get_leader)
 
-/datum/faction_task_list/proc/add_task(task_type, faction, enemy)
-	var/datum/faction_task/task = new task_type(faction, enemy)
+/datum/faction_task_list/proc/add_task(task_type, faction, enemy, amount)
+	var/datum/faction_task/task = new task_type(faction, enemy, amount)
 	tasks += task
 	log_game("[faction] has the task: [task.text]")
 	return task
@@ -108,9 +120,11 @@ GLOBAL_DATUM_INIT(faction_tasks, /datum/faction_task_list, new)
 	var/progress = 0
 	var/amount = 1
 
-/datum/faction_task/New(new_faction, new_enemy)
+/datum/faction_task/New(new_faction, new_enemy, new_amount)
 	faction = new_faction
 	enemy = new_enemy
+	if(new_amount)
+		amount = new_amount
 	prepare()
 
 /datum/faction_task/proc/prepare()

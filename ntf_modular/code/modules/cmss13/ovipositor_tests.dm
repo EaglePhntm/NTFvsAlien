@@ -41,27 +41,49 @@
 	TEST_ASSERT_NOTNULL(sac, "Detaching left no sac")
 	qdel(sac)
 
-/// Eggs land on our own weeds, never under the Queen, and stop at the limit.
+/// The eye stays near our weeds, feeds the hive's evolution and goes away with the ovipositor.
+/datum/unit_test/queen_eye
+
+/datum/unit_test/queen_eye/Run()
+	var/mob/living/carbon/xenomorph/queen/queen = make_ovipositor_queen()
+	queen.hive.set_ruler(queen)
+	var/old_boost = queen.hive.get_evolution_boost()
+	var/old_sight = queen.sight
+	queen.attach_ovipositor()
+	TEST_ASSERT(queen.hive.get_evolution_boost() > old_boost, "An ovipositor doesn't help the hive evolve")
+
+	var/mob/camera/queen_eye/eye = allocate(/mob/camera/queen_eye, queen.loc, queen)
+	TEST_ASSERT_EQUAL(queen.queen_eye, eye, "The Queen didn't get her eye")
+	TEST_ASSERT(eye.can_look_at(queen.loc), "The eye can't look at its own weeds")
+	eye.relaymove(queen, EAST)
+	TEST_ASSERT_EQUAL(eye.loc, get_step(queen, EAST), "The eye didn't move")
+
+	queen.detach_ovipositor()
+	TEST_ASSERT(QDELETED(eye) && !queen.queen_eye && !queen.remote_control, "The eye outlived the ovipositor")
+	TEST_ASSERT_EQUAL(queen.sight, old_sight, "The Queen kept the eye's sight")
+
+/// Eggs come out next to the Queen, grow once planted on weeds, and stop at the limit.
 /datum/unit_test/ovipositor_eggs
 
 /datum/unit_test/ovipositor_eggs/Run()
 	var/mob/living/carbon/xenomorph/queen/queen = make_ovipositor_queen()
 	queen.attach_ovipositor()
-	for(var/obj/alien/weeds/spread_weeds in range(3, queen))
-		if(spread_weeds.loc != queen.loc)
-			qdel(spread_weeds)
-	TEST_ASSERT(!queen.lay_ovipositor_egg(), "An egg was laid without weeds around")
+	TEST_ASSERT(queen.lay_ovipositor_egg(), "No egg was laid")
+	var/obj/item/xeno_egg/egg = locate() in range(1, queen)
+	TEST_ASSERT_NOTNULL(egg, "The egg isn't next to the Queen")
+	TEST_ASSERT_EQUAL(egg.hivenumber, queen.hivenumber, "The egg belongs to another hive")
 
 	var/turf/egg_turf = get_step(queen, EAST)
+	egg.forceMove(queen.loc)
+	for(var/obj/alien/weeds/spread_weeds in egg_turf)
+		qdel(spread_weeds)
+	TEST_ASSERT(!egg.can_plant(queen, egg_turf, TRUE), "An egg can be planted without weeds")
 	allocate(/obj/alien/weeds/node, egg_turf, queen.hivenumber)
-	TEST_ASSERT(queen.lay_ovipositor_egg(), "No egg was laid on free weeds")
-	var/obj/alien/egg/hugger/egg = locate() in egg_turf
-	TEST_ASSERT_NOTNULL(egg, "The egg isn't on the weeds")
-	TEST_ASSERT_EQUAL(egg.hivenumber, queen.hivenumber, "The egg belongs to another hive")
+	TEST_ASSERT(egg.can_plant(queen, egg_turf, TRUE), "An egg can't be planted on free weeds")
 	qdel(egg)
 
 	for(var/i in 1 to 25)
-		allocate(/obj/alien/egg/hugger, queen.loc, queen.hivenumber)
+		allocate(/obj/item/xeno_egg, queen.loc, queen.hivenumber)
 	TEST_ASSERT(!queen.lay_ovipositor_egg(), "Eggs pile up past the limit")
 
 /// Dying, changing hive, being teleported and being deleted all end it.

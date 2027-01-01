@@ -99,7 +99,7 @@
 
 /datum/action/ability/activable/xeno/place_mark/use_ability(atom/A)
 	var/turf/target_turf = get_turf(A)
-	if(!target_turf || get_dist(xeno_owner, target_turf) > 7 || !line_of_sight(xeno_owner, target_turf))
+	if(!target_turf || (!xeno_owner.is_on_ovipositor() && (get_dist(xeno_owner, target_turf) > 7 || !line_of_sight(xeno_owner, target_turf))))
 		xeno_owner.balloon_alert(xeno_owner, "can't reach")
 		return fail_activate()
 	var/hivenumber = xeno_owner.get_xeno_hivenumber()

@@ -7,7 +7,6 @@ GLOBAL_LIST_INIT(cm_resin_structures, list(
 	/obj/structure/xeno/movable_wall/membrane = list("shifting membrane", 'ntf_modular/icons/cmss13/joined_membrane.dmi', "membrane-0", 110),
 	/obj/structure/xeno/acid_pillar = list("acid pillar", 'ntf_modular/icons/cmss13/pillars.dmi', "acid_pillar_idle", 200),
 	/obj/structure/xeno/shield_pillar = list("shield pillar", 'ntf_modular/icons/cmss13/effects.dmi', "buildnode_pillar", 200),
-	/obj/item/explosive/grenade/sticky/xeno/acid/alien = list("acid grenade", 'ntf_modular/icons/cmss13/grenade.dmi', "neuro_nade", 400),
 ))
 
 /// Puts CM-SS13's resin structures in the Secrete Resin menu, after our own
@@ -71,7 +70,6 @@ GLOBAL_LIST_INIT(cm_resin_structures, list(
 		/obj/structure/xeno/movable_wall/membrane = 7,
 		/obj/structure/xeno/acid_pillar = 1,
 		/obj/structure/xeno/shield_pillar = 1,
-		/obj/item/explosive/grenade/sticky/xeno/acid/alien = 1,
 	)
 	var/limit = limits[structure_type]
 	if(!limit)
@@ -116,8 +114,6 @@ GLOBAL_LIST_INIT(cm_resin_structures, list(
 	switch(get_build_type())
 		if(/obj/structure/xeno/acid_pillar, /obj/structure/xeno/shield_pillar)
 			return . * 6
-		if(/obj/item/explosive/grenade/sticky/xeno/acid/alien)
-			return . * 3
 		if(/obj/alien/resin/sticky/fast)
 			return . * 0.5
 

@@ -560,7 +560,7 @@
 		if(!silent)
 			receiver.balloon_alert(owner, "Cannot give plasma")
 			return FALSE
-	if(xeno_owner.z != receiver.z)
+	if(!xeno_owner.is_on_ovipositor() ? xeno_owner.z != receiver.z : !is_on_connected_level(xeno_owner, receiver)) // NTF EDIT
 		if(!silent)
 			receiver.balloon_alert(owner, "Cannot give plasma, too far")
 		return FALSE

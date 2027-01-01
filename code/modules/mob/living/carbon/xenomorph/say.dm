@@ -40,6 +40,12 @@
 		to_chat(src, span_warning("The ruler is dead. The hivemind is weakened. Despair!"))
 		return
 
+	// NTF EDIT START
+	if(!hive.can_speak_hivemind())
+		to_chat(src, span_warning("Our thoughts reach nobody. The hivemind needs a ruler or a hive core."))
+		return
+	// NTF EDIT END
+
 	message = render_hivemind_message(message)
 
 	log_talk(message, LOG_HIVEMIND)
