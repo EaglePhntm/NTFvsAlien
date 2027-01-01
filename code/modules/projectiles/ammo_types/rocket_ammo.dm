@@ -276,6 +276,7 @@
 
 /datum/ammo/rocket/recoilless/heat/mech //for anti mech use in HvH
 	name = "HEAM shell"
+	heat_jet_type = /datum/ammo/heat_jet/antitank
 	accuracy = -10 //Not designed for anti human use
 	scatter = 16
 	ammo_behavior_flags = AMMO_BETTER_COVER_RNG|AMMO_UNWIELDY
@@ -409,7 +410,7 @@
 	damage = 0
 	penetration = 0
 	sundering = 0
-	heat_jet_type = /datum/ammo/heat_jet
+	heat_jet_type = /datum/ammo/heat_jet/antitank
 	accuracy = -10 //Not designed for anti human use
 	scatter = 7
 	ammo_behavior_flags = AMMO_BETTER_COVER_RNG|AMMO_UNWIELDY

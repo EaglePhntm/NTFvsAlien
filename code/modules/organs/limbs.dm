@@ -152,7 +152,7 @@
 	take_damage_limb(0, (5 - severity) * 4, blocked = soft_armor.energy, updating_health = TRUE)
 
 
-/datum/limb/proc/take_damage_limb(brute, burn, sharp, edge, blocked = 0, updating_health = FALSE, list/forbidden_limbs = list())
+/datum/limb/proc/take_damage_limb(brute, burn, sharp, edge, blocked = 0, updating_health = FALSE, list/forbidden_limbs = list(), organ_share = 0)
 	if(owner.status_flags & GODMODE)
 		return FALSE
 	var/hit_percent = (100 - blocked) * 0.01
@@ -179,8 +179,13 @@
 		brute *= 1.3 // 130% damage for biotic limbs
 		burn *= 1.3
 
-	//High brute damage or sharp objects may damage internal organs
-	if(internal_organs && ((sharp && brute >= 10) || brute >= 20) && prob(5))
+	// A penetrating wound divides the post-armor hit instead of rolling a second injury.
+	if(organ_share > 0 && brute > 0 && length(internal_organs) && !(SSticker.mode?.round_type_flags & MODE_NO_PERMANENT_WOUNDS))
+		var/datum/internal_organ/struck = pick(internal_organs)
+		var/internal_damage = brute * clamp(organ_share, 0, 1)
+		struck.take_damage(internal_damage)
+		brute -= internal_damage
+	else if(!organ_share && internal_organs && ((sharp && brute >= 10) || brute >= 20) && prob(5))
 		//Damage an internal organ
 		var/datum/internal_organ/I = pick(internal_organs)
 		I.take_damage(brute / 2)
@@ -1152,7 +1157,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 	var/disfigured = 0 //whether the head is disfigured.
 	var/face_surgery_stage = 0
 
-/datum/limb/head/take_damage_limb(brute, burn, sharp, edge, blocked = 0, updating_health = FALSE, list/forbidden_limbs = list())
+/datum/limb/head/take_damage_limb(brute, burn, sharp, edge, blocked = 0, updating_health = FALSE, list/forbidden_limbs = list(), organ_share = 0)
 	. = ..()
 	if (!disfigured)
 		if (brute_dam > 40)

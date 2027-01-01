@@ -376,10 +376,10 @@ This function restores all limbs.
 			limbs_by_name[zone] = EO
 			return EO
 
-/mob/living/carbon/human/apply_damage(damage = 0, damagetype = BRUTE, def_zone, blocked = 0, sharp = FALSE, edge = FALSE, updating_health = FALSE, penetration, mob/living/attacker)
+/mob/living/carbon/human/apply_damage(damage = 0, damagetype = BRUTE, def_zone, blocked = 0, sharp = FALSE, edge = FALSE, updating_health = FALSE, penetration, mob/living/attacker, organ_share = 0)
 	if(status_flags & (GODMODE))
 		return
-	return species.apply_damage(damage, damagetype, def_zone, blocked, sharp, edge, updating_health, penetration, attacker, src)
+	return species.apply_damage(damage, damagetype, def_zone, blocked, sharp, edge, updating_health, penetration, attacker, src, organ_share)
 
 /mob/living/carbon/human/get_soft_armor(armor_type, proj_def_zone)
 	if(!proj_def_zone)

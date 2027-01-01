@@ -13,7 +13,7 @@
  * Damage: hits on a plated section go through the limb's armor as usual, then the plating soaks up
  * to its damage threshold and takes the wear.
  */
-/mob/living/carbon/human/apply_damage(damage = 0, damagetype = BRUTE, def_zone, blocked = 0, sharp = FALSE, edge = FALSE, updating_health = FALSE, penetration, mob/living/attacker)
+/mob/living/carbon/human/apply_damage(damage = 0, damagetype = BRUTE, def_zone, blocked = 0, sharp = FALSE, edge = FALSE, updating_health = FALSE, penetration, mob/living/attacker, organ_share = 0)
 	var/datum/power_frame/frame = get_power_frame()
 	if(!frame || isnull(blocked) || damage <= 0 || (status_flags & GODMODE) || (damagetype != BRUTE && damagetype != BURN))
 		return ..()

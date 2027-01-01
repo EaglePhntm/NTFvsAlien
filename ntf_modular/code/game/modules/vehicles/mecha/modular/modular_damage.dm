@@ -292,9 +292,13 @@
 		if(inside > 0)
 			if(prob(body.pilot_exposure))
 				pilot = pick_pilot()
+			var/remaining = inside
 			if(pilot)
-				pilot_damage = jet_ammo.transferred_damage(pilot, zone, inside, rating)
-			hit_component(inside - pilot_damage, attack_dir, TRUE)
+				pilot_damage = jet_ammo.strike_living(jet, pilot, zone, inside, proj.penetration * through, rating)
+				remaining = istype(jet) ? jet.exit_damage : inside - pilot_damage
+			var/leftover = hit_component(remaining, attack_dir, TRUE)
+			if(istype(jet))
+				jet.exit_damage = leftover
 	else if(!istype(jet_ammo))
 		var/pilot_share = get_pilot_share(proj)
 		if(pilot_share > 0)
