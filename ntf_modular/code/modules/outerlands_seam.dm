@@ -220,7 +220,8 @@ SUBSYSTEM_DEF(outerlands_seam)
 /datum/controller/subsystem/outerlands_seam/proc/find_edges_and_fill()
 	var/started = REALTIMEOFDAY
 	ground_z = SSmapping.levels_by_trait(ZTRAIT_GROUND)[1]
-	outer_z = SSouterlands.get_road_end().z
+	var/turf/endofdaline = SSouterlands.get_road_end()
+	outer_z = endofdaline.z
 	for(var/x in road_x - 1 to road_x + 1)
 		if(!walkable(locate(x, world.maxy - 1, outer_z)))
 			log_world("Outerlands seam: the road at [road_x], [world.maxy] is blocked, so there's no way over land to any map.")

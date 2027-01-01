@@ -38,10 +38,11 @@
 	age = rand(21, 55)
 	set_skills(getSkillsType(/datum/skills/civilian))
 	INVOKE_ASYNC(src, PROC_REF(dress))
-	if(prob(HURT_CHANCE))
-		adjustBruteLoss(40)
-		adjustFireLoss(15)
-		updatehealth()
+	ASYNC
+		if(prob(HURT_CHANCE))
+			adjustBruteLoss(40)
+			adjustFireLoss(15)
+			updatehealth()
 	set_resting(TRUE)
 
 /mob/living/carbon/human/rescue_survivor/Destroy()

@@ -156,7 +156,7 @@
 	if(!.)
 		return
 	for(var/obj/alien/resin/design/node in T)
-		if(node.hivenumber == xeno_owner?.hivenumber)
+		if(node.hivenumber == xeno_owner.get_xeno_hivenumber())
 			qdel(node)
 
 /datum/action/ability/activable/xeno/secrete_resin/get_wait()
