@@ -984,10 +984,6 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	if(!damage)
 		return
 
-	// Limit only this hit, including shots passed to a pilot by a vehicle.
-	if(ishuman(src) && proj.ammo.human_damage_limit)
-		damage = min(damage, proj.ammo.get_human_damage_limit(src, proj.def_zone))
-
 	if(proj.projectile_behavior_flags & PROJECTILE_PRECISE_TARGET)
 		damage *= SNIPER_LASER_DAMAGE_MULTIPLIER
 		slowdown(SNIPER_LASER_SLOWDOWN_STACKS)

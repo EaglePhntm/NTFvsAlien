@@ -34,8 +34,6 @@
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_HITSCAN|AMMO_PASS_THROUGH_MOB
 	armor_type = BULLET
 	damage = 200
-	// A weak blast adds 40 to an unarmored hit, for about 70 in total.
-	human_damage_limit = 30
 	penetration = 300
 	damage_falloff = 0
 	max_range = 4
@@ -43,27 +41,29 @@
 	barricade_clear_distance = 0
 	bullet_color = LIGHT_COLOR_FIRE
 
-	/// Intact powered plating spreads the jet. Plate damage is independent of the wound.
-	// The blast averages about 21 through medium plating and 17 through superheavy.
-	var/plated_damage_limit = 69
-	var/superheavy_damage_limit = 103
+	/// Fraction deposited along a narrow wound track in unarmored tissue.
+	var/tissue_transfer = 0.15
 	var/plate_wear = 35
 	var/plated_knockdown = 8 SECONDS
 
-/datum/ammo/heat_jet/get_human_damage_limit(mob/living/carbon/human/target, zone)
-	var/datum/power_frame/frame = target.get_power_frame()
-	if(!frame)
-		return human_damage_limit
-	var/datum/limb/limb = isorgan(zone) ? zone : target.get_limb(zone)
-	var/datum/power_section/section = limb && frame.section_for_limb(limb)
-	if(!section?.has_plating() || section.is_broken())
-		return human_damage_limit
-	var/static/list/superheavy_plates = typecacheof(list(
-		/obj/item/armor_module/armor/chest/marine/vsd_hardsuit,
-		/obj/item/armor_module/armor/arms/marine/vsd_hardsuit,
-		/obj/item/armor_module/armor/legs/marine/vsd_hardsuit,
-	))
-	return superheavy_plates[section.plate.type] ? superheavy_damage_limit : plated_damage_limit
+/// A perforated plate spreads the jet. Use the struck section's current protection
+/// as a proxy for spread, with the affected area scaling with its square.
+/datum/ammo/heat_jet/proc/transferred_damage(mob/living/victim, zone, incoming)
+	if(!ishuman(victim))
+		return incoming
+	var/mob/living/carbon/human/human = victim
+	var/datum/power_frame/frame = human.get_power_frame()
+	var/spread = 0
+	if(frame)
+		var/datum/limb/limb = isorgan(zone) ? zone : human.get_limb(zone)
+		var/datum/power_section/section = limb && frame.section_for_limb(limb)
+		if(section?.has_plating() && !section.is_broken())
+			spread = section.plate.pa_armor().getRating(BULLET) * section.integrity_fraction() / 100
+	return round(incoming * min(1, tissue_transfer + spread * spread), DAMAGE_PRECISION)
+
+/datum/ammo/heat_jet/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
+	if(ishuman(target_mob))
+		proj.damage = transferred_damage(target_mob, proj.def_zone, proj.damage)
 
 /datum/ammo/heat_jet/low_velocity
 	damage = 180
@@ -81,19 +81,32 @@
 	var/atom/movable/projectile/carrier
 	var/atom/contact
 
-	/// Combined bullet armor of the obstacles already crossed by this jet.
-	var/cover_resistance = 0
-
 /atom/movable/projectile/hitscan/heat_jet/pierces_target(atom/target)
+	// Armored vehicles resolve the hit internally. Their collision box is part of the same hull.
+	return !ismecha(target) && !istype(target, /obj/vehicle/sealed/armored) && !(target.resistance_flags & INDESTRUCTIBLE)
+
+/atom/movable/projectile/hitscan/heat_jet/impact_stops_projectile(atom/target)
+	if(istype(target, /obj/hitbox))
+		var/obj/hitbox/box = target
+		target = box.root
+	if(!target || damage < 1 || penetration <= 0)
+		return TRUE
+	var/incoming = damage
+	var/resistance = 0
+	if(!ismob(target))
+		resistance = max(0, target.get_hard_armor(BULLET)) + max(0, target.get_soft_armor(BULLET))
+	if(..(target))
+		return TRUE
+
+	// on_hit_mob left the amount deposited in this body on the projectile.
+	// Solid cover instead costs a share of the remaining jet based on its bullet armor.
 	if(ismob(target))
-		return ..()
-	// A mech already distributes the entire hit between its hull and pilot.
-	// PROJECTILE_HIT_CHECK filters immune movables. Ordinary walls inherit PROJECTILE_IMMUNE from /atom.
-	if(ismecha(target) || (target.resistance_flags & INDESTRUCTIBLE))
-		return FALSE
-	cover_resistance += max(0, target.get_hard_armor(BULLET)) + max(0, target.get_soft_armor(BULLET))
-	// Only the ability to cross more cover falls off. Preserve the hit's actual AP.
-	return cover_resistance < penetration * (proj_max_range - distance_travelled) / proj_max_range
+		damage = max(0, incoming - damage)
+		penetration *= damage / incoming
+	else
+		damage *= max(0, 1 - resistance / penetration)
+		penetration = max(0, penetration - resistance)
+	return damage < 1 || penetration <= ammo.penetration * distance_travelled / proj_max_range
 
 /atom/movable/projectile/hitscan/heat_jet/scan_a_turf(turf/turf_to_scan, cardinal_move)
 	if(!carrier)

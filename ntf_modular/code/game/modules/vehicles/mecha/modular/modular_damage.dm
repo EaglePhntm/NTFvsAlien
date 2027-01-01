@@ -287,11 +287,16 @@
 	// carries.
 	var/carried = proj.damage
 	var/pilot_damage = pilot ? carried * pilot_share : 0
-	// Through intact armour the hull takes the balance. A shot through an opening can miss the hull entirely.
-	if(shaped_charge && ishuman(pilot) && body?.is_enclosed() && !body.is_wrecked())
-		pilot_damage = min(pilot_damage, proj.ammo.get_human_damage_limit(pilot, zone))
-	if(pilot_damage < carried)
-		proj.damage = carried - pilot_damage
+	// Only the pilot's actual share comes off a closed hull. Through an
+	// opening the rest of the jet can escape without hitting the frame.
+	var/hull_damage = carried - pilot_damage
+	if(shaped_charge && pilot)
+		var/datum/ammo/heat_jet/jet_ammo = proj.ammo
+		pilot_damage = jet_ammo.transferred_damage(pilot, zone, pilot_damage)
+		if(body?.is_enclosed() && !body.is_wrecked())
+			hull_damage = carried - pilot_damage
+	if(hull_damage > 0)
+		proj.damage = hull_damage
 		pending_hit_zone = zone
 		handling_projectile = TRUE
 		. = ..()
