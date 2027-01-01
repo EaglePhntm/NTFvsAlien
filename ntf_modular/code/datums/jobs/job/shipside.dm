@@ -638,7 +638,7 @@ Almost all of CM members were colonisers hired by the NTC before all of this hap
 	title = "Cult Representative"
 	paygrade = "CLTR1"
 	comm_title = "CLTR"
-	supervisors = "the Cult high command."
+	supervisors = "the Cult of Evolution high command."
 	total_positions = 1
 	access = ALL_CULT_ACCESS
 	minimal_access = ALL_CULT_ACCESS

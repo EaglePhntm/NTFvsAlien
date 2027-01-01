@@ -275,7 +275,7 @@
 	name = "blackberry and strawberry vanilla cake"
 	desc = "A plain cake, filled with assortment of blackberries and strawberries!"
 	icon_state = "blackbarry_strawberries_cake_vanilla_cake"
-	slice_path = /obj/item/reagent_containers/food/snacks/pastries/pumpkinspicecakesslice
+	slice_path = /obj/item/reagent_containers/food/snacks/pastries/berry_vanilla_slice // NTF EDIT - was a pumpkin spice slice
 	list_reagents = list(/datum/reagent/consumable/nutriment = 20, /datum/reagent/consumable/nutriment/vitamin = 5)
 	tastes = list("blackberry" = 2, "strawberries" = 2, "vanilla" = 2, "sweetness" = 2, "cake" = 3)
 
@@ -339,7 +339,7 @@
 	name = "vanilla cake"
 	desc = "A vanilla frosted cake."
 	icon_state = "vanillacake"
-	slice_path = /obj/item/reagent_containers/food/snacks/pastries/hardware_cakelice
+	slice_path = /obj/item/reagent_containers/food/snacks/pastries/cakeslicevanilla_slice // NTF EDIT - was a hardware cake slice, acid and all
 	list_reagents = list(/datum/reagent/consumable/nutriment = 20, /datum/reagent/consumable/nutriment/vitamin = 5, /datum/reagent/consumable/sugar = 15, /datum/reagent/consumable/vanilla = 15)
 	tastes = list("cake" = 1, "sugar" = 1, "vanilla" = 10)
 

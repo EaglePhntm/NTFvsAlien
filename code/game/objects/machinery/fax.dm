@@ -226,5 +226,5 @@
 	faction = FACTION_ICC
 
 /obj/machinery/faxmachine/cult
-	department = "Cult"
+	department = "Cult of Evolution" // NTF EDIT - was "Cult"
 	faction = FACTION_CULT

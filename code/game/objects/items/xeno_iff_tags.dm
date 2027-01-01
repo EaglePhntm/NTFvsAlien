@@ -35,7 +35,7 @@
 	carried_faction = FACTION_SOM
 
 /obj/item/xeno_iff_tag/cult
-	name = "Cult xenomorph IFF tag"
+	name = "Cult of Evolution xenomorph IFF tag"
 	carried_faction = FACTION_CULT
 
 /obj/item/xeno_iff_tag/deathsquad

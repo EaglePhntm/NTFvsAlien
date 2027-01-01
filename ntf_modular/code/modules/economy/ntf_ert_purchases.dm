@@ -95,7 +95,7 @@
 
 	P = new()
 	P.id = "cult"
-	P.name = "Cult Cell Resistance Squad"
+	P.name = "Cult of Evolution Cell Resistance Squad"
 	P.desc = "Cult cell with blades and silenced weapons. (CoE only)"
 	P.call_type = /datum/emergency_call/cult
 	P.cost = 7000

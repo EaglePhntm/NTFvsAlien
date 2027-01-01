@@ -423,8 +423,8 @@
 
 //we wont use dogtags anymore
 /obj/item/card/id/dogtag/cult
-	name = "\improper Cult dogtag"
-	desc = "Used by the Cult."
+	name = "\improper Cult of Evolution dogtag"
+	desc = "Used by the Cult of Evolution."
 	icon_state = "dogtag"
 	worn_icon_state = "dogtag"
 	iff_signal = CULT_IFF
@@ -479,7 +479,7 @@
 		. += span_notice("It reads \"[registered_name] - [assignment] - [blood_type]\"")
 
 /obj/item/card/id/disguisable/cult
-	name = "\improper Cult id"
+	name = "\improper Cult of Evolution id"
 	desc = "A card used to provide ID and determine access to a large array of machinery. It has a faint mark of purple by the edge..."
 	iff_signal = CULT_IFF
 	required_trait = TRAIT_CULTIST

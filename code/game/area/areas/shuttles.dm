@@ -120,7 +120,7 @@
 	name = "CLF Supply Shuttle"
 
 /area/shuttle/supply/cult
-	name = "Cult Supply Shuttle"
+	name = "Cult of Evolution Supply Shuttle"
 
 /area/shuttle/supply/icc
 	name = "CM Supply Shuttle"

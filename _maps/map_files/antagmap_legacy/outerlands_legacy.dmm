@@ -2930,11 +2930,11 @@
 /obj/structure/table/reinforced/prison,
 /obj/structure/transmitter/colony_net/desk{
 	phone_category = "Diplomacy";
-	phone_id = "Cult";
+	phone_id = "Cult of Evolution";
 	pixel_x = 5
 	},
 /obj/structure/transmitter/colony_net/desk{
-	phone_category = "Cult Base";
+	phone_category = "Cult of Evolution";
 	phone_id = "Base";
 	pixel_x = -5
 	},

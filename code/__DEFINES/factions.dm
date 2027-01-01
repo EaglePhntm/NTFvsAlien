@@ -192,7 +192,7 @@ GLOBAL_LIST_INIT(faction_to_acronym, list(
 	FACTION_SPECFORCE = "SRF",
 	FACTION_NANOTRASEN = "ACAP",
 	FACTION_FREELANCERS = "FRE",
-	FACTION_CULT = "Cult",
+	FACTION_CULT = "Cult of Evolution", // NTF EDIT - was "Cult"
 	FACTION_CLF = "CLF",
 	FACTION_DEATHSQUAD = "Deathsquad",
 	FACTION_IMP = "IMP",

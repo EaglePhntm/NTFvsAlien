@@ -195,7 +195,7 @@ GLOBAL_LIST_EMPTY(radio_packs)
 	phone_category = PHONE_CLF
 
 /obj/item/storage/backpack/marine/radiopack/cult_net
-	name = "\improper Cult radio operator Pack"
+	name = "\improper Cult of Evolution radio operator Pack"
 	color = COLOR_PURPLE
 	networks_receive = list(FACTION_CULT)
 	networks_transmit = list(FACTION_CULT)
