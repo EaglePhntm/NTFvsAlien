@@ -649,6 +649,7 @@
 #include "code\modules\xenomorph\acidwell.dm"
 #include "code\modules\xenomorph\haul_safety.dm"
 #include "code\modules\xenomorph\reqjellypod.dm"
+#include "code\modules\xenomorph\tunnel_teardown.dm"
 #include "modules\underwear\human_defines.dm"
 #include "modules\underwear\ui.dm"
 #include "modules\underwear\underwear\_underwear.dm"
