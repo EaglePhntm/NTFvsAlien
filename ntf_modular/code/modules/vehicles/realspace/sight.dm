@@ -1,16 +1,14 @@
 /*
  * What people inside can see of the outside.
  *
- * Tiles behind closed walls are darkened, with a soft edge. Which ones only depends on where somebody is in the vehicle and on which
+ * Tiles behind closed walls are black, and only dimmed for whoever sits at the wheel or the gun. Which ones only depends on where somebody is in the vehicle and on which
  * walls can be seen through, so the picture is stuck to the floor and moves along by itself. It only has to be looked
  * at again when somebody moves inside or a wall changes, and every combination is worked out once and then kept.
  */
 /datum/realspace_vehicle
 	/// Rider = the black picture they get
 	var/list/sight_images = list()
-	/// Whether nothing at all can be seen through the walls, except by the driver
-	var/solid_darkness = FALSE
-	/// Driver or gunner = the green light their night vision cameras give them
+	/// Driver or gunner = the light their night vision cameras give them
 	var/list/night_images = list()
 
 /// Finished pictures, by vehicle type, facing, position, and everything that can be seen through
@@ -58,7 +56,7 @@ GLOBAL_LIST_EMPTY(realspace_sight_cache)
 			GLOB.realspace_sight_cache.Cut()
 		cached = draw_sight(floor.slot, openings, cameras, deck)
 		GLOB.realspace_sight_cache[key] = cached
-	show_darkness(rider, get_darkness(floor, cached, solid_darkness && !is_driver(rider)))
+	show_darkness(rider, get_darkness(floor, cached, !get_station(rider)))
 
 /// Gives somebody their black picture, instead of the one they had
 /datum/realspace_vehicle/proc/show_darkness(mob/living/rider, image/picture)
@@ -98,10 +96,13 @@ GLOBAL_LIST_EMPTY(realspace_sight_cache)
 		GLOB.realspace_sight_cache[key] = cached
 	var/image/glow = image(null, floor)
 	glow.overlays = cached.overlays
-	SET_PLANE_EXPLICIT(glow, O_LIGHTING_VISUAL_PLANE, floor)
+	// Added to the light that's already there, so it does nothing where it's bright anyway
+	SET_PLANE_EXPLICIT(glow, LIGHTING_PLANE, floor)
+	glow.layer = LIGHTING_MASK_LAYER + TOPDOWN_LAYER // or the darkness of every tile south of us would be drawn over it
 	glow.blend_mode = BLEND_ADD
 	glow.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	glow.appearance_flags = RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
+	glow.appearance_flags = KEEP_TOGETHER|RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
+	glow.filters = filter(type = "blur", size = REALSPACE_NIGHT_VISION_BLUR)
 	night_images[rider] = glow
 	rider.client.images += glow
 
@@ -230,7 +231,7 @@ GLOBAL_LIST_EMPTY(realspace_sight_cache)
 /datum/realspace_vehicle/proc/get_dark_strips(datum/realspace_slot/from, list/room, start, run, dy)
 	return list(realspace_sight_strip(start, run, dy, "#000000"))
 
-/// Draws green light on everything outside which the given cameras cover
+/// Draws light on everything outside which the given cameras cover
 /datum/realspace_vehicle/proc/draw_night_vision(datum/realspace_slot/from, list/cameras)
 	var/mutable_appearance/result = new
 	var/list/strips = list()
@@ -242,14 +243,13 @@ GLOBAL_LIST_EMPTY(realspace_sight_cache)
 				var/list/local = world_to_local(dx, dy)
 				for(var/list/view AS in cameras)
 					if(realspace_camera_covers(from.forward + local[1] - view[1], from.right + local[2] - view[2], view[3], view[4], view[5]))
-						lit = TRUE
+						lit = !is_bay_place(from.forward + local[1], from.right + local[2])
 						break
 			if(lit)
 				if(isnull(run_start))
 					run_start = dx
 			else if(!isnull(run_start))
-				var/mutable_appearance/strip = realspace_sight_strip(run_start, dx - run_start, dy, "#2f8f3a")
-				strip.blend_mode = BLEND_ADD
+				var/mutable_appearance/strip = realspace_sight_strip(run_start, dx - run_start, dy, "#5c7062")
 				strips += strip
 				run_start = null
 	result.overlays = strips
@@ -267,6 +267,12 @@ GLOBAL_LIST_EMPTY(realspace_sight_cache)
 			if(dx <= REALSPACE_SIGHT_RANGE)
 				var/list/local = world_to_local(dx, dy)
 				dark = !can_see_offset(from.forward, from.right, from.forward + local[1], from.right + local[2], openings, cameras, room)
+				var/bay = is_bay_place(from.forward + local[1], from.right + local[2])
+				if(bay)
+					var/mutable_appearance/rest = dark ? get_bay_darkness(dx, dy, bay) : null
+					if(rest)
+						strips += rest
+					dark = FALSE
 			if(dark)
 				if(isnull(run_start))
 					run_start = dx

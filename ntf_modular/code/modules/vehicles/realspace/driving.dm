@@ -60,7 +60,10 @@
 		user?.balloon_alert(user, get_start_problem())
 		return
 	throttle = new_throttle
-	user?.balloon_alert(user, "throttle: [get_throttle_text()]")
+	if(throttle > 1 && !get_working_part(/obj/structure/realspace/part/gearbox))
+		user?.balloon_alert(user, "gearbox is broken, stuck in first!")
+	else
+		user?.balloon_alert(user, "throttle: [get_throttle_text()]")
 	playsound(footprint[1], 'sound/machines/click.ogg', 25, TRUE)
 	update_controls()
 	if(!drive_timer)
@@ -202,4 +205,4 @@
 	speed++
 	if(COOLDOWN_FINISHED(src, rev_cooldown))
 		COOLDOWN_START(src, rev_cooldown, 3 SECONDS)
-		playsound(footprint[1], rev_sound, 35, TRUE)
+		play_hull_noise(footprint[1], rev_sound, 35)

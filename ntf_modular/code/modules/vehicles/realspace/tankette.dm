@@ -10,6 +10,15 @@
 	length = 2
 	width = 1
 	hide_interior = TRUE
+	merged_hull = TRUE
+	bay_parts = list(
+		/obj/structure/realspace/part/engine = list("1" = list(-9, -1, -90), "2" = list(8, 4, 90), "4" = list(-2, 6, 0), "8" = list(1, -5, 0)),
+		/obj/structure/realspace/part/fuel_tank = list("1" = list(-10, 5, -90), "2" = list(11, 0, 90), "4" = list(3, 8, 0), "8" = list(-4, -1, 0)),
+		/obj/structure/realspace/part/battery = list("1" = list(-7, -14, 0), "2" = list(7, 17, 0), "4" = list(-21, 3, 0), "8" = list(24, -8, 0)),
+	)
+	left_bay_parts = list(
+		/obj/structure/realspace/part/ammo_locker = list("1" = list(3, 5, 0), "2" = list(0, 0, 0), "4" = list(3, -1, 0), "8" = list(0, 3, 0)),
+	)
 	camera_offset = 10
 	camera_end_offset = 5
 	step_delays = list(0.6 SECONDS, 0.45 SECONDS, 0.35 SECONDS)
@@ -27,21 +36,26 @@
 	add_slot(/obj/structure/realspace/part/engine/tankette, 1, 0)
 	add_slot(/obj/structure/realspace/part/gearbox/tankette, 0, 0)
 	add_slot(/obj/structure/realspace/part/fuel_tank/tankette, 0, 0)
-	add_slot(/obj/structure/realspace/part/turret, 0, 0)
+	add_slot(/obj/structure/realspace/part/turret/tankette, 0, 0)
 	add_slot(/obj/structure/realspace/seat/driver/tankette, 1, 0)
-	add_slot(/obj/structure/realspace/seat/gunner/tankette, 0, 0)
+	add_slot(/obj/structure/realspace/seat/gunner/tankette/night_vision, 0, 0)
 	add_slot(/obj/structure/realspace/part/battery, 1, 0)
-	add_slot(/obj/structure/realspace/part/alternator, 1, 0)
 	add_slot(/obj/structure/realspace/part/headlight/built_in, 1, 0)
 	add_slot(/obj/structure/realspace/part/camera/built_in, 0, 0, 180)
 	add_slot(/obj/structure/realspace/part/camera/built_in/night, 1, 0)
 	add_slot(/obj/structure/realspace/part/camera_console/built_in, 1, 0)
 	add_slot(/obj/structure/realspace/part/smoke_launcher, 1, 0)
+	add_slot(/obj/structure/realspace/part/ammo_locker, 0, 0)
 
 /datum/realspace_vehicle/tankette/fill_up()
 	. = ..()
 	for(var/obj/structure/realspace/part/turret/turret AS in get_pieces(/obj/structure/realspace/part/turret))
 		turret.set_weapon(new /obj/item/armored_weapon/tank_autocannon(turret))
+	for(var/obj/structure/realspace/part/ammo_locker/locker AS in get_pieces(/obj/structure/realspace/part/ammo_locker))
+		for(var/i in 1 to 2)
+			new /obj/item/ammo_magazine/tank/autocannon(locker)
+			new /obj/item/ammo_magazine/tank/autocannon/high_explosive(locker)
+		locker.update_appearance()
 
 /obj/effect/spawner/realspace_vehicle/tankette
 	name = "tankette spawner"
@@ -126,20 +140,16 @@
 	pixel_x = 0
 	pixel_y = 0
 
-/obj/structure/realspace/part/engine/tankette
-	name = "tankette engine"
-	desc = "A compact diesel engine under the driver's feet, behind a grate."
-	cabin_state = "engine"
-
 /obj/structure/realspace/part/gearbox/tankette
 	name = "tankette gearbox"
 	cabin_state = "gearbox"
 
 /obj/structure/realspace/part/fuel_tank/tankette
 	name = "tankette fuel tank"
-	cabin_state = "fuel"
+	icon_state = "fueltank_small"
 
 /obj/structure/realspace/seat/driver/tankette
+	control_types = list(/datum/action/realspace/menu, /datum/action/realspace/outside_view, /datum/action/realspace/night_vision, /datum/action/realspace/throttle_up, /datum/action/realspace/throttle_down)
 	icon = 'ntf_modular/icons/obj/vehicles/realspace_tankette.dmi'
 	icon_state = "chair"
 	damaged_icon = null
@@ -150,3 +160,6 @@
 	icon_state = "chair"
 	damaged_icon = null
 	occupied_state = "chair_occupied"
+
+/obj/structure/realspace/seat/gunner/tankette/night_vision
+	control_types = list(/datum/action/realspace/menu, /datum/action/realspace/outside_view, /datum/action/realspace/night_vision, /datum/action/realspace/zoom)

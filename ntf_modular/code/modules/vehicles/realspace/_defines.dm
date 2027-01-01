@@ -19,6 +19,11 @@
 /// Layer of the walls, whose top edge shows around the roof
 #define REALSPACE_WALL_LAYER (ABOVE_ALL_MOB_LAYER + 0.01)
 
+/// Layer of the floor of the bay, which is drawn over the tile next to the vehicle
+#define REALSPACE_BAY_LAYER (ABOVE_ALL_MOB_LAYER + 0.1)
+/// Layer of an empty seat: on top of the machinery, under whoever stands there
+#define REALSPACE_SEAT_LAYER (BELOW_MOB_LAYER + 0.01)
+
 /// Fraction of the damage dealt by ramming that the vehicle's own hull takes.
 #define REALSPACE_RECOIL 0.3
 
@@ -27,6 +32,12 @@
 
 /// Somebody aboard a realspace vehicle, who its walls protect
 #define TRAIT_REALSPACE_RIDER "realspace_rider"
+/// How much of the volume of engines, guns and everything else outside is left in the cabin
+#define REALSPACE_MUFFLED_VOLUME 0.4
+/// How bright the cabin is with the lights off
+#define REALSPACE_CABIN_DARKNESS "#2e3036"
+/// How long it takes until the same kind of impact on a vehicle can be heard again
+#define REALSPACE_IMPACT_GAP (0.3 SECONDS)
 
 /// Invisibility of what's inside a closed vehicle which hides its interior. Nothing else uses this level.
 #define INVISIBILITY_REALSPACE_INTERIOR 30
@@ -38,13 +49,16 @@
 /// Everybody can see out through this wall
 #define REALSPACE_WINDOW 2
 /// How far the walls block the view of people inside, in tiles. More than anybody's screen.
-#define REALSPACE_SIGHT_RANGE 12
+#define REALSPACE_SIGHT_RANGE 15
 /// How dark it is behind walls, out of 255
 #define REALSPACE_SIGHT_DARKNESS 165
 /// How far the edge of that darkness is smeared out, in pixels
 #define REALSPACE_SIGHT_BLUR 7
 
-/// Camera which lights up what it sees in green
+/// How far the edge of what night vision lights up is smeared out, in pixels
+#define REALSPACE_NIGHT_VISION_BLUR 12
+
+/// Camera which lights up what it sees
 #define REALSPACE_NIGHT_VISION "night"
 /// Camera which shows living things by their heat, through darkness and cover
 #define REALSPACE_THERMAL_VISION "thermal"
@@ -71,6 +85,10 @@
 
 /// How long a driver has to hold a key to the side before a moving vehicle turns, instead of only changing lanes
 #define REALSPACE_TURN_TIME (0.8 SECONDS)
+/// How long a turret takes to turn by a quarter
+#define REALSPACE_SWIVEL_TIME (0.4 SECONDS)
+/// How many more tiles the gunner sees across when zoomed out
+#define REALSPACE_GUNNER_ZOOM 6
 
 /// How long a driver's last key press counts for
 #define REALSPACE_INPUT_TIME (0.3 SECONDS)

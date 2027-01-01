@@ -12,6 +12,7 @@
 	camera_offset = 14
 	camera_end_offset = 10
 	hide_interior = TRUE
+	merged_hull = TRUE
 	step_delays = list(0.65 SECONDS, 0.5 SECONDS, 0.4 SECONDS)
 	rev_sound = 'sound/vehicles/looping/engine_rev_1.ogg'
 	idle_sound_type = /datum/looping_sound/tank_idle

@@ -69,6 +69,8 @@
 	var/list/mob/living/riders = list()
 	/// For hulls too small to cover the people inside: outsiders can't see into a tile unless its walls are open
 	var/hide_interior = FALSE
+	/// To outsiders the hull is a single thing to click on. What they're pointing at decides which piece that is.
+	var/merged_hull = FALSE
 	/// People and things hidden from outsiders = the invisibility they had before
 	var/list/concealed = list()
 	/// Pieces which look different from the inside = the picture of them which riders see
@@ -141,6 +143,7 @@
 		tank.reagents.add_reagent(/datum/reagent/fuel, tank.capacity)
 	for(var/obj/structure/realspace/part/battery/battery AS in get_pieces(/obj/structure/realspace/part/battery))
 		battery.cell = new /obj/item/cell/high(battery)
+		battery.update_appearance()
 
 /datum/realspace_vehicle/Destroy(force)
 	built = FALSE
@@ -150,6 +153,8 @@
 	deltimer(lookout_timer)
 	deltimer(heat_timer)
 	heat_timer = null
+	idle_sound?.hull = null
+	drive_sound?.hull = null
 	QDEL_NULL(idle_sound)
 	QDEL_NULL(drive_sound)
 	GLOB.realspace_hidden_vehicles -= src
@@ -285,6 +290,7 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 	for(var/mob/living/person AS in get_people(arrived))
 		add_rider(person)
 		refresh_sight(person)
+		update_seat_button(person)
 
 /// Something was created in here, which doesn't count as entering
 /datum/realspace_vehicle/proc/on_turf_spawned(turf/source, atom/movable/created)
@@ -363,6 +369,7 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 	piece.anchored = TRUE
 	piece.setDir(turn(dir, slot.angle))
 	piece.on_mounted()
+	piece.update_clickable()
 	if(istype(piece, /obj/structure/realspace/frame))
 		rebuild_footprint()
 	piece.update_appearance()
@@ -380,6 +387,7 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 	piece.set_fake_z(FAKE_Z_GROUND)
 	pieces -= piece
 	REMOVE_TRAIT(piece, TRAIT_NOSUBMERGE, REF(src))
+	piece.update_clickable()
 	if(!slot)
 		return
 	slot.piece = null
@@ -547,6 +555,7 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 		if(rider == station.heat_viewer)
 			station.clear_heat_images()
 	riders -= rider
+	update_seat_button(rider)
 	REMOVE_TRAIT(rider, TRAIT_REALSPACE_RIDER, REF(src))
 	// Once they have arrived. Any sooner and the turfs they leave and enter would both move them up or down.
 	if(!QDELETED(rider))
@@ -565,6 +574,8 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 		rider.client.images -= interior_images[frame]
 	for(var/frame in cabin_glow)
 		rider.client.images -= cabin_glow[frame]
+	for(var/frame in cabin_shade)
+		rider.client.images -= cabin_shade[frame]
 	for(var/datum/realspace_vehicle/other AS in GLOB.realspace_hidden_vehicles)
 		for(var/thing in other.blanks)
 			rider.client.images -= other.blanks[thing]
@@ -582,8 +593,12 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 			rider.client.images |= interior_images[frame]
 		for(var/frame in cabin_glow)
 			rider.client.images |= cabin_glow[frame]
+		for(var/frame in cabin_shade)
+			rider.client.images |= cabin_shade[frame]
 	var/datum/realspace_station/station = get_station(rider)
 	station?.update_camera_eye()
+	if(station?.zoomed_out)
+		station.refresh_zoom()
 	station?.refresh_hull_glow()
 	refresh_decks()
 	if(hide_interior)
@@ -603,7 +618,7 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 	for(var/datum/realspace_station/station AS in get_stations())
 		if(station.hull_viewer)
 			station.update_hull_glow(piece)
-	if(!piece.has_interior_look || !is_piece(piece))
+	if((!piece.has_interior_look && !get_bay_side(piece)) || !is_piece(piece))
 		return
 	var/image/inside = interior_images[piece]
 	if(inside)
@@ -642,20 +657,37 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 			return FALSE
 	return TRUE
 
+/// Whether there's a hole in the walls around a tile. An open hatch isn't one: it only shows who is in it, not the machinery.
+/datum/realspace_vehicle/proc/is_holed(turf/spot)
+	var/obj/structure/realspace/frame/frame = footprint[spot]
+	if(!frame?.slot)
+		return TRUE
+	for(var/datum/realspace_slot/slot AS in slots)
+		if(slot.forward != frame.slot.forward || slot.right != frame.slot.right || slot.deck == 2 || !ispath(slot.path, /obj/structure/realspace/wall))
+			continue
+		if(!slot.piece || slot.piece.broken)
+			return TRUE
+	return FALSE
+
 /// Hides or shows everything on a tile, for when one of its walls has changed
 /datum/realspace_vehicle/proc/refresh_concealment(turf/spot)
 	if(!hide_interior || !footprint[spot])
 		return
 	var/sealed = is_sealed(spot)
+	var/holed = is_holed(spot)
 	for(var/atom/movable/thing AS in spot)
 		if(is_piece(thing))
 			var/obj/structure/realspace/piece = thing
 			if(!piece.outside)
-				update_concealment(piece, sealed)
+				update_concealment(piece, !holed)
 		else if(is_aboard(thing))
 			update_concealment(thing, sealed)
+	if(built)
+		update_cabin_shade()
 
 /datum/realspace_vehicle/proc/update_concealment(atom/movable/thing, sealed)
+	if(stowed[thing]) // it's drawn in the bay, which isn't there for anybody outside
+		sealed = TRUE
 	var/deck = get_deck(thing)
 	if(deck == REALSPACE_ROOF_DECK || (!sealed && deck != 2))
 		reveal(thing)

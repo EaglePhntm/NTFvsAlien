@@ -20,6 +20,8 @@
 	var/idle_ticks = 0
 	/// Pictures which light up the cabin, for each frame. Only riders see them, so none of it gets out through the walls.
 	var/list/cabin_glow = list()
+	/// Pictures which keep the daylight out of it, for each frame
+	var/list/cabin_shade = list()
 	/// Camera consoles somebody is looking at
 	var/list/watched_consoles = list()
 	var/idle_sound_type = /datum/looping_sound/bike_idle
@@ -32,7 +34,7 @@
 	if(!built || QDELETED(src))
 		return
 	if(engine_running && !can_run_engine())
-		stop_engine()
+		fail_engine()
 	power_changed()
 
 /// The power went on or off, or something using it was switched
@@ -86,11 +88,32 @@
 	if(built)
 		power_changed()
 
+/// It stopped by itself. Without being told why, it looks like it's whatever else broke just now.
+/datum/realspace_vehicle/proc/fail_engine()
+	stop_engine()
+	var/problem = get_engine_problem()
+	for(var/mob/living/rider AS in riders)
+		to_chat(rider, span_warning("The engine dies: [problem]"))
+	var/mob/living/driver = get_driver()
+	driver?.balloon_alert(driver, problem)
+
+/// What keeps the engine from running
+/datum/realspace_vehicle/proc/get_engine_problem()
+	if(!length(get_pieces(/obj/structure/realspace/part/engine)))
+		return "no engine!"
+	if(!get_working_part(/obj/structure/realspace/part/engine))
+		return "engine's broken!"
+	if(!length(get_pieces(/obj/structure/realspace/part/fuel_tank)))
+		return "no fuel tank!"
+	return get_working_part(/obj/structure/realspace/part/fuel_tank) ? "out of fuel!" : "fuel tank's broken!"
+
 /datum/realspace_vehicle/proc/update_engine_sound()
 	var/obj/structure/realspace/part/engine/engine = locate() in pieces
 	engine?.update_appearance()
 	idle_sound ||= new idle_sound_type
 	drive_sound ||= new drive_sound_type
+	idle_sound.hull = src
+	drive_sound.hull = src
 	if(engine && engine_running)
 		idle_sound.start(engine)
 	else
@@ -105,11 +128,11 @@
 /datum/realspace_vehicle/process(delta_time)
 	if(engine_running)
 		if(!can_run_engine())
-			stop_engine()
+			fail_engine()
 		else
 			if(!speed)
 				use_fuel(0.05)
-			if(get_working_part(/obj/structure/realspace/part/alternator))
+			if(has_alternator())
 				var/obj/item/cell/cell = get_cell()
 				cell?.give(min(REALSPACE_ALTERNATOR_CHARGE, cell.maxcharge - cell.charge))
 			if(speed || get_driver())
@@ -139,7 +162,11 @@
 
 /// Whether the engine makes all the electricity that's needed
 /datum/realspace_vehicle/proc/is_generating()
-	return engine_running && !!get_working_part(/obj/structure/realspace/part/alternator)
+	return engine_running && has_alternator()
+
+/datum/realspace_vehicle/proc/has_alternator()
+	var/obj/structure/realspace/part/engine/engine = get_working_part(/obj/structure/realspace/part/engine)
+	return engine?.has_alternator || !!get_working_part(/obj/structure/realspace/part/alternator)
 
 /// Whether anything electric works
 /datum/realspace_vehicle/proc/has_power()
@@ -171,7 +198,40 @@
 	for(var/obj/structure/realspace/part/headlight/lamp AS in get_pieces(/obj/structure/realspace/part/headlight))
 		lamp.set_lit(powered && !lamp.broken)
 
+/// With everything shut no daylight gets in, so there's only the faint light of the instruments. The cabin lights and anything else that shines are added to it.
+/datum/realspace_vehicle/proc/update_cabin_shade()
+	for(var/obj/structure/realspace/frame/frame AS in cabin_shade.Copy())
+		if(pieces[frame] && is_shut_in(frame.loc))
+			continue
+		for(var/mob/living/rider AS in riders)
+			rider.client?.images -= cabin_shade[frame]
+		cabin_shade -= frame
+	for(var/obj/structure/realspace/frame/frame in pieces)
+		if(cabin_shade[frame] || !is_shut_in(frame.loc))
+			continue
+		var/image/shade = image('icons/effects/alphacolors.dmi', frame, "")
+		SET_PLANE_EXPLICIT(shade, LIGHTING_PLANE, frame)
+		shade.layer = LIGHTING_MASK_LAYER + TOPDOWN_LAYER // over the light of the tiles further south as well
+		shade.color = REALSPACE_CABIN_DARKNESS
+		shade.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+		shade.appearance_flags = RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
+		cabin_shade[frame] = shade
+		place_bay_glow(frame)
+		for(var/mob/living/rider AS in riders)
+			if(!sees_outside(rider))
+				rider.client?.images |= shade
+
+/// Whether no light gets onto a tile from outside
+/datum/realspace_vehicle/proc/is_shut_in(turf/spot)
+	if(!hide_interior || decks > 1 || !is_sealed(spot))
+		return FALSE
+	for(var/obj/structure/realspace/wall/wall in spot)
+		if(wall.vehicle == src && wall.see_through == REALSPACE_WINDOW)
+			return FALSE
+	return TRUE
+
 /datum/realspace_vehicle/proc/update_cabin_glow()
+	update_cabin_shade()
 	var/lit = cabin_lights_on && has_power()
 	for(var/obj/structure/realspace/frame/frame AS in cabin_glow.Copy())
 		if(lit && pieces[frame])
@@ -191,6 +251,7 @@
 		glow.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 		glow.appearance_flags = RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
 		cabin_glow[frame] = glow
+		place_bay_glow(frame)
 		for(var/mob/living/rider AS in riders)
 			if(!sees_outside(rider))
 				rider.client?.images |= glow
@@ -226,7 +287,7 @@
 /datum/realspace_vehicle/proc/get_start_problem()
 	if(!ignition_on)
 		return "ignition's off!"
-	return can_run_engine() ? "battery's dead!" : "it won't start!"
+	return can_run_engine() ? "battery's dead!" : get_engine_problem()
 
 /datum/realspace_vehicle/proc/toggle_cabin_lights(mob/living/user)
 	if(!has_power())
@@ -322,7 +383,7 @@
 	if(!TIMER_COOLDOWN_FINISHED(src, "realspace_horn") || !length(footprint))
 		return
 	TIMER_COOLDOWN_START(src, "realspace_horn", 2 SECONDS)
-	playsound(footprint[1], 'sound/vehicles/horns/armored_horn.ogg', 60)
+	play_hull_noise(footprint[1], 'sound/vehicles/horns/armored_horn.ogg', 60, FALSE)
 
 // ---- The menu ----
 
@@ -485,6 +546,41 @@
 
 /datum/action/realspace/outside_view/is_on(datum/realspace_station/station)
 	return station.outside_view
+
+/// Lit up while it's on, because it makes no difference to what's bright already
+/datum/action/realspace/night_vision
+	name = "Night Vision"
+	desc = "Turn your night vision on or off. It lights up dark ground in front of the night vision camera."
+	action_icon = 'ntf_modular/icons/mob/actions/actions_mecha.dmi'
+	action_icon_state = "mech_nightvision_off"
+
+/datum/action/realspace/night_vision/use(datum/realspace_vehicle/vehicle, mob/living/user)
+	var/datum/realspace_station/station = vehicle.get_station(user)
+	if(!station?.has_screen())
+		user.balloon_alert(user, vehicle.has_power() ? "no screen!" : "no power!")
+		return
+	vehicle.use_dashboard("Night vision", user)
+	user.balloon_alert(user, "night vision [station.night_vision_on ? "on" : "off"]")
+
+/datum/action/realspace/night_vision/set_toggle(value)
+	action_icon_state = "mech_nightvision_[value ? "on" : "off"]"
+	return ..()
+
+/datum/action/realspace/night_vision/is_on(datum/realspace_station/station)
+	return station.night_vision_on && station.has_screen()
+
+/datum/action/realspace/zoom
+	name = "Zoom Out"
+	desc = "Switch between the usual view and seeing further around the vehicle."
+	action_icon = 'icons/mob/actions/actions_mecha.dmi'
+	action_icon_state = "mech_zoom_off"
+
+/datum/action/realspace/zoom/use(datum/realspace_vehicle/vehicle, mob/living/user)
+	var/datum/realspace_station/station = vehicle.get_station(user)
+	station?.set_zoomed_out(!station.zoomed_out)
+
+/datum/action/realspace/zoom/is_on(datum/realspace_station/station)
+	return station.zoomed_out
 
 /datum/action/realspace/throttle_up
 	name = "Throttle Up"

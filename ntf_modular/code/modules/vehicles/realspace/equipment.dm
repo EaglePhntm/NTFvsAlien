@@ -4,7 +4,10 @@
 
 /obj/structure/realspace/part/battery/update_icon_state()
 	. = ..()
-	update_equipment_state()
+	if(broken)
+		icon_state = "battery_broken"
+	else
+		icon_state = cell ? "battery" : "battery_empty"
 
 /obj/structure/realspace/part/alternator/update_icon_state()
 	. = ..()
@@ -54,6 +57,7 @@
 	if(!user.transferItemToLoc(I, src))
 		return TRUE
 	cell = I
+	update_appearance()
 	balloon_alert(user, "cell connected")
 	playsound(src, 'sound/machines/click.ogg', 25, TRUE)
 	vehicle?.systems_changed()
@@ -65,6 +69,7 @@
 	cell.update_appearance()
 	user.put_in_hands(cell)
 	cell = null
+	update_appearance()
 	balloon_alert(user, "cell removed")
 	vehicle?.systems_changed()
 	return TRUE
@@ -174,7 +179,7 @@
 		return FALSE
 	COOLDOWN_START(src, launch_cooldown, 5 SECONDS)
 	charges--
-	playsound(src, 'sound/effects/smoke_bomb.ogg', 40, TRUE)
+	vehicle.play_hull_noise(src, 'sound/effects/smoke_bomb.ogg', 40)
 	var/datum/effect_system/smoke_spread/tactical/smoke = new
 	smoke.set_up(max(vehicle.length, vehicle.width) + 2, loc, 9)
 	smoke.start()

@@ -37,9 +37,15 @@
 	var/atom/current_target
 	/// Next time the gun is ready
 	var/next_shot = 0
-	/// Next time the turret can turn
+	/// When the turret is done turning
 	var/next_swivel = 0
 	var/fire_timer
+	/// The trigger was let go before the gun was ready, so it stops after the next shot
+	var/last_shot = FALSE
+	/// Rounds fired since the trigger was pulled
+	var/shots_fired = 0
+	/// A bar over the gunner is counting down until the gun is ready
+	var/showing_wait = FALSE
 
 /obj/structure/realspace/part/turret/Destroy()
 	stop_fire()
@@ -133,13 +139,7 @@
 	if(!weapon || !(I.type in weapon.accepted_ammo))
 		balloon_alert(user, "doesn't fit!")
 		return TRUE
-	if(user.do_actions)
-		balloon_alert(user, "busy!")
-		return TRUE
-	balloon_alert_to_viewers("loading...")
-	// Aimed at the gun, which doesn't move relative to the turret, so that this works on the move
-	if(do_after(user, weapon.rearm_time, TRUE, weapon, BUSY_ICON_GENERIC, ignore_turf_checks = TRUE) && is_inside(user))
-		load(I, user)
+	INVOKE_ASYNC(src, PROC_REF(load_by_hand), I, user)
 	return TRUE
 
 /// Puts a magazine in the gun, and drops the one that was in it
@@ -151,18 +151,22 @@
 	eject()
 	magazine.forceMove(weapon)
 	weapon.ammo = magazine
-	if(magazine.loading_sound)
-		playsound(src, magazine.loading_sound, 40)
 	update_ammo_hud()
+	update_appearance()
 	return TRUE
 
 /obj/structure/realspace/part/turret/proc/eject()
 	if(!weapon?.ammo)
 		return
 	weapon.ammo.update_appearance()
-	weapon.ammo.forceMove(drop_location())
+	var/turf/spot = drop_location()
+	if(weapon.ammo.current_rounds <= 0) // empty ones are thrown out at the back
+		while(vehicle?.footprint[spot])
+			spot = get_step(spot, REVERSE_DIR(vehicle.dir))
+	weapon.ammo.forceMove(spot || drop_location())
 	weapon.ammo = null
 	update_ammo_hud()
+	update_appearance()
 
 /obj/structure/realspace/part/turret/crowbar_act(mob/living/user, obj/item/I)
 	if(!weapon)
@@ -195,12 +199,14 @@
 	if(shooter)
 		stop_fire()
 	shooter = user
+	last_shot = FALSE
+	shots_fired = 0
 	RegisterSignal(user, COMSIG_MOB_MOUSEUP, PROC_REF(on_mouse_up))
 	RegisterSignal(user, COMSIG_MOB_MOUSEDRAG, PROC_REF(on_mouse_drag))
 	RegisterSignal(user, COMSIG_QDELETING, PROC_REF(stop_fire))
 	set_target(target)
 	if(weapon.windup_delay && world.time >= next_shot)
-		playsound(src, weapon.windup_sound, 30)
+		vehicle?.play_hull_noise(src, weapon.windup_sound, 30, FALSE)
 		next_shot = world.time + weapon.windup_delay
 	fire_tick()
 
@@ -227,26 +233,34 @@
 
 /obj/structure/realspace/part/turret/proc/on_mouse_up(mob/source, atom/object, turf/location, control, params)
 	SIGNAL_HANDLER
-	stop_fire()
+	// A quick click still fires once, as soon as the turret has turned and the gun is ready
+	if(shots_fired || !fire_timer)
+		stop_fire()
+	else
+		last_shot = TRUE
 
 /obj/structure/realspace/part/turret/proc/on_mouse_drag(mob/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
-	var/atom/target = get_turf_on_clickcatcher(over_object, source, params)
-	if(target && target != shooter && isturf(get_turf(target)) && !vehicle?.footprint[get_turf(target)])
+	var/atom/target = vehicle?.get_outside_target(source, over_object, params)
+	if(target)
 		set_target(target)
 
 /// One shot, or a bit of turning. Reschedules itself for as long as the trigger is held.
 /obj/structure/realspace/part/turret/proc/fire_tick()
 	fire_timer = null
-	if(!shooter || shooter != get_gunner() || shooter.incapacitated(TRUE) || !current_target || !weapon)
+	if(loading || !shooter || shooter != get_gunner() || shooter.incapacitated(TRUE) || !current_target || !weapon)
 		stop_fire()
 		return
 	var/wait = max(next_shot - world.time, 0)
 	if(get_cardinal_dir(src, current_target) != facing)
 		swivel(get_cardinal_dir(src, current_target))
-		wait = max(wait, 0.5 SECONDS)
+		wait = max(next_shot - world.time, next_swivel - world.time)
 	else if(!wait)
 		if(!shoot(current_target, shooter))
+			stop_fire()
+			return
+		shots_fired++
+		if(last_shot || !weapon.ammo)
 			stop_fire()
 			return
 		wait = weapon.projectile_delay
@@ -255,16 +269,34 @@
 /obj/structure/realspace/part/turret/proc/swivel(new_facing)
 	if(new_facing == facing || world.time < next_swivel)
 		return FALSE
-	next_swivel = world.time + 3 SECONDS
-	next_shot = max(next_shot, world.time + (new_facing == REVERSE_DIR(facing) ? 1 SECONDS : 0.5 SECONDS))
+	next_swivel = world.time + (new_facing == REVERSE_DIR(facing) ? 2 : 1) * REALSPACE_SWIVEL_TIME
+	next_shot = max(next_shot, next_swivel)
 	facing = new_facing
-	playsound(src, 'sound/vehicles/tankswivel.ogg', 60, TRUE)
+	if(vehicle)
+		vehicle.play_hull_noise(src, 'sound/vehicles/tankswivel.ogg', 60)
+	else
+		playsound(src, 'sound/vehicles/tankswivel.ogg', 60, TRUE)
 	update_appearance(UPDATE_OVERLAYS)
 	var/mob/living/gunner = get_gunner()
 	if(gunner && vehicle) // the periscope turns with it
 		vehicle.refresh_sight(gunner)
 		vehicle.update_controls()
+	INVOKE_ASYNC(src, PROC_REF(show_wait))
 	return TRUE
+
+/// Shows the gunner how long it takes until the gun can fire
+/obj/structure/realspace/part/turret/proc/show_wait()
+	var/mob/living/gunner = get_gunner()
+	if(showing_wait || !gunner?.client)
+		return
+	showing_wait = TRUE
+	var/started = world.time
+	var/datum/progressbar/bar = new(gunner, 100, gunner)
+	while(next_shot > world.time && !QDELETED(src) && !QDELETED(gunner) && gunner == get_gunner())
+		bar.update((world.time - started) / (next_shot - started) * 100) // it can get longer while it's up
+		stoplag(1)
+	qdel(bar)
+	showing_wait = FALSE
 
 /// Fires one round. It passes over our own hull and everybody in it.
 /obj/structure/realspace/part/turret/proc/shoot(atom/target, mob/living/user)
@@ -276,7 +308,7 @@
 	var/datum/ammo/ammo_type = magazine.default_ammo
 	var/projectile_type = (initial(ammo_type.ammo_behavior_flags) & AMMO_HITSCAN) ? /atom/movable/projectile/hitscan : /atom/movable/projectile
 	var/atom/movable/projectile/shot = new projectile_type(loc, initial(ammo_type.hitscan_effect_icon))
-	shot.generate_bullet(GLOB.ammo_list[ammo_type])
+	shot.generate_bullet(GLOB.ammo_list[GLOB.realspace_fragment_ammo[ammo_type] || ammo_type])
 	shot.shot_from = src
 	for(var/turf/spot AS in vehicle.footprint)
 		shot.hit_atoms += spot.contents
@@ -286,11 +318,14 @@
 		shot.def_zone = user.zone_selected
 		log_combat(user, target, "fired at", src, "using [weapon]")
 	shot.fire_at(target, user, src, shot.ammo.max_range, shot.ammo.shell_speed, get_angle_with_scatter(src, target, weapon.variance, shot.p_x, shot.p_y))
-	playsound(src, islist(weapon.fire_sound) ? pick(weapon.fire_sound) : weapon.fire_sound, GUN_FIRE_SOUND_VOLUME, weapon.fire_sound_vary, FIREARM_SOUND_RANGE)
+	vehicle.play_hull_noise(src, islist(weapon.fire_sound) ? pick(weapon.fire_sound) : weapon.fire_sound, GUN_FIRE_SOUND_VOLUME, weapon.fire_sound_vary, FIREARM_SOUND_RANGE)
+	if(weapon.projectile_delay >= 1 SECONDS)
+		INVOKE_ASYNC(src, PROC_REF(show_wait))
 	magazine.current_rounds--
 	update_ammo_hud()
 	if(magazine.current_rounds <= 0)
 		playsound(src, 'sound/weapons/guns/misc/empty_alarm.ogg', 25, TRUE)
+		user?.balloon_alert(user, "empty!")
 		eject()
 	return TRUE
 
@@ -315,9 +350,25 @@
 
 // ---- Gunner's seat ----
 
+/// What somebody inside is pointing at on the outside, or null if it's something in here
+/datum/realspace_vehicle/proc/get_outside_target(mob/user, atom/target, params)
+	target = get_turf_on_clickcatcher(target, user, params)
+	if(!target || (!isturf(target) && !isturf(target.loc)))
+		return null
+	if(!footprint[get_turf(target)])
+		return target
+	// The darkness and the night vision are stuck to our floor, so the mouse finds that instead of the tile under them
+	var/list/modifiers = params2list(params)
+	if(!user.client || !modifiers["screen-loc"])
+		return null
+	var/turf/spot = params2turf(modifiers["screen-loc"], get_turf(user.client.eye || user), user.client)
+	if(footprint[spot] || (!sees_outside(user) && is_over_bay(spot, modifiers["screen-loc"])))
+		return null
+	return spot
+
 /obj/structure/realspace/seat/gunner
 	name = "gunner's seat"
-	desc = "A seat with a harness and the controls of the turret. Click on something outside to aim at it, and hold to keep firing. Push to a side to turn the turret, and the periscope with it."
+	desc = "A seat with a harness and the controls of the turret. Click on something outside to fire at it, and hold to keep firing. Push to a side to turn the turret, and the periscope with it."
 
 /obj/structure/realspace/seat/gunner/proc/get_turret()
 	return vehicle ? locate(/obj/structure/realspace/part/turret) in vehicle.pieces : null
@@ -325,30 +376,41 @@
 /obj/structure/realspace/seat/gunner/post_buckle_mob(mob/living/buckled_mob)
 	. = ..()
 	RegisterSignal(buckled_mob, COMSIG_MOB_CLICKON, PROC_REF(on_gunner_click))
+	RegisterSignal(buckled_mob, COMSIG_MOB_MOUSEDOWN, PROC_REF(on_gunner_mouse_down))
 	var/obj/structure/realspace/part/turret/turret = get_turret()
 	turret?.add_ammo_hud(buckled_mob)
+	turret?.update_appearance()
+	station?.set_zoomed_out(TRUE)
 
 /obj/structure/realspace/seat/gunner/post_unbuckle_mob(mob/living/buckled_mob)
 	. = ..()
-	UnregisterSignal(buckled_mob, COMSIG_MOB_CLICKON)
+	UnregisterSignal(buckled_mob, list(COMSIG_MOB_CLICKON, COMSIG_MOB_MOUSEDOWN))
 	var/obj/structure/realspace/part/turret/turret = get_turret()
 	if(!turret)
 		return
 	turret.remove_ammo_hud(buckled_mob)
 	if(turret.shooter == buckled_mob)
 		turret.stop_fire()
+	turret.update_appearance()
 
-/// Clicks on things outside go to the turret. Anything in the cabin, and in the gunner's hands, works as usual.
-/obj/structure/realspace/seat/gunner/proc/on_gunner_click(mob/living/source, atom/target, params)
-	SIGNAL_HANDLER
+/// What the gunner is aiming at with a click. Anything in the cabin, and in the gunner's hands, works as usual.
+/obj/structure/realspace/seat/gunner/proc/get_aimed_at(mob/living/gunner, atom/target, params)
 	var/list/modifiers = params2list(params)
 	if(modifiers[BUTTON] != LEFT_CLICK || modifiers[SHIFT_CLICK] || modifiers[CTRL_CLICK] || modifiers[ALT_CLICK])
-		return
-	target = get_turf_on_clickcatcher(target, source, params)
-	if(!target || (!isturf(target) && !isturf(target.loc)) || !vehicle || vehicle.footprint[get_turf(target)])
-		return
+		return null
+	return vehicle?.get_outside_target(gunner, target, params)
+
+/// Pulls the trigger. It can't wait for the click, which only comes once the button is let go.
+/obj/structure/realspace/seat/gunner/proc/on_gunner_mouse_down(mob/living/source, atom/object, turf/location, control, params)
+	SIGNAL_HANDLER
+	var/atom/target = get_aimed_at(source, object, params)
 	var/obj/structure/realspace/part/turret/turret = get_turret()
-	if(!turret || source.incapacitated(TRUE))
+	if(!target || !turret || source.incapacitated(TRUE))
 		return
 	INVOKE_ASYNC(turret, TYPE_PROC_REF(/obj/structure/realspace/part/turret, start_fire), source, target)
-	return COMSIG_MOB_CLICK_CANCELED
+
+/// The click that comes after it shouldn't do anything else
+/obj/structure/realspace/seat/gunner/proc/on_gunner_click(mob/living/source, atom/target, params)
+	SIGNAL_HANDLER
+	if(get_turret() && get_aimed_at(source, target, params))
+		return COMSIG_MOB_CLICK_CANCELED

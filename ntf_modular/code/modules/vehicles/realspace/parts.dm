@@ -28,6 +28,18 @@
 	icon = cabin_icon
 	icon_state = broken ? "[cabin_state]_broken" : cabin_state
 
+/// The walls of a merged hull can't be clicked on themselves, so this has to pass it on to the one that's drawn over it
+/obj/structure/realspace/part/Click(location, control, params)
+	if(vehicle?.merged_hull && usr && vehicle.footprint[get_turf(usr)])
+		var/list/modifiers = params2list(params)
+		var/image/inside = vehicle.interior_images[src]
+		var/at_x = text2num(modifiers["icon-x"]) + pixel_x + inside?.pixel_x
+		var/at_y = text2num(modifiers["icon-y"]) + pixel_y + pixel_z + inside?.pixel_y
+		var/obj/structure/realspace/shown = vehicle.get_inside_piece_at(loc, at_x, at_y, TRUE)
+		if(shown && shown != src)
+			return shown.Click(location, control, params)
+	return ..()
+
 /obj/structure/realspace/part/examine(mob/user)
 	. = ..()
 	. += span_notice("[vehicle ? "It can be unbolted with a wrench." : "It can be bolted onto a vehicle next to it with a wrench."]")
@@ -104,6 +116,8 @@
 	name = "vehicle engine"
 	desc = "A diesel engine."
 	icon_state = "carengine_static"
+	/// Whether it charges the battery by itself
+	var/has_alternator = FALSE
 	damaged_icon = null
 	max_integrity = 300
 	integrity_failure = 100
@@ -120,6 +134,14 @@
 	desc = "A gearbox and drive shaft. Without a working one a vehicle is stuck in first gear."
 	icon_state = "axis_powered"
 	layer = BELOW_TABLE_LAYER
+
+/obj/structure/realspace/part/gearbox/obj_break(damage_flag)
+	var/worked = !broken
+	. = ..()
+	var/mob/living/driver = vehicle?.get_driver()
+	if(worked && driver)
+		to_chat(driver, span_warning("The gearbox breaks. The engine is fine, but it's stuck in first gear."))
+		driver.balloon_alert(driver, "gearbox breaks, stuck in first!")
 
 /obj/structure/realspace/part/fuel_tank
 	name = "vehicle fuel tank"
@@ -204,21 +226,53 @@
 	icon_state = "commanders_seat"
 	outside = FALSE
 	layer = BELOW_OBJ_LAYER
-	max_integrity = 100
+	max_integrity = 600
 	buckle_flags = CAN_BUCKLE
 	buckle_lying = -1
 	allow_pass_flags = PASSABLE
 	/// Icon state drawn over whoever sits in it
 	var/occupied_state
 
+/// Seats are what the vehicle is controlled with, so they're the last thing to go: nothing happens to them while anything else on their tile still works
+/obj/structure/realspace/seat/take_damage(damage_amount, damage_type = BRUTE, armor_type = null, effects = TRUE, attack_dir, armour_penetration = 0, mob/living/blame_mob)
+	for(var/obj/structure/realspace/piece in (vehicle ? loc : null))
+		if(piece.vehicle != vehicle || piece.broken || istype(piece, /obj/structure/realspace/seat) || istype(piece, /obj/structure/realspace/frame))
+			continue
+		if(effects)
+			play_attack_sound(damage_amount, damage_type, armor_type)
+		return
+	return ..()
+
 /obj/structure/realspace/seat/update_overlays()
 	. = ..()
 	if(occupied_state && LAZYLEN(buckled_mobs))
 		. += mutable_appearance(initial(icon), occupied_state, ABOVE_MOB_LAYER)
 
+/// An empty seat is on top of the machinery. Whoever stands over it has a button to sit down with.
+/obj/structure/realspace/seat/proc/update_layer()
+	layer = (vehicle?.hide_interior && !LAZYLEN(buckled_mobs)) ? REALSPACE_SEAT_LAYER : initial(layer)
+
+/obj/structure/realspace/seat/on_mounted()
+	. = ..()
+	update_layer()
+
+/// Clicking it with an empty hand is enough to sit down
+/obj/structure/realspace/seat/attack_hand(mob/living/user)
+	. = ..()
+	if(. || !vehicle?.has_seat_buttons || LAZYLEN(buckled_mobs) || user.buckled || !vehicle.footprint[user.loc] || !vehicle.same_deck(user, src))
+		return
+	return take_seat(user)
+
+/obj/structure/realspace/seat/proc/take_seat(mob/living/user)
+	if(user.loc != loc && !user.Move(loc, get_dir(user, src)))
+		return FALSE
+	return user_buckle_mob(user, user)
+
 /obj/structure/realspace/seat/post_buckle_mob(mob/living/buckled_mob)
 	. = ..()
+	update_layer()
 	update_appearance(UPDATE_OVERLAYS)
+	vehicle?.update_seat_button(buckled_mob)
 	if(vehicle && station)
 		give_controls(buckled_mob)
 	vehicle?.refresh_sight(buckled_mob)
@@ -229,7 +283,9 @@
 	QDEL_LIST(controls)
 	station?.user_left(buckled_mob)
 	vehicle?.close_menu(buckled_mob)
+	update_layer()
 	update_appearance(UPDATE_OVERLAYS)
+	vehicle?.update_seat_button(buckled_mob)
 	vehicle?.refresh_sight(buckled_mob)
 	vehicle?.check_heat()
 

@@ -51,6 +51,8 @@
 	name = "vehicle camera"
 	desc = "A camera set into the armour. The wall it's in has to be worked on to get at it."
 	built_in = TRUE
+	has_interior_look = TRUE
+	interior_state = "" // it's on the other side of the wall
 
 /obj/structure/realspace/part/camera/built_in/wide
 	view_range = 5

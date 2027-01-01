@@ -10,6 +10,7 @@
 	resistance_flags = XENO_DAMAGEABLE|DROPSHIP_IMMUNE|PORTAL_IMMUNE|BANISH_IMMUNE
 	max_integrity = 300
 	hit_sound = 'sound/effects/metalhit.ogg'
+	destroy_sound = null // see obj_destruction()
 	soft_armor = list(MELEE = 20, BULLET = 40, LASER = 40, ENERGY = 40, BOMB = 20, BIO = 100, FIRE = 60, ACID = 30)
 	/// Vehicle this is mounted on
 	var/datum/realspace_vehicle/vehicle
@@ -66,6 +67,7 @@
 	inside.dir = dir
 	inside.pixel_z = raised ? -pixel_z : 0
 	inside.color = (broken && !isnull(interior_state)) ? "#8a8078" : null
+	vehicle?.place_in_bay(src, inside)
 
 /obj/structure/realspace/update_icon(updates)
 	. = ..()
@@ -131,7 +133,7 @@
 		return
 	broken = TRUE
 	visible_message(span_danger("[src] breaks!"))
-	playsound(src, 'sound/effects/metal_crash.ogg', 35, TRUE)
+	play_impact('sound/effects/metal_crash.ogg', 18)
 	update_appearance()
 	vehicle?.systems_changed()
 
@@ -215,9 +217,15 @@
 			if(wall.vehicle == vehicle && wall.broken)
 				roof.alpha = 120
 		. += roof
+	if(vehicle?.merged_hull)
+		// Too faint to see, but it catches clicks on the whole tile. mouse_opacity can't do it: that goes for the darkness stuck to us as well.
+		. += mutable_appearance('icons/effects/alphacolors.dmi', "", REALSPACE_WALL_LAYER + 0.03, alpha = 1)
 
 /// The hull covers the whole tile, so to outsiders clicking on the roof means whichever wall is on their side of it
 /obj/structure/realspace/frame/Click(location, control, params)
+	if(vehicle?.merged_hull && usr)
+		var/obj/structure/realspace/piece = get_piece_at(usr, params)
+		return piece == src ? ..() : piece.Click(location, control, params)
 	if(!vehicle?.hide_interior || !usr || vehicle.footprint[get_turf(usr)])
 		return ..()
 	var/towards = get_dir(src, usr)
@@ -225,6 +233,81 @@
 		if(wall.vehicle == vehicle && (wall.dir & towards))
 			return wall.Click(location, control, params)
 	return ..()
+
+/obj/structure/realspace/proc/update_clickable()
+	mouse_opacity = (vehicle?.merged_hull && outside) ? MOUSE_OPACITY_TRANSPARENT : initial(mouse_opacity)
+
+/obj/structure/realspace/frame/update_clickable()
+	return
+
+/// Its breech is in the cabin, where it has to be found like anything else
+/obj/structure/realspace/part/turret/update_clickable()
+	return
+
+/// Pictures looked up by has_pixel()
+GLOBAL_LIST_EMPTY(realspace_click_shapes)
+
+/proc/realspace_has_pixel(file, state, dir, x, y)
+	if(!file)
+		return FALSE
+	var/key = "[file]|[state]|[dir]"
+	var/icon/shape = GLOB.realspace_click_shapes[key]
+	if(!shape)
+		shape = icon(file, state, dir, 1, FALSE)
+		GLOB.realspace_click_shapes[key] = shape
+	return x >= 1 && y >= 1 && x <= shape.Width() && y <= shape.Height() && shape.GetPixel(x, y)
+
+/// Whether this is drawn at a place on the picture of the tile it's on
+/obj/structure/realspace/proc/has_pixel(x, y)
+	return realspace_has_pixel(icon, icon_state, dir, x - pixel_x, y - pixel_y)
+
+/// Cameras look the same whichever way they point
+/obj/structure/realspace/part/camera/has_pixel(x, y)
+	return realspace_has_pixel(icon, icon_state, SOUTH, x - pixel_x, y - pixel_y)
+
+/obj/structure/realspace/part/turret/has_pixel(x, y)
+	var/list/offsets = picture_offsets["[dir]"]
+	return realspace_has_pixel(turret_icon, get_picture_state(), SOUTH, x - offsets[1], y - offsets[2])
+
+/// The wall riders see at a place on the picture of a tile. With in_front only those which are drawn over what's on the tile.
+/datum/realspace_vehicle/proc/get_inside_piece_at(turf/spot, x, y, in_front = FALSE)
+	for(var/obj/structure/realspace/wall/wall in spot)
+		var/image/inside = interior_images[wall]
+		if(!inside || wall.vehicle != src || (in_front && wall.dir == NORTH))
+			continue
+		if(realspace_has_pixel(inside.icon, inside.icon_state, inside.dir, x - wall.pixel_x - inside.pixel_x, y - wall.pixel_y - inside.pixel_y))
+			return wall
+
+/// What somebody is pointing at when they have the mouse on this. Walls go by which side of it they are on.
+/obj/structure/realspace/frame/proc/get_piece_at(mob/user, params)
+	if(!vehicle?.merged_hull || !user)
+		return src
+	var/list/modifiers = params2list(params)
+	var/at_x = text2num(modifiers["icon-x"])
+	var/at_y = text2num(modifiers["icon-y"])
+	if(vehicle.footprint[get_turf(user)])
+		var/obj/structure/realspace/shown = vehicle.get_inside_piece_at(loc, at_x, at_y)
+		if(shown)
+			return shown
+		var/list/past = list((at_x > ICON_SIZE_X) - (at_x < 1), (at_y > ICON_SIZE_Y) - (at_y < 1))
+		if(past[1] || past[2]) // the far side of a bay
+			for(var/obj/structure/realspace/wall/wall in loc)
+				var/side = wall.vehicle == vehicle ? vehicle.get_bay_side(wall) : 0
+				var/list/bay_step = side ? vehicle.get_bay_step(side) : null
+				if(bay_step && past[1] == bay_step[1] && past[2] == bay_step[2])
+					return wall
+		return src
+	for(var/obj/structure/realspace/part/turret/turret in vehicle.pieces)
+		if(turret.has_pixel(at_x + (x - turret.x) * 32, at_y + (y - turret.y) * 32))
+			return turret
+	for(var/obj/structure/realspace/part/part in loc)
+		if(part.vehicle == vehicle && part.outside && part.has_pixel(at_x, at_y))
+			return part
+	var/towards = get_dir(src, user)
+	for(var/obj/structure/realspace/wall/wall in loc)
+		if(wall.vehicle == vehicle && (wall.dir & towards))
+			return wall
+	return src
 
 // ---- Walls ----
 
@@ -394,6 +477,7 @@
 	color = shuttered ? "#707070" : null
 	playsound(src, 'sound/machines/click.ogg', 25, TRUE)
 	vehicle?.refresh_all_sight()
+	vehicle?.update_cabin_glow()
 
 /obj/structure/realspace/wall/door
 	name = "vehicle door"

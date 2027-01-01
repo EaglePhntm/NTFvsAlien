@@ -30,7 +30,7 @@
 	proj.sundering *= remaining / proj.damage
 	proj.damage = remaining
 	visible_message(span_danger("\The [proj] goes through [src]!"), visible_message_flags = COMBAT_MESSAGE)
-	playsound(src, 'sound/effects/metalhit.ogg', 30, TRUE)
+	play_impact('sound/effects/metalhit.ogg', 15)
 	take_damage(absorbed, BRUTE, null, FALSE, REVERSE_DIR(proj.dir), 0, isliving(proj.firer) ? proj.firer : null)
 	overwhelmed = FALSE
 	if(broken && !isnull(proj.fired_from_place) && loc && GLOB.fake_z_rooms[loc] == vehicle)
@@ -44,7 +44,12 @@
 
 /obj/structure/realspace/do_projectile_hit(atom/movable/projectile/proj)
 	GLOB.fake_z_impact = max(get_fake_z(src), FAKE_Z_GROUND)
+	var/datum/realspace_vehicle/hit = outside ? vehicle : null // it may not be ours anymore afterwards
+	if(hit)
+		hit.hull_noise = TRUE
 	. = ..()
+	if(hit)
+		hit.hull_noise = FALSE
 	GLOB.fake_z_impact = FAKE_Z_GROUND
 	proj.spend_in_realspace_vehicle()
 

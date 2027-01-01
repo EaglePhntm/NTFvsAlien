@@ -43,6 +43,8 @@
 	var/debris_amount = 8
 	///Scale of particle debris
 	var/debris_scale = 1
+	///Volume of ricochets
+	var/bounce_volume = 50
 
 /datum/element/debris/Attach(datum/target, _debris_icon_state, _debris_velocity = -40, _debris_amount = 8, _debris_scale = 1)
 	. = ..()
@@ -88,7 +90,7 @@
 		var/pitch = 0
 		if(P.ammo.ammo_behavior_flags & AMMO_SOUND_PITCH)
 			pitch = 55000
-		playsound(source, P.ammo.sound_bounce, 50, TRUE, 4, 5, pitch)
+		playsound(source, P.ammo.sound_bounce, bounce_volume, TRUE, 4, 5, pitch)
 	addtimer(CALLBACK(src, PROC_REF(remove_ping), src, smoke_visuals, debris_visuals), 0.7 SECONDS)
 
 /datum/element/debris/proc/remove_ping(hit, obj/effect/abstract/particle_holder/smoke_visuals, obj/effect/abstract/particle_holder/debris_visuals)

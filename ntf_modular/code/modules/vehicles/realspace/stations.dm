@@ -11,6 +11,8 @@
 	var/thermals_on = TRUE
 	/// They see the outside of the vehicle instead of the cabin
 	var/outside_view = FALSE
+	/// They see further than usual
+	var/zoomed_out = FALSE
 	/// Camera they are looking through
 	var/obj/structure/realspace/part/camera/camera_eye
 	/// Pieces of the hull = the light on them for somebody who is looking at it, so that it shows in the dark
@@ -118,6 +120,19 @@
 		seat.vehicle?.refresh_interior(user)
 	seat.vehicle?.update_controls()
 
+/datum/realspace_station/proc/set_zoomed_out(new_zoom)
+	if(zoomed_out == new_zoom)
+		return
+	zoomed_out = new_zoom
+	refresh_zoom()
+	seat.vehicle?.update_controls()
+
+/datum/realspace_station/proc/refresh_zoom()
+	var/mob/living/user = get_user()
+	user?.client?.view_size.reset_to_default()
+	if(zoomed_out)
+		user?.client?.view_size.add(REALSPACE_GUNNER_ZOOM)
+
 // ---- Looking through one camera ----
 
 /// Puts their eye on one of the cameras, or back in their head
@@ -152,6 +167,9 @@
 /// They got up, so everything goes back to normal for them
 /datum/realspace_station/proc/user_left(mob/living/user)
 	clear_heat_images()
+	if(zoomed_out)
+		zoomed_out = FALSE
+		user.client?.view_size.reset_to_default()
 	if(!sees_outside())
 		return
 	if(camera_eye)
@@ -245,6 +263,8 @@
 			pictures += interior_images[piece]
 		for(var/frame in cabin_glow)
 			pictures += cabin_glow[frame]
+		for(var/frame in cabin_shade)
+			pictures += cabin_shade[frame]
 		rider.client.images -= pictures
 		if(!sees_outside(rider))
 			rider.client.images += pictures
@@ -276,7 +296,7 @@
 	control_types = list(/datum/action/realspace/menu, /datum/action/realspace/outside_view, /datum/action/realspace/throttle_up, /datum/action/realspace/throttle_down)
 
 /obj/structure/realspace/seat/gunner
-	control_types = list(/datum/action/realspace/menu, /datum/action/realspace/outside_view)
+	control_types = list(/datum/action/realspace/menu, /datum/action/realspace/outside_view, /datum/action/realspace/zoom)
 
 /obj/structure/realspace/seat/proc/give_controls(mob/living/user)
 	QDEL_LIST(controls)
@@ -294,3 +314,48 @@
 	if(direction in GLOB.cardinals)
 		turret.swivel(direction)
 	return TRUE
+
+// ---- Sitting down ----
+
+/datum/realspace_vehicle
+	/// Whether people get a button to sit down with when they're next to a seat with controls
+	var/has_seat_buttons = TRUE
+	/// Person = their button
+	var/list/seat_buttons = list()
+
+/// Gives somebody a button for the free seat on their tile, or takes it away again
+/datum/realspace_vehicle/proc/update_seat_button(mob/living/rider)
+	var/obj/structure/realspace/seat/found
+	if(has_seat_buttons && (rider in riders) && !rider.buckled && !QDELETED(rider))
+		for(var/obj/structure/realspace/seat/seat in rider.loc)
+			if(seat.station && seat.vehicle == src && !LAZYLEN(seat.buckled_mobs) && same_deck(rider, seat))
+				found = seat
+	var/datum/action/realspace_sit/button = seat_buttons[rider]
+	if(button?.target == found)
+		return
+	if(button)
+		seat_buttons -= rider
+		qdel(button)
+	if(!found)
+		return
+	button = new(found)
+	button.give_action(rider)
+	seat_buttons[rider] = button
+
+/datum/action/realspace_sit
+	name = "Sit Down"
+	desc = "Take this seat and its controls."
+	action_icon = 'ntf_modular/icons/obj/vehicles/realspace_tankette.dmi'
+	action_icon_state = "chair"
+
+/datum/action/realspace_sit/New(Target)
+	. = ..()
+	var/obj/structure/realspace/seat/seat = target
+	name = "Take the [seat.name]"
+
+/datum/action/realspace_sit/action_activate()
+	var/obj/structure/realspace/seat/seat = target
+	var/mob/living/user = owner
+	if(QDELETED(seat) || !user || user.incapacitated() || user.loc != seat.loc || LAZYLEN(seat.buckled_mobs))
+		return FALSE
+	return seat.take_seat(user)

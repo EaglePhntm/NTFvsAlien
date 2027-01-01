@@ -546,6 +546,10 @@ GLOBAL_LIST_INIT(realspace_planes, list(REALSPACE_PLANE_ROW_0, REALSPACE_PLANE_R
 	refresh_view(rider)
 
 /// The lights inside are part of everybody's view here
+/// Its rooms have their own light
+/datum/realspace_vehicle/pocket/is_shut_in(turf/spot)
+	return FALSE
+
 /datum/realspace_vehicle/pocket/update_cabin_glow()
 	return
 
@@ -687,6 +691,9 @@ GLOBAL_LIST_INIT(realspace_planes, list(REALSPACE_PLANE_ROW_0, REALSPACE_PLANE_R
 			seen = get_deck(person)
 	if(seen)
 		. |= seen
+
+/datum/realspace_vehicle/pocket/is_holed(turf/spot)
+	return !is_sealed(spot)
 
 /datum/realspace_vehicle/pocket/is_sealed(turf/spot)
 	return !length(get_shown_decks(spot))

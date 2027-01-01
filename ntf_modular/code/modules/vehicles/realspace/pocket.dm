@@ -41,7 +41,7 @@
 	mass = 3
 	decks = 2 // not really, but it has things which aren't on the ordinary level
 	hide_interior = TRUE
-	solid_darkness = TRUE // what's outside isn't where it seems to be from in here, and doesn't move along with the inside
+	has_seat_buttons = FALSE // several of them share a tile
 	step_delays = list(0.6 SECONDS, 0.35 SECONDS, 0.25 SECONDS)
 	/// step_delays without any cargo
 	var/list/empty_delays

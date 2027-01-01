@@ -233,6 +233,11 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 /proc/get_turf_on_clickcatcher(atom/target, mob/user, params)
 	var/list/modifiers = params2list(params)
 	if(!istype(target, /atom/movable/screen))
+		//NTF ADDITION: the hull of a walk-in tank is one thing to click on, this finds the piece that was meant
+		var/obj/structure/realspace/frame/hull = target
+		if(istype(hull))
+			return hull.get_piece_at(user, params)
+		//NTF ADDITION END
 		return target
 	if(!istype(target, /atom/movable/screen/click_catcher))
 		return null

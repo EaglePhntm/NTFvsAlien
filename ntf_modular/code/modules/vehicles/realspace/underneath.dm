@@ -84,7 +84,7 @@
 		if(victim.mob_size <= MOB_SIZE_SMALL)
 			damage *= 4
 		to_chat(victim, span_userdanger("\The [name] rolls over you!"))
-		playsound(victim, 'sound/effects/bang.ogg', 30, TRUE)
+		play_hull_noise(victim, 'sound/effects/bang.ogg', 30)
 		if(driver)
 			log_combat(driver, victim, "ran over", src)
 		victim.apply_damage(damage, BRUTE, BODY_ZONE_CHEST, MELEE, updating_health = TRUE, attacker = driver)

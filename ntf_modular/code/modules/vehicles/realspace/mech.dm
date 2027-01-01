@@ -95,7 +95,7 @@
 /datum/realspace_vehicle/mech/proc/stomp()
 	if(!length(footprint))
 		return
-	playsound(footprint[1], 'sound/mecha/mechstep.ogg', 60, TRUE)
+	play_hull_noise(footprint[1], 'sound/mecha/mechstep.ogg', 60)
 	for(var/mob/living/shaken in range(4, footprint[1]))
 		if(!(shaken in riders))
 			shake_camera(shaken, 1, 1)

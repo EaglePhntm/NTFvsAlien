@@ -307,7 +307,7 @@
 	if(driver)
 		log_combat(driver, victim, "ran into", src, "at speed [impact]")
 	victim.visible_message(span_danger("[victim] is hit by \the [name]!"), span_userdanger("You are hit by \the [name]!"))
-	playsound(victim, 'sound/effects/bang.ogg', 40, TRUE)
+	play_hull_noise(victim, 'sound/effects/bang.ogg', 40)
 	victim.apply_damage(strike_damages[clamp(impact, 1, length(strike_damages))], BRUTE, BODY_ZONE_CHEST, MELEE, updating_health = TRUE, attacker = driver)
 	if(QDELETED(victim))
 		return REALSPACE_PATH_CLEAR
@@ -376,4 +376,4 @@
 	if(!COOLDOWN_FINISHED(src, crash_cooldown))
 		return
 	COOLDOWN_START(src, crash_cooldown, 1 SECONDS)
-	playsound(source, 'sound/vehicles/car_crash.ogg', 40, TRUE)
+	play_hull_noise(source, 'sound/vehicles/car_crash.ogg', 40)
