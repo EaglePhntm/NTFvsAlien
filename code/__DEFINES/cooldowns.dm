@@ -166,12 +166,7 @@
 #define CLIENT_COOLDOWN_FINISHED(cd_source, cd_index) (cd_source.cd_index <= REALTIMEOFDAY)
 
 ///adds to existing cooldown timer if its started, otherwise starts anew
-#define COOLDOWN_INCREMENT(cd_source, cd_index, cd_increment) \
-	if(COOLDOWN_FINISHED(cd_source, cd_index)) { \
-		COOLDOWN_START(cd_source, cd_index, cd_increment); \
-		return; \
-	} \
-	cd_source.cd_index += (cd_increment); \
+#define COOLDOWN_INCREMENT(cd_source, cd_index, cd_increment) (cd_source.cd_index = max(cd_source.cd_index, world.time) + (cd_increment))
 
 
 

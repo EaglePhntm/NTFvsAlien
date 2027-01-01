@@ -182,17 +182,20 @@
 /mob/living/carbon/xenomorph/start_pulling(atom/movable/AM, force = move_force, suppress_message = TRUE, bypass_crit_delay = FALSE)
 	if(ishuman(AM) && AM != pulling)
 		var/mob/living/carbon/human/target = AM
-		pulling_from_front = target.get_power_frame()?.facing_side(get_dir(target, src)) == POWER_ARMOR_FROM_FRONT
+		var/datum/power_frame/power = target.get_power_frame()
+		pulling_from_front = power?.facing_side(get_dir(target, src)) == POWER_ARMOR_FROM_FRONT
 	. = ..()
 	if(ishuman(pulling))
 		var/mob/living/carbon/human/victim = pulling
-		victim.get_power_frame()?.update_held_down()
+		var/datum/power_frame/power = victim.get_power_frame()
+		power?.update_held_down()
 
 /mob/living/carbon/xenomorph/stop_pulling()
 	var/mob/living/carbon/human/victim = pulling
 	. = ..()
 	if(ishuman(victim))
-		victim.get_power_frame()?.update_held_down()
+		var/datum/power_frame/power = victim.get_power_frame()
+		power?.update_held_down()
 
 /mob/living/carbon/human/resist_grab()
 	var/datum/power_frame/frame = get_power_frame()
@@ -269,7 +272,8 @@
 /datum/action/ability/activable/xeno/pounce/trigger_pounce_effect(mob/living/living_target)
 	if(ishuman(living_target))
 		var/mob/living/carbon/human/victim = living_target
-		victim.get_power_frame()?.record_hit(xeno_owner, "melee")
+		var/datum/power_frame/frame = victim.get_power_frame()
+		frame?.record_hit(xeno_owner, "melee")
 	return ..()
 
 /// Toxic clouds normally apply intoxication even when contact damage was fully blocked.

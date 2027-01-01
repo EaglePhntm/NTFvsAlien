@@ -219,10 +219,11 @@
 
 /// Handles a vehicle entering the well. Return TRUE to consume its charges and release smoke.
 /obj/structure/xeno/acidwell/proc/punish_vehicle(obj/vehicle/vehicle_stepper)
-	vehicle_stepper.take_damage(charges * 20, BURN, ACID, armour_penetration = 33)
-	COOLDOWN_INCREMENT(vehicle_stepper, cooldown_vehicle_move, charges * 2)
+	var/strength = charges // The damage can throw the driver into the well, which uses up the charges.
+	vehicle_stepper.take_damage(strength * 20, BURN, ACID, armour_penetration = 33)
+	COOLDOWN_INCREMENT(vehicle_stepper, cooldown_vehicle_move, strength * 2)
 	vehicle_stepper.visible_message(span_danger("[vehicle_stepper] is immersed in [src]'s [content_name]!") , \
 	span_danger("We are immersed in [src]'s [content_name]!") , null, 5)
-	playsound(vehicle_stepper, "sound/bullets/acid_impact1.ogg", 10 * charges)
+	playsound(vehicle_stepper, "sound/bullets/acid_impact1.ogg", 10 * strength)
 	new /obj/effect/temp_visual/acid_bath(get_turf(src))
 	return TRUE

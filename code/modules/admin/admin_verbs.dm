@@ -67,24 +67,35 @@ ADMIN_VERB(stealth_mode, R_ADMIN, "Stealth Mode", "Allows you to change your cke
 
 
 ADMIN_VERB_AND_CONTEXT_MENU(give_mob, R_ADMIN, "Give Mob", ADMIN_VERB_NO_DESCRIPTION, ADMIN_CATEGORY_MAIN, mob/living/given_living in GLOB.mob_living_list)
-	var/mob/mob_received = user.holder.apicker("Who do you want to give it to:", "Give Mob", list(APICKER_CLIENT, APICKER_MOB))
-	if(!istype(mob_received))
+	if(QDELETED(given_living) || given_living.client)
+		to_chat(user, span_warning("Choose an unoccupied mob."))
+		return
+	var/target_id = panel_target_id(given_living)
+	var/session_token = user.holder.href_token
+	var/mob/recipient = user.holder.apicker("Who do you want to give it to:", "Give Mob", list(APICKER_CLIENT, APICKER_MOB))
+	if(!istype(recipient))
+		return
+	var/client/player = recipient.client
+	if(!player || recipient == given_living || !recipient.mind)
+		to_chat(user, span_warning("Choose a connected player with a mind in a different mob."))
+		return
+	if(isliving(recipient) && alert(user, "[key_name(recipient)] is already playing, do you want to proceed?", "Give Mob", "Yes", "No") != "Yes")
 		return
 
-	if(isliving(mob_received) && mob_received.client)
-		if(alert("[key_name(mob_received)] is already playing, do you want to proceed?", "Give Mob", "Yes", "No") != "Yes")
-			return
-		else
-			mob_received.ghostize()
-
-	if(!istype(given_living))
-		to_chat(user, span_warning("Target is no longer valid."))
+	if(!user?.holder?.panel_target_unchanged(given_living, target_id) || user.holder.href_token != session_token)
+		return
+	if(given_living.client || !player || player.mob != recipient || QDELETED(recipient) || !recipient.mind || ckey(recipient.mind.key) != player.ckey)
+		to_chat(user, span_warning("The player or target changed. Give Mob cancelled."))
 		return
 
-	log_admin("[key_name(user)] gave [key_name(given_living)] to [key_name(mob_received)].")
-	message_admins("[ADMIN_TPMONTY(user.mob)] gave [ADMIN_TPMONTY(given_living)] to [ADMIN_TPMONTY(mob_received)].")
-
-	given_living.take_over(mob_received, TRUE)
+	// take_over moves the existing mind and its key. Ghosting first detaches that mind.
+	var/log_text = "[key_name(user)] gave [key_name(given_living)] to [key_name(recipient)]."
+	var/admin_text = "[ADMIN_TPMONTY(user.mob)] gave [ADMIN_TPMONTY(given_living)] to [ADMIN_TPMONTY(recipient)]."
+	if(!given_living.take_over(recipient, TRUE) || !player || player.mob != given_living)
+		to_chat(user, span_warning("Give Mob failed."))
+		return
+	log_admin(log_text)
+	message_admins(admin_text)
 
 ADMIN_VERB_AND_CONTEXT_MENU(rejuvenate, R_ADMIN, "Rejuvenate", ADMIN_VERB_NO_DESCRIPTION, ADMIN_CATEGORY_MAIN, mob/living/L in world)
 	if(tgui_alert(user, "Are you sure you want to rejuvenate [key_name(L)]?", "Confirm", list("Yes", "No")) != "Yes")
@@ -250,94 +261,6 @@ ADMIN_VERB(logs_folder, R_LOG, "Get Server Logs Folder", "Please use responsibly
 		return FALSE
 
 	return path
-
-
-/datum/admins/proc/show_individual_logging_panel(mob/M, source = LOGSRC_CLIENT, type = INDIVIDUAL_ATTACK_LOG)
-	if(!check_rights(R_LOG))
-		return
-
-	if(!istype(M))
-		return
-
-	var/ntype = text2num(type)
-
-	var/list/dat = list()
-	if(M.client)
-		dat += "<center><p>Client</p></center>"
-		dat += "<center>"
-		dat += individual_logging_panel_link(M, INDIVIDUAL_GAME_LOG, LOGSRC_CLIENT, "Game Log", source, ntype)
-		dat += " | "
-		dat += individual_logging_panel_link(M, INDIVIDUAL_ATTACK_LOG, LOGSRC_CLIENT, "Attack Log", source, ntype)
-		dat += " | "
-		dat += individual_logging_panel_link(M, INDIVIDUAL_SAY_LOG, LOGSRC_CLIENT, "Say Log", source, ntype)
-		dat += " | "
-		dat += individual_logging_panel_link(M, INDIVIDUAL_EMOTE_LOG, LOGSRC_CLIENT, "Emote Log", source, ntype)
-		dat += " | "
-		dat += individual_logging_panel_link(M, INDIVIDUAL_ROLEPLAY_LOG, LOGSRC_CLIENT, "RPLog", source, ntype)
-		dat += " | "
-		dat += individual_logging_panel_link(M, INDIVIDUAL_COMMS_LOG, LOGSRC_CLIENT, "Comms Log", source, ntype)
-		dat += " | "
-		dat += individual_logging_panel_link(M, INDIVIDUAL_OOC_LOG, LOGSRC_CLIENT, "OOC Log", source, ntype)
-		dat += " | "
-		dat += individual_logging_panel_link(M, INDIVIDUAL_SHOW_ALL_LOG, LOGSRC_CLIENT, "Show All", source, ntype)
-		dat += "</center>"
-	else
-		dat += "<p> No client attached to mob </p>"
-
-	dat += "<hr style='background:#FFFFFF; border:0; height:1px'>"
-	dat += "<center><p>Mob</p></center>"
-
-	dat += "<center>"
-	dat += individual_logging_panel_link(M, INDIVIDUAL_GAME_LOG, LOGSRC_MOB, "Game Log", source, ntype)
-	dat += " | "
-	dat += individual_logging_panel_link(M, INDIVIDUAL_ATTACK_LOG, LOGSRC_MOB, "Attack Log", source, ntype)
-	dat += " | "
-	dat += individual_logging_panel_link(M, INDIVIDUAL_SAY_LOG, LOGSRC_MOB, "Say Log", source, ntype)
-	dat += " | "
-	dat += individual_logging_panel_link(M, INDIVIDUAL_EMOTE_LOG, LOGSRC_MOB, "Emote Log", source, ntype)
-	dat += " | "
-	dat += individual_logging_panel_link(M, INDIVIDUAL_ROLEPLAY_LOG, LOGSRC_MOB, "RPLog", source, ntype)
-	dat += " | "
-	dat += individual_logging_panel_link(M, INDIVIDUAL_COMMS_LOG, LOGSRC_MOB, "Comms Log", source, ntype)
-	dat += " | "
-	dat += individual_logging_panel_link(M, INDIVIDUAL_OOC_LOG, LOGSRC_MOB, "OOC Log", source, ntype)
-	dat += " | "
-	dat += individual_logging_panel_link(M, INDIVIDUAL_SHOW_ALL_LOG, LOGSRC_MOB, "Show All", source, ntype)
-	dat += "</center>"
-
-	dat += "<hr style='background:#FFFFFF; border:0; height:1px'>"
-
-	var/log_source = M.logging;
-	if(source == LOGSRC_CLIENT && M.client)
-		log_source = M.client.player_details.logging
-	var/list/concatenated_logs = list()
-	for(var/log_type in log_source)
-		var/nlog_type = text2num(log_type)
-		if(nlog_type & ntype)
-			var/list/all_the_entrys = log_source[log_type]
-			for(var/entry in all_the_entrys)
-				concatenated_logs += "<b>[entry]</b><br>[all_the_entrys[entry]]"
-	if(length(concatenated_logs))
-		sortTim(concatenated_logs, cmp = /proc/cmp_text_dsc) //Sort by timestamp.
-		dat += "<font size=2px>"
-		dat += concatenated_logs.Join("<br>")
-		dat += "</font>"
-
-	var/datum/browser/popup = new(usr, "invidual_logging_[key_name(M)]", "Individual Logs", 700, 600)
-	popup.set_content(dat.Join())
-	popup.open()
-
-
-/datum/admins/proc/individual_logging_panel_link(mob/M, log_type, log_src, label, selected_src, selected_type)
-	if(!check_rights(R_ADMIN))
-		return
-
-	var/slabel = label
-	if(selected_type == log_type && selected_src == log_src)
-		slabel = "<b><font color='#ff8c8c'>\[[label]\]</font></b>"
-	//This is necessary because num2text drops digits and rounds on big numbers. If more defines get added in the future it could break again.
-	log_type = num2text(log_type, MAX_BITFLAG_DIGITS)
-	return "<a href='byond://?src=[REF(usr.client.holder)];[HrefToken()];individuallog=[REF(M)];log_type=[log_type];log_src=[log_src]'>[slabel]</a>"
 
 
 /client/verb/get_asay(message as text)
@@ -639,53 +562,43 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 	user.private_message(picked.client, null)
 
 
-/client/proc/ticket_reply(whom)
+/client/proc/ticket_reply(datum/admin_help/AH)
 	if(prefs.muted & MUTE_ADMINHELP)
 		to_chat(src,
 			type = MESSAGE_TYPE_ADMINPM,
 			html = span_warning("Error: You are unable to use admin PMs (muted)."))
 		return
 
-	var/client/C
-	if(istext(whom))
-		if(whom[1] == "@")
-			whom = find_stealth_key(whom)
-		C = GLOB.directory[whom]
-	else if(istype(whom, /client))
-		C = whom
-
-	if(!C)
-		if(holder)
-			to_chat(src, span_warning("Error: Client not found."))
+	if(QDELETED(AH) || !AH.can_manage(src, "reply"))
 		return
-
-	var/datum/admin_help/AH = C.current_ticket
-
-	if(AH?.tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	// An old panel must never redirect a reply to the player's next ticket.
+	var/client/C = AH.initiator
+	if(!C || AH.state != AHELP_ACTIVE || C.current_ticket != AH)
+		to_chat(src, span_warning("The player is offline or this ticket is no longer active."))
 		return
-	if(AH && !AH.marked)
-		AH.marked = usr.client.key
+	if(!AH.marked)
+		AH.marked = key
 		if(AH.tier == TICKET_MENTOR)
 			message_staff("[key_name_admin(src)] has marked and started replying to [key_name_admin(C, FALSE, FALSE)]'s ticket.")
 		else if(AH.tier == TICKET_ADMIN)
-			if(!check_rights(R_ADMINTICKET, FALSE))
-				return
 			message_admins("[key_name_admin(src)] has marked and started replying to [key_name_admin(C, FALSE, FALSE)]'s ticket.")
 
-	else if(AH && AH.marked != usr.client.key)
-		to_chat(usr, span_warning("This ticket has already been marked by [AH.marked], click the mark button to replace them."))
+	else if(AH.marked != key)
+		to_chat(src, span_warning("This ticket has already been marked by [AH.marked], click the mark button to replace them."))
 		return
-	var/msg = input("Message:", "Private message to [key_name(C, FALSE, FALSE)]") as message|null
+	var/session_token = holder.href_token
+	var/msg = input(src, "Message:", "Private message to [key_name(C, FALSE, FALSE)]") as message|null
+	if(!C || QDELETED(AH) || C.current_ticket != AH || AH.initiator != C || AH.state != AHELP_ACTIVE || !AH.can_manage(src, "reply") || AH.marked != key || holder.href_token != session_token)
+		return
 	if(!msg)
-		if(AH)
-			if(AH.tier == TICKET_MENTOR)
-				message_staff("[key_name_admin(src)] has cancelled their reply to [key_name_admin(C, FALSE, FALSE)]'s ticket. Ticket has been unmarked.")
-			else if(AH.tier == TICKET_ADMIN)
-				message_admins("[key_name_admin(src)] has cancelled their reply to [key_name_admin(C, FALSE, FALSE)]'s ticket. Ticket has been unmarked")
-			AH.marked = null
+		if(AH.tier == TICKET_MENTOR)
+			message_staff("[key_name_admin(src)] has cancelled their reply to [key_name_admin(C, FALSE, FALSE)]'s ticket. Ticket has been unmarked.")
+		else if(AH.tier == TICKET_ADMIN)
+			message_admins("[key_name_admin(src)] has cancelled their reply to [key_name_admin(C, FALSE, FALSE)]'s ticket. Ticket has been unmarked")
+		AH.marked = null
 		return
 
-	private_message(whom, msg)
+	private_message(C, msg)
 
 
 /client/proc/private_message(whom, msg)
@@ -702,7 +615,7 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 		if(msg)
 			to_chat(src,
 				type = MESSAGE_TYPE_ADMINPM,
-				html = span_notice("Message: [msg]"))
+				html = span_notice("Message: [html_encode(msg)]"))
 		return
 
 	var/client/recipient
@@ -718,7 +631,11 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 	else if(istype(whom, /client))
 		recipient = whom
 
-
+	var/session_token = holder?.href_token
+	var/datum/admin_help/sender_ticket = current_ticket
+	var/datum/admin_help/recipient_ticket = recipient?.current_ticket
+	var/sender_tier = sender_ticket?.tier
+	var/recipient_tier = recipient_ticket?.tier
 
 	if(external)
 		if(!externalreplyamount)	//to prevent people from spamming irc/discord
@@ -745,7 +662,7 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 				if(msg)
 					to_chat(src,
 						type = MESSAGE_TYPE_ADMINPM,
-						html = msg)
+						html = html_encode(msg))
 				return
 			else if(msg) // you want to continue if there's no message instead of returning now
 				current_ticket.MessageNoRecipient(msg)
@@ -771,10 +688,23 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 						html = "<br>[span_boldnotice("Client not found. Here's your message, copy-paste it if needed:")]")
 					to_chat(src,
 						type = MESSAGE_TYPE_ADMINPM,
-						html = "[span_notice("[msg]")]<br>")
-				else
+						html = "[span_notice(html_encode(msg))]<br>")
+				else if(!session_token && current_ticket && current_ticket == sender_ticket && current_ticket.tier == sender_tier)
 					current_ticket.MessageNoRecipient(msg)
 				return
+
+	// PM links and dialogs can survive a ticket being escalated or closed.
+	if(holder?.href_token != session_token || (holder && !holder.is_active_viewer(mob)) || (prefs.muted & MUTE_ADMINHELP))
+		return
+	if(current_ticket != sender_ticket || current_ticket?.tier != sender_tier || recipient?.current_ticket != recipient_ticket || recipient_ticket?.tier != recipient_tier)
+		to_chat(src, span_warning("The ticket changed while you were writing. Reopen it before replying."))
+		return
+	if(!holder && !current_ticket)
+		return
+	if(recipient?.current_ticket && holder && !recipient.current_ticket.can_manage(src))
+		return
+	if(current_ticket && recipient?.holder && !current_ticket.can_manage(recipient))
+		return
 
 	if(handle_spam_prevention(msg, MUTE_ADMINHELP, MESSAGE_FLAG_MENTOR|MESSAGE_FLAG_ADMIN))
 		return
@@ -788,6 +718,8 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 	var/rawmsg = msg
 
 	var/keywordparsedmsg = keywords_lookup(msg)
+	// Keyword expansion produces privileged links. Player history gets only the text.
+	var/player_text = html_encode(html_decode(rawmsg))
 
 	if(external)
 		to_chat(src,
@@ -795,7 +727,7 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 			html = "[span_notice("PM to-<b>Staff</b>: <span class='linkify'>[rawmsg]")]</font>")
 		var/datum/admin_help/new_admin_help = admin_ticket_log(src,
 			"<font color='#ff8c8c'>Reply PM from-<b>[key_name(src, TRUE, TRUE)] to <i>External</i>: [keywordparsedmsg]</font>",
-			player_message = "<font color='#ff8c8c'>Reply PM from-<b>[key_name(src, TRUE, TRUE)]</b> to <i>External</i>: [keywordparsedmsg]</font>")
+			player_message = "<font color='#ff8c8c'>Reply PM from-<b>[key_name(src, FALSE, FALSE)]</b> to <i>External</i>: [player_text]</font>")
 
 		externalreplyamount--
 		send2adminchat("[new_admin_help ? "#[new_admin_help.id] " : ""]Reply: [ckey]", sanitizediscord(rawmsg))
@@ -819,7 +751,7 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 				window_flash(src, TRUE)
 
 				var/interaction_message = "<font color='#cea7f1'>PM from-<b>[key_name(src, recipient, TRUE)]</b> to-<b>[key_name(recipient, src, TRUE)]</b>: [keywordparsedmsg]</font>"
-				var/player_interaction_message = "<font color='#cea7f1'>PM from-<b>[key_name(src, recipient, FALSE)]</b> to-<b>[key_name(recipient, src, FALSE)]</b>: [keywordparsedmsg]</font>"
+				var/player_interaction_message = "<font color='#cea7f1'>PM from-<b>[key_name(src, FALSE, FALSE)]</b> to-<b>[key_name(recipient, FALSE, FALSE)]</b>: [player_text]</font>"
 				admin_ticket_log(src, interaction_message, player_message = player_interaction_message)
 				if(recipient != src)
 					admin_ticket_log(recipient, interaction_message, player_message = player_interaction_message)
@@ -827,7 +759,7 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 			else //Recipient is a staff member, sender is not.
 				SEND_SIGNAL(current_ticket, COMSIG_ADMIN_HELP_REPLIED)
 				admin_ticket_log(src, "<font color='#ff8c8c'>Reply PM from-<b>[key_name(src, recipient, TRUE)]</b>: [span_linkify("[keywordparsedmsg]")]</font>",
-					player_message = "<font color='#ff8c8c'>Reply PM from-<b>[key_name(src, recipient, FALSE)]</b>: [span_linkify("[keywordparsedmsg]")]</font>" )
+					player_message = "<font color='#ff8c8c'>Reply PM from-<b>[key_name(src, FALSE, FALSE)]</b>: [span_linkify("[player_text]")]</font>" )
 				to_chat(recipient,
 					type = MESSAGE_TYPE_ADMINPM,
 					html = "<font size='4' color='red'><b>-- Private message --</b></font>\n[span_adminsay("Reply from- <b>[key_name(src, recipient, TRUE)]</b>: [span_linkify("[keywordparsedmsg]")]")]")
@@ -879,7 +811,7 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 					SEND_SOUND(recipient, sound('sound/effects/mentorhelp.ogg', channel = CHANNEL_ADMIN))
 					window_flash(recipient)
 
-				admin_ticket_log(recipient, "<font color='#a7f2ef'>PM From [key_name_admin(src)]: [keywordparsedmsg]</font>", player_message = "<font color='#a7f2ef'>PM From [key_name_admin(src, FALSE)]: [keywordparsedmsg]</font>")
+				admin_ticket_log(recipient, "<font color='#a7f2ef'>PM From [key_name_admin(src)]: [keywordparsedmsg]</font>", player_message = "<font color='#a7f2ef'>PM From [key_name(src, FALSE, FALSE)]: [player_text]</font>")
 
 
 			else		//neither are admins
@@ -1036,7 +968,7 @@ ADMIN_VERB(private_message_panel, R_ADMIN|R_MENTOR, "Private Message", "Private 
 		type = MESSAGE_TYPE_ADMINPM,
 		html = "<font color='red'><i>Click on the administrator's name to reply.</i></font>")
 
-	admin_ticket_log(C, "<font color='#a7f2ef'>PM From [tgs_tagged]: [msg]</font>", player_message = "<font color='#a7f2ef'>PM From [tgs_tagged]: [msg]</font>")
+	admin_ticket_log(C, "<font color='#a7f2ef'>PM From [tgs_tagged]: [msg]</font>", player_message = "<font color='#a7f2ef'>PM From Administrator: [msg]</font>")
 
 	//always play non-admin recipients the adminhelp sound
 	SEND_SOUND(C, sound('sound/effects/adminhelp.ogg', channel = CHANNEL_ADMIN))

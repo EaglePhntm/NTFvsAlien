@@ -296,6 +296,7 @@
 	visible_message(span_danger("[src] slams into [obstacle]!"))
 	playsound(src, 'sound/effects/metal_crash.ogg', 70, TRUE)
 	take_damage(MECH_JUMP_SLAM_DAMAGE, BRUTE, MELEE)
+	momentum = 0 // Stopped dead: it can't fall on through what it hit.
 	try_topple(MECH_JUMP_SLAM_TOPPLE, "slams into [obstacle]", MECH_FLIP_BACK)
 
 /**

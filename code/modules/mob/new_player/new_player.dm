@@ -159,7 +159,7 @@
 			var/datum/job/job_datum = locate(href_list["job_selected"])
 			if(!isxenosjob(job_datum))
 				var/flavorlength = length(client.prefs.flavor_text)
-				if((flavorlength < 100) && (client.prefs.profile_pic == ""))
+				if((flavorlength < 100) && !profile_picture_html(client.prefs.profile_pic))
 					to_chat(usr,span_warning("Your flavor text is too short ([flavorlength]/100 characters) AND you don't have an image reference! You need one or the other at the very least."))
 					return
 				if((SSmonitor.gamestate == SHUTTERS_CLOSED || (SSmonitor.gamestate == GROUNDSIDE && SSmonitor.current_state <= XENOS_LOSING)))
@@ -495,7 +495,7 @@
 	ready = !ready
 	if(ready)
 		var/flavorlength = length(client.prefs.flavor_text)
-		if((flavorlength < 100) && (client.prefs.profile_pic == ""))
+		if((flavorlength < 100) && !profile_picture_html(client.prefs.profile_pic))
 			to_chat(src,span_warning("Your humanoid flavor text is too short ([flavorlength]/100 characters) AND you don't have an image reference!"))
 			ready = FALSE
 			return

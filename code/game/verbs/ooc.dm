@@ -182,10 +182,10 @@
 		if(!GLOB.ooc_allowed)
 			to_chat(src, span_warning("OOC is globally muted"))
 			return
-		if(prefs.muted & MUTE_OOC)
-			to_chat(src, span_warning("You cannot use OOC (muted)."))
+		if(prefs.muted & MUTE_XOOC)
+			to_chat(src, span_warning("You cannot use XOOC (muted)."))
 			return
-		if(handle_spam_prevention(msg, MUTE_OOC))
+		if(handle_spam_prevention(msg, MUTE_XOOC))
 			return
 		if(findtext(msg, "byond://"))
 			to_chat(src, span_danger("Advertising other servers is not allowed."))
@@ -301,10 +301,10 @@
 		if(!GLOB.ooc_allowed)
 			to_chat(src, span_warning("OOC is globally muted"))
 			return
-		if(prefs.muted & MUTE_OOC)
-			to_chat(src, span_warning("You cannot use OOC (muted)."))
+		if(prefs.muted & MUTE_MOOC)
+			to_chat(src, span_warning("You cannot use MOOC (muted)."))
 			return
-		if(handle_spam_prevention(msg, MUTE_OOC))
+		if(handle_spam_prevention(msg, MUTE_MOOC))
 			return
 		if(findtext(msg, "byond://"))
 			to_chat(src, span_danger("Advertising other servers is not allowed."))
@@ -429,10 +429,10 @@
 		if(!GLOB.ooc_allowed)
 			to_chat(src, span_warning("OOC is globally muted"))
 			return
-		if(prefs.muted & MUTE_OOC)
-			to_chat(src, span_warning("You cannot use OOC (muted)."))
+		if(prefs.muted & (MUTE_XOOC|MUTE_MOOC))
+			to_chat(src, span_warning("You cannot use XMOOC (muted)."))
 			return
-		if(handle_spam_prevention(msg, MUTE_OOC))
+		if(handle_spam_prevention(msg, MUTE_XOOC))
 			return
 		if(findtext(msg, "byond://"))
 			to_chat(src, span_danger("Advertising other servers is not allowed."))

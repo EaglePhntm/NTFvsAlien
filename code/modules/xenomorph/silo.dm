@@ -176,7 +176,7 @@
 			grownlarva.forceMove(loc)
 			grownlarva.burrow()
 
-		victim.despawn() //basically gore cryo
+		victim.despawn("Consumed by silo")
 
 		Shake(1,1, 4 SECONDS)
 		playsound(src, pick('sound/machines/blender.ogg', 'sound/machines/juicer.ogg'), 20, TRUE)

@@ -74,6 +74,8 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 //opens the ticket listings for one of the 3 states
 /datum/admin_help_tickets/proc/BrowseTickets(state)
+	if(!usr?.client?.holder?.is_active_viewer(usr) || !check_rights(R_ADMINTICKET|R_MENTOR, FALSE))
+		return
 	var/list/l2b
 	var/title
 	switch(state)
@@ -93,14 +95,14 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		var/datum/admin_help/AH = I
 		if(AH.tier == TICKET_MENTOR && check_rights(R_ADMINTICKET|R_MENTOR, FALSE))
 			if(AH.initiator)
-				dat += "[span_adminnotice("<span class='adminhelp'>\[[AH.marked ? "X" : "  "]\] #[AH.id] Mentor Ticket")]: <A href='byond://?_src_=holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket'>[AH.initiator_key_name]: [AH.name]</A></span><br>"
+				dat += "[span_adminnotice("<span class='adminhelp'>\[[AH.marked ? "X" : "  "]\] #[AH.id] Mentor Ticket")]: <A href='byond://?_src_=holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket'>[html_encode(AH.initiator_key_name)]: [AH.name]</A></span><br>"
 			else
-				dat += "[span_adminnotice("<span class='adminhelp'>\[D\] #[AH.id] Mentor Ticket")]: <A href='byond://?_src_=holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket'>[AH.initiator_key_name]: [AH.name]</A></span><br>"
+				dat += "[span_adminnotice("<span class='adminhelp'>\[D\] #[AH.id] Mentor Ticket")]: <A href='byond://?_src_=holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket'>[html_encode(AH.initiator_key_name)]: [AH.name]</A></span><br>"
 		else if(AH.tier == TICKET_ADMIN && check_rights(R_ADMINTICKET, FALSE))
 			if(AH.initiator)
-				dat += "[span_adminnotice("<span class='adminhelp'>\[[AH.marked ? "X" : "  "]\] #[AH.id] Admin Ticket")]: <A href='byond://?_src_=holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket'>[AH.initiator_key_name]: [AH.name]</A></span><br>"
+				dat += "[span_adminnotice("<span class='adminhelp'>\[[AH.marked ? "X" : "  "]\] #[AH.id] Admin Ticket")]: <A href='byond://?_src_=holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket'>[html_encode(AH.initiator_key_name)]: [AH.name]</A></span><br>"
 			else
-				dat += "[span_adminnotice("<span class='adminhelp'>\[D\] #[AH.id] Admin Ticket")]: <A href='byond://?_src_=holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket'>[AH.initiator_key_name]: [AH.name]</A></span><br>"
+				dat += "[span_adminnotice("<span class='adminhelp'>\[D\] #[AH.id] Admin Ticket")]: <A href='byond://?_src_=holder;[HrefToken()];ahelp=[REF(AH)];ahelp_action=ticket'>[html_encode(AH.initiator_key_name)]: [AH.name]</A></span><br>"
 
 	var/datum/browser/browser = new(usr, "ahelp_list[state]", "<div align='center'>[title]</div>", 600, 480)
 	browser.set_content(dat)
@@ -284,7 +286,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	player_interactions = list()
 
 	if(is_bwoink)
-		AddInteraction("<font color='#a7f2ef'>[key_name_admin(usr)] PM'd [LinkedReplyName()]</font>", player_message = "<font color='blue'>[key_name_admin(usr, FALSE)] PM'd [LinkedReplyName()]</font>")
+		AddInteraction("<font color='#a7f2ef'>[key_name_admin(usr)] PM'd [LinkedReplyName()]</font>", player_message = "<font color='blue'>[key_name(usr, FALSE, FALSE)] PM'd [html_encode(initiator_key_name)]</font>")
 		if(tier == TICKET_MENTOR)
 			message_staff("Ticket [TicketHref("#[id]")] created.")
 		else if(tier == TICKET_ADMIN)
@@ -359,7 +361,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 /datum/admin_help/proc/LinkedReplyName(ref_src)
 	if(!ref_src)
 		ref_src = "[REF(src)]"
-	return "<A href='byond://?_src_=holder;[HrefToken(TRUE)];ahelp=[ref_src];ahelp_action=reply'>[initiator_key_name]</A>"
+	return "<A href='byond://?_src_=holder;[HrefToken(TRUE)];ahelp=[ref_src];ahelp_action=reply'>[html_encode(initiator_key_name)]</A>"
 
 
 //private
@@ -377,7 +379,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	//message to be sent to all admins
 
 
-	AddInteraction("<font color='#ff8c8c'>[LinkedReplyName(ref_src)]: [msg]</font>", player_message = "<font color='red'>[LinkedReplyName(ref_src)]: [msg]</font>")
+	AddInteraction("<font color='#ff8c8c'>[LinkedReplyName(ref_src)]: [msg]</font>", player_message = "<font color='red'>[html_encode(initiator_key_name)]: [msg]</font>")
 	log_admin_private("Ticket #[id]: [key_name(initiator)]: [msg]")
 
 	//Send this to the relevant people
@@ -426,7 +428,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 //Reopen a closed ticket
 /datum/admin_help/proc/Reopen(irc)
-	if(!irc && tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	if(!irc && !can_manage(usr?.client))
 		return
 	if(state == AHELP_ACTIVE)
 		to_chat(usr, span_warning("This ticket is already open."))
@@ -466,7 +468,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	if(tier_cooldown > world.time)
 		to_chat(usr, span_warning("Please wait a moment before changing the tier."))
 		return
-	if(!irc && tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	if(!irc && !can_manage(usr?.client))
 		return
 	var/ref
 	if(irc)
@@ -509,11 +511,14 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 /datum/admin_help/proc/Mark()
 	if(state != AHELP_ACTIVE)
 		return
-	if(tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	if(!can_manage(usr?.client))
 		return
 	if(marked)
+		var/old_mark = marked
 		if(marked == usr.client.key)
 			if(alert("Do you want to unmark this ticket?", "Confirmation", "Yes", "No") != "Yes")
+				return
+			if(!can_manage(usr?.client) || state != AHELP_ACTIVE || marked != old_mark)
 				return
 			marked = null
 			if(tier == TICKET_MENTOR)
@@ -524,6 +529,8 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 			to_chat(initiator, span_adminhelp("Your ticket has been unmarked."))
 			return
 		else if(alert("This ticket has already been marked by [marked], do you want to replace them?", "Confirmation", "Yes", "No") != "Yes")
+			return
+		if(!can_manage(usr?.client) || state != AHELP_ACTIVE || marked != old_mark)
 			return
 		if(tier == TICKET_MENTOR)
 			message_staff("Ticket [TicketHref("#[id]")] has been re-marked by [ADMIN_TPMONTY(usr)].")
@@ -555,7 +562,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 //Mark open ticket as closed/meme
 /datum/admin_help/proc/Close(silent, irc)
-	if(!irc && tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	if(!irc && !can_manage(usr?.client))
 		return
 	if(state != AHELP_ACTIVE)
 		return
@@ -579,7 +586,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 //Mark open ticket as resolved/legitimate, returns ahelp verb
 /datum/admin_help/proc/Resolve(silent, irc)
-	if(!irc && tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	if(!irc && !can_manage(usr?.client))
 		return
 	if(state != AHELP_ACTIVE)
 		return
@@ -610,7 +617,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 //Close and return ahelp verb, use if ticket is incoherent
 /datum/admin_help/proc/Reject(irc)
-	if(!irc && tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	if(!irc && !can_manage(usr?.client, "reject"))
 		return
 	if(state != AHELP_ACTIVE)
 		return
@@ -651,7 +658,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 //Resolve ticket with IC Issue message
 /datum/admin_help/proc/ICIssue(irc)
-	if(!irc && tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	if(!irc && !can_manage(usr?.client, "icissue"))
 		return
 
 	if(state != AHELP_ACTIVE)
@@ -691,15 +698,26 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	Resolve(TRUE, irc)
 
 
-//Show the ticket panel
-/datum/admin_help/proc/TicketPanel()
-	if(!check_rights(R_ADMINTICKET, FALSE) && !is_mentor(usr.client))
-		return
+/// Keep direct links, stat clicks and the ticket browser on the same tier policy.
+/proc/ticket_access_allowed(ticket_tier, rights, action)
+	if(ticket_tier != TICKET_ADMIN && ticket_tier != TICKET_MENTOR)
+		return FALSE
+	// Match the panel's controls. New actions require an explicit decision.
+	switch(action)
+		if(null, "ticket", "retitle", "reply", "close", "resolve", "reopen", "tier", "mark")
+			return !!(rights & R_ADMINTICKET) || (ticket_tier == TICKET_MENTOR && (rights & R_MENTOR))
+		if("reject", "icissue")
+			return !!(rights & R_ADMINTICKET)
+	return FALSE
 
-	if(tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
-		var/datum/browser/browser = new(usr, "ahelp[id]", "<div align='center'>Access Denied</div>", 620, 480)
-		browser.set_content("Access Denied")
-		browser.open(FALSE)
+/datum/admin_help/proc/can_manage(client/viewer, action)
+	if(!viewer?.holder?.is_active_viewer(viewer.mob))
+		return FALSE
+	return ticket_access_allowed(tier, viewer.holder.rank?.rights, action)
+
+/datum/admin_help/proc/TicketPanel()
+	if(!can_manage(usr?.client))
+		return
 
 	var/dat
 	var/ref_src = "[REF(src)]"
@@ -741,16 +759,17 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		dat += "[I]<br>"
 
 	var/datum/browser/browser = new(usr, "ahelp[id]", "<div align='center'>Ticket #[id]</div>", 620, 480)
-	browser.set_content(dat)
+	// Shared staff notifications also appear in the history. Render their controls for this viewer.
+	browser.set_content(replacetextEx(dat, HrefToken(TRUE), HrefToken()))
 	browser.open(FALSE)
 
 
 /datum/admin_help/proc/Retitle()
-	if(tier == TICKET_ADMIN && !check_rights(R_ADMINTICKET, FALSE))
+	if(!can_manage(usr?.client))
 		return
 	var/new_title = input(usr, "Enter a title for the ticket", "Rename Ticket", name) as text|null
-	if(new_title)
-		name = new_title
+	if(new_title && can_manage(usr?.client))
+		name = sanitize(copytext_char(new_title, 1, MAX_MESSAGE_LEN))
 		if(tier == TICKET_MENTOR)
 			message_staff("Ticket [TicketHref("#[id]")] titled [name] by [ADMIN_TPMONTY(usr)].")
 		else if(tier == TICKET_ADMIN)
@@ -762,6 +781,8 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 //Forwarded action from admin/Topic
 /datum/admin_help/proc/Action(action)
+	if(!can_manage(usr?.client, action))
+		return
 	switch(action)
 		if("ticket")
 			TicketPanel()
@@ -770,7 +791,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		if("reject")
 			Reject()
 		if("reply")
-			usr.client.ticket_reply(initiator)
+			usr.client.ticket_reply(src)
 		if("icissue")
 			ICIssue()
 		if("close")
@@ -785,6 +806,14 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 			Mark()
 
 /datum/admin_help/proc/player_ticket_panel()
+	if(!usr?.client || usr.client.ckey != initiator_ckey)
+		return
+	var/datum/browser/player_panel = new(usr, "ahelp[id]", 0, 620, 480)
+	player_panel.set_content(player_ticket_html(state, opened_at, closed_at, player_interactions))
+	player_panel.open()
+
+/// This view only receives the player's history. Staff links and their tokens stay in the staff panel.
+/proc/player_ticket_html(state, opened_at, closed_at, list/player_interactions)
 	var/list/dat = list("<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><title>Player Ticket</title></head>")
 	dat += "<b>State: "
 	switch(state)
@@ -796,18 +825,18 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 			dat += "CLOSED</b>"
 		else
 			dat += "UNKNOWN</b>"
-	dat += "\n[FOURSPACES]<A href='byond://?_src_=holder;[HrefToken(forceGlobal = TRUE)];player_ticket_panel=1'>Refresh</A>"
+	dat += "\n[FOURSPACES]<A href='byond://?player_ticket_panel=1'>Refresh</A>"
 	dat += "<br><br>Opened at: [gameTimestamp("hh:mm:ss", opened_at)] (Approx [DisplayTimeText(world.time - opened_at)] ago)"
 	if(closed_at)
 		dat += "<br>Closed at: [gameTimestamp("hh:mm:ss", closed_at)] (Approx [DisplayTimeText(world.time - closed_at)] ago)"
 	dat += "<br><br>"
 	dat += "<br><b>Log:</b><br><br>"
 	for (var/interaction in player_interactions)
+		if(findtext(interaction, "admin_token=") || findtext(interaction, "_src_=holder") || findtext(interaction, "_src_=vars"))
+			continue
 		dat += "[interaction]<br>"
 
-	var/datum/browser/player_panel = new(usr, "ahelp[id]", 0, 620, 480)
-	player_panel.set_content(dat.Join())
-	player_panel.open()
+	return dat.Join()
 
 //
 // TICKET STATCLICK
@@ -854,41 +883,19 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 /client/verb/adminhelp(msg as message)
 	set category = "Admin"
 	set name = "Adminhelp"
-
-	//handle muting and automuting
-	if(prefs.muted & MUTE_ADMINHELP)
-		to_chat(src, span_warning("Error: You cannot send adminhelps (Muted)."))
-		return
-
-	if(handle_spam_prevention(msg, MUTE_ADMINHELP))
-		return
-
-	msg = trim(msg)
-
-	if(!msg)
-		return
-
-	if(current_ticket)
-		if(alert(usr, "You already have a ticket open. Is this for the same issue?",,"Yes","No") != "No")
-			if(current_ticket)
-				current_ticket.MessageNoRecipient(msg)
-				return
-			else
-				to_chat(usr, span_warning("Ticket not found, creating new one..."))
-		else
-			current_ticket.AddInteraction("[key_name_admin(usr)] opened a new ticket.")
-			current_ticket.Close(TRUE, TRUE)
-
-	new /datum/admin_help(msg, src, FALSE, TICKET_ADMIN)
+	submit_help_ticket(msg, TICKET_ADMIN)
 
 
 /client/verb/mentorhelp(msg as message)
 	set category = "Admin"
 	set name = "Mentorhelp"
+	submit_help_ticket(msg, TICKET_MENTOR)
 
-	//handle muting and automuting
+/client/proc/submit_help_ticket(msg, tier)
+	if(usr?.client != src || !(tier in list(TICKET_ADMIN, TICKET_MENTOR)))
+		return
 	if(prefs.muted & MUTE_ADMINHELP)
-		to_chat(src, span_warning("Error: You cannot send mentorhelps (Muted)."))
+		to_chat(src, span_warning("You cannot send help requests while muted."))
 		return
 
 	if(handle_spam_prevention(msg, MUTE_ADMINHELP))
@@ -900,17 +907,22 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		return
 
 	if(current_ticket)
-		if(alert(usr, "You already have a ticket open. Is this for the same issue?",,"Yes","No") != "No")
-			if(current_ticket)
-				current_ticket.MessageNoRecipient(msg)
-				return
-			else
-				to_chat(usr, span_warning("Ticket not found, creating new one..."))
-		else
-			current_ticket.AddInteraction("[key_name_admin(usr)] opened a new ticket.")
-			current_ticket.Close(TRUE, TRUE)
+		var/datum/admin_help/original = current_ticket
+		var/original_tier = original.tier
+		var/audience = original_tier == TICKET_MENTOR ? "mentors and admins" : "admins"
+		var/choice = alert(src, "Your open ticket is visible to [audience]. Send this message there, or close it and start a new ticket?", "Help request", "Use existing", "Start new", "Cancel")
+		if(usr?.client != src || (prefs.muted & MUTE_ADMINHELP) || !(choice in list("Use existing", "Start new")))
+			return
+		if(QDELETED(original) || current_ticket != original || original.initiator != src || original.tier != original_tier || original.state != AHELP_ACTIVE)
+			to_chat(src, span_warning("Your ticket changed. Please review it before sending your message."))
+			return
+		if(choice == "Use existing")
+			original.MessageNoRecipient(msg)
+			return
+		original.AddInteraction("[key_name_admin(usr)] opened a new ticket.")
+		original.Close(TRUE, TRUE)
 
-	new /datum/admin_help(msg, src, FALSE, TICKET_MENTOR)
+	new /datum/admin_help(msg, src, FALSE, tier)
 
 
 /client/verb/choosehelp()
@@ -932,20 +944,11 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	set name = "View Latest Ticket"
 
 	if(!current_ticket)
-		// Check if the client had previous tickets, and show the latest one
-		var/list/prev_tickets = list()
 		var/datum/admin_help/last_ticket
-		// Check all resolved tickets for this player
-		for(var/datum/admin_help/resolved_ticket in GLOB.ahelp_tickets.resolved_tickets)
-			if(resolved_ticket.initiator_ckey == ckey) // Initiator is a misnomer, it's always the non-admin player even if an admin bwoinks first
-				prev_tickets += resolved_ticket
-		// Check all closed tickets for this player
-		for(var/datum/admin_help/closed_ticket in GLOB.ahelp_tickets.closed_tickets)
-			if(closed_ticket.initiator_ckey == ckey)
-				prev_tickets += closed_ticket
-		// Take the most recent entry of prev_tickets and open the panel on it
-		if(LAZYLEN(prev_tickets))
-			last_ticket = pop(prev_tickets)
+		for(var/datum/admin_help/ticket in GLOB.ahelp_tickets.resolved_tickets + GLOB.ahelp_tickets.closed_tickets)
+			if(ticket.initiator_ckey == ckey && (!last_ticket || ticket.id > last_ticket.id))
+				last_ticket = ticket
+		if(last_ticket)
 			last_ticket.player_ticket_panel()
 			return
 

@@ -3,6 +3,8 @@
 #define TESLA_TURRET_MAX_TARGETS 3
 #define TESLA_TURRET_COST_PASSIVE 25
 #define TESLA_TURRET_COST_ACTIVE 100
+///Most charge it puts back in its battery from the power grid per process
+#define TESLA_TURRET_RECHARGE 50
 
 /obj/item/tesla_turret
 	name = "tesla turret"
@@ -113,6 +115,8 @@
 
 /obj/machinery/deployable/tesla_turret/Initialize(mapload, obj/item/tesla_turret/internal_item, mob/deployer)
 	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return
 	if(internal_item)
 		max_range = internal_item.max_range
 		passive_cost = internal_item.passive_cost
@@ -120,24 +124,64 @@
 
 		battery = internal_item.battery
 		internal_item.battery = null
+	// Cables under it are drawn with a node.
+	GLOB.wire_node_generating_types[type] = TRUE
+	update_cable_icons_on_turf(get_turf(src))
+	update_appearance(UPDATE_ICON)
 
 /obj/machinery/deployable/tesla_turret/Destroy()
 	QDEL_NULL(battery)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(update_cable_icons_on_turf), get_turf(src)), 3)
 	return ..()
+
+/// The power cable under it, or null.
+/obj/machinery/deployable/tesla_turret/proc/get_wire()
+	var/turf/below = get_turf(src)
+	var/obj/structure/cable/wire = below?.get_cable_node()
+	return wire?.powernet ? wire : null
+
+/// Charge the cable under it can spare right now, in battery units.
+/obj/machinery/deployable/tesla_turret/proc/get_wire_charge()
+	var/obj/structure/cable/wire = get_wire()
+	var/datum/powernet/grid = wire?.powernet
+	return grid ? max(grid.avail - grid.load - grid.delayedload, 0) * GLOB.CELLRATE : 0
+
+/// Everything it has to run on: the grid, then the battery.
+/obj/machinery/deployable/tesla_turret/proc/get_total_charge()
+	return get_wire_charge() + (battery ? battery.charge : 0)
+
+/// Uses `amount` of charge, from the grid first. Returns FALSE, using nothing, if there isn't enough.
+/obj/machinery/deployable/tesla_turret/proc/draw_charge(amount)
+	if(get_total_charge() < amount)
+		return FALSE
+	var/from_grid = draw_from_wire(amount)
+	if(amount > from_grid)
+		battery.use(amount - from_grid)
+	return TRUE
+
+/// Takes up to `amount` of charge off the grid. Returns how much it got.
+/obj/machinery/deployable/tesla_turret/proc/draw_from_wire(amount)
+	. = min(amount, get_wire_charge())
+	if(. > 0)
+		var/obj/structure/cable/wire = get_wire()
+		wire.add_delayedload(. / GLOB.CELLRATE)
 
 /obj/machinery/deployable/tesla_turret/examine(mob/user)
 	. = ..()
 	if(!in_range(src, user))
 		return
+	if(get_wire())
+		. += span_notice("It's wired to the power grid, which [get_wire_charge() >= passive_cost ? "can run it" : "doesn't have the power to run it"].")
+	else
+		. += span_notice("It could run off the power grid, with a powered cable under it. Use a cable coil on it to lay one.")
+	if(active)
+		. += span_warning("It is currently active.")
 	if(!battery)
-		. += span_warning("It lacks a battery and will not turn on.")
+		. += span_warning("It has no battery.")
 		return
 	. += span_notice("There is \a [battery] inside. [battery.charge]/[battery.maxcharge] left.")
 	. += span_notice("Cell energy : [DisplayEnergyFrac(battery.charge * (2/GLOB.CELLRATE), battery.maxcharge * (2/GLOB.CELLRATE))]")
 	. += span_notice("<b>Right-click</b> to remove it.")
-	if(!active)
-		return
-	. += span_warning("It is currently active.")
 
 /obj/machinery/deployable/tesla_turret/get_mechanics_info()
 	. = ..()
@@ -149,9 +193,16 @@
 	. += "It passively uses <b>[passive_cost]</b> power."
 	. += "<br>"
 	. += "It will drain <b>[active_cost]</b> power per xenomorph hit."
+	. += "<br>"
+	. += "On a power cable it takes <b>[DisplayPower(passive_cost / GLOB.CELLRATE)]</b> from the grid, and <b>[DisplayPower(active_cost / GLOB.CELLRATE)]</b> per xenomorph hit, before touching its battery. It charges the battery with what's left over."
 	. += "</blockquote>"
 
 /obj/machinery/deployable/tesla_turret/attackby(obj/item/cell/inserting_item, mob/user, params)
+	if(iscablecoil(inserting_item))
+		var/obj/item/stack/cable_coil/coil = inserting_item
+		if(coil.place_turf(get_turf(src), user))
+			update_appearance(UPDATE_ICON)
+		return TRUE
 	. = ..()
 	if(!istype(inserting_item))
 		return
@@ -188,10 +239,10 @@
 	. = ..()
 	if(isdead(user))
 		return
-	if(!battery)
-		balloon_alert(user, "no battery!")
+	if(!active && !battery && !get_wire())
+		balloon_alert(user, "no battery or cable!")
 		return
-	if(!battery.use(0))
+	if(!active && get_total_charge() < passive_cost)
 		balloon_alert(user, "no power!")
 		return
 	toggle(!active)
@@ -210,27 +261,19 @@
 	update_appearance(UPDATE_OVERLAYS)
 
 /obj/machinery/deployable/tesla_turret/process()
-	if(!battery || !active || !battery.use(0))
+	if(!active || !draw_charge(passive_cost))
 		balloon_alert_to_viewers("shuts off")
 		toggle(FALSE, TRUE)
-		return
-	if(!battery.use(passive_cost))
-		balloon_alert_to_viewers("shuts off")
-		toggle(FALSE, TRUE)
-		hud_set_tesla_battery()
 		return
 	/// Needs to have enough charge to hit at least one xeno
-	var/max_zap_targets = clamp(trunc(battery.charge / active_cost), 0, TESLA_TURRET_MAX_TARGETS)
-	if(!max_zap_targets)
-		hud_set_tesla_battery()
-		return
-	var/xeno_amount = length(zap_beam(src, max_range, max_targets = max_zap_targets))
-	if(!xeno_amount)
-		hud_set_tesla_battery()
-		return
-	battery.use(active_cost * xeno_amount)
-	playsound(src, 'sound/weapons/guns/fire/tesla.ogg', 60, TRUE)
-	hud_set_tesla_battery()
+	var/max_zap_targets = clamp(trunc(get_total_charge() / active_cost), 0, TESLA_TURRET_MAX_TARGETS)
+	var/xeno_amount = max_zap_targets ? length(zap_beam(src, max_range, max_targets = max_zap_targets)) : 0
+	if(xeno_amount)
+		draw_charge(active_cost * xeno_amount)
+		playsound(src, 'sound/weapons/guns/fire/tesla.ogg', 60, TRUE)
+	if(battery && battery.charge < battery.maxcharge)
+		battery.give(draw_from_wire(min(TESLA_TURRET_RECHARGE, battery.maxcharge - battery.charge)))
+	update_appearance(UPDATE_ICON)
 
 /// I found out people have been turning it on during undeploy, grabbing some use out of it.
 /obj/machinery/deployable/tesla_turret/can_disassemble(mob/user)
@@ -264,7 +307,7 @@
 
 /obj/machinery/deployable/tesla_turret/update_icon_state()
 	. = ..()
-	icon_state = "[base_icon_state][battery ? "" : "_off"]"
+	icon_state = "[base_icon_state][(battery || get_wire()) ? "" : "_off"]"
 	hud_set_tesla_battery()
 
 /obj/machinery/deployable/tesla_turret/update_overlays()
@@ -282,3 +325,4 @@
 #undef TESLA_TURRET_MAX_RANGE
 #undef TESLA_TURRET_COST_PASSIVE
 #undef TESLA_TURRET_COST_ACTIVE
+#undef TESLA_TURRET_RECHARGE

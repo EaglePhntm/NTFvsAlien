@@ -381,10 +381,13 @@
 /datum/ammo/bullet/pistol/spfmj
 	name = "smart pistol bullet"
 	hud_state = "pistol_ap"
-	damage = 32.5
-	penetration = 5
+	damage = 30
+	penetration = 2.5
 	shrapnel_chance = 10
 	sundering = 2.5
+
+/datum/ammo/bullet/pistol/spfmj/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
+	staggerstun(target_mob, proj, stagger = 1.5 SECONDS, slowdown = 0.5)
 
 //SP-57 PISTOL
 

@@ -317,7 +317,9 @@ GLOBAL_LIST_INIT(greyscale_weapons_data, generate_greyscale_weapons_data())
 			return TRUE
 
 		if("set_name")
-			var/new_name = params["new_name"]
+			if(!istext(params["new_name"]))
+				return FALSE
+			var/new_name = clean_player_name(params["new_name"])
 			if(!new_name)
 				return FALSE
 			if(is_ic_filtered(new_name) || NON_ASCII_CHECK(new_name))

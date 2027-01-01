@@ -34,15 +34,16 @@ params
 		return
 
 	var/approval_id = num2text(UNIQUEID)
-	if(GLOB.admin_approvals.Find(approval_id))
+	if(approval_id in GLOB.admin_approvals)
 		CRASH("approval_id: [approval_id] is already in use.")
 
-	GLOB.admin_approvals[approval_id] = -1
+	var/list/pending = list("options" = options, "voters" = active_admins, "rights" = rank_required)
+	GLOB.admin_approvals[approval_id] = pending
 	for(var/client/C in active_admins)
-		var/ref = "[REF(C.holder)];[HrefToken()]"
+		var/ref = "[REF(C.holder)];admin_token=[C.holder.href_token]"
 		var/admin_specific_options = ""
 		for(var/opt in options)
-			admin_specific_options += " <a href='byond://?src=[ref];adminapproval=[approval_id];option=[opt]'>\[[uppertext(opt)]\]</a>"
+			admin_specific_options += " <a href='byond://?src=[ref];adminapproval=[approval_id];option=[url_encode(opt)]'>\[[html_encode(uppertext(opt))]\]</a>"
 		admin_specific_options += " Default: [uppertext(default_option)] (after [delay / 10] seconds)"
 		to_chat(C, span_admin("[span_prefix("APPROVAL REQUEST:")] <span class='message linkify'>[admin_message] | [admin_specific_options]</span>"))
 		window_flash(C)
@@ -54,6 +55,7 @@ params
 	while (world.time < endtime)
 		stoplag(1)
 
-		if(GLOB.admin_approvals[approval_id] != -1)
-			. = options[GLOB.admin_approvals[approval_id]]
+		if(pending["answer"])
+			. = options[pending["answer"]]
 			break
+	GLOB.admin_approvals -= approval_id

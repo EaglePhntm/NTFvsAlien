@@ -216,7 +216,13 @@
 
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_load_deleted(datum/source)
 	SIGNAL_HANDLER
+	var/obj/broken = source
+	var/force = last_tension
+	var/turf/where = get_turf(source)
 	release(silent = TRUE)
+	// Pulled apart on a taut line, what's left of it comes along.
+	if(istype(broken) && broken.obj_integrity <= 0 && force > 0 && where)
+		addtimer(CALLBACK(src, PROC_REF(fling_debris), where, force), 1)
 
 /// Finishes hauling or dragging after a move, and releases the hook if the ends ended up too far apart.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_end_moved(atom/movable/mover, atom/old_loc, movement_dir, forced)
@@ -353,7 +359,8 @@
 /obj/effect/ebeam/towline/take_damage(damage_amount, damage_type = BRUTE, armor_type = null, effects = TRUE, attack_dir, armour_penetration = 0, mob/living/blame_mob)
 	if(effects)
 		play_attack_sound(damage_amount, damage_type, armor_type)
-	get_winch()?.damage_line(damage_amount, blame_mob)
+	var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch = get_winch()
+	winch?.damage_line(damage_amount, blame_mob)
 	return damage_amount
 
 /obj/effect/ebeam/towline/attackby(obj/item/attacking_item, mob/user, params)
@@ -401,6 +408,8 @@
 	if(isitem(thing))
 		var/obj/item/item = thing
 		return thing.get_move_resist() * item.w_class / WEIGHT_CLASS_NORMAL
+	if(istype(thing, /obj/structure/crate_rack)) // On castors.
+		return thing.get_physical_weight() * TRAILER_ROLLING_DRAG
 	if(isobj(thing) && thing.density)
 		// Crates, lockers and machines.
 		return thing.get_move_resist() * 2
@@ -658,7 +667,11 @@
 	if(min(load, pull) > MECH_TOW_LINE_STRENGTH && prob(MECH_TOW_GIVE_CHANCE))
 		INVOKE_ASYNC(src, PROC_REF(snap))
 		return TRUE
-	if(!is_tow_anchor(hooked))
+	if(is_tow_anchor(hooked))
+		// Once it's loose the exosuit walks on: the line has gone slack or is light enough to pull.
+		if(wrench_anchor(min(pull, MECH_TOW_LINE_STRENGTH)))
+			return TRUE
+	else
 		mech.try_topple(MECH_TOW_HEAVE_TOPPLE_CHANCE, "loses its footing hauling on its towline", MECH_FLIP_FRONT)
 	return FALSE
 
@@ -770,6 +783,14 @@
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/winch_pull()
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(is_tow_anchor(hooked))
+		// Whichever holds on worse gives. Something sound pulls the exosuit along; a damaged wall, or one
+		// holding too heavy an exosuit, may come apart instead.
+		if(!mech.legs_locked && get_tow_hold(hooked) > last_tension && self_winch())
+			return TRUE
+		if(wrench_anchor(last_tension))
+			return FALSE
+		if(!hooked)
+			return FALSE
 		if(mech.legs_locked)
 			strain_message("[mech]'s winch stalls. Its legs are locked and [hooked] won't budge.")
 			return FALSE
@@ -810,8 +831,8 @@
 		return TRUE
 	return FALSE
 
-/// Damages the load and the hook while the load is stuck on something.
-/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/strain_attachment(atom/movable/load)
+/// Damages the load and the hook while the load is stuck on something, and anyone it's crushing.
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/strain_attachment(atom/movable/load, pull_dir)
 	if(load != hooked || !COOLDOWN_FINISHED(src, jam_cooldown))
 		return
 	COOLDOWN_START(src, jam_cooldown, 1 SECONDS)
@@ -821,6 +842,11 @@
 		wrench_mob(load, MECH_TOW_JAM_DAMAGE, TRUE)
 		return
 	if(isobj(load))
+		var/atom/obstacle = get_ram_obstacle(load, pull_dir)
+		if(obstacle)
+			hit_obstacle(load, obstacle, pull_dir)
+		if(QDELETED(src) || QDELETED(load))
+			return
 		var/obj/thing = load
 		thing.take_damage(MECH_TOW_JAM_DAMAGE, BRUTE)
 	attachment_health -= MECH_TOW_JAM_DAMAGE
@@ -960,6 +986,11 @@
 		return FALSE
 	var/pull_dir = get_dir(end, destination)
 	hauling = TRUE
+	if(end == hooked)
+		clear_the_way(end, pull_dir)
+	if(QDELETED(end))
+		hauling = FALSE
+		return FALSE
 	var/moved
 	if(isarmoredvehicle(end))
 		var/obj/vehicle/sealed/armored/vehicle = end
@@ -972,7 +1003,7 @@
 		moved = end.loc != start
 	hauling = FALSE
 	if(!moved)
-		strain_attachment(end)
+		strain_attachment(end, pull_dir)
 	if(moved && istype(end, /obj/vehicle/sealed/mecha/modular))
 		var/obj/vehicle/sealed/mecha/modular/towed = end
 		towed.walk_on_towline()

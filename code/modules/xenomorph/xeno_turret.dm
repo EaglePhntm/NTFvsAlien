@@ -206,6 +206,8 @@
 		if((vehicle.z in connected_levels) && get_dist(vehicle, src) <= TURRET_SCAN_RANGE)
 			potential_hostiles += vehicle
 	for(var/obj/vehicle/sealed/mecha/mech AS in GLOB.mechas_list)
+		if(mech.faction == hive?.faction) // Last driven by one of our own. Exact match only: allies' mechs are still shot at
+			continue
 		if((mech.z in connected_levels) && get_dist(mech, src) <= TURRET_SCAN_RANGE)
 			potential_hostiles += mech
 	for(var/obj/vehicle/ridden/ridden AS in GLOB.ridden_vehicles_list)
