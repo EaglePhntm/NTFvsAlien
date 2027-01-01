@@ -48,7 +48,7 @@ EXPLOSIVES
 
 /datum/supply_packs/explosives/explosives_antigas
 	name = "M40-AG Anti-Gas grenade box"
-	notes = "Cotains 25 grenades"
+	notes = "Contains 25 grenades"
 	contains = list(/obj/item/storage/box/visual/grenade/antigas)
 	cost = 600
 

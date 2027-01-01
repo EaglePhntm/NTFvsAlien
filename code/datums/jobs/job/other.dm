@@ -155,7 +155,7 @@
 	paygrade = "Psnr"
 	comm_title = "Psnr"
 	outfit = /datum/outfit/job/prisonercult
-	supervisors = "The Cult"
+	supervisors = "The Cult of Evolution"
 	skills_type = /datum/skills/civilian
 	total_positions = -1
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_ADDTOMANIFEST

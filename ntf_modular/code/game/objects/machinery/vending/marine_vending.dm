@@ -2572,7 +2572,7 @@
 	req_one_access = null
 
 /obj/machinery/vending/weapon/cult
-	name = "Cult weapon stash"
+	name = "church weapon stash"
 	desc = "Blades and quiet guns, laid out like offerings and slick with something that isn't oil. Everything the faithful need to bring the hive its hosts."
 	icon_state = "marinearmory"
 	icon_vend = "marinearmory-vend"

@@ -30,7 +30,7 @@
 	build_path = /obj/machinery/telecomms/relay/preset/tower/faction/som
 
 /obj/item/circuitboard/machine/telecomms/relay/tower/faction/cult
-	name = "\improper TC-4T Telecommunications Cult Circuit Board"
+	name = "\improper TC-4T Telecommunications Cult of Evolution Circuit Board"
 	build_path = /obj/machinery/telecomms/relay/preset/tower/faction/cult
 
 /obj/item/circuitboard/machine/telecomms/relay/tower/faction/icc
@@ -302,7 +302,7 @@
 
 /obj/machinery/telecomms/relay/preset/tower/faction/cult
 	freq_listening = CULT_FREQS
-	faction_shorthand = "Cult"
+	faction_shorthand = "Cult of Evolution"
 
 /obj/machinery/telecomms/relay/preset/tower/faction/Initialize(mapload, ...)
 	if(faction_shorthand)

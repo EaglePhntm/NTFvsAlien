@@ -2,7 +2,7 @@
 #define PHONE_SOM "SOM"
 #define PHONE_KZ "KN"
 #define PHONE_CLF "CLF"
-#define PHONE_CULT "Cult"
+#define PHONE_CULT "Cult of Evolution"
 #define PHONE_CM "CM"
 
 #define PHONE_DND_FORCED 2

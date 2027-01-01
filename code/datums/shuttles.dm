@@ -196,7 +196,7 @@
 
 /datum/map_template/shuttle/minidropship/cult
 	suffix = "_coe"
-	display_name = "Cult Technical"
+	display_name = "Cult of Evolution Technical"
 	pickable = FALSE
 
 /datum/map_template/shuttle/minidropship/colmil
@@ -242,7 +242,7 @@
 
 /datum/map_template/shuttle/supplycult
 	shuttle_id = "supplycult"
-	name = "Cult Supply Shuttle"
+	name = "Cult of Evolution Supply Shuttle"
 
 /datum/map_template/shuttle/supplysom
 	shuttle_id = "supplysom"

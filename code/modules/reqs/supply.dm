@@ -756,7 +756,7 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	height = 1
 	home_id = "supply_cult"
 	id = "supplycult"
-	name = "cult supply shuttle"
+	name = "Cult of Evolution supply shuttle"
 	dheight = 0
 	dwidth = 0
 	width = 3

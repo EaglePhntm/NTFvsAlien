@@ -181,7 +181,7 @@
 		new /obj/item/clothing/mask/rebreather(src)
 
 /obj/structure/closet/secure_closet/engineering_personal/cult
-	name = "Cult engineer's locker"
+	name = "Cult of Evolution engineer's locker"
 	req_access = list(ACCESS_CULT_ENGINEERING)
 
 /obj/structure/closet/secure_closet/engineering_personal/cult/PopulateContents()

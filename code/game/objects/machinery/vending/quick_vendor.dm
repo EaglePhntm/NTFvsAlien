@@ -380,7 +380,7 @@ GLOBAL_LIST_INIT(quick_loadouts, init_quick_loadouts())
 
 
 /obj/machinery/quick_vendor/cult
-	desc = "An advanced vendor used by the Cult to rapidly equip their devotees"
+	desc = "An advanced vendor used by the Church of Evolution to rapidly equip their devotees"
 	faction = VENDOR_FACTION_CULT
 	categories = list(
 		"Cultist",
