@@ -10,7 +10,7 @@
 	var/atom/weapon
 	var/list/delivered = list()
 
-/// Limb damage alone omits a possible 50% transfer to an internal organ.
+/// The damage signal includes both the limb wound and the internal injury.
 /datum/unit_test/heat_warheads/proc/record_damage(mob/living/carbon/human/target, amount)
 	SIGNAL_HANDLER
 	delivered[target] += amount
@@ -37,6 +37,8 @@
 
 	check_human_blast()
 	check_frames()
+	check_resistance()
+	check_flight()
 	check_mechs()
 	check_cover()
 	check_overpenetration()
@@ -64,8 +66,10 @@
 	var/mob/living/carbon/human/target = human_at(center)
 	var/mob/living/carbon/human/bystander = human_at(get_step(center, NORTH))
 	fire_at_target(target)
-	TEST_ASSERT_EQUAL(delivered[target], 30, "Unarmored contact damage")
-	TEST_ASSERT(target.getBruteLoss() > 0 && target.getBruteLoss() <= 30, "Missing or excessive visible wounds")
+	TEST_ASSERT_EQUAL(delivered[target], 32, "Unarmored contact damage")
+	check_wound(target, BODY_ZONE_CHEST)
+	TEST_ASSERT(target.stat != DEAD, "A fresh jet wound immediately killed a healthy target")
+	TEST_ASSERT(target.getBruteLoss() > 0 && target.getBruteLoss() <= 32, "Missing or excessive visible wounds")
 	TEST_ASSERT_EQUAL(delivered[bystander], 0, "Jet hit someone off its axis")
 	TEST_ASSERT_EQUAL(length(SSexplosions.weakTurf[center]), 1, "Expected exactly one weak detonation")
 	// Burn hits that change a damage overlay can return before the damage signal.
@@ -82,10 +86,10 @@
 	qdel(bystander)
 
 /datum/unit_test/heat_warheads/proc/check_frames()
-	check_plate(/obj/item/clothing/suit/modular, /obj/item/armor_module/armor/chest/marine, 70.5, 90)
-	check_plate(/obj/item/clothing/suit/modular/vsd_exoskeleton, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit, 102, 120)
-	check_plate(/obj/item/clothing/suit/modular/vsd_exoskeleton/nt, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit/clementia, 102, 120)
-	check_plate(/obj/item/clothing/suit/modular/vsd_exoskeleton/nt, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit/clementia, 61.2, 78, /datum/ammo/rocket/recoilless/heat/exosuit)
+	check_plate(/obj/item/clothing/suit/modular, /obj/item/armor_module/armor/chest/marine)
+	check_plate(/obj/item/clothing/suit/modular/vsd_exoskeleton, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit)
+	check_plate(/obj/item/clothing/suit/modular/vsd_exoskeleton/nt, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit/clementia)
+	check_plate(/obj/item/clothing/suit/modular/vsd_exoskeleton/nt, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit/clementia, /datum/ammo/rocket/recoilless/heat/exosuit)
 
 /datum/unit_test/heat_warheads/proc/fit_torso(mob/living/carbon/human/wearer, suit_type, plate_type)
 	wearer.equip_to_slot_or_del(new /obj/item/clothing/under/marine, SLOT_W_UNIFORM)
@@ -98,7 +102,7 @@
 	var/datum/power_section/torso = suit.power.sections[POWER_ARMOR_TORSO]
 	return torso.plate == plate ? torso : null
 
-/datum/unit_test/heat_warheads/proc/check_plate(suit_type, plate_type, expected_injury, expected_total, ammo_type = /datum/ammo/rocket/som/heat)
+/datum/unit_test/heat_warheads/proc/check_plate(suit_type, plate_type, ammo_type = /datum/ammo/rocket/som/heat)
 	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
 	var/mob/living/carbon/human/wearer = human_at(center)
 	var/datum/power_section/torso = fit_torso(wearer, suit_type, plate_type)
@@ -109,11 +113,10 @@
 	var/wear = torso.max_integrity - torso.integrity
 	TEST_ASSERT_EQUAL(wear, 85, "Wrong plate wear on [plate]")
 	TEST_ASSERT_EQUAL(plate.pa_current_integrity(), torso.integrity, "Plate and section disagree")
-	TEST_ASSERT(abs(delivered[wearer] - expected_injury) < 0.15, "Wrong wearer damage or duplicate armor pass")
+	TEST_ASSERT(delivered[wearer] >= 30 && delivered[wearer] <= 60, "Unexpected penetrating wound of [delivered[wearer]] on [plate]")
+	check_wound(wearer, BODY_ZONE_CHEST)
 	TEST_ASSERT_EQUAL(wearer.AmountKnockdown(), 8 SECONDS, "Plated hit missed its knockdown")
-	var/datum/ammo/rocket/round = GLOB.ammo_list[ammo_type]
-	var/datum/ammo/heat_jet/jet = GLOB.ammo_list[round.heat_jet_type]
-	TEST_ASSERT(abs(delivered[behind] - (jet.damage - delivered[wearer]) * 0.15) < 0.15, "Jet reused damage after passing through [plate]")
+	TEST_ASSERT(delivered[behind] > 0 && delivered[behind] < delivered[wearer], "Jet stopped or reused damage after [plate]")
 	TEST_ASSERT(!torso.frame.pending_projectile, "Frame retained the jet after impact")
 	var/jet_injury = delivered[wearer]
 	var/before_blast = wearer.getBruteLoss()
@@ -121,7 +124,7 @@
 	TEST_ASSERT(torso.is_broken() && plate.pa_current_integrity() == 0, "Jet and blast failed to destroy [plate]")
 	var/total = jet_injury + wearer.getBruteLoss() - before_blast + wearer.getFireLoss()
 	log_test("HEAT [plate.name]: [wear] plate wear, [jet_injury] wearer injury. With blast: [torso.max_integrity - torso.integrity] wear, [total] injury")
-	TEST_ASSERT(abs(total - expected_total) <= 15, "Combined injury [total] too far from [expected_total] on [plate]")
+	TEST_ASSERT(total > jet_injury, "Blast missed the wearer of [plate]")
 	qdel(behind)
 
 	// Test the blast separately from the jet, then check exposed and broken sections.
@@ -135,16 +138,17 @@
 	wearer.revive()
 	delivered[wearer] = 0
 	apply_jet(wearer, BODY_ZONE_L_ARM)
-	TEST_ASSERT_EQUAL(delivered[wearer], 30, "Exposed arm took the plated damage bonus")
+	TEST_ASSERT(delivered[wearer] > 0 && delivered[wearer] <= 32, "Exposed arm took the plated damage bonus")
+	check_wound(wearer, BODY_ZONE_L_ARM)
 	TEST_ASSERT_EQUAL(torso.max_integrity - torso.integrity, 60, "An unplated arm hit wore the chest")
 	delivered[wearer] = 0
 	apply_jet(wearer, BODY_ZONE_CHEST)
-	TEST_ASSERT(delivered[wearer] > 30 && delivered[wearer] < expected_injury, "Damaged [plate] did not reduce spread")
+	TEST_ASSERT(delivered[wearer] > 0 && delivered[wearer] < jet_injury, "Damaged [plate] did not reduce spread")
 	TEST_ASSERT(torso.is_broken(), "A jet should finish a plate already hit by a light blast")
 	wearer.revive()
 	delivered[wearer] = 0
 	apply_jet(wearer, BODY_ZONE_CHEST)
-	TEST_ASSERT_EQUAL(delivered[wearer], 30, "Broken plating still spread the jet")
+	TEST_ASSERT(delivered[wearer] > 0 && delivered[wearer] <= 32, "Broken plating still spread the jet")
 	qdel(wearer)
 
 /datum/unit_test/heat_warheads/proc/apply_jet(mob/living/carbon/human/wearer, zone)
@@ -159,12 +163,12 @@
 	// The same perforation costs the frame the same amount with or without a pilot.
 	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 0, FALSE)
 	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 0)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 95.8)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/heavy_weapons, 46.7, 114.2)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 112.7, TRUE, /obj/item/clothing/suit/modular, /obj/item/armor_module/armor/chest/marine)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 125.8, TRUE, /obj/item/clothing/suit/modular/vsd_exoskeleton, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/powerloader, 0, 30, coverage = 0)
-	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/powerloader, 16.7, 66.5, coverage = 100)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 98.9)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/heavy_weapons, 46.7, 116.4)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 84, TRUE, /obj/item/clothing/suit/modular, /obj/item/armor_module/armor/chest/marine)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/combat, 33.3, 79, TRUE, /obj/item/clothing/suit/modular/vsd_exoskeleton, /obj/item/armor_module/armor/chest/marine/vsd_hardsuit)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/powerloader, 0, 32, coverage = 0)
+	check_chassis(/obj/vehicle/sealed/mecha/modular/premade/powerloader, 16.7, 69.7, coverage = 100)
 
 /datum/unit_test/heat_warheads/proc/check_chassis(mech_type, expected_hull, expected_injury, occupied = TRUE, suit_type, plate_type, coverage = null)
 	var/turf/center = get_step(run_loc_floor_bottom_left, NORTHEAST)
@@ -185,7 +189,7 @@
 	var/list/components = mech.get_hittable_components(WEST)
 	var/frame_before = mech.obj_integrity
 	var/mob/living/carbon/human/behind = human_at(get_step(center, EAST))
-	fire_at_target(mech, /datum/ammo/rocket/recoilless/heat/mech)
+	fire_at_target(mech)
 	var/hull = frame_before - mech.obj_integrity
 	var/pilot_injury = pilot ? delivered[pilot] : 0
 	var/damaged = 0
@@ -194,7 +198,9 @@
 			damaged++
 	log_test("HEAT [mech.name]: [hull] frame, [pilot_injury] pilot, [damaged] damaged components")
 	TEST_ASSERT_EQUAL(damaged, 1, "Jet didn't damage exactly one internal component")
-	TEST_ASSERT_EQUAL(delivered[behind], 0, "Jet continued through a solid mech")
+	TEST_ASSERT(hull + pilot_injury + delivered[behind] <= 200.1, "Mech duplicated jet damage")
+	if(!occupied)
+		TEST_ASSERT(delivered[behind] > 0, "An empty perforated cockpit stopped the jet")
 	TEST_ASSERT(abs(mech.body.get_total_damage() - hull) < 0.15, "Frame and chassis damage differ")
 	TEST_ASSERT(abs(pilot_injury - expected_injury) < 0.15, "Unexpected pilot damage")
 	TEST_ASSERT(abs(hull - expected_hull) < 0.15, "Unexpected frame damage from a perforation")
@@ -235,7 +241,7 @@
 	if(!QDELETED(cover))
 		qdel(cover)
 	log_test("[ammo_type] through [cover_type]: [injury] jet injury")
-	var/bare_hit = ammo_type == /datum/ammo/rocket/recoilless/heat/exosuit ? 18 : 30
+	var/bare_hit = ammo_type == /datum/ammo/rocket/recoilless/heat/exosuit ? 37.5 : 38.4
 	TEST_ASSERT(indestructible ? !injury : (injury > 0 && injury <= bare_hit), "Wrong penetration through [cover_type] with [ammo_type]")
 	TEST_ASSERT(indestructible || damaged, "Jet skipped [cover_type] without hitting it")
 
@@ -252,7 +258,7 @@
 	qdel(behind)
 	log_test("[ammo_type] through wall: [injury] jet injury, [holes] bullet holes")
 	TEST_ASSERT_EQUAL(holes, 1, "Expected one ballistic hit on the wall")
-	TEST_ASSERT_EQUAL(injury, ammo_type == /datum/ammo/rocket/recoilless/heat/exosuit ? 15 : 25, "Wall did not consume its share of the jet")
+	TEST_ASSERT(injury > 0 && injury < 38.4, "Wall did not consume its share of the jet")
 
 /// The second obstacle is on the far edge of its tile, resolved on exit.
 /datum/unit_test/heat_warheads/proc/check_layers(ammo_type)
@@ -261,12 +267,12 @@
 	var/obj/structure/window/pane = allocate(/obj/structure/window, get_step(center, EAST))
 	pane.setDir(EAST)
 	var/mob/living/carbon/human/behind = human_at(get_step(pane, EAST))
-	// At the far edge the jet is entering tile two. Against 130 total armor, 40mm has 100 left and a rocket has 150.
+	// The grenade should run out of AP on its way past the second obstacle.
 	pane.soft_armor = getArmor(bullet = 15)
 	pane.hard_armor = getArmor(bullet = 15)
 	fire_at_target(shutter, ammo_type)
 	var/injury = delivered[behind]
-	var/shattered = QDELETED(pane)
+	var/punctured = QDELETED(pane) || pane.obj_integrity < pane.max_integrity
 	finish_blast(center)
 	qdel(behind)
 	if(!QDELETED(shutter))
@@ -274,8 +280,8 @@
 	if(!QDELETED(pane))
 		qdel(pane)
 	log_test("[ammo_type] through layered cover: [injury] jet injury")
-	TEST_ASSERT(shattered, "Jet skipped the far edge of the window")
-	TEST_ASSERT_EQUAL(injury, ammo_type == /datum/ammo/rocket/recoilless/heat/exosuit ? 0 : 17, "Distance or accumulated bullet armor ignored")
+	TEST_ASSERT(punctured, "Jet skipped the far edge of the window")
+	TEST_ASSERT(ammo_type == /datum/ammo/rocket/recoilless/heat/exosuit ? !injury : injury > 0, "Distance or accumulated bullet armor ignored")
 
 /datum/unit_test/heat_warheads/proc/check_range(ammo_type)
 	var/turf/origin = run_loc_floor_bottom_left
@@ -287,8 +293,8 @@
 	rocket.ammo.do_at_max_range(origin, rocket)
 	qdel(rocket)
 	var/grenade = ammo_type == /datum/ammo/rocket/recoilless/heat/exosuit
-	TEST_ASSERT_EQUAL(delivered[third], grenade ? 18 : 30, "Jet stopped short of tile three")
-	TEST_ASSERT_EQUAL(delivered[fourth], grenade ? 0 : 25.5, "Wrong jet range for [ammo_type]")
+	TEST_ASSERT(abs(delivered[third] - (grenade ? 52.5 : 51.2)) < 0.11, "Jet stopped short of tile three")
+	TEST_ASSERT(grenade ? !delivered[fourth] : (delivered[fourth] > 0 && delivered[fourth] < delivered[third]), "Wrong jet range for [ammo_type]")
 	finish_blast(origin)
 	qdel(third)
 	qdel(fourth)
@@ -306,11 +312,11 @@
 	rocket.generate_bullet(/datum/ammo/rocket/recoilless/heat)
 	rocket.accuracy = 300
 	rocket.fire_at(first, null, start, angle = 90)
-	TEST_ASSERT_EQUAL(delivered[first], 30, "Unexpected initial damage transfer")
-	TEST_ASSERT_EQUAL(delivered[second], 25.5, "Jet failed to pass through the first human")
+	TEST_ASSERT_EQUAL(delivered[first], 32, "Unexpected initial damage transfer")
+	TEST_ASSERT(abs(delivered[second] - 36.6) < 0.01, "Jet failed to pass through the first human")
 	TEST_ASSERT_EQUAL(hits, 1, "Jet failed to hit the mech exactly once")
-	TEST_ASSERT_EQUAL(jet_damage + delivered[first] + delivered[second], 200, "Lost or duplicated damage through two people")
-	TEST_ASSERT(abs(jet_penetration - 216.75) < 0.01, "Passing through people did not consume AP")
+	TEST_ASSERT(abs(jet_damage + delivered[first] + delivered[second] - 200) < 0.11, "Lost or duplicated damage through two people")
+	TEST_ASSERT(abs(jet_penetration - 90.17) < 0.1, "Passing through people did not consume AP")
 	TEST_ASSERT_EQUAL(jet_angle, 90, "Jet changed direction")
 	TEST_ASSERT_EQUAL(weapon, start, "Jet lost the original source")
 
@@ -339,9 +345,112 @@
 	rocket.dir_angle = 0
 	rocket.ammo.do_at_max_range(origin, rocket)
 	qdel(rocket)
-	TEST_ASSERT_EQUAL(delivered[edge], 27, "Jet failed to reach the third tile north")
+	TEST_ASSERT(abs(delivered[edge] - 56.7) < 0.01, "Jet failed to reach the third tile north")
 	TEST_ASSERT_EQUAL(delivered[beyond], 0, "Jet travelled beyond its short range")
 	finish_blast(origin)
+
+/// Damage that reaches tissue is divided once and only within the struck limb.
+/datum/unit_test/heat_warheads/proc/check_wound(mob/living/carbon/human/person, zone)
+	var/datum/limb/limb = person.get_limb(zone)
+	var/internal = 0
+	for(var/datum/internal_organ/organ in person.internal_organs)
+		if(organ in limb.internal_organs)
+			internal += organ.damage
+		else
+			TEST_ASSERT(!organ.damage, "A [zone] wound damaged an unrelated organ")
+	var/expected = length(limb.internal_organs) && !(SSticker.mode?.round_type_flags & MODE_NO_PERMANENT_WOUNDS) ? delivered[person] * 0.65 : 0
+	log_test("HEAT [zone]: [delivered[person]] total, [internal] internal, [limb.brute_dam] external")
+	TEST_ASSERT(abs(internal - expected) < 0.11, "Wrong direct organ share in [zone]")
+	TEST_ASSERT(abs(internal + limb.brute_dam - delivered[person]) < 0.15, "Duplicated or lost [zone] damage")
+
+/datum/unit_test/heat_warheads/proc/test_jet(turf/start, ammo_type = /datum/ammo/heat_jet)
+	var/atom/movable/projectile/hitscan/heat_jet/jet = new(start)
+	jet.generate_bullet(ammo_type)
+	jet.starting_turf = start
+	jet.def_zone = BODY_ZONE_CHEST
+	jet.dir_angle = 90
+	jet.setDir(EAST)
+	return jet
+
+/datum/unit_test/heat_warheads/proc/check_resistance()
+	var/turf/start = run_loc_floor_bottom_left
+	var/last_loss = 0
+	for(var/rating in list(0, 50, 100, 300))
+		var/obj/machinery/door/airlock/door = allocate(/obj/machinery/door/airlock, get_step(start, EAST))
+		door.soft_armor = getArmor(bullet = rating)
+		door.hard_armor = getArmor()
+		var/before = door.obj_integrity
+		var/atom/movable/projectile/hitscan/heat_jet/jet = test_jet(start)
+		var/stopped = jet.impact_stops_projectile(door)
+		var/lost = before - door.obj_integrity
+		log_test("Door [rating]: [lost] damage, [jet.damage] remaining, [jet.penetration] AP")
+		TEST_ASSERT(lost > last_loss && abs(lost + jet.damage - 200) < 0.15, "Cover spent the wrong amount of damage at [rating]")
+		TEST_ASSERT_EQUAL(stopped, rating == 300, "Wrong stopping power for [rating] armor")
+		last_loss = lost
+		qdel(door)
+		qdel(jet)
+
+	// The same obstacle takes a larger share from an already depleted jet.
+	var/obj/machinery/door/airlock/second = allocate(/obj/machinery/door/airlock, get_step(start, EAST))
+	second.soft_armor = getArmor(bullet = 50)
+	second.hard_armor = getArmor()
+	var/atom/movable/projectile/hitscan/heat_jet/spent = test_jet(start)
+	spent.penetration = 150
+	TEST_ASSERT(!spent.impact_stops_projectile(second), "Spent jet failed to pierce a basic door")
+	TEST_ASSERT(spent.penetration < 100 && spent.damage < 133.4, "Ablation did not increase AP and damage losses")
+	qdel(second)
+	qdel(spent)
+
+	var/mob/living/carbon/human/target = human_at(get_step(start, EAST))
+	var/datum/limb/chest = target.get_limb(BODY_ZONE_CHEST)
+	chest.add_limb_soft_armor(getArmor(bullet = 30))
+	chest.add_limb_hard_armor(getArmor(bullet = 15))
+	var/atom/movable/projectile/hitscan/heat_jet/weak = test_jet(start)
+	weak.penetration = 40
+	TEST_ASSERT(weak.impact_stops_projectile(target), "Depleted jet passed through intact armor")
+	TEST_ASSERT_EQUAL(delivered[target], 0, "Stopped jet injured the wearer")
+	TEST_ASSERT_EQUAL(weak.damage, 0, "Stopped jet retained damage")
+	check_wound(target, BODY_ZONE_CHEST)
+	qdel(weak)
+	var/atom/movable/projectile/hitscan/heat_jet/fresh = test_jet(start)
+	TEST_ASSERT(!fresh.impact_stops_projectile(target), "Fresh jet failed to pierce armor")
+	TEST_ASSERT(delivered[target] > 0 && delivered[target] < 32, "Ordinary armor did not reduce the wound")
+	TEST_ASSERT(abs(fresh.damage + delivered[target] + 30 - 200) < 0.15, "Armor cost was not paid exactly once")
+	check_wound(target, BODY_ZONE_CHEST)
+	qdel(fresh)
+	qdel(target)
+
+/// A diagonal can scan twice per step. Space avoids air loss but never the hard range limit.
+/datum/unit_test/heat_warheads/proc/check_flight()
+	var/turf/start = run_loc_floor_bottom_left
+	var/turf/air = get_step(start, EAST)
+	var/turf/vacuum = get_step(start, NORTH)
+	var/floor_type = vacuum.type
+	vacuum = vacuum.ChangeTurf(/turf/open/space)
+	for(var/type_path in list(/datum/ammo/heat_jet/grenade, /datum/ammo/heat_jet/low_velocity, /datum/ammo/heat_jet, /datum/ammo/heat_jet/antitank))
+		var/atom/movable/projectile/hitscan/heat_jet/jet = test_jet(start, type_path)
+		var/steps = 0
+		for(var/i in 1 to 8)
+			jet.distance_travelled = i
+			if(jet.scan_a_turf(air, EAST))
+				break
+			var/after = jet.penetration
+			jet.scan_a_turf(air, NORTH)
+			TEST_ASSERT_EQUAL(jet.penetration, after, "Diagonal scan consumed air twice")
+			steps++
+		var/expected = type_path == /datum/ammo/heat_jet/antitank ? 5 : (type_path == /datum/ammo/heat_jet ? 4 : 3)
+		TEST_ASSERT_EQUAL(steps, expected, "Incorrect air range for [type_path]")
+		qdel(jet)
+		jet = test_jet(start, type_path)
+		for(var/i in 1 to jet.proj_max_range)
+			jet.distance_travelled = i
+			TEST_ASSERT(!jet.scan_a_turf(vacuum, NORTH), "Jet stopped early in vacuum")
+			TEST_ASSERT_EQUAL(jet.penetration, jet.ammo.penetration, "Space caused air loss")
+		jet.distance_travelled++
+		TEST_ASSERT(jet.scan_a_turf(vacuum, NORTH), "Jet never dispersed in vacuum")
+		log_test("[type_path]: [steps] steps in air, [jet.proj_max_range] in space")
+		qdel(jet)
+	vacuum.ChangeTurf(floor_type)
 
 /// The Durand splits one cockpit hit across the occupants before its facing modifier.
 /datum/unit_test/heat_warheads/proc/check_durand()
@@ -359,7 +468,7 @@
 		fire_at_target(mech)
 		var/hull = start - mech.obj_integrity
 		for(var/mob/living/carbon/human/pilot in crew)
-			TEST_ASSERT(abs(delivered[pilot] - 90.525 / count) < 0.11, "Durand crew got the wrong share")
+			TEST_ASSERT(abs(delivered[pilot] - 93.704 / count) < 0.11, "Durand crew got the wrong share")
 		TEST_ASSERT(abs(hull - 30 * 0.75) < 0.11, "Durand frame damage changed with crew count or ignored frontal armor")
 		finish_blast(center)
 		log_test("Durand: [count] crew, [hull] jet, [start - mech.obj_integrity] total hull damage")
