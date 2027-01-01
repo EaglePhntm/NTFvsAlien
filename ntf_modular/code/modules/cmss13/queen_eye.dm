@@ -116,13 +116,6 @@
 		/datum/action/ability/xeno_action/queen_order,
 	)
 
-/// The caste is shared by every mode and may have been filled before this one was picked
-/datum/game_mode/infestation/nuclear_war/pre_setup()
-	for(var/upgrade in GLOB.xeno_caste_datums[/datum/xeno_caste/queen])
-		var/datum/xeno_caste/caste = GLOB.xeno_caste_datums[/datum/xeno_caste/queen][upgrade]
-		caste?.actions -= list(/datum/action/ability/xeno_action/queen_eye, /datum/action/ability/xeno_action/queen_order)
-	return ..()
-
 /datum/action/ability/xeno_action/queen_eye
 	name = "Queen's Eye"
 	action_icon = 'ntf_modular/icons/cmss13/queen_eye.dmi'

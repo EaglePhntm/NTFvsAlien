@@ -98,15 +98,6 @@
 		/datum/action/ability/xeno_action/place_stew_pod,
 	)
 
-/// The castes are shared by every mode and may have been filled before this one was picked
-/datum/game_mode/infestation/nuclear_war/pre_setup()
-	GLOB.strain_list[/datum/xeno_caste/carrier] -= /datum/xeno_caste/carrier/eggsac
-	for(var/caste_type in list(/datum/xeno_caste/carrier, /datum/xeno_caste/carrier/eggsac))
-		for(var/upgrade in GLOB.xeno_caste_datums[caste_type])
-			var/datum/xeno_caste/caste = GLOB.xeno_caste_datums[caste_type][upgrade]
-			caste?.actions -= /datum/action/ability/activable/xeno/use_egg
-	return ..()
-
 // ***************************************
 // *********** Generate eggs
 // ***************************************

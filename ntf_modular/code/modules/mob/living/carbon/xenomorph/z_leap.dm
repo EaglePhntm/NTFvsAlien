@@ -59,7 +59,8 @@
 
 /// Where we would land, or null. Tells us why not.
 /datum/action/ability/xeno_action/z_leap/proc/find_landing()
-	var/turf/above = GET_TURF_ABOVE(get_turf(owner))
+	var/turf/here = get_turf(owner)
+	var/turf/above = GET_TURF_ABOVE(here)
 	if(!above)
 		owner.balloon_alert(owner, "nothing above")
 		return null
@@ -100,14 +101,14 @@
 // *********** Climbing
 // ***************************************
 /mob/living/carbon/xenomorph/UnarmedAttack(atom/A, has_proximity, modifiers)
-	if(a_intent == INTENT_GRAB && isclosedturf(A) && GET_TURF_ABOVE(get_turf(src)) && can_climb_walls())
+	var/turf/here = get_turf(src)
+	if(a_intent == INTENT_GRAB && isclosedturf(A) && GET_TURF_ABOVE(here) && can_climb_walls())
 		climb_wall(A)
 		return
 	return ..()
 
-/// Castes that can leap up have no need to climb
 /mob/living/carbon/xenomorph/proc/can_climb_walls()
-	if(actions_by_path[/datum/action/ability/xeno_action/z_leap] || isclosedturf(loc) || lying_angle || handcuffed)
+	if(isclosedturf(loc) || lying_angle || handcuffed)
 		return FALSE
 	return !(status_flags & INCORPOREAL) && !HAS_TRAIT(src, TRAIT_HANDS_BLOCKED) && !HAS_TRAIT(src, TRAIT_IMMOBILE)
 
@@ -130,7 +131,8 @@
 /mob/living/carbon/xenomorph/proc/find_wall_top(turf/closed/wall)
 	if(!isclosedturf(wall))
 		return null
-	var/turf/above = GET_TURF_ABOVE(get_turf(src))
+	var/turf/here = get_turf(src)
+	var/turf/above = GET_TURF_ABOVE(here)
 	var/turf/top = GET_TURF_ABOVE(wall)
 	if(!above || !top)
 		balloon_alert(src, "nothing above")

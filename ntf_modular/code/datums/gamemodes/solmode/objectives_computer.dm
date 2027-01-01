@@ -141,7 +141,7 @@
 			data["enemies"] += list(list("name" = enemy, "out" = losses[1], "total" = losses[2], "withdrawn" = faction_has_withdrawn(enemy), "finished" = cell.is_driven_out(enemy)))
 		data["leaders"] = cell.officials_killed
 	else if(faction == get_governing_faction() || faction == FACTION_ICC)
-		data["goal"] = "Kill or capture every original member of the Colonial Liberation Force's cell. People they recruited later don't count."
+		data["goal"] = "Kill or capture every member of the Colonial Liberation Force's cell to topple their chain of command. People may have recruited from the colony does not immediately matter."
 	return data
 
 // ---- What the tasks know ----
