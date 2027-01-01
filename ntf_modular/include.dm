@@ -33,6 +33,7 @@
 #include "code\datums\gamemodes\solmode\control_point_tests.dm"
 #include "code\datums\gamemodes\solmode\control_points.dm"
 #include "code\datums\gamemodes\solmode\faction_tasks.dm"
+#include "code\datums\gamemodes\solmode\admin_objectives.dm"
 #include "code\datums\gamemodes\solmode\insurgency.dm"
 #include "code\datums\gamemodes\solmode\insurgency_slots.dm"
 #include "code\datums\gamemodes\solmode\objective_announcements.dm"
