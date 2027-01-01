@@ -50,6 +50,8 @@
 /datum/ai_behavior/human/Destroy(force, ...)
 	gun = null
 	melee_weapon = null
+	for(var/hazard in hazard_list)
+		remove_hazard(hazard)
 	hazard_list = null
 	heal_list = null
 	atoms_to_interact = null

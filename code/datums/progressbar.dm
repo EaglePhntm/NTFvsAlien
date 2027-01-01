@@ -97,10 +97,13 @@
 			user.progbar_towers[bar.loc] -= bar.height
 			if(user.progbar_towers[bar.loc] <= 0)
 				LAZYREMOVE(user.progbar_towers, bar.loc)
+		else if(user)
+			//These lists point back at the user through us, so it could never be garbage collected
+			user.progressbars = null
+			user.progbar_towers = null
 		INVOKE_ASYNC(bar, TYPE_PROC_REF(/image/progress, fade_out), client, frame, bg)
 
 	QDEL_LIST(prog_displays)
-
 	return ..()
 
 /image/progress

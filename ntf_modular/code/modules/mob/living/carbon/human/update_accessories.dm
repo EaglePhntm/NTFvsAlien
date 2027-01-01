@@ -694,10 +694,25 @@
 /mob/living/carbon/human/proc/queue_directional_overlay_update()
 	addtimer(CALLBACK(src, PROC_REF(update_directional_overlays)), 1, TIMER_UNIQUE | TIMER_OVERRIDE)
 
+/// When turning around will next redraw all of our clothing, and not just what is on the wrong layer
+/mob/living/carbon/human/var/next_full_clothing_redraw = 0
+
+/// Clothing is drawn on one layer when we face north and on another one otherwise, so most turns change nothing about it.
+/// Returns TRUE if what is drawn at overlay_index is on the wrong layer for the way we are facing. clothing_layer is what its update proc gives to ntf_north_body_clothing_layer().
+/mob/living/carbon/human/proc/clothing_layer_outdated(overlay_index, clothing_layer)
+	var/mutable_appearance/drawn = overlays_standing[overlay_index]
+	if(!drawn) //Not worn, or hidden by something else: that's the same from every side
+		return FALSE
+	return (drawn.layer == ntf_north_body_clothing_layer(NORTH, clothing_layer)) != (dir == NORTH)
+
 /mob/living/carbon/human/proc/update_directional_overlays()
 	if(last_directional_overlay_dir == dir)
 		return
 	last_directional_overlay_dir = dir
+	// Once in a while we redraw all clothing anyway. That fixes worn sprites that something changed without asking for a redraw.
+	var/redraw_all = world.time >= next_full_clothing_redraw
+	if(redraw_all)
+		next_full_clothing_redraw = world.time + 2 SECONDS
 	// Only refresh accessories whose draw layer / underlay actually depends on facing dir
 	if((wings && wings != "None") || (tail && tail != "None") || overlays_standing[ACCESSORY_WINGS_LAYER] || underlays_standing[ACCESSORY_WINGS_BEHIND_LAYER] || overlays_standing[LIZARD_TAIL_LAYER] || underlays_standing[LIZARD_TAIL_BEHIND_LAYER])
 		update_tail_and_wings()
@@ -707,23 +722,24 @@
 		update_horns()
 	if((synth_antenna && synth_antenna != "None") || overlays_standing[ACCESSORY_ANTENNA_LAYER])
 		update_synth_antenna()
-	if(w_uniform || overlays_standing[UNIFORM_LAYER])
+	if(redraw_all ? (w_uniform || overlays_standing[UNIFORM_LAYER]) : clothing_layer_outdated(UNIFORM_LAYER))
 		update_inv_w_uniform(FALSE)
-	if(gloves || overlays_standing[GLOVES_LAYER])
+	if(redraw_all ? (gloves || overlays_standing[GLOVES_LAYER]) : clothing_layer_outdated(GLOVES_LAYER))
 		update_inv_gloves(FALSE)
-	if(belt || overlays_standing[BELT_LAYER])
+	if(redraw_all ? (belt || overlays_standing[BELT_LAYER]) : clothing_layer_outdated(BELT_LAYER))
 		update_inv_belt()
-	if(shoes || overlays_standing[SHOES_LAYER])
+	if(redraw_all ? (shoes || overlays_standing[SHOES_LAYER]) : clothing_layer_outdated(SHOES_LAYER))
 		update_inv_shoes(FALSE)
-	if(wear_suit || overlays_standing[SUIT_LAYER])
+	//Horns and antennae share the suit's layer, where the last one drawn ends up on top. We may have just redrawn them above, so the suit has to follow.
+	if(redraw_all ? (wear_suit || overlays_standing[SUIT_LAYER]) : clothing_layer_outdated(SUIT_LAYER) || (overlays_standing[SUIT_LAYER] && (overlays_standing[ACCESSORY_HORNS_LAYER] || overlays_standing[ACCESSORY_ANTENNA_LAYER])))
 		update_inv_wear_suit(FALSE)
-	if(w_socks || overlays_standing[SOCKS_LAYER])
+	if(redraw_all ? (w_socks || overlays_standing[SOCKS_LAYER]) : clothing_layer_outdated(SOCKS_LAYER, SOCKS_LAYER))
 		update_inv_socks()
-	if(w_underwear || overlays_standing[UNDERWEAR_LAYER])
+	if(redraw_all ? (w_underwear || overlays_standing[UNDERWEAR_LAYER]) : clothing_layer_outdated(UNDERWEAR_LAYER, UNDERWEAR_LAYER))
 		update_inv_underwear()
-	if(w_undershirt || overlays_standing[UNDERSHIRT_LAYER])
+	if(redraw_all ? (w_undershirt || overlays_standing[UNDERSHIRT_LAYER]) : clothing_layer_outdated(UNDERSHIRT_LAYER, UNDERSHIRT_LAYER))
 		update_inv_undershirt()
-	if(bra || overlays_standing[BRA_LAYER])
+	if(redraw_all ? (bra || overlays_standing[BRA_LAYER]) : clothing_layer_outdated(BRA_LAYER, BRA_LAYER))
 		update_inv_bra()
 	if(length(body_markings) || overlays_standing[BODY_MARKINGS_EMISSIVE_LAYER])
 		update_body_marking_emissives()

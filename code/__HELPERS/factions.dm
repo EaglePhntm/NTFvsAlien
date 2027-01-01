@@ -36,11 +36,12 @@
 		FACTION_FREELANCERS,
 		FACTION_NEUTRAL
 	)
+	// |= and not +=: these lists are static, so += made them longer (and every check slower) on each call.
 	switch(SSmapping.configs[GROUND_MAP].map_owner_short)
 		if("NTC")
-			ntc_allies += FACTION_ICC
+			ntc_allies |= FACTION_ICC
 		else
-			ntc_neutrals += FACTION_ICC
+			ntc_neutrals |= FACTION_ICC
 
 	if(faction_a == FACTION_SPATIAL_AGENT || faction_b == FACTION_SPATIAL_AGENT)
 		return FACTION_RELATION_ALLIED

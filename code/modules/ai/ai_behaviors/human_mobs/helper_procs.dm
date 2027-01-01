@@ -345,6 +345,8 @@
 
 ///Notifies AI of a new hazard
 /atom/proc/notify_ai_hazard()
+	if(QDELETED(src))
+		return
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_AI_HAZARD_NOTIFIED, src)
 
 ///Returns the radius around this considered a hazard

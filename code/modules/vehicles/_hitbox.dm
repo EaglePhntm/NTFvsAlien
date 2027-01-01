@@ -250,6 +250,7 @@
 
 /obj/hitbox/bullet_act(atom/movable/projectile/proj)
 	SHOULD_CALL_PARENT(FALSE) // this is an abstract object: we have to avoid everything on parent
+	setup_debris()
 	SEND_SIGNAL(src, COMSIG_ATOM_BULLET_ACT, proj)
 	return root.bullet_act(proj)
 

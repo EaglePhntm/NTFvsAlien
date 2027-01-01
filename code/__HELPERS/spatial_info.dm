@@ -121,6 +121,13 @@
 
 	return .
 
+/// Whether any mob with a client could be within range of source, in view or not.
+/// Much cheaper than finding out who exactly gets a message, and most things NPCs do have no player around to see them.
+/proc/may_have_audience(atom/source, range)
+	if(!get_turf(source))
+		return FALSE
+	return !!length(SSspatial_grid.orthogonal_range_search(source, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, max(range, 1)))
+
 /**
  * The exact same as get_hearers_in_view, but not limited by visibility. Does no filtering for traits, line of sight, or any other such criteria.
  * Filtering is intended to be done by whatever calls this function.

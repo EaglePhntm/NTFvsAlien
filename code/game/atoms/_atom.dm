@@ -52,6 +52,8 @@
 	var/light_color = COLOR_WHITE
 	///Boolean variable for toggleable lights. Has no effect without the proper light_system, light_range and light_power values.
 	var/light_on = FALSE
+	///Whether we still have to get our debris element, which happens when the first projectile hits us. See setup_debris().
+	var/needs_debris_element = FALSE
 	///Our light source. Don't fuck with this directly unless you have a good reason!
 	var/tmp/datum/dynamic_light_source/light
 	///Any light sources that are "inside" of us, for example, if src here was a mob that's carrying a flashlight, that flashlight's light source would be part of this list.
@@ -910,6 +912,13 @@ directive is properly returned.
 
 /atom/proc/can_slip()
 	return TRUE
+
+///Gives us our debris element if we haven't got it yet. Call this before sending COMSIG_ATOM_BULLET_ACT.
+/atom/proc/setup_debris()
+	if(!needs_debris_element || QDELING(src))
+		return
+	needs_debris_element = FALSE
+	add_debris_element()
 
 ///Adds the debris element for projectile impacts
 /atom/proc/add_debris_element()

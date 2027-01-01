@@ -157,6 +157,33 @@ ADMIN_VERB(log_viewer_new, R_LOG, "View Round Logs", "View this rounds logs in t
 		fdel(GLOB.config_error_log)
 
 	world._initialize_log_files()
+	seed_timestamps()
+
+/// How many seconds ahead seed_timestamps() goes. Rounds that take longer just log a bit slower after that.
+#define SEEDED_TIMESTAMP_SECONDS (6 * 60 * 60)
+
+/// Keeps the timestamps of the next hours in memory, made in random order.
+/// BYOND keeps all text in a sorted tree that isn't balanced. Timestamps are made in order, so each one hangs below the one before, and all of them are passed to add another.
+/// With tens of thousands kept in the logs of a long round, that makes writing one take over 20 times as long. Made in random order they branch out, and later ones slot in between.
+/datum/log_holder/proc/seed_timestamps()
+	var/static/list/seeded_timestamps
+	if(seeded_timestamps)
+		return
+	seeded_timestamps = list()
+	var/today = time2text(world.timeofday, "YYYY-MM-DD")
+	var/tomorrow = time2text(world.timeofday + 1 DAYS, "YYYY-MM-DD") //not world.realtime, which is wrong in some BYOND versions
+	var/start_second = text2num(time2text(world.timeofday, "hh")) * 3600 + text2num(time2text(world.timeofday, "mm")) * 60 + text2num(time2text(world.timeofday, "ss"))
+	var/list/seconds = list()
+	for(var/second in start_second to start_second + SEEDED_TIMESTAMP_SECONDS)
+		seconds += second
+	for(var/second in shuffle(seconds))
+		var/date = second >= 86400 ? tomorrow : today
+		second %= 86400
+		var/stamp = "[date] [add_leading("[round(second / 3600)]", 2, "0")]:[add_leading("[round(second / 60) % 60]", 2, "0")]:[add_leading("[second % 60]", 2, "0")]"
+		seeded_timestamps += stamp
+		seeded_timestamps += "\[[stamp]" //how it starts in the logs of a mob
+
+#undef SEEDED_TIMESTAMP_SECONDS
 
 /// Tells the log_holder to not allow any more logging to be done, and dumps all categories to their json file
 /datum/log_holder/proc/shutdown_logging()
@@ -242,7 +269,7 @@ ADMIN_VERB(log_viewer_new, R_LOG, "View Round Logs", "View this rounds logs in t
 		rustg_file_write("\[[human_readable_timestamp()]\] Starting up round ID [round_id].\n - -------------------------\n", category_instance.get_output_file(null, "log"))
 
 /datum/log_holder/proc/human_readable_timestamp(precision = 3)
-	var/start = time2text(world.timeofday, "YYYY-MM-DD hh:mm:ss")
+	var/start = time_stamp("YYYY-MM-DD hh:mm:ss")
 	// now we grab the millis from the rustg timestamp
 	var/rustg_stamp = rustg_unix_timestamp()
 	var/list/timestamp = splittext(rustg_stamp, ".")

@@ -65,7 +65,7 @@
 
 /datum/tgui_checkbox_input/Destroy(force, ...)
 	SStgui.close_uis(src)
-	QDEL_NULL(items)
+	items = null
 
 	return ..()
 

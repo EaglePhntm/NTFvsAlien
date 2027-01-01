@@ -21,3 +21,9 @@
 ///Whether lights worn or held by `inside`, a mob in our contents, shine out of us.
 /atom/movable/proc/shows_light_of(mob/inside)
 	return FALSE
+
+///Makes the component that shines the first time we're lit.
+/atom/movable/set_light_on(new_value)
+	if(new_value && !light_on && light_system == MOVABLE_LIGHT && !GetComponent(/datum/component/overlay_lighting))
+		AddComponent(/datum/component/overlay_lighting)
+	return ..()

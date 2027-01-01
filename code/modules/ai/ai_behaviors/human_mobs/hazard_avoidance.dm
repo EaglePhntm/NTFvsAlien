@@ -1,3 +1,38 @@
+GLOBAL_DATUM_INIT(ai_hazards, /datum/ai_hazard_tracker, new)
+
+///Tells NPCs when a hazard they watch is gone. Listens to each hazard once for all of them, as one flamethrower burst would otherwise make every NPC on the level register to every single flame.
+/datum/ai_hazard_tracker
+	///Assoc list of hazards to an assoc list of the behaviors watching them
+	var/list/watchers = list()
+
+///Makes this behavior forget the hazard when it's deleted or changes z-level
+/datum/ai_hazard_tracker/proc/watch(atom/hazard, datum/ai_behavior/human/watcher)
+	var/list/watching = watchers[hazard]
+	if(!watching)
+		watching = watchers[hazard] = list()
+		RegisterSignals(hazard, list(COMSIG_QDELETING, COMSIG_MOVABLE_Z_CHANGED), PROC_REF(on_hazard_gone))
+	watching[watcher] = TRUE
+
+///This behavior doesn't care about the hazard anymore
+/datum/ai_hazard_tracker/proc/unwatch(atom/hazard, datum/ai_behavior/human/watcher)
+	var/list/watching = watchers[hazard]
+	if(!watching)
+		return
+	watching -= watcher
+	if(!length(watching))
+		stop_tracking(hazard)
+
+///The hazard was deleted or changed z-level
+/datum/ai_hazard_tracker/proc/on_hazard_gone(atom/hazard)
+	SIGNAL_HANDLER
+	for(var/datum/ai_behavior/human/watcher AS in watchers[hazard])
+		watcher.hazard_list -= hazard
+	stop_tracking(hazard)
+
+/datum/ai_hazard_tracker/proc/stop_tracking(atom/hazard)
+	watchers -= hazard
+	UnregisterSignal(hazard, list(COMSIG_QDELETING, COMSIG_MOVABLE_Z_CHANGED))
+
 /datum/ai_behavior/human
 		///assoc list of hazards to avoid and the range to stay away from them
 	var/list/hazard_list = list()
@@ -88,7 +123,7 @@
 	if(isnull(hazard_radius))
 		return
 	hazard_list[hazard] = hazard_radius
-	RegisterSignals(hazard, list(COMSIG_QDELETING, COMSIG_MOVABLE_Z_CHANGED), PROC_REF(remove_hazard), override = TRUE)
+	GLOB.ai_hazards.watch(hazard, src)
 	if(get_dist(mob_parent, hazard) > 5)
 		return
 	if(isgrenade(hazard))
@@ -121,9 +156,8 @@
 
 ///Removes a hazard
 /datum/ai_behavior/human/proc/remove_hazard(atom/old_hazard)
-	SIGNAL_HANDLER
 	hazard_list -= old_hazard
-	UnregisterSignal(old_hazard, list(COMSIG_QDELETING, COMSIG_MOVABLE_Z_CHANGED))
+	GLOB.ai_hazards.unwatch(old_hazard, src)
 
 ///Checks if we are safe from any hazards
 /datum/ai_behavior/human/proc/check_hazards()

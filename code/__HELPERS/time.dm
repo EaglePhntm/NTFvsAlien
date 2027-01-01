@@ -3,7 +3,16 @@
 
 
 /proc/time_stamp(format = "hh:mm:ss") // Shows current GMT time
-	return time2text(world.timeofday, format)
+	//The text only changes once per second, but a busy round asks for it hundreds of times in that second
+	var/static/last_second
+	var/static/list/stamps
+	var/second = round(world.timeofday / 10)
+	if(second != last_second)
+		last_second = second
+		stamps = list()
+	. = stamps[format]
+	if(!.)
+		. = stamps[format] = time2text(world.timeofday, format)
 
 
 /proc/duration2text(time = world.time) // Shows current time starting at 0:00

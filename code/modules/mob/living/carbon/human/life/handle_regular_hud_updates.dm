@@ -9,6 +9,13 @@
 
 	interactee?.check_eye(src)
 
+	if(!client) //Nobody to see the effects below. Login() catches up on them.
+		damageoverlaytemp = 0
+		clear_fullscreen("brute", 0)
+		clear_fullscreen("oxy", 0)
+		clear_fullscreen("crit", 0)
+		return
+
 	if(HAS_TRAIT(src, TRAIT_PAIN_IMMUNE)) //We can't tell how hurt we are if we can't feel pain
 		clear_fullscreen("brute")
 		clear_fullscreen("oxy")

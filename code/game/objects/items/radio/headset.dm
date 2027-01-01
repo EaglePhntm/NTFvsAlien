@@ -257,7 +257,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 		disable_squadhud()
 		if(squadhud)
 			squadhud.remove_hud_from(user)
-		user.hud_used.SL_locator.alpha = 0
+		user.hud_used?.SL_locator?.alpha = 0 //mobs that never had a player have no hud
 		wearer = null
 		squadhud = null
 	if(camera)

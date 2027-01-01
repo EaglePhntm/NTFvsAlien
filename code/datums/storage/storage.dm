@@ -676,6 +676,15 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		row_num = round((adjusted_contents-1) / 7) // 7 is the maximum allowed width.
 	slot_orient_objs(row_num, col_count)
 
+///Whether storage_type_limits lets this item in no matter how big it is
+/datum/storage/proc/bypasses_size_limit(obj/item/item)
+	var/list/limits = storage_type_limits
+	if(!length(limits))
+		return FALSE
+	if(limits[limits[1]]) //set_holdable() makes it a typecache, which has every subtype in it already
+		return limits[item.type]
+	return is_type_in_list(item, limits) //some items set a plain list of types themselves
+
 ///This proc return 1 if the item can be picked up and 0 if it can't. Set the warning to stop it from printing messages
 /datum/storage/proc/can_be_inserted(obj/item/item_to_insert, mob/user, warning = TRUE)
 	if(!istype(item_to_insert) || HAS_TRAIT(item_to_insert, TRAIT_NODROP))
@@ -688,17 +697,17 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			to_chat(user, span_notice("\The [parent.name] is full, make some space."))
 		return FALSE //Storage item is full
 
-	if(length(can_hold) && !is_type_in_typecache(item_to_insert, typecacheof(can_hold)))
+	if(length(can_hold) && !is_type_in_typecache(item_to_insert, can_hold))
 		if(warning)
 			to_chat(user, span_notice("\The [parent.name] cannot hold [item_to_insert]."))
 		return FALSE
 
-	if(is_type_in_typecache(item_to_insert, typecacheof(cant_hold))) //Check for specific items which this container can't hold.
+	if(is_type_in_typecache(item_to_insert, cant_hold)) //Check for specific items which this container can't hold.
 		if(warning)
 			to_chat(user, span_notice("\The [parent.name] cannot hold [item_to_insert]."))
 		return FALSE
 
-	if(!is_type_in_typecache(item_to_insert, typecacheof(storage_type_limits)) && item_to_insert.w_class > max_w_class)
+	if(item_to_insert.w_class > max_w_class && !bypasses_size_limit(item_to_insert))
 		if(warning)
 			to_chat(user, span_notice("[item_to_insert] is too long for this [parent.name]."))
 		return FALSE
@@ -714,7 +723,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 	if(isitem(parent))
 		var/obj/item/parent_storage = parent
-		if(item_to_insert.w_class >= parent_storage.w_class && istype(item_to_insert, /obj/item/storage) && !is_type_in_typecache(item_to_insert.type, typecacheof(storage_type_limits)))
+		if(item_to_insert.w_class >= parent_storage.w_class && istype(item_to_insert, /obj/item/storage) && !bypasses_size_limit(item_to_insert))
 			if(!istype(src, /obj/item/storage/backpack/holding)) //bohs should be able to hold backpacks again. The override for putting a boh in a boh is in backpack.dm.
 				if(warning)
 					to_chat(user, span_notice("\The [parent.name] cannot hold \the [item_to_insert] as it's a storage item of the same size."))
@@ -1013,7 +1022,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 ///Returns the max amount that be put into a stack in src without exceeding the weight limit
 /datum/storage/proc/max_stack_merging(datum/source, obj/item/stack/stacks, list/max_list)
 	SIGNAL_HANDLER
-	if(is_type_in_typecache(stacks, typecacheof(storage_type_limits)))
+	if(bypasses_size_limit(stacks))
 		return FALSE //No need for limits if we can bypass it.
 	var/weight_diff = initial(stacks.w_class) - max_w_class
 	if(weight_diff <= 0)

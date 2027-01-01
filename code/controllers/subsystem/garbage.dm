@@ -61,6 +61,23 @@ SUBSYSTEM_DEF(garbage)
 
 /datum/controller/subsystem/garbage/PreInit()
 	InitQueues()
+	seed_reference_texts()
+
+/// Keeps every 32nd reference text of datums, objects, mobs and images in memory, halfway points first.
+/// BYOND keeps all text in a sorted tree that isn't balanced. What we delete was mostly made in order, so the texts of those references formed one long chain that was walked for every new one.
+/// That took up to 250 microseconds per deletion in a big fight. With these to branch out from it takes one. Everything else that makes references, like REF(), gets faster too.
+/datum/controller/subsystem/garbage/proc/seed_reference_texts()
+	var/static/list/seeded_references
+	if(seeded_references)
+		return
+	seeded_references = list()
+	//how the reference starts, and the highest number it gets seeded for. Going past that is just slower again.
+	var/list/highest_by_prefix = list("\[0x21" = 0xfffff, "\[0x2" = 0x7ffff, "\[0x3" = 0xffff, "\[0xd" = 0x7ffff)
+	for(var/prefix in highest_by_prefix)
+		var/highest = highest_by_prefix[prefix]
+		for(var/step = 0x80000; step >= 0x20; step /= 2)
+			for(var/number = step; number <= highest; number += step * 2)
+				seeded_references += "[prefix][num2text(number, 6, 16)]]"
 
 /datum/controller/subsystem/garbage/stat_entry(msg)
 	var/list/counts = list()

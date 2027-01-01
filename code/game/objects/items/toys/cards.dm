@@ -223,7 +223,6 @@
 			break
 	if(!found)
 		return
-	qdel(to_discard)
 
 	var/obj/item/toy/handcard/H = new(src.loc)
 	H.icon = icon

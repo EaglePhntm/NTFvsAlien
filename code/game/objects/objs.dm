@@ -4,6 +4,7 @@
 	interaction_flags = INTERACT_OBJ_DEFAULT
 	resistance_flags = NONE
 	blocks_emissive = EMISSIVE_BLOCK_GENERIC
+	needs_debris_element = TRUE
 
 	/// Icon to use as a 32x32 preview in crafting menus and such
 	var/icon_preview
@@ -79,8 +80,6 @@
 			GLOB.all_req_one_access[txt_access] = req_one_access
 		else
 			req_one_access = GLOB.all_req_one_access[txt_access]
-
-	add_debris_element()
 
 /obj/Destroy()
 	hard_armor = null

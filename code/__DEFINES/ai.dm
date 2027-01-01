@@ -76,6 +76,12 @@
 
 GLOBAL_LIST_EMPTY(all_nodes)
 
+///The ai nodes again, listed by the square of the map they stand in. Squares are wider than MAX_NODE_RANGE, so a node in range is never more than one square away
+GLOBAL_LIST_EMPTY(ai_nodes_by_cell)
+///Which square of GLOB.ai_nodes_by_cell a coordinate is in
+#define AI_NODE_CELL(COORDINATE) (round((COORDINATE) / (MAX_NODE_RANGE + 1)))
+#define AI_NODE_CELL_KEY(CELL_X, CELL_Y, Z_LEVEL) "[CELL_X],[CELL_Y],[Z_LEVEL]"
+
 ///A GLOB of all /datum/component/ai_controller that currently exist
 GLOBAL_LIST_EMPTY(ai_instances_active)
 

@@ -99,15 +99,25 @@ GENERAL_PROTECT_DATUM(/datum/log_entry)
 
 #undef MANUAL_JSON_ENTRY
 
+/// Returns TRUE if the file has been set up for logging. Asking the disk takes longer than writing the line does, so we only do that once per file.
+/datum/log_entry/proc/is_log_file_ready(file)
+	var/static/list/ready_files = list()
+	if(ready_files[file])
+		return TRUE
+	if(!fexists(file))
+		return FALSE
+	ready_files[file] = TRUE
+	return TRUE
+
 /// Writes the log entry to a file.
 /datum/log_entry/proc/write_entry_to_file(file)
-	if(!fexists(file))
+	if(!is_log_file_ready(file))
 		CRASH("Attempted to log to an uninitialized file: [file]")
 	WRITE_LOG_NO_FORMAT(file, "[to_json_text()]\n")
 
 /// Writes the log entry to a file as a human-readable string.
 /datum/log_entry/proc/write_readable_entry_to_file(file, format_internally = TRUE)
-	if(!fexists(file))
+	if(!is_log_file_ready(file))
 		CRASH("Attempted to log to an uninitialized file: [file]")
 
 	// If it's being formatted internally we need to manually add a newline
