@@ -300,6 +300,7 @@
 #include "code\modules\cmss13\nuclear_war.dm"
 #include "code\modules\cmss13\ovipositor.dm"
 #include "code\modules\cmss13\ovipositor_tests.dm"
+#include "code\modules\cmss13\queen_eye.dm"
 #include "code\modules\cmss13\resin_marks.dm"
 #include "code\modules\cmss13\resin_structures.dm"
 #include "code\modules\cmss13\royal_resin.dm"

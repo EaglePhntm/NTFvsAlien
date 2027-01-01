@@ -41,6 +41,27 @@
 	TEST_ASSERT_NOTNULL(sac, "Detaching left no sac")
 	qdel(sac)
 
+/// The eye stays near our weeds, feeds the hive's evolution and goes away with the ovipositor.
+/datum/unit_test/queen_eye
+
+/datum/unit_test/queen_eye/Run()
+	var/mob/living/carbon/xenomorph/queen/queen = make_ovipositor_queen()
+	queen.hive.set_ruler(queen)
+	var/old_boost = queen.hive.get_evolution_boost()
+	var/old_sight = queen.sight
+	queen.attach_ovipositor()
+	TEST_ASSERT(queen.hive.get_evolution_boost() > old_boost, "An ovipositor doesn't help the hive evolve")
+
+	var/mob/camera/queen_eye/eye = allocate(/mob/camera/queen_eye, queen.loc, queen)
+	TEST_ASSERT_EQUAL(queen.queen_eye, eye, "The Queen didn't get her eye")
+	TEST_ASSERT(eye.can_look_at(queen.loc), "The eye can't look at its own weeds")
+	eye.relaymove(queen, EAST)
+	TEST_ASSERT_EQUAL(eye.loc, get_step(queen, EAST), "The eye didn't move")
+
+	queen.detach_ovipositor()
+	TEST_ASSERT(QDELETED(eye) && !queen.queen_eye && !queen.remote_control, "The eye outlived the ovipositor")
+	TEST_ASSERT_EQUAL(queen.sight, old_sight, "The Queen kept the eye's sight")
+
 /// Eggs land on our own weeds, never under the Queen, and stop at the limit.
 /datum/unit_test/ovipositor_eggs
 

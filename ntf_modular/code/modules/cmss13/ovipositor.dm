@@ -48,6 +48,8 @@
 	var/standing_icon
 	/// What our move resist was before we attached
 	var/standing_move_resist
+	/// What we look around with while attached
+	var/mob/camera/queen_eye/queen_eye
 
 /// Roots us to a new ovipositor
 /mob/living/carbon/xenomorph/queen/proc/attach_ovipositor()
@@ -78,6 +80,7 @@
 	if(!ovipositor)
 		return FALSE
 	ovipositor = FALSE
+	QDEL_NULL(queen_eye)
 	egg_progress = 0
 	REMOVE_TRAIT(src, TRAIT_IMMOBILE, OVIPOSITOR_TRAIT)
 	anchored = initial(anchored)
@@ -103,6 +106,13 @@
 /mob/living/carbon/xenomorph/queen/proc/update_ovipositor_abilities()
 	var/datum/action/ability/activable/xeno/plant_weeds/weed_ability = actions_by_path[/datum/action/ability/activable/xeno/plant_weeds]
 	weed_ability?.set_ovipositor_reach(ovipositor)
+	var/datum/action/ability/activable/xeno/psychic_cure/queen_give_heal/heal_ability = actions_by_path[/datum/action/ability/activable/xeno/psychic_cure/queen_give_heal]
+	heal_ability?.set_ovipositor_reach(ovipositor)
+	var/datum/action/ability/activable/xeno/secrete_resin/resin_ability = get_resin_ability()
+	for(var/datum/action/ability/design_ability AS in resin_ability?.design_abilities)
+		if(istype(design_ability, /datum/action/ability/activable/xeno/place_design))
+			var/datum/action/ability/activable/xeno/place_design/place_design = design_ability
+			place_design.max_reach = ovipositor ? INFINITY : initial(place_design.max_reach)
 	if(selected_ability?.blocked_by_ovipositor())
 		selected_ability.deselect()
 	update_action_buttons()
@@ -236,7 +246,7 @@
 	name = "Grow Ovipositor"
 	action_icon = 'ntf_modular/icons/cmss13/ovipositor_action.dmi'
 	action_icon_state = "grow_ovipositor"
-	desc = "Root yourself to our weeds with an egg sac that lays eggs around you. While attached you can't move, spit or use your tail, but can heal, plant weed nodes and secrete resin wherever you can see our weeds."
+	desc = "Root yourself to our weeds with an egg sac that lays eggs around you. While attached you help the hive evolve and mature like an evolution tower. You can't move, spit or use your tail, but can look around as the Queen's Eye, and heal, spread weeds and secrete resin wherever our weeds are."
 	ability_cost = 500
 	cooldown_duration = OVIPOSITOR_COOLDOWN // Starts when we detach
 
@@ -392,13 +402,13 @@
 		return
 	var/mob/living/carbon/xenomorph/queen/queen = owner
 	var/turf/target_turf = get_turf(A)
-	if(target_turf?.z != queen.z)
+	if(!is_on_connected_level(queen, target_turf))
 		if(!silent)
 			queen.balloon_alert(queen, "too far!")
 		return FALSE
-	if(!queen.has_own_weeds(target_turf))
+	if(!queen.has_own_weeds(target_turf) && !find_node_to_spread(target_turf))
 		if(!silent)
-			queen.balloon_alert(queen, "needs our weeds!")
+			queen.balloon_alert(queen, "not next to our weeds!")
 		return FALSE
 	return target_turf.check_disallow_alien_fortification(queen, silent)
 
@@ -409,7 +419,7 @@
 	if(SSmonitor.gamestate == SHUTTERS_CLOSED && CHECK_BITFIELD(SSticker.mode?.round_type_flags, MODE_ALLOW_XENO_QUICKBUILD) && SSresinshaping.active)
 		return ..()
 	var/turf/target_turf = get_turf(A)
-	if(target_turf?.z != xeno_owner.z)
+	if(!is_on_connected_level(xeno_owner, target_turf))
 		xeno_owner.balloon_alert(xeno_owner, "too far!")
 		return fail_activate()
 	build_resin(target_turf, WEED_TAKES_TIME|WEED_USES_PLASMA|WEED_NOTIFY)
@@ -422,7 +432,7 @@
 /datum/action/ability/activable/xeno/psychic_cure/queen_give_heal/check_distance(atom/target, silent)
 	if(!xeno_owner.is_on_ovipositor())
 		return ..()
-	if(target.z == xeno_owner.z)
+	if(is_on_connected_level(xeno_owner, target))
 		return TRUE
 	if(!silent)
 		xeno_owner.balloon_alert(xeno_owner, "too far!")

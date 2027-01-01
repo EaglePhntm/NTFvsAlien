@@ -16,6 +16,7 @@ Authors: the CM-SS13 development team. Its ATTRIBUTION.txt for icons/mob/xenos a
 | skeletal_door.dmi | icons/mob/xenos/effects.dmi | the "bone resin" door, arranged for our door states |
 | maintenance_tunnels.dmi | icons/obj/structures/ladders.dmi | three of its states |
 | ovipositor.dmi | icons/mob/xenos/castes/tier_4/ovipositor.dmi | none |
+| queen_eye.dmi | icons/mob/hud/actions_xeno.dmi | three of its states |
 | ovipositor_action.dmi | icons/mob/hud/actions_xeno.dmi | one of its states |
 | hive_boons.dmi | icons/ui_icons/hivebuff_radial.dmi | seven of its states; `cm_royal` is the active pylon from structures64x64.dmi, shrunk to 32x32 |
 | joined_door* | icons/mob/xenos/effects.dmi | arranged for our door states |
