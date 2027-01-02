@@ -59,6 +59,8 @@
 	var/applied_slowdown = 0
 	/// Read the projectile at impact, after any piercing falloff.
 	var/atom/movable/projectile/pending_projectile
+	/// Explosion wear is applied once per section, independently of random limb wounds.
+	var/resolving_blast = FALSE
 	/// Alarm key -> world.time it may sound again.
 	var/list/alarm_cooldowns = list()
 	var/atom/movable/screen/power_armor_doll/hud_doll

@@ -131,7 +131,7 @@
 		prefs.body_color = base_color
 	apply_essence_color_to_preferences(prefs, essence_color)
 
-/datum/species/resurgentis/apply_damage(damage, damagetype, def_zone, blocked, sharp, edge, updating_health, penetration, mob/living/attacker, mob/living/carbon/human/victim)
+/datum/species/resurgentis/apply_damage(damage, damagetype, def_zone, blocked, sharp, edge, updating_health, penetration, mob/living/attacker, mob/living/carbon/human/victim, organ_share = 0)
 	. = ..()
 	var/health = (victim.status_flags & GODMODE) ? victim.maxHealth : (victim.maxHealth - victim.getFireLoss() - victim.getBruteLoss())
 	if(health <= victim.get_death_threshold())

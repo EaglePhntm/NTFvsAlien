@@ -23,24 +23,34 @@
 	sundering = 100
 	bullet_color = LIGHT_COLOR_FIRE
 	barricade_clear_distance = 2
+	/// A shaped charge delivers its damage through this secondary projectile.
+	var/heat_jet_type
 
 /datum/ammo/rocket/drop_nade(turf/target_turf, atom/movable/projectile/proj)
 	explosion(target_turf, 0, 4, 6, 0, 2, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
+	if(heat_jet_type)
+		return detonate_heat(target_mob, proj)
 	var/target_turf = get_turf(target_mob)
 	staggerstun(target_mob, proj, max_range, knockback = 1, hard_size_threshold = 3)
 	drop_nade(target_turf, proj)
 
 /datum/ammo/rocket/on_hit_obj(obj/target_obj, atom/movable/projectile/proj)
+	if(heat_jet_type)
+		return detonate_heat(target_obj, proj)
 	if(isexosuit(target_obj) && damage > 75)
 		proj.damage *= 1.5
 	drop_nade(target_obj.density ? get_step_towards(target_obj, proj) : target_obj.loc, proj)
 
 /datum/ammo/rocket/on_hit_turf(turf/target_turf, atom/movable/projectile/proj)
+	if(heat_jet_type)
+		return detonate_heat(target_turf, proj)
 	drop_nade(target_turf.density ? get_step_towards(target_turf, proj) : target_turf, proj)
 
 /datum/ammo/rocket/do_at_max_range(turf/target_turf, atom/movable/projectile/proj)
+	if(heat_jet_type)
+		return detonate_heat(target_turf, proj)
 	drop_nade(target_turf.density ? get_step_towards(target_turf, proj) : target_turf, proj)
 
 /datum/ammo/rocket/he
@@ -259,26 +269,17 @@
 	icon_state = "recoilless_rifle_heat"
 	hud_state = "shell_heat"
 	ammo_behavior_flags = AMMO_BETTER_COVER_RNG
-	damage = 200
-	penetration = 100
+	damage = 0
+	penetration = 0
 	sundering = 0
-
-/datum/ammo/rocket/recoilless/heat/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, flash_range = 1, explosion_cause = proj, blame_mob = proj.firer)
+	heat_jet_type = /datum/ammo/heat_jet
 
 /datum/ammo/rocket/recoilless/heat/mech //for anti mech use in HvH
 	name = "HEAM shell"
+	heat_jet_type = /datum/ammo/heat_jet/antitank
 	accuracy = -10 //Not designed for anti human use
 	scatter = 16
 	ammo_behavior_flags = AMMO_BETTER_COVER_RNG|AMMO_UNWIELDY
-
-/datum/ammo/rocket/recoilless/heat/mech/on_hit_obj(obj/target_obj, atom/movable/projectile/proj)
-	drop_nade(get_turf(target_obj), proj)
-	if(isvehicle(target_obj) || ishitbox(target_obj))
-		proj.damage *= 3 //this is specifically designed to hurt vehicles
-
-/datum/ammo/rocket/recoilless/heat/mech/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 1, 0, 0, 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/recoilless/light
 	name = "light explosive shell"
@@ -406,20 +407,13 @@
 	name = "HEAT RPG"
 	icon_state = "rpg_heat"
 	hud_state = "rpg_heat"
-	damage = 200
-	penetration = 100
+	damage = 0
+	penetration = 0
 	sundering = 0
+	heat_jet_type = /datum/ammo/heat_jet/antitank
 	accuracy = -10 //Not designed for anti human use
 	scatter = 7
 	ammo_behavior_flags = AMMO_BETTER_COVER_RNG|AMMO_UNWIELDY
-
-/datum/ammo/rocket/som/heat/on_hit_obj(obj/target_obj, atom/movable/projectile/proj)
-	drop_nade(get_turf(target_obj), proj)
-	if(isvehicle(target_obj) || ishitbox(target_obj))
-		proj.damage *= 3 //this is specifically designed to hurt vehicles
-
-/datum/ammo/rocket/som/heat/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, 0, 1, 0, 0, 1, explosion_cause = proj, blame_mob = proj.firer)
 
 /datum/ammo/rocket/som/rad
 	name = "irrad RPG"
@@ -715,12 +709,10 @@
 	hud_state = "shell_heat"
 	ammo_behavior_flags = AMMO_BETTER_COVER_RNG
 	shell_speed = 1
-	damage = 180
-	penetration = 100
+	damage = 0
+	penetration = 0
 	sundering = 0
-
-/datum/ammo/rocket/icc_lowvel_heat/drop_nade(turf/target_turf, atom/movable/projectile/proj)
-	explosion(target_turf, flash_range = 1, explosion_cause = proj, blame_mob = proj.firer)
+	heat_jet_type = /datum/ammo/heat_jet/low_velocity
 
 /datum/ammo/rocket/icc_lowvel_high_explosive
 	name = "Low Velocity HE shell"

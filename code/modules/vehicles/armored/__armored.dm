@@ -525,8 +525,10 @@
 			return FALSE
 	if(src == proj.shot_from)
 		return FALSE
+	// A HEAT carrier detonates on contact. Its zero direct AP is not the jet's AP.
+	var/datum/ammo/rocket/rocket = proj.ammo
 	var/temp_armor_integrity_mod = armor_integrity_mod
-	if(soft_armor)
+	if(soft_armor && !(istype(rocket) && rocket.heat_jet_type))
 		var/proj_initial_penetration = proj.penetration
 		if(istype(proj.ammo, /datum/ammo/bullet) && proj.armor_type == BOMB) //usually this means its a squash head
 			proj_initial_penetration /= 3 //squash head is worthless against armor.

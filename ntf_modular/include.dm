@@ -314,6 +314,8 @@
 #include "code\modules\pixel_shift\code\pixel_shift.dm"
 #include "code\modules\power\lighting.dm"
 #include "code\modules\power\port_gen.dm"
+#include "code\modules\projectiles\heat.dm"
+#include "code\modules\projectiles\tests\heat.dm"
 #include "code\modules\projectiles\guns\energy.dm"
 #include "code\modules\projectiles\guns\gun_system.dm"
 #include "code\modules\projectiles\guns\other.dm"

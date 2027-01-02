@@ -552,7 +552,7 @@
 		// NTF EDIT END
 
 ///damage override at the species level, called by /mob/living/proc/apply_damage
-/datum/species/proc/apply_damage(damage = 0, damagetype = BRUTE, def_zone, blocked = 0, sharp = FALSE, edge = FALSE, updating_health = FALSE, penetration, mob/living/attacker, mob/living/carbon/human/victim)
+/datum/species/proc/apply_damage(damage = 0, damagetype = BRUTE, def_zone, blocked = 0, sharp = FALSE, edge = FALSE, updating_health = FALSE, penetration, mob/living/attacker, mob/living/carbon/human/victim, organ_share = 0)
 	var/datum/limb/organ = null
 	if(isorgan(def_zone)) //Got sent a limb datum, convert to a zone define
 		organ = def_zone
@@ -582,7 +582,7 @@
 			if(brute_mod)
 				damage *= brute_mod
 			var/old_status = organ.limb_status
-			if(organ.take_damage_limb(damage, 0, sharp, edge))
+			if(organ.take_damage_limb(damage, 0, sharp, edge, organ_share = organ_share))
 				victim.UpdateDamageIcon()
 				record_internal_injury(victim, attacker, old_status, organ.limb_status)
 		if(BURN)

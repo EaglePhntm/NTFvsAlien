@@ -291,7 +291,7 @@
 	TEST_ASSERT(launcher.set_payload("frag"), "Couldn't pick frag")
 	TEST_ASSERT_EQUAL(launcher.ammotype, /datum/ammo/grenade_container/exosuit/frag, "Frag payload fires the wrong round")
 	TEST_ASSERT(launcher.set_payload("HEAT"), "Couldn't pick HEAT")
-	TEST_ASSERT_EQUAL(launcher.ammotype, /datum/ammo/rocket/atgun_shell, "HEAT payload fires the wrong round")
+	TEST_ASSERT_EQUAL(launcher.ammotype, /datum/ammo/rocket/recoilless/heat/exosuit, "HEAT payload fires the wrong round")
 	TEST_ASSERT(!launcher.set_payload("nuclear"), "Picked a payload that doesn't exist")
 	TEST_ASSERT_EQUAL(launcher.get_hud_control_label(), "payload", "Launcher control isn't labelled payload")
 

@@ -181,12 +181,7 @@
 
 /// TRUE for a shaped charge: its jet always finds a component, whether or not it hits the pilot.
 /obj/vehicle/sealed/mecha/modular/proc/is_shaped_charge(datum/ammo/ammo)
-	var/static/list/shaped_charges = typecacheof(list(
-		/datum/ammo/rocket/recoilless/heat,
-		/datum/ammo/rocket/som/heat,
-		/datum/ammo/rocket/icc_lowvel_heat,
-	))
-	return !!shaped_charges[ammo.type]
+	return istype(ammo, /datum/ammo/heat_jet)
 
 /// How much of a shot at the chest gets inside, 0-1.
 /obj/vehicle/sealed/mecha/modular/proc/get_component_share(atom/movable/projectile/shot, attack_dir)
@@ -218,28 +213,29 @@
 		if(component.is_component_broken())
 			. -= component
 
-/// `amount` of damage got into the chest: it hits one component, or nothing unless `always_hits`.
+/// Returns the damage left after one component. A jet can exit through a broken component.
 /obj/vehicle/sealed/mecha/modular/proc/hit_component(amount, attack_dir, always_hits = FALSE)
 	for(var/obj/item/mecha_parts/mecha_equipment/shield_generator/generator in flat_equipment)
 		if(generator.activated && generator.powered())
 			amount *= 1 - generator.absorb_fraction
 	if(amount < 1 || !body)
-		return null
+		return amount
 	var/list/components = get_hittable_components(attack_dir)
 	if(!length(components))
-		return null
+		return amount
 	if(!always_hits)
 		components["nothing"] = 4
 	var/obj/item/component = pick_weight(components)
 	if(!istype(component))
-		return null
+		return amount
+	var/capacity = component.get_component_condition() * component.mech_component_health
 	component.damage_component(amount)
 	var/broken = component.is_component_broken()
 	playsound(src, broken ? 'sound/mecha/critdestr.ogg' : SFX_SPARKS, 50, TRUE)
 	spark_system?.start()
 	to_chat(occupants, "[icon2html(src, occupants)][span_userdanger("[capitalize(component.name)] [broken ? "broken" : "hit"]!")]")
 	log_message("[component] took [amount] damage and is [component.get_component_status()].", LOG_MECHA)
-	return component
+	return max(0, amount - capacity)
 
 /// Called when a fitted component is damaged or repaired.
 /obj/vehicle/sealed/mecha/modular/proc/component_changed(obj/item/component)

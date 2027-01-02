@@ -252,7 +252,10 @@
 	rolled_zone = zone
 
 /obj/vehicle/sealed/mecha/modular/bullet_act(atom/movable/projectile/proj)
-	var/zone = proj == rolled_projectile ? rolled_zone : roll_hit_zone(proj)
+	// A contact jet hits the same part that set off the warhead.
+	var/atom/movable/projectile/hitscan/heat_jet/jet = proj
+	var/already_rolled = proj == rolled_projectile || (istype(jet) && jet.carrier && jet.carrier == rolled_projectile)
+	var/zone = already_rolled ? rolled_zone : roll_hit_zone(proj)
 	rolled_projectile = null
 	rolled_zone = null
 	if(!zone)
@@ -271,21 +274,44 @@
 		proj.penetration = max(proj.penetration - past[2], 0)
 		plate_penetration_left = max(proj.ammo.penetration - past[2], 0)
 	var/mob/living/pilot
-	var/pilot_share = get_pilot_share(proj)
-	if(pilot_share > 0)
-		pilot = pick_pilot()
-	// Missing the pilot, it can hit something else in there. A HEAT jet goes through both.
-	var/shaped_charge = is_shaped_charge(proj.ammo)
-	if(!pilot || shaped_charge)
-		var/component_share = get_component_share(proj, REVERSE_DIR(proj.dir))
-		if(component_share > 0)
-			hit_component(proj.damage * component_share, REVERSE_DIR(proj.dir), shaped_charge)
-	// The pilot gets their share and the exosuit the rest: never more damage in all than the shot
-	// carries.
-	var/carried = proj.damage
-	var/pilot_damage = pilot ? carried * pilot_share : 0
-	if(pilot_damage < carried)
-		proj.damage = carried - pilot_damage
+	var/attack_dir = REVERSE_DIR(proj.dir)
+	var/hull_damage = proj.damage
+	var/pilot_damage = 0
+	var/datum/ammo/heat_jet/jet_ammo = proj.ammo
+	if(istype(jet_ammo) && zone == BODY_ZONE_CHEST && body && !(mecha_flags & (SILICON_PILOT|CANNOT_OVERPENETRATE)))
+		// Roll coverage once. Exposure only determines whether the jet finds a pilot.
+		var/rating = 0
+		var/through = 1
+		if(!body.is_wrecked() && prob(body.get_pilot_coverage(attack_dir, dir)))
+			rating = get_cockpit_rating(BULLET, attack_dir)
+			through = jet_ammo.cockpit_share(proj.penetration, rating, get_cockpit_penetration(BULLET, proj.penetration, attack_dir))
+		else if(body.get_hit_side(attack_dir, dir) == MECH_HIT_REAR)
+			through -= body.rear_frame_share
+		var/inside = proj.damage * through
+		hull_damage -= inside
+		if(inside > 0)
+			if(prob(body.pilot_exposure))
+				pilot = pick_pilot()
+			var/remaining = inside
+			if(pilot)
+				pilot_damage = jet_ammo.strike_living(jet, pilot, zone, inside, proj.penetration * through, rating)
+				remaining = istype(jet) ? jet.exit_damage : inside - pilot_damage
+			var/leftover = hit_component(remaining, attack_dir, TRUE)
+			if(istype(jet))
+				jet.exit_damage = leftover
+	else if(!istype(jet_ammo))
+		var/pilot_share = get_pilot_share(proj)
+		if(pilot_share > 0)
+			pilot = pick_pilot()
+		if(pilot)
+			pilot_damage = proj.damage * pilot_share
+			hull_damage -= pilot_damage
+		else
+			var/component_share = get_component_share(proj, attack_dir)
+			if(component_share > 0)
+				hit_component(proj.damage * component_share, attack_dir)
+	if(hull_damage > 0)
+		proj.damage = hull_damage
 		pending_hit_zone = zone
 		handling_projectile = TRUE
 		. = ..()
@@ -391,11 +417,15 @@
 /obj/vehicle/sealed/mecha/modular/proc/get_cockpit_penetration(armor_type, penetration, attack_dir)
 	if(!body || !armor_type)
 		return 0
+	var/rating = get_cockpit_rating(armor_type, attack_dir)
+	return clamp((penetration - rating * body.cockpit_armor) / max(rating, 1), 0, 1)
+
+/obj/vehicle/sealed/mecha/modular/proc/get_cockpit_rating(armor_type, attack_dir)
 	var/datum/armor/armour = get_hit_armor(body)
 	var/rating = armour.getRating(armor_type)
 	if(body.get_hit_side(attack_dir, dir) == MECH_HIT_REAR)
 		rating *= body.rear_armor_multiplier
-	return clamp((penetration - rating * body.cockpit_armor) / max(rating, 1), 0, 1)
+	return rating
 
 /**
  * An overwhelming blow or blast on the chest: if it's strong enough to get through the chassis
