@@ -99,7 +99,7 @@
 /turf/open/floor/mainship/red{
 	dir = 6
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "bJ" = (
 /obj/item/reagent_containers/glass/bucket,
 /turf/open/floor/tile/hydro,
@@ -124,6 +124,10 @@
 /obj/effect/urban/decal/road/lines4,
 /turf/open/urban/street/asphalt,
 /area/template_noop)
+"bX" = (
+/obj/machinery/smartfridge/food,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "cb" = (
 /obj/machinery/seed_extractor,
 /turf/open/floor/tile/hydro,
@@ -154,9 +158,8 @@
 	name = "Groundside Reactor Core Room"
 	})
 "cE" = (
-/obj/structure/window/framed/kutjevo/reinforced,
-/turf/open/floor/plating,
-/area/template_noop)
+/turf/open/openspace,
+/area/mainship/groundhq/ntf/sec)
 "cI" = (
 /obj/machinery/cic_maptable/drawable,
 /turf/open/floor/mainship/mono,
@@ -313,6 +316,17 @@
 /area/mainship/groundhq/ntf/medical/upper_medical{
 	name = "Groundside Medical"
 	})
+"fS" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 9
+	},
+/obj/structure/table/reinforced,
+/obj/machinery/processor{
+	pixel_x = 2;
+	pixel_y = 11
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "fY" = (
 /obj/machinery/light{
 	dir = 8
@@ -333,12 +347,29 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"gj" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/obj/structure/closet/secure_closet/freezer/fridge,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "gm" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1
 	},
 /turf/open/floor/tile/hydro,
 /area/mainship/groundhq/ntf/hydro)
+"gq" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/machinery/deepfryer,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "gx" = (
 /obj/machinery/computer/sleep_console,
 /turf/open/floor/mainship/sterile/dark,
@@ -346,8 +377,7 @@
 	name = "Groundside Medical"
 	})
 "gI" = (
-/obj/vehicle/sealed/armored/multitile/mrap,
-/turf/open/urban/street/asphalt,
+/turf/open/floor/mainship/plate/outline,
 /area/template_noop)
 "gK" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -412,6 +442,7 @@
 	name = "Groundside Requisitions"
 	})
 "it" = (
+/obj/machinery/computer/security/telescreen/entertainment/box_tv,
 /turf/open/floor/mainship/red{
 	dir = 9
 	},
@@ -434,10 +465,21 @@
 	},
 /turf/open/floor/wood,
 /area/mainship/hallways/ntf/dorm1)
+"iE" = (
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
+"iM" = (
+/obj/effect/turf_decal/siding/white,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "iN" = (
 /obj/structure/cable,
 /turf/open/floor/tile/hydro,
 /area/mainship/groundhq/ntf/hydro)
+"iZ" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "jb" = (
 /obj/structure/bed/chair/sofa/right{
 	dir = 8
@@ -526,6 +568,9 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"jX" = (
+/turf/open/floor/mainship/floor,
+/area/template_noop)
 "ke" = (
 /obj/effect/landmark/start/job/captain,
 /obj/structure/bed/chair/office/dark{
@@ -589,6 +634,17 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"lL" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/obj/structure/table/reinforced,
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/item/tool/kitchen/knife,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "lM" = (
 /turf/open/floor/mainship/mono,
 /area/mainship/squads/req{
@@ -681,12 +737,16 @@
 	dir = 4
 	},
 /area/mainship/groundhq/ntf/sec)
+"mZ" = (
+/obj/machinery/griddle/stand,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "nf" = (
 /obj/machinery/vending/uniform_supply,
 /turf/open/floor/mainship/red{
 	dir = 5
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "ng" = (
 /obj/machinery/vending/nanomed,
 /turf/closed/wall/mainship,
@@ -711,7 +771,7 @@
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "nm" = (
 /obj/machinery/exportpad,
 /turf/open/floor/mainship/mono,
@@ -797,6 +857,10 @@
 "nS" = (
 /turf/closed/wall/mainship,
 /area/mainship/groundhq/ntf/hydro)
+"nZ" = (
+/obj/structure/flora/pottedplant/twentyone,
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "og" = (
 /obj/effect/urban/decal/road/road_edge,
 /obj/effect/urban/decal/road/lines1,
@@ -804,7 +868,7 @@
 /area/template_noop)
 "ok" = (
 /obj/effect/ai_node,
-/turf/open/floor/mainship/mono,
+/turf/open/floor/mainship/plate,
 /area/template_noop)
 "op" = (
 /obj/structure/bed,
@@ -836,7 +900,7 @@
 /turf/open/floor/plating/mainship,
 /area/mainship/groundhq/ntf/command/cic)
 "os" = (
-/turf/closed/wall/kutjevo,
+/turf/open/space/basic,
 /area/template_noop)
 "ou" = (
 /obj/structure/toilet,
@@ -899,6 +963,10 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"pm" = (
+/obj/structure/cable,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "po" = (
 /obj/machinery/door/airlock/mainship/generic{
 	dir = 1;
@@ -923,6 +991,22 @@
 	},
 /turf/open/floor/wood,
 /area/mainship/hallways/ntf/dorm1)
+"pT" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/obj/structure/transmitter/cult_net/desk{
+	phone_category = "Church Base";
+	pixel_x = 4;
+	phone_id = "Kitchen"
+	},
+/obj/machinery/coffeemaker/impressa{
+	pixel_y = 15
+	},
+/obj/item/storage/box/coffeepack,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "pW" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/firedoor/mainship{
@@ -957,6 +1041,39 @@
 /area/mainship/groundhq/ntf/medical/upper_medical{
 	name = "Groundside Medical"
 	})
+"qg" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 5
+	},
+/obj/structure/table/reinforced,
+/obj/machinery/chem_dispenser/beer{
+	pixel_y = 22;
+	pixel_x = -5
+	},
+/obj/structure/extinguisher_cabinet{
+	dir = 8
+	},
+/obj/item/reagent_containers/food/drinks/shaker{
+	pixel_x = 9;
+	pixel_y = 18
+	},
+/obj/item/tool/soap/nanotrasen{
+	desc = "A bar of soap handmade by the Church of Evolution. Features a stylized depiction of a Xenomorph Larva and smells of Lavender."
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
+"qk" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 6
+	},
+/obj/structure/table/reinforced,
+/obj/item/tool/kitchen/knife/butcher,
+/obj/item/reagent_containers/food/snacks/monkeycube/wrapped/stokcube,
+/obj/item/reagent_containers/food/snacks/monkeycube/wrapped/farwacube,
+/obj/item/reagent_containers/food/snacks/monkeycube/wrapped/neaeracube,
+/obj/item/reagent_containers/food/snacks/monkeycube/wrapped,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "qp" = (
 /obj/machinery/keycard_auth,
 /turf/closed/wall/mainship,
@@ -1076,6 +1193,11 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"rs" = (
+/obj/machinery/door/airlock/multi_tile/mainship/generic/canteen,
+/obj/effect/mapping_helpers/airlock_autoname,
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "rw" = (
 /obj/structure/barricade/railing{
 	dir = 8
@@ -1122,6 +1244,11 @@
 	},
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hallways/ntf/dorm1)
+"sj" = (
+/obj/effect/urban/decal/road/lines4,
+/obj/vehicle/sealed/armored/multitile/mrap,
+/turf/open/urban/street/asphalt,
+/area/template_noop)
 "sm" = (
 /turf/open/urban/street/sidewalk{
 	dir = 9
@@ -1254,6 +1381,11 @@
 /obj/structure/table/mainship,
 /turf/open/floor/plating/mainship,
 /area/mainship/groundhq/ntf/command/cic)
+"uq" = (
+/obj/machinery/door/airlock/urban/personal_solid_white,
+/obj/effect/mapping_helpers/airlock_autoname,
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "uD" = (
 /obj/machinery/camera/autoname/mainship,
 /obj/structure/barricade/railing,
@@ -1261,6 +1393,27 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"uO" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 5
+	},
+/obj/structure/closet/secure_closet/freezer/kitchen,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
+"uR" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/obj/machinery/light/blue{
+	dir = 1
+	},
+/obj/structure/closet/secure_closet/freezer/meat,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
+"uU" = (
+/obj/machinery/stove,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "uW" = (
 /obj/machinery/light{
 	dir = 1
@@ -1320,7 +1473,7 @@
 /area/mainship/hallways/ntf/dorm1)
 "vn" = (
 /turf/open/floor/glass,
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "vt" = (
 /obj/machinery/light/small,
 /obj/structure/largecrate/guns,
@@ -1371,7 +1524,7 @@
 /turf/open/floor/mainship/red{
 	dir = 1
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "vW" = (
 /obj/machinery/power/terminal,
 /obj/structure/cable,
@@ -1410,6 +1563,12 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"wA" = (
+/obj/structure/bed/chair/alt{
+	dir = 1
+	},
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "wF" = (
 /obj/structure/largecrate/supply/supplies/mre,
 /turf/open/floor/mainship/cargo,
@@ -1432,7 +1591,7 @@
 	dir = 1
 	},
 /turf/open/floor/mainship/red,
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "wL" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 6
@@ -1445,6 +1604,24 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"wU" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/obj/machinery/drying_rack/dehydrator,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
+"xe" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/obj/machinery/chem_dispenser/soda{
+	pixel_y = 22
+	},
+/obj/item/storage/box/cooking_kit,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "xh" = (
 /obj/machinery/computer/guestpass,
 /obj/machinery/light{
@@ -1459,7 +1636,7 @@
 /turf/open/floor/mainship/red/corner{
 	dir = 1
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "xv" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 1
@@ -1542,7 +1719,7 @@
 /turf/open/floor/mainship/red{
 	dir = 1
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "yq" = (
 /obj/machinery/door/airlock/multi_tile/mainship/personalglass{
 	dir = 2
@@ -1661,6 +1838,7 @@
 /obj/item/pizzabox/meat{
 	pixel_y = 8
 	},
+/obj/machinery/computer/security/telescreen/entertainment/box_tv,
 /turf/open/floor/wood,
 /area/mainship/hallways/ntf/dorm1)
 "zM" = (
@@ -1760,6 +1938,15 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"AK" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/obj/structure/sink{
+	dir = 8
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "AL" = (
 /obj/docking_port/stationary/marine_dropship/crash_target,
 /turf/open/floor/mainship/mono,
@@ -1787,7 +1974,7 @@
 /turf/open/floor/mainship/red{
 	dir = 10
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "Bw" = (
 /obj/machinery/sleeper,
 /turf/open/floor/mainship/sterile/side{
@@ -1801,6 +1988,20 @@
 /obj/item/bedsheet/ce,
 /turf/open/floor/wood,
 /area/mainship/hallways/ntf/dorm1)
+"BK" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/siding/white{
+	pixel_y = -1
+	},
+/obj/machinery/door/airlock/freezer{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock_autoname,
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "BL" = (
 /obj/structure/bed,
 /obj/item/bedsheet/brown,
@@ -1932,6 +2133,11 @@
 /obj/machinery/camera/autoname,
 /turf/open/floor/tile/hydro,
 /area/mainship/groundhq/ntf/hydro)
+"Eh" = (
+/obj/effect/turf_decal/siding/white,
+/obj/structure/table/reinforced,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Em" = (
 /obj/structure/table/mainship,
 /obj/machinery/faxmachine/cic,
@@ -1941,12 +2147,47 @@
 /obj/structure/cable,
 /turf/open/floor/mainship/red,
 /area/mainship/groundhq/ntf/sec)
+"ED" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/obj/machinery/microwave{
+	pixel_x = -4;
+	pixel_y = 10
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "EF" = (
 /turf/template_noop,
 /area/template_noop)
+"EG" = (
+/obj/effect/turf_decal/siding/white,
+/obj/machinery/vending/boozeomat,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
+"ET" = (
+/obj/structure/cable,
+/obj/machinery/door/airlock/urban/personal_solid_white,
+/obj/effect/mapping_helpers/airlock_autoname,
+/obj/effect/turf_decal/siding/white/end,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "EV" = (
 /turf/open/urban/street/sidewalk,
 /area/template_noop)
+"EX" = (
+/obj/effect/turf_decal/siding/dark,
+/obj/structure/kitchenspike,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
+"EY" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/obj/structure/closet/secure_closet/freezer/kitchen,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Fd" = (
 /turf/open/floor/mainship/cargo,
 /area/mainship/groundhq/ntf/engineering/engine_core{
@@ -1963,7 +2204,7 @@
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "Fp" = (
 /obj/machinery/light{
 	dir = 4
@@ -2001,7 +2242,7 @@
 "FL" = (
 /obj/structure/barricade/railing,
 /turf/open/floor/mainship/mono,
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "Gg" = (
 /obj/structure/table/mainship,
 /obj/machinery/computer/med_data/laptop{
@@ -2020,6 +2261,15 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"Gt" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 8
+	},
+/obj/structure/sink{
+	dir = 8
+	},
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Gu" = (
 /obj/machinery/door/airlock/mainship/engineering/engine,
 /turf/open/floor/mainship/mono,
@@ -2147,7 +2397,7 @@
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "HX" = (
 /obj/structure/stairs/multiz/directional{
 	icon = 'icons/turf/prison.dmi';
@@ -2170,6 +2420,13 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"Is" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "It" = (
 /turf/open/floor/tile/hydro,
 /area/mainship/groundhq/ntf/hydro)
@@ -2209,6 +2466,15 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"Je" = (
+/obj/structure/closet/secure_closet/freezer/meat,
+/obj/item/reagent_containers/food/snacks/raw_lizard_sausage,
+/obj/item/reagent_containers/food/snacks/raw_lizard_sausage,
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Jf" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /turf/open/floor/mainship/cargo/arrow{
@@ -2217,6 +2483,9 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"Jh" = (
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Jk" = (
 /obj/structure/largecrate/guns/merc,
 /turf/open/floor/mainship/cargo,
@@ -2284,6 +2553,10 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"JL" = (
+/obj/structure/cable,
+/turf/open/floor/mainship/floor,
+/area/template_noop)
 "Kd" = (
 /obj/structure/noticeboard,
 /turf/closed/wall/mainship,
@@ -2316,6 +2589,7 @@
 "Kx" = (
 /obj/structure/table,
 /obj/item/camera,
+/obj/machinery/computer/security/telescreen/entertainment/box_tv,
 /turf/open/floor/wood,
 /area/mainship/hallways/ntf/dorm1)
 "Kz" = (
@@ -2417,6 +2691,16 @@
 	},
 /turf/open/floor/plating/platebotc,
 /area/mainship/groundhq/ntf/hydro)
+"MI" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 10
+	},
+/obj/structure/closet/crate/freezer/rations,
+/obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/dank/raw,
+/obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket/raw,
+/obj/item/reagent_containers/food/snacks/sliceable/pizzapasta/donkpocket/raw,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "MM" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
@@ -2432,6 +2716,7 @@
 /obj/item/reagent_containers/cup/glass/drinkingglass{
 	pixel_x = 5
 	},
+/obj/machinery/computer/security/telescreen/entertainment/box_tv,
 /turf/open/floor/wood,
 /area/mainship/hallways/ntf/dorm1)
 "MT" = (
@@ -2446,7 +2731,7 @@
 /obj/item/clothing/glasses/sunglasses/sechud,
 /obj/structure/closet/secure_closet/military_police,
 /turf/open/floor/mainship/red/full,
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "MV" = (
 /turf/open/urban/street/sidewalk{
 	dir = 1
@@ -2494,7 +2779,7 @@
 /turf/open/floor/mainship/red{
 	dir = 9
 	},
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "Nw" = (
 /obj/structure/bed,
 /obj/item/bedsheet/blue,
@@ -2506,6 +2791,18 @@
 	},
 /turf/open/floor/tile/hydro,
 /area/mainship/groundhq/ntf/hydro)
+"NI" = (
+/obj/effect/turf_decal/siding/white,
+/obj/structure/table/reinforced,
+/obj/item/reagent_containers/food/snacks/sliceable/pastries/holy_cake{
+	pixel_y = 4;
+	layer = 3.1
+	},
+/obj/item/storage/kitchen_tray{
+	pixel_y = 7
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "NM" = (
 /obj/machinery/light{
 	dir = 1
@@ -2544,7 +2841,17 @@
 /area/mainship/groundhq/ntf/sec)
 "Oo" = (
 /turf/open/floor/mainship/red,
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
+"Or" = (
+/obj/structure/table/wood/fancy,
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
+"Ow" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "OA" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk,
@@ -2552,6 +2859,12 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"OB" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 4
+	},
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "OH" = (
 /obj/structure/cable,
 /turf/open/floor/mainship/floor,
@@ -2622,6 +2935,14 @@
 "PI" = (
 /turf/open/floor/plating/mainship,
 /area/template_noop)
+"PO" = (
+/obj/machinery/power/apc/hyper{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/effect/turf_decal/siding/dark,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "PS" = (
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/open/floor/mainship/red{
@@ -2638,6 +2959,16 @@
 	},
 /turf/open/floor/plating/mainship,
 /area/mainship/groundhq/ntf/command/cic)
+"Qr" = (
+/obj/effect/turf_decal/siding/dark,
+/obj/machinery/monkey_recycler,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
+"Qu" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/siding/dark,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "QM" = (
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 2
@@ -2649,6 +2980,13 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"QU" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/machinery/vending/dinnerware,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "QW" = (
 /obj/structure/window/framed/kutjevo/reinforced,
 /turf/open/floor/plating,
@@ -2672,15 +3010,20 @@
 	name = "Groundside Requisitions"
 	})
 "Rg" = (
-/turf/open/floor/mainship/red{
+/obj/structure/barricade/railing{
 	dir = 8
 	},
+/turf/open/floor/mainship/mono,
 /area/template_noop)
 "Rj" = (
 /turf/open/urban/street/sidewalk{
 	dir = 6
 	},
 /area/template_noop)
+"Rk" = (
+/obj/effect/turf_decal/siding/dark,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Rl" = (
 /obj/machinery/power/terminal{
 	dir = 1
@@ -2693,6 +3036,13 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"Rx" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/obj/machinery/vending/dinnerware,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "RA" = (
 /obj/structure/table/mainship,
 /obj/machinery/computer/atmos_alert,
@@ -2706,7 +3056,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/red,
-/area/template_noop)
+/area/mainship/groundhq/ntf/sec)
 "RF" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/junction{
@@ -2794,6 +3144,13 @@
 	},
 /turf/open/floor/plating/mainship,
 /area/template_noop)
+"SD" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
+	},
+/obj/machinery/biogenerator,
+/turf/open/floor/freezer,
+/area/mainship/groundhq/cult/living/cafeteria)
 "SI" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
 	dir = 8;
@@ -2842,6 +3199,23 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"SX" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 6
+	},
+/obj/structure/table/reinforced,
+/obj/item/book/manual/chef_recipes,
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
+/obj/item/reagent_containers/food/snacks/syndicake{
+	name = "Evo-Cakes"
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "SY" = (
 /obj/structure/window/reinforced/toughened{
 	dir = 1
@@ -2903,6 +3277,10 @@
 /obj/machinery/flasher/brig/cell1,
 /turf/open/floor/mainship/black/full,
 /area/mainship/groundhq/ntf/sec)
+"TF" = (
+/obj/structure/bed/chair/alt,
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "TG" = (
 /obj/structure/rack,
 /obj/item/xeno_iff_tag,
@@ -2965,6 +3343,16 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"Ug" = (
+/obj/effect/turf_decal/siding/white,
+/obj/structure/table/reinforced,
+/obj/item/reagent_containers/food/condiment/peppermill,
+/obj/item/reagent_containers/food/condiment/saltshaker,
+/obj/machinery/reagentgrinder{
+	pixel_y = 9
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Uh" = (
 /obj/machinery/door/firedoor/mainship,
 /obj/structure/cable,
@@ -2981,6 +3369,13 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"Uw" = (
+/obj/structure/table/reinforced,
+/obj/machinery/chem_dispenser/beer{
+	dir = 4
+	},
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Uz" = (
 /turf/open/floor/mainship/red{
 	dir = 6
@@ -3066,6 +3461,10 @@
 /obj/structure/cable,
 /turf/open/floor/plating/ground/desertdam/asphalt/cement,
 /area/template_noop)
+"VR" = (
+/obj/machinery/oven/range,
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "VW" = (
 /obj/structure/window/framed/colony,
 /obj/machinery/door/poddoor/shutters/mainship/open{
@@ -3091,9 +3490,8 @@
 	name = "Groundside Reactor Core Room"
 	})
 "Wh" = (
-/obj/docking_port/stationary/marine_dropship/minidropship/based,
-/turf/open/floor/plating/mainship,
-/area/template_noop)
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Wi" = (
 /obj/structure/table/mainship,
 /obj/machinery/cell_charger,
@@ -3101,6 +3499,9 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"Wn" = (
+/turf/closed/wall/urban,
+/area/mainship/groundhq/cult/living/cafeteria)
 "Wv" = (
 /obj/machinery/vending/armor_supply,
 /turf/open/floor/mainship/mono,
@@ -3114,6 +3515,14 @@
 /area/mainship/groundhq/ntf/engineering/engine_core{
 	name = "Groundside Reactor Core Room"
 	})
+"WB" = (
+/obj/structure/table/reinforced,
+/obj/machinery/chem_dispenser/soda{
+	dir = 4
+	},
+/obj/item/storage/box/drinkingglasses,
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "WI" = (
 /obj/structure/barricade/railing{
 	dir = 1
@@ -3132,8 +3541,8 @@
 	name = "Groundside Requisitions"
 	})
 "Xj" = (
-/obj/vehicle/sealed/armored/multitile/mrap/logi,
-/turf/open/urban/street/asphalt,
+/obj/machinery/floodlight/landing/hq,
+/turf/open/floor/mainship/plate/outline,
 /area/template_noop)
 "Xl" = (
 /obj/machinery/door_display/research_cell/brig/cell1,
@@ -3163,9 +3572,7 @@
 	name = "Groundside Requisitions"
 	})
 "XC" = (
-/turf/open/floor/mainship/red{
-	dir = 1
-	},
+/turf/open/floor/mainship/plate,
 /area/template_noop)
 "XJ" = (
 /obj/structure/sink/bathroom{
@@ -3242,6 +3649,10 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"Ze" = (
+/obj/machinery/computer/security/telescreen/entertainment,
+/turf/open/floor/mainship/plate,
+/area/mainship/groundhq/cult/living/cafeteria)
 "ZB" = (
 /obj/structure/cable,
 /obj/machinery/vending/hydronutrients,
@@ -3258,6 +3669,13 @@
 /area/mainship/squads/req{
 	name = "Groundside Requisitions"
 	})
+"ZN" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/turf/open/floor/tile/white/hall/full,
+/area/mainship/groundhq/cult/living/cafeteria)
 
 (1,1,1) = {"
 EF
@@ -3933,17 +4351,17 @@ EF
 EF
 EF
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
 EF
 EF
 EF
@@ -3983,17 +4401,17 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+SD
+Gt
+MI
+Wn
+fS
+AK
+gq
+Rx
+wU
+Wn
 EF
 EF
 EF
@@ -4033,17 +4451,17 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+EY
+Jh
+PO
+Wn
+ED
+Wh
+Wh
+Wh
+iM
+Wn
 EF
 EF
 EF
@@ -4083,17 +4501,17 @@ Xv
 Xv
 Xv
 EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+uR
+Jh
+Qu
+BK
+Is
+pm
+mZ
+Wh
+Eh
+Wn
 EF
 EF
 EF
@@ -4133,17 +4551,17 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+gj
+Jh
+Rk
+Wn
+QU
+pm
+uU
+Wh
+NI
+Wn
 EF
 EF
 EF
@@ -4183,17 +4601,17 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+Je
+Jh
+Qr
+Wn
+pT
+pm
+VR
+Wh
+Ug
+Wn
 EF
 EF
 EF
@@ -4233,17 +4651,17 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+EY
+Jh
+EX
+Wn
+xe
+pm
+Wh
+Wh
+EG
+Wn
 EF
 EF
 EF
@@ -4283,17 +4701,17 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+uO
+OB
+qk
+Wn
+qg
+ZN
+Ow
+lL
+SX
+Wn
 EF
 EF
 EF
@@ -4333,17 +4751,17 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
+ET
+bX
+Wn
+Wn
+Wn
 EF
 EF
 EF
@@ -4383,17 +4801,17 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+jX
+jX
+rs
+iE
+iE
+iE
+iZ
+iE
+iE
+iE
+Wn
 EF
 EF
 EF
@@ -4434,16 +4852,16 @@ Xv
 Xv
 Xv
 Xv
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+JL
+iZ
+iZ
+iZ
+iZ
+iZ
+iE
+iE
+iE
+Wn
 EF
 EF
 EF
@@ -4485,15 +4903,15 @@ VP
 VP
 yy
 hJ
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+Wn
+Wn
+Wn
+uq
+Wn
+Wn
+Wn
+Wn
 EF
 EF
 EF
@@ -4536,14 +4954,14 @@ og
 GX
 EF
 EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+WB
+Uw
+iE
+TF
+Or
+wA
+Wn
 EF
 EF
 EF
@@ -4586,14 +5004,14 @@ Tt
 GX
 EF
 EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+Ze
+iE
+iE
+iE
+iE
+nZ
+Wn
 EF
 EF
 EF
@@ -4636,14 +5054,14 @@ bU
 GX
 EF
 EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+TF
+Or
+wA
+TF
+Or
+wA
+Wn
 EF
 EF
 EF
@@ -4686,14 +5104,14 @@ VP
 HX
 EF
 EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+TF
+Or
+wA
+TF
+Or
+wA
+Wn
 EF
 EF
 EF
@@ -4736,14 +5154,14 @@ VP
 Xv
 EF
 EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+TF
+Or
+wA
+TF
+Or
+wA
+Wn
 EF
 EF
 EF
@@ -4786,14 +5204,14 @@ VP
 Xv
 EF
 EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
-EF
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
+Wn
 EF
 EF
 EF
@@ -4926,7 +5344,7 @@ MV
 PI
 PI
 PI
-Wh
+PI
 PI
 PI
 PI
@@ -5615,25 +6033,25 @@ EF
 EF
 EF
 EF
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
+gI
+gI
+gI
+gI
+gI
+gI
+XC
+XC
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
 EF
 EF
 EF
@@ -5664,27 +6082,27 @@ EF
 EF
 EF
 EF
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
+gI
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+gI
 EF
 EF
 EF
@@ -5714,27 +6132,27 @@ EF
 EF
 EF
 EF
-nO
-nO
+gI
+XC
+Xj
 EF
+gI
+gI
+XC
+gI
+gI
 EF
-nO
-nO
-nO
-nO
-nO
+XC
 EF
-nO
+gI
+gI
+XC
+gI
+gI
 EF
-nO
-nO
-nO
-nO
-nO
-EF
-EF
-nO
-nO
+Xj
+XC
+gI
 EF
 EF
 EF
@@ -5764,27 +6182,27 @@ EF
 EF
 EF
 EF
-nO
-nO
+gI
+XC
 EF
+Xj
+gI
+gI
+XC
+gI
+gI
 EF
-nO
-nO
-nO
-nO
-nO
+XC
 EF
-nO
+gI
+gI
+XC
+gI
+gI
+Xj
 EF
-nO
-nO
-nO
-nO
-nO
-EF
-EF
-nO
-nO
+XC
+gI
 EF
 EF
 EF
@@ -5814,27 +6232,27 @@ EF
 EF
 EF
 EF
-nO
-nO
-nO
-nO
-nO
-nO
+gI
+XC
+XC
+XC
+XC
+XC
 ok
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+gI
 EF
 EF
 EF
@@ -5864,27 +6282,27 @@ EF
 EF
 EF
 EF
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
+gI
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
 ok
-nO
-nO
-nO
-nO
+os
+XC
+XC
+gI
 EF
 EF
 EF
@@ -5914,27 +6332,27 @@ EF
 EF
 EF
 EF
-nO
-nO
+gI
+XC
 EF
+Xj
+gI
+gI
+XC
+gI
+gI
 EF
-nO
-nO
-nO
-nO
-nO
+XC
 EF
-nO
+gI
+gI
+XC
+XC
+gI
+Xj
 EF
-nO
-nO
-nO
-nO
-nO
-EF
-EF
-nO
-nO
+XC
+gI
 EF
 EF
 EF
@@ -5964,27 +6382,27 @@ EF
 EF
 EF
 EF
-nO
-nO
+gI
+XC
+Xj
 EF
+gI
+gI
+XC
+gI
+gI
 EF
-nO
-nO
-nO
-nO
-nO
+XC
 EF
-nO
+gI
+gI
+XC
+XC
+gI
 EF
-nO
-nO
-nO
-nO
-nO
-EF
-EF
-nO
-nO
+Xj
+XC
+gI
 EF
 EF
 EF
@@ -6014,27 +6432,27 @@ EF
 EF
 EF
 EF
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
+gI
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+XC
+gI
 EF
 EF
 EF
@@ -6065,25 +6483,25 @@ EF
 EF
 EF
 EF
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
+gI
 EF
 EF
 EF
@@ -6970,13 +7388,13 @@ vf
 vf
 vf
 vf
-os
-os
-os
-os
-os
-os
-os
+RM
+RM
+RM
+RM
+RM
+RM
+RM
 vf
 vf
 vf
@@ -7020,13 +7438,13 @@ vf
 vf
 vf
 vf
-os
+RM
 vn
 vn
 Nk
-Rg
+cZ
 Bs
-cE
+QW
 vf
 vf
 vf
@@ -7070,13 +7488,13 @@ vf
 vf
 vf
 vf
-os
+RM
 vn
 vn
 vU
 FL
-vf
 cE
+QW
 vf
 vf
 vf
@@ -7120,13 +7538,13 @@ vf
 vf
 vf
 vf
-os
+RM
 vn
 vn
 vU
 FL
-vf
 cE
+QW
 vf
 vf
 vf
@@ -7170,13 +7588,13 @@ vf
 vf
 vf
 vf
-os
-cE
-cE
+RM
+QW
+QW
 ym
-nO
+Pv
 RC
-os
+RM
 vf
 vf
 vf
@@ -7220,13 +7638,13 @@ vf
 vf
 vf
 vf
-cE
+QW
 MT
 MT
 xi
-nO
+Pv
 Oo
-cE
+QW
 vf
 vf
 vf
@@ -7243,7 +7661,7 @@ dn
 Mv
 zM
 VP
-Xv
+ld
 Xv
 Fv
 Xv
@@ -7270,13 +7688,13 @@ vf
 vf
 vf
 vf
-cE
-XC
-nO
-nO
-nO
+QW
+Jm
+Pv
+Pv
+Pv
 wK
-cE
+QW
 vf
 vf
 vf
@@ -7293,7 +7711,7 @@ YV
 jj
 zM
 VP
-Xv
+ld
 Xv
 Xv
 Xv
@@ -7320,13 +7738,13 @@ vf
 vf
 vf
 vf
-cE
+QW
 nf
 Fg
 HS
 nk
 bE
-cE
+QW
 vf
 vf
 vf
@@ -7343,7 +7761,7 @@ jb
 pI
 zM
 VP
-Xv
+ld
 Xv
 Xv
 Xv
@@ -7370,13 +7788,13 @@ vf
 vf
 vf
 vf
-os
-cE
-cE
-os
-cE
-cE
-os
+RM
+QW
+QW
+RM
+QW
+QW
+RM
 vf
 vf
 vf
@@ -7393,7 +7811,7 @@ zM
 zM
 zM
 VP
-Xv
+ld
 Xv
 Xv
 Xv
@@ -7637,9 +8055,9 @@ vf
 vf
 ld
 ld
-Tt
-Tt
-Tt
+ld
+ld
+ld
 Tt
 Tt
 Tt
@@ -7687,9 +8105,9 @@ vf
 vf
 nM
 ld
-ey
-At
-ey
+Tt
+Tt
+Tt
 Tt
 Tt
 Tt
@@ -7737,9 +8155,9 @@ vf
 vf
 nM
 ld
-Tt
-Tt
-Tt
+ey
+ey
+ey
 Tt
 Tt
 Tt
@@ -7788,7 +8206,7 @@ vf
 nM
 ld
 Tt
-Xj
+Tt
 Tt
 Tt
 Tt
@@ -7937,9 +8355,9 @@ vf
 vf
 vf
 jJ
-Tt
-gI
-Tt
+ey
+ey
+ey
 Tt
 Tt
 Tt
@@ -7987,9 +8405,9 @@ vf
 vf
 vf
 jJ
-ey
-ey
-ey
+Tt
+Tt
+Tt
 Tt
 Tt
 Tt
@@ -8037,13 +8455,13 @@ vf
 vf
 vf
 jJ
-ld
-ld
-ld
-ld
-ld
-ld
-ld
+ey
+ey
+ey
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8087,13 +8505,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8137,13 +8555,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+ey
+ey
+ey
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8187,13 +8605,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8237,13 +8655,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+ey
+At
+ey
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8287,13 +8705,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8337,13 +8755,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+ey
+At
+ey
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8387,13 +8805,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8437,13 +8855,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+ey
+ey
+ey
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8487,13 +8905,13 @@ vf
 vf
 vf
 jJ
-ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8521,29 +8939,29 @@ nO
 nO
 nO
 nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
-nO
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
+Rg
 ld
-Xv
-Xv
-Xv
-Xv
-Xv
-Xv
+ey
+sj
+ey
+Tt
+Tt
+Tt
+Tt
 ld
 Xv
 Xv
@@ -8586,7 +9004,7 @@ PI
 PI
 PI
 PI
-nO
+ld
 ld
 ld
 ld
@@ -9086,7 +9504,7 @@ PI
 PI
 PI
 PI
-nO
+Xj
 Yb
 qO
 wy

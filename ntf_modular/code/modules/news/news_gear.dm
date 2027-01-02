@@ -306,8 +306,18 @@ GLOBAL_LIST_EMPTY(live_broadcasts)
 /obj/machinery/computer/security/telescreen/entertainment
 	name = "wall TV"
 	desc = "It shows whatever is being broadcast. Usually that's nothing."
-	icon = 'icons/obj/machines/computer3.dmi' // The file it used before has no such picture.
+	icon = 'icons/obj/machines/computer.dmi'
+	icon_state = "security_det"
+	screen_overlay = "security_det_screen"
 	var/obj/item/radio/news/speaker/speaker
+
+/obj/machinery/computer/security/telescreen/entertainment/box_tv
+	name = "TV"
+	desc = "An old TV."
+	icon_state = "security_det"
+	screen_overlay = "security_det_screen"
+	circuit = null
+	density = TRUE
 
 /obj/machinery/computer/security/telescreen/entertainment/Initialize(mapload)
 	. = ..()
