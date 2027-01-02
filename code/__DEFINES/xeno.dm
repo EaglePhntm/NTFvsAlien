@@ -32,6 +32,14 @@
 #define RESIN_MEMBRANE "resin membrane"
 //#define WALL_RESIN_NEST "wall resin nest"
 #define LIGHT_TOWER "light tower"
+#define RESIN_WEB "resin web"
+#define HEALING_WEB "healing web"
+#define ARMORED_WEB "armored web"
+#define THORNY_WEB "thorny web"
+#define ACID_WEB "acid thorn web"
+#define SLEEPY_WEB "sleepy thorn web"
+#define EMP_WEB "EMP thorn web"
+#define STICKY_WEB "sticky web"
 
 //Special resin defines
 #define BULLETPROOF_WALL "bulletproof resin wall"

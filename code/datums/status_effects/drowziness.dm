@@ -22,6 +22,8 @@
 	owner.add_movespeed_modifier(MOVESPEED_ID_DROWSINESS, TRUE, 0, NONE, TRUE, stacks)
 
 /datum/status_effect/stacking/drowziness/stack_decay_effect()
+	if(!owner) // The last stack just wore off.
+		return
 	stack_decay = owner.get_resting_power()
 	owner.blur_eyes(2)
 

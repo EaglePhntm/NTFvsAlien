@@ -22,7 +22,7 @@
 
 /datum/action/ability/activable/xeno/web_spit
 	name = "Web Spit"
-	desc = "Spit a web to your target, this causes different effects depending on where you hit. Spitting the head causes the target to be temporarily blind, body and arms will cause the target to be weakened, and legs will snare the target for a brief while."
+	desc = "Spit a web that coats your target in webbing, making them much slower. It wears off as they move, or faster if they resist. Hitting the head also blinds them for a moment."
 	action_icon_state = "web_spit"
 	action_icon = 'icons/Xeno/actions/widow.dmi'
 	ability_cost = 125
@@ -41,6 +41,7 @@
 	newspit.generate_bullet(web_spit, web_spit.damage * SPIT_UPGRADE_BONUS(xeno_owner))
 	newspit.def_zone = xeno_owner.get_limbzone_target()
 
+	playsound(xeno_owner, 'sound/voice/alien/spitacid.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
 	newspit.fire_at(target, xeno_owner, xeno_owner, newspit.ammo.max_range)
 	succeed_activate()
 	add_cooldown()
@@ -72,9 +73,12 @@
 	var/atom/movable/projectile/newspit = new (get_turf(xeno_owner))
 
 	newspit.generate_bullet(leash_ball)
+	playsound(xeno_owner, 'sound/voice/alien/spitacid2.ogg', 40, TRUE, MEDIUM_SOUND_RANGE)
 	newspit.fire_at(target, xeno_owner, xeno_owner, newspit.ammo.max_range)
 	succeed_activate()
 	add_cooldown()
+
+#define COOLDOWN_LEASH_TUG "leash_tug"
 
 /obj/structure/xeno/aoe_leash
 	name = "Snaring Web"
@@ -114,8 +118,11 @@
 		ADD_TRAIT(snared_victim, TRAIT_LEASHED, src)
 		beams += beam(snared_victim, icon_state = "beam_web", time = INFINITY, max_distance = INFINITY)
 		RegisterSignal(snared_victim, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_dist))
+		snared_victim.do_jitter_animation(300, 1, 6)
+		snared_victim.balloon_alert_to_viewers("leashed!")
 	if(!length(beams))
 		return INITIALIZE_HINT_QDEL
+	playsound(src, SFX_ALIEN_RESIN_BUILD, 40, TRUE, MEDIUM_SOUND_RANGE)
 	QDEL_IN(src, leash_life)
 
 /// To remove beams after the leash_ball is destroyed and also unregister all victims
@@ -130,8 +137,16 @@
 /// Humans caught in the aoe_leash will be pulled back if they leave it's radius
 /obj/structure/xeno/aoe_leash/proc/check_dist(atom/source, atom/newloc, direction)
 	SIGNAL_HANDLER
-	if(get_dist(newloc, src) >= leash_radius)
-		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
+	if(get_dist(newloc, src) < leash_radius)
+		return
+	if(!TIMER_COOLDOWN_RUNNING(source, COOLDOWN_LEASH_TUG))
+		TIMER_COOLDOWN_START(source, COOLDOWN_LEASH_TUG, 1 SECONDS)
+		source.do_jitter_animation(150, 1, 3)
+		source.balloon_alert(source, "held by the leash!")
+		playsound(source, SFX_ALIEN_RESIN_MOVE, 25, TRUE, MEDIUM_SOUND_RANGE)
+	return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
+
+#undef COOLDOWN_LEASH_TUG
 
 /// This is so that xenos can remove leash balls
 /obj/structure/xeno/aoe_leash/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount = xeno_attacker.xeno_caste.melee_damage * xeno_attacker.xeno_melee_damage_modifier, damage_type = BRUTE, armor_type = MELEE, effects = TRUE, armor_penetration = xeno_attacker.xeno_caste.melee_ap, isrightclick = FALSE)
@@ -323,6 +338,8 @@
 	SIGNAL_HANDLER
 	if(!HAS_TRAIT(xeno_owner, TRAIT_BURROWED))
 		to_chat(xeno_owner, span_xenowarning("We start burrowing into the ground..."))
+		xeno_owner.do_jitter_animation(150, 2, 14)
+		playsound(xeno_owner, SFX_ALIEN_RESIN_MOVE, 25, TRUE, MEDIUM_SOUND_RANGE)
 		INVOKE_ASYNC(src, PROC_REF(xeno_burrow_doafter))
 		return
 	var/mob/living/carbon/human/hauled = xeno_owner.eaten_mob
@@ -342,6 +359,9 @@
 	add_cooldown()
 	owner.unbuckle_all_mobs(TRUE)
 	xeno_owner.get_up()
+	xeno_owner.do_jitter_animation(300, 1, 6)
+	xeno_owner.balloon_alert_to_viewers("bursts out!")
+	playsound(xeno_owner, SFX_ALIEN_RESIN_BREAK, 35, TRUE, MEDIUM_SOUND_RANGE)
 
 /// Called by xeno_burrow only when burrowing
 /datum/action/ability/xeno_action/burrow/proc/xeno_burrow_doafter()
@@ -351,6 +371,7 @@
 
 	if(hauled && HAS_TRAIT(hauled, TRAIT_HAULED))
 		hauled.forceMove(src)
+	owner.balloon_alert(owner, "burrowed")
 	to_chat(owner, span_xenowarning("We are now burrowed, hidden in plain sight and ready to strike."))
 	// This part here actually burrows the xeno
 	owner.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -505,6 +526,7 @@
 	web_beam = owner.beam(web_hook, icon_state = "beam_web", override_origin_pixel_x = 0)
 	RegisterSignals(web_hook, list(COMSIG_MOVABLE_POST_THROW, COMSIG_MOVABLE_IMPACT), PROC_REF(drag_widow), TRUE)
 	web_hook.throw_at(A, WIDOW_WEB_HOOK_RANGE, 3, owner, FALSE)
+	playsound(owner, 'sound/voice/alien/spitacid2.ogg', 30, TRUE, MEDIUM_SOUND_RANGE)
 	succeed_activate()
 	add_cooldown()
 
