@@ -943,6 +943,11 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		apply_status_effect(STATUS_EFFECT_SNIPED, shooter.fire_delay, WEAKREF(shooter))
 	return ..()
 
+/mob/living/carbon/xenomorph/do_projectile_hit(atom/movable/projectile/proj)
+	if(SEND_SIGNAL(src, COMSIG_XENO_PROJECTILE_IMPACT, proj) & COMPONENT_PROJECTILE_DEFLECTED)
+		return
+	return ..()
+
 ///visual and audio feedback for hits
 /atom/movable/projectile/proc/play_damage_effect(mob/M)
 	if(ammo.sound_hit)
@@ -994,7 +999,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 
 	var/feedback_flags = NONE
 	var/original_damage = damage
-	damage = modify_by_armor(damage, proj.armor_type, proj.penetration, proj.def_zone)
+	damage = modify_by_armor(damage, proj.armor_type, proj.penetration, proj.def_zone, angle2dir(proj.dir_angle + 180))
 	if(damage == original_damage)
 		feedback_flags |= BULLET_FEEDBACK_PEN
 	else if(!damage)

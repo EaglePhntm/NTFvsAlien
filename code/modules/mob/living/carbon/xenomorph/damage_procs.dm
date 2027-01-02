@@ -6,7 +6,11 @@
 
 	var/sunder_ratio = clamp(1 - ((sunder - hard_armor_remaining) * 0.01), 0, 1) //sunder is reduced by whatever remaining hardarmour there is
 
-	return clamp(damage_amount * (1 - ((get_soft_armor(armor_type, def_zone) * sunder_ratio - effective_penetration) * 0.01)), 0, damage_amount)
+	var/soft_armor_rating = get_soft_armor(armor_type, def_zone)
+	if(flank_armor_penalty && attack_dir && abs(closer_angle_difference(dir2angle(dir), dir2angle(attack_dir))) > 45)
+		soft_armor_rating -= flank_armor_penalty
+
+	return clamp(damage_amount * (1 - ((soft_armor_rating * sunder_ratio - effective_penetration) * 0.01)), 0, damage_amount)
 
 /mob/living/carbon/xenomorph/ex_act(severity)
 	if(status_flags & (INCORPOREAL|GODMODE))
@@ -60,7 +64,7 @@
 	if(isnum(blocked))
 		damage -= clamp(damage * (blocked - penetration) * 0.01, 0, damage)
 	else
-		damage = modify_by_armor(damage, blocked, penetration, def_zone)
+		damage = modify_by_armor(damage, blocked, penetration, def_zone, attacker ? get_dir(src, attacker) : null)
 
 	if(!damage) //no damage
 		return 0

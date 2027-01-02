@@ -64,6 +64,7 @@
 
 	mutations = list(
 		/datum/mutation_upgrade/shell/tough_rock,
+		/datum/mutation_upgrade/shell/heavy_crest,
 		/datum/mutation_upgrade/spur/earthquake,
 		/datum/mutation_upgrade/veil/friendly_chest
 	)
