@@ -378,9 +378,11 @@ GLOBAL_LIST_EMPTY(modular_mech_visor_masks)
 /proc/modular_mech_flatten_into(list/frames, image/piece, parent_color, offset_x, offset_y, base_plane, depth = 0, remaining = MECH_PILOT_MAX_LAYERS)
 	if(!remaining)
 		return 0
-	remaining--
-	if(!piece || !piece.alpha || depth >= MECH_PILOT_MAX_DEPTH)
+	if(!piece || !piece.alpha || piece.render_target || depth >= MECH_PILOT_MAX_DEPTH)
 		return remaining
+	// Render sources (the hair-under-hat clipping mask, Jaeger mask, etc.) are inputs to
+	// filters, not things to draw. Flattening one paints its mask icon as a plain white box.
+	remaining--
 	var/piece_color = piece.color || parent_color
 	var/x = offset_x + piece.pixel_x
 	var/y = offset_y + piece.pixel_y

@@ -791,6 +791,29 @@
 	loader.remove_occupant(driver)
 	TEST_ASSERT(!LAZYACCESS(loader.flat_pilot_cache, REF(driver)), "A pilot who left is still cached")
 
+	// Render sources in a pilot's appearance (the hair-under-hat clipping mask) feed filters
+	// rather than being drawn. Flattening one would paint its mask as a solid white box.
+	var/list/before = modular_mech_flatten(driver)
+	var/icon/white = icon('icons/blanks/32x32.dmi', "nothing")
+	white.DrawBox("#ffffff", 1, 1, 32, 32)
+	var/image/mask_source = image(white)
+	mask_source.render_target = "*test_hair_mask"
+	driver.overlays += mask_source
+	var/list/after = modular_mech_flatten(driver)
+	var/icon/before_south = before[SOUTH]
+	var/icon/after_south = after[SOUTH]
+	var/unchanged = before_south.Width() == after_south.Width() && before_south.Height() == after_south.Height()
+	if(unchanged)
+		for(var/x in 1 to before_south.Width())
+			for(var/y in 1 to before_south.Height())
+				if(before_south.GetPixel(x, y) != after_south.GetPixel(x, y))
+					unchanged = FALSE
+					break
+			if(!unchanged)
+				break
+	TEST_ASSERT(unchanged, "A render-target mask source is painted as a white box in the flattened pilot")
+	driver.overlays -= mask_source
+
 /// Equipment ported from Foundation: the gravitational catapult, the machete, the bulwark shield,
 /// the rotary plasma cutter, and the flash's and clamp's one-click controls.
 /datum/unit_test/modular_mech_foundation_equipment
