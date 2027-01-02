@@ -187,6 +187,8 @@ GLOBAL_LIST_INIT(no_sticky_resin, typecacheof(list(/obj/item/clothing/mask/faceh
 		CRASH("airburst() error: target [isnull(target) ? "null" : target] | proj [isnull(proj) ? "null" : proj]")
 
 	for(var/thing AS in orange(1, target))
+		if(is_behind_realspace_armour(thing, target)) //NTF EDIT: the hull of walk-in vehicles stops it
+			continue
 		if(isliving(thing))
 			var/mob/living/living_victim = thing
 			living_victim.visible_message(span_danger("[living_victim] is hit by backlash from \a [proj.name]!"),

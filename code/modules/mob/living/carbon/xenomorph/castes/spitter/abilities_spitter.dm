@@ -438,6 +438,8 @@ GLOBAL_LIST_INIT(globadier_grenade_types_list, list(
 		if(!cannotbuild)
 			new /obj/alien/resin/sticky/thin(resin_tile)
 	for(var/mob/living/carbon/human/affected AS in cheap_get_humans_near(src,1))
+		if(!can_touch_fake_z(src, affected)) //NTF EDIT: fake z levels
+			continue
 		affected.drop_all_held_items()
 		var/throwlocation = affected.loc
 		for(var/x in 1 to 2)
@@ -488,9 +490,13 @@ GLOBAL_LIST_INIT(globadier_grenade_types_list, list(
 	for(var/turf/effect_tile in filled_turfs(get_turf(src), 1, "square", pass_flags_checked = PASS_AIR))
 		new /obj/effect/temp_visual/heal(effect_tile)
 	for(var/mob/living/carbon/human/nerd in cheap_get_humans_near(src,1))
+		if(!can_touch_fake_z(src, nerd)) //NTF EDIT: fake z levels
+			continue
 		nerd.apply_status_effect(STATUS_EFFECT_MELTING, 2)
 		nerd.apply_status_effect(STATUS_EFFECT_LIFEDRAIN, 1 SECONDS)
 	for(var/mob/living/carbon/xenomorph/xeno AS in cheap_get_xenos_near(src,1))
+		if(!can_touch_fake_z(src, xeno)) //NTF EDIT: fake z levels
+			continue
 		var/healamount = (25 + (xeno.recovery_aura * xeno.maxHealth * 0.03))
 		HEAL_XENO_DAMAGE(xeno, healamount, FALSE)
 		new /obj/effect/temp_visual/telekinesis(get_turf(xeno))

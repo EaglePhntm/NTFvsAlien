@@ -97,6 +97,8 @@
 
 	affect_atom(loc)
 	for(var/thing in loc)
+		if(!shares_fake_z(src, thing)) //NTF EDIT: fake z levels
+			continue
 		affect_atom(thing)
 
 	update_appearance(UPDATE_ICON)
@@ -133,16 +135,22 @@
 		return
 
 	for(var/thing in get_turf(src))
+		if(!shares_fake_z(src, thing)) //NTF EDIT: fake z levels
+			continue
 		affect_atom(thing)
 
 ///Effects applied to anything that crosses a burning turf
 /obj/fire/proc/on_cross(datum/source, atom/movable/crosser, oldloc, oldlocs)
 	SIGNAL_HANDLER
+	if(!shares_fake_z(src, crosser)) //NTF EDIT: fake z levels
+		return
 	affect_atom(crosser)
 
 ///Effects applied to anything that jumps onto the fire
 /obj/fire/proc/on_jump_landing(datum/source, mob/living/jumper)
 	SIGNAL_HANDLER
+	if(!shares_fake_z(src, jumper)) //NTF EDIT: fake z levels
+		return
 	affect_atom(jumper)
 
 ///Xeno attack interaction with this fire

@@ -139,6 +139,8 @@
 	var/list/turf/target_turfs = generate_cone(T, explosion_range, -1, 359, 0, pass_flags_checked = PASS_AIR)
 	for(var/turf/target_turf AS in target_turfs)
 		for(var/target in target_turf)
+			if(is_behind_realspace_armour(target, T)) //NTF EDIT: the hull of walk-in vehicles stops it
+				continue
 			if(isliving(target))
 				var/mob/living/living_target = target
 				living_target.visible_message(span_danger("[living_target] is hit by the bomblet blast!"),

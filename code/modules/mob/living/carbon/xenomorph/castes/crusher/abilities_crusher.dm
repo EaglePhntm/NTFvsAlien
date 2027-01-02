@@ -46,6 +46,8 @@
 	xeno_owner.create_stomp() // Adds the visual effect. Wom wom wom.
 
 	for(var/mob/living/nearby_living AS in cheap_get_living_near(xeno_owner, stomp_range))
+		if(!can_touch_fake_z(xeno_owner, nearby_living, stomp_range)) //NTF EDIT: fake z levels
+			continue
 		if(nearby_living.stat == DEAD || isnestedhost(nearby_living))
 			continue
 		if(isxeno(nearby_living) && xeno_owner.issamexenohive(nearby_living))
