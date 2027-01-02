@@ -3,7 +3,12 @@ import { AnimatedNumber, Button, Section, Stack } from 'tgui-core/components';
 import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
-import { category_icon, StaticMenus, useSupplyPacks } from './constants';
+import {
+  category_icon,
+  category_parent,
+  StaticMenus,
+  useSupplyPacks,
+} from './constants';
 import { getSupplyRequestCostFromTypepathMap } from './helpers';
 import { CargoData } from './types';
 
@@ -56,9 +61,15 @@ export const Menu = (props: MenuProps) => {
   } = data;
   const supplypacks = useSupplyPacks();
   if (!supplypacks) return;
-  const categories = Array.from(
+  const all_categories = Array.from(
     new Set(Object.values(supplypacks || {}).map((pack) => pack.group)),
   );
+  const categories = all_categories
+    .filter((category) => !all_categories.includes(category_parent[category]))
+    .flatMap((category) => [
+      category,
+      ...all_categories.filter((child) => category_parent[child] === category),
+    ]);
   const shopping_list_items = Object.values(shopping_list || {}).reduce(
     (sum, item) => sum + item.amount,
     0,
@@ -203,7 +214,7 @@ export const Menu = (props: MenuProps) => {
         <Stack.Item>
           <Stack vertical g={0}>
             {categories.map((category) => (
-              <Stack.Item key={category}>
+              <Stack.Item key={category} ml={category_parent[category] ? 2 : 0}>
                 <MenuButton
                   icon={category_icon[category]}
                   menuname={category}

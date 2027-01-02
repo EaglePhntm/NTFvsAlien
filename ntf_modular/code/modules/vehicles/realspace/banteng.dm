@@ -78,7 +78,6 @@
 	damaged_icon = 'ntf_modular/icons/obj/vehicles/realspace_banteng_hull_damaged.dmi'
 	icon_state = "hull_left_0_0"
 	max_integrity = 800
-	stopping_power = 95
 	soft_armor = list(MELEE = 50, BULLET = 75, LASER = 75, ENERGY = 75, BOMB = 50, BIO = 100, FIRE = 80, ACID = 50)
 	pixel_x = -16 // the pictures are twice the size of a tile, so that they can stick out
 	pixel_y = -16
@@ -88,7 +87,7 @@
 	desc = "The thickest part of a battle tank."
 	icon_state = "hull_front_3_0"
 	max_integrity = 1100
-	stopping_power = 130
+	soft_armor = list(MELEE = 60, BULLET = 90, LASER = 90, ENERGY = 90, BOMB = 60, BIO = 100, FIRE = 80, ACID = 50)
 
 /obj/structure/realspace/wall/tankette/banteng/front/driver
 	desc = "The thickest part of a battle tank, with the driver's instruments on the inside."
@@ -102,7 +101,7 @@
 	damaged_icon = 'ntf_modular/icons/obj/vehicles/realspace_banteng_hull_damaged.dmi'
 	icon_state = "hull_back_0_1"
 	max_integrity = 600
-	stopping_power = 75
+	soft_armor = list(MELEE = 40, BULLET = 60, LASER = 60, ENERGY = 60, BOMB = 40, BIO = 100, FIRE = 60, ACID = 40)
 	pixel_x = -16 // the pictures are twice the size of a tile, so that they can stick out
 	pixel_y = -16
 

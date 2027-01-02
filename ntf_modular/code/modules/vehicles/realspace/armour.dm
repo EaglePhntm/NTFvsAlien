@@ -3,14 +3,37 @@
  *
  * There is only ever one lot of damage. The wall takes its share out of the shot, and whatever is left flies on, so a
  * 40 damage round which loses 30 to the wall does 10 to whoever is behind it.
+ *
+ * How much gets through is the shot's penetration compared to the panel's armour: against 60 armour, 30 penetration gets half
+ * of the damage in.
  */
 
-/// How much damage the wall can take out of a shot at the moment, before penetration
-/obj/structure/realspace/wall/proc/get_stopping_power()
-	. = stopping_power * (broken ? REALSPACE_WRECK_STOPPING : 1)
+/// What the panel's armour is worth at the moment. It wears down to half with damage, and a wreck only has its plate left.
+/obj/structure/realspace/wall/proc/get_panel_armour(armour_type)
+	. = broken ? 0 : soft_armor.getRating(armour_type) * (0.5 + 0.5 * obj_integrity / max_integrity)
 	if(plate)
-		. += plate.stopping_power
-	. *= 0.5 + 0.5 * obj_integrity / max_integrity
+		. += plate.armour
+
+/obj/structure/realspace/wall/windshield/get_panel_armour(armour_type)
+	. = ..()
+	if(shuttered && !broken)
+		. += 25
+
+/datum/ammo
+	/// This counts as an explosive, but really is made to go through armour
+	var/is_penetrator = FALSE
+
+/datum/ammo/rocket/ap
+	is_penetrator = TRUE
+
+/datum/ammo/rocket/recoilless/heat
+	is_penetrator = TRUE
+
+/datum/ammo/rocket/atgun_shell/apcr
+	is_penetrator = TRUE
+
+/datum/ammo/rocket/icc_lowvel_heat
+	is_penetrator = TRUE
 
 /**
  * Lets a shot through if it's strong enough, minus what it loses to the wall. Returns whether it got through.
@@ -18,16 +41,20 @@
  */
 /obj/structure/realspace/wall/proc/try_pierce(atom/movable/projectile/proj)
 	// Anything can go through the holes in a wreck, except for what goes off when it hits something
-	if(broken ? proj.ammo.armor_type == BOMB : !(proj.ammo.ammo_behavior_flags & AMMO_BALLISTIC))
+	if(!proj.ammo.is_penetrator && (proj.ammo.armor_type == BOMB || (!broken && !(proj.ammo.ammo_behavior_flags & AMMO_BALLISTIC))))
 		return FALSE
-	var/absorbed = clamp(get_stopping_power() - proj.penetration, proj.damage * (broken ? 0.1 : 0.25), proj.damage)
-	var/remaining = proj.damage - absorbed
-	if(remaining < REALSPACE_MIN_PIERCE)
+	var/armour = get_panel_armour(proj.ammo.armor_type)
+	var/share = broken ? REALSPACE_WRECK_PIERCE : REALSPACE_MAX_PIERCE
+	if(armour > 0)
+		share = clamp(proj.penetration / armour, 0, share)
+	var/remaining = proj.damage * share
+	if(!remaining || (armour > 0 && remaining < REALSPACE_MIN_PIERCE))
 		return FALSE
+	var/absorbed = proj.damage - remaining
 	proj.hit_atoms += src
 	overwhelmed = proj.damage >= REALSPACE_OVERWHELMING // even if most of it isn't meant for us
-	proj.penetration *= remaining / proj.damage
-	proj.sundering *= remaining / proj.damage
+	proj.penetration *= share
+	proj.sundering *= share
 	proj.damage = remaining
 	visible_message(span_danger("\The [proj] goes through [src]!"), visible_message_flags = COMBAT_MESSAGE)
 	play_impact('sound/effects/metalhit.ogg', 15)
@@ -43,6 +70,12 @@
 	proj_max_range = min(proj_max_range, distance_travelled)
 
 /obj/structure/realspace/do_projectile_hit(atom/movable/projectile/proj)
+	var/old_struck_from = GLOB.realspace_struck_from
+	var/old_struck = GLOB.realspace_struck
+	var/old_penetration = GLOB.realspace_struck_penetration
+	GLOB.realspace_struck_from = get_struck_side(proj)
+	GLOB.realspace_struck = (GLOB.realspace_struck_from && !broken) ? vehicle : null
+	GLOB.realspace_struck_penetration = GLOB.realspace_struck_from ? proj.penetration : 0
 	GLOB.fake_z_impact = max(get_fake_z(src), FAKE_Z_GROUND)
 	var/datum/realspace_vehicle/hit = outside ? vehicle : null // it may not be ours anymore afterwards
 	if(hit)
@@ -50,6 +83,9 @@
 	. = ..()
 	if(hit)
 		hit.hull_noise = FALSE
+	GLOB.realspace_struck_from = old_struck_from
+	GLOB.realspace_struck = old_struck
+	GLOB.realspace_struck_penetration = old_penetration
 	GLOB.fake_z_impact = FAKE_Z_GROUND
 	proj.spend_in_realspace_vehicle()
 
@@ -78,14 +114,14 @@
 	w_class = WEIGHT_CLASS_BULKY
 	max_integrity = 300
 	/// Added to that of the wall
-	var/stopping_power = 25
+	var/armour = 15
 
 /obj/item/realspace_plate/ceramic
 	name = "ceramic armour plate"
 	desc = "A plate which can be bolted onto the wall of a vehicle. It stops heavier shots than steel, but doesn't last as long."
 	color = "#d8d0c0"
 	max_integrity = 160
-	stopping_power = 45
+	armour = 30
 
 /obj/structure/realspace/wall/examine(mob/user)
 	. = ..()

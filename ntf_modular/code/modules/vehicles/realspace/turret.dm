@@ -142,13 +142,16 @@
 	INVOKE_ASYNC(src, PROC_REF(load_by_hand), I, user)
 	return TRUE
 
-/// Puts a magazine in the gun, and drops the one that was in it
+/// Puts a magazine in the gun, and gives them the one that was in it
 /obj/structure/realspace/part/turret/proc/load(obj/item/ammo_magazine/tank/magazine, mob/user)
 	if(!weapon || !(magazine.type in weapon.accepted_ammo))
 		return FALSE
 	if(user && !user.temporarilyRemoveItemFromInventory(magazine))
 		return FALSE
+	var/obj/item/old_magazine = weapon.ammo
 	eject()
+	if(old_magazine)
+		user?.put_in_hands(old_magazine)
 	magazine.forceMove(weapon)
 	weapon.ammo = magazine
 	update_ammo_hud()
@@ -159,11 +162,9 @@
 	if(!weapon?.ammo)
 		return
 	weapon.ammo.update_appearance()
-	var/turf/spot = drop_location()
-	if(weapon.ammo.current_rounds <= 0) // empty ones are thrown out at the back
-		while(vehicle?.footprint[spot])
-			spot = get_step(spot, REVERSE_DIR(vehicle.dir))
-	weapon.ammo.forceMove(spot || drop_location())
+	weapon.ammo.pixel_x = rand(-6, 6)
+	weapon.ammo.pixel_y = rand(-6, 2)
+	weapon.ammo.forceMove(drop_location())
 	weapon.ammo = null
 	update_ammo_hud()
 	update_appearance()
@@ -260,7 +261,7 @@
 			stop_fire()
 			return
 		shots_fired++
-		if(last_shot || !weapon.ammo)
+		if(last_shot || weapon.ammo?.current_rounds <= 0)
 			stop_fire()
 			return
 		wait = weapon.projectile_delay
@@ -326,7 +327,7 @@
 	if(magazine.current_rounds <= 0)
 		playsound(src, 'sound/weapons/guns/misc/empty_alarm.ogg', 25, TRUE)
 		user?.balloon_alert(user, "empty!")
-		eject()
+		update_appearance() // the spent one stays in there until it's swapped
 	return TRUE
 
 // ---- Ammo counter ----

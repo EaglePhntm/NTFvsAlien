@@ -84,7 +84,8 @@ GLOBAL_LIST_INIT(realspace_swing_parts, list(1, 0.84, 0.5, 0.16, 0))
 
 /// How far somebody's eyes are from the middle of their tile when they're not moving, in pixels
 /datum/realspace_vehicle/proc/get_view_offset(mob/living/viewer)
-	return list(0, 0)
+	var/list/perch = perched[viewer]
+	return perch ? list(perch[2], perch[3]) : list(0, 0)
 
 /// Takes somebody's view along to their new place, and turns what's only drawn for them
 /datum/realspace_vehicle/proc/swing_view(mob/living/rider, angle, list/middle, list/moved)

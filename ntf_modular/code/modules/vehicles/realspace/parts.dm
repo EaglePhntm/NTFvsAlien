@@ -16,6 +16,11 @@
 	rebuild_amount = 10
 	rebuild_time = 10 SECONDS
 
+/obj/structure/realspace/part/Initialize(mapload)
+	. = ..()
+	if(istype(loc, /obj/structure/closet)) // a spare one, which isn't bolted to anything yet
+		anchored = FALSE
+
 /obj/structure/realspace/part/update_icon_state()
 	. = ..()
 	if(cabin_state)
@@ -48,7 +53,7 @@
 	// It's in front of the walls, but only gets hit by somebody aiming for it
 	if(outside && vehicle)
 		return proj.original_target == src
-	if(shielded_by_realspace_wall(src, proj, cardinal_move, uncrossing))
+	if(shielded_by_realspace_wall(src, proj, cardinal_move, uncrossing) || is_missed_for_crew(proj))
 		return FALSE
 	return ..()
 
@@ -270,11 +275,14 @@
 
 /obj/structure/realspace/seat/post_buckle_mob(mob/living/buckled_mob)
 	. = ..()
+	vehicle?.climb_down(buckled_mob)
 	update_layer()
 	update_appearance(UPDATE_OVERLAYS)
 	vehicle?.update_seat_button(buckled_mob)
 	if(vehicle && station)
 		give_controls(buckled_mob)
+		if(station.sees_outside())
+			vehicle.refresh_interior(buckled_mob)
 	vehicle?.refresh_sight(buckled_mob)
 	vehicle?.check_heat()
 

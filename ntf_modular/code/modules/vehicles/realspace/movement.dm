@@ -130,6 +130,7 @@
 			slot.piece?.setDir(turn(dir, slot.angle))
 		set_footprint(new_footprint)
 		refresh_all_sight() // looks people up in the footprint
+		place_all_perched()
 		shake_off_roof(REALSPACE_STUMBLE_CHANCE)
 		for(var/datum/realspace_station/station AS in get_stations())
 			station.update_camera_eye()

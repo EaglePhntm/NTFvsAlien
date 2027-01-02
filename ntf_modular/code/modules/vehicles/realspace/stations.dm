@@ -10,7 +10,7 @@
 	var/night_vision_on = TRUE
 	var/thermals_on = TRUE
 	/// They see the outside of the vehicle instead of the cabin
-	var/outside_view = FALSE
+	var/outside_view = TRUE
 	/// They see further than usual
 	var/zoomed_out = FALSE
 	/// Camera they are looking through
@@ -170,7 +170,9 @@
 	if(zoomed_out)
 		zoomed_out = FALSE
 		user.client?.view_size.reset_to_default()
-	if(!sees_outside())
+	var/saw_outside = sees_outside()
+	outside_view = initial(outside_view) // for whoever sits down next
+	if(!saw_outside)
 		return
 	if(camera_eye)
 		user.reset_perspective()
@@ -178,7 +180,6 @@
 			user.client.pixel_x = 0
 			user.client.pixel_y = 0
 	camera_eye = null
-	outside_view = FALSE
 	clear_hull_glow()
 	if(user in seat.vehicle?.riders)
 		seat.vehicle.refresh_interior(user)

@@ -236,6 +236,8 @@
 	for(var/obj/item/ammo_magazine/tank/shell in loc) // and what somebody put down in front of it
 		if(length(contents) >= capacity)
 			break
+		if(shell.current_rounds <= 0) // nobody needs those in there
+			continue
 		if(!vehicle || vehicle.is_aboard(shell))
 			shell.forceMove(src)
 
@@ -399,6 +401,8 @@ GLOBAL_LIST_INIT(realspace_shell_pictures, list("ltb" = list(9, 14, 14), "ltaap"
 	var/mutable_appearance/loaded = realspace_shell_picture(weapon.ammo, tray[1], tray[2])
 	loaded.appearance_flags |= RESET_TRANSFORM
 	loaded.layer = inside.layer + 0.001
+	if(weapon.ammo.current_rounds <= 0)
+		loaded.color = "#a0a0a0"
 	inside.overlays = list(loaded)
 
 // ---- Loading ----
@@ -448,7 +452,7 @@ GLOBAL_LIST_INIT(realspace_shell_pictures, list("ltb" = list(9, 14, 14), "ltaap"
 	if(!can_work_breech(user))
 		return null
 	if(!weapon.ammo)
-		balloon_alert(user, "breech empty!")
+		balloon_alert(user, "nothing in it!")
 		return null
 	loading = TRUE
 	stop_fire()

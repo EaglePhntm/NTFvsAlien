@@ -23,7 +23,7 @@
 	if(walker.shifting || walker.is_shifted || walker.IsConfused())
 		return FALSE
 	var/obj/structure/realspace/frame/floor = locate() in walker.loc
-	if(!floor?.vehicle?.queue_walk(walker, direction))
+	if(!floor?.vehicle?.try_climb_step(walker, direction) && !floor?.vehicle?.queue_walk(walker, direction))
 		return FALSE
 	next_move_dir_add = NONE
 	next_move_dir_sub = NONE

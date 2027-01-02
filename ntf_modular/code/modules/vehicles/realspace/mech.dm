@@ -188,7 +188,6 @@
 	has_interior_look = TRUE
 	interior_state = "c_armoredwall"
 	max_integrity = 500
-	stopping_power = 60
 	soft_armor = list(MELEE = 40, BULLET = 60, LASER = 60, ENERGY = 60, BOMB = 40, BIO = 100, FIRE = 60, ACID = 40)
 
 /obj/structure/realspace/wall/mech/cockpit
@@ -207,7 +206,6 @@
 	interior_state = "c_windshield"
 	see_through = REALSPACE_WINDOW
 	max_integrity = 350
-	stopping_power = 40
 
 /obj/structure/realspace/wall/door/mech
 	name = "mech hatch"
@@ -215,7 +213,6 @@
 	has_interior_look = TRUE
 	interior_state = "c_door"
 	max_integrity = 450
-	stopping_power = 55
 	soft_armor = list(MELEE = 40, BULLET = 60, LASER = 60, ENERGY = 60, BOMB = 40, BIO = 100, FIRE = 60, ACID = 40)
 
 /obj/structure/realspace/wall/door/mech/cockpit

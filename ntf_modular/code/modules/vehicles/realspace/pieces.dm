@@ -329,8 +329,6 @@ GLOBAL_LIST_EMPTY(realspace_click_shapes)
 	explosion_block = EXPLOSION_BLOCK_PROC
 	/// Who can see out through this
 	var/see_through = REALSPACE_OPAQUE
-	/// Damage this takes out of a shot, less the shot's penetration
-	var/stopping_power = 40
 	/// Extra armour bolted onto this
 	var/obj/item/realspace_plate/plate
 
@@ -380,6 +378,8 @@ GLOBAL_LIST_EMPTY(realspace_click_shapes)
 
 /obj/structure/realspace/wall/examine(mob/user)
 	. = ..()
+	if(vehicle?.get_bay_side(src) && vehicle.footprint[user.loc])
+		. += span_notice("Keep walking against this side to climb onto what's in front of it.")
 	if(broken)
 		. += span_warning("It's barely holding together. You can see right through it, and it won't stop much, but only something overwhelming or explosive will bring it down quickly.")
 
@@ -451,7 +451,7 @@ GLOBAL_LIST_EMPTY(realspace_click_shapes)
 	desc = "Thick glass in a steel surround."
 	icon_state = "c_windshield"
 	see_through = REALSPACE_WINDOW
-	stopping_power = 25
+	soft_armor = list(MELEE = 20, BULLET = 20, LASER = 20, ENERGY = 20, BOMB = 20, BIO = 100, FIRE = 60, ACID = 30)
 	/// Whether the steel shutter is down
 	var/shuttered = FALSE
 	max_integrity = 250
@@ -473,7 +473,6 @@ GLOBAL_LIST_EMPTY(realspace_click_shapes)
 /obj/structure/realspace/wall/windshield/proc/set_shuttered(new_shuttered)
 	shuttered = new_shuttered
 	see_through = shuttered ? REALSPACE_VISION_SLIT : REALSPACE_WINDOW
-	stopping_power = initial(stopping_power) + (shuttered ? 25 : 0)
 	color = shuttered ? "#707070" : null
 	playsound(src, 'sound/machines/click.ogg', 25, TRUE)
 	vehicle?.refresh_all_sight()

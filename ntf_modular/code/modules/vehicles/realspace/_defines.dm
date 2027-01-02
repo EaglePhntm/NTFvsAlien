@@ -57,6 +57,22 @@
 
 /// How far the edge of what night vision lights up is smeared out, in pixels
 #define REALSPACE_NIGHT_VISION_BLUR 12
+/// Light which night vision adds to what it covers
+#define REALSPACE_NIGHT_VISION_LIGHT "#62a86a"
+/// What's left of the colours of everything seen through it
+#define REALSPACE_NIGHT_VISION_TINT "#90ff9c"
+
+/// How much armour against explosions it takes to make them one step weaker
+#define REALSPACE_ARMOUR_PER_BLAST_STEP 20
+/// The most steps that armour can take off
+#define REALSPACE_MAX_BLAST_STEPS 3
+/// Chance for a shot that got into the cabin to go for whoever is there, and not for the machinery around them
+#define REALSPACE_CREW_HIT_CHANCE 50
+
+/// How long it takes to climb onto what's in a bay
+#define REALSPACE_BAY_CLIMB_TIME (2 SECONDS)
+/// How far up that lifts somebody, in pixels
+#define REALSPACE_BAY_CLIMB_HEIGHT 10
 
 /// Camera which lights up what it sees
 #define REALSPACE_NIGHT_VISION "night"
@@ -75,9 +91,11 @@
 #define REALSPACE_IDLE_LIMIT 30
 
 /// Damage a shot needs to have left to get through a wall at all
-#define REALSPACE_MIN_PIERCE 5
-/// How much of its stopping power a wrecked wall has left
-#define REALSPACE_WRECK_STOPPING 0.2
+#define REALSPACE_MIN_PIERCE 10
+/// The most of a shot that can get through a wall which isn't a wreck
+#define REALSPACE_MAX_PIERCE 0.75
+/// How much of a shot gets through the holes in a wreck
+#define REALSPACE_WRECK_PIERCE 0.9
 /// How much of the damage a wrecked wall takes from anything which isn't overwhelming or explosive
 #define REALSPACE_WRECK_DAMAGE 0.1
 /// Damage it takes in one hit to overwhelm a wrecked wall

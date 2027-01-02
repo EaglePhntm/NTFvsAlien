@@ -78,9 +78,12 @@ GLOBAL_LIST_EMPTY_TYPED(fake_z_rooms, /datum/realspace_vehicle/pocket)
 
 /**
  * Whether two things can touch. That's the same as being on the same level, unless there are levels next to each other:
- * then those count which are within reach there, however close together the turfs are.
+ * then those count which are within reach there, however close together the turfs are. The hull of a walk-in vehicle keeps
+ * things apart as well.
  */
 /proc/can_touch_fake_z(atom/one, atom/other, reach = 1)
+	if(is_behind_realspace_armour(one, other) || is_behind_realspace_armour(other, one))
+		return FALSE
 	if(!length(GLOB.fake_z_rooms))
 		return shares_fake_z(one, other)
 	var/datum/realspace_vehicle/pocket/room = GLOB.fake_z_rooms[get_turf(one)] || GLOB.fake_z_rooms[get_turf(other)]

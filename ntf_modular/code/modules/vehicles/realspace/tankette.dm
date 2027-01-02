@@ -85,7 +85,6 @@
 	has_interior_look = TRUE
 	interior_state = "in_wall"
 	max_integrity = 450
-	stopping_power = 55
 	soft_armor = list(MELEE = 40, BULLET = 60, LASER = 60, ENERGY = 60, BOMB = 40, BIO = 100, FIRE = 60, ACID = 40)
 
 /obj/structure/realspace/wall/tankette/front
@@ -95,7 +94,7 @@
 	interior_state = "in_front"
 	max_integrity = 600
 	see_through = REALSPACE_VISION_SLIT
-	stopping_power = 75
+	soft_armor = list(MELEE = 50, BULLET = 75, LASER = 75, ENERGY = 75, BOMB = 60, BIO = 100, FIRE = 60, ACID = 40)
 
 /obj/structure/realspace/wall/door/tankette
 	name = "tankette hatch"
@@ -106,7 +105,6 @@
 	sliced = TRUE
 	has_interior_look = TRUE
 	interior_state = "in_hatch"
-	stopping_power = 45
 
 // ---- Parts ----
 

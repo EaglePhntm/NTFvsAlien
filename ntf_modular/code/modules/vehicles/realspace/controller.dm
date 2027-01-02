@@ -111,6 +111,7 @@
 /// Builds the vehicle with the south-west corner of its footprint on the given turf
 /datum/realspace_vehicle/New(turf/corner, facing = SOUTH)
 	. = ..()
+	GLOB.realspace_vehicles += src
 	dir = facing
 	if(hide_interior)
 		GLOB.realspace_hidden_vehicles += src
@@ -158,6 +159,7 @@
 	QDEL_NULL(idle_sound)
 	QDEL_NULL(drive_sound)
 	GLOB.realspace_hidden_vehicles -= src
+	GLOB.realspace_vehicles -= src
 	deltimer(drive_timer)
 	drive_timer = null
 	for(var/atom/movable/thing AS in underneath.Copy())
@@ -551,6 +553,7 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 
 /datum/realspace_vehicle/proc/remove_rider(mob/living/rider)
 	SIGNAL_HANDLER
+	climb_down(rider)
 	for(var/datum/realspace_station/station AS in get_stations())
 		if(rider == station.heat_viewer)
 			station.clear_heat_images()
@@ -686,7 +689,7 @@ GLOBAL_LIST_EMPTY(realspace_hidden_vehicles)
 		update_cabin_shade()
 
 /datum/realspace_vehicle/proc/update_concealment(atom/movable/thing, sealed)
-	if(stowed[thing]) // it's drawn in the bay, which isn't there for anybody outside
+	if(stowed[thing] || perched[thing]) // it's drawn in the bay, which isn't there for anybody outside
 		sealed = TRUE
 	var/deck = get_deck(thing)
 	if(deck == REALSPACE_ROOF_DECK || (!sealed && deck != 2))

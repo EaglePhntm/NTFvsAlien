@@ -14,9 +14,15 @@ export const category_icon = {
   Supplies: 'hamburger',
   Imports: 'boxes',
   Vehicles: 'road',
+  'Tankette Parts': 'wrench',
   Factory: 'industry',
   Mining: 'gem',
   'Pending Order': 'shopping-cart',
+};
+
+// Shown indented below another category
+export const category_parent = {
+  'Tankette Parts': 'Vehicles',
 };
 
 export enum StaticMenus {

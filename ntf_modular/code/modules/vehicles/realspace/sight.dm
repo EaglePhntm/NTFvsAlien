@@ -8,7 +8,7 @@
 /datum/realspace_vehicle
 	/// Rider = the black picture they get
 	var/list/sight_images = list()
-	/// Driver or gunner = the light their night vision cameras give them
+	/// Driver or gunner = the light and the green tint their night vision cameras give them
 	var/list/night_images = list()
 
 /// Finished pictures, by vehicle type, facing, position, and everything that can be seen through
@@ -94,17 +94,21 @@ GLOBAL_LIST_EMPTY(realspace_sight_cache)
 	if(!cached)
 		cached = draw_night_vision(floor.slot, night_cameras)
 		GLOB.realspace_sight_cache[key] = cached
-	var/image/glow = image(null, floor)
-	glow.overlays = cached.overlays
-	// Added to the light that's already there, so it does nothing where it's bright anyway
-	SET_PLANE_EXPLICIT(glow, LIGHTING_PLANE, floor)
-	glow.layer = LIGHTING_MASK_LAYER + TOPDOWN_LAYER // or the darkness of every tile south of us would be drawn over it
-	glow.blend_mode = BLEND_ADD
-	glow.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	glow.appearance_flags = KEEP_TOGETHER|RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
-	glow.filters = filter(type = "blur", size = REALSPACE_NIGHT_VISION_BLUR)
-	night_images[rider] = glow
-	rider.client.images += glow
+	// First it gets brighter, where it isn't already, and then all of it turns green
+	var/list/pictures = list()
+	for(var/mode in list(BLEND_ADD, BLEND_MULTIPLY))
+		var/image/picture = image(null, floor)
+		picture.overlays = cached.overlays
+		SET_PLANE_EXPLICIT(picture, LIGHTING_PLANE, floor)
+		picture.layer = LIGHTING_MASK_LAYER + TOPDOWN_LAYER + length(pictures) * 0.01 // or the darkness of every tile south of us would be drawn over it
+		picture.blend_mode = mode
+		picture.color = mode == BLEND_ADD ? REALSPACE_NIGHT_VISION_LIGHT : REALSPACE_NIGHT_VISION_TINT
+		picture.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+		picture.appearance_flags = KEEP_TOGETHER|RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
+		picture.filters = filter(type = "blur", size = REALSPACE_NIGHT_VISION_BLUR)
+		pictures += picture
+	night_images[rider] = pictures
+	rider.client.images += pictures
 
 /// Somebody looking through a single camera isn't looking out of the vehicle at all
 /datum/realspace_vehicle/proc/has_free_view(mob/living/rider)
@@ -249,7 +253,7 @@ GLOBAL_LIST_EMPTY(realspace_sight_cache)
 				if(isnull(run_start))
 					run_start = dx
 			else if(!isnull(run_start))
-				var/mutable_appearance/strip = realspace_sight_strip(run_start, dx - run_start, dy, "#5c7062")
+				var/mutable_appearance/strip = realspace_sight_strip(run_start, dx - run_start, dy, "#ffffff")
 				strips += strip
 				run_start = null
 	result.overlays = strips
